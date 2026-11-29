@@ -143,6 +143,23 @@ from the web:
   `Card.Title` use `--font-heading`, like the web; `code` keeps the platform's
   monospace font.
 
+## Use with AI agents
+
+The package ships an agent skill matching the installed version, at
+`node_modules/@pickle-ui/react-native/skills/pickle-ui-react-native/SKILL.md`. It points the agent
+at this README and the component sources, and lists the API rules to
+follow.
+
+Point your agent at it from your project's `AGENTS.md` or `CLAUDE.md`:
+
+```md
+Before building UI with @pickle-ui/react-native, read
+node_modules/@pickle-ui/react-native/skills/pickle-ui-react-native/SKILL.md.
+```
+
+Or copy the `pickle-ui-react-native` folder into your agent's skills directory, such as
+`.claude/skills` or `.agents/skills`.
+
 ## Theming
 
 The tokens are Uniwind themes. Override them in `global.css` inside
