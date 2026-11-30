@@ -18,10 +18,7 @@ import { Input, type InputProps } from './Input';
 import { InputGroupStateContext } from './InputGroup.context';
 
 type InputGroupAlign =
-  | 'block-end'
-  | 'block-start'
-  | 'inline-end'
-  | 'inline-start';
+  'block-end' | 'block-start' | 'inline-end' | 'inline-start';
 
 type TextInputInstance = React.ComponentRef<typeof TextInput>;
 
