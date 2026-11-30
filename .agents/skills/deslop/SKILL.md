@@ -36,7 +36,7 @@ Apply `AGENTS.md`. These are the slips it catches most:
 - No JSDoc that restates the name or signature. No history, ticket numbers or step narration.
 - A comment that records a plan, a date or an approval keeps the reason and drops the record.
 - A lint-disable justification is the rule's name, then the reason in one clause.
-- Wrap at Prettier's 80 columns: it doesn't rewrap comments.
+- Wrap at oxfmt's 100 columns: it doesn't rewrap comments.
 
 ### Docs
 

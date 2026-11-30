@@ -17,10 +17,7 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 function Item({ children }: { children: string }) {
   return (
-    <Grid
-      className="bg-muted min-h-20 rounded-md border p-4"
-      placeItems="center"
-    >
+    <Grid className="bg-muted min-h-20 rounded-md border p-4" placeItems="center">
       <Text>{children}</Text>
     </Grid>
   );

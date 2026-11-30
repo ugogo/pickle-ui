@@ -24,9 +24,7 @@ const writtenVariables = Object.keys(fullTheme.light);
 async function compiledUtilities() {
   const keys = [...nativeCss.matchAll(/^\s*--(color|radius|font)-([\w-]+):/gm)];
   const prefix = { color: 'bg', font: 'font', radius: 'rounded' } as const;
-  const candidates = keys.map(
-    ([, kind, name]) => `${prefix[kind as keyof typeof prefix]}-${name}`,
-  );
+  const candidates = keys.map(([, kind, name]) => `${prefix[kind as keyof typeof prefix]}-${name}`);
   const compiler = await compile(
     "@import 'tailwindcss/theme';\n@import 'tailwindcss/utilities';\n@import './theme.css';",
     { base: root, onDependency: () => {} },
@@ -65,9 +63,7 @@ describe('tokens', () => {
 
     expect(colors.length).toBeGreaterThan(0);
     for (const theme of ['light', 'dark']) {
-      expect(colors.filter((name) => !themeVariables(theme).has(name))).toEqual(
-        [],
-      );
+      expect(colors.filter((name) => !themeVariables(theme).has(name))).toEqual([]);
     }
   });
 
@@ -76,9 +72,7 @@ describe('tokens', () => {
     const utilityRules = [...css.matchAll(/\n\s*\.[\w-]+ \{[^}]*\}/g)].join('');
 
     expect(
-      writtenVariables.filter(
-        (name) => !new RegExp(`var\\(${name}[,)]`).test(utilityRules),
-      ),
+      writtenVariables.filter((name) => !new RegExp(`var\\(${name}[,)]`).test(utilityRules)),
     ).toEqual([]);
   });
 });

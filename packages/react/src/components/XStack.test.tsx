@@ -22,9 +22,7 @@ describe('XStack', () => {
   });
 
   it('supports polymorphism, native props, and responsive overrides', () => {
-    render(
-      <XStack aria-label="actions" as="nav" className="max-md:flex-col" />,
-    );
+    render(<XStack aria-label="actions" as="nav" className="max-md:flex-col" />);
 
     const element = screen.getByLabelText('actions');
     expect(element.tagName.toLowerCase()).toBe('nav');
@@ -57,9 +55,7 @@ describe('XStack', () => {
 
       const stack = container.firstElementChild!;
       expect(
-        [...stack.children].map(
-          (child) => child.getAttribute('data-slot') ?? child.textContent,
-        ),
+        [...stack.children].map((child) => child.getAttribute('data-slot') ?? child.textContent),
       ).toEqual(['A', 'separator', 'B', 'separator', 'C']);
     });
 
@@ -97,9 +93,10 @@ describe('XStack', () => {
       );
 
       expect(screen.queryAllByRole('separator')).toHaveLength(0);
-      expect(
-        screen.getAllByRole('separator', { hidden: true })[0],
-      ).toHaveAttribute('aria-hidden', 'true');
+      expect(screen.getAllByRole('separator', { hidden: true })[0]).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      );
       expect(screen.getByRole('list').children).toHaveLength(3);
     });
 
@@ -111,10 +108,7 @@ describe('XStack', () => {
         </XStack>,
       );
 
-      expect(separators(container)[0]).toHaveAttribute(
-        'data-orientation',
-        'vertical',
-      );
+      expect(separators(container)[0]).toHaveAttribute('data-orientation', 'vertical');
     });
 
     it('renders the node a separator function returns', () => {
@@ -132,14 +126,9 @@ describe('XStack', () => {
 
       const stack = container.firstElementChild!;
       expect(
-        [...stack.children].map(
-          (child) => child.getAttribute('data-testid') ?? child.textContent,
-        ),
+        [...stack.children].map((child) => child.getAttribute('data-testid') ?? child.textContent),
       ).toEqual(['A', 'rule-0', 'B', 'rule-1', 'C']);
-      expect(screen.getByTestId('rule-0')).toHaveAttribute(
-        'data-orientation',
-        'vertical',
-      );
+      expect(screen.getByTestId('rule-0')).toHaveAttribute('data-orientation', 'vertical');
       expect(separators(container)).toHaveLength(0);
     });
   });

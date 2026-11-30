@@ -11,20 +11,9 @@ type XStackProps = Omit<FlexProps, 'direction'> & {
   separator?: boolean | RenderSeparator;
 };
 
-function XStack({
-  children,
-  className,
-  ref,
-  separator,
-  ...props
-}: XStackProps) {
+function XStack({ children, className, ref, separator, ...props }: XStackProps) {
   return (
-    <Flex
-      className={cn('flex-row', className)}
-      data-slot="x-stack"
-      ref={ref}
-      {...props}
-    >
+    <Flex className={cn('flex-row', className)} data-slot="x-stack" ref={ref} {...props}>
       {separate(children, 'vertical', separator)}
     </Flex>
   );

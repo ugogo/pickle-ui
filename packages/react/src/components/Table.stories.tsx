@@ -62,9 +62,7 @@ export const All: StoryDefinition = {
                   <Text variant="code">{deployment.branch}</Text>
                 </Table.Cell>
                 <Table.Cell>
-                  <Badge variant={deployment.statusVariant}>
-                    {deployment.status}
-                  </Badge>
+                  <Badge variant={deployment.statusVariant}>{deployment.status}</Badge>
                 </Table.Cell>
               </Table.Row>
             ))}

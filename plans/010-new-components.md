@@ -69,7 +69,7 @@ Build in order; **one conventional commit per component group**.
 Add compound parts (not parallel exports):
 
 - `InputGroup.Addon` — non-interactive text or icon slot (`text-muted-foreground
-border-input bg-muted px-2.5 text-sm`, shared seam/radius with inputs)
+  border-input bg-muted px-2.5 text-sm`, shared seam/radius with inputs)
 - `InputGroup.Button` — `Button` with seam-aware radius (reuse `Button` via
   `asChild` or styled `<button>` matching group focus z-index)
 
@@ -126,9 +126,9 @@ Compound navigation shell consuming sidebar CSS variables:
 ```
 
 - Root: `flex flex-col bg-sidebar text-sidebar-foreground border-sidebar-border
-w-64 shrink-0 border-r`
+  w-64 shrink-0 border-r`
 - `Sidebar.Header` / `Sidebar.Footer`: `border-sidebar-border border-b` / `border-t
-p-4`
+  p-4`
 - `Sidebar.Content`: flex-1 overflow hidden; wrap children in `ScrollArea` by
   default or document that consumers should pass `ScrollArea`
 - `Sidebar.Group`, `Sidebar.GroupLabel`, `Sidebar.Menu`, `Sidebar.MenuItem` —

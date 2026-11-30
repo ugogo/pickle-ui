@@ -43,11 +43,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="RadioGroup">
       <Story.Section title="Sizes and states">
-        <Story.Matrix
-          Cell={RadioStateCell}
-          columns={STATE_COLUMNS}
-          rows={SIZE_ROWS}
-        />
+        <Story.Matrix Cell={RadioStateCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
 
       <Story.Section title="Group">

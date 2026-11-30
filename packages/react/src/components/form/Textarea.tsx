@@ -13,12 +13,7 @@ type TextareaProps = React.ComponentProps<'textarea'> & {
  * `rows` or a height class on `classNames.textarea` to change the minimum.
  * The control takes the width of its container, never the width of its text.
  */
-function Textarea({
-  className,
-  classNames,
-  size = 'md',
-  ...props
-}: TextareaProps) {
+function Textarea({ className, classNames, size = 'md', ...props }: TextareaProps) {
   return (
     <span
       className={cn(

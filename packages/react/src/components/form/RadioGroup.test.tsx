@@ -22,10 +22,7 @@ describe('RadioGroup', () => {
       </RadioGroup>,
     );
 
-    expect(screen.getByRole('radio', { name: 'Compact' })).toHaveAttribute(
-      'data-size',
-      'sm',
-    );
+    expect(screen.getByRole('radio', { name: 'Compact' })).toHaveAttribute('data-size', 'sm');
   });
 
   it('selects defaultValue on mount', () => {
@@ -35,10 +32,7 @@ describe('RadioGroup', () => {
         <RadioGroup.Item label="Option B" value="b" />
       </RadioGroup>,
     );
-    expect(screen.getByRole('radio', { name: 'Option B' })).toHaveAttribute(
-      'aria-checked',
-      'true',
-    );
+    expect(screen.getByRole('radio', { name: 'Option B' })).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByRole('radio', { name: 'Option A' })).toHaveAttribute(
       'aria-checked',
       'false',
@@ -93,12 +87,12 @@ describe('RadioGroup', () => {
         <RadioGroup.Item label="Enabled" value="e" />
       </RadioGroup>,
     );
-    expect(
-      screen.getByText('Disabled').closest('[data-slot="radio-label"]'),
-    ).toHaveClass('text-muted-foreground');
-    expect(
-      screen.getByText('Enabled').closest('[data-slot="radio-label"]'),
-    ).not.toHaveClass('text-muted-foreground');
+    expect(screen.getByText('Disabled').closest('[data-slot="radio-label"]')).toHaveClass(
+      'text-muted-foreground',
+    );
+    expect(screen.getByText('Enabled').closest('[data-slot="radio-label"]')).not.toHaveClass(
+      'text-muted-foreground',
+    );
   });
 
   it('supports arrow-key roving focus between items', () => {
@@ -115,10 +109,7 @@ describe('RadioGroup', () => {
     expect(radioA).toHaveAttribute('aria-checked', 'true');
     // Arrow-key roving focus is browser behavior jsdom lacks, so click.
     fireEvent.click(screen.getByRole('radio', { name: 'Option C' }));
-    expect(screen.getByRole('radio', { name: 'Option C' })).toHaveAttribute(
-      'aria-checked',
-      'true',
-    );
+    expect(screen.getByRole('radio', { name: 'Option C' })).toHaveAttribute('aria-checked', 'true');
     expect(radioA).toHaveAttribute('aria-checked', 'false');
   });
 
@@ -143,10 +134,7 @@ describe('RadioGroup', () => {
         </RadioGroup.Item.Label>
       </RadioGroup>,
     );
-    expect(screen.getByText('Custom label')).toHaveAttribute(
-      'data-slot',
-      'radio-label',
-    );
+    expect(screen.getByText('Custom label')).toHaveAttribute('data-slot', 'radio-label');
   });
 
   it('applies classNames to the indicator and label slots', () => {
@@ -159,11 +147,9 @@ describe('RadioGroup', () => {
         />
       </RadioGroup>,
     );
-    expect(
-      container.querySelector('[data-slot="radio-indicator"]'),
-    ).toHaveClass('indicator-x');
-    expect(
-      screen.getByText('Option A').closest('[data-slot="radio-label"]'),
-    ).toHaveClass('label-x');
+    expect(container.querySelector('[data-slot="radio-indicator"]')).toHaveClass('indicator-x');
+    expect(screen.getByText('Option A').closest('[data-slot="radio-label"]')).toHaveClass(
+      'label-x',
+    );
   });
 });

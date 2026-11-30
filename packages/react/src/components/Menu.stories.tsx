@@ -33,9 +33,7 @@ function AccountMenu() {
 
   return (
     <Menu>
-      <Menu.Trigger render={<Button variant="outline" />}>
-        My account
-      </Menu.Trigger>
+      <Menu.Trigger render={<Button variant="outline" />}>My account</Menu.Trigger>
       <Menu.Content className="w-56">
         <Menu.Group>
           <Menu.GroupLabel>Account</Menu.GroupLabel>
@@ -74,26 +72,17 @@ function AccountMenu() {
         <Menu.Separator />
         <Menu.Group>
           <Menu.GroupLabel>View</Menu.GroupLabel>
-          <Menu.CheckboxItem
-            checked={showStatusBar}
-            onCheckedChange={setShowStatusBar}
-          >
+          <Menu.CheckboxItem checked={showStatusBar} onCheckedChange={setShowStatusBar}>
             Status bar
           </Menu.CheckboxItem>
-          <Menu.CheckboxItem
-            checked={showActivity}
-            onCheckedChange={setShowActivity}
-          >
+          <Menu.CheckboxItem checked={showActivity} onCheckedChange={setShowActivity}>
             Activity panel
           </Menu.CheckboxItem>
         </Menu.Group>
         <Menu.Separator />
         <Menu.Group>
           <Menu.GroupLabel>Theme</Menu.GroupLabel>
-          <Menu.RadioGroup
-            onValueChange={(value) => setTheme(value as string)}
-            value={theme}
-          >
+          <Menu.RadioGroup onValueChange={(value) => setTheme(value as string)} value={theme}>
             <Menu.RadioItem value="light">Light</Menu.RadioItem>
             <Menu.RadioItem value="dark">Dark</Menu.RadioItem>
             <Menu.RadioItem value="system">System</Menu.RadioItem>
@@ -120,9 +109,7 @@ export const All: StoryDefinition = {
         <div className="flex gap-4">
           {(['start', 'center', 'end'] as const).map((align) => (
             <Menu key={align}>
-              <Menu.Trigger render={<Button variant="outline" />}>
-                Align {align}
-              </Menu.Trigger>
+              <Menu.Trigger render={<Button variant="outline" />}>Align {align}</Menu.Trigger>
               <Menu.Content align={align}>
                 <Menu.Item>Rename</Menu.Item>
                 <Menu.Item>Duplicate</Menu.Item>

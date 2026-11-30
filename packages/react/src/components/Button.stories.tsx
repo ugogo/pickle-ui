@@ -86,9 +86,7 @@ function ButtonContentCell({ column, row }: ComponentMatrixCellProps) {
 
   return (
     <Button variant={variant}>
-      {row.key === 'with-icon' ? (
-        <IconPlus aria-hidden="true" stroke={2} />
-      ) : null}
+      {row.key === 'with-icon' ? <IconPlus aria-hidden="true" stroke={2} /> : null}
       Add
     </Button>
   );
@@ -107,9 +105,7 @@ function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
 
   return (
     <Button size={size}>
-      {row.key === 'with-icon' ? (
-        <IconPlus aria-hidden="true" stroke={2} />
-      ) : null}
+      {row.key === 'with-icon' ? <IconPlus aria-hidden="true" stroke={2} /> : null}
       Add
     </Button>
   );
@@ -127,11 +123,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-6xl" title="Button">
       <Story.Section title="Variants and states">
-        <Story.Matrix
-          Cell={ButtonStateCell}
-          columns={STATE_COLUMNS}
-          rows={VARIANT_ROWS}
-        />
+        <Story.Matrix Cell={ButtonStateCell} columns={STATE_COLUMNS} rows={VARIANT_ROWS} />
       </Story.Section>
 
       <Story.Section title="Content patterns">
@@ -147,11 +139,7 @@ export const All: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Sizes">
-        <Story.Matrix
-          Cell={ButtonSizeCell}
-          columns={SIZE_COLUMNS}
-          rows={CONTENT_ROWS}
-        />
+        <Story.Matrix Cell={ButtonSizeCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
 
       <Story.Section title="Render as a link">

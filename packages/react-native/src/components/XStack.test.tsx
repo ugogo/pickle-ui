@@ -7,19 +7,16 @@ describe('XStack', () => {
   it('renders a row with the Flex props', async () => {
     await render(<XStack align="center" gap={2} testID="stack" />);
 
-    expect(
-      String(screen.getByTestId('stack').props.className).split(' '),
-    ).toEqual(expect.arrayContaining(['flex-row', 'items-center', 'gap-2']));
+    expect(String(screen.getByTestId('stack').props.className).split(' ')).toEqual(
+      expect.arrayContaining(['flex-row', 'items-center', 'gap-2']),
+    );
   });
 
   describe('separator', () => {
     const separators = () =>
       screen
         .getByTestId('stack')
-        .children.filter(
-          (child) =>
-            typeof child !== 'string' && child.props.role === 'separator',
-        );
+        .children.filter((child) => typeof child !== 'string' && child.props.role === 'separator');
 
     it('renders no separator by default', async () => {
       await render(
@@ -45,9 +42,7 @@ describe('XStack', () => {
         screen
           .getByTestId('stack')
           .children.map((child) =>
-            typeof child === 'string'
-              ? child
-              : (child.props.testID ?? child.props.role),
+            typeof child === 'string' ? child : (child.props.testID ?? child.props.role),
           ),
       ).toEqual(['a', 'separator', 'b', 'separator', 'c']);
     });
@@ -96,18 +91,13 @@ describe('XStack', () => {
         </XStack>,
       );
 
-      expect(separators()[0]).toHaveProp(
-        'className',
-        expect.stringContaining('w-px self-stretch'),
-      );
+      expect(separators()[0]).toHaveProp('className', expect.stringContaining('w-px self-stretch'));
     });
 
     it('renders the node a separator function returns', async () => {
       await render(
         <XStack
-          separator={({ index, orientation }) => (
-            <View testID={`rule-${index}-${orientation}`} />
-          )}
+          separator={({ index, orientation }) => <View testID={`rule-${index}-${orientation}`} />}
           testID="stack"
         >
           <View testID="a" />
@@ -119,9 +109,7 @@ describe('XStack', () => {
       expect(
         screen
           .getByTestId('stack')
-          .children.map((child) =>
-            typeof child === 'string' ? child : child.props.testID,
-          ),
+          .children.map((child) => (typeof child === 'string' ? child : child.props.testID)),
       ).toEqual(['a', 'rule-0-vertical', 'b', 'rule-1-vertical', 'c']);
       expect(separators()).toHaveLength(0);
     });

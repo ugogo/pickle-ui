@@ -1,11 +1,4 @@
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-  within,
-} from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { AlertDialog, type AlertDialogProps } from './AlertDialog';
@@ -42,9 +35,7 @@ function renderAlertDialog(props: AlertDialogProps = {}) {
       <AlertDialog.Content>
         <AlertDialog.Header>
           <AlertDialog.Title>Delete project?</AlertDialog.Title>
-          <AlertDialog.Description>
-            This action cannot be undone.
-          </AlertDialog.Description>
+          <AlertDialog.Description>This action cannot be undone.</AlertDialog.Description>
         </AlertDialog.Header>
         <AlertDialog.Footer>
           <AlertDialog.Close>Cancel</AlertDialog.Close>
@@ -67,9 +58,7 @@ describe('AlertDialog', () => {
 
     expect(dialog).toHaveAccessibleDescription('This action cannot be undone.');
     expect(dialog).toHaveAttribute('data-slot', 'alert-dialog-content');
-    expect(
-      document.querySelector('[data-slot=alert-dialog-backdrop]'),
-    ).toBeTruthy();
+    expect(document.querySelector('[data-slot=alert-dialog-backdrop]')).toBeTruthy();
   });
 
   it('has no built-in close icon', async () => {
@@ -78,9 +67,7 @@ describe('AlertDialog', () => {
 
     const dialog = await screen.findByRole('alertdialog');
 
-    expect(
-      within(dialog).queryByRole('button', { name: 'Close' }),
-    ).not.toBeInTheDocument();
+    expect(within(dialog).queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
   });
 
   it('closes from AlertDialog.Close', async () => {
@@ -90,9 +77,7 @@ describe('AlertDialog', () => {
     const dialog = await screen.findByRole('alertdialog');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
 
-    await waitFor(() =>
-      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument());
   });
 
   it('closes on backdrop click by default', async () => {
@@ -106,9 +91,7 @@ describe('AlertDialog', () => {
       false,
       expect.objectContaining({ reason: 'outside-press' }),
     );
-    await waitFor(() =>
-      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument());
   });
 
   it('stays open on backdrop click with disablePointerDismissal', async () => {

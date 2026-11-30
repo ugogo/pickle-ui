@@ -3,30 +3,18 @@ import * as React from 'react';
 
 import { cn } from '../lib/utils';
 
-type ScrollAreaContentProps = React.ComponentProps<
-  typeof ScrollAreaPrimitive.Content
->;
-type ScrollAreaCornerProps = React.ComponentProps<
-  typeof ScrollAreaPrimitive.Corner
->;
+type ScrollAreaContentProps = React.ComponentProps<typeof ScrollAreaPrimitive.Content>;
+type ScrollAreaCornerProps = React.ComponentProps<typeof ScrollAreaPrimitive.Corner>;
 type ScrollAreaProps = Omit<ScrollAreaRootProps, 'children'> & {
   children?: React.ReactNode;
   contentClassName?: string;
   orientation?: 'both' | 'horizontal' | 'vertical';
   viewportClassName?: string;
 };
-type ScrollAreaRootProps = React.ComponentProps<
-  typeof ScrollAreaPrimitive.Root
->;
-type ScrollAreaScrollbarProps = React.ComponentProps<
-  typeof ScrollAreaPrimitive.Scrollbar
->;
-type ScrollAreaThumbProps = React.ComponentProps<
-  typeof ScrollAreaPrimitive.Thumb
->;
-type ScrollAreaViewportProps = React.ComponentProps<
-  typeof ScrollAreaPrimitive.Viewport
->;
+type ScrollAreaRootProps = React.ComponentProps<typeof ScrollAreaPrimitive.Root>;
+type ScrollAreaScrollbarProps = React.ComponentProps<typeof ScrollAreaPrimitive.Scrollbar>;
+type ScrollAreaThumbProps = React.ComponentProps<typeof ScrollAreaPrimitive.Thumb>;
+type ScrollAreaViewportProps = React.ComponentProps<typeof ScrollAreaPrimitive.Viewport>;
 
 function ScrollAreaContent({ className, ...props }: ScrollAreaContentProps) {
   return (
@@ -55,22 +43,16 @@ function ScrollAreaFacade({
   viewportClassName,
   ...props
 }: ScrollAreaProps) {
-  const hasHorizontalScrollbar =
-    orientation === 'horizontal' || orientation === 'both';
-  const hasVerticalScrollbar =
-    orientation === 'vertical' || orientation === 'both';
+  const hasHorizontalScrollbar = orientation === 'horizontal' || orientation === 'both';
+  const hasVerticalScrollbar = orientation === 'vertical' || orientation === 'both';
 
   return (
     <ScrollAreaRoot {...props}>
       <ScrollAreaViewport className={viewportClassName}>
-        <ScrollAreaContent className={contentClassName}>
-          {children}
-        </ScrollAreaContent>
+        <ScrollAreaContent className={contentClassName}>{children}</ScrollAreaContent>
       </ScrollAreaViewport>
       {hasVerticalScrollbar ? <ScrollAreaScrollbar /> : null}
-      {hasHorizontalScrollbar ? (
-        <ScrollAreaScrollbar orientation="horizontal" />
-      ) : null}
+      {hasHorizontalScrollbar ? <ScrollAreaScrollbar orientation="horizontal" /> : null}
       {orientation === 'both' ? <ScrollAreaCorner /> : null}
     </ScrollAreaRoot>
   );

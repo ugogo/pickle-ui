@@ -11,14 +11,10 @@ type ComboboxChipProps = React.ComponentProps<typeof ComboboxPrimitive.Chip> & {
   classNames?: SlotClassNames<'remove'>;
   removeLabel?: string;
 };
-type ComboboxChipsInputProps = React.ComponentProps<
-  typeof ComboboxPrimitive.Input
->;
+type ComboboxChipsInputProps = React.ComponentProps<typeof ComboboxPrimitive.Input>;
 type ComboboxChipsProps = React.ComponentProps<typeof ComboboxPrimitive.Chips>;
 type ComboboxClearProps = React.ComponentProps<typeof ComboboxPrimitive.Clear>;
-type ComboboxCollectionProps = React.ComponentProps<
-  typeof ComboboxPrimitive.Collection
->;
+type ComboboxCollectionProps = React.ComponentProps<typeof ComboboxPrimitive.Collection>;
 type ComboboxContentProps = Pick<
   React.ComponentProps<typeof ComboboxPrimitive.Positioner>,
   'align' | 'anchor' | 'side' | 'sideOffset'
@@ -35,14 +31,9 @@ type ComboboxCreateItem = {
   value: string;
 };
 type ComboboxEmptyProps = React.ComponentProps<typeof ComboboxPrimitive.Empty>;
-type ComboboxGroupLabelProps = React.ComponentProps<
-  typeof ComboboxPrimitive.GroupLabel
->;
+type ComboboxGroupLabelProps = React.ComponentProps<typeof ComboboxPrimitive.GroupLabel>;
 type ComboboxGroupProps = React.ComponentProps<typeof ComboboxPrimitive.Group>;
-type ComboboxInputProps = Omit<
-  React.ComponentProps<typeof ComboboxPrimitive.Input>,
-  'size'
-> &
+type ComboboxInputProps = Omit<React.ComponentProps<typeof ComboboxPrimitive.Input>, 'size'> &
   Pick<InputProps, 'size'> & {
     showClear?: boolean;
     showTrigger?: boolean;
@@ -74,15 +65,9 @@ type ComboboxProps<
    */
   onCreate?: (inputValue: string) => undefined | Value;
 };
-type ComboboxSeparatorProps = React.ComponentProps<
-  typeof ComboboxPrimitive.Separator
->;
-type ComboboxStatusProps = React.ComponentProps<
-  typeof ComboboxPrimitive.Status
->;
-type ComboboxTriggerProps = React.ComponentProps<
-  typeof ComboboxPrimitive.Trigger
->;
+type ComboboxSeparatorProps = React.ComponentProps<typeof ComboboxPrimitive.Separator>;
+type ComboboxStatusProps = React.ComponentProps<typeof ComboboxPrimitive.Status>;
+type ComboboxTriggerProps = React.ComponentProps<typeof ComboboxPrimitive.Trigger>;
 type ComboboxValueProps = React.ComponentProps<typeof ComboboxPrimitive.Value>;
 
 const CREATE_ITEM = Symbol('pickle-ui.combobox.create');
@@ -90,9 +75,7 @@ const CREATE_ITEM = Symbol('pickle-ui.combobox.create');
 const EMPTY_VALUE: never[] = [];
 
 const ComboboxCreateLabelContext =
-  React.createContext<(inputValue: string) => React.ReactNode>(
-    defaultCreateLabel,
-  );
+  React.createContext<(inputValue: string) => React.ReactNode>(defaultCreateLabel);
 
 const comboboxItemClassName =
   "data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
@@ -209,10 +192,7 @@ function ComboboxContent({
   );
 }
 
-function ComboboxCreatableRoot<
-  Value,
-  Multiple extends boolean | undefined = false,
->({
+function ComboboxCreatableRoot<Value, Multiple extends boolean | undefined = false>({
   createLabel = defaultCreateLabel,
   defaultValue,
   filter,
@@ -234,8 +214,7 @@ function ComboboxCreatableRoot<
   const [uncontrolledInputValue, setUncontrolledInputValue] = React.useState(
     String(props.defaultInputValue ?? ''),
   );
-  const [uncontrolledValue, setUncontrolledValue] =
-    React.useState(defaultValue);
+  const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue);
   const query = String(inputValueProp ?? uncontrolledInputValue).trim();
   const value =
     valueProp !== undefined
@@ -245,11 +224,7 @@ function ComboboxCreatableRoot<
   const itemsWithCreate = React.useMemo(() => {
     // shortcut: a createItems() collection is opaque, so it gets no create
     // item; support it if consumers pass one to a creatable Combobox.
-    if (
-      !Array.isArray(items) ||
-      !query ||
-      hasItemLabel(items, query, itemToStringLabel)
-    ) {
+    if (!Array.isArray(items) || !query || hasItemLabel(items, query, itemToStringLabel)) {
       return items;
     }
 
@@ -282,10 +257,7 @@ function ComboboxCreatableRoot<
     return created === undefined ? [] : [created];
   };
 
-  const handleValueChange: RootProps['onValueChange'] = (
-    nextValue,
-    eventDetails,
-  ) => {
+  const handleValueChange: RootProps['onValueChange'] = (nextValue, eventDetails) => {
     let resolvedValue: unknown = nextValue;
 
     if (Array.isArray(nextValue)) {
@@ -300,11 +272,9 @@ function ComboboxCreatableRoot<
       resolvedValue = created;
     }
 
-    const typedValue = resolvedValue as Parameters<
-      NonNullable<RootProps['onValueChange']>
-    >[0];
+    const typedValue = resolvedValue as Parameters<NonNullable<RootProps['onValueChange']>>[0];
 
-    setUncontrolledValue(typedValue as RootProps['defaultValue']);
+    setUncontrolledValue(typedValue);
     onValueChange?.(typedValue, eventDetails);
   };
 
@@ -314,8 +284,7 @@ function ComboboxCreatableRoot<
         {...props}
         filter={
           filter &&
-          ((item, filterQuery, toLabel) =>
-            isCreateItem(item) || filter(item, filterQuery, toLabel))
+          ((item, filterQuery, toLabel) => isCreateItem(item) || filter(item, filterQuery, toLabel))
         }
         inputValue={inputValueProp}
         isItemEqualToValue={
@@ -328,13 +297,11 @@ function ComboboxCreatableRoot<
         items={itemsWithCreate}
         itemToStringLabel={
           itemToStringLabel &&
-          ((item) =>
-            isCreateItem(item) ? item.label : itemToStringLabel(item))
+          ((item) => (isCreateItem(item) ? item.label : itemToStringLabel(item)))
         }
         itemToStringValue={
           itemToStringValue &&
-          ((item) =>
-            isCreateItem(item) ? item.value : itemToStringValue(item))
+          ((item) => (isCreateItem(item) ? item.value : itemToStringValue(item)))
         }
         onInputValueChange={(nextInputValue, eventDetails) => {
           setUncontrolledInputValue(nextInputValue);
@@ -417,9 +384,7 @@ function ComboboxInput({
           <Input
             className={cn(
               showClear && showTrigger && '*:data-[slot=input]:pe-14',
-              hasActions &&
-                !(showClear && showTrigger) &&
-                '*:data-[slot=input]:pe-8',
+              hasActions && !(showClear && showTrigger) && '*:data-[slot=input]:pe-8',
             )}
             nativeInput
             size={size}
@@ -440,12 +405,7 @@ function ComboboxInput({
   );
 }
 
-function ComboboxItem({
-  children,
-  className,
-  classNames,
-  ...props
-}: ComboboxItemProps) {
+function ComboboxItem({ children, className, classNames, ...props }: ComboboxItemProps) {
   return (
     <ComboboxPrimitive.Item
       className={cn(comboboxItemClassName, className)}
@@ -485,10 +445,7 @@ function ComboboxList({ children, className, ...props }: ComboboxListProps) {
                 {index > 0 ? <ComboboxSeparator /> : null}
                 <ComboboxPrimitive.Collection>
                   {(createItem: ComboboxCreateItem) => (
-                    <ComboboxCreateOption
-                      item={createItem}
-                      key={createItem.value}
-                    />
+                    <ComboboxCreateOption item={createItem} key={createItem.value} />
                   )}
                 </ComboboxPrimitive.Collection>
               </ComboboxPrimitive.Group>
@@ -511,22 +468,13 @@ function ComboboxRoot<Value, Multiple extends boolean | undefined = false>({
     return <ComboboxPrimitive.Root {...props} />;
   }
 
-  return (
-    <ComboboxCreatableRoot
-      createLabel={createLabel}
-      onCreate={onCreate}
-      {...props}
-    />
-  );
+  return <ComboboxCreatableRoot createLabel={createLabel} onCreate={onCreate} {...props} />;
 }
 
 function ComboboxSeparator({ className, ...props }: ComboboxSeparatorProps) {
   return (
     <ComboboxPrimitive.Separator
-      className={cn(
-        'bg-border/50 pointer-events-none -mx-1 my-1 h-px',
-        className,
-      )}
+      className={cn('bg-border/50 pointer-events-none -mx-1 my-1 h-px', className)}
       data-slot="combobox-separator"
       {...props}
     />
@@ -536,21 +484,14 @@ function ComboboxSeparator({ className, ...props }: ComboboxSeparatorProps) {
 function ComboboxStatus({ className, ...props }: ComboboxStatusProps) {
   return (
     <ComboboxPrimitive.Status
-      className={cn(
-        'text-muted-foreground px-3 py-2 text-sm empty:hidden',
-        className,
-      )}
+      className={cn('text-muted-foreground px-3 py-2 text-sm empty:hidden', className)}
       data-slot="combobox-status"
       {...props}
     />
   );
 }
 
-function ComboboxTrigger({
-  children,
-  className,
-  ...props
-}: ComboboxTriggerProps) {
+function ComboboxTrigger({ children, className, ...props }: ComboboxTriggerProps) {
   return (
     <ComboboxPrimitive.Trigger
       aria-label="Open popup"
@@ -573,16 +514,14 @@ function defaultCreateLabel(inputValue: string) {
 
 // Mirrors Base UI's label resolution so the create option only appears when
 // the typed text matches no existing item.
-function getItemLabel(
-  item: unknown,
-  itemToStringLabel?: (item: never) => string,
-): string {
+function getItemLabel(item: unknown, itemToStringLabel?: (item: never) => string): string {
   if (itemToStringLabel && item != null) {
     return itemToStringLabel(item as never) ?? '';
   }
 
   if (item && typeof item === 'object') {
     if ('label' in item && item.label != null) {
+      // eslint-disable-next-line typescript/no-base-to-string -- an item's label is a string or a number
       return String(item.label);
     }
 
@@ -591,6 +530,7 @@ function getItemLabel(
     }
   }
 
+  // eslint-disable-next-line typescript/no-base-to-string -- a primitive item, or an object without label or value
   return item == null ? '' : String(item);
 }
 
@@ -600,14 +540,10 @@ function hasItemLabel(
   itemToStringLabel?: (item: never) => string,
 ) {
   const normalizedQuery = query.toLocaleLowerCase();
-  const flatItems = isGroupedItems(items)
-    ? items.flatMap((group) => group.items)
-    : items;
+  const flatItems = isGroupedItems(items) ? items.flatMap((group) => group.items) : items;
 
   return flatItems.some(
-    (item) =>
-      getItemLabel(item, itemToStringLabel).trim().toLocaleLowerCase() ===
-      normalizedQuery,
+    (item) => getItemLabel(item, itemToStringLabel).trim().toLocaleLowerCase() === normalizedQuery,
   );
 }
 

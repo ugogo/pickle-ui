@@ -25,18 +25,13 @@ const groupVariants = cva(
   },
 );
 
-type GroupProps = React.ComponentProps<'div'> &
-  VariantProps<typeof groupVariants>;
+type GroupProps = React.ComponentProps<'div'> & VariantProps<typeof groupVariants>;
 
 type GroupSeparatorProps = SeparatorProps;
 
 type GroupTextProps = useRender.ComponentProps<'div'>;
 
-function GroupRoot({
-  className,
-  orientation = 'horizontal',
-  ...props
-}: GroupProps) {
+function GroupRoot({ className, orientation = 'horizontal', ...props }: GroupProps) {
   return (
     <div
       className={cn(groupVariants({ orientation }), className)}
@@ -49,11 +44,7 @@ function GroupRoot({
   );
 }
 
-function GroupSeparator({
-  className,
-  orientation = 'vertical',
-  ...props
-}: GroupSeparatorProps) {
+function GroupSeparator({ className, orientation = 'vertical', ...props }: GroupSeparatorProps) {
   return (
     <Separator
       className={cn(

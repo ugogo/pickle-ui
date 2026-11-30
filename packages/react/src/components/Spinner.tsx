@@ -9,11 +9,7 @@ type SpinnerProps = React.ComponentProps<typeof IconLoader2>;
  * Announced as a loading status by default. Pass `aria-hidden` when visible
  * text already says what is loading, and it becomes purely decorative.
  */
-function Spinner({
-  'aria-hidden': ariaHidden,
-  className,
-  ...props
-}: SpinnerProps) {
+function Spinner({ 'aria-hidden': ariaHidden, className, ...props }: SpinnerProps) {
   const decorative = ariaHidden === true || ariaHidden === 'true';
 
   return (

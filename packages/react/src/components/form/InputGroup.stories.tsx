@@ -59,12 +59,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
         <InputGroup.Addon>
           <IconSearch aria-hidden size={16} />
         </InputGroup.Addon>
-        <InputGroup.Input
-          aria-label="Search"
-          placeholder="Search…"
-          type="search"
-          {...inputProps}
-        />
+        <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" {...inputProps} />
       </InputGroup>
     );
   }
@@ -82,11 +77,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     return (
       <InputGroup className="w-full max-w-64">
         <InputGroup.Addon>$</InputGroup.Addon>
-        <InputGroup.Input
-          aria-label="Amount in USD"
-          defaultValue="1200"
-          {...inputProps}
-        />
+        <InputGroup.Input aria-label="Amount in USD" defaultValue="1200" {...inputProps} />
       </InputGroup>
     );
   }
@@ -107,13 +98,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   return null;
 }
 
-function PasswordInputGroupCell({
-  disabled,
-  invalid,
-}: {
-  disabled?: boolean;
-  invalid?: boolean;
-}) {
+function PasswordInputGroupCell({ disabled, invalid }: { disabled?: boolean; invalid?: boolean }) {
   const [showPassword, setShowPassword] = React.useState(false);
 
   return (
@@ -134,11 +119,7 @@ function PasswordInputGroupCell({
           type="button"
           variant="ghost"
         >
-          {showPassword ? (
-            <IconEyeOff aria-hidden size={16} />
-          ) : (
-            <IconEye aria-hidden size={16} />
-          )}
+          {showPassword ? <IconEyeOff aria-hidden size={16} /> : <IconEye aria-hidden size={16} />}
         </Button>
       </InputGroup.Addon>
     </InputGroup>

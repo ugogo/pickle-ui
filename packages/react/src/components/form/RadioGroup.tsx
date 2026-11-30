@@ -39,11 +39,7 @@ function RadioGroupItem({
   }
 
   return (
-    <RadioGroupItemLabel
-      className={classNames?.label}
-      disabled={disabled}
-      id={generatedLabelId}
-    >
+    <RadioGroupItemLabel className={classNames?.label} disabled={disabled} id={generatedLabelId}>
       <RadioGroupItemControl
         aria-labelledby={generatedLabelId}
         className={className}

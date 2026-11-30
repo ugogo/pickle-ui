@@ -66,11 +66,7 @@ function RadioGroupItem({
       accessibilityState={{ ...accessibilityState, checked, disabled }}
       aria-checked={checked}
       aria-disabled={disabled}
-      className={
-        label
-          ? cn('flex-row items-center gap-2', classNames?.field)
-          : 'self-start'
-      }
+      className={label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start'}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : controlHitSlop[size]}
       onPress={() => group.onSelect(value)}
@@ -89,11 +85,7 @@ function RadioGroupItem({
       >
         {checked ? (
           <View
-            className={cn(
-              'bg-primary rounded-full',
-              indicatorClasses[size],
-              classNames?.indicator,
-            )}
+            className={cn('bg-primary rounded-full', indicatorClasses[size], classNames?.indicator)}
           />
         ) : null}
       </View>

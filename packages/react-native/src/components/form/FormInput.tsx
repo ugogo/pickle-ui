@@ -13,10 +13,9 @@ import {
 import { Input, type InputProps } from './Input';
 import { InputGroup } from './InputGroup';
 
-export type FormInputProps = Omit<
-  InputProps,
-  'defaultValue' | 'invalid' | 'value'
-> & { name?: string };
+export type FormInputProps = Omit<InputProps, 'defaultValue' | 'invalid' | 'value'> & {
+  name?: string;
+};
 
 type TextInputInstance = React.ComponentRef<typeof TextInput>;
 

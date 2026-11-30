@@ -17,9 +17,7 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 function Item({ children }: { children: string }) {
-  return (
-    <Text className="bg-muted rounded-md border px-4 py-3">{children}</Text>
-  );
+  return <Text className="bg-muted rounded-md border px-4 py-3">{children}</Text>;
 }
 
 export const All: StoryDefinition = {
@@ -67,11 +65,7 @@ export const All: StoryDefinition = {
         <YStack
           gap={3}
           separator={({ orientation }) => (
-            <Separator
-              aria-hidden
-              className="bg-primary"
-              orientation={orientation}
-            />
+            <Separator aria-hidden className="bg-primary" orientation={orientation} />
           )}
         >
           <Item>Groceries</Item>

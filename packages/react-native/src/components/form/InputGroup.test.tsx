@@ -23,9 +23,7 @@ describe('InputGroup', () => {
         typeof child === 'string'
           ? child
           : (child.props.accessibilityLabel ??
-            child.children
-              .map((c) => (typeof c === 'string' ? c : c.props.children))
-              .join('')),
+            child.children.map((c) => (typeof c === 'string' ? c : c.props.children)).join('')),
       );
     expect(texts).toEqual(['https://', 'Subdomain', '.dev']);
   });

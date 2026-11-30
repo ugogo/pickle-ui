@@ -17,13 +17,11 @@ const badgeVariants = cva(
         sm: 'h-4 min-w-4 rounded-[.25rem] px-[calc(--spacing(1)-1px)] text-[.625rem]',
       },
       variant: {
-        default:
-          'bg-primary text-primary-foreground [button&,a&]:hover:bg-primary/90',
+        default: 'bg-primary text-primary-foreground [button&,a&]:hover:bg-primary/90',
         destructive:
           'bg-destructive text-destructive-foreground [button&,a&]:hover:bg-destructive/90',
         error: 'bg-destructive-subtle text-destructive-subtle-foreground',
-        expired:
-          'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
+        expired: 'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
         failed: 'bg-destructive-subtle text-destructive-subtle-foreground',
         info: 'bg-info-subtle text-info-subtle-foreground',
         inProgress: 'bg-info-subtle text-info-subtle-foreground',
@@ -31,8 +29,7 @@ const badgeVariants = cva(
         outline:
           'border-input bg-background text-foreground dark:bg-input/32 [button&,a&]:hover:bg-accent/50 dark:[button&,a&]:hover:bg-input/48',
         pending: 'bg-warning-subtle text-warning-subtle-foreground',
-        secondary:
-          'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
+        secondary: 'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
         submitted: 'bg-info-subtle text-info-subtle-foreground',
         success: 'bg-success-subtle text-success-subtle-foreground',
         warning: 'bg-warning-subtle text-warning-subtle-foreground',
@@ -41,15 +38,9 @@ const badgeVariants = cva(
   },
 );
 
-interface BadgeProps
-  extends React.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
+interface BadgeProps extends React.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
 
-function Badge({
-  className,
-  size = 'md',
-  variant = 'default',
-  ...props
-}: BadgeProps) {
+function Badge({ className, size = 'md', variant = 'default', ...props }: BadgeProps) {
   return (
     <span
       className={cn(badgeVariants({ size, variant }), className)}

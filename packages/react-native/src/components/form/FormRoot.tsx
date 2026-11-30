@@ -9,11 +9,12 @@ import { View } from 'react-native';
 import { cn } from '../../lib/cn';
 import { FormSubmitContext } from './Form.context';
 
-export type FormProps<FormValues extends FieldValues = FieldValues> =
-  React.ComponentProps<typeof View> & {
-    form: UseFormReturn<FormValues>;
-    onSubmit?: SubmitHandler<FormValues>;
-  };
+export type FormProps<FormValues extends FieldValues = FieldValues> = React.ComponentProps<
+  typeof View
+> & {
+  form: UseFormReturn<FormValues>;
+  onSubmit?: SubmitHandler<FormValues>;
+};
 
 /**
  * React Native has no `<form>`, so the root shares a submit action:

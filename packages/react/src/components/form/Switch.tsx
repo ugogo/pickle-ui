@@ -17,11 +17,7 @@ type SwitchProps = Omit<SwitchControlProps, 'classNames'> & {
   label: SwitchLabelContent;
 };
 
-function SwitchControl({
-  className,
-  classNames,
-  ...props
-}: SwitchControlProps) {
+function SwitchControl({ className, classNames, ...props }: SwitchControlProps) {
   return (
     <SwitchPrimitive.Root
       className={cn(
@@ -61,10 +57,7 @@ function SwitchRoot({ classNames, id, label, ...props }: SwitchProps) {
   const switchId = id ?? generatedId;
 
   return (
-    <div
-      className={cn('flex items-center gap-2', classNames?.field)}
-      data-slot="switch-field"
-    >
+    <div className={cn('flex items-center gap-2', classNames?.field)} data-slot="switch-field">
       <SwitchControl classNames={classNames} id={switchId} {...props} />
       <SwitchLabel className={classNames?.label} htmlFor={switchId}>
         {label}

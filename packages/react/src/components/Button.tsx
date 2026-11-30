@@ -52,9 +52,7 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends
-    useRender.ComponentProps<'button'>,
-    VariantProps<typeof buttonVariants> {
+  extends useRender.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
   classNames?: SlotClassNames<'loadingIndicator'>;
   loading?: boolean;
 }
@@ -89,10 +87,7 @@ function Button({
         {loading ? (
           <Spinner
             aria-hidden
-            className={cn(
-              'pointer-events-none absolute',
-              classNames?.loadingIndicator,
-            )}
+            className={cn('pointer-events-none absolute', classNames?.loadingIndicator)}
             data-slot="button-loading-indicator"
           />
         ) : null}

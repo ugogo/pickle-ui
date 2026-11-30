@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "sortTailwindcss": true,
+  "ignorePatterns": [
+    ".claude",
+    ".agents",
+    "CHANGELOG.md",
+    "dist",
+    "storybook-static",
+    "node_modules",
+    "pnpm-lock.yaml",
+    "examples/mobile/src/uniwind-types.d.ts",
+    "packages/react-native/src/uniwind-types.d.ts"
+  ]
+}

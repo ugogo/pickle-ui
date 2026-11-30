@@ -49,15 +49,12 @@ const AVATAR_COLUMNS = people.map((person) => ({
 }));
 
 function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const person =
-    people.find((candidate) => candidate.name === column.key) ?? people[0];
+  const person = people.find((candidate) => candidate.name === column.key) ?? people[0];
   const src = row.key === 'broken' ? '/missing-avatar.png' : person.src;
 
   return (
     <Avatar>
-      {row.key === 'fallback' || !src ? null : (
-        <Avatar.Image alt={person.name} src={src} />
-      )}
+      {row.key === 'fallback' || !src ? null : <Avatar.Image alt={person.name} src={src} />}
       <Avatar.Fallback>{person.fallback}</Avatar.Fallback>
     </Avatar>
   );
@@ -79,9 +76,7 @@ export const All: StoryDefinition = {
         <Avatar.Group>
           {people.map((person) => (
             <Avatar key={person.name}>
-              {person.src ? (
-                <Avatar.Image alt={person.name} src={person.src} />
-              ) : null}
+              {person.src ? <Avatar.Image alt={person.name} src={person.src} /> : null}
               <Avatar.Fallback>{person.fallback}</Avatar.Fallback>
             </Avatar>
           ))}

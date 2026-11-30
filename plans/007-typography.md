@@ -105,16 +105,7 @@ Orthogonal modifiers (all optional):
 Implement plainly — no Base UI `useRender`:
 
 ```tsx
-function Text({
-  align,
-  as,
-  className,
-  tone,
-  variant = 'body',
-  weight,
-  ref,
-  ...props
-}: TextProps) {
+function Text({ align, as, className, tone, variant = 'body', weight, ref, ...props }: TextProps) {
   const Component = as ?? variantElement[variant]; // variantElement: Record<variant, React.ElementType>
   return (
     <Component

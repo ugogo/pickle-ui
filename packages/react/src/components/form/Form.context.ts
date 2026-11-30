@@ -1,9 +1,5 @@
 import * as React from 'react';
-import {
-  useFormContext,
-  type UseFormReturn,
-  useFormState,
-} from 'react-hook-form';
+import { useFormContext, type UseFormReturn, useFormState } from 'react-hook-form';
 
 type FormControlProps = {
   id?: string;
@@ -19,9 +15,7 @@ type WithoutAriaInvalid<Props> = Omit<Props, 'aria-invalid'> & {
   'aria-invalid'?: never;
 };
 
-const FormFieldContext = React.createContext<FormFieldContextValue | null>(
-  null,
-);
+const FormFieldContext = React.createContext<FormFieldContextValue | null>(null);
 const FormInputGroupContext = React.createContext(false);
 
 function getErrorMessage(error: unknown): React.ReactNode {
@@ -31,11 +25,7 @@ function getErrorMessage(error: unknown): React.ReactNode {
 
   const message = (error as { message?: unknown }).message;
 
-  if (
-    React.isValidElement(message) ||
-    typeof message === 'string' ||
-    typeof message === 'number'
-  ) {
+  if (React.isValidElement(message) || typeof message === 'string' || typeof message === 'number') {
     return message;
   }
 
@@ -76,9 +66,7 @@ function useFormMethods() {
   const methods = useFormContext() as null | UseFormReturn;
 
   if (!methods) {
-    throw new Error(
-      'Form components must be rendered inside <Form form={form}>.',
-    );
+    throw new Error('Form components must be rendered inside <Form form={form}>.');
   }
 
   return methods;
@@ -88,9 +76,7 @@ function useRequiredFieldName(name: string | undefined, componentName: string) {
   const fieldName = useFieldName(name);
 
   if (!fieldName) {
-    throw new Error(
-      `${componentName} requires a name prop or a parent <Form.Field name="...">.`,
-    );
+    throw new Error(`${componentName} requires a name prop or a parent <Form.Field name="...">.`);
   }
 
   return fieldName;

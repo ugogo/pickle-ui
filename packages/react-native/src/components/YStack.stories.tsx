@@ -48,11 +48,7 @@ export const All: StoryDefinition = {
         <YStack
           gap={3}
           separator={({ orientation }) => (
-            <Separator
-              aria-hidden
-              className="bg-primary"
-              orientation={orientation}
-            />
+            <Separator aria-hidden className="bg-primary" orientation={orientation} />
           )}
         >
           <Item>Groceries</Item>

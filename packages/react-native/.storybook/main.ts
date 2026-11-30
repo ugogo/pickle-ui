@@ -31,10 +31,7 @@ const config: StorybookConfig = {
       ...viteConfig.optimizeDeps,
       rolldownOptions: {
         ...viteConfig.optimizeDeps?.rolldownOptions,
-        plugins: [
-          viteConfig.optimizeDeps?.rolldownOptions?.plugins,
-          stubSvgSoundModule,
-        ],
+        plugins: [viteConfig.optimizeDeps?.rolldownOptions?.plugins, stubSvgSoundModule],
       },
     },
     plugins: [

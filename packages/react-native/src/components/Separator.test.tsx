@@ -8,10 +8,7 @@ describe('Separator', () => {
 
     const separator = screen.getByTestId('separator');
     expect(separator).toHaveProp('role', 'separator');
-    expect(separator).toHaveProp(
-      'className',
-      expect.stringContaining('h-px w-full'),
-    );
+    expect(separator).toHaveProp('className', expect.stringContaining('h-px w-full'));
   });
 
   it('renders a vertical separator', async () => {

@@ -14,15 +14,11 @@ import {
   ColorPickerTrigger,
 } from './ColorPickerPrimitive';
 
-type ColorPickerAlphaSliderProps = ComponentProps<
-  typeof ColorPickerAlphaSlider
->;
+type ColorPickerAlphaSliderProps = ComponentProps<typeof ColorPickerAlphaSlider>;
 type ColorPickerAreaProps = ComponentProps<typeof ColorPickerArea>;
 type ColorPickerContentProps = ComponentProps<typeof ColorPickerContent>;
 type ColorPickerEyeDropperProps = ComponentProps<typeof ColorPickerEyeDropper>;
-type ColorPickerFormatSelectProps = ComponentProps<
-  typeof ColorPickerFormatSelect
->;
+type ColorPickerFormatSelectProps = ComponentProps<typeof ColorPickerFormatSelect>;
 type ColorPickerHueSliderProps = ComponentProps<typeof ColorPickerHueSlider>;
 type ColorPickerInputProps = ComponentProps<typeof ColorPickerInput>;
 type ColorPickerSwatchProps = ComponentProps<typeof ColorPickerSwatch>;

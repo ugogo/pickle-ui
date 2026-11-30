@@ -1,12 +1,4 @@
-import {
-  Button,
-  Card,
-  Input,
-  Text,
-  useColorToken,
-  XStack,
-  YStack,
-} from '@pickle-ui/react-native';
+import { Button, Card, Input, Text, useColorToken, XStack, YStack } from '@pickle-ui/react-native';
 import { useState } from 'react';
 import { Switch } from 'react-native';
 

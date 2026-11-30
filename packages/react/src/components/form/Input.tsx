@@ -12,10 +12,7 @@ const inputControlHeights = {
   sm: 'h-7',
 } as const;
 
-type InputProps = Omit<
-  InputPrimitive.Props & React.RefAttributes<HTMLInputElement>,
-  'size'
-> & {
+type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputElement>, 'size'> & {
   /** Class overrides for the inner `input`; `className` styles the control wrapper. */
   classNames?: SlotClassNames<'input'>;
   nativeInput?: boolean;

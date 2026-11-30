@@ -44,9 +44,7 @@ export function ProjectList({ onShip, projects }: ProjectListProps) {
                 {project.owner}
               </Text>
             </View>
-            <Badge variant={project.status}>
-              {STATUS_LABELS[project.status]}
-            </Badge>
+            <Badge variant={project.status}>{STATUS_LABELS[project.status]}</Badge>
           </Pressable>
         ))}
       </Card.Content>
@@ -58,16 +56,12 @@ export function ProjectList({ onShip, projects }: ProjectListProps) {
             <>
               <Drawer.Header>
                 <Drawer.Title>{selected.name}</Drawer.Title>
-                <Drawer.Description>
-                  Owned by {selected.owner}
-                </Drawer.Description>
+                <Drawer.Description>Owned by {selected.owner}</Drawer.Description>
               </Drawer.Header>
               <Drawer.Panel>
                 <XStack align="center" justify="between">
                   <Text tone="muted">Status</Text>
-                  <Badge variant={selected.status}>
-                    {STATUS_LABELS[selected.status]}
-                  </Badge>
+                  <Badge variant={selected.status}>{STATUS_LABELS[selected.status]}</Badge>
                 </XStack>
               </Drawer.Panel>
               <Drawer.Footer>

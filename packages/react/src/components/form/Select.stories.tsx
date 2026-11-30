@@ -59,19 +59,11 @@ function SelectMatrixCell({ column }: ComponentMatrixCellProps) {
   return <ThemeSelect {...STATE_PROPS[column.key]} />;
 }
 
-function ThemeSelect({
-  disabled,
-  invalid,
-  triggerClassName,
-  value,
-}: ThemeSelectStateProps) {
+function ThemeSelect({ disabled, invalid, triggerClassName, value }: ThemeSelectStateProps) {
   return (
     <Select defaultValue={value} disabled={disabled}>
       <Select.Label className="sr-only">Theme</Select.Label>
-      <Select.Trigger
-        aria-invalid={invalid || undefined}
-        className={cn('w-44', triggerClassName)}
-      >
+      <Select.Trigger aria-invalid={invalid || undefined} className={cn('w-44', triggerClassName)}>
         <Select.Value placeholder="Theme" />
       </Select.Trigger>
       <Select.Content>

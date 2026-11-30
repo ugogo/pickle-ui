@@ -47,14 +47,10 @@ export function ProjectTable({ onRemove, projects }: ProjectTableProps) {
             <Table.Body>
               {projects.map((project) => (
                 <Table.Row key={project.id}>
-                  <Table.Cell className="font-medium">
-                    {project.name}
-                  </Table.Cell>
+                  <Table.Cell className="font-medium">{project.name}</Table.Cell>
                   <Table.Cell>{project.owner}</Table.Cell>
                   <Table.Cell>
-                    <Badge variant={project.status}>
-                      {STATUS_LABELS[project.status]}
-                    </Badge>
+                    <Badge variant={project.status}>{STATUS_LABELS[project.status]}</Badge>
                   </Table.Cell>
                   <Table.Cell>
                     <Button
@@ -93,9 +89,7 @@ export function ProjectTable({ onRemove, projects }: ProjectTableProps) {
             </AlertDialog.Description>
           </AlertDialog.Header>
           <AlertDialog.Footer>
-            <AlertDialog.Close render={<Button variant="outline" />}>
-              Cancel
-            </AlertDialog.Close>
+            <AlertDialog.Close render={<Button variant="outline" />}>Cancel</AlertDialog.Close>
             <AlertDialog.Close
               onClick={() => {
                 if (!target) return;

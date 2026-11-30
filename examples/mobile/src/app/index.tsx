@@ -15,16 +15,11 @@ export default function Projects() {
   const [brand, setBrand] = useState<Brand | null>(null);
 
   const addProject = (project: Omit<Project, 'id'>) =>
-    setProjects((current) => [
-      ...current,
-      { ...project, id: String(Date.now()) },
-    ]);
+    setProjects((current) => [...current, { ...project, id: String(Date.now()) }]);
 
   const shipProject = (id: string) =>
     setProjects((current) =>
-      current.map((project) =>
-        project.id === id ? { ...project, status: 'success' } : project,
-      ),
+      current.map((project) => (project.id === id ? { ...project, status: 'success' } : project)),
     );
 
   return (
@@ -35,9 +30,7 @@ export default function Projects() {
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
     >
-      <Text tone="muted">
-        Pickle UI tokens on React Native, through Uniwind.
-      </Text>
+      <Text tone="muted">Pickle UI tokens on React Native, through Uniwind.</Text>
 
       <ThemeControls brand={brand} onBrandChange={setBrand} />
 

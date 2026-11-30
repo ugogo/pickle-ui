@@ -145,8 +145,7 @@ the media query onto the root element:
 
 ```ts
 const media = window.matchMedia('(prefers-color-scheme: dark)');
-const sync = () =>
-  document.documentElement.classList.toggle('dark', media.matches);
+const sync = () => document.documentElement.classList.toggle('dark', media.matches);
 sync();
 media.addEventListener('change', sync);
 ```
@@ -398,12 +397,7 @@ import { cn } from '@pickle-ui/react/cn';
   Docs
 </a>;
 
-<button
-  className={cn(
-    buttonVariants({ variant: 'ghost' }),
-    'text-info-subtle-foreground',
-  )}
->
+<button className={cn(buttonVariants({ variant: 'ghost' }), 'text-info-subtle-foreground')}>
   Info
 </button>;
 ```

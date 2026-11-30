@@ -18,10 +18,7 @@ describe('Tooltip', () => {
       'data-slot',
       'tooltip-trigger',
     );
-    expect(screen.getByText('Save changes')).toHaveAttribute(
-      'data-slot',
-      'tooltip-content',
-    );
+    expect(screen.getByText('Save changes')).toHaveAttribute('data-slot', 'tooltip-content');
   });
 
   it('does not render the content while closed', () => {
@@ -43,9 +40,6 @@ describe('Tooltip', () => {
       </Tooltip>,
     );
 
-    expect(screen.getByText('Save changes')).toHaveAttribute(
-      'data-side',
-      'bottom',
-    );
+    expect(screen.getByText('Save changes')).toHaveAttribute('data-side', 'bottom');
   });
 });

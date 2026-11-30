@@ -22,26 +22,18 @@ describe('Checkbox', () => {
 
   it('is named by its label, which toggles it', async () => {
     const onCheckedChange = jest.fn();
-    await render(
-      <Checkbox label="Accept terms" onCheckedChange={onCheckedChange} />,
-    );
+    await render(<Checkbox label="Accept terms" onCheckedChange={onCheckedChange} />);
 
     await fireEvent.press(screen.getByText('Accept terms'));
 
-    expect(
-      screen.getByRole('checkbox', { name: 'Accept terms' }),
-    ).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Accept terms' })).toBeChecked();
     expect(onCheckedChange).toHaveBeenCalledWith(true);
   });
 
   it('follows the checked prop when controlled', async () => {
     const onCheckedChange = jest.fn();
     await render(
-      <Checkbox
-        accessibilityLabel="Accept"
-        checked={false}
-        onCheckedChange={onCheckedChange}
-      />,
+      <Checkbox accessibilityLabel="Accept" checked={false} onCheckedChange={onCheckedChange} />,
     );
 
     await fireEvent.press(screen.getByRole('checkbox'));
@@ -53,9 +45,7 @@ describe('Checkbox', () => {
   it('reports the mixed state when indeterminate', async () => {
     await render(<Checkbox accessibilityLabel="Partial" indeterminate />);
 
-    expect(
-      screen.getByRole('checkbox', { name: 'Partial' }),
-    ).toBePartiallyChecked();
+    expect(screen.getByRole('checkbox', { name: 'Partial' })).toBePartiallyChecked();
   });
 
   it('is disabled and ignores presses', async () => {
@@ -76,13 +66,10 @@ describe('Checkbox', () => {
       </>,
     );
 
-    expect(screen.getByRole('checkbox', { name: 'Box' })).toHaveProp(
-      'hitSlop',
-      13,
-    );
-    expect(screen.getByRole('checkbox', { name: 'Row' })).toHaveProp(
-      'hitSlop',
-      { bottom: 15, top: 15 },
-    );
+    expect(screen.getByRole('checkbox', { name: 'Box' })).toHaveProp('hitSlop', 13);
+    expect(screen.getByRole('checkbox', { name: 'Row' })).toHaveProp('hitSlop', {
+      bottom: 15,
+      top: 15,
+    });
   });
 });

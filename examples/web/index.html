@@ -11,8 +11,7 @@
         const scheme = localStorage.getItem('pickle-example-scheme');
         const dark =
           scheme === 'dark' ||
-          (scheme !== 'light' &&
-            matchMedia('(prefers-color-scheme: dark)').matches);
+          (scheme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
       } catch {}
     </script>

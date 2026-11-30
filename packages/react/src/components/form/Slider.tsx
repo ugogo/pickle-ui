@@ -49,10 +49,7 @@ function SliderMarks({
   step = 1,
 }: SliderMarksProps) {
   const tickCount = Math.floor((max - min) / step) + 1;
-  const ticks = Array.from(
-    { length: tickCount },
-    (_, index) => min + index * step,
-  );
+  const ticks = Array.from({ length: tickCount }, (_, index) => min + index * step);
 
   return (
     <div
@@ -67,16 +64,8 @@ function SliderMarks({
         const showLabel = index % labelInterval === 0;
 
         return (
-          <span
-            className="flex w-0 flex-col items-center justify-center gap-2"
-            key={tick}
-          >
-            <span
-              className={cn(
-                'bg-muted-foreground/70 h-1 w-px',
-                !showLabel && 'h-0.5',
-              )}
-            />
+          <span className="flex w-0 flex-col items-center justify-center gap-2" key={tick}>
+            <span className={cn('bg-muted-foreground/70 h-1 w-px', !showLabel && 'h-0.5')} />
             <span className={cn(!showLabel && 'opacity-0')}>{tick}</span>
           </span>
         );
@@ -192,9 +181,4 @@ const Slider = Object.assign(SliderRoot, {
 });
 
 export { Slider, SliderPrimitive };
-export type {
-  SliderLabelProps,
-  SliderMarksProps,
-  SliderProps,
-  SliderValueProps,
-};
+export type { SliderLabelProps, SliderMarksProps, SliderProps, SliderValueProps };

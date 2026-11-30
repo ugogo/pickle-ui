@@ -1,10 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import {
-  IconLayoutDashboard,
-  IconSearch,
-  IconSettings,
-} from '@tabler/icons-react';
+import { IconLayoutDashboard, IconSearch, IconSettings } from '@tabler/icons-react';
 
 import { Story } from './_internal/Story';
 import { Sidebar } from './Sidebar';

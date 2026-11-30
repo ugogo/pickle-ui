@@ -34,11 +34,7 @@ describe('Group', () => {
 
   it('supports vertical orientation', () => {
     render(
-      <Group
-        aria-label="Zoom controls"
-        data-testid="group"
-        orientation="vertical"
-      >
+      <Group aria-label="Zoom controls" data-testid="group" orientation="vertical">
         <Button aria-label="Zoom in" size="icon" variant="outline">
           +
         </Button>
@@ -49,9 +45,6 @@ describe('Group', () => {
       </Group>,
     );
 
-    expect(screen.getByTestId('group')).toHaveAttribute(
-      'data-orientation',
-      'vertical',
-    );
+    expect(screen.getByTestId('group')).toHaveAttribute('data-orientation', 'vertical');
   });
 });

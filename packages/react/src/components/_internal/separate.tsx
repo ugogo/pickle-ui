@@ -26,13 +26,10 @@ export function separate(
   const render = separator === true ? renderSeparator : separator;
 
   // `toArray` drops empty children; `map` then keys each fragment by its child.
-  return React.Children.map(
-    React.Children.toArray(children),
-    (child, index) => (
-      <React.Fragment>
-        {index > 0 && render({ index: index - 1, orientation })}
-        {child}
-      </React.Fragment>
-    ),
-  );
+  return React.Children.map(React.Children.toArray(children), (child, index) => (
+    <React.Fragment>
+      {index > 0 && render({ index: index - 1, orientation })}
+      {child}
+    </React.Fragment>
+  ));
 }

@@ -31,13 +31,7 @@ import { Button } from '../Button';
 import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
 import { Input } from './Input';
 import { InputGroup, InputGroupInput } from './InputGroup';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from './Select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './Select';
 import { Slider } from './Slider';
 
 const ROOT_NAME = 'ColorPicker';
@@ -85,11 +79,7 @@ interface Store {
   notify: () => void;
   setFormat: (value: ColorFormat) => void;
   setOpen: (value: boolean) => void;
-  setValue: (
-    color: ColorValue,
-    hsv: HSVColorValue,
-    options?: { emit?: boolean },
-  ) => void;
+  setValue: (color: ColorValue, hsv: HSVColorValue, options?: { emit?: boolean }) => void;
   subscribe: (cb: () => void) => () => void;
 }
 
@@ -113,10 +103,7 @@ interface ColorPickerContextValue {
 function useStore<U>(selector: (state: StoreState) => U): U {
   const store = useStoreContext('useStore');
 
-  const getSnapshot = React.useCallback(
-    () => selector(store.getState()),
-    [store, selector],
-  );
+  const getSnapshot = React.useCallback(() => selector(store.getState()), [store, selector]);
 
   return React.useSyncExternalStore(store.subscribe, getSnapshot, getSnapshot);
 }
@@ -129,9 +116,7 @@ function useStoreContext(consumerName: string) {
   return context;
 }
 
-const ColorPickerContext = React.createContext<ColorPickerContextValue | null>(
-  null,
-);
+const ColorPickerContext = React.createContext<ColorPickerContextValue | null>(null);
 
 type ColorPickerContentProps = Omit<
   React.ComponentProps<typeof PopoverContent>,
@@ -146,16 +131,10 @@ interface ColorPickerFormatSelectProps
     Omit<React.ComponentProps<typeof Select>, 'onValueChange' | 'value'>,
     Pick<React.ComponentProps<typeof SelectTrigger>, 'className'> {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- a named alias of the Omit below
-interface ColorPickerImplProps extends Omit<
+type ColorPickerImplProps = Omit<
   ColorPickerProps,
-  | 'defaultFormat'
-  | 'defaultValue'
-  | 'format'
-  | 'onFormatChange'
-  | 'onOpenChange'
-  | 'onValueChange'
-> {}
+  'defaultFormat' | 'defaultValue' | 'format' | 'onFormatChange' | 'onOpenChange' | 'onValueChange'
+>;
 
 interface ColorPickerInputProps extends Omit<
   React.ComponentProps<typeof Input>,
@@ -168,10 +147,7 @@ interface ColorPickerInputProps extends Omit<
 interface ColorPickerProps
   extends
     Omit<DivProps, 'onValueChange'>,
-    Pick<
-      React.ComponentProps<typeof Popover>,
-      'defaultOpen' | 'modal' | 'open'
-    > {
+    Pick<React.ComponentProps<typeof Popover>, 'defaultOpen' | 'modal' | 'open'> {
   defaultFormat?: ColorFormat;
   defaultValue?: string;
   dir?: Direction;
@@ -277,11 +253,7 @@ function ColorPicker(props: ColorPickerProps) {
         stateRef.current.color = color;
         stateRef.current.hsv = hsv;
 
-        if (
-          options?.emit !== false &&
-          colorChanged &&
-          propsRef.current.onValueChange
-        ) {
+        if (options?.emit !== false && colorChanged && propsRef.current.onValueChange) {
           const colorString = colorToString(color, prevState.format);
           propsRef.current.onValueChange(colorString);
         }
@@ -385,10 +357,7 @@ function ColorPickerArea(props: DivProps) {
 
       const rect = areaRef.current.getBoundingClientRect();
       const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      const y = Math.max(
-        0,
-        Math.min(1, 1 - (clientY - rect.top) / rect.height),
-      );
+      const y = Math.max(0, Math.min(1, 1 - (clientY - rect.top) / rect.height));
 
       const newHsv: HSVColorValue = {
         a: hsv?.a ?? 1,
@@ -492,15 +461,7 @@ function ColorPickerArea(props: DivProps) {
 }
 
 function ColorPickerContent(props: ColorPickerContentProps) {
-  const {
-    align,
-    children,
-    className,
-    render,
-    side,
-    sideOffset,
-    ...popoverContentProps
-  } = props;
+  const { align, children, className, render, side, sideOffset, ...popoverContentProps } = props;
 
   const context = useColorPickerContext(CONTENT_NAME);
   const inlineContent = useRender({
@@ -605,10 +566,7 @@ function ColorPickerFormatSelect(props: ColorPickerFormatSelectProps) {
       onValueChange={(value) => onFormatChange(value as ColorFormat)}
       value={format}
     >
-      <SelectTrigger
-        className={cn(className)}
-        data-slot="color-picker-format-select-trigger"
-      >
+      <SelectTrigger className={cn(className)} data-slot="color-picker-format-select-trigger">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -684,18 +642,14 @@ function ColorPickerImpl(props: ColorPickerImplProps) {
   const contextDir = useDirection();
   const dir = dirProp ?? contextDir;
 
-  const [formTrigger, setFormTrigger] = React.useState<null | RootElement>(
-    null,
-  );
+  const [formTrigger, setFormTrigger] = React.useState<null | RootElement>(null);
   const composedRef = useComposedRefs(ref, (node) => setFormTrigger(node));
   const isFormControl = formTrigger ? !!formTrigger.closest('form') : true;
 
   useIsomorphicLayoutEffect(() => {
     if (valueProp !== undefined) {
       const currentState = store.getState();
-      const color =
-        parseColorString(valueProp) ??
-        hexToRgb(valueProp, currentState.color.a);
+      const color = parseColorString(valueProp) ?? hexToRgb(valueProp, currentState.color.a);
       const hsv = rgbToHsv(color, currentState.hsv.h);
       store.setValue(color, hsv, { emit: false });
     }
@@ -749,12 +703,7 @@ function ColorPickerImpl(props: ColorPickerImplProps) {
 
   return (
     <ColorPickerContext.Provider value={contextValue}>
-      <Popover
-        defaultOpen={defaultOpen}
-        modal={modal}
-        onOpenChange={store.setOpen}
-        open={open}
-      >
+      <Popover defaultOpen={defaultOpen} modal={modal} onOpenChange={store.setOpen} open={open}>
         {root}
         {isFormControl && (
           <VisuallyHiddenInput
@@ -789,47 +738,19 @@ function ColorPickerInput(props: ColorPickerInputProps) {
   );
 
   if (format === 'hex') {
-    return (
-      <HexInput
-        color={color}
-        context={context}
-        onColorChange={onColorChange}
-        {...props}
-      />
-    );
+    return <HexInput color={color} context={context} onColorChange={onColorChange} {...props} />;
   }
 
   if (format === 'rgb') {
-    return (
-      <RgbInput
-        color={color}
-        context={context}
-        onColorChange={onColorChange}
-        {...props}
-      />
-    );
+    return <RgbInput color={color} context={context} onColorChange={onColorChange} {...props} />;
   }
 
   if (format === 'hsl') {
-    return (
-      <HslInput
-        color={color}
-        context={context}
-        onColorChange={onColorChange}
-        {...props}
-      />
-    );
+    return <HslInput color={color} context={context} onColorChange={onColorChange} {...props} />;
   }
 
   if (format === 'hsb') {
-    return (
-      <HsbInput
-        context={context}
-        hsv={hsv}
-        onColorChange={onColorChange}
-        {...props}
-      />
-    );
+    return <HsbInput context={context} hsv={hsv} onColorChange={onColorChange} {...props} />;
   }
 }
 
@@ -862,9 +783,7 @@ function ColorPickerSwatch(props: DivProps) {
     };
   }, [color]);
 
-  const ariaLabel = !color
-    ? 'No color selected'
-    : `Current color: ${colorToString(color, format)}`;
+  const ariaLabel = !color ? 'No color selected' : `Current color: ${colorToString(color, format)}`;
 
   return useRender({
     defaultTagName: 'div',
@@ -905,14 +824,7 @@ function ColorPickerTrigger(props: ColorPickerTriggerProps) {
 }
 
 function HexInput(props: FormatInputProps) {
-  const {
-    className,
-    color,
-    context,
-    onColorChange,
-    withoutAlpha,
-    ...inputProps
-  } = props;
+  const { className, color, context, onColorChange, withoutAlpha, ...inputProps } = props;
 
   const hexValue = rgbToHex(color);
   const alphaValue = Math.round((color?.a ?? 1) * 100);
@@ -981,27 +893,19 @@ function HexInput(props: FormatInputProps) {
 }
 
 function HsbInput(props: HsbInputProps) {
-  const {
-    className,
-    context,
-    hsv,
-    onColorChange,
-    withoutAlpha,
-    ...inputProps
-  } = props;
+  const { className, context, hsv, onColorChange, withoutAlpha, ...inputProps } = props;
 
   const alphaValue = Math.round((hsv?.a ?? 1) * 100);
 
   const onHsvChannelChange = React.useCallback(
-    (channel: 'h' | 's' | 'v', max: number) =>
-      (event: React.ChangeEvent<InputElement>) => {
-        const value = Number.parseInt(event.target.value, 10);
-        if (!Number.isNaN(value) && value >= 0 && value <= max) {
-          const newHsv = { ...hsv, [channel]: value };
-          const newColor = hsvToRgb(newHsv);
-          onColorChange(newColor);
-        }
-      },
+    (channel: 'h' | 's' | 'v', max: number) => (event: React.ChangeEvent<InputElement>) => {
+      const value = Number.parseInt(event.target.value, 10);
+      if (!Number.isNaN(value) && value >= 0 && value <= max) {
+        const newHsv = { ...hsv, [channel]: value };
+        const newColor = hsvToRgb(newHsv);
+        onColorChange(newColor);
+      }
+    },
     [hsv, onColorChange],
   );
 
@@ -1077,28 +981,20 @@ function HsbInput(props: HsbInputProps) {
 }
 
 function HslInput(props: FormatInputProps) {
-  const {
-    className,
-    color,
-    context,
-    onColorChange,
-    withoutAlpha,
-    ...inputProps
-  } = props;
+  const { className, color, context, onColorChange, withoutAlpha, ...inputProps } = props;
 
   const hsl = React.useMemo(() => rgbToHsl(color), [color]);
   const alphaValue = Math.round((color?.a ?? 1) * 100);
 
   const onHslChannelChange = React.useCallback(
-    (channel: 'h' | 'l' | 's', max: number) =>
-      (event: React.ChangeEvent<InputElement>) => {
-        const value = Number.parseInt(event.target.value, 10);
-        if (!Number.isNaN(value) && value >= 0 && value <= max) {
-          const newHsl = { ...hsl, [channel]: value };
-          const newColor = hslToRgb(newHsl, color?.a ?? 1);
-          onColorChange(newColor);
-        }
-      },
+    (channel: 'h' | 'l' | 's', max: number) => (event: React.ChangeEvent<InputElement>) => {
+      const value = Number.parseInt(event.target.value, 10);
+      if (!Number.isNaN(value) && value >= 0 && value <= max) {
+        const newHsl = { ...hsl, [channel]: value };
+        const newColor = hslToRgb(newHsl, color?.a ?? 1);
+        onColorChange(newColor);
+      }
+    },
     [hsl, color, onColorChange],
   );
 
@@ -1173,14 +1069,7 @@ function HslInput(props: FormatInputProps) {
 }
 
 function RgbInput(props: FormatInputProps) {
-  const {
-    className,
-    color,
-    context,
-    onColorChange,
-    withoutAlpha,
-    ...inputProps
-  } = props;
+  const { className, color, context, onColorChange, withoutAlpha, ...inputProps } = props;
 
   const rValue = Math.round(color?.r ?? 0);
   const gValue = Math.round(color?.g ?? 0);

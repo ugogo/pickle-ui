@@ -1,9 +1,4 @@
-import {
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
@@ -46,11 +41,7 @@ function TestForm({
 
   return (
     <Form form={form} onSubmit={onSubmit}>
-      <Form.Field
-        description="We'll send a confirmation link."
-        label="Email"
-        name="email"
-      >
+      <Form.Field description="We'll send a confirmation link." label="Email" name="email">
         <Form.Input autoComplete="email" />
       </Form.Field>
 
@@ -86,15 +77,10 @@ describe('Form', () => {
     const handleSubmit = jest.fn();
     await render(<TestForm onSubmit={handleSubmit} />);
 
-    await fireEvent.changeText(
-      screen.getByLabelText('Email'),
-      'ugo@example.com',
-    );
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'ugo@example.com');
     await fireEvent.changeText(screen.getByLabelText('Username'), 'ugo');
     await fireEvent.changeText(screen.getByLabelText('Message'), 'Hello');
-    await fireEvent.press(
-      screen.getByRole('checkbox', { name: 'Accept terms' }),
-    );
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Accept terms' }));
     await fireEvent.press(screen.getByRole('radio', { name: 'SMS' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Submit' }));
 
@@ -123,9 +109,7 @@ describe('Form', () => {
 
   it('sends one submit at a time: the return key waits for the one running', async () => {
     const settles: (() => void)[] = [];
-    const handleSubmit = jest.fn(
-      () => new Promise<void>((resolve) => settles.push(resolve)),
-    );
+    const handleSubmit = jest.fn(() => new Promise<void>((resolve) => settles.push(resolve)));
     await render(<TestForm onSubmit={handleSubmit} />);
     const email = screen.getByLabelText('Email');
 
@@ -143,15 +127,10 @@ describe('Form', () => {
 
   it('shows the description until the field has an error', async () => {
     await render(
-      <TestForm
-        fieldErrors={{ email: 'Enter a valid email address.' }}
-        onSubmit={jest.fn()}
-      />,
+      <TestForm fieldErrors={{ email: 'Enter a valid email address.' }} onSubmit={jest.fn()} />,
     );
 
-    expect(
-      await screen.findByText('Enter a valid email address.'),
-    ).toBeOnTheScreen();
+    expect(await screen.findByText('Enter a valid email address.')).toBeOnTheScreen();
     expect(screen.queryByText("We'll send a confirmation link.")).toBeNull();
     expect(screen.getByLabelText('Email').parent).toHaveProp(
       'className',
@@ -161,10 +140,7 @@ describe('Form', () => {
 
   it('frames an input group as invalid from the field', async () => {
     await render(
-      <TestForm
-        fieldErrors={{ username: 'Pick another username.' }}
-        onSubmit={jest.fn()}
-      />,
+      <TestForm fieldErrors={{ username: 'Pick another username.' }} onSubmit={jest.fn()} />,
     );
 
     expect(await screen.findByText('Pick another username.')).toBeOnTheScreen();
@@ -176,24 +152,16 @@ describe('Form', () => {
 
   it('marks a checkbox invalid from React Hook Form state', async () => {
     await render(
-      <TestForm
-        fieldErrors={{ terms: 'Accept the terms to continue.' }}
-        onSubmit={jest.fn()}
-      />,
+      <TestForm fieldErrors={{ terms: 'Accept the terms to continue.' }} onSubmit={jest.fn()} />,
     );
 
-    expect(
-      await screen.findByText('Accept the terms to continue.'),
-    ).toBeOnTheScreen();
+    expect(await screen.findByText('Accept the terms to continue.')).toBeOnTheScreen();
   });
 
   it('names the radio group by the field label', async () => {
     await render(<TestForm onSubmit={jest.fn()} />);
 
-    expect(screen.getByLabelText('Notification channel')).toHaveProp(
-      'role',
-      'radiogroup',
-    );
+    expect(screen.getByLabelText('Notification channel')).toHaveProp('role', 'radiogroup');
   });
 
   it('throws when a binding has no field name', async () => {

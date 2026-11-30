@@ -24,9 +24,7 @@ type DialogContentProps = React.ComponentProps<typeof DialogPrimitive.Popup> & {
   /** Maximum width of the dialog. Defaults to `md`. */
   size?: DialogSize;
 };
-type DialogDescriptionProps = React.ComponentProps<
-  typeof DialogPrimitive.Description
->;
+type DialogDescriptionProps = React.ComponentProps<typeof DialogPrimitive.Description>;
 type DialogFooterProps = React.ComponentProps<'div'>;
 type DialogHeaderProps = React.ComponentProps<'div'>;
 type DialogProps = React.ComponentProps<typeof DialogPrimitive.Root>;
@@ -47,10 +45,7 @@ function DialogContent({
 }: DialogContentProps) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop
-        className={dialogBackdropClassName}
-        data-slot="dialog-backdrop"
-      />
+      <DialogPrimitive.Backdrop className={dialogBackdropClassName} data-slot="dialog-backdrop" />
       <DialogPrimitive.Viewport className={dialogViewportClassName}>
         <DialogPrimitive.Popup
           className={cn(dialogPopupVariants({ size }), className)}
@@ -87,21 +82,13 @@ function DialogDescription({ className, ...props }: DialogDescriptionProps) {
 
 function DialogFooter({ className, ...props }: DialogFooterProps) {
   return (
-    <div
-      className={cn(dialogFooterClassName, className)}
-      data-slot="dialog-footer"
-      {...props}
-    />
+    <div className={cn(dialogFooterClassName, className)} data-slot="dialog-footer" {...props} />
   );
 }
 
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
   return (
-    <div
-      className={cn(dialogHeaderClassName, className)}
-      data-slot="dialog-header"
-      {...props}
-    />
+    <div className={cn(dialogHeaderClassName, className)} data-slot="dialog-header" {...props} />
   );
 }
 

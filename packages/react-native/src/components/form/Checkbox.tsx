@@ -57,11 +57,7 @@ export function Checkbox({
   size = 'md',
   ...props
 }: CheckboxProps) {
-  const [checked, setChecked] = useControllableState(
-    checkedProp,
-    defaultChecked,
-    onCheckedChange,
-  );
+  const [checked, setChecked] = useControllableState(checkedProp, defaultChecked, onCheckedChange);
   return (
     // `role` and `aria-*` are React Native's current accessibility props;
     // `accessibilityState` keeps any extra state the caller passes.
@@ -73,11 +69,7 @@ export function Checkbox({
       }}
       aria-checked={indeterminate ? 'mixed' : checked}
       aria-disabled={disabled}
-      className={
-        label
-          ? cn('flex-row items-center gap-2', classNames?.field)
-          : 'self-start'
-      }
+      className={label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start'}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : boxHitSlop[size]}
       onPress={() => setChecked(!checked)}
@@ -136,10 +128,7 @@ function CheckboxBox({
         // background must not apply to it.
         filled
           ? 'border-primary bg-primary'
-          : cn(
-              'border-input bg-background dark:bg-input/32',
-              invalid && 'border-destructive/36',
-            ),
+          : cn('border-input bg-background dark:bg-input/32', invalid && 'border-destructive/36'),
         (checked || indeterminate || invalid || disabled) && 'shadow-none',
         disabled && 'opacity-64',
         className,
@@ -147,11 +136,7 @@ function CheckboxBox({
     >
       {indeterminate ? (
         <View
-          className={cn(
-            'bg-foreground rounded-full',
-            minusClasses[size],
-            indicatorClassName,
-          )}
+          className={cn('bg-foreground rounded-full', minusClasses[size], indicatorClassName)}
         />
       ) : checked ? (
         <View

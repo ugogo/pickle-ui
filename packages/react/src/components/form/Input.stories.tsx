@@ -69,11 +69,7 @@ function InputSizeCell({ column }: ComponentMatrixCellProps) {
 
   return (
     <XStack className="w-full gap-2">
-      <Input
-        aria-label={`${column.label} email`}
-        placeholder="Email"
-        size={size}
-      />
+      <Input aria-label={`${column.label} email`} placeholder="Email" size={size} />
       <Button size={size} variant="outline">
         Subscribe
       </Button>

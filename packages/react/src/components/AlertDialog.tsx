@@ -14,23 +14,15 @@ import {
   dialogViewportClassName,
 } from './_internal/dialog-styles';
 
-type AlertDialogCloseProps = React.ComponentProps<
-  typeof AlertDialogPrimitive.Close
->;
-type AlertDialogContentProps = React.ComponentProps<
-  typeof AlertDialogPrimitive.Popup
-> & {
+type AlertDialogCloseProps = React.ComponentProps<typeof AlertDialogPrimitive.Close>;
+type AlertDialogContentProps = React.ComponentProps<typeof AlertDialogPrimitive.Popup> & {
   /** Maximum width of the dialog. Defaults to `md`. */
   size?: DialogSize;
 };
-type AlertDialogDescriptionProps = React.ComponentProps<
-  typeof AlertDialogPrimitive.Description
->;
+type AlertDialogDescriptionProps = React.ComponentProps<typeof AlertDialogPrimitive.Description>;
 type AlertDialogFooterProps = React.ComponentProps<'div'>;
 type AlertDialogHeaderProps = React.ComponentProps<'div'>;
-type AlertDialogProps = React.ComponentProps<
-  typeof AlertDialogPrimitive.Root
-> & {
+type AlertDialogProps = React.ComponentProps<typeof AlertDialogPrimitive.Root> & {
   /**
    * Keeps the dialog open when the backdrop is clicked, so it only closes
    * through `AlertDialog.Close` or Escape. Defaults to `false`: a backdrop
@@ -38,24 +30,14 @@ type AlertDialogProps = React.ComponentProps<
    */
   disablePointerDismissal?: boolean;
 };
-type AlertDialogTitleProps = React.ComponentProps<
-  typeof AlertDialogPrimitive.Title
->;
-type AlertDialogTriggerProps = React.ComponentProps<
-  typeof AlertDialogPrimitive.Trigger
->;
+type AlertDialogTitleProps = React.ComponentProps<typeof AlertDialogPrimitive.Title>;
+type AlertDialogTriggerProps = React.ComponentProps<typeof AlertDialogPrimitive.Trigger>;
 
 function AlertDialogClose({ ...props }: AlertDialogCloseProps) {
-  return (
-    <AlertDialogPrimitive.Close data-slot="alert-dialog-close" {...props} />
-  );
+  return <AlertDialogPrimitive.Close data-slot="alert-dialog-close" {...props} />;
 }
 
-function AlertDialogContent({
-  className,
-  size = 'md',
-  ...props
-}: AlertDialogContentProps) {
+function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogContentProps) {
   return (
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Backdrop
@@ -76,10 +58,7 @@ function AlertDialogContent({
   );
 }
 
-function AlertDialogDescription({
-  className,
-  ...props
-}: AlertDialogDescriptionProps) {
+function AlertDialogDescription({ className, ...props }: AlertDialogDescriptionProps) {
   return (
     <AlertDialogPrimitive.Description
       className={cn(dialogDescriptionClassName, className)}
@@ -109,19 +88,14 @@ function AlertDialogHeader({ className, ...props }: AlertDialogHeaderProps) {
   );
 }
 
-function AlertDialogRoot({
-  disablePointerDismissal = false,
-  ...props
-}: AlertDialogProps) {
+function AlertDialogRoot({ disablePointerDismissal = false, ...props }: AlertDialogProps) {
   if (disablePointerDismissal) {
     return <AlertDialogPrimitive.Root {...props} />;
   }
 
   // Base UI's alert dialog always ignores outside presses. A modal Dialog root
   // shares every part and closes on them with the `outside-press` reason.
-  return (
-    <DialogPrimitive.Root {...props} disablePointerDismissal={false} modal />
-  );
+  return <DialogPrimitive.Root {...props} disablePointerDismissal={false} modal />;
 }
 
 function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps) {
@@ -135,9 +109,7 @@ function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps) {
 }
 
 function AlertDialogTrigger({ ...props }: AlertDialogTriggerProps) {
-  return (
-    <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
-  );
+  return <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />;
 }
 
 const AlertDialog = Object.assign(AlertDialogRoot, {

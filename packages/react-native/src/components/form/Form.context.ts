@@ -1,9 +1,5 @@
 import { createContext, isValidElement, type ReactNode, use } from 'react';
-import {
-  useFormContext,
-  type UseFormReturn,
-  useFormState,
-} from 'react-hook-form';
+import { useFormContext, type UseFormReturn, useFormState } from 'react-hook-form';
 
 export type FormFieldContextValue = {
   /** The field's label, used as its control's accessibility label when it is text. */
@@ -17,9 +13,7 @@ export type FormFieldContextValue = {
 
 type FocusTarget = { focus: () => void };
 
-export const FormFieldContext = createContext<FormFieldContextValue | null>(
-  null,
-);
+export const FormFieldContext = createContext<FormFieldContextValue | null>(null);
 
 /** True inside `Form.InputGroup`, where `Form.Input` renders `InputGroup.Input`. */
 export const FormInputGroupContext = createContext(false);
@@ -32,9 +26,7 @@ export function getErrorMessage(error: unknown): ReactNode {
 
   const message = (error as { message?: unknown }).message;
 
-  return isValidElement(message) ||
-    typeof message === 'string' ||
-    typeof message === 'number'
+  return isValidElement(message) || typeof message === 'string' || typeof message === 'number'
     ? message
     : undefined;
 }
@@ -56,8 +48,7 @@ export function useFormControlProps() {
   });
 
   return {
-    accessibilityLabel:
-      typeof field?.label === 'string' ? field.label : undefined,
+    accessibilityLabel: typeof field?.label === 'string' ? field.label : undefined,
     'aria-labelledby': field?.labelId,
     invalid: name ? getFieldState(name, formState).invalid : false,
   };
@@ -67,24 +58,17 @@ export function useFormMethods() {
   const methods = useFormContext() as null | UseFormReturn;
 
   if (!methods) {
-    throw new Error(
-      'Form components must be rendered inside <Form form={form}>.',
-    );
+    throw new Error('Form components must be rendered inside <Form form={form}>.');
   }
 
   return methods;
 }
 
-export function useRequiredFieldName(
-  name: string | undefined,
-  componentName: string,
-) {
+export function useRequiredFieldName(name: string | undefined, componentName: string) {
   const fieldName = name ?? use(FormFieldContext)?.name;
 
   if (!fieldName) {
-    throw new Error(
-      `${componentName} requires a name prop or a parent <Form.Field name="...">.`,
-    );
+    throw new Error(`${componentName} requires a name prop or a parent <Form.Field name="...">.`);
   }
 
   return fieldName;

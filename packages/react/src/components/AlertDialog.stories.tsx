@@ -1,11 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { type ComponentMatrixCellProps, Story } from './_internal/Story';
-import {
-  AlertDialog,
-  type AlertDialogContentProps,
-  type AlertDialogProps,
-} from './AlertDialog';
+import { AlertDialog, type AlertDialogContentProps, type AlertDialogProps } from './AlertDialog';
 import { Button } from './Button';
 
 const meta = {
@@ -55,8 +51,7 @@ const CONTENT: Record<
   },
   long: {
     action: 'Archive',
-    description:
-      'Members keep their exported data. You can restore the workspace within 30 days.',
+    description: 'Members keep their exported data. You can restore the workspace within 30 days.',
     title: 'Archive this workspace and remove access for every member?',
     trigger: 'Archive',
   },
@@ -99,9 +94,7 @@ function AlertDialogDismissalCell({ column }: ComponentMatrixCellProps) {
 
   return (
     <AlertDialog disablePointerDismissal={disablePointerDismissal}>
-      <AlertDialog.Trigger render={<Button variant="outline" />}>
-        Leave page
-      </AlertDialog.Trigger>
+      <AlertDialog.Trigger render={<Button variant="outline" />}>Leave page</AlertDialog.Trigger>
       <AlertDialog.Content>
         <AlertDialog.Header>
           <AlertDialog.Title>Leave this page?</AlertDialog.Title>
@@ -112,9 +105,7 @@ function AlertDialogDismissalCell({ column }: ComponentMatrixCellProps) {
           </AlertDialog.Description>
         </AlertDialog.Header>
         <AlertDialog.Footer>
-          <AlertDialog.Close render={<Button variant="outline" />}>
-            Stay
-          </AlertDialog.Close>
+          <AlertDialog.Close render={<Button variant="outline" />}>Stay</AlertDialog.Close>
           <AlertDialog.Close render={<Button />}>Leave</AlertDialog.Close>
         </AlertDialog.Footer>
       </AlertDialog.Content>
@@ -129,30 +120,18 @@ function AlertDialogMatrixCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <AlertDialog>
       <AlertDialog.Trigger
-        render={
-          <Button variant={destructive ? 'outline-destructive' : 'outline'} />
-        }
+        render={<Button variant={destructive ? 'outline-destructive' : 'outline'} />}
       >
         {content.trigger}
       </AlertDialog.Trigger>
-      <AlertDialog.Content
-        size={column.key as NonNullable<AlertDialogContentProps['size']>}
-      >
+      <AlertDialog.Content size={column.key as NonNullable<AlertDialogContentProps['size']>}>
         <AlertDialog.Header>
           <AlertDialog.Title>{content.title}</AlertDialog.Title>
-          <AlertDialog.Description>
-            {content.description}
-          </AlertDialog.Description>
+          <AlertDialog.Description>{content.description}</AlertDialog.Description>
         </AlertDialog.Header>
         <AlertDialog.Footer>
-          <AlertDialog.Close render={<Button variant="outline" />}>
-            Cancel
-          </AlertDialog.Close>
-          <AlertDialog.Close
-            render={
-              <Button variant={destructive ? 'destructive' : 'default'} />
-            }
-          >
+          <AlertDialog.Close render={<Button variant="outline" />}>Cancel</AlertDialog.Close>
+          <AlertDialog.Close render={<Button variant={destructive ? 'destructive' : 'default'} />}>
             {content.action}
           </AlertDialog.Close>
         </AlertDialog.Footer>
@@ -165,11 +144,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="AlertDialog">
       <Story.Section title="Sizes and content">
-        <Story.Matrix
-          Cell={AlertDialogMatrixCell}
-          columns={SIZE_COLUMNS}
-          rows={CONTENT_ROWS}
-        />
+        <Story.Matrix Cell={AlertDialogMatrixCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
 
       <Story.Section title="Backdrop dismissal">

@@ -1,10 +1,4 @@
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { Toast } from './Toast';
@@ -51,10 +45,7 @@ describe('Toast', () => {
     expect(title).toHaveClass('text-sm');
     expect(title).not.toHaveClass('text-body');
     expect(screen.getByText('Your changes are live.')).toHaveClass('text-sm');
-    expect(title.closest('[data-slot="toast"]')).toHaveAttribute(
-      'data-type',
-      'success',
-    );
+    expect(title.closest('[data-slot="toast"]')).toHaveAttribute('data-type', 'success');
 
     // Base UI hides the close button from assistive tech until the stack is
     // expanded or focused, so look it up by its label.
@@ -75,13 +66,11 @@ describe('Toast', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Notify' }));
 
     expect(await screen.findByText('Hook toast')).toBeInTheDocument();
-    expect(screen.getByText('Undo')).toHaveAttribute(
-      'data-slot',
-      'toast-action',
+    expect(screen.getByText('Undo')).toHaveAttribute('data-slot', 'toast-action');
+    expect(document.querySelector('[data-slot="toast-viewport"]')).toHaveAttribute(
+      'data-position',
+      'top-center',
     );
-    expect(
-      document.querySelector('[data-slot="toast-viewport"]'),
-    ).toHaveAttribute('data-position', 'top-center');
   });
 
   it('names the close button with closeLabel', async () => {

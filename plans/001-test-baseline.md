@@ -86,14 +86,8 @@ prerequisite for confident iteration on this codebase.
     s: number;
     l: number;
   };
-  export function hslToRgb(
-    hsl: { h: number; s: number; l: number },
-    alpha?: number,
-  ): ColorValue;
-  export function colorToString(
-    color: ColorValue,
-    format?: ColorFormat,
-  ): string;
+  export function hslToRgb(hsl: { h: number; s: number; l: number }, alpha?: number): ColorValue;
+  export function colorToString(color: ColorValue, format?: ColorFormat): string;
   export function parseColorString(value: string): ColorValue | null;
   ```
 - Conventions to match: TypeScript, single quotes (`prettier.config.mjs` sets
@@ -309,15 +303,11 @@ describe('parseColorString', () => {
 
 describe('colorToString', () => {
   it('formats opaque rgb without the alpha channel', () => {
-    expect(colorToString({ r: 255, g: 0, b: 0, a: 1 }, 'rgb')).toBe(
-      'rgb(255, 0, 0)',
-    );
+    expect(colorToString({ r: 255, g: 0, b: 0, a: 1 }, 'rgb')).toBe('rgb(255, 0, 0)');
   });
 
   it('formats translucent rgb with the alpha channel', () => {
-    expect(colorToString({ r: 255, g: 0, b: 0, a: 0.5 }, 'rgb')).toBe(
-      'rgba(255, 0, 0, 0.5)',
-    );
+    expect(colorToString({ r: 255, g: 0, b: 0, a: 0.5 }, 'rgb')).toBe('rgba(255, 0, 0, 0.5)');
   });
 
   it('defaults to hex', () => {

@@ -1,41 +1,29 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
-import {
-  IconCheck,
-  IconChevronRight,
-  IconCircleFilled,
-} from '@tabler/icons-react';
+import { IconCheck, IconChevronRight, IconCircleFilled } from '@tabler/icons-react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
 import { Text, type TextProps } from './Text';
 
-type MenuCheckboxItemProps = React.ComponentProps<
-  typeof MenuPrimitive.CheckboxItem
->;
+type MenuCheckboxItemProps = React.ComponentProps<typeof MenuPrimitive.CheckboxItem>;
 type MenuContentProps = Pick<
   React.ComponentProps<typeof MenuPrimitive.Positioner>,
   'align' | 'alignOffset' | 'side' | 'sideOffset'
 > &
   React.ComponentProps<typeof MenuPrimitive.Popup>;
-type MenuGroupLabelProps = React.ComponentProps<
-  typeof MenuPrimitive.GroupLabel
->;
+type MenuGroupLabelProps = React.ComponentProps<typeof MenuPrimitive.GroupLabel>;
 type MenuGroupProps = React.ComponentProps<typeof MenuPrimitive.Group>;
 type MenuItemProps = React.ComponentProps<typeof MenuPrimitive.Item> &
   VariantProps<typeof menuItemVariants>;
 type MenuProps = React.ComponentProps<typeof MenuPrimitive.Root>;
-type MenuRadioGroupProps = React.ComponentProps<
-  typeof MenuPrimitive.RadioGroup
->;
+type MenuRadioGroupProps = React.ComponentProps<typeof MenuPrimitive.RadioGroup>;
 type MenuRadioItemProps = React.ComponentProps<typeof MenuPrimitive.RadioItem>;
 type MenuSeparatorProps = React.ComponentProps<typeof MenuPrimitive.Separator>;
 type MenuShortcutProps = Omit<TextProps, 'as'>;
 type MenuSubContentProps = MenuContentProps;
 type MenuSubProps = React.ComponentProps<typeof MenuPrimitive.SubmenuRoot>;
-type MenuSubTriggerProps = React.ComponentProps<
-  typeof MenuPrimitive.SubmenuTrigger
->;
+type MenuSubTriggerProps = React.ComponentProps<typeof MenuPrimitive.SubmenuTrigger>;
 type MenuTriggerProps = React.ComponentProps<typeof MenuPrimitive.Trigger>;
 
 const menuPopupClassName =
@@ -57,11 +45,7 @@ const menuItemVariants = cva(menuItemBaseClassName, {
   },
 });
 
-function MenuCheckboxItem({
-  children,
-  className,
-  ...props
-}: MenuCheckboxItemProps) {
+function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
       className={cn(menuItemBaseClassName, 'pr-8', className)}
@@ -214,11 +198,7 @@ function MenuSubContent({
   );
 }
 
-function MenuSubTrigger({
-  children,
-  className,
-  ...props
-}: MenuSubTriggerProps) {
+function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) {
   return (
     <MenuPrimitive.SubmenuTrigger
       className={cn(

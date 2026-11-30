@@ -97,26 +97,14 @@ function SignUpForm() {
         <Form.Input autoComplete="username" />
       </Form.Field>
 
-      <Form.Field
-        description="At least 8 characters."
-        label="Password"
-        name="password"
-      >
+      <Form.Field description="At least 8 characters." label="Password" name="password">
         <Form.Input autoComplete="new-password" type="password" />
       </Form.Field>
 
       <Form.Field controlId="full-name" label="Full name">
         <Form.InputGroup>
-          <Form.Input
-            aria-label="First name"
-            name="firstName"
-            placeholder="First"
-          />
-          <Form.Input
-            aria-label="Last name"
-            name="lastName"
-            placeholder="Last"
-          />
+          <Form.Input aria-label="First name" name="firstName" placeholder="First" />
+          <Form.Input aria-label="Last name" name="lastName" placeholder="Last" />
         </Form.InputGroup>
       </Form.Field>
 
@@ -155,9 +143,7 @@ function SignUpForm() {
               {(value: Interest[]) => (
                 <>
                   {value.map((interest) => (
-                    <Form.Combobox.Chip key={interest.value}>
-                      {interest.label}
-                    </Form.Combobox.Chip>
+                    <Form.Combobox.Chip key={interest.value}>{interest.label}</Form.Combobox.Chip>
                   ))}
                   <Form.Combobox.ChipsInput
                     placeholder={value.length > 0 ? '' : 'Add interests…'}
@@ -178,11 +164,7 @@ function SignUpForm() {
         </Form.Combobox>
       </Form.Field>
 
-      <Form.Field
-        description="A sentence or two for your public profile."
-        label="Bio"
-        name="bio"
-      >
+      <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
         <Form.Textarea placeholder="Tell us about yourself" />
       </Form.Field>
 
@@ -233,11 +215,7 @@ function GroupFieldForm() {
 
   return (
     <Form form={form} onSubmit={() => {}}>
-      <Form.GroupField
-        description="Each row keeps its own label."
-        label="Grocery list"
-        name="list"
-      >
+      <Form.GroupField description="Each row keeps its own label." label="Grocery list" name="list">
         {groceries.map((name) => (
           <Form.GroupField.Item key={name}>
             <Checkbox label={name} />

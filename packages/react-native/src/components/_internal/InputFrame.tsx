@@ -38,9 +38,7 @@ export function InputFrame({
         <View
           className={cn(
             'absolute -inset-1 rounded-[calc(var(--radius)+3px)] border-[3px]',
-            invalid
-              ? 'border-destructive/16 dark:border-destructive/24'
-              : 'border-ring/24',
+            invalid ? 'border-destructive/16 dark:border-destructive/24' : 'border-ring/24',
           )}
           pointerEvents="none"
         />

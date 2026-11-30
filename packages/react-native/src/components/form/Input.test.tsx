@@ -24,19 +24,12 @@ describe('Input', () => {
 
   it('styles the control with className and the field with classNames.input', async () => {
     await render(
-      <Input
-        accessibilityLabel="Email"
-        className="control-x"
-        classNames={{ input: 'input-x' }}
-      />,
+      <Input accessibilityLabel="Email" className="control-x" classNames={{ input: 'input-x' }} />,
     );
 
     const field = screen.getByLabelText('Email');
     expect(field).toHaveProp('className', expect.stringContaining('input-x'));
-    expect(field.parent).toHaveProp(
-      'className',
-      expect.stringContaining('control-x'),
-    );
+    expect(field.parent).toHaveProp('className', expect.stringContaining('control-x'));
   });
 
   it('stops editing when disabled', async () => {
@@ -51,18 +44,12 @@ describe('Input', () => {
     await render(<Input accessibilityLabel="Email" onFocus={onFocus} />);
 
     const control = () => screen.getByLabelText('Email').parent;
-    expect(control()).not.toHaveProp(
-      'className',
-      expect.stringContaining('border-ring'),
-    );
+    expect(control()).not.toHaveProp('className', expect.stringContaining('border-ring'));
 
     await fireEvent(screen.getByLabelText('Email'), 'focus');
 
     expect(onFocus).toHaveBeenCalledTimes(1);
-    expect(control()).toHaveProp(
-      'className',
-      expect.stringContaining('border-ring'),
-    );
+    expect(control()).toHaveProp('className', expect.stringContaining('border-ring'));
   });
 
   it('renders the bare field when unstyled', async () => {

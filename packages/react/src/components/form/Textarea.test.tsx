@@ -13,12 +13,8 @@ describe('Textarea', () => {
       />,
     );
 
-    expect(
-      container.querySelector('[data-slot="textarea-control"]'),
-    ).toHaveClass('control-x');
-    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveClass(
-      'textarea-x',
-    );
+    expect(container.querySelector('[data-slot="textarea-control"]')).toHaveClass('control-x');
+    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveClass('textarea-x');
   });
 
   it('forwards native textarea props', () => {

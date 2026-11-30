@@ -16,9 +16,7 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 function Item({ children }: { children: string }) {
-  return (
-    <Text className="bg-muted rounded-md border px-4 py-3">{children}</Text>
-  );
+  return <Text className="bg-muted rounded-md border px-4 py-3">{children}</Text>;
 }
 
 export const All: StoryDefinition = {
@@ -45,11 +43,9 @@ export const All: StoryDefinition = {
 
       <Story.Section title="Wrapping">
         <XStack gap={2} wrap="wrap">
-          {['Design', 'Engineering', 'Product', 'Research', 'Support'].map(
-            (label) => (
-              <Item key={label}>{label}</Item>
-            ),
-          )}
+          {['Design', 'Engineering', 'Product', 'Research', 'Support'].map((label) => (
+            <Item key={label}>{label}</Item>
+          ))}
         </XStack>
       </Story.Section>
 

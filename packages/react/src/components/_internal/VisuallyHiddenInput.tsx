@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-/* eslint-disable react-hooks/refs -- prevValueRef is read during render on purpose: it holds the previous value and never affects the output. */
+/* eslint-disable react/refs -- prevValueRef is read during render on purpose: it holds the previous value and never affects the output. */
 
 type InputValue = string | string[];
 
@@ -34,8 +34,7 @@ function useElementSize(element: HTMLElement | null) {
     },
     [element],
   );
-  const getSnapshot = () =>
-    element ? `${element.offsetWidth}x${element.offsetHeight}` : '';
+  const getSnapshot = () => (element ? `${element.offsetWidth}x${element.offsetHeight}` : '');
   const snapshot = React.useSyncExternalStore(subscribe, getSnapshot, () => '');
 
   return React.useMemo(() => {
@@ -46,9 +45,7 @@ function useElementSize(element: HTMLElement | null) {
   }, [snapshot]);
 }
 
-function VisuallyHiddenInput<T = InputValue>(
-  props: VisuallyHiddenInputProps<T>,
-) {
+function VisuallyHiddenInput<T = InputValue>(props: VisuallyHiddenInputProps<T>) {
   const {
     bubbles = true,
     checked,
@@ -114,9 +111,7 @@ function VisuallyHiddenInput<T = InputValue>(
   const composedStyle = React.useMemo<React.CSSProperties>(() => {
     return {
       ...style,
-      ...(controlSize.width !== undefined && controlSize.height !== undefined
-        ? controlSize
-        : {}),
+      ...(controlSize.width !== undefined && controlSize.height !== undefined ? controlSize : {}),
       border: 0,
       clip: 'rect(0 0 0 0)',
       clipPath: 'inset(50%)',

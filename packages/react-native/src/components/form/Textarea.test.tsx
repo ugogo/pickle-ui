@@ -4,9 +4,7 @@ import { Textarea } from './Textarea';
 
 describe('Textarea', () => {
   it('renders a multi-line field', async () => {
-    await render(
-      <Textarea accessibilityLabel="Message" defaultValue="Hello" />,
-    );
+    await render(<Textarea accessibilityLabel="Message" defaultValue="Hello" />);
 
     const field = screen.getByLabelText('Message');
     expect(field).toHaveProp('multiline', true);
@@ -23,13 +21,7 @@ describe('Textarea', () => {
     );
 
     const field = screen.getByLabelText('Message');
-    expect(field).toHaveProp(
-      'className',
-      expect.stringContaining('textarea-x'),
-    );
-    expect(field.parent).toHaveProp(
-      'className',
-      expect.stringContaining('control-x'),
-    );
+    expect(field).toHaveProp('className', expect.stringContaining('textarea-x'));
+    expect(field.parent).toHaveProp('className', expect.stringContaining('control-x'));
   });
 });

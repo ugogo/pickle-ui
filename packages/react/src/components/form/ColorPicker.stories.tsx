@@ -55,9 +55,7 @@ function formatColor(hex: string, format: ColorFormat) {
   const diff = max - min;
   const lightness = (max + min) / 2;
   const saturation =
-    diff === 0
-      ? 0
-      : diff / (format === 'hsl' ? 1 - Math.abs(2 * lightness - 1) : max);
+    diff === 0 ? 0 : diff / (format === 'hsl' ? 1 - Math.abs(2 * lightness - 1) : max);
   const hue =
     diff === 0
       ? 0
@@ -101,9 +99,7 @@ function PickerControls() {
 function PickerPreview({ format, mode }: { format: string; mode: string }) {
   const initialColor = mode === 'disabled' ? '#94a3b8' : '#3b82f6';
   const colorFormat = format as ColorFormat;
-  const [color, setColor] = useState(() =>
-    formatColor(initialColor, colorFormat),
-  );
+  const [color, setColor] = useState(() => formatColor(initialColor, colorFormat));
 
   if (mode === 'inline') {
     return (
@@ -129,10 +125,7 @@ function PickerPreview({ format, mode }: { format: string; mode: string }) {
       disabled={mode === 'disabled'}
       onValueChange={setColor}
     >
-      <ColorPicker.Trigger
-        className="w-52 justify-start gap-2"
-        variant="outline"
-      >
+      <ColorPicker.Trigger className="w-52 justify-start gap-2" variant="outline">
         <ColorPicker.Swatch className="size-5" />
         <span className="font-mono">{color}</span>
       </ColorPicker.Trigger>

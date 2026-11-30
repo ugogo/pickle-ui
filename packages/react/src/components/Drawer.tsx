@@ -79,9 +79,7 @@ type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
    */
   variant?: DrawerVariant;
 };
-type DrawerDescriptionProps = React.ComponentProps<
-  typeof DrawerPrimitive.Description
->;
+type DrawerDescriptionProps = React.ComponentProps<typeof DrawerPrimitive.Description>;
 type DrawerFooterProps = React.ComponentProps<'div'>;
 type DrawerHeaderProps = React.ComponentProps<'div'>;
 type DrawerPanelProps = React.ComponentProps<typeof DrawerPrimitive.Content>;
@@ -99,9 +97,7 @@ type DrawerProps = Omit<
 type DrawerSize = NonNullable<VariantProps<typeof drawerPopupVariants>['size']>;
 type DrawerTitleProps = React.ComponentProps<typeof DrawerPrimitive.Title>;
 type DrawerTriggerProps = React.ComponentProps<typeof DrawerPrimitive.Trigger>;
-type DrawerVariant = NonNullable<
-  VariantProps<typeof drawerPopupVariants>['variant']
->;
+type DrawerVariant = NonNullable<VariantProps<typeof drawerPopupVariants>['variant']>;
 
 function DrawerClose({ ...props }: DrawerCloseProps) {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />;
@@ -118,10 +114,7 @@ function DrawerContent({
 }: DrawerContentProps) {
   return (
     <DrawerPrimitive.Portal>
-      <DrawerPrimitive.Backdrop
-        className={drawerBackdropClassName}
-        data-slot="drawer-backdrop"
-      />
+      <DrawerPrimitive.Backdrop className={drawerBackdropClassName} data-slot="drawer-backdrop" />
       <DrawerPrimitive.Viewport className={drawerViewportClassName}>
         <DrawerPrimitive.Popup
           className={cn(
@@ -165,11 +158,7 @@ function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
 function DrawerFooter({ className, ...props }: DrawerFooterProps) {
   return (
     <div
-      className={cn(
-        dialogFooterClassName,
-        'bg-muted/72 mt-auto border-t px-6 py-4',
-        className,
-      )}
+      className={cn(dialogFooterClassName, 'bg-muted/72 mt-auto border-t px-6 py-4', className)}
       data-slot="drawer-footer"
       {...props}
     />

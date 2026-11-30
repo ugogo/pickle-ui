@@ -36,9 +36,7 @@ describe('Combobox', () => {
       </Combobox>,
     );
 
-    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveValue(
-      'Banana',
-    );
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveValue('Banana');
   });
 
   it('filters items as the user types', () => {
@@ -53,9 +51,7 @@ describe('Combobox', () => {
       target: { value: 'ch' },
     });
 
-    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual([
-      'Cherry',
-    ]);
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Cherry']);
   });
 
   it('shows the empty state when nothing matches', () => {
@@ -151,9 +147,7 @@ describe('Combobox', () => {
                 {(value: Fruit[]) => (
                   <>
                     {value.map((fruit) => (
-                      <Combobox.Chip key={fruit.value}>
-                        {fruit.label}
-                      </Combobox.Chip>
+                      <Combobox.Chip key={fruit.value}>{fruit.label}</Combobox.Chip>
                     ))}
                     <Combobox.ChipsInput aria-label="Fruit" />
                   </>
@@ -188,9 +182,7 @@ describe('Combobox', () => {
 
       type('Papaya');
 
-      expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual([
-        'Create "Papaya"',
-      ]);
+      expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Create "Papaya"']);
       expect(screen.queryByText('No fruit found.')).not.toBeInTheDocument();
     });
 
@@ -199,9 +191,7 @@ describe('Combobox', () => {
 
       type('cherry ');
 
-      expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual([
-        'Cherry',
-      ]);
+      expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Cherry']);
     });
 
     it('creates and selects the new item', () => {
@@ -212,9 +202,7 @@ describe('Combobox', () => {
       fireEvent.click(screen.getByRole('option', { name: 'Create "Papaya"' }));
 
       expect(handleCreate).toHaveBeenCalledWith('Papaya');
-      expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveValue(
-        'Papaya',
-      );
+      expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveValue('Papaya');
     });
 
     it('adds the created item as a chip in multiple mode', () => {
@@ -223,10 +211,7 @@ describe('Combobox', () => {
       type('Papaya');
       fireEvent.click(screen.getByRole('option', { name: 'Create "Papaya"' }));
 
-      expect(screen.getByText('Papaya')).toHaveAttribute(
-        'data-slot',
-        'combobox-chip',
-      );
+      expect(screen.getByText('Papaya')).toHaveAttribute('data-slot', 'combobox-chip');
     });
 
     it('appends the create option after grouped items', () => {
@@ -291,11 +276,9 @@ describe('Combobox', () => {
 
       typeQuery('an');
       expect(options()).toEqual([]);
-      expect(
-        filter.mock.calls.some(
-          ([item, query]) => item === FRUITS[1] && query === 'an',
-        ),
-      ).toBe(true);
+      expect(filter.mock.calls.some(([item, query]) => item === FRUITS[1] && query === 'an')).toBe(
+        true,
+      );
 
       typeQuery('ba');
       expect(options()).toEqual(['Banana']);

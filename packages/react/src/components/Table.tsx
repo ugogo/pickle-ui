@@ -36,21 +36,14 @@ function TableCaption({ className, ...props }: TableCaptionProps) {
 
 function TableCell({ className, ...props }: TableCellProps) {
   return (
-    <td
-      className={cn('p-4 align-middle text-sm', className)}
-      data-slot="table-cell"
-      {...props}
-    />
+    <td className={cn('p-4 align-middle text-sm', className)} data-slot="table-cell" {...props} />
   );
 }
 
 function TableFooter({ className, ...props }: TableFooterProps) {
   return (
     <tfoot
-      className={cn(
-        'bg-muted/50 border-t font-medium [&>tr]:last:border-b-0',
-        className,
-      )}
+      className={cn('bg-muted/50 border-t font-medium [&>tr]:last:border-b-0', className)}
       data-slot="table-footer"
       {...props}
     />
@@ -71,13 +64,7 @@ function TableHead({ className, ...props }: TableHeadProps) {
 }
 
 function TableHeader({ className, ...props }: TableHeaderProps) {
-  return (
-    <thead
-      className={cn('[&_tr]:border-b', className)}
-      data-slot="table-header"
-      {...props}
-    />
-  );
+  return <thead className={cn('[&_tr]:border-b', className)} data-slot="table-header" {...props} />;
 }
 
 function TableRoot({
@@ -109,10 +96,7 @@ function TableRoot({
 function TableRow({ className, ...props }: TableRowProps) {
   return (
     <tr
-      className={cn(
-        'border-border hover:bg-muted/30 border-b transition-none',
-        className,
-      )}
+      className={cn('border-border hover:bg-muted/30 border-b transition-none', className)}
       data-slot="table-row"
       {...props}
     />
@@ -129,16 +113,7 @@ const Table = Object.assign(TableRoot, {
   Row: TableRow,
 });
 
-export {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableFooter,
-  TableHead,
-  TableHeader,
-  TableRow,
-};
+export { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow };
 export type {
   TableBodyProps,
   TableCaptionProps,

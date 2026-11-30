@@ -17,8 +17,7 @@ import { Button, type ButtonProps } from '../Button';
 import { Input, type InputProps } from './Input';
 import { InputGroupStateContext } from './InputGroup.context';
 
-type InputGroupAlign =
-  'block-end' | 'block-start' | 'inline-end' | 'inline-start';
+type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
 
 type TextInputInstance = React.ComponentRef<typeof TextInput>;
 
@@ -73,11 +72,7 @@ function InputGroupAddon({
   return (
     <Pressable
       accessible={false}
-      className={cn(
-        'flex-row items-center justify-center gap-2',
-        addonClasses[align],
-        className,
-      )}
+      className={cn('flex-row items-center justify-center gap-2', addonClasses[align], className)}
       onPress={group.focusInput}
       {...props}
     >
@@ -106,24 +101,14 @@ function InputGroupButton({
   );
 }
 
-function InputGroupInput({
-  className,
-  onBlur,
-  onFocus,
-  ref,
-  ...props
-}: InputGroupInputProps) {
+function InputGroupInput({ className, onBlur, onFocus, ref, ...props }: InputGroupInputProps) {
   const group = useInputGroup('Input');
   const inputRef = useRef<null | TextInputInstance>(null);
   useImperativeHandle(ref, () => inputRef.current as TextInputInstance);
 
   return (
     <Input
-      className={cn(
-        group.hasInlineStart && 'ps-2',
-        group.hasInlineEnd && 'pe-2',
-        className,
-      )}
+      className={cn(group.hasInlineStart && 'ps-2', group.hasInlineEnd && 'pe-2', className)}
       onBlur={(event) => {
         group.setFocused(false);
         onBlur?.(event);
@@ -166,13 +151,8 @@ function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
     }),
     [hasInlineEnd, hasInlineStart],
   );
-  const hasBlock =
-    parts['block-start'].length > 0 || parts['block-end'].length > 0;
-  const row = [
-    ...parts['inline-start'],
-    ...parts.field,
-    ...parts['inline-end'],
-  ];
+  const hasBlock = parts['block-start'].length > 0 || parts['block-end'].length > 0;
+  const row = [...parts['inline-start'], ...parts.field, ...parts['inline-end']];
 
   return (
     <InputGroupContext value={context}>
@@ -228,14 +208,10 @@ function sortChildren(children: ReactNode) {
       isValidElement<{ align?: InputGroupAlign }>(child) &&
       (child.type === InputGroupAddon || child.type === InputGroupButton)
     ) {
-      const fallback =
-        child.type === InputGroupButton ? 'inline-end' : 'inline-start';
+      const fallback = child.type === InputGroupButton ? 'inline-end' : 'inline-start';
       parts[child.props.align ?? fallback].push(child);
     } else {
-      if (
-        isValidElement<InputGroupInputProps>(child) &&
-        child.type === InputGroupInput
-      ) {
+      if (isValidElement<InputGroupInputProps>(child) && child.type === InputGroupInput) {
         disabled ||= Boolean(child.props.disabled);
         invalid ||= Boolean(child.props.invalid);
       }
@@ -248,8 +224,7 @@ function sortChildren(children: ReactNode) {
 
 function useInputGroup(part: string) {
   const group = use(InputGroupContext);
-  if (!group)
-    throw new Error(`InputGroup.${part} must be inside an InputGroup.`);
+  if (!group) throw new Error(`InputGroup.${part} must be inside an InputGroup.`);
   return group;
 }
 

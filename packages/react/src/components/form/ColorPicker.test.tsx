@@ -19,9 +19,7 @@ describe('ColorPicker', () => {
 
     const trigger = screen.getByRole('button', { name: /Pick a color/ });
     expect(trigger).toHaveAttribute('data-slot', 'color-picker-trigger');
-    expect(
-      screen.getByRole('img', { name: /Current color/ }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Current color/ })).toBeInTheDocument();
 
     fireEvent.click(trigger);
 

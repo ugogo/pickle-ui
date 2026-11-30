@@ -3,9 +3,7 @@ import * as React from 'react';
 
 import { cn } from '../lib/utils';
 
-type AvatarFallbackProps = React.ComponentProps<
-  typeof AvatarPrimitive.Fallback
->;
+type AvatarFallbackProps = React.ComponentProps<typeof AvatarPrimitive.Fallback>;
 
 type AvatarGroupChildProps = {
   className?: string;
@@ -33,21 +31,14 @@ function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
 
 function AvatarGroup({ children, className, ...props }: AvatarGroupProps) {
   return (
-    <div
-      className={cn('flex -space-x-3', className)}
-      data-slot="avatar-group"
-      {...props}
-    >
+    <div className={cn('flex -space-x-3', className)} data-slot="avatar-group" {...props}>
       {React.Children.map(children, (child, index) => {
         if (!React.isValidElement<AvatarGroupChildProps>(child)) {
           return child;
         }
 
         return React.cloneElement(child, {
-          className: cn(
-            'ring-background relative ring-2',
-            child.props.className,
-          ),
+          className: cn('ring-background relative ring-2', child.props.className),
           style: {
             ...child.props.style,
             zIndex: index + 1,
@@ -88,9 +79,4 @@ const Avatar = Object.assign(AvatarRoot, {
 });
 
 export { Avatar, AvatarFallback, AvatarGroup, AvatarImage, AvatarRoot };
-export type {
-  AvatarFallbackProps,
-  AvatarGroupProps,
-  AvatarImageProps,
-  AvatarProps,
-};
+export type { AvatarFallbackProps, AvatarGroupProps, AvatarImageProps, AvatarProps };

@@ -104,15 +104,11 @@ describe('parseColorString', () => {
 
 describe('colorToString', () => {
   it('formats opaque rgb without the alpha channel', () => {
-    expect(colorToString({ a: 1, b: 0, g: 0, r: 255 }, 'rgb')).toBe(
-      'rgb(255, 0, 0)',
-    );
+    expect(colorToString({ a: 1, b: 0, g: 0, r: 255 }, 'rgb')).toBe('rgb(255, 0, 0)');
   });
 
   it('formats translucent rgb with the alpha channel', () => {
-    expect(colorToString({ a: 0.5, b: 0, g: 0, r: 255 }, 'rgb')).toBe(
-      'rgba(255, 0, 0, 0.5)',
-    );
+    expect(colorToString({ a: 0.5, b: 0, g: 0, r: 255 }, 'rgb')).toBe('rgba(255, 0, 0, 0.5)');
   });
 
   it('defaults to hex', () => {

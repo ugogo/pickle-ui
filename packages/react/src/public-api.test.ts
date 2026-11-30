@@ -27,21 +27,19 @@ const exportNames = Object.keys(publicApi).sort();
 describe('public API', () => {
   it('only exports components and the allowed helpers', () => {
     const unexpected = exportNames.filter(
-      (name) =>
-        !NON_COMPONENT_EXPORTS.includes(name) && !/^[A-Z][A-Za-z]*$/.test(name),
+      (name) => !NON_COMPONENT_EXPORTS.includes(name) && !/^[A-Z][A-Za-z]*$/.test(name),
     );
 
     expect(unexpected).toEqual([]);
   });
 
   it('does not export primitives or roots under their own names', () => {
-    expect(
-      exportNames.filter((name) => /(Primitive|Root)$/.test(name)),
-    ).toEqual([]);
+    expect(exportNames.filter((name) => /(Primitive|Root)$/.test(name))).toEqual([]);
   });
 
   it('does not export compound parts under parallel names', () => {
     const parallel = exportNames.flatMap((name) => {
+      // eslint-disable-next-line import/namespace -- reads every export by its name
       const value = publicApi[name as keyof typeof publicApi];
 
       if (typeof value !== 'function') {
@@ -60,9 +58,10 @@ describe('public API', () => {
     const entryExports = new Set<string>();
 
     for (const name of entryNames) {
-      const module = (await import(
-        pathToFileURL(join(entriesDir, `${name}.ts`)).href
-      )) as Record<string, unknown>;
+      const module = (await import(pathToFileURL(join(entriesDir, `${name}.ts`)).href)) as Record<
+        string,
+        unknown
+      >;
 
       for (const key of Object.keys(module)) {
         entryExports.add(key);

@@ -78,17 +78,10 @@ export function Badge({
   ...props
 }: BadgeProps) {
   return (
-    <View
-      className={cn(badgeVariants({ size, variant }), className)}
-      {...props}
-    >
+    <View className={cn(badgeVariants({ size, variant }), className)} {...props}>
       {Children.map(children, (child) =>
         typeof child === 'string' || typeof child === 'number' ? (
-          <Text
-            className={cn(labelVariants({ size, variant }), labelClassName)}
-          >
-            {child}
-          </Text>
+          <Text className={cn(labelVariants({ size, variant }), labelClassName)}>{child}</Text>
         ) : isValidElement(child) ? (
           child
         ) : null,

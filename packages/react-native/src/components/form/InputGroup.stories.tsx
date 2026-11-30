@@ -84,13 +84,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
-function PasswordInputGroupCell({
-  disabled,
-  invalid,
-}: {
-  disabled: boolean;
-  invalid: boolean;
-}) {
+function PasswordInputGroupCell({ disabled, invalid }: { disabled: boolean; invalid: boolean }) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
