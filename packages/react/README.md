@@ -112,7 +112,7 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | `@pickle-ui/react/spinner`                             | `Spinner`                                                                                                                    |
 | `@pickle-ui/react/switch`                              | `Switch` with `Label`                                                                                                        |
 | `@pickle-ui/react/table`                               | `Table` with `Header`, `Body`, `Footer`, `Row`, `Head`, `Cell`, `Caption`                                                    |
-| `@pickle-ui/react/tabs`                                | `Tabs` with `List`, `Tab`, `Indicator`, `Panel`                                                                              |
+| `@pickle-ui/react/tabs`                                | `Tabs` with `List`, `Tab`, `Panel`                                                                                           |
 | `@pickle-ui/react/text`                                | `Text`, `textVariants` for headings and body copy                                                                            |
 | `@pickle-ui/react/textarea`                            | `Textarea`, growing with its content                                                                                         |
 | `@pickle-ui/react/toast`                               | `Toast` with `Provider`, `useToast` and the `manager` for toasts outside React                                               |

@@ -7,7 +7,6 @@ import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect
 import { useComposedRefs } from '../lib/compose-refs';
 import { cn } from '../lib/utils';
 
-type TabsIndicatorProps = React.ComponentProps<typeof TabsPrimitive.Indicator>;
 type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
 type TabsPanelProps = React.ComponentProps<typeof TabsPrimitive.Panel>;
 type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>;
@@ -34,24 +33,6 @@ function revealActiveTab(list: HTMLElement) {
   const pastEnd = Math.max(0, right - visible.right + padding);
 
   list.scrollLeft += Math.min(left - visible.left - padding, pastEnd);
-}
-
-/**
- * Slides under the active tab, in CSS, from Base UI's `--active-tab-*` variables. Place it inside `Tabs.List`.
- * It renders before hydration through an inline script; under a strict CSP, give Base UI a nonce or pass `renderBeforeHydration={false}`.
- */
-function TabsIndicator({ className, renderBeforeHydration = true, ...props }: TabsIndicatorProps) {
-  return (
-    <TabsPrimitive.Indicator
-      className={cn(
-        'bg-primary absolute top-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-lg transition-[translate,width,height] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
-        className,
-      )}
-      data-slot="tabs-indicator"
-      renderBeforeHydration={renderBeforeHydration}
-      {...props}
-    />
-  );
 }
 
 /**
@@ -93,7 +74,7 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
     <TabsPrimitive.List
       className={cn(
         // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
-        'group/tabs-list scroll-fade-x relative -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none] data-[orientation=vertical]:flex-col [&::-webkit-scrollbar]:hidden',
+        'scroll-fade-x -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none] data-[orientation=vertical]:flex-col [&::-webkit-scrollbar]:hidden',
         className,
       )}
       data-slot="tabs-list"
@@ -125,8 +106,7 @@ function TabsTab({ className, ...props }: TabsTabProps) {
   return (
     <TabsPrimitive.Tab
       className={cn(
-        // The active tab is filled, or transparent over the list's sliding `Tabs.Indicator`.
-        "bg-muted text-foreground not-data-active:hover:bg-accent data-active:bg-primary data-active:text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-background group-has-[[data-slot=tabs-indicator]]/tabs-list:data-active:bg-transparent relative inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-base font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-64 sm:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "bg-muted text-foreground not-data-active:hover:bg-accent data-active:bg-primary data-active:text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-background inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-base font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-64 sm:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       data-slot="tabs-tab"
@@ -136,11 +116,10 @@ function TabsTab({ className, ...props }: TabsTabProps) {
 }
 
 const Tabs = Object.assign(TabsRoot, {
-  Indicator: TabsIndicator,
   List: TabsList,
   Panel: TabsPanel,
   Tab: TabsTab,
 });
 
-export { Tabs, TabsIndicator, TabsList, TabsPanel, TabsRoot, TabsTab };
-export type { TabsIndicatorProps, TabsListProps, TabsPanelProps, TabsProps, TabsTabProps };
+export { Tabs, TabsList, TabsPanel, TabsRoot, TabsTab };
+export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps };

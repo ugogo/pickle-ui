@@ -11,7 +11,6 @@ function renderTabs(listProps?: { activateOnFocus?: boolean }) {
   return render(
     <Tabs defaultValue="overview">
       <Tabs.List aria-label="Project" {...listProps}>
-        <Tabs.Indicator />
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
         <Tabs.Tab value="activity">Activity</Tabs.Tab>
         <Tabs.Tab value="settings">Settings</Tabs.Tab>
@@ -44,7 +43,7 @@ describe('Tabs', () => {
   it('renders a data-slot on every part', () => {
     const { container } = renderTabs();
 
-    for (const slot of ['tabs', 'tabs-list', 'tabs-indicator', 'tabs-tab', 'tabs-panel']) {
+    for (const slot of ['tabs', 'tabs-list', 'tabs-tab', 'tabs-panel']) {
       expect(container.querySelector(`[data-slot="${slot}"]`)).toBeInTheDocument();
     }
   });
