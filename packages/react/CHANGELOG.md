@@ -1,5 +1,15 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.16
+
+### Minor Changes
+
+- 016dae5: Add `Tabs` with `List`, `Tab`, `Indicator` and `Panel`: the indicator slides under the active tab in CSS, and the list scrolls sideways to keep the active tab in view.
+
+### Patch Changes
+
+- 0006bb2: Lower the minimum `@tabler/icons-react` (3.44) and `tailwind-merge` (3.6) versions back to what the components need, so apps that wait a day before installing a new release can install this one the day it ships.
+
 ## 1.0.0-beta.15
 
 ### Minor Changes
