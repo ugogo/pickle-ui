@@ -3,9 +3,7 @@ import * as React from 'react';
 
 import { cn } from '../lib/utils';
 
-type ProgressIndicatorProps = React.ComponentProps<
-  typeof ProgressPrimitive.Indicator
-> & {
+type ProgressIndicatorProps = React.ComponentProps<typeof ProgressPrimitive.Indicator> & {
   indicatorClassName?: string;
 };
 
@@ -15,11 +13,7 @@ type ProgressTrackProps = React.ComponentProps<typeof ProgressPrimitive.Track>;
 
 type ProgressValueProps = React.ComponentProps<typeof ProgressPrimitive.Value>;
 
-function ProgressIndicator({
-  className,
-  indicatorClassName,
-  ...props
-}: ProgressIndicatorProps) {
+function ProgressIndicator({ className, indicatorClassName, ...props }: ProgressIndicatorProps) {
   return (
     <ProgressPrimitive.Indicator
       className={cn(
@@ -62,10 +56,7 @@ function ProgressRoot({ children, className, ...props }: ProgressProps) {
 function ProgressTrack({ children, className, ...props }: ProgressTrackProps) {
   return (
     <ProgressPrimitive.Track
-      className={cn(
-        'bg-muted h-2 w-full overflow-hidden rounded-full',
-        className,
-      )}
+      className={cn('bg-muted h-2 w-full overflow-hidden rounded-full', className)}
       data-slot="progress-track"
       {...props}
     >
@@ -77,10 +68,7 @@ function ProgressTrack({ children, className, ...props }: ProgressTrackProps) {
 function ProgressValue({ className, ...props }: ProgressValueProps) {
   return (
     <ProgressPrimitive.Value
-      className={cn(
-        'text-muted-foreground text-right text-sm tabular-nums',
-        className,
-      )}
+      className={cn('text-muted-foreground text-right text-sm tabular-nums', className)}
       data-slot="progress-value"
       {...props}
     />
@@ -94,14 +82,7 @@ const Progress = Object.assign(ProgressRoot, {
   Value: ProgressValue,
 });
 
-export {
-  Progress,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressRoot,
-  ProgressTrack,
-  ProgressValue,
-};
+export { Progress, ProgressIndicator, ProgressLabel, ProgressRoot, ProgressTrack, ProgressValue };
 export type {
   ProgressIndicatorProps,
   ProgressLabelProps,

@@ -52,11 +52,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="Checkbox">
       <Story.Section title="Sizes and states">
-        <Story.Matrix
-          Cell={CheckboxStateCell}
-          columns={STATE_COLUMNS}
-          rows={SIZE_ROWS}
-        />
+        <Story.Matrix Cell={CheckboxStateCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
 
       <Story.Section title="Label">

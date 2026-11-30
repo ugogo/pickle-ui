@@ -11,20 +11,9 @@ type YStackProps = Omit<FlexProps, 'direction'> & {
   separator?: boolean | RenderSeparator;
 };
 
-function YStack({
-  children,
-  className,
-  ref,
-  separator,
-  ...props
-}: YStackProps) {
+function YStack({ children, className, ref, separator, ...props }: YStackProps) {
   return (
-    <Flex
-      className={cn('flex-col', className)}
-      data-slot="y-stack"
-      ref={ref}
-      {...props}
-    >
+    <Flex className={cn('flex-col', className)} data-slot="y-stack" ref={ref} {...props}>
       {separate(children, 'horizontal', separator)}
     </Flex>
   );

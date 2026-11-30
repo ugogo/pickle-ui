@@ -12,8 +12,7 @@ const alertVariants = cva(
     },
     variants: {
       variant: {
-        default:
-          'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',
+        default: 'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',
         destructive:
           'border-destructive/32 bg-destructive-subtle text-foreground *:data-[slot=alert-icon]:text-destructive',
         info: 'border-info/32 bg-info-subtle text-foreground *:data-[slot=alert-icon]:text-info',
@@ -29,8 +28,7 @@ const alertVariants = cva(
 type AlertActionProps = React.ComponentProps<'div'>;
 type AlertDescriptionProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
 type AlertIconProps = React.ComponentProps<'div'>;
-type AlertProps = React.ComponentProps<'div'> &
-  VariantProps<typeof alertVariants>;
+type AlertProps = React.ComponentProps<'div'> & VariantProps<typeof alertVariants>;
 type AlertTitleProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
 
 function AlertAction({ className, ...props }: AlertActionProps) {

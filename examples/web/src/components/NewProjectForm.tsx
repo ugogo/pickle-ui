@@ -30,9 +30,7 @@ export function NewProjectForm({ onCreate }: NewProjectFormProps) {
     <Card>
       <Card.Header>
         <Card.Title>New project</Card.Title>
-        <Card.Description>
-          Validated with React Hook Form and Zod.
-        </Card.Description>
+        <Card.Description>Validated with React Hook Form and Zod.</Card.Description>
       </Card.Header>
       <Card.Content>
         <Form

@@ -86,13 +86,7 @@ export type LayoutStyleProps = {
   justify?: LayoutJustify;
 };
 
-export function getLayoutClasses({
-  align,
-  gap,
-  gapX,
-  gapY,
-  justify,
-}: LayoutStyleProps) {
+export function getLayoutClasses({ align, gap, gapX, gapY, justify }: LayoutStyleProps) {
   return cn(
     align === undefined ? undefined : alignClasses[align],
     gap === undefined ? undefined : gapClasses[gap],

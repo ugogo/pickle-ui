@@ -46,9 +46,7 @@ describe('Drawer', () => {
     const onOpenChange = jest.fn();
     await renderDrawer({ defaultOpen: true, onOpenChange });
 
-    await fireEvent.press(
-      screen.getByRole('button', { name: 'Keep shopping' }),
-    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Keep shopping' }));
 
     expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(screen.queryByText('Cart')).not.toBeOnTheScreen();
@@ -67,9 +65,7 @@ describe('Drawer', () => {
   it('has no close button by default', async () => {
     await renderDrawer({ defaultOpen: true });
 
-    expect(
-      screen.queryByRole('button', { name: 'Close' }),
-    ).not.toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeOnTheScreen();
   });
 
   it('closes from the close button when showCloseButton is set', async () => {
@@ -133,12 +129,9 @@ describe('Drawer', () => {
     jest.replaceProperty(Platform, 'OS', 'android');
     await renderDrawer({ defaultOpen: true, snapPoints: [0.5, 320] });
 
-    const { children, matchContents } =
-      jest.mocked(RNHostView).mock.lastCall![0];
+    const { children, matchContents } = jest.mocked(RNHostView).mock.lastCall![0];
     expect(matchContents).toEqual({ vertical: true });
-    expect(
-      (children as React.ReactElement<{ style: unknown }>).props.style,
-    ).toEqual([
+    expect((children as React.ReactElement<{ style: unknown }>).props.style).toEqual([
       {
         height: Math.max(Dimensions.get('window').height * 0.5, 320),
       },

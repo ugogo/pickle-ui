@@ -32,19 +32,15 @@ export const All: StoryDefinition = {
       <Story.Section title="Basic">
         <div className="flex flex-wrap gap-3">
           <Dialog>
-            <Dialog.Trigger render={<Button variant="outline" />}>
-              Show details
-            </Dialog.Trigger>
+            <Dialog.Trigger render={<Button variant="outline" />}>Show details</Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Header>
                 <Dialog.Title>Release notes</Dialog.Title>
-                <Dialog.Description>
-                  What changed in version 1.0.
-                </Dialog.Description>
+                <Dialog.Description>What changed in version 1.0.</Dialog.Description>
               </Dialog.Header>
               <Text>
-                Dialogs now share their look with alert dialogs, animate in and
-                out, and keep focus inside until they close.
+                Dialogs now share their look with alert dialogs, animate in and out, and keep focus
+                inside until they close.
               </Text>
               <Dialog.Footer>
                 <Dialog.Close render={<Button />}>Got it</Dialog.Close>
@@ -59,14 +55,10 @@ export const All: StoryDefinition = {
             <Dialog.Content showCloseButton={false}>
               <Dialog.Header>
                 <Dialog.Title>Session expiring</Dialog.Title>
-                <Dialog.Description>
-                  You will be signed out in two minutes.
-                </Dialog.Description>
+                <Dialog.Description>You will be signed out in two minutes.</Dialog.Description>
               </Dialog.Header>
               <Dialog.Footer>
-                <Dialog.Close render={<Button variant="outline" />}>
-                  Sign out
-                </Dialog.Close>
+                <Dialog.Close render={<Button variant="outline" />}>Sign out</Dialog.Close>
                 <Dialog.Close render={<Button />}>Stay signed in</Dialog.Close>
               </Dialog.Footer>
             </Dialog.Content>
@@ -76,9 +68,7 @@ export const All: StoryDefinition = {
 
       <Story.Section title="Form">
         <Dialog>
-          <Dialog.Trigger render={<Button variant="outline" />}>
-            Edit profile
-          </Dialog.Trigger>
+          <Dialog.Trigger render={<Button variant="outline" />}>Edit profile</Dialog.Trigger>
           <Dialog.Content>
             <Dialog.Header>
               <Dialog.Title>Edit profile</Dialog.Title>
@@ -97,9 +87,7 @@ export const All: StoryDefinition = {
               </label>
             </div>
             <Dialog.Footer>
-              <Dialog.Close render={<Button variant="outline" />}>
-                Cancel
-              </Dialog.Close>
+              <Dialog.Close render={<Button variant="outline" />}>Cancel</Dialog.Close>
               <Button type="submit">Save changes</Button>
             </Dialog.Footer>
           </Dialog.Content>
@@ -110,9 +98,7 @@ export const All: StoryDefinition = {
         <div className="flex flex-wrap gap-3">
           {SIZES.map(({ label, size }) => (
             <Dialog key={size}>
-              <Dialog.Trigger render={<Button variant="outline" />}>
-                {label}
-              </Dialog.Trigger>
+              <Dialog.Trigger render={<Button variant="outline" />}>{label}</Dialog.Trigger>
               <Dialog.Content size={size}>
                 <Dialog.Header>
                   <Dialog.Title>{label} dialog</Dialog.Title>

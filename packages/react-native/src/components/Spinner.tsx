@@ -4,10 +4,7 @@ import { useResolveClassNames } from 'uniwind';
 
 import { cn } from '../lib/cn';
 
-export type SpinnerProps = Omit<
-  React.ComponentProps<typeof View>,
-  'children'
-> & {
+export type SpinnerProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
   /** Hides the spinner from screen readers, when visible text already says what is loading. */
   'aria-hidden'?: boolean;
 };

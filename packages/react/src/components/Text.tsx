@@ -67,10 +67,7 @@ function Text({
   const Component = as ?? variantElement[resolvedVariant];
   return (
     <Component
-      className={cn(
-        textVariants({ tone, truncate, variant, weight }),
-        className,
-      )}
+      className={cn(textVariants({ tone, truncate, variant, weight }), className)}
       data-slot="text"
       data-tone={tone}
       data-truncate={truncate ? '' : undefined}

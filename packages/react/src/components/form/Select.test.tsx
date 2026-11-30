@@ -50,9 +50,7 @@ describe('Select', () => {
     );
 
     expect(screen.getByRole('combobox')).toHaveAttribute('data-popup-open');
-    expect(screen.getByRole('combobox')).toHaveClass(
-      'data-popup-open:border-ring/50',
-    );
+    expect(screen.getByRole('combobox')).toHaveClass('data-popup-open:border-ring/50');
   });
 
   it('labels the trigger with Select.Label', () => {
@@ -69,10 +67,7 @@ describe('Select', () => {
     );
 
     expect(screen.getByRole('combobox', { name: 'Role' })).toBeInTheDocument();
-    expect(screen.getByText('Role')).toHaveAttribute(
-      'data-slot',
-      'select-label',
-    );
+    expect(screen.getByText('Role')).toHaveAttribute('data-slot', 'select-label');
   });
 
   it('renders group labels separately from Select.Label', () => {
@@ -90,10 +85,7 @@ describe('Select', () => {
       </Select>,
     );
 
-    expect(screen.getByText('Appearance')).toHaveAttribute(
-      'data-slot',
-      'select-group-label',
-    );
+    expect(screen.getByText('Appearance')).toHaveAttribute('data-slot', 'select-group-label');
     expect(screen.getByRole('combobox')).toHaveTextContent('Light');
   });
 
@@ -108,8 +100,6 @@ describe('Select', () => {
         </Select.Content>
       </Select>,
     );
-    expect(
-      container.querySelector('[data-slot="select-trigger-icon"]'),
-    ).toHaveClass('icon-x');
+    expect(container.querySelector('[data-slot="select-trigger-icon"]')).toHaveClass('icon-x');
   });
 });

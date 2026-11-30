@@ -17,15 +17,9 @@ type DrawerContextValue = {
 type WebAnimationEvent = { animationName: string; target: unknown };
 
 type WebElement = {
-  addEventListener: (
-    type: 'animationend',
-    listener: (event: WebAnimationEvent) => void,
-  ) => void;
+  addEventListener: (type: 'animationend', listener: (event: WebAnimationEvent) => void) => void;
   closest: (selector: string) => null | WebElement;
-  removeEventListener: (
-    type: 'animationend',
-    listener: (event: WebAnimationEvent) => void,
-  ) => void;
+  removeEventListener: (type: 'animationend', listener: (event: WebAnimationEvent) => void) => void;
   style: { animation: string; transform: string };
 };
 
@@ -118,19 +112,11 @@ function DrawerContent({
   const content = (
     <View
       aria-modal
-      className={cn(
-        snapPoints ? androidHeight === undefined && 'h-0 grow' : 'shrink',
-        className,
-      )}
-      style={[
-        androidHeight === undefined ? null : { height: androidHeight },
-        style,
-      ]}
+      className={cn(snapPoints ? androidHeight === undefined && 'h-0 grow' : 'shrink', className)}
+      style={[androidHeight === undefined ? null : { height: androidHeight }, style]}
       {...props}
     >
-      <DrawerCloseButtonContext value={showCloseButton}>
-        {children}
-      </DrawerCloseButtonContext>
+      <DrawerCloseButtonContext value={showCloseButton}>{children}</DrawerCloseButtonContext>
       {showCloseButton ? (
         <Button
           accessibilityLabel={closeLabel}
@@ -174,11 +160,7 @@ function DrawerContent({
         // SwiftUI and Compose lay out what they host: the content takes the
         // sheet's width, and its height from itself or from the snap point.
         <RNHostView
-          matchContents={
-            snapPoints && androidHeight === undefined
-              ? false
-              : { vertical: true }
-          }
+          matchContents={snapPoints && androidHeight === undefined ? false : { vertical: true }}
         >
           {content}
         </RNHostView>
@@ -194,10 +176,7 @@ function DrawerContent({
     // The sheet's own Host has no width: the content would lay out once
     // without one, and text there would never wrap. Sized to the window, as
     // Expo UI's community bottom sheet does.
-    <Host
-      pointerEvents="none"
-      style={{ position: 'absolute', width: windowWidth }}
-    >
+    <Host pointerEvents="none" style={{ position: 'absolute', width: windowWidth }}>
       {sheet}
     </Host>
   );
@@ -226,11 +205,7 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
   return (
     <View
       // A shorter top than the web's: the sheet's grabber sits above it.
-      className={cn(
-        'gap-1.5 px-6 pt-1 pb-6',
-        hasCloseButton && 'pe-12',
-        className,
-      )}
+      className={cn('gap-1.5 px-6 pt-1 pb-6', hasCloseButton && 'pe-12', className)}
       {...props}
     />
   );
@@ -240,11 +215,7 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
  * The scrolling body between the header and the footer. With snap points, it
  * fills the height they leave.
  */
-function DrawerPanel({
-  className,
-  contentContainerClassName,
-  ...props
-}: DrawerPanelProps) {
+function DrawerPanel({ className, contentContainerClassName, ...props }: DrawerPanelProps) {
   const { snapPoints } = useDrawer('Panel');
 
   return (
@@ -252,10 +223,7 @@ function DrawerPanel({
       // Pulled 4pt into the header's padding and padded back, so a field's 3pt
       // focus ring at the top isn't clipped by the scroll view.
       className={cn('-mt-1 shrink', snapPoints ? 'grow' : 'grow-0', className)}
-      contentContainerClassName={cn(
-        'px-6 pt-1 pb-6',
-        contentContainerClassName,
-      )}
+      contentContainerClassName={cn('px-6 pt-1 pb-6', contentContainerClassName)}
       keyboardShouldPersistTaps="handled"
       {...props}
     />
@@ -269,11 +237,7 @@ function DrawerRoot({
   open: openProp,
   snapPoints,
 }: DrawerProps) {
-  const [open, setOpen] = useControllableState(
-    openProp,
-    defaultOpen,
-    onOpenChange,
-  );
+  const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange);
   const value = useMemo(
     // An empty list is no snap points, as Expo UI reads it.
     () => ({
@@ -318,9 +282,7 @@ function DrawerTrigger({ onPress, ...props }: DrawerTriggerProps) {
  * sheet is in, both go and the drag shows.
  */
 function keepWebSheetDraggable(node: unknown) {
-  const panel = (node as null | WebElement)?.closest(
-    '[data-expo-ui-bottom-sheet-panel]',
-  );
+  const panel = (node as null | WebElement)?.closest('[data-expo-ui-bottom-sheet-panel]');
   if (!panel) return;
 
   const onAnimationEnd = (event: WebAnimationEvent) => {

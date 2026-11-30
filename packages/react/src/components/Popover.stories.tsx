@@ -34,9 +34,7 @@ function PopoverMatrixCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Popover>
       <Popover.Trigger
-        render={
-          <Button variant={column.key as NonNullable<ButtonProps['variant']>} />
-        }
+        render={<Button variant={column.key as NonNullable<ButtonProps['variant']>} />}
       >
         Open
       </Popover.Trigger>
@@ -44,8 +42,8 @@ function PopoverMatrixCell({ column, row }: ComponentMatrixCellProps) {
         <Popover.Header>
           <Popover.Title>{row.label}</Popover.Title>
           <Popover.Description>
-            Contextual content keeps the same spacing, radius, and border
-            treatment across trigger styles.
+            Contextual content keeps the same spacing, radius, and border treatment across trigger
+            styles.
           </Popover.Description>
         </Popover.Header>
         <div className="flex justify-end gap-2">
@@ -61,11 +59,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-6xl" title="Popover">
       <Story.Section title="Alignment and trigger styles">
-        <Story.Matrix
-          Cell={PopoverMatrixCell}
-          columns={TRIGGER_COLUMNS}
-          rows={ALIGN_ROWS}
-        />
+        <Story.Matrix Cell={PopoverMatrixCell} columns={TRIGGER_COLUMNS} rows={ALIGN_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

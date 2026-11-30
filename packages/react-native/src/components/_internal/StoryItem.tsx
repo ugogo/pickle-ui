@@ -4,13 +4,7 @@ import { cn } from '../../lib/cn';
 import { Text } from '../Text';
 
 /** A labelled box for the layout stories. */
-export function StoryItem({
-  children,
-  className,
-}: {
-  children: string;
-  className?: string;
-}) {
+export function StoryItem({ children, className }: { children: string; className?: string }) {
   return (
     <View
       className={cn(

@@ -34,9 +34,7 @@ describe('Grid', () => {
   });
 
   it('supports polymorphism and forwards native props', () => {
-    render(
-      <Grid aria-label="results" as="section" className="md:grid-cols-4" />,
-    );
+    render(<Grid aria-label="results" as="section" className="md:grid-cols-4" />);
 
     const element = screen.getByLabelText('results');
     expect(element.tagName.toLowerCase()).toBe('section');

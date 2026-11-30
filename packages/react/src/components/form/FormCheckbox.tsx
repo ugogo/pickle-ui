@@ -12,11 +12,7 @@ import {
 
 type FormCheckboxProps = WithoutAriaInvalid<CheckboxProps>;
 
-function FormCheckboxRoot({
-  id: idProp,
-  name: nameProp,
-  ...props
-}: FormCheckboxProps) {
+function FormCheckboxRoot({ id: idProp, name: nameProp, ...props }: FormCheckboxProps) {
   const { control } = useFormMethods();
   const name = useRequiredFieldName(nameProp, 'Form.Checkbox');
   const { field } = useController({

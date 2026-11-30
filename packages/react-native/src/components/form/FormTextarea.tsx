@@ -10,10 +10,9 @@ import {
 } from './Form.context';
 import { Textarea, type TextareaProps } from './Textarea';
 
-export type FormTextareaProps = Omit<
-  TextareaProps,
-  'defaultValue' | 'invalid' | 'value'
-> & { name?: string };
+export type FormTextareaProps = Omit<TextareaProps, 'defaultValue' | 'invalid' | 'value'> & {
+  name?: string;
+};
 
 type TextInputInstance = React.ComponentRef<typeof TextInput>;
 

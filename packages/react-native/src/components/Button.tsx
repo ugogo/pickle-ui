@@ -47,9 +47,7 @@ const buttonVariants = cva(
 );
 
 const labelVariants = cva('font-sans font-medium', {
-  compoundVariants: [
-    { className: 'underline', pressed: true, variant: 'link' },
-  ],
+  compoundVariants: [{ className: 'underline', pressed: true, variant: 'link' }],
   defaultVariants: { size: 'md', variant: 'default' },
   variants: {
     pressed: { false: '', true: '' },
@@ -135,10 +133,7 @@ const HIT_SLOP: Record<ButtonSize, Insets | number> = {
   xs: { bottom: 10, top: 10 },
 };
 
-export type ButtonProps = Omit<
-  React.ComponentProps<typeof Pressable>,
-  'children'
-> &
+export type ButtonProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> &
   VariantProps<typeof buttonVariants> & {
     /**
      * Text is wrapped in the label; other children, such as icons, render as
@@ -181,10 +176,7 @@ export function Button({
       {({ pressed }) => (
         <>
           {isSolid && !isDisabled ? (
-            <View
-              className={highlightVariants({ pressed, size })}
-              pointerEvents="none"
-            />
+            <View className={highlightVariants({ pressed, size })} pointerEvents="none" />
           ) : null}
           {/* While loading, the content stays in place, invisible, so the
               button keeps its width under the spinner. */}

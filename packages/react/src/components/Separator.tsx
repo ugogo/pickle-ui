@@ -5,11 +5,7 @@ import { cn } from '../lib/utils';
 
 type SeparatorProps = React.ComponentProps<typeof SeparatorPrimitive>;
 
-function Separator({
-  className,
-  orientation = 'horizontal',
-  ...props
-}: SeparatorProps) {
+function Separator({ className, orientation = 'horizontal', ...props }: SeparatorProps) {
   return (
     <SeparatorPrimitive
       className={cn(

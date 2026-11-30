@@ -83,13 +83,7 @@ type LayoutStyleProps = {
   justify?: LayoutJustify;
 };
 
-function getLayoutClasses({
-  align,
-  gap,
-  gapX,
-  gapY,
-  justify,
-}: LayoutStyleProps) {
+function getLayoutClasses({ align, gap, gapX, gapY, justify }: LayoutStyleProps) {
   return cn(
     align === undefined ? undefined : alignClasses[align],
     gap === undefined ? undefined : gapClasses[gap],

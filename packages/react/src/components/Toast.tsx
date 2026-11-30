@@ -20,9 +20,7 @@ type SwipeDirection = 'down' | 'left' | 'right' | 'up';
 
 type ToastActionProps = React.ComponentProps<typeof ToastPrimitive.Action>;
 type ToastCloseProps = React.ComponentProps<typeof ToastPrimitive.Close>;
-type ToastDescriptionProps = React.ComponentProps<
-  typeof ToastPrimitive.Description
->;
+type ToastDescriptionProps = React.ComponentProps<typeof ToastPrimitive.Description>;
 type ToastObject = ToastPrimitive.Root.ToastObject;
 type ToastPosition =
   | 'bottom-center'
@@ -31,9 +29,7 @@ type ToastPosition =
   | 'top-center'
   | 'top-left'
   | 'top-right';
-type ToastProviderProps = React.ComponentProps<
-  typeof ToastPrimitive.Provider
-> & {
+type ToastProviderProps = React.ComponentProps<typeof ToastPrimitive.Provider> & {
   /**
    * Accessible name of each toast's close button.
    * @default 'Close'
@@ -92,10 +88,7 @@ const toastIcons: Record<string, React.ReactNode> = {
 function ToastAction({ className, ...props }: ToastActionProps) {
   return (
     <ToastPrimitive.Action
-      className={cn(
-        buttonVariants({ size: 'xs', variant: 'outline' }),
-        className,
-      )}
+      className={cn(buttonVariants({ size: 'xs', variant: 'outline' }), className)}
       data-slot="toast-action"
       {...props}
     />
@@ -135,13 +128,7 @@ function ToastDescription({ className, ...props }: ToastDescriptionProps) {
   );
 }
 
-function ToastList({
-  closeLabel,
-  position,
-}: {
-  closeLabel: string;
-  position: ToastPosition;
-}) {
+function ToastList({ closeLabel, position }: { closeLabel: string; position: ToastPosition }) {
   const { toasts } = ToastPrimitive.useToastManager();
 
   return toasts.map((toast) => (

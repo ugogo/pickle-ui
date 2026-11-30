@@ -39,17 +39,11 @@ function TooltipMatrixCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Tooltip>
       {row.key === 'icon' ? (
-        <Tooltip.Trigger
-          render={
-            <Button aria-label="Copy link" size="icon" variant="outline" />
-          }
-        >
+        <Tooltip.Trigger render={<Button aria-label="Copy link" size="icon" variant="outline" />}>
           <IconCopy />
         </Tooltip.Trigger>
       ) : (
-        <Tooltip.Trigger render={<Button variant="outline" />}>
-          Hover me
-        </Tooltip.Trigger>
+        <Tooltip.Trigger render={<Button variant="outline" />}>Hover me</Tooltip.Trigger>
       )}
       <Tooltip.Content side={side}>
         {row.key === 'icon' ? 'Copy link' : `Shown on the ${column.label}`}
@@ -62,11 +56,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-6xl" title="Tooltip">
       <Story.Section title="Sides and triggers">
-        <Story.Matrix
-          Cell={TooltipMatrixCell}
-          columns={SIDE_COLUMNS}
-          rows={TRIGGER_ROWS}
-        />
+        <Story.Matrix Cell={TooltipMatrixCell} columns={SIDE_COLUMNS} rows={TRIGGER_ROWS} />
       </Story.Section>
       <Story.Section title="Shared delay with Provider">
         <Text className="mb-4" tone="muted">
@@ -75,24 +65,14 @@ export const All: StoryDefinition = {
         <Tooltip.Provider delay={300}>
           <div className="flex gap-2">
             <Tooltip>
-              <Tooltip.Trigger
-                render={
-                  <Button aria-label="Edit" size="icon" variant="outline" />
-                }
-              >
+              <Tooltip.Trigger render={<Button aria-label="Edit" size="icon" variant="outline" />}>
                 <IconEdit />
               </Tooltip.Trigger>
               <Tooltip.Content>Edit</Tooltip.Content>
             </Tooltip>
             <Tooltip>
               <Tooltip.Trigger
-                render={
-                  <Button
-                    aria-label="Duplicate"
-                    size="icon"
-                    variant="outline"
-                  />
-                }
+                render={<Button aria-label="Duplicate" size="icon" variant="outline" />}
               >
                 <IconCopy />
               </Tooltip.Trigger>
@@ -100,9 +80,7 @@ export const All: StoryDefinition = {
             </Tooltip>
             <Tooltip>
               <Tooltip.Trigger
-                render={
-                  <Button aria-label="Delete" size="icon" variant="outline" />
-                }
+                render={<Button aria-label="Delete" size="icon" variant="outline" />}
               >
                 <IconTrash />
               </Tooltip.Trigger>

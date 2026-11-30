@@ -41,17 +41,9 @@ describe('Flex', () => {
   });
 
   it('lets className override the props', async () => {
-    await render(
-      <Flex
-        className="custom-class flex-row"
-        direction="column"
-        testID="flex"
-      />,
-    );
+    await render(<Flex className="custom-class flex-row" direction="column" testID="flex" />);
 
-    expect(classesOf('flex')).toEqual(
-      expect.arrayContaining(['flex-row', 'custom-class']),
-    );
+    expect(classesOf('flex')).toEqual(expect.arrayContaining(['flex-row', 'custom-class']));
     expect(classesOf('flex')).not.toContain('flex-col');
   });
 });

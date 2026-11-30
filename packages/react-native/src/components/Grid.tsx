@@ -123,9 +123,7 @@ export function Grid({
           className={cn(
             'flex-row',
             gapX === undefined ? undefined : gapXClasses[gapX],
-            distribution === undefined
-              ? undefined
-              : contentClasses[distribution],
+            distribution === undefined ? undefined : contentClasses[distribution],
             placeContent === 'stretch' ? 'grow' : undefined,
           )}
           key={row}
@@ -134,20 +132,12 @@ export function Grid({
             <View
               className={cn(
                 'flex-1',
-                placeItems === undefined
-                  ? undefined
-                  : horizontalClasses[placeItems],
+                placeItems === undefined ? undefined : horizontalClasses[placeItems],
                 vertical === undefined ? undefined : verticalClasses[vertical],
               )}
               key={column}
             >
-              {
-                items[
-                  byColumn
-                    ? column * rowCount + row
-                    : row * columnCount + column
-                ]
-              }
+              {items[byColumn ? column * rowCount + row : row * columnCount + column]}
             </View>
           ))}
         </View>

@@ -1,10 +1,4 @@
-import {
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-  within,
-} from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { describe, expect, it, vi } from 'vitest';
@@ -137,13 +131,8 @@ describe('Form', () => {
   it('displays field errors from React Hook Form state', async () => {
     render(<TestForm onSubmit={vi.fn()} withEmailError />);
 
-    expect(
-      await screen.findByText('Enter a valid email address.'),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
-      'aria-invalid',
-      'true',
-    );
+    expect(await screen.findByText('Enter a valid email address.')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true');
   });
 
   it('marks controlled boolean fields invalid from React Hook Form state', async () => {
@@ -157,15 +146,15 @@ describe('Form', () => {
       />,
     );
 
-    expect(
-      await screen.findByText('Choose a product update preference.'),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('switch', { name: 'Product updates' }),
-    ).toHaveAttribute('aria-invalid', 'true');
-    expect(
-      screen.getByRole('checkbox', { name: 'Accept terms' }),
-    ).toHaveAttribute('aria-invalid', 'true');
+    expect(await screen.findByText('Choose a product update preference.')).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Product updates' })).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
+    expect(screen.getByRole('checkbox', { name: 'Accept terms' })).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
   });
 
   describe('group fields', () => {
@@ -240,9 +229,7 @@ describe('Form', () => {
       const group = screen.getByRole('group', { name: 'Choices' });
 
       for (const name of ['Butter or margarine', 'Milk or cream']) {
-        expect(
-          within(group).getByRole('radiogroup', { name }),
-        ).toBeInTheDocument();
+        expect(within(group).getByRole('radiogroup', { name })).toBeInTheDocument();
       }
     });
 
@@ -250,12 +237,12 @@ describe('Form', () => {
       render(<ListForm withErrors />);
 
       expect(await screen.findByText('Pick one.')).toBeInTheDocument();
-      expect(
-        screen.getByRole('checkbox', { name: 'Flour' }),
-      ).toHaveAccessibleDescription('Pick one.');
-      expect(
-        screen.getByRole('radiogroup', { name: 'Milk or cream' }),
-      ).toHaveAccessibleDescription('Choose.');
+      expect(screen.getByRole('checkbox', { name: 'Flour' })).toHaveAccessibleDescription(
+        'Pick one.',
+      );
+      expect(screen.getByRole('radiogroup', { name: 'Milk or cream' })).toHaveAccessibleDescription(
+        'Choose.',
+      );
     });
   });
 
@@ -319,9 +306,7 @@ describe('Form', () => {
                   {(value: Fruit[]) => (
                     <>
                       {value.map((tag) => (
-                        <Form.Combobox.Chip key={tag.value}>
-                          {tag.label}
-                        </Form.Combobox.Chip>
+                        <Form.Combobox.Chip key={tag.value}>{tag.label}</Form.Combobox.Chip>
                       ))}
                       <Form.Combobox.ChipsInput />
                     </>
@@ -362,9 +347,7 @@ describe('Form', () => {
       fireEvent.click(await screen.findByRole('option', { name: 'Banana' }));
 
       type('Tags', 'Kiwi');
-      fireEvent.click(
-        await screen.findByRole('option', { name: 'Create "Kiwi"' }),
-      );
+      fireEvent.click(await screen.findByRole('option', { name: 'Create "Kiwi"' }));
 
       fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
 

@@ -55,15 +55,7 @@ export type TextProps = Omit<VariantProps<typeof textVariants>, 'nested'> &
     truncate?: boolean;
   };
 
-export function Text({
-  className,
-  style,
-  tone,
-  truncate,
-  variant,
-  weight,
-  ...props
-}: TextProps) {
+export function Text({ className, style, tone, truncate, variant, weight, ...props }: TextProps) {
   const nested = use(TextNestingContext);
   // Only a top-level Text defaults to `body`; a nested one keeps its parent's.
   const resolvedVariant = variant === undefined && !nested ? 'body' : variant;
@@ -71,14 +63,9 @@ export function Text({
   const text = (
     <NativeText
       accessibilityRole={
-        !nested && resolvedVariant && HEADINGS.has(resolvedVariant)
-          ? 'header'
-          : undefined
+        !nested && resolvedVariant && HEADINGS.has(resolvedVariant) ? 'header' : undefined
       }
-      className={cn(
-        textVariants({ nested, tone, variant: resolvedVariant, weight }),
-        className,
-      )}
+      className={cn(textVariants({ nested, tone, variant: resolvedVariant, weight }), className)}
       numberOfLines={truncate && !nested ? 1 : undefined}
       style={resolvedVariant === 'code' ? [styles.code, style] : style}
       {...props}

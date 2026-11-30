@@ -1,10 +1,4 @@
-import {
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-  within,
-} from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { Drawer, type DrawerContentProps } from './Drawer';
@@ -68,13 +62,8 @@ describe('Drawer', () => {
 
     const drawer = await openDrawer();
 
-    expect(within(drawer).getByText('Two items')).toHaveAttribute(
-      'data-slot',
-      'drawer-panel',
-    );
-    expect(
-      drawer.querySelector('[data-slot=drawer-footer]'),
-    ).toBeInTheDocument();
+    expect(within(drawer).getByText('Two items')).toHaveAttribute('data-slot', 'drawer-panel');
+    expect(drawer.querySelector('[data-slot=drawer-footer]')).toBeInTheDocument();
   });
 
   it('closes from the close button when showCloseButton is set', async () => {
@@ -83,22 +72,16 @@ describe('Drawer', () => {
     const drawer = await openDrawer();
     fireEvent.click(within(drawer).getByRole('button', { name: 'Close' }));
 
-    await waitFor(() =>
-      expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
   it('closes from Drawer.Close', async () => {
     renderDrawer();
 
     const drawer = await openDrawer();
-    fireEvent.click(
-      within(drawer).getByRole('button', { name: 'Keep shopping' }),
-    );
+    fireEvent.click(within(drawer).getByRole('button', { name: 'Keep shopping' }));
 
-    await waitFor(() =>
-      expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
   it('names the close button with closeLabel', async () => {
@@ -106,9 +89,7 @@ describe('Drawer', () => {
 
     const drawer = await openDrawer();
 
-    expect(
-      within(drawer).getByRole('button', { name: 'Fermer' }),
-    ).toBeInTheDocument();
+    expect(within(drawer).getByRole('button', { name: 'Fermer' })).toBeInTheDocument();
   });
 
   it('has no close button by default', async () => {
@@ -116,8 +97,6 @@ describe('Drawer', () => {
 
     const drawer = await openDrawer();
 
-    expect(
-      within(drawer).queryByRole('button', { name: 'Close' }),
-    ).not.toBeInTheDocument();
+    expect(within(drawer).queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
   });
 });

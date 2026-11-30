@@ -21,10 +21,7 @@ describe('Menu', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
 
-    expect(await screen.findByRole('menu')).toHaveAttribute(
-      'data-slot',
-      'menu-content',
-    );
+    expect(await screen.findByRole('menu')).toHaveAttribute('data-slot', 'menu-content');
     expect(screen.getByRole('button', { name: 'Actions' })).toHaveAttribute(
       'aria-expanded',
       'true',
@@ -62,21 +59,16 @@ describe('Menu', () => {
       </Menu>,
     );
 
-    expect(
-      screen.getByRole('menuitemcheckbox', { name: 'Status bar' }),
-    ).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('menuitemcheckbox', { name: 'Status bar' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
     expect(screen.getByRole('menuitemradio', { name: 'Dark' })).toHaveAttribute(
       'aria-checked',
       'true',
     );
-    expect(screen.getByText('Panels')).toHaveAttribute(
-      'data-slot',
-      'menu-group-label',
-    );
-    expect(screen.getByText('⌘,')).toHaveAttribute(
-      'data-slot',
-      'menu-shortcut',
-    );
+    expect(screen.getByText('Panels')).toHaveAttribute('data-slot', 'menu-group-label');
+    expect(screen.getByText('⌘,')).toHaveAttribute('data-slot', 'menu-shortcut');
   });
 
   it('opens a submenu from its sub trigger', async () => {
@@ -100,8 +92,6 @@ describe('Menu', () => {
 
     fireEvent.click(subTrigger);
 
-    expect(
-      await screen.findByRole('menuitem', { name: 'Email' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('menuitem', { name: 'Email' })).toBeInTheDocument();
   });
 });

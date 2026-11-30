@@ -66,11 +66,7 @@ function SignUpForm() {
         label="Email"
         name="email"
       >
-        <Form.Input
-          autoCapitalize="none"
-          autoComplete="email"
-          inputMode="email"
-        />
+        <Form.Input autoCapitalize="none" autoComplete="email" inputMode="email" />
       </Form.Field>
 
       <Form.Field label="Username" name="username">
@@ -80,34 +76,18 @@ function SignUpForm() {
         </Form.InputGroup>
       </Form.Field>
 
-      <Form.Field
-        description="At least 8 characters."
-        label="Password"
-        name="password"
-      >
+      <Form.Field description="At least 8 characters." label="Password" name="password">
         <Form.Input autoComplete="new-password" secureTextEntry />
       </Form.Field>
 
       <Form.Field label="Full name">
         <Form.InputGroup>
-          <Form.Input
-            accessibilityLabel="First name"
-            name="firstName"
-            placeholder="First"
-          />
-          <Form.Input
-            accessibilityLabel="Last name"
-            name="lastName"
-            placeholder="Last"
-          />
+          <Form.Input accessibilityLabel="First name" name="firstName" placeholder="First" />
+          <Form.Input accessibilityLabel="Last name" name="lastName" placeholder="Last" />
         </Form.InputGroup>
       </Form.Field>
 
-      <Form.Field
-        description="A sentence or two for your public profile."
-        label="Bio"
-        name="bio"
-      >
+      <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
         <Form.Textarea placeholder="Tell us about yourself" />
       </Form.Field>
 
@@ -134,9 +114,7 @@ function SignUpForm() {
 
       <Form.Button>Create account</Form.Button>
 
-      {submitted ? (
-        <Text tone="muted">Account created for {submitted.email}.</Text>
-      ) : null}
+      {submitted ? <Text tone="muted">Account created for {submitted.email}.</Text> : null}
     </Form>
   );
 }

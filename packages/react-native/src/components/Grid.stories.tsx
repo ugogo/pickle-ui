@@ -18,13 +18,11 @@ export const All: StoryDefinition = {
     <Story.Layout className="max-w-6xl" title="Grid">
       <Story.Section title="Columns and gaps">
         <Grid columns={3} gap={4}>
-          {['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'].map(
-            (label) => (
-              <Item className="min-h-20" key={label}>
-                {label}
-              </Item>
-            ),
-          )}
+          {['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'].map((label) => (
+            <Item className="min-h-20" key={label}>
+              {label}
+            </Item>
+          ))}
         </Grid>
       </Story.Section>
 

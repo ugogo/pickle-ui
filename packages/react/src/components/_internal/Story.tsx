@@ -66,12 +66,7 @@ function Matrix({
       : `minmax(${cellWidth}, 1fr)`;
 
   return (
-    <div
-      className={cn(
-        'border-border bg-card/20 overflow-x-auto rounded-md border',
-        className,
-      )}
-    >
+    <div className={cn('border-border bg-card/20 overflow-x-auto rounded-md border', className)}>
       <div
         className="grid min-w-max"
         style={{
@@ -87,13 +82,9 @@ function Matrix({
             )}
             key={column.key}
           >
-            <div className="text-foreground text-sm font-medium">
-              {column.label}
-            </div>
+            <div className="text-foreground text-sm font-medium">{column.label}</div>
             {column.description ? (
-              <div className="text-muted-foreground mt-1 text-xs">
-                {column.description}
-              </div>
+              <div className="text-muted-foreground mt-1 text-xs">{column.description}</div>
             ) : null}
           </div>
         ))}
@@ -106,13 +97,9 @@ function Matrix({
                 rowIndex < rows.length - 1 && 'border-b',
               )}
             >
-              <div className="text-foreground text-sm font-medium">
-                {row.label}
-              </div>
+              <div className="text-foreground text-sm font-medium">{row.label}</div>
               {row.description ? (
-                <div className="text-muted-foreground mt-1 max-w-40 text-xs">
-                  {row.description}
-                </div>
+                <div className="text-muted-foreground mt-1 max-w-40 text-xs">{row.description}</div>
               ) : null}
             </div>
             {columns.map((column, columnIndex) => (
@@ -153,8 +140,4 @@ const Story = Object.assign(Layout, {
 });
 
 export { Story };
-export type {
-  ComponentMatrixCellProps,
-  ComponentMatrixColumn,
-  ComponentMatrixRow,
-};
+export type { ComponentMatrixCellProps, ComponentMatrixColumn, ComponentMatrixRow };

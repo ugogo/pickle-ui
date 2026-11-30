@@ -63,11 +63,7 @@ const WEIGHT_ROWS: { key: TextWeight; label: string }[] = [
 function FontCell({ column }: ComponentMatrixCellProps) {
   return (
     <ScopedVariables
-      variables={
-        column.key
-          ? { '--font-heading': column.key, '--font-sans': column.key }
-          : {}
-      }
+      variables={column.key ? { '--font-heading': column.key, '--font-sans': column.key } : {}}
     >
       <Card className="w-80">
         <Card.Header>
@@ -124,11 +120,7 @@ export const All: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Tone (color axis)">
-        <Story.Matrix
-          Cell={ToneCell}
-          columns={TONE_COLUMNS}
-          rows={VARIANT_ROWS.slice(0, 4)}
-        />
+        <Story.Matrix Cell={ToneCell} columns={TONE_COLUMNS} rows={VARIANT_ROWS.slice(0, 4)} />
       </Story.Section>
 
       <Story.Section title="Weight">
@@ -161,9 +153,7 @@ export const All: StoryDefinition = {
 
       <Story.Section title="Truncate">
         <View className="border-border w-64 rounded-md border p-3">
-          <Text truncate>
-            A project name long enough to run past the edge of its container
-          </Text>
+          <Text truncate>A project name long enough to run past the edge of its container</Text>
         </View>
       </Story.Section>
     </Story.Layout>

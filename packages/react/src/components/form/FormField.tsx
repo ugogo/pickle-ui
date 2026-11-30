@@ -5,21 +5,14 @@ import * as React from 'react';
 import { useFormState } from 'react-hook-form';
 
 import { cn } from '../../lib/utils';
-import {
-  FormFieldContext,
-  getErrorMessage,
-  useFormMethods,
-} from './Form.context';
+import { FormFieldContext, getErrorMessage, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
 import { type FormRadioGroupProps, FormRadioGroupRoot } from './FormRadioGroup';
 import { type FormSelectProps, FormSelectRoot } from './FormSelect';
 
-type FormFieldProps = Omit<
-  React.ComponentProps<typeof Field.Root>,
-  'children'
-> & {
+type FormFieldProps = Omit<React.ComponentProps<typeof Field.Root>, 'children'> & {
   children: React.ReactNode;
   controlId?: string;
   description?: React.ReactNode;
@@ -104,9 +97,7 @@ function FormFieldRoot({
           {label}
         </FormFieldLabel>
       ) : null}
-      <FormFieldContext.Provider value={contextValue}>
-        {children}
-      </FormFieldContext.Provider>
+      <FormFieldContext.Provider value={contextValue}>{children}</FormFieldContext.Provider>
       {errorMessage ? (
         <FormError match>{errorMessage}</FormError>
       ) : description ? (
@@ -122,9 +113,7 @@ function isFormRadioGroupElement(
   return React.isValidElement(child) && child.type === FormRadioGroupRoot;
 }
 
-function isFormSelectElement(
-  child: React.ReactNode,
-): child is React.ReactElement<FormSelectProps> {
+function isFormSelectElement(child: React.ReactNode): child is React.ReactElement<FormSelectProps> {
   return React.isValidElement(child) && child.type === FormSelectRoot;
 }
 

@@ -7,14 +7,7 @@
  * `ScopedVariables` or `Uniwind.updateCSSVariables`.
  */
 
-import {
-  clampChroma,
-  converter,
-  formatCss,
-  type Oklch,
-  parse,
-  wcagContrast,
-} from 'culori';
+import { clampChroma, converter, formatCss, type Oklch, parse, wcagContrast } from 'culori';
 
 type Theme = {
   dark: ThemeVariables;
@@ -98,8 +91,7 @@ function brandVariables(primary: Oklch): ThemeVariables {
 
 /** White or near-black, whichever reads better on the given fill. */
 function foregroundFor(fill: Oklch) {
-  return wcagContrast(fill, LIGHT_FOREGROUND) >=
-    wcagContrast(fill, DARK_FOREGROUND)
+  return wcagContrast(fill, LIGHT_FOREGROUND) >= wcagContrast(fill, DARK_FOREGROUND)
     ? LIGHT_FOREGROUND
     : DARK_FOREGROUND;
 }
@@ -138,10 +130,4 @@ function sharedVariables({ fonts, radius }: ThemeOptions): ThemeVariables {
   return variables;
 }
 
-export type {
-  Theme,
-  ThemeCssOptions,
-  ThemeFonts,
-  ThemeOptions,
-  ThemeVariables,
-};
+export type { Theme, ThemeCssOptions, ThemeFonts, ThemeOptions, ThemeVariables };

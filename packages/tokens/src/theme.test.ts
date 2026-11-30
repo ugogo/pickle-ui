@@ -37,9 +37,7 @@ describe('createTheme', () => {
   });
 
   it('rejects colors it cannot parse', () => {
-    expect(() => createTheme({ primary: 'not-a-color' })).toThrow(
-      /not a valid CSS color/,
-    );
+    expect(() => createTheme({ primary: 'not-a-color' })).toThrow(/not a valid CSS color/);
   });
 });
 

@@ -35,11 +35,7 @@ function SidebarFooter({ className, ...props }: SidebarFooterProps) {
 
 function SidebarGroup({ className, ...props }: SidebarGroupProps) {
   return (
-    <div
-      className={cn('flex flex-col gap-1', className)}
-      data-slot="sidebar-group"
-      {...props}
-    />
+    <div className={cn('flex flex-col gap-1', className)} data-slot="sidebar-group" {...props} />
   );
 }
 
@@ -68,29 +64,15 @@ function SidebarHeader({ className, ...props }: SidebarHeaderProps) {
 
 function SidebarMenu({ className, ...props }: SidebarMenuProps) {
   return (
-    <nav
-      className={cn('flex flex-col gap-1', className)}
-      data-slot="sidebar-menu"
-      {...props}
-    />
+    <nav className={cn('flex flex-col gap-1', className)} data-slot="sidebar-menu" {...props} />
   );
 }
 
 function SidebarMenuItem({ className, ...props }: SidebarMenuItemProps) {
-  return (
-    <li
-      className={cn('w-full', className)}
-      data-slot="sidebar-menu-item"
-      {...props}
-    />
-  );
+  return <li className={cn('w-full', className)} data-slot="sidebar-menu-item" {...props} />;
 }
 
-function SidebarMenuLink({
-  children,
-  className,
-  ...props
-}: SidebarMenuLinkProps) {
+function SidebarMenuLink({ children, className, ...props }: SidebarMenuLinkProps) {
   return (
     <a
       className={cn(

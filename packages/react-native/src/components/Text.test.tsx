@@ -18,18 +18,13 @@ describe('Text', () => {
     );
 
     expect(screen.getByRole('header', { name: 'Projects' })).toBeOnTheScreen();
-    expect(
-      screen.queryByRole('header', { name: 'Everything in flight' }),
-    ).toBeNull();
+    expect(screen.queryByRole('header', { name: 'Everything in flight' })).toBeNull();
   });
 
   it('cuts truncated text to one line', async () => {
     await render(<Text truncate>A long project name</Text>);
 
-    expect(screen.getByText('A long project name')).toHaveProp(
-      'numberOfLines',
-      1,
-    );
+    expect(screen.getByText('A long project name')).toHaveProp('numberOfLines', 1);
   });
 
   it('sets the code variant in a monospace font', async () => {
@@ -62,10 +57,7 @@ describe('Text', () => {
       </Text>,
     );
 
-    expect(screen.getByText('pnpm test')).toHaveProp(
-      'className',
-      'text-code bg-muted',
-    );
+    expect(screen.getByText('pnpm test')).toHaveProp('className', 'text-code bg-muted');
   });
 
   it('does not announce or truncate a nested Text', async () => {

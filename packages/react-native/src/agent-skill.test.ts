@@ -25,9 +25,7 @@ describe('agent skill', () => {
     const readme = read('README.md');
 
     expect(
-      entryNames.filter(
-        (name) => !readme.includes(`@pickle-ui/react-native/${name}\``),
-      ),
+      entryNames.filter((name) => !readme.includes(`@pickle-ui/react-native/${name}\``)),
     ).toEqual([]);
   });
 });

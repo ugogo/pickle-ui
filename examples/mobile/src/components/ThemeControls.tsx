@@ -47,10 +47,7 @@ export function ThemeControls({ brand, onBrandChange }: ThemeControlsProps) {
                 key={value}
                 onPress={() => Uniwind.setTheme(value)}
               >
-                <Text
-                  className="capitalize"
-                  tone={scheme === value ? undefined : 'muted'}
-                >
+                <Text className="capitalize" tone={scheme === value ? undefined : 'muted'}>
                   {value}
                 </Text>
               </Pressable>
@@ -59,11 +56,7 @@ export function ThemeControls({ brand, onBrandChange }: ThemeControlsProps) {
 
           <XStack gap={3}>
             {/* This card sits outside the brand scope, so `bg-primary` is global.css's green. */}
-            <Swatch
-              label="Pickle"
-              onPress={() => onBrandChange(null)}
-              selected={brand === null}
-            />
+            <Swatch label="Pickle" onPress={() => onBrandChange(null)} selected={brand === null} />
             {/* Each swatch reads `bg-primary` through its brand's tokens:
               `createTheme` writes oklch(), which Uniwind resolves but a raw
               `style` color doesn't. */}

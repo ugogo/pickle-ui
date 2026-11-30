@@ -12,11 +12,7 @@ import { Switch, type SwitchProps } from './Switch';
 
 type FormSwitchProps = WithoutAriaInvalid<SwitchProps>;
 
-function FormSwitchRoot({
-  id: idProp,
-  name: nameProp,
-  ...props
-}: FormSwitchProps) {
+function FormSwitchRoot({ id: idProp, name: nameProp, ...props }: FormSwitchProps) {
   const { control } = useFormMethods();
   const name = useRequiredFieldName(nameProp, 'Form.Switch');
   const { field } = useController({

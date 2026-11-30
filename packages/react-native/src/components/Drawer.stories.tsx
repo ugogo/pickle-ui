@@ -113,17 +113,13 @@ function DrawerCell({ column }: ComponentMatrixCellProps) {
     <Drawer onOpenChange={setOpen} open={open}>
       <Drawer.Trigger variant="outline">Open</Drawer.Trigger>
       <Drawer.Content showCloseButton={content === 'close-button'}>
-        {content === 'form' ? (
-          <ProfileForm onSaved={() => setOpen(false)} />
-        ) : null}
+        {content === 'form' ? <ProfileForm onSaved={() => setOpen(false)} /> : null}
         {content === 'list' ? <ActivityContent /> : null}
         {content === 'close-button' ? (
           <>
             <Drawer.Header>
               <Drawer.Title>Share link</Drawer.Title>
-              <Drawer.Description>
-                Anyone with the link can view this project.
-              </Drawer.Description>
+              <Drawer.Description>Anyone with the link can view this project.</Drawer.Description>
             </Drawer.Header>
             <Drawer.Panel>
               <Input readOnly value="https://pickle-ui.dev/p/8f2a" />
@@ -158,11 +154,7 @@ function ProfileForm({ onSaved }: { onSaved: () => void }) {
         <Form.Field label="Name" name="name">
           <Form.Input autoComplete="name" />
         </Form.Field>
-        <Form.Field
-          description="Shown on your public profile."
-          label="Username"
-          name="username"
-        >
+        <Form.Field description="Shown on your public profile." label="Username" name="username">
           <Form.Input autoCapitalize="none" autoComplete="username" />
         </Form.Field>
       </Drawer.Panel>
@@ -175,8 +167,7 @@ function ProfileForm({ onSaved }: { onSaved: () => void }) {
 }
 
 function SnapPointsCell({ column }: ComponentMatrixCellProps) {
-  const { snapPoints } =
-    SNAP_POINT_COLUMNS.find(({ key }) => key === column.key) ?? {};
+  const { snapPoints } = SNAP_POINT_COLUMNS.find(({ key }) => key === column.key) ?? {};
 
   return (
     <Drawer snapPoints={snapPoints}>
@@ -193,8 +184,8 @@ export const All: StoryDefinition = {
     <Story.Layout className="max-w-5xl" title="Drawer">
       <Story.Section title="Content">
         <Text className="mb-4" tone="muted">
-          The platform&apos;s bottom sheet, through Expo UI. It sizes itself to
-          its content and closes when swiped down.
+          The platform&apos;s bottom sheet, through Expo UI. It sizes itself to its content and
+          closes when swiped down.
         </Text>
         <Story.Matrix
           Cell={DrawerCell}
@@ -210,9 +201,9 @@ export const All: StoryDefinition = {
       </Story.Section>
       <Story.Section title="Snap points">
         <Text className="mb-4" tone="muted">
-          A number up to 1 is a fraction of the screen&apos;s height, a larger
-          one a height in points. Android&apos;s sheet is as tall as the largest
-          and can also rest at half the screen.
+          A number up to 1 is a fraction of the screen&apos;s height, a larger one a height in
+          points. Android&apos;s sheet is as tall as the largest and can also rest at half the
+          screen.
         </Text>
         <Story.Matrix
           Cell={SnapPointsCell}

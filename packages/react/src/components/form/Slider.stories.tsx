@@ -39,24 +39,20 @@ function SliderAnatomy() {
         <div className="flex items-start gap-3">
           <span className="mt-0.5 size-4 shrink-0 rounded-sm bg-sky-500/15 outline outline-sky-500/40 outline-dashed" />
           <div>
-            <dt className="text-foreground text-sm font-medium">
-              Bar hit area
-            </dt>
+            <dt className="text-foreground text-sm font-medium">Bar hit area</dt>
             <dd className="text-muted-foreground mt-1 text-xs">
-              The <code>Slider.Control</code> padding. The visible track stays
-              thin, but the grabbable region extends above and below it.
+              The <code>Slider.Control</code> padding. The visible track stays thin, but the
+              grabbable region extends above and below it.
             </dd>
           </div>
         </div>
         <div className="flex items-start gap-3">
           <span className="mt-0.5 size-4 shrink-0 rounded-full bg-fuchsia-500/25 outline outline-fuchsia-500/50 outline-dashed" />
           <div>
-            <dt className="text-foreground text-sm font-medium">
-              Thumb hit area
-            </dt>
+            <dt className="text-foreground text-sm font-medium">Thumb hit area</dt>
             <dd className="text-muted-foreground mt-1 text-xs">
-              A <code>::before</code> pseudo-element inset around the thumb,
-              enlarging the grab target without changing its visual size.
+              A <code>::before</code> pseudo-element inset around the thumb, enlarging the grab
+              target without changing its visual size.
             </dd>
           </div>
         </div>
@@ -69,13 +65,7 @@ function SliderMatrixCell({ column, row }: ComponentMatrixCellProps) {
   return <SliderPreview columnKey={column.key} rowKey={row.key} />;
 }
 
-function SliderPreview({
-  columnKey,
-  rowKey,
-}: {
-  columnKey: string;
-  rowKey: string;
-}) {
+function SliderPreview({ columnKey, rowKey }: { columnKey: string; rowKey: string }) {
   const isRange = rowKey === 'range';
   const isStepped = columnKey === 'stepped';
   const max = columnKey === 'wide' ? 500 : isStepped ? 12 : 100;

@@ -113,11 +113,7 @@ function CreatableFruit() {
         return fruit;
       }}
     >
-      <Combobox.Input
-        aria-label="Fruit"
-        className="w-64"
-        placeholder="Type a new fruit…"
-      />
+      <Combobox.Input aria-label="Fruit" className="w-64" placeholder="Type a new fruit…" />
       <Combobox.Content>
         <Combobox.List>
           {(fruit: Fruit) => (
@@ -178,12 +174,7 @@ function CreatableTags() {
   );
 }
 
-function FruitCombobox({
-  disabled,
-  focus,
-  invalid,
-  value,
-}: FruitComboboxStateProps) {
+function FruitCombobox({ disabled, focus, invalid, value }: FruitComboboxStateProps) {
   return (
     <Combobox defaultValue={value} disabled={disabled} items={FRUITS}>
       <Combobox.Input
@@ -212,9 +203,7 @@ function FruitCombobox({
 function StartsWithFruit() {
   return (
     <Combobox
-      filter={(fruit: Fruit, query) =>
-        fruit.label.toLowerCase().startsWith(query.toLowerCase())
-      }
+      filter={(fruit: Fruit, query) => fruit.label.toLowerCase().startsWith(query.toLowerCase())}
       items={FRUITS}
     >
       <Combobox.Input
@@ -253,17 +242,10 @@ export const All: StoryDefinition = {
       <Story.Section title="Label and clear">
         <Combobox defaultValue={FRUITS[6]} items={FRUITS}>
           <div className="flex w-64 flex-col gap-2">
-            <label
-              className="text-sm leading-none font-medium"
-              htmlFor="favorite-fruit"
-            >
+            <label className="text-sm leading-none font-medium" htmlFor="favorite-fruit">
               Favorite fruit
             </label>
-            <Combobox.Input
-              id="favorite-fruit"
-              placeholder="Search fruits…"
-              showClear
-            />
+            <Combobox.Input id="favorite-fruit" placeholder="Search fruits…" showClear />
           </div>
           <Combobox.Content>
             <Combobox.Empty>No fruit found.</Combobox.Empty>
@@ -305,11 +287,7 @@ export const All: StoryDefinition = {
 
       <Story.Section title="Groups">
         <Combobox items={PRODUCE}>
-          <Combobox.Input
-            aria-label="Produce"
-            className="w-64"
-            placeholder="Search produce…"
-          />
+          <Combobox.Input aria-label="Produce" className="w-64" placeholder="Search produce…" />
           <Combobox.Content>
             <Combobox.Empty>Nothing found.</Combobox.Empty>
             <Combobox.List>
@@ -338,9 +316,7 @@ export const All: StoryDefinition = {
               {(value: Fruit[]) => (
                 <>
                   {value.map((fruit) => (
-                    <Combobox.Chip key={fruit.value}>
-                      {fruit.label}
-                    </Combobox.Chip>
+                    <Combobox.Chip key={fruit.value}>{fruit.label}</Combobox.Chip>
                   ))}
                   <Combobox.ChipsInput
                     aria-label="Fruits"

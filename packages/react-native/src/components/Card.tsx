@@ -24,20 +24,11 @@ function CardContent({ className, ...props }: CardContentProps) {
 }
 
 function CardDescription({ className, ...props }: CardDescriptionProps) {
-  return (
-    <Text
-      className={cn('text-sm', className)}
-      tone="muted"
-      variant="body"
-      {...props}
-    />
-  );
+  return <Text className={cn('text-sm', className)} tone="muted" variant="body" {...props} />;
 }
 
 function CardFooter({ className, ...props }: CardFooterProps) {
-  return (
-    <View className={cn('flex-row items-center px-6', className)} {...props} />
-  );
+  return <View className={cn('flex-row items-center px-6', className)} {...props} />;
 }
 
 /**
@@ -48,9 +39,7 @@ function CardHeader({ children, className, ...props }: CardHeaderProps) {
   const actions: React.ReactNode[] = [];
   const rest: React.ReactNode[] = [];
   for (const child of Children.toArray(children)) {
-    (isValidElement(child) && child.type === CardAction ? actions : rest).push(
-      child,
-    );
+    (isValidElement(child) && child.type === CardAction ? actions : rest).push(child);
   }
 
   if (actions.length === 0) {
@@ -62,10 +51,7 @@ function CardHeader({ children, className, ...props }: CardHeaderProps) {
   }
 
   return (
-    <View
-      className={cn('flex-row items-start gap-4 px-6', className)}
-      {...props}
-    >
+    <View className={cn('flex-row items-start gap-4 px-6', className)} {...props}>
       <View className="flex-1 gap-1.5">{rest}</View>
       {actions}
     </View>
@@ -89,11 +75,7 @@ function CardRoot({ className, ...props }: CardProps) {
 // above a line as tall as its font size.
 function CardTitle({ className, ...props }: CardTitleProps) {
   return (
-    <Text
-      className={cn('text-card-foreground font-heading', className)}
-      variant="h3"
-      {...props}
-    />
+    <Text className={cn('text-card-foreground font-heading', className)} variant="h3" {...props} />
   );
 }
 
@@ -106,12 +88,4 @@ const Card = Object.assign(CardRoot, {
   Title: CardTitle,
 });
 
-export {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-};
+export { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };

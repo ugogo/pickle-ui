@@ -17,17 +17,9 @@ describe('Slider', () => {
         defaultValue={40}
       />,
     );
-    expect(container.querySelector('[data-slot="slider-control"]')).toHaveClass(
-      'control-x',
-    );
-    expect(container.querySelector('[data-slot="slider-track"]')).toHaveClass(
-      'track-x',
-    );
-    expect(
-      container.querySelector('[data-slot="slider-indicator"]'),
-    ).toHaveClass('indicator-x');
-    expect(container.querySelector('[data-slot="slider-thumb"]')).toHaveClass(
-      'thumb-x',
-    );
+    expect(container.querySelector('[data-slot="slider-control"]')).toHaveClass('control-x');
+    expect(container.querySelector('[data-slot="slider-track"]')).toHaveClass('track-x');
+    expect(container.querySelector('[data-slot="slider-indicator"]')).toHaveClass('indicator-x');
+    expect(container.querySelector('[data-slot="slider-thumb"]')).toHaveClass('thumb-x');
   });
 });

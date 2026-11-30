@@ -31,8 +31,7 @@ const inputGroupAddonVariants = cva(
 type InputGroupAddonProps = React.ComponentProps<'div'> &
   VariantProps<typeof inputGroupAddonVariants>;
 
-type InputGroupButtonProps = ButtonProps &
-  VariantProps<typeof inputGroupAddonVariants>;
+type InputGroupButtonProps = ButtonProps & VariantProps<typeof inputGroupAddonVariants>;
 
 type InputGroupInputProps = InputProps;
 
@@ -40,11 +39,7 @@ type InputGroupProps = React.ComponentProps<'div'>;
 
 type InputGroupTextProps = React.ComponentProps<'span'>;
 
-function InputGroupAddon({
-  align = 'inline-start',
-  className,
-  ...props
-}: InputGroupAddonProps) {
+function InputGroupAddon({ align = 'inline-start', className, ...props }: InputGroupAddonProps) {
   return (
     // react-doctor-disable-next-line react-doctor/no-static-element-interactions -- mousedown delegates focus to the grouped input without making the addon itself a separate control
     <div
@@ -64,9 +59,9 @@ function InputGroupAddon({
         event.preventDefault();
 
         const parent = event.currentTarget.parentElement;
-        const input = parent?.querySelector<
-          HTMLInputElement | HTMLTextAreaElement
-        >('input, textarea');
+        const input = parent?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+          'input, textarea',
+        );
 
         if (input && !parent?.querySelector('input:focus, textarea:focus')) {
           input.focus();

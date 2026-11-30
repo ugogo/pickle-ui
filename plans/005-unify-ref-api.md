@@ -50,9 +50,7 @@ the same way.
 
   ```tsx
   export interface ButtonProps
-    extends
-      React.ButtonHTMLAttributes<HTMLButtonElement>,
-      VariantProps<typeof buttonVariants> {}
+    extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {}
 
   const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ({ className, size, type = 'button', variant, ...props }, ref) => (
@@ -125,14 +123,7 @@ Target shape:
 export interface ButtonProps
   extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {}
 
-function Button({
-  className,
-  ref,
-  size,
-  type = 'button',
-  variant,
-  ...props
-}: ButtonProps) {
+function Button({ className, ref, size, type = 'button', variant, ...props }: ButtonProps) {
   return (
     <button
       className={cn(buttonVariants({ className, size, variant }))}

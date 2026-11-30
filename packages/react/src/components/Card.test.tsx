@@ -15,9 +15,7 @@ describe('Card', () => {
       </Card>,
     );
 
-    expect(
-      screen.getByRole('heading', { name: 'Account' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Account' })).toBeInTheDocument();
     expect(screen.getByText('Manage your profile.')).toBeInTheDocument();
   });
 });

@@ -22,9 +22,7 @@ describe('Button', () => {
     const classes = [...screen.getByRole('button').classList];
 
     expect(classes).toContain(height);
-    expect(
-      classes.filter((name) => /^sm:(h|size|min-[hw])-/.test(name)),
-    ).toEqual([]);
+    expect(classes.filter((name) => /^sm:(h|size|min-[hw])-/.test(name))).toEqual([]);
   });
 
   it('exposes its variant and size as data attributes, defaults included', () => {
@@ -63,9 +61,10 @@ describe('Button', () => {
     const { container } = render(<Button loading>Save</Button>);
 
     expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
-    expect(
-      container.querySelector('[data-slot="button-loading-indicator"]'),
-    ).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('[data-slot="button-loading-indicator"]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Loading')).not.toBeInTheDocument();
   });
@@ -109,8 +108,8 @@ describe('Button', () => {
         Save
       </Button>,
     );
-    expect(
-      container.querySelector('[data-slot="button-loading-indicator"]'),
-    ).toHaveClass('spinner-x');
+    expect(container.querySelector('[data-slot="button-loading-indicator"]')).toHaveClass(
+      'spinner-x',
+    );
   });
 });

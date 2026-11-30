@@ -91,9 +91,7 @@ export function hexToRgb(hex: string, alpha?: number): ColorValue {
   const color = parse(hex);
   const rgb = color ? toRgb(color) : undefined;
 
-  return rgb
-    ? { ...fromCuloriRgb(rgb), a: alpha ?? 1 }
-    : { r: 0, g: 0, b: 0, a: alpha ?? 1 };
+  return rgb ? { ...fromCuloriRgb(rgb), a: alpha ?? 1 } : { r: 0, g: 0, b: 0, a: alpha ?? 1 };
 }
 
 export function isColorEqual(a: ColorValue, b: ColorValue) {
@@ -141,10 +139,7 @@ export function rgbToHsl(color: ColorValue) {
   };
 }
 
-export function hslToRgb(
-  hsl: { h: number; s: number; l: number },
-  alpha = 1,
-): ColorValue {
+export function hslToRgb(hsl: { h: number; s: number; l: number }, alpha = 1): ColorValue {
   return fromCuloriRgb(
     toRgb({
       mode: 'hsl',
@@ -156,10 +151,7 @@ export function hslToRgb(
   );
 }
 
-export function colorToString(
-  color: ColorValue,
-  format: ColorFormat = 'hex',
-): string {
+export function colorToString(color: ColorValue, format: ColorFormat = 'hex'): string {
   switch (format) {
     case 'hex':
       return rgbToHex(color);

@@ -4,9 +4,11 @@ import { Animated, Easing } from 'react-native';
 // once per test file here, so their one-time transform (slow on a cold CI
 // cache) isn't charged to the timeout of whichever test first renders a
 // spinner.
+/* eslint-disable typescript/no-meaningless-void-operator -- reading them is the point */
 void Animated.Value;
 void Animated.View;
 void Easing.linear;
+/* eslint-enable typescript/no-meaningless-void-operator */
 
 // Expo UI's sheet is a native view. The mock shows its content while it's
 // presented, and an accessibility escape stands in for a swipe down.

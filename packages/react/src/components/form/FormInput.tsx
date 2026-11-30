@@ -19,21 +19,11 @@ function FormInput({ id: idProp, name: nameProp, ...props }: FormInputProps) {
   const name = useRequiredFieldName(nameProp, 'Form.Input');
   const methods = useFormMethods();
   const registeredProps = methods.register(name);
-  const controlProps = useFormControlProps(
-    { id: idProp },
-    { enabled: !isInsideInputGroup },
-  );
+  const controlProps = useFormControlProps({ id: idProp }, { enabled: !isInsideInputGroup });
 
   const InputComponent = isInsideInputGroup ? InputGroupInput : Input;
 
-  return (
-    <InputComponent
-      {...props}
-      {...registeredProps}
-      {...controlProps}
-      name={name}
-    />
-  );
+  return <InputComponent {...props} {...registeredProps} {...controlProps} name={name} />;
 }
 
 export { FormInput };

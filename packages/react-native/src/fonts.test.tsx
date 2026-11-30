@@ -1,10 +1,5 @@
 /// <reference types="node" />
-import {
-  render,
-  renderHook,
-  type RenderHookOptions,
-  screen,
-} from '@testing-library/react-native';
+import { render, renderHook, type RenderHookOptions, screen } from '@testing-library/react-native';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -30,10 +25,7 @@ import { Text } from './components/Text';
 type HostElement = { props: { className?: string; style?: TextStyle } };
 
 /** The family the element renders with: its classes, then its `style`. */
-async function fontFamily(
-  element: HostElement,
-  options?: RenderHookOptions<unknown>,
-) {
+async function fontFamily(element: HostElement, options?: RenderHookOptions<unknown>) {
   const { result } = await renderHook(
     () => useResolveClassNames(element.props.className ?? ''),
     options,
@@ -48,11 +40,7 @@ function FormFields() {
 
   return (
     <Form form={form} onSubmit={() => {}}>
-      <Form.Field
-        description="Field description"
-        label="Field label"
-        name="name"
-      >
+      <Form.Field description="Field description" label="Field label" name="name">
         <Form.Input placeholder="Form input" />
       </Form.Field>
       <Form.Field error="Field error" name="email">
@@ -136,9 +124,7 @@ const FIELDS = ['Input', 'Textarea', 'Group input', 'Form input'];
 
 function elements(names: string[]) {
   return names.map((name) => ({
-    element: FIELDS.includes(name)
-      ? screen.getByPlaceholderText(name)
-      : screen.getByText(name),
+    element: FIELDS.includes(name) ? screen.getByPlaceholderText(name) : screen.getByText(name),
     name,
   }));
 }
@@ -148,10 +134,7 @@ function every(names: string[], value: unknown) {
 }
 
 /** Finds every element first: `renderHook` replaces what `screen` queries. */
-async function fontFamilies(
-  names: string[],
-  options?: RenderHookOptions<unknown>,
-) {
+async function fontFamilies(names: string[], options?: RenderHookOptions<unknown>) {
   const families: Record<string, unknown> = {};
   for (const { element, name } of elements(names)) {
     families[name] = await fontFamily(element, options);
@@ -196,8 +179,7 @@ describe('fonts', () => {
 
   describe('when the app sets --font-sans and --font-heading', () => {
     beforeAll(
-      () =>
-        loadStyles("@theme { --font-sans: 'Nunito'; --font-heading: 'Lora'; }"),
+      () => loadStyles("@theme { --font-sans: 'Nunito'; --font-heading: 'Lora'; }"),
       60_000,
     );
 
@@ -212,10 +194,7 @@ describe('fonts', () => {
   });
 
   describe('when the app sets --font-sans in a :root rule', () => {
-    beforeAll(
-      () => loadStyles("@layer theme { :root { --font-sans: 'Nunito'; } }"),
-      60_000,
-    );
+    beforeAll(() => loadStyles("@layer theme { :root { --font-sans: 'Nunito'; } }"), 60_000);
 
     it('applies it', async () => {
       await renderComponents();
@@ -233,9 +212,7 @@ describe('fonts', () => {
       expect(
         await fontFamilies(ALL, {
           wrapper: ({ children }) => (
-            <ScopedVariables variables={{ '--font-sans': 'Nunito' }}>
-              {children}
-            </ScopedVariables>
+            <ScopedVariables variables={{ '--font-sans': 'Nunito' }}>{children}</ScopedVariables>
           ),
         }),
       ).toEqual(every(ALL, 'Nunito'));

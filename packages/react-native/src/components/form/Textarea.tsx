@@ -10,10 +10,7 @@ const sizeClasses = {
   sm: 'min-h-16 px-[9px]',
 } as const;
 
-export type TextareaProps = Omit<
-  React.ComponentProps<typeof TextInput>,
-  'multiline'
-> & {
+export type TextareaProps = Omit<React.ComponentProps<typeof TextInput>, 'multiline'> & {
   /** Class overrides for the inner `TextInput`; `className` styles the control around it. */
   classNames?: { textarea?: string };
   /** Dims the field and stops editing, like the web's `disabled`. */
@@ -42,12 +39,7 @@ export function Textarea({
   const [focused, setFocused] = useState(false);
 
   return (
-    <InputFrame
-      className={className}
-      disabled={disabled}
-      focused={focused}
-      invalid={invalid}
-    >
+    <InputFrame className={className} disabled={disabled} focused={focused} invalid={invalid}>
       <TextInput
         accessibilityState={{ disabled }}
         className={cn(

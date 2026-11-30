@@ -14,10 +14,9 @@ import {
 // Stable fallback so an unset multiple value keeps the same identity.
 const EMPTY_VALUE: never[] = [];
 
-type FormComboboxProps<
-  Value,
-  Multiple extends boolean | undefined = false,
-> = WithoutAriaInvalid<ComboboxProps<Value, Multiple>>;
+type FormComboboxProps<Value, Multiple extends boolean | undefined = false> = WithoutAriaInvalid<
+  ComboboxProps<Value, Multiple>
+>;
 
 function FormComboboxChipsInput({
   id: idProp,
@@ -83,10 +82,5 @@ const FormCombobox = Object.assign(FormComboboxRoot, {
   Value: Combobox.Value,
 });
 
-export {
-  FormCombobox,
-  FormComboboxChipsInput,
-  FormComboboxInput,
-  FormComboboxRoot,
-};
+export { FormCombobox, FormComboboxChipsInput, FormComboboxInput, FormComboboxRoot };
 export type { FormComboboxProps };

@@ -3,19 +3,12 @@ import { useFormState } from 'react-hook-form';
 import { View } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import {
-  FormFieldContext,
-  getErrorMessage,
-  useFormMethods,
-} from './Form.context';
+import { FormFieldContext, getErrorMessage, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
 
-export type FormFieldProps = Omit<
-  React.ComponentProps<typeof View>,
-  'children'
-> & {
+export type FormFieldProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
   children: ReactNode;
   description?: ReactNode;
   /** Replaces the error message React Hook Form holds for the field. */
@@ -64,10 +57,7 @@ export function FormField({
   return (
     <View className={cn('gap-2.5', className)} {...props}>
       {label ? (
-        <FormLabel
-          nativeID={labelId}
-          onPress={() => controlRef.current?.focus()}
-        >
+        <FormLabel nativeID={labelId} onPress={() => controlRef.current?.focus()}>
           {label}
         </FormLabel>
       ) : null}

@@ -3,12 +3,7 @@ import { ColorPicker } from '@pickle-ui/react/color-picker';
 import { Menu } from '@pickle-ui/react/menu';
 import { createTheme, themeToCss } from '@pickle-ui/react/theme';
 import { Tooltip } from '@pickle-ui/react/tooltip';
-import {
-  IconDeviceDesktop,
-  IconMoon,
-  IconRefresh,
-  IconSun,
-} from '@tabler/icons-react';
+import { IconDeviceDesktop, IconMoon, IconRefresh, IconSun } from '@tabler/icons-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 type Scheme = 'dark' | 'light' | 'system';
@@ -47,10 +42,7 @@ export function ThemeControls() {
   // The picked color is the light brand; `createTheme` derives the dark one.
   // `themeToCss` writes `:root` and `.dark` rules, so portals (dialogs, toasts)
   // pick them up too. Until a color is picked, app.css's overrides apply.
-  const css = useMemo(
-    () => (brand ? themeToCss(createTheme({ primary: brand })) : null),
-    [brand],
-  );
+  const css = useMemo(() => (brand ? themeToCss(createTheme({ primary: brand })) : null), [brand]);
 
   const SchemeIcon = SCHEME_ICONS[scheme];
 
@@ -69,11 +61,7 @@ export function ThemeControls() {
         }}
         value={pickerValue}
       >
-        <ColorPicker.Trigger
-          className="gap-2"
-          ref={triggerRef}
-          variant="outline"
-        >
+        <ColorPicker.Trigger className="gap-2" ref={triggerRef} variant="outline">
           <span className="bg-primary size-4 rounded-full" />
           Brand
         </ColorPicker.Trigger>
@@ -107,11 +95,7 @@ export function ThemeControls() {
       )}
 
       <Menu>
-        <Menu.Trigger
-          render={
-            <Button aria-label="Color scheme" size="icon" variant="outline" />
-          }
-        >
+        <Menu.Trigger render={<Button aria-label="Color scheme" size="icon" variant="outline" />}>
           <SchemeIcon />
         </Menu.Trigger>
         <Menu.Content align="end">

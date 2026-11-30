@@ -11,11 +11,7 @@ export type SeparatorProps = React.ComponentProps<typeof View> & {
  * `separator` role reaches screen readers on the web; iOS and Android have no
  * separator trait, so they skip it like any non-focusable view.
  */
-export function Separator({
-  className,
-  orientation = 'horizontal',
-  ...props
-}: SeparatorProps) {
+export function Separator({ className, orientation = 'horizontal', ...props }: SeparatorProps) {
   return (
     <View
       className={cn(

@@ -26,10 +26,7 @@ describe('Badge', () => {
 
     expect(screen.getByText('New')).toHaveAttribute('data-variant', 'default');
     expect(screen.getByText('New')).toHaveAttribute('data-size', 'md');
-    expect(screen.getByText('Pending')).toHaveAttribute(
-      'data-variant',
-      'warning',
-    );
+    expect(screen.getByText('Pending')).toHaveAttribute('data-variant', 'warning');
     expect(screen.getByText('Pending')).toHaveAttribute('data-size', 'sm');
   });
 });

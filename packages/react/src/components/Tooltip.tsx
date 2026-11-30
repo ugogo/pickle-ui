@@ -9,12 +9,8 @@ type TooltipContentProps = Pick<
 > &
   React.ComponentProps<typeof TooltipPrimitive.Popup>;
 type TooltipProps = React.ComponentProps<typeof TooltipPrimitive.Root>;
-type TooltipProviderProps = React.ComponentProps<
-  typeof TooltipPrimitive.Provider
->;
-type TooltipTriggerProps = React.ComponentProps<
-  typeof TooltipPrimitive.Trigger
->;
+type TooltipProviderProps = React.ComponentProps<typeof TooltipPrimitive.Provider>;
+type TooltipTriggerProps = React.ComponentProps<typeof TooltipPrimitive.Trigger>;
 
 function TooltipContent({
   align = 'center',
@@ -72,9 +68,4 @@ const Tooltip = Object.assign(TooltipRoot, {
 });
 
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger };
-export type {
-  TooltipContentProps,
-  TooltipProps,
-  TooltipProviderProps,
-  TooltipTriggerProps,
-};
+export type { TooltipContentProps, TooltipProps, TooltipProviderProps, TooltipTriggerProps };

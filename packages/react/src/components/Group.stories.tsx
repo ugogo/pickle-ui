@@ -1,11 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import {
-  IconChevronDown,
-  IconGitFork,
-  IconZoomIn,
-  IconZoomOut,
-} from '@tabler/icons-react';
+import { IconChevronDown, IconGitFork, IconZoomIn, IconZoomOut } from '@tabler/icons-react';
 
 import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { Badge } from './Badge';
@@ -58,12 +53,7 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
           <IconZoomIn aria-hidden="true" stroke={2} />
         </Button>
         <Group.Separator orientation="horizontal" />
-        <Button
-          aria-label="Zoom out"
-          disabled={disabled}
-          size="icon"
-          variant="outline"
-        >
+        <Button aria-label="Zoom out" disabled={disabled} size="icon" variant="outline">
           <IconZoomOut aria-hidden="true" stroke={2} />
         </Button>
       </Group>
@@ -81,9 +71,7 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
         <Group.Separator />
         <Popover>
           <Popover.Trigger
-            render={
-              <Button aria-label="Fork options" size="icon" variant="outline" />
-            }
+            render={<Button aria-label="Fork options" size="icon" variant="outline" />}
           >
             <IconChevronDown aria-hidden="true" stroke={2} />
           </Popover.Trigger>
@@ -104,11 +92,7 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     <Group aria-label="Full name" className="w-full max-w-xs">
       <Input aria-label="First name" placeholder="First name" />
       <Group.Separator />
-      <Input
-        aria-label="Last name"
-        disabled={disabled}
-        placeholder="Last name"
-      />
+      <Input aria-label="Last name" disabled={disabled} placeholder="Last name" />
     </Group>
   );
 }

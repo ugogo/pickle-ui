@@ -110,9 +110,7 @@ achromatic, and have the three lossy call sites pass the previously-known hue.
      useIsomorphicLayoutEffect(() => {
        if (valueProp !== undefined) {
          const currentState = store.getState();
-         const color =
-           parseColorString(valueProp) ??
-           hexToRgb(valueProp, currentState.color.a);
+         const color = parseColorString(valueProp) ?? hexToRgb(valueProp, currentState.color.a);
          const hsv = rgbToHsv(color);
          store.setValue(color, hsv, { emit: false });
        }

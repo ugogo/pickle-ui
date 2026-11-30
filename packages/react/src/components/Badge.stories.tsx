@@ -29,11 +29,7 @@ const SEMANTIC_ROWS = [
 ];
 
 function SemanticBadgeCell({ row }: ComponentMatrixCellProps) {
-  return (
-    <Badge variant={row.key as NonNullable<BadgeProps['variant']>}>
-      {row.label}
-    </Badge>
-  );
+  return <Badge variant={row.key as NonNullable<BadgeProps['variant']>}>{row.label}</Badge>;
 }
 
 export const All: StoryDefinition = {

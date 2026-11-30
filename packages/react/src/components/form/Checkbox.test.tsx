@@ -14,9 +14,7 @@ describe('Checkbox', () => {
 
   it('renders the control as a native button for sibling labels', () => {
     render(<Checkbox aria-label="Accept" />);
-    expect(screen.getByRole('checkbox', { name: 'Accept' }).tagName).toBe(
-      'BUTTON',
-    );
+    expect(screen.getByRole('checkbox', { name: 'Accept' }).tagName).toBe('BUTTON');
   });
 
   it('toggles on click', () => {
@@ -65,9 +63,7 @@ describe('Checkbox', () => {
 
   it('merges custom className', () => {
     render(<Checkbox aria-label="Accept" className="my-class" />);
-    const root = screen
-      .getByRole('checkbox', { name: 'Accept' })
-      .closest('[data-slot="checkbox"]');
+    const root = screen.getByRole('checkbox', { name: 'Accept' }).closest('[data-slot="checkbox"]');
     expect(root).toHaveClass('my-class');
   });
 
@@ -78,10 +74,7 @@ describe('Checkbox', () => {
         <Checkbox.Label htmlFor="cb-compose">Composed label</Checkbox.Label>
       </>,
     );
-    expect(screen.getByText('Composed label')).toHaveAttribute(
-      'data-slot',
-      'checkbox-label',
-    );
+    expect(screen.getByText('Composed label')).toHaveAttribute('data-slot', 'checkbox-label');
   });
 
   it('applies classNames to the field, indicator, and label slots', () => {
@@ -96,12 +89,8 @@ describe('Checkbox', () => {
         label="Accept"
       />,
     );
-    expect(container.querySelector('[data-slot="checkbox-field"]')).toHaveClass(
-      'field-x',
-    );
-    expect(
-      container.querySelector('[data-slot="checkbox-indicator"]'),
-    ).toHaveClass('indicator-x');
+    expect(container.querySelector('[data-slot="checkbox-field"]')).toHaveClass('field-x');
+    expect(container.querySelector('[data-slot="checkbox-indicator"]')).toHaveClass('indicator-x');
     expect(screen.getByText('Accept')).toHaveClass('label-x');
   });
 });

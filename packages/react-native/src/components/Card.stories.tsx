@@ -25,15 +25,9 @@ export const All: StoryDefinition = {
           <Card>
             <Card.Header>
               <Card.Title>Project activity</Card.Title>
-              <Card.Description>
-                Changes made in the last week.
-              </Card.Description>
+              <Card.Description>Changes made in the last week.</Card.Description>
               <Card.Action>
-                <Button
-                  accessibilityLabel="More options"
-                  size="icon"
-                  variant="ghost"
-                >
+                <Button accessibilityLabel="More options" size="icon" variant="ghost">
                   <Story.Icon icon={IconDots} />
                 </Button>
               </Card.Action>

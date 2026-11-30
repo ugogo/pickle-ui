@@ -25,10 +25,6 @@ describe('agent skill', () => {
   it('can rely on the README to list every subpath', () => {
     const readme = read('README.md');
 
-    expect(
-      entryNames.filter(
-        (name) => !readme.includes(`@pickle-ui/react/${name}\``),
-      ),
-    ).toEqual([]);
+    expect(entryNames.filter((name) => !readme.includes(`@pickle-ui/react/${name}\``))).toEqual([]);
   });
 });

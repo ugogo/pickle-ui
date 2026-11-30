@@ -18,9 +18,7 @@ describe('Badge', () => {
       </Badge>,
     );
 
-    expect(screen.getByTestId('badge')).toContainElement(
-      screen.getByTestId('icon'),
-    );
+    expect(screen.getByTestId('badge')).toContainElement(screen.getByTestId('icon'));
     expect(screen.getByText('Pending')).toBeOnTheScreen();
   });
 });

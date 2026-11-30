@@ -35,11 +35,10 @@ const TONE_COLUMNS: { key: TextTone; label: string }[] = [
   { key: 'destructive', label: 'Destructive' },
 ];
 
-const WEIGHT_ROWS: { key: NonNullable<TextProps['weight']>; label: string }[] =
-  [
-    { key: 'normal', label: 'Normal' },
-    { key: 'bold', label: 'Bold' },
-  ];
+const WEIGHT_ROWS: { key: NonNullable<TextProps['weight']>; label: string }[] = [
+  { key: 'normal', label: 'Normal' },
+  { key: 'bold', label: 'Bold' },
+];
 
 function ToneCell({ column, row }: ComponentMatrixCellProps) {
   return (
@@ -64,9 +63,7 @@ export const All: StoryDefinition = {
         <div className="flex flex-col gap-4">
           {VARIANT_ROWS.map(({ key, label }) => (
             <div className="flex items-baseline gap-4" key={key}>
-              <span className="text-muted-foreground w-12 shrink-0 text-xs">
-                {label}
-              </span>
+              <span className="text-muted-foreground w-12 shrink-0 text-xs">{label}</span>
               <Text variant={key}>
                 {key === 'code'
                   ? 'npm install pickle-ui'
@@ -108,9 +105,7 @@ export const All: StoryDefinition = {
         >
           {VARIANT_ROWS.map(({ key, label }) => (
             <div className="flex items-baseline gap-4" key={key}>
-              <span className="text-muted-foreground w-12 shrink-0 text-xs">
-                {label}
-              </span>
+              <span className="text-muted-foreground w-12 shrink-0 text-xs">{label}</span>
               <Text variant={key}>
                 {key === 'code'
                   ? 'npm install pickle-ui'
@@ -124,8 +119,8 @@ export const All: StoryDefinition = {
       <Story.Section title="Truncation">
         <div className="max-w-xs">
           <Text className="border border-dashed" truncate variant="body">
-            This is a very long line of text that will be truncated because
-            there is not enough horizontal space to display it all.
+            This is a very long line of text that will be truncated because there is not enough
+            horizontal space to display it all.
           </Text>
         </div>
       </Story.Section>

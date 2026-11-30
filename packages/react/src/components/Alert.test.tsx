@@ -22,19 +22,13 @@ describe('Alert', () => {
 
     expect(alert).toHaveAttribute('data-slot', 'alert');
     expect(alert).toHaveAttribute('data-variant', 'warning');
-    expect(screen.getByText('Trial ending soon')).toHaveAttribute(
-      'data-slot',
-      'alert-title',
-    );
+    expect(screen.getByText('Trial ending soon')).toHaveAttribute('data-slot', 'alert-title');
     expect(screen.getByText('Add a payment method.')).toHaveAttribute(
       'data-slot',
       'alert-description',
     );
     expect(screen.getByRole('button', { name: 'Upgrade' })).toBeInTheDocument();
-    expect(alert.querySelector('[data-slot="alert-icon"]')).toHaveAttribute(
-      'aria-hidden',
-      'true',
-    );
+    expect(alert.querySelector('[data-slot="alert-icon"]')).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('keeps the title and description at text-sm whatever the body size', () => {
@@ -60,10 +54,7 @@ describe('Alert', () => {
     );
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(screen.getByText('Notice').parentElement).toHaveAttribute(
-      'data-variant',
-      'default',
-    );
+    expect(screen.getByText('Notice').parentElement).toHaveAttribute('data-variant', 'default');
 
     rerender(
       <Alert role="alert" variant="destructive">

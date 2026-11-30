@@ -8,9 +8,9 @@ describe('ScrollArea', () => {
     const { container } = render(<ScrollArea>Scrollable content</ScrollArea>);
 
     await waitFor(() =>
-      expect(
-        container.querySelector('[data-slot="scroll-area-viewport"]'),
-      ).toContainElement(screen.getByText('Scrollable content')),
+      expect(container.querySelector('[data-slot="scroll-area-viewport"]')).toContainElement(
+        screen.getByText('Scrollable content'),
+      ),
     );
   });
 
@@ -24,9 +24,7 @@ describe('ScrollArea', () => {
     );
 
     await waitFor(() =>
-      expect(screen.getByTestId('custom-viewport')).toHaveTextContent(
-        'Custom content',
-      ),
+      expect(screen.getByTestId('custom-viewport')).toHaveTextContent('Custom content'),
     );
   });
 });

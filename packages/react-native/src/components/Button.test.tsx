@@ -41,9 +41,7 @@ describe('Button', () => {
       </Button>,
     );
 
-    expect(screen.getByRole('button')).toContainElement(
-      screen.getByTestId('icon'),
-    );
+    expect(screen.getByRole('button')).toContainElement(screen.getByTestId('icon'));
     expect(screen.getByText('Add project')).toBeOnTheScreen();
   });
 
@@ -54,9 +52,7 @@ describe('Button', () => {
       </Button>,
     );
 
-    expect(
-      screen.getByRole('button', { name: 'Add project' }),
-    ).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Add project' })).toBeOnTheScreen();
   });
 
   it('is busy and disabled while loading', async () => {
@@ -87,17 +83,11 @@ describe('Button', () => {
       </>,
     );
 
-    expect(screen.getByRole('button', { name: 'Small' })).toHaveProp(
-      'hitSlop',
-      { bottom: 8, top: 8 },
-    );
-    expect(screen.getByRole('button', { name: 'Add' })).toHaveProp(
-      'hitSlop',
-      6,
-    );
-    expect(screen.getByRole('button', { name: 'Extra small' })).toHaveProp(
-      'hitSlop',
-      0,
-    );
+    expect(screen.getByRole('button', { name: 'Small' })).toHaveProp('hitSlop', {
+      bottom: 8,
+      top: 8,
+    });
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveProp('hitSlop', 6);
+    expect(screen.getByRole('button', { name: 'Extra small' })).toHaveProp('hitSlop', 0);
   });
 });

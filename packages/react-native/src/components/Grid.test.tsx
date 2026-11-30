@@ -13,9 +13,7 @@ function gridRows() {
       typeof row === 'string'
         ? []
         : row.children.map((cell) =>
-            typeof cell === 'string'
-              ? cell
-              : (within(cell).queryByText(/./)?.props.children ?? ''),
+            typeof cell === 'string' ? cell : (within(cell).queryByText(/./)?.props.children ?? ''),
           ),
     );
 }
@@ -99,17 +97,11 @@ describe('Grid', () => {
 
     const grid = screen.getByTestId('grid');
     expect(grid).toHaveProp('className', 'justify-start');
-    expect(grid.children[0]).toHaveProp(
-      'className',
-      'flex-row justify-start grow',
-    );
+    expect(grid.children[0]).toHaveProp('className', 'flex-row justify-start grow');
 
     await renderGrid({ columns: 2, justify: 'end' });
 
-    expect(screen.getByTestId('grid').children[0]).toHaveProp(
-      'className',
-      'flex-row justify-end',
-    );
+    expect(screen.getByTestId('grid').children[0]).toHaveProp('className', 'flex-row justify-end');
   });
 
   it('stacks its children in one column by default', async () => {

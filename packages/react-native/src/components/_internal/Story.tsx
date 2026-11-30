@@ -46,9 +46,7 @@ function Icon({
   icon: TablerIconComponent;
   size?: number;
 }) {
-  const style = useResolveClassNames(
-    cn('text-foreground -mx-0.5 opacity-80', className),
-  );
+  const style = useResolveClassNames(cn('text-foreground -mx-0.5 opacity-80', className));
 
   return (
     <TablerIcon
@@ -87,13 +85,7 @@ function Layout({
   );
 }
 
-function Matrix({
-  Cell,
-  cellClassName,
-  className,
-  columns,
-  rows,
-}: ComponentMatrixProps) {
+function Matrix({ Cell, cellClassName, className, columns, rows }: ComponentMatrixProps) {
   return (
     <ScrollView
       className={cn('border-border bg-card/20 rounded-md border', className)}
@@ -175,8 +167,4 @@ const Story = Object.assign(Layout, {
 });
 
 export { Story };
-export type {
-  ComponentMatrixCellProps,
-  ComponentMatrixColumn,
-  ComponentMatrixRow,
-};
+export type { ComponentMatrixCellProps, ComponentMatrixColumn, ComponentMatrixRow };

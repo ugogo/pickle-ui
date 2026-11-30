@@ -75,10 +75,7 @@ function CheckboxRoot({ classNames, id, label, ...props }: CheckboxProps) {
   const checkboxId = id ?? generatedId;
 
   return (
-    <div
-      className={cn('flex items-center gap-2', classNames?.field)}
-      data-slot="checkbox-field"
-    >
+    <div className={cn('flex items-center gap-2', classNames?.field)} data-slot="checkbox-field">
       <CheckboxControl classNames={classNames} id={checkboxId} {...props} />
       <CheckboxLabel className={classNames?.label} htmlFor={checkboxId}>
         {label}

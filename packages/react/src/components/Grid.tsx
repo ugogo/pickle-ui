@@ -94,9 +94,7 @@ function Grid({
         'grid',
         columns === undefined ? undefined : columnClasses[columns],
         flow === undefined ? undefined : flowClasses[flow],
-        placeContent === undefined
-          ? undefined
-          : placeContentClasses[placeContent],
+        placeContent === undefined ? undefined : placeContentClasses[placeContent],
         placeItems === undefined ? undefined : placeItemsClasses[placeItems],
         rows === undefined ? undefined : rowClasses[rows],
         // After the place-* shorthands, which tailwind-merge lets override

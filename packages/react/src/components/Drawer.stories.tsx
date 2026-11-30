@@ -100,17 +100,9 @@ function DrawerExample({
 
   return (
     <Drawer onOpenChange={setOpen} open={open}>
-      <Drawer.Trigger render={<Button variant="outline" />}>
-        {trigger}
-      </Drawer.Trigger>
-      <Drawer.Content
-        showCloseButton={content === 'close-button'}
-        size={size}
-        variant={variant}
-      >
-        {content === 'form' ? (
-          <ProfileForm onSaved={() => setOpen(false)} />
-        ) : null}
+      <Drawer.Trigger render={<Button variant="outline" />}>{trigger}</Drawer.Trigger>
+      <Drawer.Content showCloseButton={content === 'close-button'} size={size} variant={variant}>
+        {content === 'form' ? <ProfileForm onSaved={() => setOpen(false)} /> : null}
         {content === 'list' ? (
           <>
             <Drawer.Header>
@@ -125,9 +117,7 @@ function DrawerExample({
               ))}
             </Drawer.Panel>
             <Drawer.Footer>
-              <Drawer.Close render={<Button variant="outline" />}>
-                Close
-              </Drawer.Close>
+              <Drawer.Close render={<Button variant="outline" />}>Close</Drawer.Close>
             </Drawer.Footer>
           </>
         ) : null}
@@ -136,8 +126,7 @@ function DrawerExample({
             <Drawer.Header>
               <Drawer.Title>Share link</Drawer.Title>
               <Drawer.Description>
-                Anyone with the link can view this project. Press Escape or
-                click outside to close.
+                Anyone with the link can view this project. Press Escape or click outside to close.
               </Drawer.Description>
             </Drawer.Header>
             <Drawer.Panel>
@@ -173,18 +162,12 @@ function ProfileForm({ onSaved }: { onSaved: () => void }) {
         <Form.Field label="Name" name="name">
           <Form.Input autoComplete="name" />
         </Form.Field>
-        <Form.Field
-          description="Shown on your public profile."
-          label="Username"
-          name="username"
-        >
+        <Form.Field description="Shown on your public profile." label="Username" name="username">
           <Form.Input autoComplete="username" />
         </Form.Field>
       </Drawer.Panel>
       <Drawer.Footer>
-        <Drawer.Close render={<Button variant="outline" />}>
-          Cancel
-        </Drawer.Close>
+        <Drawer.Close render={<Button variant="outline" />}>Cancel</Drawer.Close>
         <Form.Button type="submit">Save changes</Form.Button>
       </Drawer.Footer>
     </Form>
@@ -193,11 +176,7 @@ function ProfileForm({ onSaved }: { onSaved: () => void }) {
 
 function SizeCell({ column }: ComponentMatrixCellProps) {
   return (
-    <DrawerExample
-      content="form"
-      size={column.key as DrawerContentProps['size']}
-      trigger="Open"
-    />
+    <DrawerExample content="form" size={column.key as DrawerContentProps['size']} trigger="Open" />
   );
 }
 
@@ -215,11 +194,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="Drawer">
       <Story.Section title="Variants">
-        <Story.Matrix
-          Cell={VariantCell}
-          columns={CONTENT_COLUMNS}
-          rows={VARIANT_ROWS}
-        />
+        <Story.Matrix Cell={VariantCell} columns={CONTENT_COLUMNS} rows={VARIANT_ROWS} />
       </Story.Section>
 
       <Story.Section title="Sizes">
