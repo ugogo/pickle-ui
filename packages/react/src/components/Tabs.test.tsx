@@ -99,4 +99,31 @@ describe('Tabs', () => {
 
     await waitFor(() => expect(scrollLeft).toBe(100));
   });
+
+  it('leaves the scroll alone when an inactive tab changes, not the active one', async () => {
+    renderTabs();
+
+    const list = screen.getByRole('tablist');
+    const overview = screen.getByRole('tab', { name: 'Overview' });
+    let scrollLeft = 0;
+
+    Object.defineProperty(list, 'scrollLeft', {
+      configurable: true,
+      get: () => scrollLeft,
+      set: (value: number) => {
+        scrollLeft = value;
+      },
+    });
+    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(rect(0, 100) as DOMRect);
+    vi.spyOn(overview, 'getBoundingClientRect').mockReturnValue(rect(150, 200) as DOMRect);
+
+    screen.getByRole('tab', { name: 'Activity' }).firstChild!.textContent = 'Recent activity';
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(scrollLeft).toBe(0);
+
+    overview.firstChild!.textContent = 'Project overview';
+
+    await waitFor(() => expect(scrollLeft).toBe(100));
+  });
 });

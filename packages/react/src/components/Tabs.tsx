@@ -3,6 +3,7 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import * as React from 'react';
 
+import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect';
 import { useComposedRefs } from '../lib/compose-refs';
 import { cn } from '../lib/utils';
 
@@ -12,11 +13,15 @@ type TabsPanelProps = React.ComponentProps<typeof TabsPrimitive.Panel>;
 type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>;
 type TabsTabProps = React.ComponentProps<typeof TabsPrimitive.Tab>;
 
-/** Scrolls the list sideways, never the page, until its active tab shows; a tab wider than the list shows its start. */
-function revealActiveTab(list: HTMLElement) {
-  const tab = [...list.querySelectorAll<HTMLElement>('[role="tab"][data-active]')].find(
+function findActiveTab(list: HTMLElement) {
+  return [...list.querySelectorAll<HTMLElement>('[role="tab"][data-active]')].find(
     (node) => node.closest('[role="tablist"]') === list,
   );
+}
+
+/** Scrolls the list sideways, never the page, until its active tab shows; a tab wider than the list shows its start. */
+function revealActiveTab(list: HTMLElement) {
+  const tab = findActiveTab(list);
 
   if (!tab) {
     return;
@@ -31,7 +36,10 @@ function revealActiveTab(list: HTMLElement) {
   list.scrollLeft += Math.min(left - visible.left - padding, pastEnd);
 }
 
-/** Slides under the active tab, in CSS, from Base UI's `--active-tab-*` variables. Place it inside `Tabs.List`. */
+/**
+ * Slides under the active tab, in CSS, from Base UI's `--active-tab-*` variables. Place it inside `Tabs.List`.
+ * It renders before hydration through an inline script; under a strict CSP, give Base UI a nonce or pass `renderBeforeHydration={false}`.
+ */
 function TabsIndicator({ className, renderBeforeHydration = true, ...props }: TabsIndicatorProps) {
   return (
     <TabsPrimitive.Indicator
@@ -48,20 +56,26 @@ function TabsIndicator({ className, renderBeforeHydration = true, ...props }: Ta
 
 /** Scrolls sideways when its tabs overflow and keeps the active one in view. */
 function TabsList({ className, ref, ...props }: TabsListProps) {
-  const listRef = React.useRef<HTMLDivElement>(null);
-  const composedRef = useComposedRefs(ref, listRef);
+  // State, not a ref: a new node (another `render` element) is observed in its turn.
+  const [list, setList] = React.useState<HTMLDivElement | null>(null);
+  const composedRef = useComposedRefs(ref, setList);
 
-  React.useEffect(() => {
-    const list = listRef.current;
-
+  // Before paint, so the strip never shows scrolled to its start first.
+  useIsomorphicLayoutEffect(() => {
     if (!list) {
       return;
     }
 
     revealActiveTab(list);
-    const observer = new MutationObserver(() => revealActiveTab(list));
+    // Only a new active tab or a change inside it (a rename): other changes leave a strip the user scrolled alone.
+    const observer = new MutationObserver((records) => {
+      const tab = findActiveTab(list);
 
-    // A new active tab, or a tab added or renamed, can leave the active one out of view.
+      if (records.some((record) => record.type === 'attributes' || tab?.contains(record.target))) {
+        revealActiveTab(list);
+      }
+    });
+
     observer.observe(list, {
       attributeFilter: ['data-active'],
       characterData: true,
@@ -70,7 +84,7 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [list]);
 
   return (
     <TabsPrimitive.List
