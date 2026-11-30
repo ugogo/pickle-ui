@@ -1,5 +1,11 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.18
+
+### Minor Changes
+
+- a4d48cf: **Breaking:** `Tabs.Indicator` is removed. Its sliding fill and each tab's own colours ran on two clocks, so fast clicks flashed a label on the wrong fill. The active tab now fills itself (`data-active`).
+
 ## 1.0.0-beta.17
 
 ### Patch Changes
