@@ -243,7 +243,13 @@ function ComboboxCreatableRoot<
       : (uncontrolledValue ?? (props.multiple ? EMPTY_VALUE : null));
 
   const itemsWithCreate = React.useMemo(() => {
-    if (!items || !query || hasItemLabel(items, query, itemToStringLabel)) {
+    // shortcut: a createItems() collection is opaque, so it gets no create
+    // item; support it if consumers pass one to a creatable Combobox.
+    if (
+      !Array.isArray(items) ||
+      !query ||
+      hasItemLabel(items, query, itemToStringLabel)
+    ) {
       return items;
     }
 

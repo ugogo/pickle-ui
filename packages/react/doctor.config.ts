@@ -11,8 +11,5 @@ export default defineConfig({
     // `buttonVariants` lives next to `Button`, as in shadcn/ui; Fast Refresh
     // doesn't matter in a library.
     'react-doctor/only-export-components': 'off',
-    // Packages are installed fresh while adding components, so pnpm's
-    // minimumReleaseAge gate stays off.
-    'react-doctor/require-pnpm-hardening': 'off',
   },
 });

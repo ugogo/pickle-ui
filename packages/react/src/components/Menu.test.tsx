@@ -25,6 +25,10 @@ describe('Menu', () => {
       'data-slot',
       'menu-content',
     );
+    expect(screen.getByRole('button', { name: 'Actions' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
     expect(screen.getAllByRole('menuitem')).toHaveLength(2);
     expect(screen.getByRole('menuitem', { name: 'Delete' })).toHaveAttribute(
       'data-variant',

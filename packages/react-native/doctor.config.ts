@@ -18,8 +18,5 @@ export default defineConfig({
   },
   rules: {
     'react-doctor/no-multi-comp': 'off',
-    // Packages are installed fresh while adding components, so pnpm's
-    // minimumReleaseAge gate stays off.
-    'react-doctor/require-pnpm-hardening': 'off',
   },
 });
