@@ -207,6 +207,23 @@ goes in `Form.GroupField`: a group named by its label. Wrap each row's control i
 </Form.GroupField>
 ```
 
+## Use with AI agents
+
+The package ships an agent skill matching the installed version, at
+`node_modules/@pickle-ui/react/skills/pickle-ui-react/SKILL.md`. It points the agent
+at this README and the component sources, and lists the API rules to
+follow.
+
+Point your agent at it from your project's `AGENTS.md` or `CLAUDE.md`:
+
+```md
+Before building UI with @pickle-ui/react, read
+node_modules/@pickle-ui/react/skills/pickle-ui-react/SKILL.md.
+```
+
+Or copy the `pickle-ui-react` folder into your agent's skills directory, such as
+`.claude/skills` or `.agents/skills`.
+
 ## Theming
 
 Pickle is styled with Tailwind utilities that resolve to a small set of CSS
@@ -369,10 +386,9 @@ these props.
 
 ### 3. Reuse the variant functions
 
-Components built on variants export their `class-variance-authority` function
-(`buttonVariants`, `badgeVariants`, `textVariants`, `groupVariants`,
-`inputGroupAddonVariants`). Apply Pickle's styling to any element, or extend a
-variant without wrapping the component:
+`Button`, `Badge` and `Text` export their `class-variance-authority` function
+(`buttonVariants`, `badgeVariants`, `textVariants`). Apply Pickle's styling to
+any element, or extend a variant without wrapping the component:
 
 ```tsx
 import { buttonVariants } from '@pickle-ui/react/button';
