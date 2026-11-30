@@ -61,7 +61,7 @@
   "dependencies": {
     "@pickle-ui/tokens": "workspace:*",
     "class-variance-authority": "^0.7.1",
-    "tailwind-merge": "^3.7.1"
+    "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
     "@expo/ui": "~58.0.30",
