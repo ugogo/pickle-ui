@@ -30,6 +30,7 @@ export * from './entries/slider';
 export * from './entries/spinner';
 export * from './entries/switch';
 export * from './entries/table';
+export * from './entries/tabs';
 export * from './entries/text';
 export * from './entries/textarea';
 export * from './entries/theme';
