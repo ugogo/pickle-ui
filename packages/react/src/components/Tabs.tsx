@@ -44,7 +44,7 @@ function TabsIndicator({ className, renderBeforeHydration = true, ...props }: Ta
   return (
     <TabsPrimitive.Indicator
       className={cn(
-        'bg-primary absolute top-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-lg transition-[translate,width,height] duration-200 ease-out motion-reduce:transition-none',
+        'bg-primary absolute top-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-lg transition-[translate,width,height] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
         className,
       )}
       data-slot="tabs-indicator"
@@ -54,7 +54,10 @@ function TabsIndicator({ className, renderBeforeHydration = true, ...props }: Ta
   );
 }
 
-/** Scrolls sideways when its tabs overflow and keeps the active one in view. */
+/**
+ * Scrolls sideways when its tabs overflow, keeps the active one in view and fades the ends past which tabs hide.
+ * Bleed it into a page's gutter with `-mx-4 px-4`.
+ */
 function TabsList({ className, ref, ...props }: TabsListProps) {
   // State, not a ref: a new node (another `render` element) is observed in its turn.
   const [list, setList] = React.useState<HTMLDivElement | null>(null);
@@ -89,7 +92,8 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
   return (
     <TabsPrimitive.List
       className={cn(
-        'group/tabs-list relative -m-1 flex scroll-px-1 gap-2 overflow-x-auto p-1 [scrollbar-width:none] data-[orientation=vertical]:flex-col [&::-webkit-scrollbar]:hidden',
+        // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
+        'group/tabs-list scroll-fade-x relative -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none] data-[orientation=vertical]:flex-col [&::-webkit-scrollbar]:hidden',
         className,
       )}
       data-slot="tabs-list"
