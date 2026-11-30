@@ -100,36 +100,6 @@ describe('Tabs', () => {
     await waitFor(() => expect(scrollLeft).toBe(100));
   });
 
-  it('marks the ends past which tabs hide as the list scrolls', () => {
-    renderTabs();
-
-    const list = screen.getByRole('tablist');
-    let scrollLeft = 0;
-
-    Object.defineProperties(list, {
-      clientWidth: { configurable: true, value: 100 },
-      scrollLeft: { configurable: true, get: () => scrollLeft },
-      scrollWidth: { configurable: true, value: 300 },
-    });
-
-    fireEvent.scroll(list);
-
-    expect(list).not.toHaveAttribute('data-overflow-x-start');
-    expect(list).toHaveAttribute('data-overflow-x-end');
-
-    scrollLeft = 100;
-    fireEvent.scroll(list);
-
-    expect(list).toHaveAttribute('data-overflow-x-start');
-    expect(list).toHaveAttribute('data-overflow-x-end');
-
-    scrollLeft = 200;
-    fireEvent.scroll(list);
-
-    expect(list).toHaveAttribute('data-overflow-x-start');
-    expect(list).not.toHaveAttribute('data-overflow-x-end');
-  });
-
   it('leaves the scroll alone when an inactive tab changes, not the active one', async () => {
     renderTabs();
 

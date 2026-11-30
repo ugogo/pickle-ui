@@ -67,6 +67,61 @@
   @apply focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:outline-none;
 }
 
+/**
+ * Fades the ends of a horizontal scroller past which content hides, in CSS: a
+ * scroll-driven animation sets each end's width. Where it can't scroll, or
+ * the browser has no scroll-driven animations, nothing fades.
+ */
+@utility scroll-fade-x {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--scroll-fade-start),
+      #000 calc(100% - var(--scroll-fade-end)),
+      transparent
+    );
+    animation:
+      scroll-fade-start linear both,
+      scroll-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    /* Unregistered properties switch halfway through each 1px range: an end fades as soon as content hides past it. */
+    animation-range:
+      0 1px,
+      calc(100% - 1px) 100%;
+
+    &:dir(rtl) {
+      mask-image: linear-gradient(
+        to left,
+        transparent,
+        #000 var(--scroll-fade-start),
+        #000 calc(100% - var(--scroll-fade-end)),
+        transparent
+      );
+    }
+  }
+}
+
+@keyframes scroll-fade-start {
+  from {
+    --scroll-fade-start: 0px;
+  }
+
+  to {
+    --scroll-fade-start: 1.5rem;
+  }
+}
+
+@keyframes scroll-fade-end {
+  from {
+    --scroll-fade-end: 1.5rem;
+  }
+
+  to {
+    --scroll-fade-end: 0px;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
