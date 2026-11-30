@@ -19,6 +19,14 @@ function findActiveTab(list: HTMLElement) {
   );
 }
 
+/** Marks the ends past which tabs hide, as Base UI's scroll area does; `Math.abs` reads right-to-left lists too. */
+function markOverflow(list: HTMLElement) {
+  const scrolled = Math.abs(list.scrollLeft);
+
+  list.toggleAttribute('data-overflow-x-start', scrolled > 1);
+  list.toggleAttribute('data-overflow-x-end', scrolled < list.scrollWidth - list.clientWidth - 1);
+}
+
 /** Scrolls the list sideways, never the page, until its active tab shows; a tab wider than the list shows its start. */
 function revealActiveTab(list: HTMLElement) {
   const tab = findActiveTab(list);
@@ -44,7 +52,7 @@ function TabsIndicator({ className, renderBeforeHydration = true, ...props }: Ta
   return (
     <TabsPrimitive.Indicator
       className={cn(
-        'bg-primary absolute top-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-lg transition-[translate,width,height] duration-200 ease-out motion-reduce:transition-none',
+        'bg-primary absolute top-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-lg transition-[translate,width,height] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
         className,
       )}
       data-slot="tabs-indicator"
@@ -54,7 +62,10 @@ function TabsIndicator({ className, renderBeforeHydration = true, ...props }: Ta
   );
 }
 
-/** Scrolls sideways when its tabs overflow and keeps the active one in view. */
+/**
+ * Scrolls sideways when its tabs overflow, keeps the active one in view and fades the ends past which tabs hide
+ * (`data-overflow-x-start`, `data-overflow-x-end`). Bleed it into a page's gutter with `-mx-4 px-4`.
+ */
 function TabsList({ className, ref, ...props }: TabsListProps) {
   // State, not a ref: a new node (another `render` element) is observed in its turn.
   const [list, setList] = React.useState<HTMLDivElement | null>(null);
@@ -66,7 +77,10 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
       return;
     }
 
+    const update = () => markOverflow(list);
+
     revealActiveTab(list);
+    update();
     // Only a new active tab or a change inside it (a rename): other changes leave a strip the user scrolled alone.
     const observer = new MutationObserver((records) => {
       const tab = findActiveTab(list);
@@ -74,7 +88,11 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
       if (records.some((record) => record.type === 'attributes' || tab?.contains(record.target))) {
         revealActiveTab(list);
       }
+
+      update();
     });
+    const resizeObserver =
+      typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
 
     observer.observe(list, {
       attributeFilter: ['data-active'],
@@ -83,13 +101,22 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
       subtree: true,
     });
 
-    return () => observer.disconnect();
+    resizeObserver?.observe(list);
+    list.addEventListener('scroll', update, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      resizeObserver?.disconnect();
+      list.removeEventListener('scroll', update);
+    };
   }, [list]);
 
   return (
     <TabsPrimitive.List
       className={cn(
-        'group/tabs-list relative -m-1 flex scroll-px-1 gap-2 overflow-x-auto p-1 [scrollbar-width:none] data-[orientation=vertical]:flex-col [&::-webkit-scrollbar]:hidden',
+        'group/tabs-list relative -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none] data-[orientation=vertical]:flex-col [&::-webkit-scrollbar]:hidden',
+        // The fade is as wide as the scroll padding, so a revealed or focused tab clears it.
+        '[--tabs-fade-end:0px] [--tabs-fade-start:0px] [mask-image:linear-gradient(to_right,transparent,black_var(--tabs-fade-start),black_calc(100%-var(--tabs-fade-end)),transparent)] data-overflow-x-end:[--tabs-fade-end:--spacing(6)] data-overflow-x-start:[--tabs-fade-start:--spacing(6)] rtl:[mask-image:linear-gradient(to_left,transparent,black_var(--tabs-fade-start),black_calc(100%-var(--tabs-fade-end)),transparent)]',
         className,
       )}
       data-slot="tabs-list"
