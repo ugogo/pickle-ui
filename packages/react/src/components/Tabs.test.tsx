@@ -126,4 +126,29 @@ describe('Tabs', () => {
 
     await waitFor(() => expect(scrollLeft).toBe(100));
   });
+  it('marks the tabs the indicator covers while it slides, then clears them', async () => {
+    const { container } = renderTabs();
+
+    const list = screen.getByRole('tablist');
+    const indicator = container.querySelector<HTMLElement>('[data-slot="tabs-indicator"]')!;
+    const overview = screen.getByRole('tab', { name: 'Overview' });
+    const activity = screen.getByRole('tab', { name: 'Activity' });
+    let animations = [{}];
+
+    indicator.getAnimations = () => animations as Animation[];
+    vi.spyOn(indicator, 'getBoundingClientRect').mockReturnValue(rect(80, 160) as DOMRect);
+    vi.spyOn(overview, 'getBoundingClientRect').mockReturnValue(rect(0, 80) as DOMRect);
+    vi.spyOn(activity, 'getBoundingClientRect').mockReturnValue(rect(90, 160) as DOMRect);
+
+    fireEvent(indicator, new Event('transitionrun'));
+
+    expect(list).toHaveAttribute('data-sliding');
+    expect(activity).toHaveAttribute('data-covered');
+    expect(overview).not.toHaveAttribute('data-covered');
+
+    animations = [];
+
+    await waitFor(() => expect(list).not.toHaveAttribute('data-sliding'));
+    expect(activity).not.toHaveAttribute('data-covered');
+  });
 });
