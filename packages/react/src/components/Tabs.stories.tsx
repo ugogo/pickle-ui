@@ -27,10 +27,9 @@ const LISTS = [
 export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-3xl" title="Tabs">
-      <Story.Section title="With a sliding indicator">
+      <Story.Section title="Default">
         <Tabs className="flex flex-col gap-4" defaultValue="Overview">
           <Tabs.List aria-label="Project">
-            <Tabs.Indicator />
             {SECTIONS.map((section) => (
               <Tabs.Tab key={section} value={section}>
                 {section}
@@ -49,7 +48,6 @@ export const All: StoryDefinition = {
         <div className="max-w-sm">
           <Tabs className="flex flex-col gap-4" defaultValue="Holidays">
             <Tabs.List activateOnFocus aria-label="Meal lists">
-              <Tabs.Indicator />
               {LISTS.map((list) => (
                 <Tabs.Tab key={list} value={list}>
                   {list}
@@ -65,7 +63,7 @@ export const All: StoryDefinition = {
         </div>
       </Story.Section>
 
-      <Story.Section title="Wrapping, without an indicator">
+      <Story.Section title="Wrapping">
         <div className="max-w-sm">
           <Tabs className="flex flex-col gap-4" defaultValue="Members">
             <Tabs.List aria-label="Project" className="flex-wrap overflow-visible">
@@ -82,7 +80,6 @@ export const All: StoryDefinition = {
       <Story.Section title="Vertical">
         <Tabs className="flex gap-4" defaultValue="Activity" orientation="vertical">
           <Tabs.List aria-label="Project" className="w-40">
-            <Tabs.Indicator />
             {SECTIONS.map((section) => (
               <Tabs.Tab className="justify-start" key={section} value={section}>
                 {section}

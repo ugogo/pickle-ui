@@ -1,5 +1,5 @@
 ---
-'@pickle-ui/react': patch
+'@pickle-ui/react': minor
 ---
 
-`Tabs` no longer flashes a light label on a light chip, or a dark one on the indicator, while the indicator slides: each label is light exactly where the indicator covers it (`data-sliding` on the list, `data-covered` on the tab).
+**Breaking:** `Tabs.Indicator` is removed. Its sliding fill and each tab's own colours ran on two clocks, so fast clicks flashed a label on the wrong fill. The active tab now fills itself (`data-active`).
