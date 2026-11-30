@@ -161,7 +161,7 @@ importers:
         specifier: workspace:*
         version: link:../tokens
       '@tabler/icons-react':
-        specifier: ^3.54.0
+        specifier: ^3.44.0
         version: 3.54.0(react@19.3.1)
       class-variance-authority:
         specifier: ^0.7.1
@@ -173,7 +173,7 @@ importers:
         specifier: ^4.0.2
         version: 4.0.2
       tailwind-merge:
-        specifier: ^3.7.1
+        specifier: ^3.6.0
         version: 3.7.1
       tw-animate-css:
         specifier: ^1.4.0
@@ -279,7 +279,7 @@ importers:
         specifier: ^0.7.1
         version: 0.7.1
       tailwind-merge:
-        specifier: ^3.7.1
+        specifier: ^3.6.0
         version: 3.7.1
     devDependencies:
       '@expo/ui':
