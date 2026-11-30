@@ -1,5 +1,18 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.15
+
+### Minor Changes
+
+- 70c37db: Ship an agent skill in the package (`skills/pickle-ui-react/SKILL.md`, `skills/pickle-ui-react-native/SKILL.md`) that points coding agents at the README and component sources of the installed version.
+
+### Patch Changes
+
+- a857d6c: Build with TypeScript 7. The emitted types are equivalent; unions are now written in sorted order.
+- b459168: Upgrade dependencies: Base UI 1.9 makes `Menu.Trigger` report `aria-expanded="true"` while its menu is open, and both packages move to tailwind-merge 3.7.
+- Updated dependencies [a857d6c]
+  - @pickle-ui/tokens@1.0.0-beta.8
+
 ## 1.0.0-beta.14
 
 ### Minor Changes

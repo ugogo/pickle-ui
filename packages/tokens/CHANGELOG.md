@@ -1,5 +1,11 @@
 # @pickle-ui/tokens
 
+## 1.0.0-beta.8
+
+### Patch Changes
+
+- a857d6c: Build with TypeScript 7. The emitted types are equivalent; unions are now written in sorted order.
+
 ## 1.0.0-beta.7
 
 ### Minor Changes
