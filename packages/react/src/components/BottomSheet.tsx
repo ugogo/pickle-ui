@@ -1,15 +1,19 @@
+'use client';
+
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import { DrawerBackdrop, DrawerCloseButton, drawerMotion } from './_internal/drawer-parts';
 import {
   Drawer,
+  DrawerBackdrop,
+  DrawerCloseButton,
   type DrawerCloseProps,
   type DrawerDescriptionProps,
   type DrawerFooterProps,
   type DrawerHeaderProps,
   type DrawerPanelProps,
+  drawerSwipeTransitionClassName,
   type DrawerTitleProps,
   type DrawerTriggerProps,
 } from './Drawer';
@@ -24,8 +28,7 @@ const bottomSheetPopupClassName = cn(
   // Base UI's keyboard provider sets `--drawer-keyboard-inset`, so the keyboard lifts the
   // sheet. A footer takes this padding instead, so its fill reaches the screen's edge.
   '[--sheet-inset:max(env(safe-area-inset-bottom,0px),var(--drawer-keyboard-inset,0px))] pb-(--sheet-inset) has-data-[slot=bottom-sheet-footer]:pb-0',
-  'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
-  drawerMotion,
+  drawerSwipeTransitionClassName,
   // `snapPoints` on the root rest the sheet lower by `--drawer-snap-point-offset`.
   '[transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)]',
   // Fills the gap past the screen edge when a drag pulls the sheet up, in the footer's tint

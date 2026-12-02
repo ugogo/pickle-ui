@@ -1,4 +1,5 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
+import { IconX } from '@tabler/icons-react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
@@ -8,7 +9,18 @@ import {
   dialogFooterClassName,
   dialogTitleClassName,
 } from './_internal/dialog-styles';
-import { DrawerBackdrop, DrawerCloseButton, drawerMotion } from './_internal/drawer-parts';
+import { Button } from './Button';
+
+// iOS sheet curve, as in coss ui's Drawer. Moves use `transform`, which Base
+// UI's inline drag offset replaces, where `translate-*` would add to it.
+const drawerMotion =
+  'duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none';
+
+// How a drawer's popup follows a drag and settles; `BottomSheet` shares it.
+const drawerSwipeTransitionClassName = cn(
+  'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
+  drawerMotion,
+);
 
 const drawerViewportClassName = 'fixed inset-0 z-50 flex';
 
@@ -19,8 +31,7 @@ const drawerEdgeFillClassName =
 const drawerPopupVariants = cva(
   cn(
     'bg-popover text-popover-foreground relative ml-auto flex w-[calc(100%-3rem)] min-w-0 flex-col shadow-lg/5 outline-none not-dark:bg-clip-padding',
-    'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
-    drawerMotion,
+    drawerSwipeTransitionClassName,
     '[transform:translateX(var(--drawer-swipe-movement-x,0px))] data-ending-style:[transform:translateX(calc(100%+var(--inset,0px)))] data-starting-style:[transform:translateX(calc(100%+var(--inset,0px)))]',
   ),
   {
@@ -50,6 +61,10 @@ const drawerPopupVariants = cva(
   },
 );
 
+type DrawerBackdropProps = Omit<
+  React.ComponentProps<typeof DrawerPrimitive.Backdrop>,
+  'className'
+> & { className?: string };
 type DrawerCloseProps = React.ComponentProps<typeof DrawerPrimitive.Close>;
 
 type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
@@ -88,8 +103,37 @@ type DrawerTitleProps = React.ComponentProps<typeof DrawerPrimitive.Title>;
 type DrawerTriggerProps = React.ComponentProps<typeof DrawerPrimitive.Trigger>;
 type DrawerVariant = NonNullable<VariantProps<typeof drawerPopupVariants>['variant']>;
 
+/** The dimmed page behind the drawer; `BottomSheet` shares it. */
+function DrawerBackdrop({ className, ...props }: DrawerBackdropProps) {
+  return (
+    <DrawerPrimitive.Backdrop
+      className={cn(
+        'fixed inset-0 z-50 bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress,0))] backdrop-blur-sm transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0',
+        drawerMotion,
+        className,
+      )}
+      data-slot="drawer-backdrop"
+      {...props}
+    />
+  );
+}
+
 function DrawerClose({ ...props }: DrawerCloseProps) {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />;
+}
+
+/** The close icon button in the popup's top-right corner; `BottomSheet` shares it. */
+function DrawerCloseButton(props: DrawerCloseProps) {
+  return (
+    <DrawerPrimitive.Close
+      className="absolute top-3 right-3"
+      data-slot="drawer-close"
+      render={<Button size="icon-sm" variant="ghost" />}
+      {...props}
+    >
+      <IconX />
+    </DrawerPrimitive.Close>
+  );
 }
 
 function DrawerContent({
@@ -103,7 +147,7 @@ function DrawerContent({
 }: DrawerContentProps) {
   return (
     <DrawerPrimitive.Portal>
-      <DrawerBackdrop data-slot="drawer-backdrop" />
+      <DrawerBackdrop />
       <DrawerPrimitive.Viewport className={drawerViewportClassName}>
         <DrawerPrimitive.Popup
           className={cn(
@@ -118,9 +162,7 @@ function DrawerContent({
           {...props}
         >
           {children}
-          {showCloseButton ? (
-            <DrawerCloseButton aria-label={closeLabel} data-slot="drawer-close" />
-          ) : null}
+          {showCloseButton ? <DrawerCloseButton aria-label={closeLabel} /> : null}
         </DrawerPrimitive.Popup>
       </DrawerPrimitive.Viewport>
     </DrawerPrimitive.Portal>
@@ -205,7 +247,8 @@ const Drawer = Object.assign(DrawerRoot, {
   Trigger: DrawerTrigger,
 });
 
-export { Drawer };
+// The parts `BottomSheet` builds on; `entries/drawer.ts` exports only `Drawer`.
+export { Drawer, DrawerBackdrop, DrawerCloseButton, drawerSwipeTransitionClassName };
 export type {
   DrawerCloseProps,
   DrawerContentProps,

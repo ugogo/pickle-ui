@@ -42,6 +42,25 @@ describe('BottomSheet', () => {
     expect(document.querySelector('[data-slot=bottom-sheet-backdrop]')).toBeTruthy();
   });
 
+  it('names every part it builds on Drawer with its own slot', async () => {
+    renderSheet({ showCloseButton: true });
+    const trigger = screen.getByRole('button', { name: 'Open cart' });
+
+    const sheet = await openSheet();
+
+    expect(trigger).toHaveAttribute('data-slot', 'bottom-sheet-trigger');
+    for (const part of ['backdrop', 'header', 'description', 'panel', 'footer']) {
+      expect(document.querySelector(`[data-slot=bottom-sheet-${part}]`)).toBeTruthy();
+    }
+    for (const name of ['Close', 'Keep shopping']) {
+      expect(within(sheet).getByRole('button', { name })).toHaveAttribute(
+        'data-slot',
+        'bottom-sheet-close',
+      );
+    }
+    expect(document.querySelector('[data-slot^=drawer-]')).toBeNull();
+  });
+
   it('rises from the bottom with a hidden grab bar', async () => {
     renderSheet();
 
