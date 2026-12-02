@@ -33,6 +33,8 @@ const bottomSheetPopupClassName = cn(
   'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
   bottomSheetMotion,
   '[transform:translateY(var(--drawer-swipe-movement-y,0px))] data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)]',
+  // Fills the gap past the screen edge when a drag pulls the sheet upwards.
+  'before:bg-popover before:pointer-events-none before:absolute before:inset-x-0 before:top-full before:h-12',
 );
 
 type BottomSheetCloseProps = React.ComponentProps<typeof DrawerPrimitive.Close>;
@@ -131,6 +133,8 @@ function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
       className={cn(
         dialogFooterClassName,
         'bg-muted/72 mt-auto border-t px-6 pt-4 pb-[calc(1rem+max(env(safe-area-inset-bottom,0px),var(--drawer-keyboard-inset,0px)))]',
+        // Its fill continues past the screen edge, over the sheet's own, when a drag pulls it up.
+        'relative after:bg-muted/72 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-12',
         className,
       )}
       data-base-ui-swipe-ignore=""
