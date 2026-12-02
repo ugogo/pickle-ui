@@ -4,6 +4,7 @@ export * from './entries/alert';
 export * from './entries/alert-dialog';
 export * from './entries/avatar';
 export * from './entries/badge';
+export * from './entries/bottom-sheet';
 export * from './entries/button';
 export * from './entries/card';
 export * from './entries/checkbox';

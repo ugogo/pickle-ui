@@ -22,7 +22,7 @@ If the package isn't installed yet, follow the README's "Use Pickle UI" section.
 - **Reach parts through the component**: `<Dialog.Title>`, never `DialogTitle`. The root is `<Dialog>` itself; only `ScrollArea` has a `.Root`.
 - **Swap the element with `render`**: `<Button render={<a href="/docs" />}>Docs</Button>`. There is no `asChild`. `Text`, `Flex`, `Grid`, `XStack` and `YStack` take `as` instead.
 - **Overlays are one part**: each overlay's `Content` (`Dialog.Content`, `Popover.Content`, …) already renders the portal and the backdrop or positioner. Position `Popover`, `Menu`, `Tooltip`, `Select` and `Combobox` popups with `side`, `align`, `sideOffset` or `alignOffset` on `Content`.
-- **A bottom sheet is a `Drawer`**: `<Drawer position="bottom">` raises it from the bottom edge with a grab bar; the default slides in from the right.
+- **Bottom sheets**: `BottomSheet` rises from the bottom edge and closes on a swipe down; `Drawer` slides in from the right. Swipes in `BottomSheet.Panel` and `BottomSheet.Footer` never close it: put `data-base-ui-swipe-ignore` on other content of the sheet that holds a field.
 - **State props follow Base UI**: `open` / `defaultOpen` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `disabled`.
 - **Text goes in `Text`** with a `variant` (`h1` … `h4`, `lead`, `body`, `small`, `code`), not raw `h1`–`h6`, `p` or `span`.
 - **Forms**: pass `useForm()`'s return to `<Form form={form}>`, wrap each control in `Form.Field` with a `label` and `name`, and use the bound controls (`Form.Input`, `Form.Select`, …). Rows of controls go in `Form.GroupField`.

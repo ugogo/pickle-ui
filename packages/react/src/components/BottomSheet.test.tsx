@@ -1,0 +1,101 @@
+import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+
+import { BottomSheet, type BottomSheetContentProps } from './BottomSheet';
+
+async function openSheet() {
+  fireEvent.click(screen.getByRole('button', { name: 'Open cart' }));
+  return screen.findByRole('dialog', { name: 'Cart' });
+}
+
+function renderSheet(contentProps?: BottomSheetContentProps) {
+  return render(
+    <BottomSheet>
+      <BottomSheet.Trigger>Open cart</BottomSheet.Trigger>
+      <BottomSheet.Content {...contentProps}>
+        <BottomSheet.Header>
+          <BottomSheet.Title>Cart</BottomSheet.Title>
+          <BottomSheet.Description>Review your items.</BottomSheet.Description>
+        </BottomSheet.Header>
+        <BottomSheet.Panel>Two items</BottomSheet.Panel>
+        <BottomSheet.Footer>
+          <BottomSheet.Close>Keep shopping</BottomSheet.Close>
+        </BottomSheet.Footer>
+      </BottomSheet.Content>
+    </BottomSheet>,
+  );
+}
+
+describe('BottomSheet', () => {
+  it('opens from the trigger with an accessible name and description', async () => {
+    renderSheet();
+
+    const sheet = await openSheet();
+
+    expect(sheet).toHaveAccessibleDescription('Review your items.');
+    expect(sheet).toHaveAttribute('data-slot', 'bottom-sheet-content');
+    expect(screen.getByRole('heading', { name: 'Cart' })).toHaveAttribute(
+      'data-slot',
+      'bottom-sheet-title',
+    );
+    expect(document.querySelector('[data-slot=bottom-sheet-backdrop]')).toBeTruthy();
+  });
+
+  it('rises from the bottom with a hidden grab bar', async () => {
+    renderSheet();
+
+    const sheet = await openSheet();
+
+    expect(sheet).toHaveAttribute('data-swipe-direction', 'down');
+    expect(sheet.querySelector('[data-slot=bottom-sheet-bar]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
+  });
+
+  it('never closes on a swipe in the panel or the footer', async () => {
+    renderSheet();
+
+    const sheet = await openSheet();
+
+    expect(within(sheet).getByText('Two items')).toHaveAttribute('data-base-ui-swipe-ignore');
+    expect(sheet.querySelector('[data-slot=bottom-sheet-footer]')).toHaveAttribute(
+      'data-base-ui-swipe-ignore',
+    );
+  });
+
+  it('closes from BottomSheet.Close', async () => {
+    renderSheet();
+
+    const sheet = await openSheet();
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Keep shopping' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('closes from the close button, named with closeLabel', async () => {
+    renderSheet({ closeLabel: 'Fermer', showCloseButton: true });
+
+    const sheet = await openSheet();
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Fermer' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it("opens from a trigger outside it, through a Base UI drawer's handle", async () => {
+    const handle = DrawerPrimitive.createHandle();
+    render(
+      <>
+        <BottomSheet.Trigger handle={handle}>Open cart</BottomSheet.Trigger>
+        <BottomSheet handle={handle}>
+          <BottomSheet.Content>
+            <BottomSheet.Title>Cart</BottomSheet.Title>
+          </BottomSheet.Content>
+        </BottomSheet>
+      </>,
+    );
+
+    expect(await openSheet()).toBeInTheDocument();
+  });
+});
