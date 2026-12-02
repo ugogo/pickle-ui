@@ -39,5 +39,5 @@ jobs:
         with:
           # The version each package pins, so CI and the pre-commit hook run
           # the same rules.
-          version: 0.9.18
+          version: 0.9.23
           directory: packages/${{ matrix.package }}

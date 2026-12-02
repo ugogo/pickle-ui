@@ -71,11 +71,7 @@ describe('Button', () => {
 
   it('renders button styles on the element passed to render', () => {
     render(
-      <Button
-        // react-doctor-disable-next-line react-doctor/anchor-has-content -- Button renders its children inside the anchor
-        render={<a href="/docs" />}
-        variant="outline"
-      >
+      <Button render={<a href="/docs" />} variant="outline">
         Documentation
       </Button>,
     );
@@ -88,11 +84,7 @@ describe('Button', () => {
 
   it('marks a rendered element as disabled without the disabled attribute', () => {
     render(
-      <Button
-        disabled
-        // react-doctor-disable-next-line react-doctor/anchor-has-content -- Button renders its children inside the anchor
-        render={<a href="/docs" />}
-      >
+      <Button disabled render={<a href="/docs" />}>
         Documentation
       </Button>,
     );

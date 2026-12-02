@@ -100,7 +100,6 @@ function InputGroupRoot({ className, ...props }: InputGroupProps) {
         className,
       )}
       data-slot="input-group"
-      // react-doctor-disable-next-line react-doctor/prefer-tag-over-role -- role="group" is the correct ARIA pattern for composite input controls
       role="group"
       {...props}
     />

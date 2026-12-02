@@ -144,13 +144,10 @@ export const All: StoryDefinition = {
 
       <Story.Section title="Render as a link">
         <div className="flex flex-wrap items-center gap-3">
-          {/* react-doctor-disable-next-line react-doctor/anchor-has-content -- Button renders its children inside the anchor */}
           <Button render={<a href="#docs" />} variant="outline">
             Documentation
           </Button>
-          {/* react-doctor-disable-next-line react-doctor/anchor-has-content -- Button renders its children inside the anchor */}
           <Button render={<a href="#signup" />}>Create account</Button>
-          {/* react-doctor-disable-next-line react-doctor/anchor-has-content -- Button renders its children inside the anchor */}
           <Button render={<a href="#settings" />} size="sm" variant="ghost">
             Settings
           </Button>
