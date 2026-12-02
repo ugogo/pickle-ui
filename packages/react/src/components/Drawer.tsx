@@ -32,11 +32,16 @@ const drawerBottomViewportClassName = 'fixed inset-0 z-50 flex flex-col justify-
 const drawerEdgeFillClassName =
   'after:bg-popover after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-12';
 
+const drawerPopupClassName = cn(
+  'bg-popover text-popover-foreground relative flex min-w-0 flex-col shadow-lg/5 outline-none not-dark:bg-clip-padding',
+  'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
+  drawerMotion,
+);
+
 const drawerPopupVariants = cva(
   cn(
-    'bg-popover text-popover-foreground relative ml-auto flex w-[calc(100%-3rem)] min-w-0 flex-col shadow-lg/5 outline-none not-dark:bg-clip-padding',
-    'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
-    drawerMotion,
+    drawerPopupClassName,
+    'ml-auto w-[calc(100%-3rem)]',
     '[transform:translateX(var(--drawer-swipe-movement-x,0px))] data-ending-style:[transform:translateX(calc(100%+var(--inset,0px)))] data-starting-style:[transform:translateX(calc(100%+var(--inset,0px)))]',
   ),
   {
@@ -69,10 +74,8 @@ const drawerPopupVariants = cva(
 // Docked to the bottom edge, as tall as its content; Base UI's keyboard
 // provider sets `--drawer-keyboard-inset` so the phone's keyboard lifts it.
 const drawerBottomPopupClassName = cn(
-  'bg-popover text-popover-foreground relative flex max-h-full w-full min-w-0 flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none not-dark:bg-clip-padding',
-  'pb-[max(env(safe-area-inset-bottom,0px),var(--drawer-keyboard-inset,0px))]',
-  'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
-  drawerMotion,
+  drawerPopupClassName,
+  'max-h-full w-full rounded-t-2xl pt-3 pb-[max(env(safe-area-inset-bottom,0px),var(--drawer-keyboard-inset,0px))]',
   '[transform:translateY(var(--drawer-swipe-movement-y,0px))] data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)]',
 );
 
