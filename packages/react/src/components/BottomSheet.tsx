@@ -21,7 +21,9 @@ const bottomSheetBackdropClassName = cn(
 );
 
 // The top padding leaves 3rem of the page above a sheet as tall as the viewport.
-const bottomSheetViewportClassName = 'fixed inset-0 z-50 flex flex-col justify-end pt-12';
+// `touch-none` keeps the page from panning or pulling to refresh under a drag.
+const bottomSheetViewportClassName =
+  'fixed inset-0 z-50 flex touch-none flex-col justify-end pt-12';
 
 const bottomSheetPopupClassName = cn(
   'bg-popover text-popover-foreground relative flex max-h-full w-full min-w-0 flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none not-dark:bg-clip-padding',
@@ -158,7 +160,7 @@ function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
       className={cn(
         // Pulled 4px into the header's padding and padded back, so the 3px focus
         // ring of a field at its top isn't clipped by the scroll container.
-        '-mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-1 pb-6 first:mt-0 first:pt-6',
+        '-mt-1 min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-6 pt-1 pb-6 first:mt-0 first:pt-6',
         className,
       )}
       data-base-ui-swipe-ignore=""
