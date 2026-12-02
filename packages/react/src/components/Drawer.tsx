@@ -9,12 +9,7 @@ import {
   dialogFooterClassName,
   dialogTitleClassName,
 } from './_internal/dialog-styles';
-import {
-  drawerBackdropClassName,
-  drawerHeaderClassName,
-  drawerMotion,
-  drawerPanelClassName,
-} from './_internal/drawer-styles';
+import { drawerBackdropClassName, drawerMotion } from './_internal/drawer-styles';
 import { Button } from './Button';
 
 const drawerViewportClassName = 'fixed inset-0 z-50 flex';
@@ -163,7 +158,11 @@ function DrawerFooter({ className, ...props }: DrawerFooterProps) {
 
 function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
   return (
-    <div className={cn(drawerHeaderClassName, className)} data-slot="drawer-header" {...props} />
+    <div
+      className={cn('flex flex-col gap-1.5 p-6', className)}
+      data-slot="drawer-header"
+      {...props}
+    />
   );
 }
 
@@ -174,7 +173,12 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
 function DrawerPanel({ className, ...props }: DrawerPanelProps) {
   return (
     <DrawerPrimitive.Content
-      className={cn(drawerPanelClassName, className)}
+      className={cn(
+        // Pulled 4px into the header's padding and padded back, so the 3px focus
+        // ring of a field at its top isn't clipped by the scroll container.
+        '-mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-1 pb-6 first:mt-0 first:pt-6',
+        className,
+      )}
       data-slot="drawer-panel"
       {...props}
     />

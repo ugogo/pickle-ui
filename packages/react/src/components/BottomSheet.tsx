@@ -3,18 +3,18 @@ import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import {
-  dialogDescriptionClassName,
-  dialogFooterClassName,
-  dialogTitleClassName,
-} from './_internal/dialog-styles';
-import {
-  drawerBackdropClassName,
-  drawerHeaderClassName,
-  drawerMotion,
-  drawerPanelClassName,
-} from './_internal/drawer-styles';
+import { drawerBackdropClassName, drawerMotion } from './_internal/drawer-styles';
 import { Button } from './Button';
+import {
+  Drawer,
+  type DrawerCloseProps,
+  type DrawerDescriptionProps,
+  type DrawerFooterProps,
+  type DrawerHeaderProps,
+  type DrawerPanelProps,
+  type DrawerTitleProps,
+  type DrawerTriggerProps,
+} from './Drawer';
 
 // The top padding leaves 3rem of the page above a sheet as tall as the viewport.
 // `touch-none` keeps the page from panning or pulling to refresh under a drag.
@@ -36,28 +36,28 @@ const bottomSheetPopupClassName = cn(
   'has-data-[slot=bottom-sheet-footer]:before:bg-linear-to-b has-data-[slot=bottom-sheet-footer]:before:from-muted/72 has-data-[slot=bottom-sheet-footer]:before:to-muted/72',
 );
 
-type BottomSheetCloseProps = React.ComponentProps<typeof DrawerPrimitive.Close>;
+type BottomSheetCloseProps = DrawerCloseProps;
 type BottomSheetContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
   /** Accessible name of the close icon button. Defaults to `"Close"`. */
   closeLabel?: string;
   /** Renders a close icon button in the top-right corner. Defaults to `false`. */
   showCloseButton?: boolean;
 };
-type BottomSheetDescriptionProps = React.ComponentProps<typeof DrawerPrimitive.Description>;
-type BottomSheetFooterProps = React.ComponentProps<'div'>;
-type BottomSheetHeaderProps = React.ComponentProps<'div'>;
-type BottomSheetPanelProps = React.ComponentProps<typeof DrawerPrimitive.Content>;
+type BottomSheetDescriptionProps = DrawerDescriptionProps;
+type BottomSheetFooterProps = DrawerFooterProps;
+type BottomSheetHeaderProps = DrawerHeaderProps;
+type BottomSheetPanelProps = DrawerPanelProps;
 // The sheet always swipes down to close.
 type BottomSheetProps = Omit<React.ComponentProps<typeof DrawerPrimitive.Root>, 'swipeDirection'>;
-type BottomSheetTitleProps = React.ComponentProps<typeof DrawerPrimitive.Title>;
-type BottomSheetTriggerProps = React.ComponentProps<typeof DrawerPrimitive.Trigger>;
+type BottomSheetTitleProps = DrawerTitleProps;
+type BottomSheetTriggerProps = DrawerTriggerProps;
 
 // Where the sheet rests: Base UI marks it expanded only at snap point 1, whatever the top one.
 // `none` for no snap points or one, `lower` below the top one, `top` at it.
 const SnapPointsContext = React.createContext<'lower' | 'none' | 'top'>('none');
 
 function BottomSheetClose(props: BottomSheetCloseProps) {
-  return <DrawerPrimitive.Close data-slot="bottom-sheet-close" {...props} />;
+  return <Drawer.Close data-slot="bottom-sheet-close" {...props} />;
 }
 
 function BottomSheetContent({
@@ -115,14 +115,8 @@ function BottomSheetContent({
   );
 }
 
-function BottomSheetDescription({ className, ...props }: BottomSheetDescriptionProps) {
-  return (
-    <DrawerPrimitive.Description
-      className={cn(dialogDescriptionClassName, className)}
-      data-slot="bottom-sheet-description"
-      {...props}
-    />
-  );
+function BottomSheetDescription(props: BottomSheetDescriptionProps) {
+  return <Drawer.Description data-slot="bottom-sheet-description" {...props} />;
 }
 
 /**
@@ -131,12 +125,8 @@ function BottomSheetDescription({ className, ...props }: BottomSheetDescriptionP
  */
 function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
   return (
-    <div
-      className={cn(
-        dialogFooterClassName,
-        'bg-muted/72 mt-auto border-t px-6 pt-4 pb-[calc(1rem+var(--sheet-inset))]',
-        className,
-      )}
+    <Drawer.Footer
+      className={cn('pb-[calc(1rem+var(--sheet-inset))]', className)}
       data-base-ui-swipe-ignore=""
       data-slot="bottom-sheet-footer"
       {...props}
@@ -144,14 +134,8 @@ function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
   );
 }
 
-function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
-  return (
-    <div
-      className={cn(drawerHeaderClassName, className)}
-      data-slot="bottom-sheet-header"
-      {...props}
-    />
-  );
+function BottomSheetHeader(props: BottomSheetHeaderProps) {
+  return <Drawer.Header data-slot="bottom-sheet-header" {...props} />;
 }
 
 /**
@@ -162,9 +146,8 @@ function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
   const snapState = React.useContext(SnapPointsContext);
 
   return (
-    <DrawerPrimitive.Content
+    <Drawer.Panel
       className={cn(
-        drawerPanelClassName,
         'touch-pan-y',
         // Scrolls once the sheet is at its top snap point, so a drag below it moves the sheet.
         snapState === 'lower' && 'overflow-hidden',
@@ -211,18 +194,12 @@ function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
   );
 }
 
-function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
-  return (
-    <DrawerPrimitive.Title
-      className={cn(dialogTitleClassName, className)}
-      data-slot="bottom-sheet-title"
-      {...props}
-    />
-  );
+function BottomSheetTitle(props: BottomSheetTitleProps) {
+  return <Drawer.Title data-slot="bottom-sheet-title" {...props} />;
 }
 
 function BottomSheetTrigger(props: BottomSheetTriggerProps) {
-  return <DrawerPrimitive.Trigger data-slot="bottom-sheet-trigger" {...props} />;
+  return <Drawer.Trigger data-slot="bottom-sheet-trigger" {...props} />;
 }
 
 const BottomSheet = Object.assign(BottomSheetRoot, {

@@ -12,11 +12,4 @@ const drawerBackdropClassName = cn(
   drawerMotion,
 );
 
-const drawerHeaderClassName = 'flex flex-col gap-1.5 p-6';
-
-// Pulled 4px into the header's padding and padded back, so the 3px focus
-// ring of a field at its top isn't clipped by the scroll container.
-const drawerPanelClassName =
-  '-mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-1 pb-6 first:mt-0 first:pt-6';
-
-export { drawerBackdropClassName, drawerHeaderClassName, drawerMotion, drawerPanelClassName };
+export { drawerBackdropClassName, drawerMotion };
