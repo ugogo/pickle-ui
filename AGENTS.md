@@ -119,7 +119,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 ## Adding a component
 
 1. `src/components/<Name>.tsx` (or `src/components/form/<Name>.tsx` for a form control) following the Component API above.
-2. `<Name>.stories.tsx` built with `Story.Layout` / `Story.Section`, and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
+2. `<Name>.stories.tsx` copied from its closest sibling's story (`Drawer` for a sheet, `Popover` for a popup): one `All` story in `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width, its variants in a `Story.Matrix` of `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, drawn by a `…Cell` component; and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
 3. Export the compound and its prop types from `src/entries/<kebab-name>.ts`, and add `export * from './entries/<kebab-name>'` to `src/index.ts`.
 4. A form control that React Hook Form should drive also gets a `Form<Name>.tsx` binding attached to `Form`.
 5. Add the subpath to the README table.

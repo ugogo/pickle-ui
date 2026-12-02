@@ -5,7 +5,7 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { Story } from './_internal/Story';
+import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { BottomSheet } from './BottomSheet';
 import { Button } from './Button';
 import { Form } from './form/Form';
@@ -25,15 +25,37 @@ type ExampleContent = 'close-button' | 'form' | 'list' | 'snap-points';
 
 type StoryDefinition = StoryObj<typeof meta>;
 
-const EXAMPLES: { key: ExampleContent; label: string }[] = [
-  { key: 'form', label: 'Form' },
-  { key: 'list', label: 'Long content' },
-  { key: 'close-button', label: 'With close button' },
-  { key: 'snap-points', label: 'Snap points' },
+const CONTENT_COLUMNS: {
+  description: string;
+  key: ExampleContent;
+  label: string;
+}[] = [
+  { description: 'Header, panel and footer', key: 'form', label: 'Form' },
+  {
+    description: 'The panel scrolls between header and footer',
+    key: 'list',
+    label: 'Long content',
+  },
+  {
+    description: 'showCloseButton, no footer',
+    key: 'close-button',
+    label: 'With close button',
+  },
 ];
 
-// Opens at half the screen; a drag up takes it to full height, a drag down closes it.
 const SNAP_POINTS = [0.5, 1];
+
+const SNAP_POINTS_COLUMNS: {
+  description: string;
+  key: ExampleContent;
+  label: string;
+}[] = [
+  {
+    description: 'No footer: at half height it would sit below the screen',
+    key: 'snap-points',
+    label: 'Long content',
+  },
+];
 
 const profileSchema = z.object({
   name: z.string().trim().min(1, 'Enter your name.'),
@@ -83,7 +105,6 @@ function BottomSheetExample({ content, trigger }: { content: ExampleContent; tri
             </BottomSheet.Footer>
           </>
         ) : null}
-        {/* No footer: at half height it would sit below the screen's edge. */}
         {content === 'snap-points' ? (
           <Activity description="Drag up to see all 24 deployments." />
         ) : null}
@@ -105,8 +126,15 @@ function BottomSheetExample({ content, trigger }: { content: ExampleContent; tri
   );
 }
 
-// A `Form` around all three parts, so `Form.Button` in the footer submits it;
-// `contents` leaves them laid out by the sheet.
+function ContentCell({ column }: ComponentMatrixCellProps) {
+  return <BottomSheetExample content={column.key as ExampleContent} trigger="Open" />;
+}
+
+/**
+ * A `Form` around the header, panel and footer, so `Form.Button` in the footer
+ * submits it. `contents` (and no `space-y`) keeps the three parts laid out
+ * by the sheet.
+ */
 function ProfileForm({ onSaved }: { onSaved: () => void }) {
   const form = useForm<z.infer<typeof profileSchema>>({
     defaultValues: { name: 'Ada Lovelace', username: 'ada' },
@@ -139,13 +167,33 @@ function ProfileForm({ onSaved }: { onSaved: () => void }) {
 
 export const All: StoryDefinition = {
   render: () => (
-    <Story.Layout title="BottomSheet">
+    <Story.Layout className="max-w-5xl" title="BottomSheet">
       <Story.Section title="Content">
-        <div className="flex flex-wrap gap-3">
-          {EXAMPLES.map(({ key, label }) => (
-            <BottomSheetExample content={key} key={key} trigger={label} />
-          ))}
-        </div>
+        <Story.Matrix
+          Cell={ContentCell}
+          columns={CONTENT_COLUMNS}
+          rows={[
+            {
+              description: 'Rises from the bottom edge, closes on a swipe down',
+              key: 'content',
+              label: 'content',
+            },
+          ]}
+        />
+      </Story.Section>
+
+      <Story.Section title="Snap points">
+        <Story.Matrix
+          Cell={ContentCell}
+          columns={SNAP_POINTS_COLUMNS}
+          rows={[
+            {
+              description: 'Opens at half height, drags up to full height',
+              key: 'snap-points',
+              label: 'snapPoints={[0.5, 1]}',
+            },
+          ]}
+        />
       </Story.Section>
     </Story.Layout>
   ),
