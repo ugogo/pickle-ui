@@ -8,17 +8,13 @@ import {
   dialogFooterClassName,
   dialogTitleClassName,
 } from './_internal/dialog-styles';
+import {
+  drawerBackdropClassName,
+  drawerHeaderClassName,
+  drawerMotion,
+  drawerPanelClassName,
+} from './_internal/drawer-styles';
 import { Button } from './Button';
-
-// iOS sheet curve, as Drawer's. Moves use `transform`, which Base UI's inline
-// drag offset replaces, where `translate-*` would add to it.
-const bottomSheetMotion =
-  'duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none';
-
-const bottomSheetBackdropClassName = cn(
-  'fixed inset-0 z-50 bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress,0))] backdrop-blur-sm transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0',
-  bottomSheetMotion,
-);
 
 // The top padding leaves 3rem of the page above a sheet as tall as the viewport.
 // `touch-none` keeps the page from panning or pulling to refresh under a drag.
@@ -27,27 +23,24 @@ const bottomSheetViewportClassName =
 
 const bottomSheetPopupClassName = cn(
   'bg-popover text-popover-foreground relative flex max-h-full w-full min-w-0 flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none not-dark:bg-clip-padding',
-  // Base UI's keyboard provider sets `--drawer-keyboard-inset`, so the keyboard lifts
-  // the sheet. A footer takes this padding instead, so its fill reaches the screen's edge.
-  'pb-[max(env(safe-area-inset-bottom,0px),var(--drawer-keyboard-inset,0px))] has-data-[slot=bottom-sheet-footer]:pb-0',
+  // Base UI's keyboard provider sets `--drawer-keyboard-inset`, so the keyboard lifts the
+  // sheet. A footer takes this padding instead, so its fill reaches the screen's edge.
+  '[--sheet-inset:max(env(safe-area-inset-bottom,0px),var(--drawer-keyboard-inset,0px))] pb-(--sheet-inset) has-data-[slot=bottom-sheet-footer]:pb-0',
   'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
-  bottomSheetMotion,
-  // `snapPoints` on the root rest the sheet lower by `--drawer-snap-point-offset`. Below
-  // full height its panel doesn't scroll, so a drag on it moves the sheet, as on iOS.
-  'data-snap-points:not-data-expanded:**:data-[slot=bottom-sheet-panel]:overflow-hidden',
+  drawerMotion,
+  // `snapPoints` on the root rest the sheet lower by `--drawer-snap-point-offset`.
   '[transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)]',
-  // Fills the gap past the screen edge when a drag pulls the sheet upwards; starts 1px
-  // inside, so a fractional drag leaves no seam for the backdrop to show through.
+  // Fills the gap past the screen edge when a drag pulls the sheet up, in the footer's tint
+  // if it has one; opaque and 1px inside the edge, so a fractional drag leaves no seam.
   'before:bg-popover before:pointer-events-none before:absolute before:inset-x-0 before:top-[calc(100%-1px)] before:h-12',
+  'has-data-[slot=bottom-sheet-footer]:before:bg-linear-to-b has-data-[slot=bottom-sheet-footer]:before:from-muted/72 has-data-[slot=bottom-sheet-footer]:before:to-muted/72',
 );
 
 type BottomSheetCloseProps = React.ComponentProps<typeof DrawerPrimitive.Close>;
 type BottomSheetContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
   /** Accessible name of the close icon button. Defaults to `"Close"`. */
   closeLabel?: string;
-  /**
-   * Renders a close icon button in the top-right corner. Defaults to `false`.
-   */
+  /** Renders a close icon button in the top-right corner. Defaults to `false`. */
   showCloseButton?: boolean;
 };
 type BottomSheetDescriptionProps = React.ComponentProps<typeof DrawerPrimitive.Description>;
@@ -62,7 +55,7 @@ type BottomSheetTriggerProps = React.ComponentProps<typeof DrawerPrimitive.Trigg
 // Tells the content whether the sheet rests at snap points, which Base UI doesn't mark.
 const SnapPointsContext = React.createContext(false);
 
-function BottomSheetClose({ ...props }: BottomSheetCloseProps) {
+function BottomSheetClose(props: BottomSheetCloseProps) {
   return <DrawerPrimitive.Close data-slot="bottom-sheet-close" {...props} />;
 }
 
@@ -81,9 +74,8 @@ function BottomSheetContent({
       <DrawerPrimitive.Portal>
         <DrawerPrimitive.Backdrop
           className={cn(
-            bottomSheetBackdropClassName,
-            // Base UI's progress runs from full height to the next snap point, which would
-            // hide the backdrop there: with snap points it stays whole while open.
+            drawerBackdropClassName,
+            // Base UI's progress hides the backdrop at a lower snap point; keep it whole.
             hasSnapPoints && 'opacity-100',
           )}
           data-slot="bottom-sheet-backdrop"
@@ -97,7 +89,6 @@ function BottomSheetContent({
               className,
             )}
             data-slot="bottom-sheet-content"
-            data-snap-points={hasSnapPoints ? '' : undefined}
             {...props}
           >
             {children}
@@ -139,10 +130,7 @@ function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
     <div
       className={cn(
         dialogFooterClassName,
-        'bg-muted/72 mt-auto border-t px-6 pt-4 pb-[calc(1rem+max(env(safe-area-inset-bottom,0px),var(--drawer-keyboard-inset,0px)))]',
-        // Its fill continues past the screen edge when a drag pulls it up: its tint over the
-        // sheet's colour, opaque, so its 1px overlap leaves no seam.
-        'relative after:bg-popover after:bg-linear-to-b after:from-muted/72 after:to-muted/72 after:pointer-events-none after:absolute after:inset-x-0 after:top-[calc(100%-1px)] after:h-12',
+        'bg-muted/72 mt-auto border-t px-6 pt-4 pb-[calc(1rem+var(--sheet-inset))]',
         className,
       )}
       data-base-ui-swipe-ignore=""
@@ -155,7 +143,7 @@ function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
 function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
   return (
     <div
-      className={cn('flex flex-col gap-1.5 p-6', className)}
+      className={cn(drawerHeaderClassName, className)}
       data-slot="bottom-sheet-header"
       {...props}
     />
@@ -163,19 +151,22 @@ function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
 }
 
 /**
- * The scrolling body between the header and the footer. A touch swipe in it
- * scrolls it and never closes the sheet.
+ * The scrolling body between the header and the footer. A touch swipe in it scrolls it and
+ * never closes the sheet, but with snap points, Base UI moves the sheet when it can't scroll.
  */
 function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
+  const hasSnapPoints = React.useContext(SnapPointsContext);
+
   return (
     <DrawerPrimitive.Content
       className={cn(
-        // Pulled 4px into the header's padding and padded back, so the 3px focus
-        // ring of a field at its top isn't clipped by the scroll container.
-        '-mt-1 min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-6 pt-1 pb-6 first:mt-0 first:pt-6',
+        drawerPanelClassName,
+        'touch-pan-y',
+        // Scrolls once the sheet is at snap point 1, so a drag below it moves the sheet.
+        hasSnapPoints && 'overflow-hidden in-data-expanded:overflow-y-auto',
         className,
       )}
-      data-base-ui-swipe-ignore=""
+      data-base-ui-swipe-ignore={hasSnapPoints ? undefined : ''}
       data-slot="bottom-sheet-panel"
       {...props}
     />
@@ -200,7 +191,7 @@ function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
   );
 }
 
-function BottomSheetTrigger({ ...props }: BottomSheetTriggerProps) {
+function BottomSheetTrigger(props: BottomSheetTriggerProps) {
   return <DrawerPrimitive.Trigger data-slot="bottom-sheet-trigger" {...props} />;
 }
 

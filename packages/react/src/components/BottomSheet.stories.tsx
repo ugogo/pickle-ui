@@ -45,6 +45,24 @@ const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
   label: `Deployment #${240 - index}`,
 }));
 
+function Activity({ description }: { description: string }) {
+  return (
+    <>
+      <BottomSheet.Header>
+        <BottomSheet.Title>Activity</BottomSheet.Title>
+        <BottomSheet.Description>{description}</BottomSheet.Description>
+      </BottomSheet.Header>
+      <BottomSheet.Panel className="grid content-start gap-2">
+        {ACTIVITY.map(({ id, label }) => (
+          <div className="rounded-lg border px-3 py-2" key={id}>
+            <Text variant="body">{label}</Text>
+          </div>
+        ))}
+      </BottomSheet.Panel>
+    </>
+  );
+}
+
 function BottomSheetExample({ content, trigger }: { content: ExampleContent; trigger: string }) {
   const [open, setOpen] = React.useState(false);
 
@@ -57,30 +75,17 @@ function BottomSheetExample({ content, trigger }: { content: ExampleContent; tri
       <BottomSheet.Trigger render={<Button variant="outline" />}>{trigger}</BottomSheet.Trigger>
       <BottomSheet.Content showCloseButton={content === 'close-button'}>
         {content === 'form' ? <ProfileForm onSaved={() => setOpen(false)} /> : null}
-        {content === 'list' || content === 'snap-points' ? (
+        {content === 'list' ? (
           <>
-            <BottomSheet.Header>
-              <BottomSheet.Title>Activity</BottomSheet.Title>
-              <BottomSheet.Description>
-                {content === 'snap-points'
-                  ? 'Drag up to see all 24 deployments.'
-                  : 'The last 24 deployments.'}
-              </BottomSheet.Description>
-            </BottomSheet.Header>
-            <BottomSheet.Panel className="grid content-start gap-2">
-              {ACTIVITY.map(({ id, label }) => (
-                <div className="rounded-lg border px-3 py-2" key={id}>
-                  <Text variant="body">{label}</Text>
-                </div>
-              ))}
-            </BottomSheet.Panel>
-            {/* At half height a footer would sit below the screen's edge. */}
-            {content === 'list' ? (
-              <BottomSheet.Footer>
-                <BottomSheet.Close render={<Button variant="outline" />}>Close</BottomSheet.Close>
-              </BottomSheet.Footer>
-            ) : null}
+            <Activity description="The last 24 deployments." />
+            <BottomSheet.Footer>
+              <BottomSheet.Close render={<Button variant="outline" />}>Close</BottomSheet.Close>
+            </BottomSheet.Footer>
           </>
+        ) : null}
+        {/* No footer: at half height it would sit below the screen's edge. */}
+        {content === 'snap-points' ? (
+          <Activity description="Drag up to see all 24 deployments." />
         ) : null}
         {content === 'close-button' ? (
           <>
@@ -100,11 +105,8 @@ function BottomSheetExample({ content, trigger }: { content: ExampleContent; tri
   );
 }
 
-/**
- * A `Form` around the header, panel and footer, so `Form.Button` in the footer
- * submits it. `contents` (and no `space-y`) keeps the three parts laid out
- * by the sheet.
- */
+// A `Form` around all three parts, so `Form.Button` in the footer submits it;
+// `contents` leaves them laid out by the sheet.
 function ProfileForm({ onSaved }: { onSaved: () => void }) {
   const form = useForm<z.infer<typeof profileSchema>>({
     defaultValues: { name: 'Ada Lovelace', username: 'ada' },
