@@ -21,7 +21,7 @@ const meta = {
 } satisfies Meta<typeof BottomSheet>;
 
 export default meta;
-type ExampleContent = 'close-button' | 'form' | 'list';
+type ExampleContent = 'close-button' | 'form' | 'list' | 'snap-points';
 
 type StoryDefinition = StoryObj<typeof meta>;
 
@@ -29,7 +29,11 @@ const EXAMPLES: { key: ExampleContent; label: string }[] = [
   { key: 'form', label: 'Form' },
   { key: 'list', label: 'Long content' },
   { key: 'close-button', label: 'With close button' },
+  { key: 'snap-points', label: 'Snap points' },
 ];
+
+// Opens at half the screen; a drag up takes it to full height, a drag down closes it.
+const SNAP_POINTS = [0.5, 1];
 
 const profileSchema = z.object({
   name: z.string().trim().min(1, 'Enter your name.'),
@@ -45,15 +49,23 @@ function BottomSheetExample({ content, trigger }: { content: ExampleContent; tri
   const [open, setOpen] = React.useState(false);
 
   return (
-    <BottomSheet onOpenChange={setOpen} open={open}>
+    <BottomSheet
+      onOpenChange={setOpen}
+      open={open}
+      snapPoints={content === 'snap-points' ? SNAP_POINTS : undefined}
+    >
       <BottomSheet.Trigger render={<Button variant="outline" />}>{trigger}</BottomSheet.Trigger>
       <BottomSheet.Content showCloseButton={content === 'close-button'}>
         {content === 'form' ? <ProfileForm onSaved={() => setOpen(false)} /> : null}
-        {content === 'list' ? (
+        {content === 'list' || content === 'snap-points' ? (
           <>
             <BottomSheet.Header>
               <BottomSheet.Title>Activity</BottomSheet.Title>
-              <BottomSheet.Description>The last 24 deployments.</BottomSheet.Description>
+              <BottomSheet.Description>
+                {content === 'snap-points'
+                  ? 'Drag up to see all 24 deployments.'
+                  : 'The last 24 deployments.'}
+              </BottomSheet.Description>
             </BottomSheet.Header>
             <BottomSheet.Panel className="grid content-start gap-2">
               {ACTIVITY.map(({ id, label }) => (
@@ -62,9 +74,12 @@ function BottomSheetExample({ content, trigger }: { content: ExampleContent; tri
                 </div>
               ))}
             </BottomSheet.Panel>
-            <BottomSheet.Footer>
-              <BottomSheet.Close render={<Button variant="outline" />}>Close</BottomSheet.Close>
-            </BottomSheet.Footer>
+            {/* At half height a footer would sit below the screen's edge. */}
+            {content === 'list' ? (
+              <BottomSheet.Footer>
+                <BottomSheet.Close render={<Button variant="outline" />}>Close</BottomSheet.Close>
+              </BottomSheet.Footer>
+            ) : null}
           </>
         ) : null}
         {content === 'close-button' ? (

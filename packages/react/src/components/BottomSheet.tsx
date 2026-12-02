@@ -32,7 +32,10 @@ const bottomSheetPopupClassName = cn(
   'pb-[max(env(safe-area-inset-bottom,0px),var(--drawer-keyboard-inset,0px))] has-data-[slot=bottom-sheet-footer]:pb-0',
   'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
   bottomSheetMotion,
-  '[transform:translateY(var(--drawer-swipe-movement-y,0px))] data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)]',
+  // `snapPoints` on the root rest the sheet lower by `--drawer-snap-point-offset`. Below
+  // full height its panel doesn't scroll, so a drag on it moves the sheet, as on iOS.
+  'data-snap-points:not-data-expanded:**:data-[slot=bottom-sheet-panel]:overflow-hidden',
+  '[transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)]',
   // Fills the gap past the screen edge when a drag pulls the sheet upwards; starts 1px
   // inside, so a fractional drag leaves no seam for the backdrop to show through.
   'before:bg-popover before:pointer-events-none before:absolute before:inset-x-0 before:top-[calc(100%-1px)] before:h-12',
@@ -51,18 +54,13 @@ type BottomSheetDescriptionProps = React.ComponentProps<typeof DrawerPrimitive.D
 type BottomSheetFooterProps = React.ComponentProps<'div'>;
 type BottomSheetHeaderProps = React.ComponentProps<'div'>;
 type BottomSheetPanelProps = React.ComponentProps<typeof DrawerPrimitive.Content>;
-// The sheet always swipes down to close; snap points are left out.
-type BottomSheetProps = Omit<
-  React.ComponentProps<typeof DrawerPrimitive.Root>,
-  | 'defaultSnapPoint'
-  | 'onSnapPointChange'
-  | 'snapPoint'
-  | 'snapPoints'
-  | 'snapToSequentialPoints'
-  | 'swipeDirection'
->;
+// The sheet always swipes down to close.
+type BottomSheetProps = Omit<React.ComponentProps<typeof DrawerPrimitive.Root>, 'swipeDirection'>;
 type BottomSheetTitleProps = React.ComponentProps<typeof DrawerPrimitive.Title>;
 type BottomSheetTriggerProps = React.ComponentProps<typeof DrawerPrimitive.Trigger>;
+
+// Tells the content whether the sheet rests at snap points, which Base UI doesn't mark.
+const SnapPointsContext = React.createContext(false);
 
 function BottomSheetClose({ ...props }: BottomSheetCloseProps) {
   return <DrawerPrimitive.Close data-slot="bottom-sheet-close" {...props} />;
@@ -75,6 +73,8 @@ function BottomSheetContent({
   showCloseButton = false,
   ...props
 }: BottomSheetContentProps) {
+  const hasSnapPoints = React.useContext(SnapPointsContext);
+
   return (
     // Inside the root and around the viewport, where it writes the keyboard inset.
     <DrawerPrimitive.VirtualKeyboardProvider>
@@ -92,6 +92,7 @@ function BottomSheetContent({
               className,
             )}
             data-slot="bottom-sheet-content"
+            data-snap-points={hasSnapPoints ? '' : undefined}
             {...props}
           >
             {children}
@@ -177,7 +178,11 @@ function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
 }
 
 function BottomSheetRoot(props: BottomSheetProps) {
-  return <DrawerPrimitive.Root swipeDirection="down" {...props} />;
+  return (
+    <SnapPointsContext.Provider value={Boolean(props.snapPoints?.length)}>
+      <DrawerPrimitive.Root swipeDirection="down" {...props} />
+    </SnapPointsContext.Provider>
+  );
 }
 
 function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
