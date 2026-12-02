@@ -1,10 +1,8 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
-import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import { drawerBackdropClassName, drawerMotion } from './_internal/drawer-styles';
-import { Button } from './Button';
+import { DrawerBackdrop, DrawerCloseButton, drawerMotion } from './_internal/drawer-parts';
 import {
   Drawer,
   type DrawerCloseProps,
@@ -73,12 +71,9 @@ function BottomSheetContent({
     // Inside the root and around the viewport, where it writes the keyboard inset.
     <DrawerPrimitive.VirtualKeyboardProvider>
       <DrawerPrimitive.Portal>
-        <DrawerPrimitive.Backdrop
-          className={cn(
-            drawerBackdropClassName,
-            // Base UI's progress hides the backdrop at a lower snap point; keep it whole.
-            hasSnapPoints && 'opacity-100',
-          )}
+        <DrawerBackdrop
+          // Base UI's progress hides the backdrop at a lower snap point; keep it whole.
+          className={cn(hasSnapPoints && 'opacity-100')}
           data-slot="bottom-sheet-backdrop"
         />
         <DrawerPrimitive.Viewport className={bottomSheetViewportClassName}>
@@ -99,14 +94,7 @@ function BottomSheetContent({
               data-slot="bottom-sheet-bar"
             />
             {showCloseButton ? (
-              <DrawerPrimitive.Close
-                aria-label={closeLabel}
-                className="absolute top-3 right-3"
-                data-slot="bottom-sheet-close"
-                render={<Button size="icon-sm" variant="ghost" />}
-              >
-                <IconX />
-              </DrawerPrimitive.Close>
+              <DrawerCloseButton aria-label={closeLabel} data-slot="bottom-sheet-close" />
             ) : null}
           </DrawerPrimitive.Popup>
         </DrawerPrimitive.Viewport>

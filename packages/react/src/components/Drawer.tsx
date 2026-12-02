@@ -1,5 +1,4 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
-import { IconX } from '@tabler/icons-react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
@@ -9,8 +8,7 @@ import {
   dialogFooterClassName,
   dialogTitleClassName,
 } from './_internal/dialog-styles';
-import { drawerBackdropClassName, drawerMotion } from './_internal/drawer-styles';
-import { Button } from './Button';
+import { DrawerBackdrop, DrawerCloseButton, drawerMotion } from './_internal/drawer-parts';
 
 const drawerViewportClassName = 'fixed inset-0 z-50 flex';
 
@@ -105,7 +103,7 @@ function DrawerContent({
 }: DrawerContentProps) {
   return (
     <DrawerPrimitive.Portal>
-      <DrawerPrimitive.Backdrop className={drawerBackdropClassName} data-slot="drawer-backdrop" />
+      <DrawerBackdrop data-slot="drawer-backdrop" />
       <DrawerPrimitive.Viewport className={drawerViewportClassName}>
         <DrawerPrimitive.Popup
           className={cn(
@@ -121,14 +119,7 @@ function DrawerContent({
         >
           {children}
           {showCloseButton ? (
-            <DrawerPrimitive.Close
-              aria-label={closeLabel}
-              className="absolute top-3 right-3"
-              data-slot="drawer-close"
-              render={<Button size="icon-sm" variant="ghost" />}
-            >
-              <IconX />
-            </DrawerPrimitive.Close>
+            <DrawerCloseButton aria-label={closeLabel} data-slot="drawer-close" />
           ) : null}
         </DrawerPrimitive.Popup>
       </DrawerPrimitive.Viewport>
