@@ -37,7 +37,6 @@ function GroupRoot({ className, orientation = 'horizontal', ...props }: GroupPro
       className={cn(groupVariants({ orientation }), className)}
       data-orientation={orientation}
       data-slot="group"
-      // react-doctor-disable-next-line react-doctor/prefer-tag-over-role -- role="group" is the correct ARIA pattern for grouped controls
       role="group"
       {...props}
     />

@@ -46,16 +46,7 @@ function useElementSize(element: HTMLElement | null) {
 }
 
 function VisuallyHiddenInput<T = InputValue>(props: VisuallyHiddenInputProps<T>) {
-  const {
-    bubbles = true,
-    checked,
-    control,
-    style,
-    type = 'hidden',
-    value,
-    ...inputProps
-    // react-doctor-disable-next-line react-doctor/no-event-handler -- an effect mirrors value/checked into the native input and dispatches its event: prop changes drive it, not a user event
-  } = props;
+  const { bubbles = true, checked, control, style, type = 'hidden', value, ...inputProps } = props;
 
   const isCheckInput = React.useMemo(
     () => type === 'checkbox' || type === 'radio' || type === 'switch',

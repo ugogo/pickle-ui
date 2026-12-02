@@ -7,7 +7,6 @@ export default defineConfig({
     files: ['dist/**', 'storybook-static/**'],
   },
   rules: {
-    'react-doctor/no-multi-comp': 'off',
     // `buttonVariants` lives next to `Button`, as in shadcn/ui; Fast Refresh
     // doesn't matter in a library.
     'react-doctor/only-export-components': 'off',

@@ -87,7 +87,6 @@ function RadioGroupItemLabel({
   ...props
 }: React.ComponentProps<'label'> & { disabled?: boolean }) {
   return (
-    // react-doctor-disable-next-line react-doctor/label-has-associated-control -- Base UI radios are not native inputs, so the label must wrap the control for click and screen-reader association
     <label
       className={cn(
         'flex cursor-pointer items-center gap-2 text-sm leading-none font-medium',

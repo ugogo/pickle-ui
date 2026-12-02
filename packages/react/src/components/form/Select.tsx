@@ -113,7 +113,6 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
         className,
       )}
       data-slot="select-item"
-      // react-doctor-disable-next-line react-doctor/no-polymorphic-children -- maps string children to Base UI's keyboard typeahead label prop; display always uses children via ItemText
       label={typeof children === 'string' ? children : undefined}
       {...props}
     >
