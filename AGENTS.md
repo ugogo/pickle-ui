@@ -76,6 +76,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Subpath entries**: each exported component gets a `src/entries/<kebab-name>.ts` exporting it and its types, so consumers can import `@pickle-ui/react/<kebab-name>`. `src/index.ts` only re-exports every entry (`export * from './entries/<kebab-name>'`).
 - **Internal components**: helpers and Storybook-only utilities that are not part of the public API belong in `src/components/_internal` (e.g. `Story.tsx`, `VisuallyHiddenInput.tsx`). Do not export these from `src/index.ts`.
 - **Implementation modules**: a large component may keep its implementation in a separate file next to its facade (e.g. `form/ColorPickerPrimitive.tsx` behind `form/ColorPicker.tsx`). Only the facade is public; the implementation module is never exported from `src/index.ts` or an entry.
+- **Shared parts**: a part or class string one component owns and another builds on stays in the owner's module as a named export, never in its entry (`Drawer` → `BottomSheet`, `Popover` → `ColorPicker`); when the dependent already imports the owner, add no `_internal` file. A look shared by peers, none building on another, lives in `_internal/<family>-styles.ts` as class strings (`dialog-styles`). Share components within a family built on one Base UI primitive; across primitives, share class strings.
 - Stories import internal utilities from `./_internal/…` (`../_internal/…` from `src/components/form`); exported components import internal modules the same way (e.g. `../_internal/VisuallyHiddenInput`).
 - Imports inside `src` are relative, never the `@/` alias: the examples compile `src` directly, where the alias doesn't resolve. oxlint rejects `@/` imports there; convert the ones the `shadcn` CLI writes (its `components.json` aliases still read `paths` in `tsconfig.json`).
 
@@ -119,7 +120,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 ## Adding a component
 
 1. `src/components/<Name>.tsx` (or `src/components/form/<Name>.tsx` for a form control) following the Component API above.
-2. `<Name>.stories.tsx` built with `Story.Layout` / `Story.Section`, and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
+2. `<Name>.stories.tsx` copied from its closest sibling's story (`Drawer` for a sheet, `Popover` for a popup): one `All` story in `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width, its variants in a `Story.Matrix` of `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, drawn by a `…Cell` component; and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
 3. Export the compound and its prop types from `src/entries/<kebab-name>.ts`, and add `export * from './entries/<kebab-name>'` to `src/index.ts`.
 4. A form control that React Hook Form should drive also gets a `Form<Name>.tsx` binding attached to `Form`.
 5. Add the subpath to the README table.

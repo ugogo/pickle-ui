@@ -87,6 +87,7 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | `@pickle-ui/react/alert-dialog`                        | `AlertDialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`                                 |
 | `@pickle-ui/react/avatar`                              | `Avatar` with `Image`, `Fallback`, `Group`                                                                                   |
 | `@pickle-ui/react/badge`                               | `Badge`, `badgeVariants`                                                                                                     |
+| `@pickle-ui/react/bottom-sheet`                        | `BottomSheet`, rising from below, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`    |
 | `@pickle-ui/react/button`                              | `Button`, `buttonVariants`                                                                                                   |
 | `@pickle-ui/react/card`                                | `Card` with `Header`, `Title`, `Description`, `Action`, `Content`, `Footer`                                                  |
 | `@pickle-ui/react/checkbox`                            | `Checkbox` with `Label`                                                                                                      |
