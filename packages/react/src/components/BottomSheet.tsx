@@ -80,7 +80,12 @@ function BottomSheetContent({
     <DrawerPrimitive.VirtualKeyboardProvider>
       <DrawerPrimitive.Portal>
         <DrawerPrimitive.Backdrop
-          className={bottomSheetBackdropClassName}
+          className={cn(
+            bottomSheetBackdropClassName,
+            // Base UI's progress runs from full height to the next snap point, which would
+            // hide the backdrop there: with snap points it stays whole while open.
+            hasSnapPoints && 'opacity-100',
+          )}
           data-slot="bottom-sheet-backdrop"
         />
         <DrawerPrimitive.Viewport className={bottomSheetViewportClassName}>
