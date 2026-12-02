@@ -65,6 +65,29 @@ describe('BottomSheet', () => {
     );
   });
 
+  it.each([
+    { defaultSnapPoint: '20rem', scrolls: false },
+    { defaultSnapPoint: '40rem', scrolls: true },
+  ])(
+    'with snapPoints, lets a swipe in the panel move the sheet; it scrolls only at the top one ($defaultSnapPoint)',
+    async ({ defaultSnapPoint, scrolls }) => {
+      render(
+        <BottomSheet defaultSnapPoint={defaultSnapPoint} snapPoints={['20rem', '40rem']}>
+          <BottomSheet.Trigger>Open cart</BottomSheet.Trigger>
+          <BottomSheet.Content>
+            <BottomSheet.Title>Cart</BottomSheet.Title>
+            <BottomSheet.Panel>Two items</BottomSheet.Panel>
+          </BottomSheet.Content>
+        </BottomSheet>,
+      );
+
+      const panel = within(await openSheet()).getByText('Two items');
+
+      expect(panel).not.toHaveAttribute('data-base-ui-swipe-ignore');
+      expect(panel.classList.contains('overflow-hidden')).toBe(!scrolls);
+    },
+  );
+
   it('closes from BottomSheet.Close', async () => {
     renderSheet();
 

@@ -52,8 +52,9 @@ type BottomSheetProps = Omit<React.ComponentProps<typeof DrawerPrimitive.Root>, 
 type BottomSheetTitleProps = React.ComponentProps<typeof DrawerPrimitive.Title>;
 type BottomSheetTriggerProps = React.ComponentProps<typeof DrawerPrimitive.Trigger>;
 
-// Tells the content whether the sheet rests at snap points, which Base UI doesn't mark.
-const SnapPointsContext = React.createContext(false);
+// Where the sheet rests: Base UI marks it expanded only at snap point 1, whatever the top one.
+// `none` for no snap points or one, `lower` below the top one, `top` at it.
+const SnapPointsContext = React.createContext<'lower' | 'none' | 'top'>('none');
 
 function BottomSheetClose(props: BottomSheetCloseProps) {
   return <DrawerPrimitive.Close data-slot="bottom-sheet-close" {...props} />;
@@ -66,7 +67,7 @@ function BottomSheetContent({
   showCloseButton = false,
   ...props
 }: BottomSheetContentProps) {
-  const hasSnapPoints = React.useContext(SnapPointsContext);
+  const hasSnapPoints = React.useContext(SnapPointsContext) !== 'none';
 
   return (
     // Inside the root and around the viewport, where it writes the keyboard inset.
@@ -124,7 +125,10 @@ function BottomSheetDescription({ className, ...props }: BottomSheetDescriptionP
   );
 }
 
-/** A touch swipe on the footer never closes the sheet, so its buttons take taps. */
+/**
+ * A touch swipe on the footer never closes the sheet, so its buttons take taps. At a lower
+ * snap point, it waits below the screen until the sheet rises.
+ */
 function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
   return (
     <div
@@ -155,28 +159,54 @@ function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
  * never closes the sheet, but with snap points, Base UI moves the sheet when it can't scroll.
  */
 function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
-  const hasSnapPoints = React.useContext(SnapPointsContext);
+  const snapState = React.useContext(SnapPointsContext);
 
   return (
     <DrawerPrimitive.Content
       className={cn(
         drawerPanelClassName,
         'touch-pan-y',
-        // Scrolls once the sheet is at snap point 1, so a drag below it moves the sheet.
-        hasSnapPoints && 'overflow-hidden in-data-expanded:overflow-y-auto',
+        // Scrolls once the sheet is at its top snap point, so a drag below it moves the sheet.
+        snapState === 'lower' && 'overflow-hidden',
         className,
       )}
-      data-base-ui-swipe-ignore={hasSnapPoints ? undefined : ''}
+      data-base-ui-swipe-ignore={snapState === 'none' ? '' : undefined}
       data-slot="bottom-sheet-panel"
       {...props}
     />
   );
 }
 
-function BottomSheetRoot(props: BottomSheetProps) {
+/** List `snapPoints` from the lowest to the highest: the Panel scrolls at the last one. */
+function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
+  const { defaultSnapPoint, snapPoint, snapPoints = [] } = props;
+  const firstSnapPoint = defaultSnapPoint ?? snapPoints[0] ?? null;
+  // Mirrors Base UI's own snap point when uncontrolled, as it reads only within its parts.
+  const [restingSnapPoint, setRestingSnapPoint] =
+    React.useState<BottomSheetProps['snapPoint']>(firstSnapPoint);
+  const activeSnapPoint =
+    snapPoint !== undefined
+      ? snapPoint
+      : snapPoints.some((point) => Object.is(point, restingSnapPoint))
+        ? restingSnapPoint
+        : firstSnapPoint;
+  const snapState =
+    snapPoints.length < 2
+      ? 'none'
+      : Object.is(activeSnapPoint, snapPoints[snapPoints.length - 1])
+        ? 'top'
+        : 'lower';
+
   return (
-    <SnapPointsContext.Provider value={Boolean(props.snapPoints?.length)}>
-      <DrawerPrimitive.Root swipeDirection="down" {...props} />
+    <SnapPointsContext.Provider value={snapState}>
+      <DrawerPrimitive.Root
+        onSnapPointChange={(nextSnapPoint, eventDetails) => {
+          onSnapPointChange?.(nextSnapPoint, eventDetails);
+          if (!eventDetails.isCanceled) setRestingSnapPoint(nextSnapPoint);
+        }}
+        swipeDirection="down"
+        {...props}
+      />
     </SnapPointsContext.Provider>
   );
 }
