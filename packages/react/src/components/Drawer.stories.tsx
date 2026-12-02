@@ -7,7 +7,7 @@ import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { Button } from './Button';
-import { Drawer, type DrawerContentProps } from './Drawer';
+import { Drawer, type DrawerContentProps, type DrawerProps } from './Drawer';
 import { Form } from './form/Form';
 import { Input } from './form/Input';
 import { Text } from './Text';
@@ -87,11 +87,13 @@ const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
 
 function DrawerExample({
   content,
+  position,
   size,
   trigger,
   variant,
 }: {
   content: ExampleContent;
+  position?: DrawerProps['position'];
   size?: DrawerContentProps['size'];
   trigger: string;
   variant?: DrawerContentProps['variant'];
@@ -99,7 +101,7 @@ function DrawerExample({
   const [open, setOpen] = React.useState(false);
 
   return (
-    <Drawer onOpenChange={setOpen} open={open}>
+    <Drawer onOpenChange={setOpen} open={open} position={position}>
       <Drawer.Trigger render={<Button variant="outline" />}>{trigger}</Drawer.Trigger>
       <Drawer.Content showCloseButton={content === 'close-button'} size={size} variant={variant}>
         {content === 'form' ? <ProfileForm onSaved={() => setOpen(false)} /> : null}
@@ -209,6 +211,20 @@ export const All: StoryDefinition = {
             },
           ]}
         />
+      </Story.Section>
+    </Story.Layout>
+  ),
+};
+
+export const Bottom: StoryDefinition = {
+  render: () => (
+    <Story.Layout title="Bottom drawer">
+      <Story.Section title='position="bottom"'>
+        <div className="flex flex-wrap gap-3">
+          {CONTENT_COLUMNS.map(({ key, label }) => (
+            <DrawerExample content={key} key={key} position="bottom" trigger={label} />
+          ))}
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

@@ -1,3 +1,5 @@
+'use client';
+
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 import { IconX } from '@tabler/icons-react';
 import { cva, type VariantProps } from 'class-variance-authority';
@@ -22,6 +24,9 @@ const drawerBackdropClassName = cn(
 );
 
 const drawerViewportClassName = 'fixed inset-0 z-50 flex';
+
+// Leaves 3rem of the page above a bottom drawer as tall as the viewport.
+const drawerBottomViewportClassName = 'fixed inset-0 z-50 flex flex-col justify-end pt-12';
 
 // Fills the gap past the screen edge when a drag pulls a docked drawer inwards.
 const drawerEdgeFillClassName =
@@ -61,6 +66,20 @@ const drawerPopupVariants = cva(
   },
 );
 
+// Docked to the bottom edge, as tall as its content; Base UI's keyboard
+// provider sets `--drawer-keyboard-inset` so the phone's keyboard lifts it.
+const drawerBottomPopupClassName = cn(
+  'bg-popover text-popover-foreground relative flex max-h-full w-full min-w-0 flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none not-dark:bg-clip-padding',
+  'pb-[max(env(safe-area-inset-bottom,0px),var(--drawer-keyboard-inset,0px))]',
+  'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
+  drawerMotion,
+  '[transform:translateY(var(--drawer-swipe-movement-y,0px))] data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)]',
+);
+
+type DrawerPosition = 'bottom' | 'right';
+
+const DrawerPositionContext = React.createContext<DrawerPosition>('right');
+
 type DrawerCloseProps = React.ComponentProps<typeof DrawerPrimitive.Close>;
 
 type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
@@ -70,12 +89,12 @@ type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
    * Renders a close icon button in the top-right corner. Defaults to `false`.
    */
   showCloseButton?: boolean;
-  /** Maximum width of the drawer. Defaults to `md`. */
+  /** Maximum width of a right drawer. Defaults to `md`. */
   size?: DrawerSize;
   /**
    * `inset` floats the drawer away from the viewport's edges, `attached`
    * docks it to the right edge with rounded inner corners, and `straight`
-   * docks it without rounding. Defaults to `inset`.
+   * docks it without rounding. Defaults to `inset`. A bottom drawer ignores it.
    */
   variant?: DrawerVariant;
 };
@@ -83,8 +102,7 @@ type DrawerDescriptionProps = React.ComponentProps<typeof DrawerPrimitive.Descri
 type DrawerFooterProps = React.ComponentProps<'div'>;
 type DrawerHeaderProps = React.ComponentProps<'div'>;
 type DrawerPanelProps = React.ComponentProps<typeof DrawerPrimitive.Content>;
-// The drawer always slides in from the right, so the swipe direction is fixed
-// and the snap points, which only apply to vertical drawers, are left out.
+// `position` sets the swipe direction; snap points are left out.
 type DrawerProps = Omit<
   React.ComponentProps<typeof DrawerPrimitive.Root>,
   | 'defaultSnapPoint'
@@ -93,7 +111,13 @@ type DrawerProps = Omit<
   | 'snapPoints'
   | 'snapToSequentialPoints'
   | 'swipeDirection'
->;
+> & {
+  /**
+   * `right` slides the drawer in from the right edge, `bottom` raises it from
+   * the bottom edge as a sheet with a grab bar. Defaults to `right`.
+   */
+  position?: DrawerPosition;
+};
 type DrawerSize = NonNullable<VariantProps<typeof drawerPopupVariants>['size']>;
 type DrawerTitleProps = React.ComponentProps<typeof DrawerPrimitive.Title>;
 type DrawerTriggerProps = React.ComponentProps<typeof DrawerPrimitive.Trigger>;
@@ -112,23 +136,36 @@ function DrawerContent({
   variant = 'inset',
   ...props
 }: DrawerContentProps) {
-  return (
+  const position = React.useContext(DrawerPositionContext);
+  const bottom = position === 'bottom';
+
+  const portal = (
     <DrawerPrimitive.Portal>
       <DrawerPrimitive.Backdrop className={drawerBackdropClassName} data-slot="drawer-backdrop" />
-      <DrawerPrimitive.Viewport className={drawerViewportClassName}>
+      <DrawerPrimitive.Viewport
+        className={bottom ? drawerBottomViewportClassName : drawerViewportClassName}
+      >
         <DrawerPrimitive.Popup
           className={cn(
-            drawerPopupVariants({ size, variant }),
+            bottom ? drawerBottomPopupClassName : drawerPopupVariants({ size, variant }),
             // Keeps the title clear of the close button.
             showCloseButton && '**:data-[slot=drawer-header]:pr-12',
             className,
           )}
-          data-size={size}
+          data-position={position}
+          data-size={bottom ? undefined : size}
           data-slot="drawer-content"
-          data-variant={variant}
+          data-variant={bottom ? undefined : variant}
           {...props}
         >
           {children}
+          {bottom ? (
+            <div
+              aria-hidden
+              className="bg-input absolute top-1.5 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full"
+              data-slot="drawer-bar"
+            />
+          ) : null}
           {showCloseButton ? (
             <DrawerPrimitive.Close
               aria-label={closeLabel}
@@ -142,6 +179,12 @@ function DrawerContent({
         </DrawerPrimitive.Popup>
       </DrawerPrimitive.Viewport>
     </DrawerPrimitive.Portal>
+  );
+
+  return bottom ? (
+    <DrawerPrimitive.VirtualKeyboardProvider>{portal}</DrawerPrimitive.VirtualKeyboardProvider>
+  ) : (
+    portal
   );
 }
 
@@ -180,6 +223,9 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
  * select text instead of moving the drawer.
  */
 function DrawerPanel({ className, ...props }: DrawerPanelProps) {
+  // A touch swipe in a bottom drawer's panel scrolls it and never closes the drawer.
+  const swipeIgnore = React.useContext(DrawerPositionContext) === 'bottom' ? '' : undefined;
+
   return (
     <DrawerPrimitive.Content
       className={cn(
@@ -188,14 +234,19 @@ function DrawerPanel({ className, ...props }: DrawerPanelProps) {
         '-mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-1 pb-6 first:mt-0 first:pt-6',
         className,
       )}
+      data-base-ui-swipe-ignore={swipeIgnore}
       data-slot="drawer-panel"
       {...props}
     />
   );
 }
 
-function DrawerRoot(props: DrawerProps) {
-  return <DrawerPrimitive.Root swipeDirection="right" {...props} />;
+function DrawerRoot({ position = 'right', ...props }: DrawerProps) {
+  return (
+    <DrawerPositionContext.Provider value={position}>
+      <DrawerPrimitive.Root swipeDirection={position === 'bottom' ? 'down' : 'right'} {...props} />
+    </DrawerPositionContext.Provider>
+  );
 }
 
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {

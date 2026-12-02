@@ -1,16 +1,16 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Drawer, type DrawerContentProps } from './Drawer';
+import { Drawer, type DrawerContentProps, type DrawerProps } from './Drawer';
 
 async function openDrawer() {
   fireEvent.click(screen.getByRole('button', { name: 'Open cart' }));
   return screen.findByRole('dialog', { name: 'Cart' });
 }
 
-function renderDrawer(contentProps?: DrawerContentProps) {
+function renderDrawer(contentProps?: DrawerContentProps, rootProps?: DrawerProps) {
   return render(
-    <Drawer>
+    <Drawer {...rootProps}>
       <Drawer.Trigger>Open cart</Drawer.Trigger>
       <Drawer.Content {...contentProps}>
         <Drawer.Header>
@@ -45,10 +45,27 @@ describe('Drawer', () => {
     expect(document.querySelector('[data-slot=drawer-backdrop]')).toBeTruthy();
   });
 
-  it('slides in from the right', async () => {
+  it('slides in from the right, with no grab bar', async () => {
     renderDrawer();
 
-    expect(await openDrawer()).toHaveAttribute('data-swipe-direction', 'right');
+    const drawer = await openDrawer();
+
+    expect(drawer).toHaveAttribute('data-position', 'right');
+    expect(drawer).toHaveAttribute('data-swipe-direction', 'right');
+    expect(drawer.querySelector('[data-slot=drawer-bar]')).not.toBeInTheDocument();
+  });
+
+  it('rises from the bottom with a grab bar when position is bottom', async () => {
+    renderDrawer(undefined, { position: 'bottom' });
+
+    const drawer = await openDrawer();
+
+    expect(drawer).toHaveAttribute('data-position', 'bottom');
+    expect(drawer).toHaveAttribute('data-swipe-direction', 'down');
+    expect(drawer).not.toHaveAttribute('data-variant');
+    expect(drawer.querySelector('[data-slot=drawer-bar]')).toHaveAttribute('aria-hidden', 'true');
+    // A swipe in the panel scrolls it and never closes the drawer.
+    expect(within(drawer).getByText('Two items')).toHaveAttribute('data-base-ui-swipe-ignore');
   });
 
   it('renders the variant it is given', async () => {
