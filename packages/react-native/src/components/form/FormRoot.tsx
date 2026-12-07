@@ -9,11 +9,13 @@ import { View } from 'react-native';
 import { cn } from '../../lib/cn';
 import { FormSubmitContext } from './Form.context';
 
-export type FormProps<FormValues extends FieldValues = FieldValues> = React.ComponentProps<
-  typeof View
-> & {
-  form: UseFormReturn<FormValues>;
-  onSubmit?: SubmitHandler<FormValues>;
+/** `Output` is what the form's resolver returns, when it differs from the typed values. */
+export type FormProps<
+  FormValues extends FieldValues = FieldValues,
+  Output = FormValues,
+> = React.ComponentProps<typeof View> & {
+  form: UseFormReturn<FormValues, unknown, Output>;
+  onSubmit?: SubmitHandler<Output>;
 };
 
 /**
@@ -22,12 +24,12 @@ export type FormProps<FormValues extends FieldValues = FieldValues> = React.Comp
  * button and Enter on the web. One runs at a time: the return key is never
  * disabled, as a loading button is.
  */
-export function FormRoot<FormValues extends FieldValues = FieldValues>({
+export function FormRoot<FormValues extends FieldValues = FieldValues, Output = FormValues>({
   className,
   form,
   onSubmit,
   ...props
-}: FormProps<FormValues>) {
+}: FormProps<FormValues, Output>) {
   // React Hook Form sets `isSubmitting` before its first await: a second
   // call sees it.
   const submit = () => {
