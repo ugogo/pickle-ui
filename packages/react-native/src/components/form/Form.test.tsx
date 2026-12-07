@@ -1,8 +1,10 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { type FieldValues, useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
 
-import { Form } from './Form';
+import { Form, type FormProps } from './Form';
 import { InputGroup } from './InputGroup';
 
 type TestFormValues = {
@@ -72,6 +74,32 @@ function TestForm({
   );
 }
 
+const weighingSchema = z.object({
+  kilograms: z.string().transform((value) => Math.round(Number(value) * 1000)),
+});
+
+/** An app's own root, typed like `Form`. */
+function AppForm<FormValues extends FieldValues, Output>(props: FormProps<FormValues, Output>) {
+  return <Form {...props} />;
+}
+
+function WeighingForm({ onSubmit }: { onSubmit: (values: { kilograms: number }) => void }) {
+  const form = useForm({
+    defaultValues: { kilograms: '' },
+    resolver: zodResolver(weighingSchema),
+  });
+
+  return (
+    <AppForm form={form} onSubmit={onSubmit}>
+      <Form.Field label="Weight" name="kilograms">
+        <Form.Input />
+      </Form.Field>
+
+      <Form.Button>Submit</Form.Button>
+    </AppForm>
+  );
+}
+
 describe('Form', () => {
   it('binds fields and submits React Hook Form values', async () => {
     const handleSubmit = jest.fn();
@@ -95,6 +123,18 @@ describe('Form', () => {
         },
         undefined,
       );
+    });
+  });
+
+  it("submits the resolver's output when it differs from the typed values", async () => {
+    const handleSubmit = jest.fn();
+    await render(<WeighingForm onSubmit={handleSubmit} />);
+
+    await fireEvent.changeText(screen.getByLabelText('Weight'), '4.2');
+    await fireEvent.press(screen.getByRole('button', { name: 'Submit' }));
+
+    await waitFor(() => {
+      expect(handleSubmit).toHaveBeenCalledWith({ kilograms: 4200 }, undefined);
     });
   });
 
