@@ -61,6 +61,14 @@ You do not need to add Pickle to your Tailwind `@source` list: the stylesheet
 declares its own component sources, so every class Pickle uses is generated
 alongside yours.
 
+Fields use 14px text, and iOS Safari zooms into a focused field below 16px. To
+avoid it, add `maximum-scale=1` to your viewport meta tag; pinch zoom still
+works on iOS:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+```
+
 Import components from `@pickle-ui/react`:
 
 ```tsx

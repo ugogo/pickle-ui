@@ -134,7 +134,7 @@ from the web:
   on native: pass it to the icon, for example with `useColorToken`. An
   icon-only button needs an `icon*` size and an `accessibilityLabel`.
 - **Touch targets**: buttons keep the web's dimensions and text sizes
-  (16px at `md`), and a `hitSlop` stretches each size to a
+  (14px at `md`), and a `hitSlop` stretches each size to a
   44pt touch target, as the web's `pointer-coarse` hit area does.
 - **`Text`** sizes come from the shared type scale (`--text-h1` … `--text-code`
   in `@pickle-ui/tokens/typography.css`); override them like any token.

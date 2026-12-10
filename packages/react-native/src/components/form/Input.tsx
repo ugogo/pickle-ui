@@ -39,13 +39,13 @@ export function Input({
   ...props
 }: InputProps) {
   const [focused, setFocused] = useState(false);
-  // `text-[16px]` sets the size without `text-base`'s line height, which
+  // `text-[14px]` sets the size without `text-sm`'s line height, which
   // pushes a single-line field's text off center on iOS.
   const input = (
     <TextInput
       accessibilityState={{ disabled }}
       className={cn(
-        'text-foreground flex-1 font-sans text-[16px] outline-none',
+        'text-foreground flex-1 font-sans text-[14px] outline-none',
         paddingClasses[size],
         unstyled ? cn(heightClasses[size], disabled && 'opacity-64') : 'h-full',
         unstyled ? className : classNames?.input,
