@@ -47,6 +47,20 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
+    viewport: {
+      options: {
+        desktop: {
+          name: 'Desktop (1280px)',
+          styles: { height: '800px', width: '1280px' },
+          type: 'desktop',
+        },
+        phone: {
+          name: 'Phone (375px)',
+          styles: { height: '812px', width: '375px' },
+          type: 'mobile',
+        },
+      },
+    },
   },
 };
 
