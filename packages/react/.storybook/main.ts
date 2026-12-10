@@ -7,8 +7,8 @@ const config: StorybookConfig = {
     options: {},
   },
   stories: ['../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
-  // Lists `Form`'s examples first in its folder; everything else keeps file order.
-  storySorts: [{ order: ['components', ['*', 'Form', ['examples']]] }],
+  // Alphabetical, with each folder's `examples` first.
+  storySorts: [{ method: 'alphabetical', order: ['components', ['*', ['examples']]] }],
 };
 
 export default config;
