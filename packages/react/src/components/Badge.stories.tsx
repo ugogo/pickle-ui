@@ -34,7 +34,7 @@ function SemanticBadgeCell({ row }: ComponentMatrixCellProps) {
 
 export const All: StoryDefinition = {
   render: () => (
-    <Story.Layout className="max-w-4xl" title="Badge">
+    <Story.Layout className="max-w-5xl" title="Badge">
       <Story.Section title="Semantic badges">
         <Story.Matrix
           Cell={SemanticBadgeCell}

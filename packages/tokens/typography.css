@@ -24,7 +24,7 @@
   --text-body: 0.875rem;
   --text-body--line-height: 1.5;
   --text-small: 0.75rem;
-  --text-small--line-height: 1;
+  --text-small--line-height: calc(1 / 0.75);
   --text-code: 0.75rem;
   --text-code--line-height: calc(1 / 0.75);
 }

@@ -77,14 +77,14 @@ export const All: StoryDefinition = {
               </Dialog.Description>
             </Dialog.Header>
             <div className="grid gap-4">
-              <label className="grid gap-2 text-sm font-medium">
+              <Text as="label" className="grid gap-2 font-medium">
                 Name
                 <Input defaultValue="Ada Lovelace" />
-              </label>
-              <label className="grid gap-2 text-sm font-medium">
+              </Text>
+              <Text as="label" className="grid gap-2 font-medium">
                 Username
                 <Input defaultValue="@ada" />
-              </label>
+              </Text>
             </div>
             <Dialog.Footer>
               <Dialog.Close render={<Button variant="outline" />}>Cancel</Dialog.Close>

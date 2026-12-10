@@ -26,7 +26,7 @@ const LISTS = [
 
 export const All: StoryDefinition = {
   render: () => (
-    <Story.Layout className="max-w-3xl" title="Tabs">
+    <Story.Layout className="max-w-5xl" title="Tabs">
       <Story.Section title="Default">
         <Tabs className="flex flex-col gap-4" defaultValue="Overview">
           <Tabs.List aria-label="Project">

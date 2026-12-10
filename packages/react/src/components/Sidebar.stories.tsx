@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconLayoutDashboard, IconSearch, IconSettings } from '@tabler/icons-react';
 
 import { Story } from './_internal/Story';
+import { Avatar } from './Avatar';
 import { Sidebar } from './Sidebar';
 import { Text } from './Text';
 import { XStack } from './XStack';
@@ -19,18 +20,18 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 export const All: StoryDefinition = {
   render: () => (
-    <Story.Layout className="max-w-4xl" title="Sidebar">
+    <Story.Layout className="max-w-5xl" title="Sidebar">
       <Story.Section title="Navigation shell">
         <Sidebar className="h-96">
           <Sidebar.Header>
             <XStack align="center" gap={3}>
-              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex size-8 items-center justify-center rounded-md text-sm font-semibold">
-                P
+              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex size-8 items-center justify-center rounded-md">
+                <Text as="span" weight="bold">
+                  P
+                </Text>
               </div>
               <YStack gap={0.5}>
-                <Text variant="h4" weight="bold">
-                  Pickle
-                </Text>
+                <Text variant="h4">Pickle</Text>
                 <Text tone="muted" variant="small">
                   Workspace
                 </Text>
@@ -63,11 +64,11 @@ export const All: StoryDefinition = {
           </Sidebar.Content>
           <Sidebar.Footer>
             <XStack align="center" gap={3}>
-              <div className="bg-sidebar-accent text-sidebar-accent-foreground flex size-8 items-center justify-center rounded-md text-sm font-semibold">
-                U
-              </div>
+              <Avatar>
+                <Avatar.Fallback>U</Avatar.Fallback>
+              </Avatar>
               <YStack gap={0.5}>
-                <Text className="font-medium" variant="small">
+                <Text as="span" weight="bold">
                   Ugo Onali
                 </Text>
                 <Text tone="muted" variant="small">

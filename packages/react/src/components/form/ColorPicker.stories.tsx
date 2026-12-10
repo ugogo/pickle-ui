@@ -138,7 +138,7 @@ function PickerPreview({ format, mode }: { format: string; mode: string }) {
 
 export const All: StoryDefinition = {
   render: () => (
-    <Story.Layout className="max-w-7xl" title="ColorPicker">
+    <Story.Layout className="max-w-6xl" title="ColorPicker">
       <Story.Section title="Presentation and formats">
         <Story.Matrix
           Cell={ColorPickerMatrixCell}

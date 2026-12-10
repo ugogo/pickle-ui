@@ -40,7 +40,7 @@ const deployments = [
 
 export const All: StoryDefinition = {
   render: () => (
-    <Story.Layout className="max-w-4xl" title="Table">
+    <Story.Layout className="max-w-5xl" title="Table">
       <Story.Section title="Deployments">
         <Table aria-label="Deployments">
           <Table.Header>

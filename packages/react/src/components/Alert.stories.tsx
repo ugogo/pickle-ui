@@ -62,7 +62,7 @@ const VARIANTS: {
 
 export const All: StoryDefinition = {
   render: () => (
-    <Story.Layout className="max-w-3xl" title="Alert">
+    <Story.Layout className="max-w-5xl" title="Alert">
       <Story.Section title="Variants">
         <div className="space-y-4">
           {VARIANTS.map(({ description, icon: Icon, title, variant }) => (

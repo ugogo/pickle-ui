@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 
 import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
+import { Text } from '../Text';
 import { Combobox } from './Combobox';
 
 const meta = {
@@ -242,8 +243,10 @@ export const All: StoryDefinition = {
       <Story.Section title="Label and clear">
         <Combobox defaultValue={FRUITS[6]} items={FRUITS}>
           <div className="flex w-64 flex-col gap-2">
-            <label className="text-sm leading-none font-medium" htmlFor="favorite-fruit">
-              Favorite fruit
+            <label htmlFor="favorite-fruit">
+              <Text as="span" className="font-medium">
+                Favorite fruit
+              </Text>
             </label>
             <Combobox.Input id="favorite-fruit" placeholder="Search fruits…" showClear />
           </div>

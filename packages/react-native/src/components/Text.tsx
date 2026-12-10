@@ -30,7 +30,7 @@ const textVariants = cva('', {
       h1: 'font-heading text-h1 font-semibold tracking-tight',
       h2: 'font-heading text-h2 font-semibold tracking-tight',
       h3: 'text-h3 font-semibold',
-      h4: 'text-h4 font-medium',
+      h4: 'text-h4 font-semibold',
       lead: 'text-lead',
       small: 'text-small',
     },

@@ -60,7 +60,6 @@ export const All: StoryDefinition = {
       <Story.Section title="Sizes and states">
         <Story.Matrix
           Cell={TextareaMatrixCell}
-          cellClassName="justify-stretch"
           cellWidth="16rem"
           columns={STATE_COLUMNS}
           rows={SIZE_ROWS}

@@ -252,13 +252,7 @@ function DrawerRoot({
 }
 
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
-  return (
-    <Text
-      className={cn('font-heading leading-snug font-semibold', className)}
-      variant="h4"
-      {...props}
-    />
-  );
+  return <Text className={cn('font-heading leading-snug', className)} variant="h4" {...props} />;
 }
 
 function DrawerTrigger({ onPress, ...props }: DrawerTriggerProps) {

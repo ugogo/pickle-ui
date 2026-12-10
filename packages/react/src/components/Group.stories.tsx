@@ -99,7 +99,7 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
 
 export const All: StoryDefinition = {
   render: () => (
-    <Story.Layout className="max-w-4xl" title="Group">
+    <Story.Layout className="max-w-5xl" title="Group">
       <Story.Section title="Patterns and states">
         <Story.Matrix
           Cell={GroupMatrixCell}

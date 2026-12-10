@@ -30,7 +30,7 @@ function ProgressIndicator({ className, indicatorClassName, ...props }: Progress
 function ProgressLabel({ className, ...props }: ProgressLabelProps) {
   return (
     <ProgressPrimitive.Label
-      className={cn('text-sm leading-none font-medium', className)}
+      className={cn('text-sm font-medium', className)}
       data-slot="progress-label"
       {...props}
     />

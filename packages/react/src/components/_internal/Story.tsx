@@ -66,25 +66,29 @@ function Matrix({
       : `minmax(${cellWidth}, 1fr)`;
 
   return (
-    <div className={cn('border-border bg-card/20 overflow-x-auto rounded-md border', className)}>
+    <div className={cn('border-border overflow-x-auto rounded-lg border', className)}>
       <div
         className="grid min-w-max"
         style={{
           gridTemplateColumns: `12rem repeat(${columns.length}, ${resolvedCellWidth})`,
         }}
       >
-        <div className="border-border bg-muted/30 border-r border-b p-3" />
+        <div className="border-border bg-muted/30 border-r border-b p-4" />
         {columns.map((column, columnIndex) => (
           <div
             className={cn(
-              'border-border bg-muted/30 border-b p-3',
+              'border-border bg-muted/30 border-b p-4',
               columnIndex < columns.length - 1 && 'border-r',
             )}
             key={column.key}
           >
-            <div className="text-foreground text-sm font-medium">{column.label}</div>
+            <Text as="div" className="font-medium">
+              {column.label}
+            </Text>
             {column.description ? (
-              <div className="text-muted-foreground mt-1 text-xs">{column.description}</div>
+              <Text as="div" className="mt-1" tone="muted" variant="small">
+                {column.description}
+              </Text>
             ) : null}
           </div>
         ))}
@@ -93,19 +97,23 @@ function Matrix({
           <Fragment key={row.key}>
             <div
               className={cn(
-                'border-border bg-background/80 border-r p-3',
+                'border-border bg-muted/30 border-r p-4',
                 rowIndex < rows.length - 1 && 'border-b',
               )}
             >
-              <div className="text-foreground text-sm font-medium">{row.label}</div>
+              <Text as="div" className="font-medium">
+                {row.label}
+              </Text>
               {row.description ? (
-                <div className="text-muted-foreground mt-1 max-w-40 text-xs">{row.description}</div>
+                <Text as="div" className="mt-1 max-w-40" tone="muted" variant="small">
+                  {row.description}
+                </Text>
               ) : null}
             </div>
             {columns.map((column, columnIndex) => (
               <div
                 className={cn(
-                  'border-border bg-background/55 flex min-h-24 items-center justify-center p-4',
+                  'border-border bg-background flex min-h-24 items-center justify-center p-4',
                   rowIndex < rows.length - 1 && 'border-b',
                   columnIndex < columns.length - 1 && 'border-r',
                   cellClassName,

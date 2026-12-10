@@ -31,10 +31,7 @@ const dialogHeaderClassName = 'flex flex-col gap-1.5 text-center sm:text-start';
 
 const dialogFooterClassName = 'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end';
 
-const dialogTitleClassName = cn(
-  textVariants({ variant: 'h4' }),
-  'font-heading leading-snug font-semibold',
-);
+const dialogTitleClassName = cn(textVariants({ variant: 'h4' }), 'font-heading leading-snug');
 
 const dialogDescriptionClassName = textVariants({
   tone: 'muted',
