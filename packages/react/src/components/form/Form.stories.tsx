@@ -15,7 +15,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/Form',
+  title: 'components/Form/Examples',
 } satisfies Meta<typeof Form>;
 
 export default meta;

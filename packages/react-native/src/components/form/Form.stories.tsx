@@ -13,7 +13,7 @@ import { InputGroup } from './InputGroup';
 const meta = {
   component: Form,
   parameters: { layout: 'fullscreen' },
-  title: 'components/Form',
+  title: 'components/Form/Examples',
 } satisfies Meta<typeof Form>;
 
 export default meta;
