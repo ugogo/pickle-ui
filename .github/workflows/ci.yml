@@ -1,8 +1,8 @@
 name: CI
 
+# PRs only: a merge to main is already checked by its PR, and the Release
+# workflow checks again before it publishes.
 on:
-  push:
-    branches: [main]
   pull_request:
 
 concurrency:

@@ -3,8 +3,6 @@ name: React Doctor
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-  push:
-    branches: [main]
 
 permissions:
   contents: read
@@ -13,7 +11,7 @@ permissions:
   statuses: write
 
 concurrency:
-  group: react-doctor-${{ github.event.pull_request.number || github.ref }}
+  group: react-doctor-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
