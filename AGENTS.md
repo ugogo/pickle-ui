@@ -26,7 +26,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, internal bu
 
 - **Platform:** Expo only, built on React Native primitives, styled with token utilities through Uniwind's `className`. No `.web.tsx` bridges to `@pickle-ui/react`; each package exports its own components.
 - **Parity with the web:** reuse the web component's name, part names, `variant` / `size` / `tone` values, and phone dimensions (heights, padding, radii), with text one step smaller (14px for fields and `md` buttons, where the web uses 16px).
-  - The web's 16px only stops iOS Safari zooming into focused fields, which native apps don't do.
+  - Native apps can go one step smaller because they don't zoom into focused fields, as iOS Safari does below 16px.
   - Check a port against the web example at 402px and the iOS simulator side by side.
 - **Touch targets:** a control smaller than 44pt reaches 44pt with `hitSlop`, as the web does with its `pointer-coarse` hit area.
 - **Tests:** Jest with `jest-expo` and React Native Testing Library.
