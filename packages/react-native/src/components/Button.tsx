@@ -6,7 +6,7 @@ import { cn } from '../lib/cn';
 import { Spinner } from './Spinner';
 
 // Same variants, sizes and dimensions as `Button` in @pickle-ui/react on a
-// phone, with text one size smaller. `hitSlop` stretches every size to a
+// phone, with the same text sizes. `hitSlop` stretches every size to a
 // 44pt touch target, like the web's `pointer-coarse` hit area. Paddings leave
 // room for the 1pt border.
 const buttonVariants = cva(
@@ -51,19 +51,17 @@ const labelVariants = cva('font-sans font-medium', {
   defaultVariants: { size: 'md', variant: 'default' },
   variants: {
     pressed: { false: '', true: '' },
-    // One size below the web's: native apps don't zoom into focused fields,
-    // as iOS Safari does below 16px.
     size: {
-      icon: 'text-sm',
-      'icon-lg': 'text-sm',
-      'icon-sm': 'text-sm',
-      'icon-xl': 'text-sm',
-      'icon-xs': 'text-sm',
-      lg: 'text-sm',
-      md: 'text-sm',
-      sm: 'text-sm',
-      xl: 'text-base',
-      xs: 'text-xs',
+      icon: 'text-base',
+      'icon-lg': 'text-base',
+      'icon-sm': 'text-base',
+      'icon-xl': 'text-base',
+      'icon-xs': 'text-base',
+      lg: 'text-base',
+      md: 'text-base',
+      sm: 'text-base',
+      xl: 'text-lg',
+      xs: 'text-sm',
     },
     variant: {
       default: 'text-primary-foreground',
