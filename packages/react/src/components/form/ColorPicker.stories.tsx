@@ -10,7 +10,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/ColorPicker',
+  title: 'components/Form/ColorPicker',
 } satisfies Meta<typeof ColorPicker>;
 
 export default meta;

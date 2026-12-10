@@ -6,7 +6,7 @@ import { RadioGroup, type RadioGroupItemProps } from './RadioGroup';
 const meta = {
   component: RadioGroup,
   parameters: { layout: 'fullscreen' },
-  title: 'components/form/RadioGroup',
+  title: 'components/Form/RadioGroup',
 } satisfies Meta<typeof RadioGroup>;
 
 export default meta;

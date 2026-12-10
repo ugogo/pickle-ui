@@ -12,7 +12,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/InputGroup',
+  title: 'components/Form/InputGroup',
 } satisfies Meta<typeof InputGroup>;
 
 export default meta;

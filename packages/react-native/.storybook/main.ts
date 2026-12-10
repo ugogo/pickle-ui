@@ -25,6 +25,8 @@ const config: StorybookConfig = {
     options: {},
   },
   stories: ['../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  // Alphabetical, with each folder's `examples` first.
+  storySorts: [{ method: 'alphabetical', order: ['components', ['*', ['examples']]] }],
   viteFinal: (viteConfig) => ({
     ...viteConfig,
     optimizeDeps: {

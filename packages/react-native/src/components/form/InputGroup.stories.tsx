@@ -9,7 +9,7 @@ import { InputGroup } from './InputGroup';
 const meta = {
   component: InputGroup,
   parameters: { layout: 'fullscreen' },
-  title: 'components/form/InputGroup',
+  title: 'components/Form/InputGroup',
 } satisfies Meta<typeof InputGroup>;
 
 export default meta;

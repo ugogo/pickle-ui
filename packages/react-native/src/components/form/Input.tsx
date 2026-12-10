@@ -39,8 +39,6 @@ export function Input({
   ...props
 }: InputProps) {
   const [focused, setFocused] = useState(false);
-  // The web's 14px from `sm` up: the 16px it uses on phones only stops iOS
-  // Safari zooming into a focused field, which native apps don't do.
   // `text-[14px]` sets the size without `text-sm`'s line height, which
   // pushes a single-line field's text off center on iOS.
   const input = (

@@ -9,7 +9,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/Select',
+  title: 'components/Form/Select',
 } satisfies Meta<typeof Select>;
 
 export default meta;

@@ -8,7 +8,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/Checkbox',
+  title: 'components/Form/Checkbox',
 } satisfies Meta<typeof Checkbox>;
 
 export default meta;

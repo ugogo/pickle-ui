@@ -8,7 +8,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/RadioGroup',
+  title: 'components/Form/RadioGroup',
 } satisfies Meta<typeof RadioGroup>;
 
 export default meta;
