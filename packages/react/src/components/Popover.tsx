@@ -69,7 +69,7 @@ function PopoverRoot({ ...props }: PopoverProps) {
 function PopoverTitle({ children, className, ...props }: PopoverTitleProps) {
   return (
     <h2
-      className={cn('font-heading text-base font-semibold', className)}
+      className={cn('font-heading text-base font-semibold text-balance', className)}
       data-slot="popover-title"
       {...props}
     >

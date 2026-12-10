@@ -865,7 +865,7 @@ function HexInput(props: FormatInputProps) {
   }
 
   return (
-    <InputGroup className={className}>
+    <InputGroup className={cn('tabular-nums', className)}>
       <InputGroupInput
         aria-label="Hex color value"
         {...inputProps}
@@ -921,7 +921,7 @@ function HsbInput(props: HsbInputProps) {
   );
 
   return (
-    <InputGroup className={className}>
+    <InputGroup className={cn('tabular-nums', className)}>
       <InputGroupInput
         aria-label="Hue degree (0-360)"
         {...inputProps}
@@ -1009,7 +1009,7 @@ function HslInput(props: FormatInputProps) {
   );
 
   return (
-    <InputGroup className={className}>
+    <InputGroup className={cn('tabular-nums', className)}>
       <InputGroupInput
         aria-label="Hue degree (0-360)"
         {...inputProps}
@@ -1089,7 +1089,7 @@ function RgbInput(props: FormatInputProps) {
   );
 
   return (
-    <InputGroup className={className}>
+    <InputGroup className={cn('tabular-nums', className)}>
       <InputGroupInput
         aria-label="Red color component (0-255)"
         {...inputProps}

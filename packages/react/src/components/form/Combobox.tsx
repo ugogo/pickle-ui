@@ -93,7 +93,7 @@ function ComboboxChip({
   return (
     <ComboboxPrimitive.Chip
       className={cn(
-        'bg-accent text-accent-foreground data-highlighted:ring-ring/50 flex h-6 items-center gap-0.5 rounded-md ps-2 text-xs font-medium outline-none data-highlighted:ring-2',
+        'bg-accent text-accent-foreground data-highlighted:ring-ring/50 flex h-6 items-center gap-0.5 rounded-sm ps-2 text-xs font-medium outline-none data-highlighted:ring-2',
         className,
       )}
       data-slot="combobox-chip"

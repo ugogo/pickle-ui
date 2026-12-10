@@ -39,7 +39,7 @@ function Layout({
   title: string;
 }) {
   return (
-    <div className="bg-background text-foreground min-h-screen font-sans">
+    <div className="bg-background text-foreground min-h-screen font-sans antialiased">
       <div className={cn('mx-auto px-8 py-12', className)}>
         <header className="mb-12">
           <Text as="h1" variant="h1">

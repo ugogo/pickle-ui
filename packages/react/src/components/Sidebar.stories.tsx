@@ -43,19 +43,19 @@ export const All: StoryDefinition = {
               <Sidebar.MenuList>
                 <Sidebar.MenuItem>
                   <Sidebar.MenuLink aria-current="page" href="#dashboard">
-                    <IconLayoutDashboard stroke={1.75} />
+                    <IconLayoutDashboard />
                     Dashboard
                   </Sidebar.MenuLink>
                 </Sidebar.MenuItem>
                 <Sidebar.MenuItem>
                   <Sidebar.MenuLink href="#search">
-                    <IconSearch stroke={1.75} />
+                    <IconSearch />
                     Search
                   </Sidebar.MenuLink>
                 </Sidebar.MenuItem>
                 <Sidebar.MenuItem>
                   <Sidebar.MenuLink href="#settings">
-                    <IconSettings stroke={1.75} />
+                    <IconSettings />
                     Settings
                   </Sidebar.MenuLink>
                 </Sidebar.MenuItem>
