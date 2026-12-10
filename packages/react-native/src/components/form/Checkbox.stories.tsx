@@ -6,7 +6,7 @@ import { Checkbox, type CheckboxProps } from './Checkbox';
 const meta = {
   component: Checkbox,
   parameters: { layout: 'fullscreen' },
-  title: 'components/form/Checkbox',
+  title: 'components/Form/Checkbox',
 } satisfies Meta<typeof Checkbox>;
 
 export default meta;

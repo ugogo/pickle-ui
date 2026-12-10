@@ -10,7 +10,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/Combobox',
+  title: 'components/Form/Combobox',
 } satisfies Meta<typeof Combobox>;
 
 export default meta;

@@ -6,7 +6,7 @@ import { Textarea, type TextareaProps } from './Textarea';
 const meta = {
   component: Textarea,
   parameters: { layout: 'fullscreen' },
-  title: 'components/form/Textarea',
+  title: 'components/Form/Textarea',
 } satisfies Meta<typeof Textarea>;
 
 export default meta;

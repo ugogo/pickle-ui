@@ -10,7 +10,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/Input',
+  title: 'components/Form/Input',
 } satisfies Meta<typeof Input>;
 
 export default meta;

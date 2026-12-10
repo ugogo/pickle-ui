@@ -8,7 +8,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/Slider',
+  title: 'components/Form/Slider',
 } satisfies Meta<typeof Slider>;
 
 export default meta;

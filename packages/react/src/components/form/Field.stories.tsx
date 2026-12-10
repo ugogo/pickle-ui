@@ -10,7 +10,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/Field',
+  title: 'components/Form/Field',
 } satisfies Meta<typeof Form.Field>;
 
 export default meta;

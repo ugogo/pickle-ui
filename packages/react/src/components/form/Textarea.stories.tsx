@@ -8,7 +8,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/Textarea',
+  title: 'components/Form/Textarea',
 } satisfies Meta<typeof Textarea>;
 
 export default meta;

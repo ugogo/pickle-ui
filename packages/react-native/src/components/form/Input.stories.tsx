@@ -8,7 +8,7 @@ import { Input } from './Input';
 const meta = {
   component: Input,
   parameters: { layout: 'fullscreen' },
-  title: 'components/form/Input',
+  title: 'components/Form/Input',
 } satisfies Meta<typeof Input>;
 
 export default meta;

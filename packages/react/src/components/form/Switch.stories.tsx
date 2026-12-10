@@ -8,7 +8,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  title: 'components/form/Switch',
+  title: 'components/Form/Switch',
 } satisfies Meta<typeof Switch>;
 
 export default meta;
