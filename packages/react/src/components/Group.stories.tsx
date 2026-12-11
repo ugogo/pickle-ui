@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { IconChevronDown, IconGitFork, IconZoomIn, IconZoomOut } from '@tabler/icons-react';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
+import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './_internal/Story';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Input } from './form/Input';
@@ -108,6 +108,43 @@ export const All: StoryDefinition = {
           columns={STATE_COLUMNS}
           rows={PATTERN_ROWS}
         />
+      </Story.Section>
+
+      <Story.Section title="Anatomy">
+        <Story.Anatomy
+          legend={[
+            {
+              description:
+                'Grouped buttons keep the 44px touch height but drop the 44px width along the group, so neighbors never share a hit area. Drawn here on any pointer.',
+              swatchClassName: hitAreaClassName,
+              title: 'Touch hit area',
+            },
+          ]}
+        >
+          <Group
+            aria-label="Zoom controls"
+            className="*:after:absolute *:after:size-full *:after:min-h-11 *:after:rounded-md *:after:bg-fuchsia-500/15 *:after:outline *:after:outline-fuchsia-500/50 *:after:outline-dashed"
+          >
+            <Button aria-label="Zoom out" size="icon-sm" variant="outline">
+              <IconZoomOut aria-hidden="true" stroke={2} />
+            </Button>
+            <Button aria-label="Zoom in" size="icon-sm" variant="outline">
+              <IconZoomIn aria-hidden="true" stroke={2} />
+            </Button>
+          </Group>
+          <Group
+            aria-label="Zoom controls"
+            className="*:after:absolute *:after:size-full *:after:min-w-11 *:after:rounded-md *:after:bg-fuchsia-500/15 *:after:outline *:after:outline-fuchsia-500/50 *:after:outline-dashed"
+            orientation="vertical"
+          >
+            <Button aria-label="Zoom in" size="icon-sm" variant="outline">
+              <IconZoomIn aria-hidden="true" stroke={2} />
+            </Button>
+            <Button aria-label="Zoom out" size="icon-sm" variant="outline">
+              <IconZoomOut aria-hidden="true" stroke={2} />
+            </Button>
+          </Group>
+        </Story.Anatomy>
       </Story.Section>
     </Story.Layout>
   ),

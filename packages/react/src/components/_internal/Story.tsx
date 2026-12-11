@@ -3,6 +3,13 @@ import { type ComponentType, Fragment, type ReactNode } from 'react';
 import { cn } from '../../lib/utils';
 import { Text } from '../Text';
 
+type AnatomyLegendItem = {
+  description: ReactNode;
+  /** Classes drawing the swatch, matching how the area is drawn on the component. */
+  swatchClassName: string;
+  title: string;
+};
+
 type ComponentMatrixCellProps = {
   column: ComponentMatrixColumn;
   row: ComponentMatrixRow;
@@ -29,6 +36,33 @@ type ComponentMatrixRow = {
   label: string;
 };
 
+/** Dashed fill for an enlarged hit area, on the component and in its legend swatch. */
+const hitAreaClassName = 'bg-fuchsia-500/15 outline outline-dashed outline-fuchsia-500/50';
+
+/** A component drawn with its invisible parts made visible, then a legend for each part. */
+function Anatomy({ children, legend }: { children: ReactNode; legend: AnatomyLegendItem[] }) {
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center gap-8">{children}</div>
+      <dl className="grid gap-4 sm:grid-cols-2">
+        {legend.map((item) => (
+          <div className="flex items-start gap-3" key={item.title}>
+            <span className={cn('mt-0.5 size-4 shrink-0 rounded-sm', item.swatchClassName)} />
+            <div>
+              <Text as="dt" className="font-medium">
+                {item.title}
+              </Text>
+              <Text as="dd" className="mt-1" tone="muted" variant="small">
+                {item.description}
+              </Text>
+            </div>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 function Layout({
   children,
   className,
@@ -39,7 +73,7 @@ function Layout({
   title: string;
 }) {
   return (
-    <div className="bg-background text-foreground min-h-screen font-sans antialiased">
+    <div className="bg-background text-foreground min-h-screen font-sans">
       <div className={cn('mx-auto px-8 py-12', className)}>
         <header className="mb-12">
           <Text as="h1" variant="h1">
@@ -142,10 +176,16 @@ function Section({ children, title }: { children: ReactNode; title: string }) {
 }
 
 const Story = Object.assign(Layout, {
+  Anatomy,
   Layout,
   Matrix,
   Section,
 });
 
-export { Story };
-export type { ComponentMatrixCellProps, ComponentMatrixColumn, ComponentMatrixRow };
+export { hitAreaClassName, Story };
+export type {
+  AnatomyLegendItem,
+  ComponentMatrixCellProps,
+  ComponentMatrixColumn,
+  ComponentMatrixRow,
+};

@@ -3,6 +3,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
+import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../lib/utils';
 import { Spinner } from './Spinner';
@@ -22,11 +23,11 @@ const buttonVariants = cva(
         'icon-xl': "size-10 [&_svg:not([class*='size-'])]:size-4.5",
         'icon-xs':
           "size-6 rounded-md before:rounded-[calc(var(--radius-md)-1px)] in-data-[slot=input-group]:rounded-sm in-data-[slot=input-group]:before:rounded-[calc(var(--radius-sm)-1px)] not-in-data-[slot=input-group]:[&_svg:not([class*='size-'])]:size-3.5",
-        lg: 'h-9 px-[calc(--spacing(3.5)-1px)]',
-        md: 'h-8 px-[calc(--spacing(3)-1px)]',
-        sm: 'h-7 gap-1.5 px-[calc(--spacing(2.5)-1px)]',
-        xl: "h-10 px-[calc(--spacing(4)-1px)] text-base [&_svg:not([class*='size-'])]:size-4.5",
-        xs: "h-6 gap-1 rounded-md px-[calc(--spacing(2)-1px)] text-xs before:rounded-[calc(var(--radius-md)-1px)] in-data-[slot=input-group]:rounded-sm in-data-[slot=input-group]:before:rounded-[calc(var(--radius-sm)-1px)] [&_svg:not([class*='size-'])]:size-3.5",
+        lg: 'h-9 px-[calc(--spacing(3.5)-1px)] data-icon-start:ps-[calc(--spacing(3)-1px)] data-icon-end:pe-[calc(--spacing(3)-1px)]',
+        md: 'h-8 px-[calc(--spacing(3)-1px)] data-icon-start:ps-[calc(--spacing(2.5)-1px)] data-icon-end:pe-[calc(--spacing(2.5)-1px)]',
+        sm: 'h-7 gap-1.5 px-[calc(--spacing(2.5)-1px)] data-icon-start:ps-[calc(--spacing(2)-1px)] data-icon-end:pe-[calc(--spacing(2)-1px)]',
+        xl: "h-10 px-[calc(--spacing(4)-1px)] data-icon-start:ps-[calc(--spacing(3.5)-1px)] data-icon-end:pe-[calc(--spacing(3.5)-1px)] text-base [&_svg:not([class*='size-'])]:size-4.5",
+        xs: "h-6 gap-1 rounded-md px-[calc(--spacing(2)-1px)] data-icon-start:ps-[calc(--spacing(1.5)-1px)] data-icon-end:pe-[calc(--spacing(1.5)-1px)] text-xs before:rounded-[calc(var(--radius-md)-1px)] in-data-[slot=input-group]:rounded-sm in-data-[slot=input-group]:before:rounded-[calc(var(--radius-sm)-1px)] [&_svg:not([class*='size-'])]:size-3.5",
       },
       variant: {
         default:
@@ -79,6 +80,7 @@ function Button({
   // reports the state through `aria-disabled`.
   const isNativeButton = render === undefined;
   const isDisabled = Boolean(loading || disabled);
+  const iconSides = getIconSides(children);
   const defaultProps = {
     'aria-disabled': (isNativeButton ? loading : isDisabled) || undefined,
     children: (
@@ -94,6 +96,8 @@ function Button({
       </>
     ),
     className: cn(buttonVariants({ className, size, variant })),
+    'data-icon-end': iconSides.end ? '' : undefined,
+    'data-icon-start': iconSides.start ? '' : undefined,
     'data-loading': loading ? '' : undefined,
     'data-size': size,
     'data-slot': 'button',
@@ -108,6 +112,19 @@ function Button({
     ref,
     render,
   });
+}
+
+/** Which ends hold an icon next to a text label, to trim that side's padding by 2px. */
+function getIconSides(children: React.ReactNode) {
+  const items = React.Children.toArray(children);
+  const isText = (item: React.ReactNode) => typeof item === 'string' || typeof item === 'number';
+  const first = items[0];
+  const last = items[items.length - 1];
+
+  return {
+    end: React.isValidElement(last) && items.slice(0, -1).some(isText),
+    start: React.isValidElement(first) && items.slice(1).some(isText),
+  };
 }
 
 export { Button, buttonVariants };

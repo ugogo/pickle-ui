@@ -35,7 +35,7 @@ function AlertAction({ className, ...props }: AlertActionProps) {
   return (
     <div
       className={cn(
-        'col-start-2 row-span-2 row-start-1 flex items-center gap-1.5 self-center [[data-slot=alert-icon]~&]:col-start-3',
+        'col-start-2 row-span-2 row-start-1 flex items-center gap-1.5 self-start [[data-slot=alert-icon]~&]:col-start-3',
         className,
       )}
       data-slot="alert-action"

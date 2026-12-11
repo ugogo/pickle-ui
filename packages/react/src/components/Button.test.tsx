@@ -25,6 +25,34 @@ describe('Button', () => {
     expect(classes.filter((name) => /^sm:(h|size|min-[hw])-/.test(name))).toEqual([]);
   });
 
+  it('marks the side that holds an icon next to a label', () => {
+    render(
+      <>
+        <Button>
+          <svg data-testid="start" />
+          Add
+        </Button>
+        <Button>
+          Next
+          <svg />
+        </Button>
+        <Button aria-label="Close" size="icon">
+          <svg />
+        </Button>
+        <Button>Plain</Button>
+      </>,
+    );
+
+    const [start, end, iconOnly, plain] = screen.getAllByRole('button');
+    expect(start).toHaveAttribute('data-icon-start', '');
+    expect(start).not.toHaveAttribute('data-icon-end');
+    expect(end).toHaveAttribute('data-icon-end', '');
+    expect(end).not.toHaveAttribute('data-icon-start');
+    expect(iconOnly).not.toHaveAttribute('data-icon-start');
+    expect(plain).not.toHaveAttribute('data-icon-start');
+    expect(plain).not.toHaveAttribute('data-icon-end');
+  });
+
   it('exposes its variant and size as data attributes, defaults included', () => {
     render(
       <>

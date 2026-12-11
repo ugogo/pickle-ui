@@ -88,9 +88,7 @@ export const All: StoryDefinition = {
               Your card was declined. Update your billing details to retry.
             </Alert.Description>
             <Alert.Action>
-              <Button size="sm" variant="outline">
-                Retry
-              </Button>
+              <Button variant="outline">Retry</Button>
             </Alert.Action>
           </Alert>
           <Alert variant="info">
@@ -103,9 +101,7 @@ export const All: StoryDefinition = {
               is omitted.
             </Alert.Description>
             <Alert.Action>
-              <Button size="sm" variant="ghost">
-                Dismiss
-              </Button>
+              <Button variant="ghost">Dismiss</Button>
             </Alert.Action>
           </Alert>
         </div>

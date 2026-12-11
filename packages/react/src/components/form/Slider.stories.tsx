@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
-import { Text } from '../Text';
+import { cn } from '../../lib/utils';
+import { type ComponentMatrixCellProps, hitAreaClassName, Story } from '../_internal/Story';
 import { Slider } from './Slider';
 
 const meta = {
@@ -30,39 +30,36 @@ const SCALE_COLUMNS = [
 
 function SliderAnatomy() {
   return (
-    <div className="space-y-8">
-      <Slider
-        aria-label="anatomy"
-        className="max-w-lg [&_[data-slot=slider-control]]:rounded-md [&_[data-slot=slider-control]]:bg-sky-500/15 [&_[data-slot=slider-control]]:outline [&_[data-slot=slider-control]]:outline-sky-500/40 [&_[data-slot=slider-control]]:outline-dashed [&_[data-slot=slider-thumb]]:before:rounded-full [&_[data-slot=slider-thumb]]:before:bg-fuchsia-500/25 [&_[data-slot=slider-thumb]]:before:outline [&_[data-slot=slider-thumb]]:before:outline-fuchsia-500/50 [&_[data-slot=slider-thumb]]:before:outline-dashed"
-        defaultValue={[45]}
-      />
-      <dl className="grid gap-4 sm:grid-cols-2">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 size-4 shrink-0 rounded-sm bg-sky-500/15 outline outline-sky-500/40 outline-dashed" />
-          <div>
-            <Text as="dt" className="font-medium">
-              Bar hit area
-            </Text>
-            <Text as="dd" className="mt-1" tone="muted" variant="small">
+    <Story.Anatomy
+      legend={[
+        {
+          description: (
+            <>
               The <code>Slider.Control</code> padding. The visible track stays thin, but the
               grabbable region extends above and below it.
-            </Text>
-          </div>
-        </div>
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 size-4 shrink-0 rounded-full bg-fuchsia-500/25 outline outline-fuchsia-500/50 outline-dashed" />
-          <div>
-            <Text as="dt" className="font-medium">
-              Thumb hit area
-            </Text>
-            <Text as="dd" className="mt-1" tone="muted" variant="small">
+            </>
+          ),
+          swatchClassName: 'bg-sky-500/15 outline outline-sky-500/40 outline-dashed',
+          title: 'Bar hit area',
+        },
+        {
+          description: (
+            <>
               A <code>::before</code> pseudo-element inset around the thumb, enlarging the grab
               target without changing its visual size.
-            </Text>
-          </div>
-        </div>
-      </dl>
-    </div>
+            </>
+          ),
+          swatchClassName: cn(hitAreaClassName, 'rounded-full'),
+          title: 'Thumb hit area',
+        },
+      ]}
+    >
+      <Slider
+        aria-label="anatomy"
+        className="w-full max-w-lg [&_[data-slot=slider-control]]:rounded-md [&_[data-slot=slider-control]]:bg-sky-500/15 [&_[data-slot=slider-control]]:outline [&_[data-slot=slider-control]]:outline-sky-500/40 [&_[data-slot=slider-control]]:outline-dashed [&_[data-slot=slider-thumb]]:before:rounded-full [&_[data-slot=slider-thumb]]:before:bg-fuchsia-500/15 [&_[data-slot=slider-thumb]]:before:outline [&_[data-slot=slider-thumb]]:before:outline-fuchsia-500/50 [&_[data-slot=slider-thumb]]:before:outline-dashed"
+        defaultValue={[45]}
+      />
+    </Story.Anatomy>
   );
 }
 
