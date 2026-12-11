@@ -39,12 +39,14 @@ function CheckboxControl({
     >
       <CheckboxPrimitive.Indicator
         className={cn(
-          'text-primary-foreground data-indeterminate:text-foreground data-checked:bg-primary absolute -inset-px flex items-center justify-center rounded-[.25rem] data-unchecked:hidden',
+          'text-primary-foreground data-indeterminate:text-foreground not-data-indeterminate:bg-primary absolute -inset-px flex items-center justify-center group/checkbox-indicator rounded-[.25rem] transition-opacity duration-100 ease-out data-unchecked:not-data-ending-style:hidden motion-reduce:transition-none data-ending-style:opacity-0 data-starting-style:opacity-0',
           classNames?.indicator,
         )}
         data-slot="checkbox-indicator"
       >
-        <IconCheck className="group-data-[size=md]/checkbox:size-3 group-data-[size=sm]/checkbox:size-2.5 data-indeterminate:hidden [[data-indeterminate]_&]:hidden" />
+        {/* Tabler's check path is 21.2 units long: a 24-unit dash offset by 25 hides it, and
+            easing the offset to 0 draws it from its start. */}
+        <IconCheck className="transition-[stroke-dashoffset] delay-50 duration-150 ease-out [stroke-dasharray:24] group-data-starting-style/checkbox-indicator:[stroke-dashoffset:25] group-data-[size=md]/checkbox:size-3 group-data-[size=sm]/checkbox:size-2.5 motion-reduce:transition-none [[data-indeterminate]_&]:hidden" />
         <IconMinus className="hidden group-data-[size=md]/checkbox:size-3 group-data-[size=sm]/checkbox:size-2.5 [[data-indeterminate]_&]:block" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>

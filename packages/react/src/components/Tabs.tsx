@@ -106,7 +106,7 @@ function TabsTab({ className, ...props }: TabsTabProps) {
   return (
     <TabsPrimitive.Tab
       className={cn(
-        "bg-muted text-foreground not-data-active:hover:bg-accent data-active:bg-primary data-active:text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-background relative inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-64 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "bg-muted text-foreground not-data-active:hover:bg-accent data-active:bg-primary data-active:text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-background relative inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 font-medium whitespace-nowrap transition-[color,background-color,scale] outline-none motion-safe:active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-64 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       data-slot="tabs-tab"
