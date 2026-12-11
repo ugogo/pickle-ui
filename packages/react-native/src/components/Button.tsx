@@ -20,11 +20,11 @@ const buttonVariants = cva(
         'icon-sm': 'size-7',
         'icon-xl': 'size-10',
         'icon-xs': 'size-6 rounded-md',
-        lg: 'h-9 px-[13px]',
-        md: 'h-8 px-[11px]',
-        sm: 'h-7 gap-1.5 px-[9px]',
-        xl: 'h-10 px-[15px]',
-        xs: 'h-6 gap-1 rounded-md px-[7px]',
+        lg: 'h-9 px-3.5',
+        md: 'h-8 px-3',
+        sm: 'h-7 gap-1.5 px-2.5',
+        xl: 'h-10 px-4',
+        xs: 'h-6 gap-1 rounded-md px-2',
       },
       variant: {
         default:

@@ -118,7 +118,7 @@ function ComboboxChips({ className, ...props }: ComboboxChipsProps) {
   return (
     <ComboboxPrimitive.Chips
       className={cn(
-        'border-input bg-background text-foreground ring-ring/24 has-focus-visible:border-ring has-aria-invalid:border-destructive/36 has-focus-visible:has-aria-invalid:border-destructive/64 has-focus-visible:has-aria-invalid:ring-destructive/16 dark:bg-input/32 dark:has-aria-invalid:ring-destructive/24 relative flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border p-[calc(--spacing(1)-1px)] text-sm shadow-xs/5 transition-shadow not-dark:bg-clip-padding has-focus-visible:ring-[3px] has-disabled:opacity-64 not-has-disabled:not-has-focus-visible:not-has-aria-invalid:hover:border-ring/50',
+        'border-input bg-background text-foreground ring-ring/24 has-focus-visible:border-ring has-aria-invalid:border-destructive/36 has-focus-visible:has-aria-invalid:border-destructive/64 has-focus-visible:has-aria-invalid:ring-destructive/16 dark:bg-input/32 dark:has-aria-invalid:ring-destructive/24 relative flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border p-1 text-sm shadow-xs/5 transition-shadow not-dark:bg-clip-padding has-focus-visible:ring-[3px] has-disabled:opacity-64 not-has-disabled:not-has-focus-visible:not-has-aria-invalid:hover:border-ring/50',
         className,
       )}
       data-slot="combobox-chips"

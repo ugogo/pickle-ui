@@ -23,11 +23,11 @@ const buttonVariants = cva(
         'icon-xl': "size-10 [&_svg:not([class*='size-'])]:size-4.5",
         'icon-xs':
           "size-6 rounded-md before:rounded-[calc(var(--radius-md)-1px)] in-data-[slot=input-group]:rounded-sm in-data-[slot=input-group]:before:rounded-[calc(var(--radius-sm)-1px)] not-in-data-[slot=input-group]:[&_svg:not([class*='size-'])]:size-3.5",
-        lg: 'h-9 px-[calc(--spacing(3.5)-1px)] data-icon-start:ps-[calc(--spacing(3)-1px)] data-icon-end:pe-[calc(--spacing(3)-1px)]',
-        md: 'h-8 px-[calc(--spacing(3)-1px)] data-icon-start:ps-[calc(--spacing(2.5)-1px)] data-icon-end:pe-[calc(--spacing(2.5)-1px)]',
-        sm: 'h-7 gap-1.5 px-[calc(--spacing(2.5)-1px)] data-icon-start:ps-[calc(--spacing(2)-1px)] data-icon-end:pe-[calc(--spacing(2)-1px)]',
-        xl: "h-10 px-[calc(--spacing(4)-1px)] data-icon-start:ps-[calc(--spacing(3.5)-1px)] data-icon-end:pe-[calc(--spacing(3.5)-1px)] text-base [&_svg:not([class*='size-'])]:size-4.5",
-        xs: "h-6 gap-1 rounded-md px-[calc(--spacing(2)-1px)] data-icon-start:ps-[calc(--spacing(1.5)-1px)] data-icon-end:pe-[calc(--spacing(1.5)-1px)] text-xs before:rounded-[calc(var(--radius-md)-1px)] in-data-[slot=input-group]:rounded-sm in-data-[slot=input-group]:before:rounded-[calc(var(--radius-sm)-1px)] [&_svg:not([class*='size-'])]:size-3.5",
+        lg: 'h-9 px-3.5 data-icon-start:ps-3 data-icon-end:pe-3',
+        md: 'h-8 px-3 data-icon-start:ps-2.5 data-icon-end:pe-2.5',
+        sm: 'h-7 gap-1.5 px-2.5 data-icon-start:ps-2 data-icon-end:pe-2',
+        xl: "h-10 px-4 data-icon-start:ps-3.5 data-icon-end:pe-3.5 text-base [&_svg:not([class*='size-'])]:size-4.5",
+        xs: "h-6 gap-1 rounded-md px-2 data-icon-start:ps-1.5 data-icon-end:pe-1.5 text-xs before:rounded-[calc(var(--radius-md)-1px)] in-data-[slot=input-group]:rounded-sm in-data-[slot=input-group]:before:rounded-[calc(var(--radius-sm)-1px)] [&_svg:not([class*='size-'])]:size-3.5",
       },
       variant: {
         default:

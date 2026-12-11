@@ -8,9 +8,9 @@ import { InputFrame } from '../_internal/InputFrame';
 // and the web's paddings minus the 1pt border.
 const heightClasses = { lg: 'h-9', md: 'h-8', sm: 'h-7' } as const;
 const paddingClasses = {
-  lg: 'px-[13px]',
-  md: 'px-[11px]',
-  sm: 'px-[9px]',
+  lg: 'px-3.5',
+  md: 'px-3',
+  sm: 'px-2.5',
 } as const;
 
 export type InputProps = React.ComponentProps<typeof TextInput> & {

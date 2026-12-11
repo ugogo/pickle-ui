@@ -20,8 +20,8 @@ const textVariants = cva('', {
     variant: {
       body: 'text-body text-pretty',
       code: 'font-mono text-code bg-muted rounded px-2 py-1',
-      h1: 'font-heading text-h1 font-semibold tracking-tighter text-balance',
-      h2: 'font-heading text-h2 font-semibold tracking-tighter text-balance',
+      h1: 'font-heading text-h1 font-semibold tracking-tight text-balance',
+      h2: 'font-heading text-h2 font-semibold tracking-tight text-balance',
       h3: 'text-h3 font-semibold tracking-tight text-balance',
       h4: 'text-h4 font-semibold tracking-tight text-balance',
       lead: 'text-lead text-pretty',

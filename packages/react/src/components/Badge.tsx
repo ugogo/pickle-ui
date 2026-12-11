@@ -12,9 +12,9 @@ const badgeVariants = cva(
     },
     variants: {
       size: {
-        lg: 'h-5.5 min-w-5.5 px-[calc(--spacing(2)-1px)] text-sm',
-        md: 'h-4.5 min-w-4.5 px-[calc(--spacing(1.5)-1px)] text-xs',
-        sm: 'h-4 min-w-4 rounded-[.25rem] px-[calc(--spacing(1.5)-1px)] text-[.625rem]',
+        lg: 'h-6 min-w-6 px-2 text-sm',
+        md: 'h-5 min-w-5 px-1.5 text-xs',
+        sm: 'h-4 min-w-4 rounded-[.25rem] px-1.5 text-[.625rem] leading-3',
       },
       variant: {
         default: 'bg-primary text-primary-foreground [button&,a&]:hover:bg-primary/90',

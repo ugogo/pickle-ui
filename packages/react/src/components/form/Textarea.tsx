@@ -25,8 +25,8 @@ function Textarea({ className, classNames, size = 'md', ...props }: TextareaProp
     >
       <textarea
         className={cn(
-          'placeholder:text-muted-foreground/72 field-sizing-content min-h-17.5 w-full resize-none rounded-[inherit] px-[calc(--spacing(3)-1px)] py-2 outline-none',
-          size === 'sm' && 'min-h-16 px-[calc(--spacing(2.5)-1px)]',
+          'placeholder:text-muted-foreground/72 field-sizing-content min-h-17.5 w-full resize-none rounded-[inherit] px-3 py-2 outline-none',
+          size === 'sm' && 'min-h-16 px-2.5',
           size === 'lg' && 'min-h-18',
           classNames?.textarea,
         )}

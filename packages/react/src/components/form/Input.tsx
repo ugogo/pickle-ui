@@ -57,15 +57,15 @@ function getInputClassName({
   return cn(
     unstyled
       ? cn(
-          'w-full min-w-0 rounded-[inherit] px-[calc(--spacing(3)-1px)] leading-none outline-none [transition:background-color_5000000s_ease-in-out_0s] placeholder:text-muted-foreground/72',
+          'w-full min-w-0 rounded-[inherit] px-3 leading-none outline-none [transition:background-color_5000000s_ease-in-out_0s] placeholder:text-muted-foreground/72',
           inputControlHeights[size],
-          size === 'sm' && 'px-[calc(--spacing(2.5)-1px)]',
-          size === 'lg' && 'px-[calc(--spacing(3.5)-1px)]',
+          size === 'sm' && 'px-2.5',
+          size === 'lg' && 'px-3.5',
         )
       : cn(
-          'h-full min-h-0 w-full rounded-[inherit] px-[calc(--spacing(3)-1px)] leading-none outline-none [transition:background-color_5000000s_ease-in-out_0s] placeholder:text-muted-foreground/72',
-          size === 'sm' && 'px-[calc(--spacing(2.5)-1px)]',
-          size === 'lg' && 'px-[calc(--spacing(3.5)-1px)]',
+          'h-full min-h-0 w-full rounded-[inherit] px-3 leading-none outline-none [transition:background-color_5000000s_ease-in-out_0s] placeholder:text-muted-foreground/72',
+          size === 'sm' && 'px-2.5',
+          size === 'lg' && 'px-3.5',
         ),
     type === 'search' &&
       '[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none',
