@@ -48,7 +48,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, internal bu
 - **Package manager:** pnpm workspaces (use `pnpm`, not `npm`/`yarn`). Run scripts from the repository root; they fan out to every package (`pnpm -r`). Target one package with `pnpm --filter @pickle-ui/react <script>`.
 - **Dependencies:** shared lint and format tooling goes in the root `package.json`; anything a package builds, tests or ships with goes in that package's `package.json`.
 - **Upgrades:** an upgrade moves dev dependencies and the lockfile freely, but raises a package's `dependencies` range only when its code needs the newer release. Apps that wait a day before installing a new release (pnpm's `minimumReleaseAge`) can't install a version whose minimum shipped the same day.
-- **Dev / Storybook:** `pnpm run dev` (Storybook for `@pickle-ui/react` on port 6006), `pnpm run dev:native` (Storybook for `@pickle-ui/react-native` on port 6007). GitHub Pages serves the web one at the root and the React Native one under `/react-native/`.
+- **Dev / Storybook:** `pnpm run storybook:web` (Storybook for `@pickle-ui/react` on port 6006), `pnpm run storybook:native` (Storybook for `@pickle-ui/react-native` on port 6007). GitHub Pages serves the web one at the root and the React Native one under `/react-native/`.
 - **Typecheck:** `pnpm run typecheck`.
 - **Build packages:** `pnpm run build`.
 

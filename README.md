@@ -31,9 +31,9 @@ pnpm example:mobile   # Expo: press i for iOS, a for Android
 
 ```bash
 pnpm install
-pnpm run dev        # Storybook for @pickle-ui/react on http://localhost:6006
-pnpm run dev:native # Storybook for @pickle-ui/react-native on http://localhost:6007
-pnpm run build      # every package
+pnpm run storybook:web    # Storybook for @pickle-ui/react on http://localhost:6006
+pnpm run storybook:native # Storybook for @pickle-ui/react-native on http://localhost:6007
+pnpm run build            # every package
 pnpm run typecheck
 pnpm run test
 pnpm run lint

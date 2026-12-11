@@ -512,7 +512,7 @@ Run these from the repository root:
 
 ```bash
 pnpm install
-pnpm run dev        # Storybook on http://localhost:6006, theme toggle in the toolbar
+pnpm run storybook:web # Storybook on http://localhost:6006, theme toggle in the toolbar
 pnpm run build
 pnpm run typecheck
 pnpm run test
