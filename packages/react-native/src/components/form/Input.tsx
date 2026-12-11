@@ -5,12 +5,12 @@ import { cn } from '../../lib/cn';
 import { InputFrame } from '../_internal/InputFrame';
 
 // Same heights as `Button` for the same size, so they line up side by side,
-// and the web's paddings minus the 1pt border.
+// and the web's paddings.
 const heightClasses = { lg: 'h-9', md: 'h-8', sm: 'h-7' } as const;
 const paddingClasses = {
-  lg: 'px-[13px]',
-  md: 'px-[11px]',
-  sm: 'px-[9px]',
+  lg: 'px-3.5',
+  md: 'px-3',
+  sm: 'px-2.5',
 } as const;
 
 export type InputProps = React.ComponentProps<typeof TextInput> & {

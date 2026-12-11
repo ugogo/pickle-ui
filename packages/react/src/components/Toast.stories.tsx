@@ -58,7 +58,7 @@ function HookTriggers() {
   const toast = Toast.useToast();
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-3">
       <Button
         onClick={() => {
           const id = toast.add({
@@ -109,7 +109,7 @@ function ToastDemo() {
 
   return (
     <Toast.Provider position={position}>
-      <Story.Layout className="max-w-3xl" title="Toast">
+      <Story.Layout className="max-w-5xl" title="Toast">
         <Story.Section title="Types (global manager)">
           <Text className="mb-4" tone="muted">
             <Text as="code" variant="code">
@@ -117,7 +117,7 @@ function ToastDemo() {
             </Text>{' '}
             works anywhere, including outside React.
           </Text>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-3">
             {TYPES.map(({ description, title, type }) => (
               <Button
                 key={title}
@@ -135,7 +135,7 @@ function ToastDemo() {
         </Story.Section>
 
         <Story.Section title="Position">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-3">
             {POSITIONS.map((value) => (
               <Button
                 key={value}

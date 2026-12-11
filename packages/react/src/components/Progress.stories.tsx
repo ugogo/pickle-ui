@@ -64,7 +64,6 @@ export const All: StoryDefinition = {
       <Story.Section title="Values">
         <Story.Matrix
           Cell={ProgressValueCell}
-          cellClassName="justify-stretch"
           cellWidth="10rem"
           columns={STATE_COLUMNS}
           rows={VALUE_ROWS}

@@ -25,6 +25,55 @@ describe('Button', () => {
     expect(classes.filter((name) => /^sm:(h|size|min-[hw])-/.test(name))).toEqual([]);
   });
 
+  it('marks the side that holds an icon next to a label', () => {
+    render(
+      <>
+        <Button>
+          <svg data-testid="start" />
+          Add
+        </Button>
+        <Button>
+          Next
+          <svg />
+        </Button>
+        <Button aria-label="Close" size="icon">
+          <svg />
+        </Button>
+        <Button>Plain</Button>
+      </>,
+    );
+
+    const [start, end, iconOnly, plain] = screen.getAllByRole('button');
+    expect(start).toHaveAttribute('data-icon-start', '');
+    expect(start).not.toHaveAttribute('data-icon-end');
+    expect(end).toHaveAttribute('data-icon-end', '');
+    expect(end).not.toHaveAttribute('data-icon-start');
+    expect(iconOnly).not.toHaveAttribute('data-icon-start');
+    expect(plain).not.toHaveAttribute('data-icon-start');
+    expect(plain).not.toHaveAttribute('data-icon-end');
+  });
+
+  it('trims the icon side unless the consumer sets its own padding', () => {
+    render(
+      <>
+        <Button>
+          <svg />
+          <span>Add</span>
+        </Button>
+        <Button className="px-6">
+          <svg />
+          Add
+        </Button>
+      </>,
+    );
+
+    const [wrapped, custom] = screen.getAllByRole('button');
+    expect(wrapped).toHaveAttribute('data-icon-start', '');
+    expect(wrapped).toHaveClass('ps-2.5');
+    expect(custom).toHaveClass('px-6');
+    expect(custom).not.toHaveClass('ps-2.5');
+  });
+
   it('exposes its variant and size as data attributes, defaults included', () => {
     render(
       <>

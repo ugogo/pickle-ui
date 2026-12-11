@@ -63,7 +63,9 @@ export const All: StoryDefinition = {
         <div className="flex flex-col gap-4">
           {VARIANT_ROWS.map(({ key, label }) => (
             <div className="flex items-baseline gap-4" key={key}>
-              <span className="text-muted-foreground w-12 shrink-0 text-xs">{label}</span>
+              <Text as="span" className="w-12 shrink-0" tone="muted" variant="small">
+                {label}
+              </Text>
               <Text variant={key}>
                 {key === 'code'
                   ? 'npm install pickle-ui'
@@ -98,14 +100,16 @@ export const All: StoryDefinition = {
           style={
             {
               '--text-body': '1rem',
-              '--text-h1': '2.25rem',
-              '--text-small': '0.875rem',
+              '--text-h1': '2.5rem',
+              '--text-small': '0.9375rem',
             } as React.CSSProperties
           }
         >
           {VARIANT_ROWS.map(({ key, label }) => (
             <div className="flex items-baseline gap-4" key={key}>
-              <span className="text-muted-foreground w-12 shrink-0 text-xs">{label}</span>
+              <Text as="span" className="w-12 shrink-0" tone="muted" variant="small">
+                {label}
+              </Text>
               <Text variant={key}>
                 {key === 'code'
                   ? 'npm install pickle-ui'

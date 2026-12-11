@@ -62,7 +62,7 @@ function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
 
 export const All: StoryDefinition = {
   render: () => (
-    <Story.Layout className="max-w-4xl" title="Avatar">
+    <Story.Layout className="max-w-5xl" title="Avatar">
       <Story.Section title="States">
         <Story.Matrix
           Cell={AvatarMatrixCell}

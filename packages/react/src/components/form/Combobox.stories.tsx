@@ -2,7 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import * as React from 'react';
 
-import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
+import {
+  type ComponentMatrixCellProps,
+  type ComponentMatrixColumn,
+  type ComponentMatrixRow,
+  Story,
+} from '../_internal/Story';
+import { Text } from '../Text';
 import { Combobox } from './Combobox';
 
 const meta = {
@@ -60,44 +66,58 @@ const PRODUCE: FruitGroup[] = [
   },
 ];
 
-type FruitComboboxStateProps = {
+type ComboboxMode = 'clearable' | 'multiple' | 'single';
+
+type FruitComboboxProps = {
   disabled?: boolean;
   focus?: boolean;
   invalid?: boolean;
-  value?: Fruit;
+  mode?: ComboboxMode;
+  selected?: boolean;
+  size?: 'lg' | 'md';
 };
 
-const STATE_COLUMNS: {
-  key: string;
-  label: string;
-  props: FruitComboboxStateProps;
-}[] = [
-  { key: 'placeholder', label: 'Placeholder', props: {} },
-  { key: 'selected', label: 'Selected', props: { value: FRUITS[0] } },
+const STATE_COLUMNS: (ComponentMatrixColumn & { props: FruitComboboxProps })[] = [
+  { description: 'Nothing picked yet', key: 'placeholder', label: 'Placeholder', props: {} },
+  { key: 'selected', label: 'Selected', props: { selected: true } },
   {
+    description: 'Keyboard focus on the input',
     key: 'focus',
     label: 'Focus',
-    props: { focus: true, value: FRUITS[0] },
+    props: { focus: true, selected: true },
   },
+  { key: 'disabled', label: 'Disabled', props: { disabled: true, selected: true } },
   {
-    key: 'disabled',
-    label: 'Disabled',
-    props: { disabled: true, value: FRUITS[0] },
-  },
-  {
+    description: 'aria-invalid on the input',
     key: 'invalid',
     label: 'Invalid',
-    props: { invalid: true, value: FRUITS[0] },
+    props: { invalid: true, selected: true },
   },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((state) => [state.key, state.props]),
-) as Record<string, FruitComboboxStateProps>;
+const MODE_ROWS: (ComponentMatrixRow & { mode: ComboboxMode })[] = [
+  { description: 'Combobox.Input', key: 'single', label: 'Single', mode: 'single' },
+  { description: 'showClear', key: 'clearable', label: 'Clearable', mode: 'clearable' },
+  {
+    description: 'multiple, Combobox.Chips',
+    key: 'multiple',
+    label: 'Multiple',
+    mode: 'multiple',
+  },
+];
 
-function ComboboxMatrixCell({ column }: ComponentMatrixCellProps) {
-  return <FruitCombobox {...STATE_PROPS[column.key]} />;
-}
+const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' })[] = [
+  { description: 'Default, 32px', key: 'md', label: 'md', size: 'md' },
+  { description: '36px', key: 'lg', label: 'lg', size: 'lg' },
+];
+
+const FEATURE_COLUMNS: ComponentMatrixColumn[] = [
+  { description: 'A label wired to the input', key: 'label', label: 'Label' },
+  { description: 'Combobox.Group and GroupLabel', key: 'groups', label: 'Groups' },
+  { description: 'filter prop', key: 'filter', label: 'Custom filter' },
+  { description: 'onCreate on a single value', key: 'creatable', label: 'Creatable' },
+  { description: 'onCreate with multiple', key: 'tags', label: 'Creatable tags' },
+];
 
 function CreatableFruit() {
   const [fruits, setFruits] = React.useState(FRUITS);
@@ -113,7 +133,7 @@ function CreatableFruit() {
         return fruit;
       }}
     >
-      <Combobox.Input aria-label="Fruit" className="w-64" placeholder="Type a new fruit…" />
+      <Combobox.Input aria-label="Fruit" placeholder="Type a new fruit…" />
       <Combobox.Content>
         <Combobox.List>
           {(fruit: Fruit) => (
@@ -146,7 +166,7 @@ function CreatableTags() {
         return tag;
       }}
     >
-      <Combobox.Chips className="w-80">
+      <Combobox.Chips className="w-full">
         <Combobox.Value>
           {(value: Fruit[]) => (
             <>
@@ -174,30 +194,132 @@ function CreatableTags() {
   );
 }
 
-function FruitCombobox({ disabled, focus, invalid, value }: FruitComboboxStateProps) {
+function FeatureCell({ column }: ComponentMatrixCellProps) {
+  const Feature = FEATURES[column.key];
+
+  return <Feature />;
+}
+
+function FruitCombobox({
+  disabled,
+  focus,
+  invalid,
+  mode = 'single',
+  selected,
+  size,
+}: FruitComboboxProps) {
+  // Targeted by the pseudo-states parameter below: only the inner <input>
+  // gets :focus-visible, not the trigger or clear buttons.
+  const inputProps = {
+    'aria-invalid': invalid || undefined,
+    'data-pseudo-focus': focus || undefined,
+  };
+
+  if (mode === 'multiple') {
+    return (
+      <Combobox
+        defaultValue={selected ? [FRUITS[0], FRUITS[3]] : []}
+        disabled={disabled}
+        items={FRUITS}
+        multiple
+      >
+        <Combobox.Chips className="w-full">
+          <Combobox.Value>
+            {(value: Fruit[]) => (
+              <>
+                {value.map((fruit) => (
+                  <Combobox.Chip key={fruit.value}>{fruit.label}</Combobox.Chip>
+                ))}
+                <Combobox.ChipsInput
+                  aria-label="Fruits"
+                  placeholder={value.length > 0 ? '' : 'Select fruits…'}
+                  {...inputProps}
+                />
+              </>
+            )}
+          </Combobox.Value>
+        </Combobox.Chips>
+        <FruitItems />
+      </Combobox>
+    );
+  }
+
   return (
-    <Combobox defaultValue={value} disabled={disabled} items={FRUITS}>
+    <Combobox defaultValue={selected ? FRUITS[0] : undefined} disabled={disabled} items={FRUITS}>
       <Combobox.Input
-        aria-invalid={invalid || undefined}
         aria-label="Fruit"
-        className="w-48"
-        // Targeted by the pseudo-states parameter below: only the inner
-        // <input> gets :focus-visible, not the trigger or clear buttons.
-        data-pseudo-focus={focus || undefined}
         placeholder="Select a fruit"
+        showClear={mode === 'clearable'}
+        size={size}
+        {...inputProps}
       />
+      <FruitItems />
+    </Combobox>
+  );
+}
+
+function FruitItems() {
+  return (
+    <Combobox.Content>
+      <Combobox.Empty>No fruit found.</Combobox.Empty>
+      <Combobox.List>
+        {(fruit: Fruit) => (
+          <Combobox.Item key={fruit.value} value={fruit}>
+            {fruit.label}
+          </Combobox.Item>
+        )}
+      </Combobox.List>
+    </Combobox.Content>
+  );
+}
+
+function GroupedProduce() {
+  return (
+    <Combobox items={PRODUCE}>
+      <Combobox.Input aria-label="Produce" placeholder="Search produce…" />
       <Combobox.Content>
-        <Combobox.Empty>No fruit found.</Combobox.Empty>
+        <Combobox.Empty>Nothing found.</Combobox.Empty>
         <Combobox.List>
-          {(fruit: Fruit) => (
-            <Combobox.Item key={fruit.value} value={fruit}>
-              {fruit.label}
-            </Combobox.Item>
+          {(group: FruitGroup, index: number) => (
+            <Combobox.Group items={group.items} key={group.value}>
+              {index > 0 ? <Combobox.Separator /> : null}
+              <Combobox.GroupLabel>{group.value}</Combobox.GroupLabel>
+              <Combobox.Collection>
+                {(item: Fruit) => (
+                  <Combobox.Item key={item.value} value={item}>
+                    {item.label}
+                  </Combobox.Item>
+                )}
+              </Combobox.Collection>
+            </Combobox.Group>
           )}
         </Combobox.List>
       </Combobox.Content>
     </Combobox>
   );
+}
+
+function LabelledFruit() {
+  return (
+    <Combobox defaultValue={FRUITS[6]} items={FRUITS}>
+      <div className="flex w-full flex-col gap-2">
+        <label htmlFor="favorite-fruit">
+          <Text as="span" className="font-medium">
+            Favorite fruit
+          </Text>
+        </label>
+        <Combobox.Input id="favorite-fruit" placeholder="Search fruits…" showClear />
+      </div>
+      <FruitItems />
+    </Combobox>
+  );
+}
+
+function SizeCell({ column, row }: ComponentMatrixCellProps) {
+  const { size } = SIZE_COLUMNS.find((item) => item.key === column.key)!;
+  const { mode } = MODE_ROWS.find((item) => item.key === row.key)!;
+
+  return <FruitCombobox mode={mode} selected size={size} />;
 }
 
 function StartsWithFruit() {
@@ -206,11 +328,7 @@ function StartsWithFruit() {
       filter={(fruit: Fruit, query) => fruit.label.toLowerCase().startsWith(query.toLowerCase())}
       items={FRUITS}
     >
-      <Combobox.Input
-        aria-label="Fruit (starts with)"
-        className="w-64"
-        placeholder="Matches the start of names"
-      />
+      <Combobox.Input aria-label="Fruit (starts with)" placeholder="Type the first letters" />
       <Combobox.Content>
         <Combobox.Empty>No fruit starts with that.</Combobox.Empty>
         <Combobox.List>
@@ -225,129 +343,55 @@ function StartsWithFruit() {
   );
 }
 
+function StateCell({ column, row }: ComponentMatrixCellProps) {
+  const { props } = STATE_COLUMNS.find((state) => state.key === column.key)!;
+  const { mode } = MODE_ROWS.find((item) => item.key === row.key)!;
+
+  return <FruitCombobox {...props} mode={mode} />;
+}
+
+const FEATURES: Record<string, () => React.ReactNode> = {
+  creatable: CreatableFruit,
+  filter: StartsWithFruit,
+  groups: GroupedProduce,
+  label: LabelledFruit,
+  tags: CreatableTags,
+};
+
 export const All: StoryDefinition = {
   parameters: {
     pseudo: { focusVisible: ['[data-pseudo-focus]'] },
   },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Combobox">
+    <Story.Layout className="max-w-6xl" title="Combobox">
       <Story.Section title="States">
         <Story.Matrix
-          Cell={ComboboxMatrixCell}
+          Cell={StateCell}
+          cellClassName="*:w-full"
+          cellWidth="14rem"
           columns={STATE_COLUMNS}
-          rows={[{ key: 'combobox', label: 'Combobox' }]}
+          rows={MODE_ROWS}
         />
       </Story.Section>
 
-      <Story.Section title="Label and clear">
-        <Combobox defaultValue={FRUITS[6]} items={FRUITS}>
-          <div className="flex w-64 flex-col gap-2">
-            <label className="text-sm leading-none font-medium" htmlFor="favorite-fruit">
-              Favorite fruit
-            </label>
-            <Combobox.Input id="favorite-fruit" placeholder="Search fruits…" showClear />
-          </div>
-          <Combobox.Content>
-            <Combobox.Empty>No fruit found.</Combobox.Empty>
-            <Combobox.List>
-              {(fruit: Fruit) => (
-                <Combobox.Item key={fruit.value} value={fruit}>
-                  {fruit.label}
-                </Combobox.Item>
-              )}
-            </Combobox.List>
-          </Combobox.Content>
-        </Combobox>
-      </Story.Section>
-
       <Story.Section title="Sizes">
-        <div className="flex flex-wrap items-center gap-4">
-          {(['sm', 'md', 'lg'] as const).map((size) => (
-            <Combobox items={FRUITS} key={size}>
-              <Combobox.Input
-                aria-label={`Fruit (${size})`}
-                className="w-48"
-                placeholder={`Size ${size}`}
-                size={size}
-              />
-              <Combobox.Content>
-                <Combobox.Empty>No fruit found.</Combobox.Empty>
-                <Combobox.List>
-                  {(fruit: Fruit) => (
-                    <Combobox.Item key={fruit.value} value={fruit}>
-                      {fruit.label}
-                    </Combobox.Item>
-                  )}
-                </Combobox.List>
-              </Combobox.Content>
-            </Combobox>
-          ))}
-        </div>
+        <Story.Matrix
+          Cell={SizeCell}
+          cellClassName="*:w-full"
+          cellWidth="16rem"
+          columns={SIZE_COLUMNS}
+          rows={MODE_ROWS}
+        />
       </Story.Section>
 
-      <Story.Section title="Groups">
-        <Combobox items={PRODUCE}>
-          <Combobox.Input aria-label="Produce" className="w-64" placeholder="Search produce…" />
-          <Combobox.Content>
-            <Combobox.Empty>Nothing found.</Combobox.Empty>
-            <Combobox.List>
-              {(group: FruitGroup, index: number) => (
-                <Combobox.Group items={group.items} key={group.value}>
-                  {index > 0 ? <Combobox.Separator /> : null}
-                  <Combobox.GroupLabel>{group.value}</Combobox.GroupLabel>
-                  <Combobox.Collection>
-                    {(item: Fruit) => (
-                      <Combobox.Item key={item.value} value={item}>
-                        {item.label}
-                      </Combobox.Item>
-                    )}
-                  </Combobox.Collection>
-                </Combobox.Group>
-              )}
-            </Combobox.List>
-          </Combobox.Content>
-        </Combobox>
-      </Story.Section>
-
-      <Story.Section title="Multiple">
-        <Combobox defaultValue={[FRUITS[0], FRUITS[3]]} items={FRUITS} multiple>
-          <Combobox.Chips className="w-80">
-            <Combobox.Value>
-              {(value: Fruit[]) => (
-                <>
-                  {value.map((fruit) => (
-                    <Combobox.Chip key={fruit.value}>{fruit.label}</Combobox.Chip>
-                  ))}
-                  <Combobox.ChipsInput
-                    aria-label="Fruits"
-                    placeholder={value.length > 0 ? '' : 'Select fruits…'}
-                  />
-                </>
-              )}
-            </Combobox.Value>
-          </Combobox.Chips>
-          <Combobox.Content>
-            <Combobox.Empty>No fruit found.</Combobox.Empty>
-            <Combobox.List>
-              {(fruit: Fruit) => (
-                <Combobox.Item key={fruit.value} value={fruit}>
-                  {fruit.label}
-                </Combobox.Item>
-              )}
-            </Combobox.List>
-          </Combobox.Content>
-        </Combobox>
-      </Story.Section>
-
-      <Story.Section title="Custom filter">
-        <StartsWithFruit />
-      </Story.Section>
-
-      <Story.Section title="Creatable">
-        <div className="flex flex-wrap items-start gap-4">
-          <CreatableFruit />
-          <CreatableTags />
-        </div>
+      <Story.Section title="Features">
+        <Story.Matrix
+          Cell={FeatureCell}
+          cellClassName="*:w-full"
+          cellWidth="14rem"
+          columns={FEATURE_COLUMNS}
+          rows={[{ description: 'Open to try it', key: 'example', label: 'Example' }]}
+        />
       </Story.Section>
     </Story.Layout>
   ),

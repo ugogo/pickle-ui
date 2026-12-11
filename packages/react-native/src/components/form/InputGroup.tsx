@@ -21,19 +21,19 @@ type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-star
 
 type TextInputInstance = React.ComponentRef<typeof TextInput>;
 
-// The web's addon paddings minus the 1pt border. Addons holding a button sit
+// The web's addon paddings. Addons holding a button sit
 // closer to the edge, like the web's `has-[>button]` margins.
 const addonClasses = {
-  'block-end': 'w-full justify-start px-[11px] pb-[11px]',
-  'block-start': 'w-full justify-start px-[11px] pt-[11px]',
-  'inline-end': 'pe-[11px]',
-  'inline-start': 'ps-[11px]',
+  'block-end': 'w-full justify-start px-3 pb-3',
+  'block-start': 'w-full justify-start px-3 pt-3',
+  'inline-end': 'pe-3',
+  'inline-start': 'ps-3',
 } as const;
 const buttonAddonClasses = {
   'block-end': '',
   'block-start': '',
-  'inline-end': 'pe-[3px]',
-  'inline-start': 'ps-[3px]',
+  'inline-end': 'pe-1',
+  'inline-start': 'ps-1',
 } as const;
 
 type InputGroupContextValue = {

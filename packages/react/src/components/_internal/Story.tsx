@@ -3,6 +3,13 @@ import { type ComponentType, Fragment, type ReactNode } from 'react';
 import { cn } from '../../lib/utils';
 import { Text } from '../Text';
 
+type AnatomyLegendItem = {
+  description: ReactNode;
+  /** Classes drawing the swatch, matching how the area is drawn on the component. */
+  swatchClassName: string;
+  title: string;
+};
+
 type ComponentMatrixCellProps = {
   column: ComponentMatrixColumn;
   row: ComponentMatrixRow;
@@ -28,6 +35,33 @@ type ComponentMatrixRow = {
   key: string;
   label: string;
 };
+
+/** Dashed fill for an enlarged hit area, on the component and in its legend swatch. */
+const hitAreaClassName = 'bg-fuchsia-500/15 outline outline-dashed outline-fuchsia-500/50';
+
+/** A component drawn with its invisible parts made visible, then a legend for each part. */
+function Anatomy({ children, legend }: { children: ReactNode; legend: AnatomyLegendItem[] }) {
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center gap-8">{children}</div>
+      <dl className="grid gap-4 sm:grid-cols-2">
+        {legend.map((item) => (
+          <div className="flex items-start gap-3" key={item.title}>
+            <span className={cn('mt-0.5 size-4 shrink-0 rounded-sm', item.swatchClassName)} />
+            <div>
+              <Text as="dt" className="font-medium">
+                {item.title}
+              </Text>
+              <Text as="dd" className="mt-1" tone="muted" variant="small">
+                {item.description}
+              </Text>
+            </div>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
 
 function Layout({
   children,
@@ -66,25 +100,29 @@ function Matrix({
       : `minmax(${cellWidth}, 1fr)`;
 
   return (
-    <div className={cn('border-border bg-card/20 overflow-x-auto rounded-md border', className)}>
+    <div className={cn('border-border overflow-x-auto rounded-lg border', className)}>
       <div
         className="grid min-w-max"
         style={{
           gridTemplateColumns: `12rem repeat(${columns.length}, ${resolvedCellWidth})`,
         }}
       >
-        <div className="border-border bg-muted/30 border-r border-b p-3" />
+        <div className="border-border bg-muted/30 border-r border-b p-4" />
         {columns.map((column, columnIndex) => (
           <div
             className={cn(
-              'border-border bg-muted/30 border-b p-3',
+              'border-border bg-muted/30 border-b p-4',
               columnIndex < columns.length - 1 && 'border-r',
             )}
             key={column.key}
           >
-            <div className="text-foreground text-sm font-medium">{column.label}</div>
+            <Text as="div" className="font-medium">
+              {column.label}
+            </Text>
             {column.description ? (
-              <div className="text-muted-foreground mt-1 text-xs">{column.description}</div>
+              <Text as="div" className="mt-1" tone="muted" variant="small">
+                {column.description}
+              </Text>
             ) : null}
           </div>
         ))}
@@ -93,19 +131,23 @@ function Matrix({
           <Fragment key={row.key}>
             <div
               className={cn(
-                'border-border bg-background/80 border-r p-3',
+                'border-border bg-muted/30 border-r p-4',
                 rowIndex < rows.length - 1 && 'border-b',
               )}
             >
-              <div className="text-foreground text-sm font-medium">{row.label}</div>
+              <Text as="div" className="font-medium">
+                {row.label}
+              </Text>
               {row.description ? (
-                <div className="text-muted-foreground mt-1 max-w-40 text-xs">{row.description}</div>
+                <Text as="div" className="mt-1 max-w-40" tone="muted" variant="small">
+                  {row.description}
+                </Text>
               ) : null}
             </div>
             {columns.map((column, columnIndex) => (
               <div
                 className={cn(
-                  'border-border bg-background/55 flex min-h-24 items-center justify-center p-4',
+                  'border-border bg-background flex min-h-24 items-center justify-center p-4',
                   rowIndex < rows.length - 1 && 'border-b',
                   columnIndex < columns.length - 1 && 'border-r',
                   cellClassName,
@@ -134,10 +176,16 @@ function Section({ children, title }: { children: ReactNode; title: string }) {
 }
 
 const Story = Object.assign(Layout, {
+  Anatomy,
   Layout,
   Matrix,
   Section,
 });
 
-export { Story };
-export type { ComponentMatrixCellProps, ComponentMatrixColumn, ComponentMatrixRow };
+export { hitAreaClassName, Story };
+export type {
+  AnatomyLegendItem,
+  ComponentMatrixCellProps,
+  ComponentMatrixColumn,
+  ComponentMatrixRow,
+};

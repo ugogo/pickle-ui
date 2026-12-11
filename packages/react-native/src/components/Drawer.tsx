@@ -149,7 +149,7 @@ function DrawerContent({
         <>
           <View
             aria-hidden
-            className="web:cursor-grab h-5 shrink-0 items-center pt-[5px]"
+            className="web:cursor-grab h-5 shrink-0 items-center pt-1.5"
             ref={keepWebSheetDraggable}
           >
             <View className="bg-foreground/25 h-[5px] w-9 rounded-full" />
@@ -252,13 +252,7 @@ function DrawerRoot({
 }
 
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
-  return (
-    <Text
-      className={cn('font-heading leading-snug font-semibold', className)}
-      variant="h4"
-      {...props}
-    />
-  );
+  return <Text className={cn('font-heading leading-snug', className)} variant="h4" {...props} />;
 }
 
 function DrawerTrigger({ onPress, ...props }: DrawerTriggerProps) {

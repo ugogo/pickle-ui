@@ -7,8 +7,7 @@ import { Spinner } from './Spinner';
 
 // Same variants, sizes and dimensions as `Button` in @pickle-ui/react on a
 // phone, with the same text sizes. `hitSlop` stretches every size to a
-// 44pt touch target, like the web's `pointer-coarse` hit area. Paddings leave
-// room for the 1pt border.
+// 44pt touch target, like the web's `pointer-coarse` hit area.
 const buttonVariants = cva(
   'flex-row items-center justify-center gap-2 rounded-lg border disabled:opacity-64',
   {
@@ -20,11 +19,11 @@ const buttonVariants = cva(
         'icon-sm': 'size-7',
         'icon-xl': 'size-10',
         'icon-xs': 'size-6 rounded-md',
-        lg: 'h-9 px-[13px]',
-        md: 'h-8 px-[11px]',
-        sm: 'h-7 gap-1.5 px-[9px]',
-        xl: 'h-10 px-[15px]',
-        xs: 'h-6 gap-1 rounded-md px-[7px]',
+        lg: 'h-9 px-3.5',
+        md: 'h-8 px-3',
+        sm: 'h-7 gap-1.5 px-2.5',
+        xl: 'h-10 px-4',
+        xs: 'h-6 gap-1 rounded-md px-2',
       },
       variant: {
         default:
@@ -144,6 +143,22 @@ export type ButtonProps = Omit<React.ComponentProps<typeof Pressable>, 'children
     loading?: boolean;
   };
 
+// 2px less than the size's padding on the side holding an icon, like the web.
+const iconStartPadding: Partial<Record<string, string>> = {
+  lg: 'ps-3',
+  md: 'ps-2.5',
+  sm: 'ps-2',
+  xl: 'ps-3.5',
+  xs: 'ps-1.5',
+};
+const iconEndPadding: Partial<Record<string, string>> = {
+  lg: 'pe-3',
+  md: 'pe-2.5',
+  sm: 'pe-2',
+  xl: 'pe-3.5',
+  xs: 'pe-1.5',
+};
+
 export function Button({
   accessibilityState,
   children,
@@ -157,6 +172,7 @@ export function Button({
 }: ButtonProps) {
   const isDisabled = Boolean(disabled || loading);
   const isSolid = variant === 'default' || variant === 'destructive';
+  const iconSides = getIconSides(children);
 
   return (
     <Pressable
@@ -166,7 +182,13 @@ export function Button({
         busy: loading,
         disabled: isDisabled,
       }}
-      className={cn(buttonVariants({ size, variant }), className)}
+      // Before `className`, so a consumer's padding replaces the trim.
+      className={cn(
+        buttonVariants({ size, variant }),
+        iconSides.start && size && iconStartPadding[size],
+        iconSides.end && size && iconEndPadding[size],
+        className,
+      )}
       disabled={isDisabled}
       hitSlop={size ? HIT_SLOP[size] : undefined}
       {...props}
@@ -206,4 +228,17 @@ export function Button({
       )}
     </Pressable>
   );
+}
+
+/** Which ends hold an icon (an element without children) next to a label. */
+function getIconSides(children: React.ReactNode) {
+  const items = Children.toArray(children);
+  const isIcon = (item: React.ReactNode) =>
+    isValidElement<{ children?: React.ReactNode }>(item) && item.props.children == null;
+  const hasLabel = (rest: React.ReactNode[]) => rest.some((item) => !isIcon(item));
+
+  return {
+    end: isIcon(items[items.length - 1]) && hasLabel(items.slice(0, -1)),
+    start: isIcon(items[0]) && hasLabel(items.slice(1)),
+  };
 }

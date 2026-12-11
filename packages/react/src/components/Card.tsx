@@ -91,7 +91,7 @@ function CardRoot({ className, ...props }: CardProps) {
 function CardTitle({ className, ...props }: CardTitleProps) {
   return (
     <Text
-      className={cn('font-heading leading-none font-semibold', className)}
+      className={cn('font-heading leading-none font-semibold text-balance', className)}
       data-slot="card-title"
       variant="h3"
       {...props}

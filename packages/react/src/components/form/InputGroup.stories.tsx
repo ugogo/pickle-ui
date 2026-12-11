@@ -132,7 +132,6 @@ export const All: StoryDefinition = {
       <Story.Section title="Patterns and states">
         <Story.Matrix
           Cell={InputGroupMatrixCell}
-          cellClassName="justify-stretch"
           cellWidth="16rem"
           columns={STATE_COLUMNS}
           rows={PATTERN_ROWS}

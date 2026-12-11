@@ -83,7 +83,6 @@ export const All: StoryDefinition = {
       <Story.Section title="Types and states">
         <Story.Matrix
           Cell={InputMatrixCell}
-          cellClassName="justify-stretch"
           cellWidth="16rem"
           columns={STATE_COLUMNS}
           rows={TYPE_ROWS}
@@ -93,7 +92,6 @@ export const All: StoryDefinition = {
       <Story.Section title="Sizes">
         <Story.Matrix
           Cell={InputSizeCell}
-          cellClassName="justify-stretch"
           cellWidth="20rem"
           columns={SIZE_COLUMNS}
           rows={[

@@ -2,6 +2,7 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
+import { Text } from './Text';
 
 type PopoverAnchorProps = React.ComponentProps<'div'>;
 type PopoverContentProps = Pick<
@@ -31,7 +32,7 @@ function PopoverContent({
       <PopoverPrimitive.Positioner align={align} side={side} sideOffset={sideOffset}>
         <PopoverPrimitive.Popup
           className={cn(
-            'border-border bg-popover text-popover-foreground data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 z-50 flex w-72 origin-(--transform-origin) flex-col gap-4 rounded-md border p-4 text-sm shadow-lg duration-100 outline-none',
+            'border-border bg-popover text-popover-foreground data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 z-50 flex w-72 origin-(--transform-origin) flex-col gap-4 rounded-lg border p-4 text-sm shadow-lg duration-100 outline-none',
             className,
           )}
           data-slot="popover-content"
@@ -68,9 +69,15 @@ function PopoverRoot({ ...props }: PopoverProps) {
 
 function PopoverTitle({ children, className, ...props }: PopoverTitleProps) {
   return (
-    <h2 className={cn('text-base font-medium', className)} data-slot="popover-title" {...props}>
+    <Text
+      as="h2"
+      className={cn('font-heading text-base', className)}
+      data-slot="popover-title"
+      variant="h4"
+      {...props}
+    >
       {children}
-    </h2>
+    </Text>
   );
 }
 

@@ -11,9 +11,9 @@ const badgeVariants = cva(
     defaultVariants: { size: 'md', variant: 'default' },
     variants: {
       size: {
-        lg: 'h-5.5 min-w-5.5 px-1.5',
-        md: 'h-4.5 min-w-4.5 px-1',
-        sm: 'h-4 min-w-4 rounded px-1',
+        lg: 'h-7 min-w-7 px-2',
+        md: 'h-6 min-w-6 px-1.5',
+        sm: 'h-5 min-w-5 px-1.5',
       },
       variant: {
         default: 'bg-primary',
@@ -41,7 +41,7 @@ const labelVariants = cva('font-sans font-medium', {
     size: {
       lg: 'text-sm',
       md: 'text-xs',
-      sm: 'text-[10px]',
+      sm: 'text-[10px] leading-3',
     },
     variant: {
       default: 'text-primary-foreground',

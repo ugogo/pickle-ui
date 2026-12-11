@@ -43,7 +43,10 @@ function TableCell({ className, ...props }: TableCellProps) {
 function TableFooter({ className, ...props }: TableFooterProps) {
   return (
     <tfoot
-      className={cn('bg-muted/50 border-t font-medium [&>tr]:last:border-b-0', className)}
+      className={cn(
+        'bg-muted/50 font-medium [&>tr]:last:border-b-0 [&>tr:first-child>*]:border-t',
+        className,
+      )}
       data-slot="table-footer"
       {...props}
     />
@@ -82,7 +85,7 @@ function TableRoot({
       {...containerProps}
     >
       <table
-        className={cn('w-full caption-bottom text-sm', className)}
+        className={cn('w-full caption-bottom border-separate border-spacing-0 text-sm', className)}
         data-slot="table"
         ref={ref}
         {...props}
@@ -96,7 +99,11 @@ function TableRoot({
 function TableRow({ className, ...props }: TableRowProps) {
   return (
     <tr
-      className={cn('border-border hover:bg-muted/30 border-b transition-none', className)}
+      className={cn(
+        // Separated borders don't draw on rows, so cells draw the row's bottom border.
+        'border-border hover:bg-muted/30 border-b transition-none [:where(&>*)]:[border-bottom:inherit]',
+        className,
+      )}
       data-slot="table-row"
       {...props}
     />

@@ -116,7 +116,6 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | `@pickle-ui/react/scroll-area`                         | `ScrollArea` with `Viewport`, `Scrollbar`, `Thumb`, `Corner`                                                                 |
 | `@pickle-ui/react/select`                              | `Select` with `Trigger`, `Value`, `Content`, `Item`, `Group`, …                                                              |
 | `@pickle-ui/react/separator`                           | `Separator`                                                                                                                  |
-| `@pickle-ui/react/sidebar`                             | `Sidebar` with `Header`, `Content`, `Footer`, `Group`, `Menu`, …                                                             |
 | `@pickle-ui/react/slider`                              | `Slider` with `Label`, `Value`, `Marks`                                                                                      |
 | `@pickle-ui/react/spinner`                             | `Spinner`                                                                                                                    |
 | `@pickle-ui/react/switch`                              | `Switch` with `Label`                                                                                                        |
@@ -295,7 +294,7 @@ text on it, which also works as colored text on a neutral surface.
 | `--destructive`, `--info`, `--success`, `--warning` | Solid status fills, borders, and rings. Each has a `-foreground` for the text on the fill. |
 | `--destructive-subtle`, `--info-subtle`, …          | Tinted status surfaces. Each has a `-subtle-foreground` for the text on the tint.          |
 | `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                        |
-| `--sidebar-*`                                       | The `Sidebar` surface, text, borders, and accents.                                         |
+| `--sidebar-*`                                       | A sidebar surface, text, borders, and accents.                                             |
 | `--chart-1` … `--chart-5`                           | Categorical chart colors.                                                                  |
 | `--radius`                                          | Base radius. `rounded-sm` through `rounded-2xl` derive from it.                            |
 | `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.    |

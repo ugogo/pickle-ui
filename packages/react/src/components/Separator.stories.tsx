@@ -15,7 +15,7 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 export const All: StoryDefinition = {
   render: () => (
-    <Story.Layout className="max-w-3xl" title="Separator">
+    <Story.Layout className="max-w-5xl" title="Separator">
       <Story.Section title="Horizontal">
         <div className="flex max-w-sm flex-col gap-3">
           <Text variant="body">Account</Text>

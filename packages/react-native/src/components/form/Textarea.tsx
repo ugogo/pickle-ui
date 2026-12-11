@@ -5,9 +5,9 @@ import { cn } from '../../lib/cn';
 import { InputFrame } from '../_internal/InputFrame';
 
 const sizeClasses = {
-  lg: 'min-h-18 px-[11px]',
-  md: 'min-h-17.5 px-[11px]',
-  sm: 'min-h-16 px-[9px]',
+  lg: 'min-h-18 px-3',
+  md: 'min-h-17.5 px-3',
+  sm: 'min-h-16 px-2.5',
 } as const;
 
 export type TextareaProps = Omit<React.ComponentProps<typeof TextInput>, 'multiline'> & {

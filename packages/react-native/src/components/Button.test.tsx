@@ -45,6 +45,24 @@ describe('Button', () => {
     expect(screen.getByText('Add project')).toBeOnTheScreen();
   });
 
+  it('trims the icon side unless the consumer sets its own padding', async () => {
+    await render(
+      <>
+        <Button testID="trimmed">
+          <View />
+          Add
+        </Button>
+        <Button className="px-6" testID="custom">
+          <View />
+          Add
+        </Button>
+      </>,
+    );
+
+    expect(screen.getByTestId('trimmed').props.className).toContain('ps-2.5');
+    expect(screen.getByTestId('custom').props.className).not.toContain('ps-2.5');
+  });
+
   it('names an icon-only button with accessibilityLabel', async () => {
     await render(
       <Button accessibilityLabel="Add project" size="icon">

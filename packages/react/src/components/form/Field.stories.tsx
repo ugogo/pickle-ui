@@ -61,7 +61,6 @@ export const All: StoryDefinition = {
       <Story.Section title="Cases">
         <Story.Matrix
           Cell={FieldMatrixCell}
-          cellClassName="justify-stretch"
           cellWidth="16rem"
           columns={CASE_COLUMNS}
           rows={CONTROL_ROWS}

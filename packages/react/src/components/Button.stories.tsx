@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { IconPlus } from '@tabler/icons-react';
+import { IconArrowRight, IconPlus } from '@tabler/icons-react';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
+import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './_internal/Story';
 import { Button, type ButtonProps } from './Button';
 
 const meta = {
@@ -63,7 +63,12 @@ const SIZE_COLUMNS = [
 
 const CONTENT_ROWS = [
   { key: 'text', label: 'Text' },
-  { key: 'with-icon', label: 'Icon and text' },
+  { description: 'The icon side loses 2px of padding', key: 'with-icon', label: 'Icon and text' },
+  {
+    description: 'The icon side loses 2px of padding',
+    key: 'trailing-icon',
+    label: 'Text and icon',
+  },
   {
     description: 'Use size="icon" with aria-label',
     key: 'icon',
@@ -72,6 +77,18 @@ const CONTENT_ROWS = [
 ];
 
 type ButtonSize = NonNullable<ButtonProps['size']>;
+
+const ICON_SIZES: Record<string, ButtonSize> = {
+  lg: 'icon-lg',
+  md: 'icon',
+  sm: 'icon-sm',
+  xl: 'icon-xl',
+  xs: 'icon-xs',
+};
+
+/** Draws the touch hit area that `pointer-coarse` adds, on any pointer. */
+const SHOW_HIT_AREA =
+  'after:absolute after:size-full after:min-h-11 after:min-w-11 after:rounded-md after:bg-fuchsia-500/15 after:outline after:outline-dashed after:outline-fuchsia-500/50';
 
 function ButtonContentCell({ column, row }: ComponentMatrixCellProps) {
   const variant = column.key as ButtonVariant;
@@ -87,7 +104,8 @@ function ButtonContentCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Button variant={variant}>
       {row.key === 'with-icon' ? <IconPlus aria-hidden="true" stroke={2} /> : null}
-      Add
+      {row.key === 'trailing-icon' ? 'Next' : 'Add'}
+      {row.key === 'trailing-icon' ? <IconArrowRight aria-hidden="true" stroke={2} /> : null}
     </Button>
   );
 }
@@ -97,7 +115,7 @@ function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
 
   if (row.key === 'icon') {
     return (
-      <Button aria-label="Add" size="icon">
+      <Button aria-label="Add" size={ICON_SIZES[size]}>
         <IconPlus aria-hidden="true" stroke={2} />
       </Button>
     );
@@ -106,7 +124,8 @@ function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Button size={size}>
       {row.key === 'with-icon' ? <IconPlus aria-hidden="true" stroke={2} /> : null}
-      Add
+      {row.key === 'trailing-icon' ? 'Next' : 'Add'}
+      {row.key === 'trailing-icon' ? <IconArrowRight aria-hidden="true" stroke={2} /> : null}
     </Button>
   );
 }
@@ -140,6 +159,32 @@ export const All: StoryDefinition = {
 
       <Story.Section title="Sizes">
         <Story.Matrix Cell={ButtonSizeCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
+      </Story.Section>
+
+      <Story.Section title="Anatomy">
+        <Story.Anatomy
+          legend={[
+            {
+              description:
+                'On touch screens, an ::after pseudo-element grows every button to at least 44px, centered on it, without changing its visual size. Drawn here on any pointer.',
+              swatchClassName: hitAreaClassName,
+              title: 'Touch hit area',
+            },
+          ]}
+        >
+          <Button className={SHOW_HIT_AREA} size="xs" variant="outline">
+            Extra small
+          </Button>
+          <Button className={SHOW_HIT_AREA} size="sm" variant="outline">
+            Small
+          </Button>
+          <Button aria-label="Add" className={SHOW_HIT_AREA} size="icon-xs" variant="outline">
+            <IconPlus aria-hidden="true" stroke={2} />
+          </Button>
+          <Button aria-label="Add" className={SHOW_HIT_AREA} size="icon-sm" variant="outline">
+            <IconPlus aria-hidden="true" stroke={2} />
+          </Button>
+        </Story.Anatomy>
       </Story.Section>
 
       <Story.Section title="Render as a link">
