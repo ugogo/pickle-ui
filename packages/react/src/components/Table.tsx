@@ -17,7 +17,7 @@ type TableRowProps = React.ComponentProps<'tr'>;
 function TableBody({ className, ...props }: TableBodyProps) {
   return (
     <tbody
-      className={cn('[&_tr:last-child]:border-0', className)}
+      className={cn('[&_tr:last-child>*]:border-b-0', className)}
       data-slot="table-body"
       {...props}
     />
@@ -43,7 +43,10 @@ function TableCell({ className, ...props }: TableCellProps) {
 function TableFooter({ className, ...props }: TableFooterProps) {
   return (
     <tfoot
-      className={cn('bg-muted/50 border-t font-medium [&>tr]:last:border-b-0', className)}
+      className={cn(
+        'bg-muted/50 font-medium [&>tr:first-child>*]:border-t [&>tr:last-child>*]:border-b-0',
+        className,
+      )}
       data-slot="table-footer"
       {...props}
     />
@@ -64,7 +67,9 @@ function TableHead({ className, ...props }: TableHeadProps) {
 }
 
 function TableHeader({ className, ...props }: TableHeaderProps) {
-  return <thead className={cn('[&_tr]:border-b', className)} data-slot="table-header" {...props} />;
+  return (
+    <thead className={cn('[&_tr>*]:border-b', className)} data-slot="table-header" {...props} />
+  );
 }
 
 function TableRoot({
@@ -82,7 +87,7 @@ function TableRoot({
       {...containerProps}
     >
       <table
-        className={cn('w-full caption-bottom text-sm', className)}
+        className={cn('w-full caption-bottom border-separate border-spacing-0 text-sm', className)}
         data-slot="table"
         ref={ref}
         {...props}
@@ -96,7 +101,7 @@ function TableRoot({
 function TableRow({ className, ...props }: TableRowProps) {
   return (
     <tr
-      className={cn('border-border hover:bg-muted/30 border-b transition-none', className)}
+      className={cn('hover:bg-muted/30 transition-none [&>*]:border-b', className)}
       data-slot="table-row"
       {...props}
     />
