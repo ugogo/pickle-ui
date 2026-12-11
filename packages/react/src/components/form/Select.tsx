@@ -5,6 +5,7 @@ import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { popupGroupLabelClassName } from '../_internal/popup-styles';
 
 type SelectContentProps = Pick<
   React.ComponentProps<typeof SelectPrimitive.Positioner>,
@@ -100,7 +101,7 @@ function SelectGroup({ className, ...props }: SelectGroupProps) {
 function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
   return (
     <SelectPrimitive.GroupLabel
-      className={cn('text-muted-foreground px-2 py-1.5 text-xs font-medium', className)}
+      className={cn(popupGroupLabelClassName, className)}
       data-slot="select-group-label"
       {...props}
     />

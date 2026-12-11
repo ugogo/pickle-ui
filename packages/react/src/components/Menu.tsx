@@ -4,6 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
+import { popupGroupLabelClassName } from './_internal/popup-styles';
 import { Text, type TextProps } from './Text';
 
 type MenuCheckboxItemProps = React.ComponentProps<typeof MenuPrimitive.CheckboxItem>;
@@ -99,7 +100,7 @@ function MenuGroup({ ...props }: MenuGroupProps) {
 function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
   return (
     <MenuPrimitive.GroupLabel
-      className={cn('text-muted-foreground px-2 py-1.5 text-xs font-medium', className)}
+      className={cn(popupGroupLabelClassName, className)}
       data-slot="menu-group-label"
       {...props}
     />

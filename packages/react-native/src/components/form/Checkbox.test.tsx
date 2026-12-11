@@ -3,26 +3,16 @@ import { Platform, StyleSheet } from 'react-native';
 
 import { Checkbox } from './Checkbox';
 
-type Node = { children?: unknown[]; props?: { style?: unknown } };
-
 /** The fill's opacity and how far the check's clip is slid out. */
-function fillAndTick(checkbox: unknown) {
-  const styles = stylesIn(checkbox);
-  const fill = styles.find((style) => style.inset === -1);
-  const clip = styles.find((style) => style.overflow === 'hidden');
-  const transform = clip?.transform as undefined | { translateX: number }[];
-  return { opacity: fill?.opacity, x: transform?.[0]?.translateX };
-}
-
-/** The flattened styles of `node` and every view inside it, in tree order. */
-function stylesIn(node: unknown, out: Record<string, unknown>[] = []) {
-  const { children = [], props } = node as Node;
-  if (props?.style) out.push(StyleSheet.flatten(props.style) as Record<string, unknown>);
-  for (const child of children) if (typeof child === 'object') stylesIn(child, out);
-  return out;
+function fillAndCheck() {
+  const fill = StyleSheet.flatten(screen.getByTestId('checkbox-fill').props.style);
+  const check = StyleSheet.flatten(screen.getByTestId('checkbox-check').props.style);
+  return { opacity: fill.opacity, x: (check.transform as { translateX: number }[])[0].translateX };
 }
 
 describe('Checkbox', () => {
+  afterEach(() => jest.useRealTimers());
+
   it('renders unchecked by default', async () => {
     await render(<Checkbox accessibilityLabel="Accept" />);
 
@@ -96,7 +86,7 @@ describe('Checkbox', () => {
   it('shows an initial value without animating it', async () => {
     await render(<Checkbox accessibilityLabel="Accept" defaultChecked />);
 
-    expect(fillAndTick(screen.getByRole('checkbox'))).toEqual({ opacity: 1, x: 0 });
+    expect(fillAndCheck()).toEqual({ opacity: 1, x: 0 });
   });
 
   it('fades the fill, then hides the check so it draws again next time', async () => {
@@ -108,11 +98,10 @@ describe('Checkbox', () => {
 
     await fireEvent.press(checkbox);
     await act(() => jest.runAllTimers());
-    expect(fillAndTick(checkbox)).toEqual({ opacity: 1, x: 0 });
+    expect(fillAndCheck()).toEqual({ opacity: 1, x: 0 });
 
     await fireEvent.press(checkbox);
     await act(() => jest.runAllTimers());
-    expect(fillAndTick(checkbox)).toEqual({ opacity: 0, x: -12 });
-    jest.useRealTimers();
+    expect(fillAndCheck()).toEqual({ opacity: 0, x: -12 });
   });
 });

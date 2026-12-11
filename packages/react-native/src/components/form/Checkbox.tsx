@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useMemo } from 'react';
 import { Animated, Pressable, Text, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { animateTo } from '../_internal/motion';
+import { useAnimatedTo } from '../_internal/motion';
 import { Pop } from '../_internal/Pop';
 import { useControllableState } from '../_internal/useControllableState';
 
@@ -123,25 +123,21 @@ function CheckboxBox({
   size: 'md' | 'sm';
 }) {
   const filled = checked && !indeterminate;
-  // The fill fades like the web indicator, and the check is revealed once the fill shows.
-  const [fill] = useState(() => new Animated.Value(filled ? 1 : 0));
-  const [tick] = useState(() => new Animated.Value(filled ? 1 : 0));
-
-  useEffect(() => {
-    const animation = filled
-      ? Animated.parallel([animateTo(fill, 1, 100), animateTo(tick, 1, 150, 50)])
-      : animateTo(fill, 0, 100);
-    animation.start(({ finished }) => {
-      if (finished && !filled) tick.setValue(0);
-    });
-    return () => animation.stop();
-  }, [fill, filled, tick]);
+  // The fill fades like the web indicator, and the check is revealed once the fill shows. Once
+  // the fill has faded out, the check hides again, so it draws on the next check.
+  const fill = useAnimatedTo(filled ? 1 : 0, 100);
+  const tick = useAnimatedTo(filled ? 1 : 0, filled ? 150 : 0, filled ? 50 : 100);
 
   const side = tickSize[size];
   // The clip slides in from the left while its content slides the other way, so the check
   // stays put and shows from left to right.
-  const clipX = tick.interpolate({ inputRange: [0, 1], outputRange: [-side, 0] });
-  const contentX = tick.interpolate({ inputRange: [0, 1], outputRange: [side, 0] });
+  const [clipX, contentX] = useMemo(
+    () => [
+      tick.interpolate({ inputRange: [0, 1], outputRange: [-side, 0] }),
+      tick.interpolate({ inputRange: [0, 1], outputRange: [side, 0] }),
+    ],
+    [side, tick],
+  );
 
   return (
     <View
@@ -155,37 +151,33 @@ function CheckboxBox({
       )}
     >
       <Animated.View
+        className="bg-primary absolute -inset-px items-center justify-center rounded-[4px]"
         pointerEvents="none"
-        style={{ inset: -1, opacity: fill, position: 'absolute' }}
+        style={{ opacity: fill }}
+        testID="checkbox-fill"
       >
-        <View className="bg-primary flex-1 items-center justify-center rounded-[4px]">
+        <Animated.View
+          style={{
+            height: side,
+            overflow: 'hidden',
+            transform: [{ translateX: clipX }],
+            width: side,
+          }}
+          testID="checkbox-check"
+        >
           <Animated.View
-            style={{
-              height: side,
-              overflow: 'hidden',
-              transform: [{ translateX: clipX }],
-              width: side,
-            }}
+            className="items-center justify-center"
+            style={{ height: side, transform: [{ translateX: contentX }], width: side }}
           >
-            <Animated.View
-              style={{
-                alignItems: 'center',
-                height: side,
-                justifyContent: 'center',
-                transform: [{ translateX: contentX }],
-                width: side,
-              }}
-            >
-              <View
-                className={cn(
-                  'border-primary-foreground -mt-px rotate-45',
-                  checkClasses[size],
-                  indicatorClassName,
-                )}
-              />
-            </Animated.View>
+            <View
+              className={cn(
+                'border-primary-foreground -mt-px rotate-45',
+                checkClasses[size],
+                indicatorClassName,
+              )}
+            />
           </Animated.View>
-        </View>
+        </Animated.View>
       </Animated.View>
       <Pop visible={indeterminate}>
         <View

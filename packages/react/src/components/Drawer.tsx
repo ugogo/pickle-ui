@@ -24,6 +24,9 @@ const drawerSwipeTransitionClassName = cn(
 
 const drawerViewportClassName = 'fixed inset-0 z-50 flex';
 
+/** How far an inset sheet floats from the screen's edges, read through `--inset`. */
+const drawerInsetClassName = '[--inset:--spacing(2)] sm:[--inset:--spacing(4)]';
+
 // Fills the gap past the screen edge when a drag pulls a docked drawer inwards.
 const drawerEdgeFillClassName =
   'after:bg-popover after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-12';
@@ -53,8 +56,10 @@ const drawerPopupVariants = cva(
           'rounded-l-2xl border-l **:data-[slot=drawer-footer]:rounded-bl-[calc(var(--radius-2xl)-1px)]',
         ),
         // Floats inside the viewport, `--inset` away from its edges.
-        inset:
-          'my-(--inset) mr-(--inset) rounded-2xl border [--inset:--spacing(2)] sm:[--inset:--spacing(4)] **:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]',
+        inset: cn(
+          drawerInsetClassName,
+          'my-(--inset) mr-(--inset) rounded-2xl border **:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]',
+        ),
         straight: cn(drawerEdgeFillClassName, 'border-l'),
       },
     },
@@ -248,7 +253,13 @@ const Drawer = Object.assign(DrawerRoot, {
 });
 
 // The parts `BottomSheet` builds on; `entries/drawer.ts` exports only `Drawer`.
-export { Drawer, DrawerBackdrop, DrawerCloseButton, drawerSwipeTransitionClassName };
+export {
+  Drawer,
+  DrawerBackdrop,
+  DrawerCloseButton,
+  drawerInsetClassName,
+  drawerSwipeTransitionClassName,
+};
 export type {
   DrawerCloseProps,
   DrawerContentProps,
