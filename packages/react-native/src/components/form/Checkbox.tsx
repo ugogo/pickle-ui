@@ -162,7 +162,7 @@ function CheckboxBox({
     >
       <Animated.View
         pointerEvents="none"
-        style={{ bottom: -1, left: -1, opacity: fill, position: 'absolute', right: -1, top: -1 }}
+        style={{ inset: -1, opacity: fill, position: 'absolute' }}
       >
         <View className="bg-primary flex-1 items-center justify-center rounded-[4px]">
           <Animated.View
