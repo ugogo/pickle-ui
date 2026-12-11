@@ -114,6 +114,7 @@ from the web:
   [Expo UI](https://docs.expo.dev/versions/latest/sdk/ui/)'s `BottomSheet`
   (a peer dependency, included in Expo Go): the system draws its shape,
   grabber and backdrop, and sizes it, so it has no `variant` or `size`.
+  It spans the screen's width, where the web's keeps 8px off the sides.
   `BottomSheet.Trigger` and `BottomSheet.Close` are `Button`s, so they take its
   `variant` and `size`.
 - **Form fields** take `invalid` and `disabled` props where the web reads the
