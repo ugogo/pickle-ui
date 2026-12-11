@@ -109,6 +109,11 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - Visual variants use `cva` with `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
   - Set the default in the destructured props (`size = 'md'`) so an explicit `null` skips both the classes and the attribute.
   - `data-size` only holds a name from the size scale (`xs`, `sm`, `md`, `lg`, `xl`; default `md`), never a number. A prop that also accepts a number (`Input`'s native `size`) writes the scale size it renders.
+  - Font weight follows what the text does, on web and native:
+    - **400** (the default, no class): text you read: body, descriptions, values, table cells, error messages, tooltips.
+    - **500** (`font-medium`): text you act on or that names something: buttons, tabs, items, chips, badges, labels, group labels, table headers, a compact part's title (`Alert.Title`, `Toast.Title`).
+    - **600** (`font-semibold`): headings, through `Text`'s `h1`–`h4` or a title that is one (`Card.Title`, `Dialog.Title`).
+    - Never set 500 on running text: a font without that weight falls back to 400 or 700 on Android.
   - `classNames` (`SlotClassNames`) is only for a facade that renders several parts from one set of props.
 - **Overlays** (Popover, Dialog, Menu, Tooltip…): `Content` owns the portal, the positioner or backdrop, and the popup, so consumers write `<X.Content>` and nothing else. It accepts the positioner's `side`, `align`, `sideOffset` and `alignOffset` with the library's defaults.
 - **`'use client'`**: add it only to modules that call hooks, create context, or attach event handlers themselves. Base UI parts carry their own directive, so thin wrappers stay server-safe and their compound parts work from React Server Components.

@@ -83,9 +83,6 @@ function brandVariables(primary: Oklch): ThemeVariables {
     '--primary': format(primary),
     '--primary-foreground': format(foreground),
     '--ring': format({ ...primary, c: primary.c * 0.6 }),
-    '--sidebar-primary': format(primary),
-    '--sidebar-primary-foreground': format(foreground),
-    '--sidebar-ring': format({ ...primary, c: primary.c * 0.6 }),
   };
 }
 

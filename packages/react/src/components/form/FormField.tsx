@@ -80,7 +80,7 @@ function FormFieldRoot({
 
   return (
     <Field.Root
-      className={cn('grid gap-2.5', className)}
+      className={cn('grid gap-2', className)}
       data-slot="field"
       {...(group && {
         'aria-labelledby': label ? labelId : undefined,

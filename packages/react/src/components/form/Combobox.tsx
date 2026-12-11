@@ -355,7 +355,7 @@ function ComboboxGroup({ className, ...props }: ComboboxGroupProps) {
 function ComboboxGroupLabel({ className, ...props }: ComboboxGroupLabelProps) {
   return (
     <ComboboxPrimitive.GroupLabel
-      className={cn('text-muted-foreground px-2 py-1.5 text-xs', className)}
+      className={cn('text-muted-foreground px-2 py-1.5 text-xs font-medium', className)}
       data-slot="combobox-group-label"
       {...props}
     />

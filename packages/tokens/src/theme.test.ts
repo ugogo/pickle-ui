@@ -9,7 +9,6 @@ describe('createTheme', () => {
     expect(theme.light['--primary']).toMatch(/^oklch\(/);
     expect(theme.dark['--primary']).toMatch(/^oklch\(/);
     expect(theme.light['--primary']).not.toBe(theme.dark['--primary']);
-    expect(theme.light['--sidebar-primary']).toBe(theme.light['--primary']);
   });
 
   it('picks a readable foreground for light and dark fills', () => {

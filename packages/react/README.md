@@ -261,7 +261,7 @@ cascade does the rest, and `.dark` overrides work the same way:
 ```
 
 Each token is also exposed as a Tailwind color (`bg-primary`,
-`text-muted-foreground`, `border-sidebar-border`, …) so your own markup can
+`text-muted-foreground`, `border-input`, …) so your own markup can
 share Pickle's palette.
 
 `@pickle-ui/react/styles.css` is the sum of two files you can also import on their
@@ -294,7 +294,6 @@ text on it, which also works as colored text on a neutral surface.
 | `--destructive`, `--info`, `--success`, `--warning` | Solid status fills, borders, and rings. Each has a `-foreground` for the text on the fill. |
 | `--destructive-subtle`, `--info-subtle`, …          | Tinted status surfaces. Each has a `-subtle-foreground` for the text on the tint.          |
 | `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                        |
-| `--sidebar-*`                                       | A sidebar surface, text, borders, and accents.                                             |
 | `--chart-1` … `--chart-5`                           | Categorical chart colors.                                                                  |
 | `--radius`                                          | Base radius. `rounded-sm` through `rounded-2xl` derive from it.                            |
 | `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.    |
@@ -312,7 +311,7 @@ and `Card.Description` keeps `text-sm`.
 ### 1b. Generate a theme from a brand color
 
 `createTheme` derives the brand-dependent tokens (`--primary`,
-`--primary-foreground`, `--ring`, and their sidebar counterparts) for both
+`--primary-foreground` and `--ring`) for both
 schemes from one color, picking a readable foreground automatically. Radius
 and fonts pass through. Everything else keeps the defaults from `theme.css`.
 It comes from `@pickle-ui/tokens/theme`, so React Native apps derive the same
