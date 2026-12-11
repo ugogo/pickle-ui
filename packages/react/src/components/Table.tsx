@@ -17,7 +17,7 @@ type TableRowProps = React.ComponentProps<'tr'>;
 function TableBody({ className, ...props }: TableBodyProps) {
   return (
     <tbody
-      className={cn('[&_tr:last-child>*]:border-b-0', className)}
+      className={cn('[&_tr:last-child]:border-0', className)}
       data-slot="table-body"
       {...props}
     />
@@ -44,7 +44,7 @@ function TableFooter({ className, ...props }: TableFooterProps) {
   return (
     <tfoot
       className={cn(
-        'bg-muted/50 font-medium [&>tr:first-child>*]:border-t [&>tr:last-child>*]:border-b-0',
+        'bg-muted/50 font-medium [&>tr]:last:border-b-0 [&>tr:first-child>*]:border-t',
         className,
       )}
       data-slot="table-footer"
@@ -67,9 +67,7 @@ function TableHead({ className, ...props }: TableHeadProps) {
 }
 
 function TableHeader({ className, ...props }: TableHeaderProps) {
-  return (
-    <thead className={cn('[&_tr>*]:border-b', className)} data-slot="table-header" {...props} />
-  );
+  return <thead className={cn('[&_tr]:border-b', className)} data-slot="table-header" {...props} />;
 }
 
 function TableRoot({
@@ -101,7 +99,11 @@ function TableRoot({
 function TableRow({ className, ...props }: TableRowProps) {
   return (
     <tr
-      className={cn('hover:bg-muted/30 transition-none [&>*]:border-b', className)}
+      className={cn(
+        // Separated borders don't draw on rows, so cells draw the row's bottom border.
+        'border-border hover:bg-muted/30 border-b transition-none [:where(&>*)]:[border-bottom:inherit]',
+        className,
+      )}
       data-slot="table-row"
       {...props}
     />

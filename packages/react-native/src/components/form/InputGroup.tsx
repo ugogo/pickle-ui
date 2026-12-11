@@ -21,7 +21,7 @@ type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-star
 
 type TextInputInstance = React.ComponentRef<typeof TextInput>;
 
-// The web's addon paddings minus the 1pt border. Addons holding a button sit
+// The web's addon paddings. Addons holding a button sit
 // closer to the edge, like the web's `has-[>button]` margins.
 const addonClasses = {
   'block-end': 'w-full justify-start px-3 pb-3',

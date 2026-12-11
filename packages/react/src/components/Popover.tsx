@@ -2,6 +2,7 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
+import { Text } from './Text';
 
 type PopoverAnchorProps = React.ComponentProps<'div'>;
 type PopoverContentProps = Pick<
@@ -68,13 +69,15 @@ function PopoverRoot({ ...props }: PopoverProps) {
 
 function PopoverTitle({ children, className, ...props }: PopoverTitleProps) {
   return (
-    <h2
-      className={cn('font-heading text-base font-semibold text-balance', className)}
+    <Text
+      as="h2"
+      className={cn('font-heading text-base', className)}
       data-slot="popover-title"
+      variant="h4"
       {...props}
     >
       {children}
-    </h2>
+    </Text>
   );
 }
 

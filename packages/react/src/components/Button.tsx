@@ -23,11 +23,11 @@ const buttonVariants = cva(
         'icon-xl': "size-10 [&_svg:not([class*='size-'])]:size-4.5",
         'icon-xs':
           "size-6 rounded-md before:rounded-[calc(var(--radius-md)-1px)] in-data-[slot=input-group]:rounded-sm in-data-[slot=input-group]:before:rounded-[calc(var(--radius-sm)-1px)] not-in-data-[slot=input-group]:[&_svg:not([class*='size-'])]:size-3.5",
-        lg: 'h-9 px-3.5 data-icon-start:ps-3 data-icon-end:pe-3',
-        md: 'h-8 px-3 data-icon-start:ps-2.5 data-icon-end:pe-2.5',
-        sm: 'h-7 gap-1.5 px-2.5 data-icon-start:ps-2 data-icon-end:pe-2',
-        xl: "h-10 px-4 data-icon-start:ps-3.5 data-icon-end:pe-3.5 text-base [&_svg:not([class*='size-'])]:size-4.5",
-        xs: "h-6 gap-1 rounded-md px-2 data-icon-start:ps-1.5 data-icon-end:pe-1.5 text-xs before:rounded-[calc(var(--radius-md)-1px)] in-data-[slot=input-group]:rounded-sm in-data-[slot=input-group]:before:rounded-[calc(var(--radius-sm)-1px)] [&_svg:not([class*='size-'])]:size-3.5",
+        lg: 'h-9 px-3.5',
+        md: 'h-8 px-3',
+        sm: 'h-7 gap-1.5 px-2.5',
+        xl: "h-10 px-4 text-base [&_svg:not([class*='size-'])]:size-4.5",
+        xs: "h-6 gap-1 rounded-md px-2 text-xs before:rounded-[calc(var(--radius-md)-1px)] in-data-[slot=input-group]:rounded-sm in-data-[slot=input-group]:before:rounded-[calc(var(--radius-sm)-1px)] [&_svg:not([class*='size-'])]:size-3.5",
       },
       variant: {
         default:
@@ -95,7 +95,13 @@ function Button({
         ) : null}
       </>
     ),
-    className: cn(buttonVariants({ className, size, variant })),
+    // Before `className`, so a consumer's padding replaces the trim.
+    className: cn(
+      buttonVariants({ size, variant }),
+      iconSides.start && size && iconStartPadding[size],
+      iconSides.end && size && iconEndPadding[size],
+      className,
+    ),
     'data-icon-end': iconSides.end ? '' : undefined,
     'data-icon-start': iconSides.start ? '' : undefined,
     'data-loading': loading ? '' : undefined,
@@ -114,16 +120,36 @@ function Button({
   });
 }
 
-/** Which ends hold an icon next to a text label, to trim that side's padding by 2px. */
+// 2px less than the size's padding, on the side holding an icon.
+const iconStartPadding: Partial<Record<string, string>> = {
+  lg: 'ps-3',
+  md: 'ps-2.5',
+  sm: 'ps-2',
+  xl: 'ps-3.5',
+  xs: 'ps-1.5',
+};
+const iconEndPadding: Partial<Record<string, string>> = {
+  lg: 'pe-3',
+  md: 'pe-2.5',
+  sm: 'pe-2',
+  xl: 'pe-3.5',
+  xs: 'pe-1.5',
+};
+
+/**
+ * Which ends hold an icon next to a label. An icon is an element without
+ * children (`<IconPlus />`); text, or an element wrapping it (`<span>Add</span>`),
+ * is a label.
+ */
 function getIconSides(children: React.ReactNode) {
   const items = React.Children.toArray(children);
-  const isText = (item: React.ReactNode) => typeof item === 'string' || typeof item === 'number';
-  const first = items[0];
-  const last = items[items.length - 1];
+  const isIcon = (item: React.ReactNode) =>
+    React.isValidElement<{ children?: React.ReactNode }>(item) && item.props.children == null;
+  const hasLabel = (rest: React.ReactNode[]) => rest.some((item) => !isIcon(item));
 
   return {
-    end: React.isValidElement(last) && items.slice(0, -1).some(isText),
-    start: React.isValidElement(first) && items.slice(1).some(isText),
+    end: isIcon(items[items.length - 1]) && hasLabel(items.slice(0, -1)),
+    start: isIcon(items[0]) && hasLabel(items.slice(1)),
   };
 }
 

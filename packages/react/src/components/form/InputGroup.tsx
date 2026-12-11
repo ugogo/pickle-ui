@@ -20,9 +20,9 @@ const inputGroupAddonVariants = cva(
         'block-start':
           'order-first w-full justify-start px-3 pt-3 [.border-b]:pb-3 [[data-size=sm]+&]:px-2.5',
         'inline-end':
-          'order-last pe-3 has-[>:last-child[data-slot=badge]]:-me-1.5 has-[>button]:-me-2 has-[>kbd:last-child]:me-[-0.35rem] [[data-size=sm]+&]:pe-2.5',
+          'order-last pe-3 has-[>:last-child[data-slot=badge]]:-me-1.5 has-[>button]:-me-2 has-[>kbd:last-child]:-me-1.5 [[data-size=sm]+&]:pe-2.5',
         'inline-start':
-          'order-first ps-3 has-[>:last-child[data-slot=badge]]:-ms-1.5 has-[>button]:-ms-2 has-[>kbd:last-child]:ms-[-0.35rem] [[data-size=sm]+&]:ps-2.5',
+          'order-first ps-3 has-[>:last-child[data-slot=badge]]:-ms-1.5 has-[>button]:-ms-2 has-[>kbd:last-child]:-ms-1.5 [[data-size=sm]+&]:ps-2.5',
       },
     },
   },
