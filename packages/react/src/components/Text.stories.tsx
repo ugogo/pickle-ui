@@ -100,8 +100,8 @@ export const All: StoryDefinition = {
           style={
             {
               '--text-body': '1rem',
-              '--text-h1': '2.25rem',
-              '--text-small': '0.875rem',
+              '--text-h1': '2.5rem',
+              '--text-small': '0.9375rem',
             } as React.CSSProperties
           }
         >
