@@ -8,7 +8,17 @@ let reduceMotion: boolean | undefined;
  * transitions, and starts there, so a value already set on mount doesn't animate. It jumps when
  * the system asks for less motion, as the web's `motion-reduce:transition-none` does.
  */
-export function useAnimatedTo(toValue: number, duration: number, delay = 0) {
+export function useAnimatedTo({
+  delay = 0,
+  duration,
+  toValue,
+}: {
+  /** Milliseconds to wait before easing. */
+  delay?: number;
+  /** Milliseconds the easing takes. */
+  duration: number;
+  toValue: number;
+}) {
   // `useAnimatedValue` would do, but react-native-web doesn't export it.
   const [value] = useState(() => new Animated.Value(toValue));
   const target = useRef(toValue);

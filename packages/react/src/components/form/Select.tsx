@@ -5,7 +5,7 @@ import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { popupGroupLabelClassName } from '../_internal/popup-styles';
+import { popupGroupLabelClassName, popupSeparatorClassName } from '../_internal/popup-styles';
 
 type SelectContentProps = Pick<
   React.ComponentProps<typeof SelectPrimitive.Positioner>,
@@ -197,7 +197,7 @@ function SelectScrollUpButton({
 function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   return (
     <SelectPrimitive.Separator
-      className={cn('bg-border/50 pointer-events-none -mx-1 my-1 h-px', className)}
+      className={cn(popupSeparatorClassName, className)}
       data-slot="select-separator"
       {...props}
     />
