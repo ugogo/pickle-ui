@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Platform, Pressable, Text, View } from 'react-native';
+import { Animated, Pressable, Text, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { PopIn } from '../_internal/PopIn';
+import { animateTo } from '../_internal/motion';
+import { Pop } from '../_internal/Pop';
 import { useControllableState } from '../_internal/useControllableState';
 
 // Same box sizes as `Checkbox` in @pickle-ui/react. `hitSlop` stretches the
@@ -23,10 +24,6 @@ const checkClasses = {
 const minusClasses = { md: 'h-[1.5px] w-2', sm: 'h-[1.25px] w-1.5' } as const;
 // The square the check is drawn in, wiped from left to right.
 const tickSize = { md: 12, sm: 10 } as const;
-
-// react-native-web has no native driver and warns when asked for it.
-const useNativeDriver = Platform.OS !== 'web';
-const easing = Easing.out(Easing.cubic);
 
 export type CheckboxProps = Omit<
   React.ComponentProps<typeof Pressable>,
@@ -132,11 +129,8 @@ function CheckboxBox({
 
   useEffect(() => {
     const animation = filled
-      ? Animated.parallel([
-          Animated.timing(fill, { duration: 100, easing, toValue: 1, useNativeDriver }),
-          Animated.timing(tick, { delay: 50, duration: 150, easing, toValue: 1, useNativeDriver }),
-        ])
-      : Animated.timing(fill, { duration: 100, easing, toValue: 0, useNativeDriver });
+      ? Animated.parallel([animateTo(fill, 1, 100), animateTo(tick, 1, 150, 50)])
+      : animateTo(fill, 0, 100);
     animation.start(({ finished }) => {
       if (finished && !filled) tick.setValue(0);
     });
@@ -193,13 +187,11 @@ function CheckboxBox({
           </Animated.View>
         </View>
       </Animated.View>
-      {indeterminate ? (
-        <PopIn>
-          <View
-            className={cn('bg-foreground rounded-full', minusClasses[size], indicatorClassName)}
-          />
-        </PopIn>
-      ) : null}
+      <Pop visible={indeterminate}>
+        <View
+          className={cn('bg-foreground rounded-full', minusClasses[size], indicatorClassName)}
+        />
+      </Pop>
     </View>
   );
 }

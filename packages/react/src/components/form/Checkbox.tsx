@@ -39,7 +39,7 @@ function CheckboxControl({
     >
       <CheckboxPrimitive.Indicator
         className={cn(
-          'text-primary-foreground data-indeterminate:text-foreground not-data-indeterminate:bg-primary absolute -inset-px flex items-center justify-center group/checkbox-indicator rounded-[.25rem] transition-opacity duration-100 ease-out data-unchecked:not-data-ending-style:hidden motion-reduce:transition-none data-ending-style:opacity-0 data-starting-style:opacity-0',
+          'text-primary-foreground data-indeterminate:text-foreground not-data-indeterminate:bg-primary absolute -inset-px flex items-center justify-center group/checkbox-indicator rounded-[.25rem] transition-[opacity,background-color] duration-100 ease-out data-unchecked:not-data-ending-style:hidden motion-reduce:transition-none data-ending-style:opacity-0 data-starting-style:opacity-0',
           classNames?.indicator,
         )}
         data-slot="checkbox-indicator"
