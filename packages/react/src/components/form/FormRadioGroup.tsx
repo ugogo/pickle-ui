@@ -1,37 +1,34 @@
 'use client';
 
-import { useController } from 'react-hook-form';
-
 import {
-  useFormControlProps,
-  useFormMethods,
-  useRequiredFieldName,
+  useFieldControl,
+  useFieldValue,
+  usePlainFieldLabel,
   type WithoutAriaInvalid,
 } from './Form.context';
 import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 
 type FormRadioGroupProps = WithoutAriaInvalid<RadioGroupProps>;
 
-function FormRadioGroupRoot({ name: nameProp, ...props }: FormRadioGroupProps) {
-  const { id: idProp, ...radioGroupProps } = props;
-  const { control } = useFormMethods();
-  const name = useRequiredFieldName(nameProp, 'Form.RadioGroup');
-  const { field } = useController({
-    control,
-    defaultValue: radioGroupProps.defaultValue,
+function FormRadioGroupRoot({ id, name, ...props }: FormRadioGroupProps) {
+  const field = useFieldValue({
+    componentName: 'Form.RadioGroup',
+    defaultValue: props.defaultValue,
     name,
   });
-  const controlProps = useFormControlProps({ id: idProp });
+
+  const controlProps = useFieldControl({ id, name: field.name });
+  usePlainFieldLabel();
 
   return (
     <RadioGroup
-      {...radioGroupProps}
+      {...props}
       {...controlProps}
       inputRef={field.ref}
       name={field.name}
       onValueChange={(value, eventDetails) => {
         field.onChange(value);
-        radioGroupProps.onValueChange?.(value, eventDetails);
+        props.onValueChange?.(value, eventDetails);
       }}
       value={field.value}
     />
@@ -42,5 +39,5 @@ const FormRadioGroup = Object.assign(FormRadioGroupRoot, {
   Item: RadioGroup.Item,
 });
 
-export { FormRadioGroup, FormRadioGroupRoot };
+export { FormRadioGroup };
 export type { FormRadioGroupProps };
