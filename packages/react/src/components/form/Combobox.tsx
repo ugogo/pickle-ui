@@ -14,6 +14,12 @@ import {
   popupSeparatorClassName,
   popupSurfaceClassName,
 } from '../_internal/popup-styles';
+import {
+  type ComboboxCreateItem,
+  isCreateGroup,
+  isCreateItem,
+  useComboboxCreate,
+} from './ComboboxCreate';
 import { Input } from './Input';
 
 type ComboboxChipProps = React.ComponentProps<typeof ComboboxPrimitive.Chip> & {
@@ -29,16 +35,6 @@ type ComboboxContentProps = Pick<
   'align' | 'anchor' | 'side' | 'sideOffset'
 > &
   React.ComponentProps<typeof ComboboxPrimitive.Popup>;
-type ComboboxCreateGroup = {
-  [CREATE_ITEM]: true;
-  items: [ComboboxCreateItem];
-  value: string;
-};
-type ComboboxCreateItem = {
-  [CREATE_ITEM]: true;
-  label: string;
-  value: string;
-};
 type ComboboxEmptyProps = React.ComponentProps<typeof ComboboxPrimitive.Empty>;
 type ComboboxGroupLabelProps = React.ComponentProps<typeof ComboboxPrimitive.GroupLabel>;
 type ComboboxGroupProps = React.ComponentProps<typeof ComboboxPrimitive.Group>;
@@ -78,10 +74,6 @@ type ComboboxSeparatorProps = React.ComponentProps<typeof ComboboxPrimitive.Sepa
 type ComboboxStatusProps = React.ComponentProps<typeof ComboboxPrimitive.Status>;
 type ComboboxTriggerProps = React.ComponentProps<typeof ComboboxPrimitive.Trigger>;
 type ComboboxValueProps = React.ComponentProps<typeof ComboboxPrimitive.Value>;
-
-const CREATE_ITEM = Symbol('pickle-ui.combobox.create');
-// Stable fallback so an unset multiple value keeps the same identity.
-const EMPTY_VALUE: never[] = [];
 
 const ComboboxCreateLabelContext =
   React.createContext<(inputValue: string) => React.ReactNode>(defaultCreateLabel);
@@ -211,122 +203,16 @@ function ComboboxContent({
 
 function ComboboxCreatableRoot<Value, Multiple extends boolean | undefined = false>({
   createLabel = defaultCreateLabel,
-  defaultValue,
-  filter,
-  inputValue: inputValueProp,
-  isItemEqualToValue,
-  items,
-  itemToStringLabel,
-  itemToStringValue,
   onCreate,
-  onInputValueChange,
-  onValueChange,
-  value: valueProp,
   ...props
 }: ComboboxProps<Value, Multiple> & {
   onCreate: (inputValue: string) => undefined | Value;
 }) {
-  type RootProps = ComboboxPrimitive.Root.Props<Value, Multiple>;
-
-  const [uncontrolledInputValue, setUncontrolledInputValue] = React.useState(
-    String(props.defaultInputValue ?? ''),
-  );
-  const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue);
-  const query = String(inputValueProp ?? uncontrolledInputValue).trim();
-  const value =
-    valueProp !== undefined
-      ? valueProp
-      : (uncontrolledValue ?? (props.multiple ? EMPTY_VALUE : null));
-
-  const itemsWithCreate = React.useMemo(() => {
-    // shortcut: a createItems() collection is opaque, so it gets no create
-    // item; support it if consumers pass one to a creatable Combobox.
-    if (!Array.isArray(items) || !query || hasItemLabel(items, query, itemToStringLabel)) {
-      return items;
-    }
-
-    const createItem: ComboboxCreateItem = {
-      [CREATE_ITEM]: true,
-      label: query,
-      value: `${CREATE_ITEM.description}:${query}`,
-    };
-
-    if (isGroupedItems(items)) {
-      const createGroup: ComboboxCreateGroup = {
-        [CREATE_ITEM]: true,
-        items: [createItem],
-        value: CREATE_ITEM.description ?? '',
-      };
-
-      return [...items, createGroup];
-    }
-
-    return [...items, createItem];
-  }, [items, itemToStringLabel, query]);
-
-  const resolveCreated = (item: unknown): unknown[] => {
-    if (!isCreateItem(item)) {
-      return [item];
-    }
-
-    const created = onCreate(item.label);
-
-    return created === undefined ? [] : [created];
-  };
-
-  const handleValueChange: RootProps['onValueChange'] = (nextValue, eventDetails) => {
-    let resolvedValue: unknown = nextValue;
-
-    if (Array.isArray(nextValue)) {
-      resolvedValue = nextValue.flatMap(resolveCreated);
-    } else if (isCreateItem(nextValue)) {
-      const [created] = resolveCreated(nextValue);
-
-      if (created === undefined) {
-        return;
-      }
-
-      resolvedValue = created;
-    }
-
-    const typedValue = resolvedValue as Parameters<NonNullable<RootProps['onValueChange']>>[0];
-
-    setUncontrolledValue(typedValue);
-    onValueChange?.(typedValue, eventDetails);
-  };
+  const createProps = useComboboxCreate({ ...props, onCreate });
 
   return (
     <ComboboxCreateLabelContext.Provider value={createLabel}>
-      <ComboboxPrimitive.Root
-        {...props}
-        filter={
-          filter &&
-          ((item, filterQuery, toLabel) => isCreateItem(item) || filter(item, filterQuery, toLabel))
-        }
-        inputValue={inputValueProp}
-        isItemEqualToValue={
-          isItemEqualToValue &&
-          ((item, selected) =>
-            isCreateItem(item) || isCreateItem(selected)
-              ? Object.is(item, selected)
-              : isItemEqualToValue(item, selected))
-        }
-        items={itemsWithCreate}
-        itemToStringLabel={
-          itemToStringLabel &&
-          ((item) => (isCreateItem(item) ? item.label : itemToStringLabel(item)))
-        }
-        itemToStringValue={
-          itemToStringValue &&
-          ((item) => (isCreateItem(item) ? item.value : itemToStringValue(item)))
-        }
-        onInputValueChange={(nextInputValue, eventDetails) => {
-          setUncontrolledInputValue(nextInputValue);
-          onInputValueChange?.(nextInputValue, eventDetails);
-        }}
-        onValueChange={handleValueChange}
-        value={value as RootProps['value']}
-      />
+      <ComboboxPrimitive.Root {...props} {...createProps} />
     </ComboboxCreateLabelContext.Provider>
   );
 }
@@ -526,61 +412,6 @@ function ComboboxValue(props: ComboboxValueProps) {
 
 function defaultCreateLabel(inputValue: string) {
   return `Create "${inputValue}"`;
-}
-
-// Mirrors Base UI's label resolution so the create option only appears when
-// the typed text matches no existing item.
-function getItemLabel(item: unknown, itemToStringLabel?: (item: never) => string): string {
-  if (itemToStringLabel && item != null) {
-    return itemToStringLabel(item as never) ?? '';
-  }
-
-  if (item && typeof item === 'object') {
-    if ('label' in item && item.label != null) {
-      // eslint-disable-next-line typescript/no-base-to-string -- an item's label is a string or a number
-      return String(item.label);
-    }
-
-    if ('value' in item) {
-      return String(item.value);
-    }
-  }
-
-  // eslint-disable-next-line typescript/no-base-to-string -- a primitive item, or an object without label or value
-  return item == null ? '' : String(item);
-}
-
-function hasItemLabel(
-  items: readonly unknown[],
-  query: string,
-  itemToStringLabel?: (item: never) => string,
-) {
-  const normalizedQuery = query.toLocaleLowerCase();
-  const flatItems = isGroupedItems(items) ? items.flatMap((group) => group.items) : items;
-
-  return flatItems.some(
-    (item) => getItemLabel(item, itemToStringLabel).trim().toLocaleLowerCase() === normalizedQuery,
-  );
-}
-
-function isCreateGroup(item: unknown): item is ComboboxCreateGroup {
-  return isCreateMarked(item) && 'items' in item;
-}
-
-function isCreateItem(item: unknown): item is ComboboxCreateItem {
-  return isCreateMarked(item) && !('items' in item);
-}
-
-function isCreateMarked(item: unknown): item is object {
-  return typeof item === 'object' && item !== null && CREATE_ITEM in item;
-}
-
-function isGroupedItems(
-  items: readonly unknown[],
-): items is readonly { items: readonly unknown[] }[] {
-  const [first] = items;
-
-  return typeof first === 'object' && first !== null && 'items' in first;
 }
 
 const Combobox = Object.assign(ComboboxRoot, {
