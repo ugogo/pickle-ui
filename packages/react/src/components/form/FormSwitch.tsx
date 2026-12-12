@@ -1,26 +1,18 @@
 'use client';
 
-import { useController } from 'react-hook-form';
-
-import {
-  useFormControlProps,
-  useFormMethods,
-  useRequiredFieldName,
-  type WithoutAriaInvalid,
-} from './Form.context';
+import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
 import { Switch, type SwitchProps } from './Switch';
 
 type FormSwitchProps = WithoutAriaInvalid<SwitchProps>;
 
-function FormSwitchRoot({ id: idProp, name: nameProp, ...props }: FormSwitchProps) {
-  const { control } = useFormMethods();
-  const name = useRequiredFieldName(nameProp, 'Form.Switch');
-  const { field } = useController({
-    control,
+function FormSwitchRoot({ id, name, ...props }: FormSwitchProps) {
+  const field = useFieldValue({
+    componentName: 'Form.Switch',
     defaultValue: props.defaultChecked ?? false,
     name,
   });
-  const controlProps = useFormControlProps({ id: idProp });
+
+  const controlProps = useFieldControl({ id, name: field.name });
 
   return (
     <Switch
@@ -41,5 +33,5 @@ const FormSwitch = Object.assign(FormSwitchRoot, {
   Label: Switch.Label,
 });
 
-export { FormSwitch, FormSwitchRoot };
+export { FormSwitch };
 export type { FormSwitchProps };

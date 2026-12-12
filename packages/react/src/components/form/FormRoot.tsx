@@ -10,20 +10,21 @@ import {
 
 import { cn } from '../../lib/utils';
 
-type FormProps<FormValues extends FieldValues = FieldValues> = Omit<
+/** `Output` is what the form's resolver returns, when it differs from the typed values. */
+type FormProps<FormValues extends FieldValues = FieldValues, Output = FormValues> = Omit<
   React.ComponentProps<'form'>,
   'onSubmit'
 > & {
-  form: UseFormReturn<FormValues>;
-  onSubmit?: SubmitHandler<FormValues>;
+  form: UseFormReturn<FormValues, unknown, Output>;
+  onSubmit?: SubmitHandler<Output>;
 };
 
-function FormRoot<FormValues extends FieldValues = FieldValues>({
+function FormRoot<FormValues extends FieldValues = FieldValues, Output = FormValues>({
   className,
   form,
   onSubmit,
   ...props
-}: FormProps<FormValues>) {
+}: FormProps<FormValues, Output>) {
   const content = (
     <form
       className={cn('space-y-6', className)}

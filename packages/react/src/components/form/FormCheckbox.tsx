@@ -1,26 +1,18 @@
 'use client';
 
-import { useController } from 'react-hook-form';
-
 import { Checkbox, type CheckboxProps } from './Checkbox';
-import {
-  useFormControlProps,
-  useFormMethods,
-  useRequiredFieldName,
-  type WithoutAriaInvalid,
-} from './Form.context';
+import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
 
 type FormCheckboxProps = WithoutAriaInvalid<CheckboxProps>;
 
-function FormCheckboxRoot({ id: idProp, name: nameProp, ...props }: FormCheckboxProps) {
-  const { control } = useFormMethods();
-  const name = useRequiredFieldName(nameProp, 'Form.Checkbox');
-  const { field } = useController({
-    control,
+function FormCheckboxRoot({ id, name, ...props }: FormCheckboxProps) {
+  const field = useFieldValue({
+    componentName: 'Form.Checkbox',
     defaultValue: props.defaultChecked ?? false,
     name,
   });
-  const controlProps = useFormControlProps({ id: idProp });
+
+  const controlProps = useFieldControl({ id, name: field.name });
 
   return (
     <Checkbox
@@ -41,5 +33,5 @@ const FormCheckbox = Object.assign(FormCheckboxRoot, {
   Label: Checkbox.Label,
 });
 
-export { FormCheckbox, FormCheckboxRoot };
+export { FormCheckbox };
 export type { FormCheckboxProps };

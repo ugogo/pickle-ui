@@ -1,26 +1,25 @@
 'use client';
 
 import * as React from 'react';
-import { useController } from 'react-hook-form';
 
 import {
-  useFormControlProps,
-  useFormMethods,
-  useRequiredFieldName,
+  useFieldControl,
+  useFieldValue,
+  usePlainFieldLabel,
   type WithoutAriaInvalid,
 } from './Form.context';
 import { Select, type SelectProps } from './Select';
 
 type FormSelectProps = WithoutAriaInvalid<SelectProps>;
 
-function FormSelectRoot({ name: nameProp, ...props }: FormSelectProps) {
-  const { control } = useFormMethods();
-  const name = useRequiredFieldName(nameProp, 'Form.Select');
-  const { field } = useController({
-    control,
+function FormSelectRoot({ name, ...props }: FormSelectProps) {
+  const field = useFieldValue({
+    componentName: 'Form.Select',
     defaultValue: props.defaultValue,
     name,
   });
+
+  usePlainFieldLabel();
 
   return (
     <Select
@@ -37,10 +36,10 @@ function FormSelectRoot({ name: nameProp, ...props }: FormSelectProps) {
 }
 
 function FormSelectTrigger({
-  id: idProp,
+  id,
   ...props
 }: WithoutAriaInvalid<React.ComponentProps<typeof Select.Trigger>>) {
-  const controlProps = useFormControlProps({ id: idProp });
+  const controlProps = useFieldControl({ id });
 
   return <Select.Trigger {...props} {...controlProps} />;
 }
@@ -56,5 +55,5 @@ const FormSelect = Object.assign(FormSelectRoot, {
   Value: Select.Value,
 });
 
-export { FormSelect, FormSelectRoot, FormSelectTrigger };
+export { FormSelect };
 export type { FormSelectProps };
