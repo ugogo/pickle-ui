@@ -4,6 +4,7 @@ import { Input as InputPrimitive } from '@base-ui/react/input';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { fieldFrameClassName } from '../_internal/field-styles';
 
 // Matches the `Button` height for the same size, so they line up side by side.
 const inputControlHeights = {
@@ -36,23 +37,9 @@ function getControlClassName({
       !unstyled &&
         cn(
           inputControlHeights[size],
-          'border-input bg-background text-foreground ring-ring/24 relative inline-flex',
-          'w-full rounded-lg border text-sm shadow-xs/5 transition-shadow',
-          'has-focus-visible:has-aria-invalid:border-destructive/64',
-          'has-focus-visible:has-aria-invalid:ring-destructive/16',
-          'has-focus-visible:border-ring has-focus-visible:ring-[3px]',
-          'has-aria-invalid:border-destructive/36',
-          'has-autofill:bg-foreground/4',
-          'dark:bg-input/32 dark:has-autofill:bg-foreground/8',
-          'dark:has-aria-invalid:ring-destructive/24',
-          'dark:not-has-disabled:not-has-focus-visible:not-has-aria-invalid:before:shadow-[0_-1px_--theme(--color-white/6%)]',
-          'not-dark:bg-clip-padding',
-          'before:pointer-events-none before:absolute before:inset-0',
-          'before:rounded-[calc(var(--radius-lg)-1px)]',
-          'not-has-disabled:not-has-focus-visible:not-has-aria-invalid:before:shadow-[0_1px_--theme(--color-black/4%)]',
-          'not-has-disabled:not-has-focus-visible:not-has-aria-invalid:hover:border-ring/50',
-          'has-disabled:opacity-64',
-          'has-[:disabled,:focus-visible,[aria-invalid]]:shadow-none',
+          fieldFrameClassName,
+          'inline-flex w-full',
+          'has-autofill:bg-foreground/4 dark:has-autofill:bg-foreground/8',
         ),
       className,
     ) || undefined

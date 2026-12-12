@@ -5,6 +5,7 @@ import { IconCheck, IconPlus, IconSelector, IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { fieldFrameClassName } from '../_internal/field-styles';
 import { popupGroupLabelClassName, popupSeparatorClassName } from '../_internal/popup-styles';
 import { Input } from './Input';
 
@@ -124,18 +125,8 @@ function ComboboxChips({ className, ...props }: ComboboxChipsProps) {
   return (
     <ComboboxPrimitive.Chips
       className={cn(
-        'border-input bg-background text-foreground ring-ring/24 relative flex min-h-8',
-        'w-full flex-wrap items-center gap-1 rounded-lg border p-1 text-sm shadow-xs/5',
-        'transition-shadow',
-        'has-focus-visible:border-ring',
-        'has-focus-visible:has-aria-invalid:border-destructive/64',
-        'has-focus-visible:has-aria-invalid:ring-destructive/16',
-        'has-focus-visible:ring-[3px]',
-        'has-aria-invalid:border-destructive/36',
-        'dark:bg-input/32 dark:has-aria-invalid:ring-destructive/24',
-        'not-dark:bg-clip-padding',
-        'has-disabled:opacity-64',
-        'not-has-disabled:not-has-focus-visible:not-has-aria-invalid:hover:border-ring/50',
+        fieldFrameClassName,
+        'flex min-h-8 w-full flex-wrap items-center gap-1 p-1',
         className,
       )}
       data-slot="combobox-chips"

@@ -4,6 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
+import { fieldGroupFrameClassName } from '../_internal/field-styles';
 import { Button, type ButtonProps } from '../Button';
 import { Input, type InputProps } from './Input';
 
@@ -120,22 +121,8 @@ function InputGroupRoot({ className, ...props }: InputGroupProps) {
         // Divide adjacent inputs, like Group.Separator does between Inputs.
         '[&>[data-slot=input-control]~[data-slot=input-control]>[data-slot=input]]:border-input',
         '[&>[data-slot=input-control]~[data-slot=input-control]>[data-slot=input]]:border-s',
-        'border-input bg-background text-foreground ring-ring/24 relative inline-flex h-8',
-        'w-full min-w-0 items-center rounded-lg border text-sm shadow-xs/5',
-        'transition-shadow',
-        'has-[input:focus-visible]:has-[input[aria-invalid]]:border-destructive/64',
-        'has-[input:focus-visible]:has-[input[aria-invalid]]:ring-destructive/16',
-        'has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px]',
-        'has-[input[aria-invalid]]:border-destructive/36',
-        'dark:bg-input/32 dark:has-[input[aria-invalid]]:ring-destructive/24',
-        'dark:not-has-[input:disabled]:not-has-[input:focus-visible]:not-has-[input[aria-invalid]]:before:shadow-[0_-1px_--theme(--color-white/6%)]',
-        'not-dark:bg-clip-padding',
-        'before:pointer-events-none before:absolute before:inset-0',
-        'before:rounded-[calc(var(--radius-lg)-1px)]',
-        'not-has-[input:disabled]:not-has-[input:focus-visible]:not-has-[input[aria-invalid]]:before:shadow-[0_1px_--theme(--color-black/4%)]',
-        'not-has-[input:disabled]:not-has-[input:focus-visible]:not-has-[input[aria-invalid]]:hover:border-ring/50',
-        'has-[input:disabled]:opacity-64',
-        'has-[input:disabled,input:focus-visible,input[aria-invalid]]:shadow-none',
+        fieldGroupFrameClassName,
+        'inline-flex h-8 w-full min-w-0 items-center',
         'has-data-[align=inline-end]:**:[[data-size=sm]_input]:pe-1.5',
         'has-data-[align=inline-end]:**:[input]:pe-2',
         'has-data-[align=inline-start]:**:[[data-size=sm]_input]:ps-1.5',

@@ -5,6 +5,7 @@ import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { fieldControlFrameClassName } from '../_internal/field-styles';
 import { popupGroupLabelClassName, popupSeparatorClassName } from '../_internal/popup-styles';
 
 type SelectContentProps = Pick<
@@ -230,14 +231,11 @@ function SelectTrigger({ children, className, classNames, ...props }: SelectTrig
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        'border-input bg-background focus-ring flex h-8 w-fit items-center',
-        'justify-between gap-1.5 rounded-lg border px-2.5 text-sm whitespace-nowrap',
-        'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
+        fieldControlFrameClassName,
+        'flex h-8 w-fit items-center justify-between gap-1.5 px-2.5 whitespace-nowrap',
         'data-placeholder:text-muted-foreground',
-        'hover:enabled:border-ring/50',
         'data-popup-open:border-ring/50',
-        'disabled:cursor-not-allowed disabled:opacity-50',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+        'data-disabled:cursor-not-allowed',
         '*:data-[slot=select-value]:overflow-hidden *:data-[slot=select-value]:flex',
         '*:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5',
         '[&_svg]:pointer-events-none [&_svg]:shrink-0',
