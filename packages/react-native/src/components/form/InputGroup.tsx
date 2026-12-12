@@ -4,22 +4,20 @@ import {
   isValidElement,
   type ReactNode,
   use,
-  useImperativeHandle,
+  useId,
   useLayoutEffect,
   useMemo,
-  useRef,
   useState,
 } from 'react';
-import { Pressable, Text, type TextInput, View } from 'react-native';
+import { Pressable, Text, type TextInputInstance, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
+import { composeRefs } from '../../lib/compose-refs';
 import { InputFrame } from '../_internal/InputFrame';
 import { Button, type ButtonProps } from '../Button';
 import { Input, type InputProps } from './Input';
 
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
-
-type TextInputInstance = React.ComponentRef<typeof TextInput>;
 
 // The web's addon paddings. Addons holding a button sit
 // closer to the edge, like the web's `has-[>button]` margins.
@@ -37,10 +35,13 @@ const buttonAddonClasses = {
 } as const;
 
 type InputGroupContextValue = {
-  focusInput: () => void;
   hasInlineEnd: boolean;
   hasInlineStart: boolean;
-  setInput: (input: null | TextInputInstance) => void;
+  /**
+   * The group's inputs, in order: its addons focus the first one. An input that
+   * detaches leaves `null`, so a re-render keeps its place.
+   */
+  inputs: Map<string, null | TextInputInstance>;
   setInputStates: React.Dispatch<React.SetStateAction<InputState[]>>;
 };
 
@@ -62,7 +63,7 @@ export type InputGroupProps = React.ComponentProps<typeof View>;
 
 export type InputGroupTextProps = React.ComponentProps<typeof Text>;
 
-/** Pressing an addon focuses the field, like clicking it on the web. */
+/** Pressing an addon focuses the first input, like clicking it on the web. */
 function InputGroupAddon({
   align = 'inline-start',
   children,
@@ -75,7 +76,7 @@ function InputGroupAddon({
     <Pressable
       accessible={false}
       className={cn('flex-row items-center justify-center gap-2', addonClasses[align], className)}
-      onPress={group.focusInput}
+      onPress={() => [...group.inputs.values()].find(Boolean)?.focus()}
       {...props}
     >
       {Children.map(children, (child) =>
@@ -105,9 +106,8 @@ function InputGroupButton({
 
 function InputGroupInput({ className, disabled, invalid, ref, ...props }: InputGroupInputProps) {
   const group = useInputGroup('Input');
-  const { setInputStates } = group;
-  const inputRef = useRef<null | TextInputInstance>(null);
-  useImperativeHandle(ref, () => inputRef.current as TextInputInstance);
+  const { inputs, setInputStates } = group;
+  const id = useId();
 
   // The web's group reads its inputs in CSS, with `has-[input[aria-invalid]]`.
   // Uniwind has no `has-*` on native, so each input tells the group its state,
@@ -123,11 +123,9 @@ function InputGroupInput({ className, disabled, invalid, ref, ...props }: InputG
       className={cn(group.hasInlineStart && 'ps-2', group.hasInlineEnd && 'pe-2', className)}
       disabled={disabled}
       invalid={invalid}
-      ref={(node: null | TextInputInstance) => {
-        inputRef.current = node;
-        // The group focuses the input when an addon is pressed.
-        group.setInput(node);
-      }}
+      ref={composeRefs(ref, (input) => {
+        inputs.set(id, input);
+      })}
       unstyled
       {...props}
     />
@@ -137,21 +135,18 @@ function InputGroupInput({ className, disabled, invalid, ref, ...props }: InputG
 /** Places addons around the input and frames the group like an `Input`. */
 function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
   const [inputStates, setInputStates] = useState<InputState[]>([]);
-  const inputRef = useRef<null | TextInputInstance>(null);
+  const [inputs] = useState<InputGroupContextValue['inputs']>(() => new Map());
   const parts = sortChildren(children);
   const hasInlineEnd = parts['inline-end'].length > 0;
   const hasInlineStart = parts['inline-start'].length > 0;
   const context = useMemo(
     () => ({
-      focusInput: () => inputRef.current?.focus(),
       hasInlineEnd,
       hasInlineStart,
-      setInput: (input: null | TextInputInstance) => {
-        inputRef.current = input;
-      },
+      inputs,
       setInputStates,
     }),
-    [hasInlineEnd, hasInlineStart],
+    [hasInlineEnd, hasInlineStart, inputs],
   );
   const hasBlock = parts['block-start'].length > 0 || parts['block-end'].length > 0;
   const row = [...parts['inline-start'], ...parts.field, ...parts['inline-end']];
