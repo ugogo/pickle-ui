@@ -57,6 +57,15 @@
   }
 }
 
+/**
+ * States of a text field's frame: the field itself, or the `input` in it, so
+ * a focused button next to that input changes nothing. `:where()` lets an
+ * app's own `focus-visible:` or `aria-invalid:` class win.
+ */
+@custom-variant field-focus (&:where(:focus-visible, :has(input:focus-visible)));
+@custom-variant field-invalid (&:where([aria-invalid='true'], :has(input[aria-invalid='true'])));
+@custom-variant field-disabled (&:where([data-disabled], :disabled, :has(input:disabled)));
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /**
