@@ -872,7 +872,7 @@ function HexInput(props: FormatInputProps) {
       <InputGroupInput
         aria-label="Hex color value"
         {...inputProps}
-        className="flex-1 font-mono"
+        className="font-mono"
         disabled={context.disabled}
         onChange={onHexChange}
         placeholder="#000000"
@@ -881,7 +881,6 @@ function HexInput(props: FormatInputProps) {
       <InputGroupInput
         aria-label="Alpha transparency percentage"
         {...inputProps}
-        className="w-14"
         disabled={context.disabled}
         inputMode="numeric"
         max="100"
@@ -928,7 +927,6 @@ function HsbInput(props: HsbInputProps) {
       <InputGroupInput
         aria-label="Hue degree (0-360)"
         {...inputProps}
-        className="w-14"
         disabled={context.disabled}
         inputMode="numeric"
         max="360"
@@ -941,7 +939,6 @@ function HsbInput(props: HsbInputProps) {
       <InputGroupInput
         aria-label="Saturation percentage (0-100)"
         {...inputProps}
-        className="w-14"
         disabled={context.disabled}
         inputMode="numeric"
         max="100"
@@ -954,7 +951,6 @@ function HsbInput(props: HsbInputProps) {
       <InputGroupInput
         aria-label="Brightness percentage (0-100)"
         {...inputProps}
-        className="w-14"
         disabled={context.disabled}
         inputMode="numeric"
         max="100"
@@ -968,7 +964,6 @@ function HsbInput(props: HsbInputProps) {
         <InputGroupInput
           aria-label="Alpha transparency percentage"
           {...inputProps}
-          className="w-14"
           disabled={context.disabled}
           inputMode="numeric"
           max="100"
@@ -1016,7 +1011,6 @@ function HslInput(props: FormatInputProps) {
       <InputGroupInput
         aria-label="Hue degree (0-360)"
         {...inputProps}
-        className="w-14"
         disabled={context.disabled}
         inputMode="numeric"
         max="360"
@@ -1029,7 +1023,6 @@ function HslInput(props: FormatInputProps) {
       <InputGroupInput
         aria-label="Saturation percentage (0-100)"
         {...inputProps}
-        className="w-14"
         disabled={context.disabled}
         inputMode="numeric"
         max="100"
@@ -1042,7 +1035,6 @@ function HslInput(props: FormatInputProps) {
       <InputGroupInput
         aria-label="Lightness percentage (0-100)"
         {...inputProps}
-        className="w-14"
         disabled={context.disabled}
         inputMode="numeric"
         max="100"
@@ -1056,7 +1048,6 @@ function HslInput(props: FormatInputProps) {
         <InputGroupInput
           aria-label="Alpha transparency percentage"
           {...inputProps}
-          className="w-14"
           disabled={context.disabled}
           inputMode="numeric"
           max="100"
@@ -1096,7 +1087,6 @@ function RgbInput(props: FormatInputProps) {
       <InputGroupInput
         aria-label="Red color component (0-255)"
         {...inputProps}
-        className="w-14"
         disabled={context.disabled}
         inputMode="numeric"
         max="255"
@@ -1109,7 +1099,6 @@ function RgbInput(props: FormatInputProps) {
       <InputGroupInput
         aria-label="Green color component (0-255)"
         {...inputProps}
-        className="w-14"
         disabled={context.disabled}
         inputMode="numeric"
         max="255"
@@ -1122,7 +1111,6 @@ function RgbInput(props: FormatInputProps) {
       <InputGroupInput
         aria-label="Blue color component (0-255)"
         {...inputProps}
-        className="w-14"
         disabled={context.disabled}
         inputMode="numeric"
         max="255"
@@ -1136,7 +1124,6 @@ function RgbInput(props: FormatInputProps) {
         <InputGroupInput
           aria-label="Alpha transparency percentage"
           {...inputProps}
-          className="w-14"
           disabled={context.disabled}
           inputMode="numeric"
           max="100"

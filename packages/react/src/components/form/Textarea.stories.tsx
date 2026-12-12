@@ -30,10 +30,12 @@ const SIZE_ROWS = [
 
 function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const isInvalid = column.key === 'invalid';
-  const textarea = (
+
+  return (
     <Textarea
       aria-invalid={isInvalid || undefined}
       aria-label={`${row.label} ${column.label}`}
+      className={column.key === 'focus' ? 'pseudo-focus-visible' : undefined}
       defaultValue={
         column.key === 'filled' || column.key === 'focus'
           ? 'Pickle UI grows this field with its content, line after line.'
@@ -43,14 +45,6 @@ function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
       placeholder={isInvalid ? 'Tell us a bit more' : 'Write a message'}
       size={row.key as NonNullable<TextareaProps['size']>}
     />
-  );
-
-  // The focus ring is styled on the wrapper via :has(:focus-visible), so the
-  // pseudo-state class goes on an ancestor to reach the inner <textarea>.
-  return column.key === 'focus' ? (
-    <div className="pseudo-focus-visible-all w-full">{textarea}</div>
-  ) : (
-    textarea
   );
 }
 

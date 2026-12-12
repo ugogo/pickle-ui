@@ -4,17 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { Textarea } from './Textarea';
 
 describe('Textarea', () => {
-  it('styles the control wrapper with className and the textarea with classNames.textarea', () => {
-    const { container } = render(
-      <Textarea
-        aria-label="Message"
-        className="control-x"
-        classNames={{ textarea: 'textarea-x' }}
-      />,
-    );
+  it('renders one element, styled by className', () => {
+    const { container } = render(<Textarea aria-label="Message" className="class-x" />);
 
-    expect(container.querySelector('[data-slot="textarea-control"]')).toHaveClass('control-x');
-    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveClass('textarea-x');
+    expect(container.firstElementChild).toBe(screen.getByRole('textbox', { name: 'Message' }));
+    expect(container.firstElementChild).toHaveClass('class-x');
   });
 
   it('forwards native textarea props', () => {

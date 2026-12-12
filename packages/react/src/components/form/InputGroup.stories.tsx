@@ -5,7 +5,7 @@ import * as React from 'react';
 
 import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
 import { Button } from '../Button';
-import { InputGroup } from './InputGroup';
+import { InputGroup, type InputGroupInputProps } from './InputGroup';
 
 const meta = {
   component: InputGroup,
@@ -20,6 +20,7 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 const STATE_COLUMNS = [
   { key: 'default', label: 'Default' },
+  { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
   { key: 'invalid', label: 'Invalid' },
 ];
@@ -50,6 +51,7 @@ const PATTERN_ROWS = [
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const inputProps = {
     'aria-invalid': column.key === 'invalid' || undefined,
+    className: column.key === 'focus' ? 'pseudo-focus-visible' : undefined,
     disabled: column.key === 'disabled',
   };
 
@@ -65,12 +67,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   }
 
   if (row.key === 'password') {
-    return (
-      <PasswordInputGroupCell
-        disabled={column.key === 'disabled'}
-        invalid={column.key === 'invalid'}
-      />
-    );
+    return <PasswordInputGroupCell {...inputProps} />;
   }
 
   if (row.key === 'currency') {
@@ -98,22 +95,21 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   return null;
 }
 
-function PasswordInputGroupCell({ disabled, invalid }: { disabled?: boolean; invalid?: boolean }) {
+function PasswordInputGroupCell(inputProps: InputGroupInputProps) {
   const [showPassword, setShowPassword] = React.useState(false);
 
   return (
     <InputGroup className="w-full max-w-64">
       <InputGroup.Input
-        aria-invalid={invalid || undefined}
         aria-label="Password with toggle visibility"
-        disabled={disabled}
         placeholder="Enter your password"
         type={showPassword ? 'text' : 'password'}
+        {...inputProps}
       />
       <InputGroup.Addon align="inline-end">
         <Button
           aria-label={showPassword ? 'Hide password' : 'Show password'}
-          disabled={disabled}
+          disabled={inputProps.disabled}
           onClick={() => setShowPassword((visible) => !visible)}
           size="icon-xs"
           type="button"
