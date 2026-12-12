@@ -1,7 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { describe, expect, it, vi } from 'vitest';
+import { z } from 'zod/v4';
 
 import { Checkbox } from './Checkbox';
 import { Form } from './Form';
@@ -98,6 +100,33 @@ function TestForm({
   );
 }
 
+const required = z.string().min(1, 'Required');
+const requiredSchema = z.object({ email: required, message: required });
+
+/** Two required fields, with the renders of the email one reported. */
+function ProfiledForm({ onEmailRender }: { onEmailRender: () => void }) {
+  const form = useForm({
+    defaultValues: { email: '', message: '' },
+    resolver: zodResolver(requiredSchema),
+  });
+
+  return (
+    <Form form={form} onSubmit={vi.fn()}>
+      <React.Profiler id="email" onRender={onEmailRender}>
+        <Form.Field label="Email" name="email">
+          <Form.Input />
+        </Form.Field>
+      </React.Profiler>
+
+      <Form.Field label="Message" name="message">
+        <Form.Input />
+      </Form.Field>
+
+      <button type="submit">Submit</button>
+    </Form>
+  );
+}
+
 describe('Form', () => {
   it('registers fields and submits React Hook Form values', async () => {
     const handleSubmit = vi.fn();
@@ -134,6 +163,27 @@ describe('Form', () => {
 
     expect(await screen.findByText('Enter a valid email address.')).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('re-renders a field only when its own error changes', async () => {
+    const onEmailRender = vi.fn();
+    render(<ProfiledForm onEmailRender={onEmailRender} />);
+    const email = screen.getByLabelText('Email');
+    const message = screen.getByLabelText('Message');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+    expect(await screen.findAllByText('Required')).toHaveLength(2);
+    onEmailRender.mockClear();
+
+    fireEvent.change(message, { target: { value: 'Hello' } });
+    await waitFor(() => expect(message).not.toHaveAttribute('aria-invalid'));
+    fireEvent.blur(message);
+    expect(onEmailRender).not.toHaveBeenCalled();
+
+    fireEvent.change(email, { target: { value: 'ugo@example.com' } });
+    await waitFor(() => expect(screen.queryByText('Required')).toBeNull());
+    expect(email).not.toHaveAttribute('aria-invalid');
+    expect(onEmailRender).toHaveBeenCalled();
   });
 
   it('marks controlled boolean fields invalid from React Hook Form state', async () => {

@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { useEffect } from 'react';
+import { Profiler, useEffect } from 'react';
 import { type FieldValues, useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
@@ -124,6 +124,33 @@ function WeighingForm({ onSubmit }: { onSubmit: (values: { kilograms: number }) 
   );
 }
 
+const required = z.string().min(1, 'Required');
+const requiredSchema = z.object({ email: required, message: required });
+
+/** Two required fields, with the renders of the email one reported. */
+function ProfiledForm({ onEmailRender }: { onEmailRender: () => void }) {
+  const form = useForm({
+    defaultValues: { email: '', message: '' },
+    resolver: zodResolver(requiredSchema),
+  });
+
+  return (
+    <Form form={form} onSubmit={jest.fn()}>
+      <Profiler id="email" onRender={onEmailRender}>
+        <Form.Field label="Email" name="email">
+          <Form.Input />
+        </Form.Field>
+      </Profiler>
+
+      <Form.Field label="Message" name="message">
+        <Form.Input />
+      </Form.Field>
+
+      <Form.Button>Submit</Form.Button>
+    </Form>
+  );
+}
+
 describe('Form', () => {
   it('binds fields and submits React Hook Form values', async () => {
     const handleSubmit = jest.fn();
@@ -200,6 +227,24 @@ describe('Form', () => {
       'className',
       expect.stringContaining('border-destructive/36'),
     );
+  });
+
+  it('re-renders a field only when its own error changes', async () => {
+    const onEmailRender = jest.fn();
+    await render(<ProfiledForm onEmailRender={onEmailRender} />);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Submit' }));
+    expect(await screen.findAllByText('Required')).toHaveLength(2);
+    onEmailRender.mockClear();
+
+    await fireEvent.changeText(screen.getByLabelText('Message'), 'Hello');
+    await waitFor(() => expect(screen.getAllByText('Required')).toHaveLength(1));
+    await fireEvent(screen.getByLabelText('Message'), 'blur');
+    expect(onEmailRender).not.toHaveBeenCalled();
+
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'ugo@example.com');
+    await waitFor(() => expect(screen.queryByText('Required')).toBeNull());
+    expect(onEmailRender).toHaveBeenCalled();
   });
 
   it('frames an input group as invalid from the field', async () => {
