@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
@@ -31,15 +30,11 @@ export function Textarea({
   disabled = false,
   editable = true,
   invalid = false,
-  onBlur,
-  onFocus,
   size = 'md',
   ...props
 }: TextareaProps) {
-  const [focused, setFocused] = useState(false);
-
   return (
-    <InputFrame className={className} disabled={disabled} focused={focused} invalid={invalid}>
+    <InputFrame className={className} disabled={disabled} invalid={invalid}>
       <TextInput
         accessibilityState={{ disabled }}
         className={cn(
@@ -50,14 +45,6 @@ export function Textarea({
         )}
         editable={editable && !disabled}
         multiline
-        onBlur={(event) => {
-          setFocused(false);
-          onBlur?.(event);
-        }}
-        onFocus={(event) => {
-          setFocused(true);
-          onFocus?.(event);
-        }}
         placeholderTextColorClassName="accent-muted-foreground/72"
         textAlignVertical="top"
         {...props}

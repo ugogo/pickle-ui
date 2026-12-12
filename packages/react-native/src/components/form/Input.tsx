@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
@@ -32,13 +31,10 @@ export function Input({
   disabled = false,
   editable = true,
   invalid = false,
-  onBlur,
-  onFocus,
   size = 'md',
   unstyled = false,
   ...props
 }: InputProps) {
-  const [focused, setFocused] = useState(false);
   // `text-[14px]` sets the size without `text-sm`'s line height, which
   // pushes a single-line field's text off center on iOS.
   const input = (
@@ -51,14 +47,6 @@ export function Input({
         unstyled ? className : classNames?.input,
       )}
       editable={editable && !disabled}
-      onBlur={(event) => {
-        setFocused(false);
-        onBlur?.(event);
-      }}
-      onFocus={(event) => {
-        setFocused(true);
-        onFocus?.(event);
-      }}
       placeholderTextColorClassName="accent-muted-foreground/72"
       {...props}
     />
@@ -70,7 +58,6 @@ export function Input({
     <InputFrame
       className={cn(heightClasses[size], className)}
       disabled={disabled}
-      focused={focused}
       invalid={invalid}
     >
       {input}

@@ -1,26 +1,30 @@
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 
 export type InputFrameProps = React.ComponentProps<typeof View> & {
   disabled?: boolean;
-  focused: boolean;
   invalid?: boolean;
 };
 
 /**
  * The border, background and focus ring the web's `Input`, `Textarea` and
  * `InputGroup` draw around their field. React Native has no `ring`, so a
- * 3pt outline sits outside the border while the field has focus.
+ * 3pt outline sits outside the border while the field has focus. The frame
+ * hears that focus itself, since React Native's focus events bubble.
  */
 export function InputFrame({
   children,
   className,
   disabled,
-  focused,
   invalid,
+  onBlur,
+  onFocus,
   ...props
 }: InputFrameProps) {
+  const [focused, setFocused] = useState(false);
+
   return (
     <View
       className={cn(
@@ -33,6 +37,14 @@ export function InputFrame({
         disabled && 'opacity-64',
         className,
       )}
+      onBlur={(event) => {
+        setFocused(false);
+        onBlur?.(event);
+      }}
+      onFocus={(event) => {
+        setFocused(true);
+        onFocus?.(event);
+      }}
       {...props}
     >
       {children}

@@ -39,17 +39,36 @@ describe('Input', () => {
     expect(screen.getByLabelText('Email')).toBeDisabled();
   });
 
-  it('shows a focus ring while focused and still calls onFocus', async () => {
+  it('calls onFocus', async () => {
     const onFocus = jest.fn();
     await render(<Input accessibilityLabel="Email" onFocus={onFocus} />);
-
-    const control = () => screen.getByLabelText('Email').parent;
-    expect(control()).not.toHaveProp('className', expect.stringContaining('border-ring'));
 
     await fireEvent(screen.getByLabelText('Email'), 'focus');
 
     expect(onFocus).toHaveBeenCalledTimes(1);
-    expect(control()).toHaveProp('className', expect.stringContaining('border-ring'));
+  });
+
+  it('shows a focus ring until it loses focus', async () => {
+    await render(<Input accessibilityLabel="Email" />);
+
+    const field = screen.getByLabelText('Email');
+    const ring = expect.stringContaining('border-ring');
+    expect(field.parent).not.toHaveProp('className', ring);
+
+    await fireEvent(field, 'focus');
+    expect(field.parent).toHaveProp('className', ring);
+
+    await fireEvent(field, 'blur');
+    expect(field.parent).not.toHaveProp('className', ring);
+  });
+
+  it('marks the control from the disabled and invalid props', async () => {
+    await render(<Input accessibilityLabel="Email" disabled invalid />);
+
+    expect(screen.getByLabelText('Email').parent).toHaveProp(
+      'className',
+      expect.stringMatching(/border-destructive\/36.*opacity-64/),
+    );
   });
 
   it('renders the bare field when unstyled', async () => {
