@@ -1,6 +1,4 @@
-import { useController } from 'react-hook-form';
-
-import { useFormControlProps, useFormMethods, useRequiredFieldName } from './Form.context';
+import { useFieldControl, useFieldValue } from './Form.context';
 import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 
 export type FormRadioGroupProps = Omit<RadioGroupProps, 'value'> & {
@@ -8,15 +6,14 @@ export type FormRadioGroupProps = Omit<RadioGroupProps, 'value'> & {
 };
 
 /** A `RadioGroup` bound to the field's value. */
-function FormRadioGroupRoot({ name: nameProp, onValueChange, ...props }: FormRadioGroupProps) {
-  const name = useRequiredFieldName(nameProp, 'Form.RadioGroup');
-  const { control } = useFormMethods();
-  const { field } = useController({
-    control,
+function FormRadioGroupRoot({ name, onValueChange, ...props }: FormRadioGroupProps) {
+  const field = useFieldValue({
+    componentName: 'Form.RadioGroup',
     defaultValue: props.defaultValue,
     name,
   });
-  const { accessibilityLabel, 'aria-labelledby': labelledBy } = useFormControlProps();
+
+  const { accessibilityLabel, 'aria-labelledby': labelledBy } = useFieldControl();
 
   return (
     <RadioGroup

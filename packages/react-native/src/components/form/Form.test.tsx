@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { useEffect } from 'react';
+import { createRef, useEffect } from 'react';
 import { type FieldValues, useForm } from 'react-hook-form';
+import { type TextInput } from 'react-native';
 import { z } from 'zod/v4';
 
 import { Form, type FormInputProps, type FormProps } from './Form';
@@ -78,6 +79,8 @@ const weighingSchema = z.object({
   kilograms: z.string().transform((value) => Math.round(Number(value) * 1000)),
 });
 
+type TextInputInstance = React.ComponentRef<typeof TextInput>;
+
 /** An app's own root, typed like `Form`. */
 function AppForm<FormValues extends FieldValues, Output>(props: FormProps<FormValues, Output>) {
   return <Form {...props} />;
@@ -105,6 +108,31 @@ function HandleForm() {
 /** An app's own input, built on `Form.Input`. */
 function HandleInput(props: FormInputProps) {
   return <Form.Input {...props} />;
+}
+
+function NameForm({
+  inputRefs,
+  lastNameError,
+}: {
+  inputRefs?: Record<'first' | 'last', React.RefObject<null | TextInputInstance>>;
+  lastNameError?: string;
+}) {
+  const form = useForm({ defaultValues: { firstName: '', lastName: '' } });
+
+  useEffect(() => {
+    if (lastNameError) form.setError('lastName', { message: lastNameError, type: 'manual' });
+  }, [form, lastNameError]);
+
+  return (
+    <Form form={form}>
+      <Form.Field label="Full name">
+        <Form.InputGroup testID="name-group">
+          <Form.Input accessibilityLabel="First name" name="firstName" ref={inputRefs?.first} />
+          <Form.Input accessibilityLabel="Last name" name="lastName" ref={inputRefs?.last} />
+        </Form.InputGroup>
+      </Form.Field>
+    </Form>
+  );
 }
 
 function WeighingForm({ onSubmit }: { onSubmit: (values: { kilograms: number }) => void }) {
@@ -223,6 +251,42 @@ describe('Form', () => {
       'className',
       expect.stringMatching(/border-destructive\/36.*opacity-64/),
     );
+  });
+
+  it('frames an input group from the error of an input with its own name', async () => {
+    const { rerender } = await render(<NameForm />);
+
+    expect(screen.getByTestId('name-group')).not.toHaveProp(
+      'className',
+      expect.stringContaining('border-destructive/36'),
+    );
+
+    await rerender(<NameForm lastNameError="Enter a last name." />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('name-group')).toHaveProp(
+        'className',
+        expect.stringContaining('border-destructive/36'),
+      );
+    });
+  });
+
+  it('focuses the first input of the field when its label is pressed', async () => {
+    const inputRefs = {
+      first: createRef<TextInputInstance>(),
+      last: createRef<TextInputInstance>(),
+    };
+    await render(<NameForm inputRefs={inputRefs} />);
+
+    // The test renderer's inputs share one `focus` mock: give each its own.
+    const focusFirst = jest.fn();
+    const focusLast = jest.fn();
+    Object.assign(inputRefs.first.current!, { focus: focusFirst });
+    Object.assign(inputRefs.last.current!, { focus: focusLast });
+    await fireEvent.press(screen.getByText('Full name'));
+
+    expect(focusFirst).toHaveBeenCalledTimes(1);
+    expect(focusLast).not.toHaveBeenCalled();
   });
 
   it('marks a checkbox invalid from React Hook Form state', async () => {
