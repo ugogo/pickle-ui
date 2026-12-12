@@ -2,7 +2,7 @@
 
 import { Field } from '@base-ui/react/field';
 import * as React from 'react';
-import { useFormState } from 'react-hook-form';
+import { get, useFormState } from 'react-hook-form';
 
 import { cn } from '../../lib/utils';
 import { FormFieldContext, useFormMethods } from './Form.context';
@@ -33,18 +33,19 @@ function FormFieldRoot({
   label,
   ...props
 }: FormFieldProps & { group?: boolean }) {
-  const { control, getFieldState } = useFormMethods();
+  const { control } = useFormMethods();
   const name = props.name;
 
-  const formState = useFormState({
+  // `getFieldState` would also subscribe to the dirty, touched and validating
+  // states, and React Hook Form sends the last one to every field.
+  const { errors } = useFormState({
     control,
     disabled: !name,
     exact: true,
     name,
   });
 
-  const fieldError = name ? getFieldState(name, formState).error : undefined;
-  const errorMessage = error ?? getErrorMessage(fieldError);
+  const errorMessage = error ?? getErrorMessage(name && get(errors, name));
   // The label focuses the control by this id; `useId` keeps it unique across
   // forms and rows.
   const generatedControlId = React.useId();

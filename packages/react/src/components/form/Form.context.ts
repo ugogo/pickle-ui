@@ -1,5 +1,11 @@
 import * as React from 'react';
-import { useController, useFormContext, type UseFormReturn, useFormState } from 'react-hook-form';
+import {
+  get,
+  useController,
+  useFormContext,
+  type UseFormReturn,
+  useFormState,
+} from 'react-hook-form';
 
 type FieldControlOptions = {
   /** Used when the field has no id to give. */
@@ -35,20 +41,18 @@ const FormInputGroupContext = React.createContext<'field-control' | 'own-field' 
  */
 function useFieldControl({ id, name: nameProp }: FieldControlOptions = {}) {
   const field = React.useContext(FormFieldContext);
-  const { control, getFieldState } = useFormMethods();
+  const { control } = useFormMethods();
   const name = nameProp ?? field?.name;
 
-  const formState = useFormState({
+  const { errors } = useFormState({
     control,
     disabled: !name,
     exact: true,
     name,
   });
 
-  const invalid = name ? getFieldState(name, formState).invalid : false;
-
   return {
-    'aria-invalid': invalid || undefined,
+    'aria-invalid': name && get(errors, name) ? true : undefined,
     id: field?.controlId ?? id,
   };
 }
