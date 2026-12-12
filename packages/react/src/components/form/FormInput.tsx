@@ -31,14 +31,10 @@ function FormInput({ id, name, ...props }: FormInputProps) {
   // input after the first gets a field of its own, with no element, and
   // keeps its own id.
   return (
-    <Field.Root render={renderChildren}>
+    <Field.Root render={({ children }) => <>{children}</>}>
       <InputGroupInput {...props} {...registration} {...controlProps} id={id} />
     </Field.Root>
   );
-}
-
-function renderChildren({ children }: React.ComponentProps<'div'>) {
-  return <>{children}</>;
 }
 
 export { FormInput };
