@@ -6,7 +6,14 @@ import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
 import { fieldFrameClassName } from '../_internal/field-styles';
-import { popupGroupLabelClassName, popupSeparatorClassName } from '../_internal/popup-styles';
+import {
+  popupGroupLabelClassName,
+  popupItemClassName,
+  popupItemIndicatorClassName,
+  popupItemWithIndicatorClassName,
+  popupSeparatorClassName,
+  popupSurfaceClassName,
+} from '../_internal/popup-styles';
 import { Input } from './Input';
 
 type ComboboxChipProps = React.ComponentProps<typeof ComboboxPrimitive.Chip> & {
@@ -79,8 +86,7 @@ const EMPTY_VALUE: never[] = [];
 const ComboboxCreateLabelContext =
   React.createContext<(inputValue: string) => React.ReactNode>(defaultCreateLabel);
 
-const comboboxItemClassName =
-  "data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm font-medium outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+const comboboxItemClassName = [popupItemClassName, popupItemWithIndicatorClassName];
 
 const comboboxIconButtonClassName =
   "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 inline-flex size-6 shrink-0 cursor-default items-center justify-center rounded-md outline-none focus-visible:ring-2 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4";
@@ -188,16 +194,9 @@ function ComboboxContent({
       >
         <ComboboxPrimitive.Popup
           className={cn(
-            'border-border bg-popover text-popover-foreground relative flex',
-            'max-h-(--available-height) w-(--anchor-width) min-w-36',
-            'origin-(--transform-origin) flex-col overflow-hidden rounded-lg border shadow-lg',
-            'duration-100',
-            'data-[side=bottom]:slide-in-from-top-2',
-            'data-[side=left]:slide-in-from-right-2',
-            'data-[side=right]:slide-in-from-left-2',
-            'data-[side=top]:slide-in-from-bottom-2',
-            'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
-            'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+            popupSurfaceClassName,
+            'relative flex max-h-(--available-height) w-(--anchor-width) min-w-36',
+            'flex-col overflow-hidden',
             className,
           )}
           data-slot="combobox-content"
@@ -337,7 +336,7 @@ function ComboboxCreateOption({ item }: { item: ComboboxCreateItem }) {
 
   return (
     <ComboboxPrimitive.Item
-      className={comboboxItemClassName}
+      className={cn(comboboxItemClassName)}
       data-slot="combobox-create"
       value={item}
     >
@@ -432,10 +431,7 @@ function ComboboxItem({ children, className, classNames, ...props }: ComboboxIte
     >
       {children}
       <span
-        className={cn(
-          'pointer-events-none absolute right-2 flex size-4 items-center justify-center',
-          classNames?.indicator,
-        )}
+        className={cn(popupItemIndicatorClassName, classNames?.indicator)}
         data-slot="combobox-item-indicator"
       >
         <ComboboxPrimitive.ItemIndicator>

@@ -4,7 +4,14 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import { popupGroupLabelClassName, popupSeparatorClassName } from './_internal/popup-styles';
+import {
+  popupGroupLabelClassName,
+  popupItemClassName,
+  popupItemIndicatorClassName,
+  popupItemWithIndicatorClassName,
+  popupSeparatorClassName,
+  popupSurfaceClassName,
+} from './_internal/popup-styles';
 import { Text, type TextProps } from './Text';
 
 type MenuCheckboxItemProps = React.ComponentProps<typeof MenuPrimitive.CheckboxItem>;
@@ -27,13 +34,13 @@ type MenuSubProps = React.ComponentProps<typeof MenuPrimitive.SubmenuRoot>;
 type MenuSubTriggerProps = React.ComponentProps<typeof MenuPrimitive.SubmenuTrigger>;
 type MenuTriggerProps = React.ComponentProps<typeof MenuPrimitive.Trigger>;
 
-const menuPopupClassName =
-  'border-border bg-popover text-popover-foreground data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 z-50 max-h-(--available-height) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg border p-1 shadow-lg duration-100 outline-none';
+const menuPopupClassName = [
+  popupSurfaceClassName,
+  'max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto p-1',
+  'outline-none',
+];
 
-const menuItemBaseClassName =
-  "data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
-
-const menuItemVariants = cva(menuItemBaseClassName, {
+const menuItemVariants = cva(popupItemClassName, {
   defaultVariants: {
     variant: 'default',
   },
@@ -53,14 +60,11 @@ const menuItemVariants = cva(menuItemBaseClassName, {
 function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
-      className={cn(menuItemBaseClassName, 'pr-8', className)}
+      className={cn(popupItemClassName, popupItemWithIndicatorClassName, className)}
       data-slot="menu-checkbox-item"
       {...props}
     >
-      <span
-        className="pointer-events-none absolute right-2 flex size-4 items-center justify-center"
-        data-slot="menu-checkbox-item-indicator"
-      >
+      <span className={popupItemIndicatorClassName} data-slot="menu-checkbox-item-indicator">
         <MenuPrimitive.CheckboxItemIndicator>
           <IconCheck />
         </MenuPrimitive.CheckboxItemIndicator>
@@ -129,14 +133,11 @@ function MenuRadioGroup({ ...props }: MenuRadioGroupProps) {
 function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
   return (
     <MenuPrimitive.RadioItem
-      className={cn(menuItemBaseClassName, 'pr-8', className)}
+      className={cn(popupItemClassName, popupItemWithIndicatorClassName, className)}
       data-slot="menu-radio-item"
       {...props}
     >
-      <span
-        className="pointer-events-none absolute right-2 flex size-4 items-center justify-center"
-        data-slot="menu-radio-item-indicator"
-      >
+      <span className={popupItemIndicatorClassName} data-slot="menu-radio-item-indicator">
         <MenuPrimitive.RadioItemIndicator>
           <IconCircleFilled className="size-2" />
         </MenuPrimitive.RadioItemIndicator>
@@ -207,7 +208,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
   return (
     <MenuPrimitive.SubmenuTrigger
       className={cn(
-        menuItemBaseClassName,
+        popupItemClassName,
         'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
         "[&_svg:not([class*='text-'])]:text-muted-foreground",
         className,

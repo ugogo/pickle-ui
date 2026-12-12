@@ -2,6 +2,7 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
+import { popupSurfaceClassName } from './_internal/popup-styles';
 import { Text } from './Text';
 
 type PopoverAnchorProps = React.ComponentProps<'div'>;
@@ -32,15 +33,8 @@ function PopoverContent({
       <PopoverPrimitive.Positioner align={align} side={side} sideOffset={sideOffset}>
         <PopoverPrimitive.Popup
           className={cn(
-            'border-border bg-popover text-popover-foreground z-50 flex w-72',
-            'origin-(--transform-origin) flex-col gap-4 rounded-lg border p-4 text-sm',
-            'shadow-lg duration-100 outline-none',
-            'data-[side=bottom]:slide-in-from-top-2',
-            'data-[side=left]:slide-in-from-right-2',
-            'data-[side=right]:slide-in-from-left-2',
-            'data-[side=top]:slide-in-from-bottom-2',
-            'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
-            'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+            popupSurfaceClassName,
+            'flex w-72 flex-col gap-4 p-4 text-sm outline-none',
             className,
           )}
           data-slot="popover-content"

@@ -6,7 +6,14 @@ import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
 import { fieldControlFrameClassName } from '../_internal/field-styles';
-import { popupGroupLabelClassName, popupSeparatorClassName } from '../_internal/popup-styles';
+import {
+  popupGroupLabelClassName,
+  popupItemClassName,
+  popupItemIndicatorClassName,
+  popupItemWithIndicatorClassName,
+  popupSeparatorClassName,
+  popupSurfaceClassName,
+} from '../_internal/popup-styles';
 
 type SelectContentProps = Pick<
   React.ComponentProps<typeof SelectPrimitive.Positioner>,
@@ -69,15 +76,9 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           className={cn(
-            'border-border bg-popover text-popover-foreground relative z-50',
-            'max-h-(--available-height) min-w-36 origin-(--transform-origin)',
-            'overflow-x-hidden overflow-y-auto rounded-lg border shadow-lg duration-100',
-            'data-[side=bottom]:slide-in-from-top-2',
-            'data-[side=left]:slide-in-from-right-2',
-            'data-[side=right]:slide-in-from-left-2',
-            'data-[side=top]:slide-in-from-bottom-2',
-            'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
-            'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+            popupSurfaceClassName,
+            'relative max-h-(--available-height) min-w-36 overflow-x-hidden',
+            'overflow-y-auto',
             position === 'popper' && [
               'min-w-(--anchor-width)',
               'data-[side=bottom]:translate-y-1',
@@ -126,13 +127,9 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
   return (
     <SelectPrimitive.Item
       className={cn(
-        'relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8',
-        'pl-2 text-sm font-medium outline-none select-none',
+        popupItemClassName,
+        popupItemWithIndicatorClassName,
         'focus:bg-accent focus:text-accent-foreground',
-        'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
-        'data-disabled:pointer-events-none data-disabled:opacity-50',
-        '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-        "[&_svg:not([class*='size-'])]:size-4",
         '*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2',
         className,
       )}
@@ -141,10 +138,7 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
       {...props}
     >
       <span
-        className={cn(
-          'pointer-events-none absolute right-2 flex size-4 items-center justify-center',
-          classNames?.indicator,
-        )}
+        className={cn(popupItemIndicatorClassName, classNames?.indicator)}
         data-slot="select-item-indicator"
       >
         <SelectPrimitive.ItemIndicator>
