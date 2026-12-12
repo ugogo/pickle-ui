@@ -14,7 +14,6 @@ type FormSelectProps = WithoutAriaInvalid<SelectProps>;
 
 function FormSelectRoot({ name, ...props }: FormSelectProps) {
   const field = useFieldValue({
-    componentName: 'Form.Select',
     defaultValue: props.defaultValue,
     name,
   });

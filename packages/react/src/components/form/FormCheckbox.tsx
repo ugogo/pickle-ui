@@ -7,7 +7,6 @@ type FormCheckboxProps = WithoutAriaInvalid<CheckboxProps>;
 
 function FormCheckboxRoot({ id, name, ...props }: FormCheckboxProps) {
   const field = useFieldValue({
-    componentName: 'Form.Checkbox',
     defaultValue: props.defaultChecked ?? false,
     name,
   });

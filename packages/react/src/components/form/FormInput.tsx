@@ -16,26 +16,24 @@ type FormInputProps = WithoutAriaInvalid<React.ComponentProps<typeof Input>>;
 
 function FormInput({ id, name, ...props }: FormInputProps) {
   const groupRole = React.useContext(FormInputGroupContext);
-  const registration = useFieldRegistration({ componentName: 'Form.Input', name });
-
-  const controlProps = useFieldControl({
-    claimsId: groupRole !== 'own-field',
-    id,
-    name: registration.name,
-  });
+  const registration = useFieldRegistration(name);
+  const controlProps = useFieldControl({ id, name: registration.name });
 
   if (!groupRole) {
     return <Input {...props} {...registration} {...controlProps} />;
   }
 
-  const input = <InputGroupInput {...props} {...registration} {...controlProps} />;
+  if (groupRole === 'field-control') {
+    return <InputGroupInput {...props} {...registration} {...controlProps} />;
+  }
 
   // A Base UI field gives every control in it one name and one id, so an
-  // input after the first gets a field of its own, with no element.
-  return groupRole === 'own-field' ? (
-    <Field.Root render={renderChildren}>{input}</Field.Root>
-  ) : (
-    input
+  // input after the first gets a field of its own, with no element, and
+  // keeps its own id.
+  return (
+    <Field.Root render={renderChildren}>
+      <InputGroupInput {...props} {...registration} {...controlProps} id={id} />
+    </Field.Root>
   );
 }
 

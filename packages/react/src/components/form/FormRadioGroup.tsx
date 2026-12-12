@@ -12,7 +12,6 @@ type FormRadioGroupProps = WithoutAriaInvalid<RadioGroupProps>;
 
 function FormRadioGroupRoot({ id, name, ...props }: FormRadioGroupProps) {
   const field = useFieldValue({
-    componentName: 'Form.RadioGroup',
     defaultValue: props.defaultValue,
     name,
   });

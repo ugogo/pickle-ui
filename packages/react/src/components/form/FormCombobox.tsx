@@ -35,7 +35,6 @@ function FormComboboxRoot<Value, Multiple extends boolean | undefined = false>({
   ...props
 }: FormComboboxProps<Value, Multiple>) {
   const field = useFieldValue({
-    componentName: 'Form.Combobox',
     defaultValue: props.defaultValue,
     name,
   });

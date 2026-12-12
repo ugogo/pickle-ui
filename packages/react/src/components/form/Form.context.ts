@@ -4,17 +4,9 @@ import { useController, useFormContext, type UseFormReturn, useFormState } from 
 import { useIsomorphicLayoutEffect } from '../../hooks/use-isomorphic-layout-effect';
 
 type FieldControlOptions = {
-  /** `false` leaves the field's id to another control, as inside `Form.InputGroup`. */
-  claimsId?: boolean;
   /** Used when the field has no id to give. */
   id?: string;
   /** The form value whose errors mark the control invalid. Defaults to the field's. */
-  name?: string;
-};
-
-type FieldNameOptions = {
-  /** Names the binding in the error thrown when no name is found, as in `Form.Input`. */
-  componentName: string;
   name?: string;
 };
 
@@ -48,7 +40,7 @@ const FormInputGroupContext = React.createContext<'field-control' | 'own-field' 
  * The `id` and `aria-invalid` of the element a field's label points to. React
  * Hook Form tracks field state but attaches neither to a custom control.
  */
-function useFieldControl({ claimsId = true, id, name: nameProp }: FieldControlOptions = {}) {
+function useFieldControl({ id, name: nameProp }: FieldControlOptions = {}) {
   const field = React.useContext(FormFieldContext);
   const { control, getFieldState } = useFormMethods();
   const name = nameProp ?? field?.name;
@@ -64,13 +56,13 @@ function useFieldControl({ claimsId = true, id, name: nameProp }: FieldControlOp
 
   return {
     'aria-invalid': invalid || undefined,
-    id: (claimsId ? field?.controlId : undefined) ?? id,
+    id: field?.controlId ?? id,
   };
 }
 
 /** Registers an uncontrolled control, such as a native input, under the field's name. */
-function useFieldRegistration(options: FieldNameOptions) {
-  const name = useRequiredFieldName(options);
+function useFieldRegistration(nameProp?: string) {
+  const name = useRequiredFieldName(nameProp);
 
   return useFormMethods().register(name);
 }
@@ -78,10 +70,13 @@ function useFieldRegistration(options: FieldNameOptions) {
 /** The form value behind a controlled control, under the field's name. */
 function useFieldValue({
   defaultValue,
-  ...options
-}: FieldNameOptions & { defaultValue?: unknown }) {
+  name: nameProp,
+}: {
+  defaultValue?: unknown;
+  name?: string;
+}) {
   const { control } = useFormMethods();
-  const name = useRequiredFieldName(options);
+  const name = useRequiredFieldName(nameProp);
 
   const { field } = useController({
     control,
@@ -119,12 +114,12 @@ function usePlainFieldLabel() {
   }, [setPlainLabel]);
 }
 
-function useRequiredFieldName({ componentName, name }: FieldNameOptions) {
+function useRequiredFieldName(name?: string) {
   const field = React.useContext(FormFieldContext);
   const fieldName = name ?? field?.name;
 
   if (!fieldName) {
-    throw new Error(`${componentName} requires a name prop or a parent <Form.Field name="...">.`);
+    throw new Error('A form control requires a name prop or a parent <Form.Field name="...">.');
   }
 
   return fieldName;

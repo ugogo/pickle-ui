@@ -7,7 +7,6 @@ type FormSwitchProps = WithoutAriaInvalid<SwitchProps>;
 
 function FormSwitchRoot({ id, name, ...props }: FormSwitchProps) {
   const field = useFieldValue({
-    componentName: 'Form.Switch',
     defaultValue: props.defaultChecked ?? false,
     name,
   });
