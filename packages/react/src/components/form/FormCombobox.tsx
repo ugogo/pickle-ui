@@ -1,15 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { useController } from 'react-hook-form';
 
 import { Combobox, type ComboboxProps } from './Combobox';
-import {
-  useFormControlProps,
-  useFormMethods,
-  useRequiredFieldName,
-  type WithoutAriaInvalid,
-} from './Form.context';
+import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
 
 // Stable fallback so an unset multiple value keeps the same identity.
 const EMPTY_VALUE: never[] = [];
@@ -19,31 +13,28 @@ type FormComboboxProps<Value, Multiple extends boolean | undefined = false> = Wi
 >;
 
 function FormComboboxChipsInput({
-  id: idProp,
+  id,
   ...props
 }: WithoutAriaInvalid<React.ComponentProps<typeof Combobox.ChipsInput>>) {
-  const controlProps = useFormControlProps({ id: idProp });
+  const controlProps = useFieldControl({ id });
 
   return <Combobox.ChipsInput {...props} {...controlProps} />;
 }
 
 function FormComboboxInput({
-  id: idProp,
+  id,
   ...props
 }: WithoutAriaInvalid<React.ComponentProps<typeof Combobox.Input>>) {
-  const controlProps = useFormControlProps({ id: idProp });
+  const controlProps = useFieldControl({ id });
 
   return <Combobox.Input {...props} {...controlProps} />;
 }
 
 function FormComboboxRoot<Value, Multiple extends boolean | undefined = false>({
-  name: nameProp,
+  name,
   ...props
 }: FormComboboxProps<Value, Multiple>) {
-  const { control } = useFormMethods();
-  const name = useRequiredFieldName(nameProp, 'Form.Combobox');
-  const { field } = useController({
-    control,
+  const field = useFieldValue({
     defaultValue: props.defaultValue,
     name,
   });
@@ -82,5 +73,5 @@ const FormCombobox = Object.assign(FormComboboxRoot, {
   Value: Combobox.Value,
 });
 
-export { FormCombobox, FormComboboxChipsInput, FormComboboxInput, FormComboboxRoot };
+export { FormCombobox };
 export type { FormComboboxProps };

@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { Checkbox } from './Checkbox';
 import { Form } from './Form';
+import { InputGroup } from './InputGroup';
 import { RadioGroup } from './RadioGroup';
 
 type TestFormValues = {
@@ -155,6 +156,160 @@ describe('Form', () => {
       'aria-invalid',
       'true',
     );
+  });
+
+  describe('field label', () => {
+    function LabelForm({ wrapped = false }: { wrapped?: boolean }) {
+      const form = useForm({ defaultValues: { channel: 'email', email: '', role: 'designer' } });
+
+      const select = (
+        <Form.Select>
+          <Form.Select.Trigger>
+            <Form.Select.Value placeholder="Select a role" />
+          </Form.Select.Trigger>
+          <Form.Select.Content>
+            <Form.Select.Item value="designer">Designer</Form.Select.Item>
+          </Form.Select.Content>
+        </Form.Select>
+      );
+
+      const radioGroup = (
+        <Form.RadioGroup>
+          <Form.RadioGroup.Item label="Email" value="email" />
+        </Form.RadioGroup>
+      );
+
+      return (
+        <Form form={form}>
+          <Form.Field label="Email address" name="email">
+            <Form.Input />
+          </Form.Field>
+
+          <Form.Field label="Role" name="role">
+            {wrapped ? <div>{select}</div> : select}
+          </Form.Field>
+
+          <Form.Field label="Channel" name="channel">
+            {wrapped ? <div>{radioGroup}</div> : radioGroup}
+          </Form.Field>
+        </Form>
+      );
+    }
+
+    it.each([
+      ['a direct child', false],
+      ['wrapped in another element', true],
+    ])('gives every control a native label that names it, %s', (_, wrapped) => {
+      render(<LabelForm wrapped={wrapped} />);
+
+      expect(screen.getByText('Email address').tagName).toBe('LABEL');
+      expect(screen.getByText('Role').tagName).toBe('LABEL');
+      expect(screen.getByText('Channel').tagName).toBe('LABEL');
+      expect(screen.getByRole('textbox', { name: 'Email address' })).toBeInTheDocument();
+      expect(screen.getByRole('combobox', { name: 'Role' })).toBeInTheDocument();
+      expect(screen.getByRole('radiogroup', { name: 'Channel' })).toBeInTheDocument();
+    });
+  });
+
+  describe('Form.InputGroup', () => {
+    type NameFormValues = { firstName: string; lastName: string; website: string };
+
+    function NameForm({
+      errors = {},
+      onSubmit,
+    }: {
+      errors?: Partial<NameFormValues>;
+      onSubmit?: (values: NameFormValues) => void;
+    }) {
+      const form = useForm<NameFormValues>({
+        defaultValues: { firstName: '', lastName: '', website: '' },
+      });
+
+      React.useEffect(() => {
+        for (const [name, message] of Object.entries(errors) as [keyof NameFormValues, string][]) {
+          form.setError(name, { message, type: 'manual' });
+        }
+      }, [errors, form]);
+
+      return (
+        <Form form={form} onSubmit={onSubmit}>
+          <Form.Field label="Website" name="website">
+            <Form.InputGroup>
+              <InputGroup.Addon>https://</InputGroup.Addon>
+              <Form.Input />
+            </Form.InputGroup>
+          </Form.Field>
+
+          <Form.Field label="Full name">
+            <Form.InputGroup>
+              <Form.Input name="firstName" />
+              <Form.Input aria-label="Last name" name="lastName" />
+            </Form.InputGroup>
+          </Form.Field>
+
+          <Form.Button type="submit">Submit</Form.Button>
+        </Form>
+      );
+    }
+
+    it('gives the field label to the first input and leaves the others their own', () => {
+      render(<NameForm />);
+
+      expect(screen.getByRole('textbox', { name: 'Website' })).toHaveAttribute('name', 'website');
+      expect(screen.getByRole('textbox', { name: 'Full name' })).toHaveAttribute(
+        'name',
+        'firstName',
+      );
+      expect(screen.getByRole('textbox', { name: 'Last name' })).toHaveAttribute(
+        'name',
+        'lastName',
+      );
+    });
+
+    it('submits each input under its own name', async () => {
+      const handleSubmit = vi.fn();
+      render(<NameForm onSubmit={handleSubmit} />);
+
+      fireEvent.change(screen.getByRole('textbox', { name: 'Full name' }), {
+        target: { value: 'Ada' },
+      });
+      fireEvent.change(screen.getByRole('textbox', { name: 'Last name' }), {
+        target: { value: 'Lovelace' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+
+      await waitFor(() => {
+        expect(handleSubmit).toHaveBeenCalledWith(
+          { firstName: 'Ada', lastName: 'Lovelace', website: '' },
+          expect.anything(),
+        );
+      });
+    });
+
+    it('marks the input invalid and describes it with the field error', async () => {
+      render(<NameForm errors={{ website: 'Enter a URL.' }} />);
+
+      expect(await screen.findByText('Enter a URL.')).toBeInTheDocument();
+
+      const website = screen.getByRole('textbox', { name: 'Website' });
+
+      expect(website).toHaveAttribute('aria-invalid', 'true');
+      expect(website).toHaveAccessibleDescription('Enter a URL.');
+    });
+
+    it('marks only the input whose own name has an error', async () => {
+      render(<NameForm errors={{ lastName: 'Enter a last name.' }} />);
+
+      await waitFor(() => {
+        expect(screen.getByRole('textbox', { name: 'Last name' })).toHaveAttribute(
+          'aria-invalid',
+          'true',
+        );
+      });
+      expect(screen.getByRole('textbox', { name: 'Full name' })).not.toHaveAttribute(
+        'aria-invalid',
+      );
+    });
   });
 
   describe('group fields', () => {
