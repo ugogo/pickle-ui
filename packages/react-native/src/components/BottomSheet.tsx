@@ -1,4 +1,4 @@
-import { BottomSheet, Host, RNHostView, type SnapPoint } from '@expo/ui';
+import { BottomSheet as ExpoBottomSheet, Host, RNHostView, type SnapPoint } from '@expo/ui';
 import { createContext, use, useMemo } from 'react';
 import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
@@ -8,7 +8,7 @@ import { useControllableState } from './_internal/useControllableState';
 import { Button, type ButtonProps } from './Button';
 import { Text, type TextProps } from './Text';
 
-type DrawerContextValue = {
+type BottomSheetContextValue = {
   open: boolean;
   setOpen: (open: boolean) => void;
   snapPoints?: readonly number[];
@@ -23,13 +23,13 @@ type WebElement = {
   style: { animation: string; transform: string };
 };
 
-const DrawerContext = createContext<DrawerContextValue | null>(null);
+const BottomSheetContext = createContext<BottomSheetContextValue | null>(null);
 /** Whether the content shows its close button, which the header keeps clear of. */
-const DrawerCloseButtonContext = createContext(false);
+const BottomSheetCloseButtonContext = createContext(false);
 
-export type DrawerCloseProps = ButtonProps;
+export type BottomSheetCloseProps = ButtonProps;
 
-export type DrawerContentProps = React.ComponentProps<typeof View> & {
+export type BottomSheetContentProps = React.ComponentProps<typeof View> & {
   /** Accessible name of the close icon button. Defaults to `"Close"`. */
   closeLabel?: string;
   /**
@@ -38,16 +38,16 @@ export type DrawerContentProps = React.ComponentProps<typeof View> & {
   showCloseButton?: boolean;
 };
 
-export type DrawerDescriptionProps = Omit<TextProps, 'tone' | 'variant'>;
-export type DrawerFooterProps = React.ComponentProps<typeof View>;
-export type DrawerHeaderProps = React.ComponentProps<typeof View>;
-export type DrawerPanelProps = React.ComponentProps<typeof ScrollView>;
-export type DrawerProps = {
+export type BottomSheetDescriptionProps = Omit<TextProps, 'tone' | 'variant'>;
+export type BottomSheetFooterProps = React.ComponentProps<typeof View>;
+export type BottomSheetHeaderProps = React.ComponentProps<typeof View>;
+export type BottomSheetPanelProps = React.ComponentProps<typeof ScrollView>;
+export type BottomSheetProps = {
   children?: React.ReactNode;
-  /** Whether the drawer is initially open. Defaults to `false`. */
+  /** Whether the sheet is initially open. Defaults to `false`. */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** Whether the drawer is open. Use with `onOpenChange` to control it. */
+  /** Whether the sheet is open. Use with `onOpenChange` to control it. */
   open?: boolean;
   /**
    * Heights the sheet rests at, as Base UI's: a number from 0 to 1 is a
@@ -57,21 +57,11 @@ export type DrawerProps = {
    */
   snapPoints?: readonly number[];
 };
-export type DrawerTitleProps = Omit<TextProps, 'tone' | 'variant'>;
-export type DrawerTriggerProps = ButtonProps;
+export type BottomSheetTitleProps = Omit<TextProps, 'tone' | 'variant'>;
+export type BottomSheetTriggerProps = ButtonProps;
 
-/** The web's `IconX`, drawn with two bars: the package ships no icon set. */
-function CloseIcon() {
-  return (
-    <View className="size-4 items-center justify-center opacity-80">
-      <View className="bg-foreground absolute h-[1.5px] w-4 rotate-45 rounded-full" />
-      <View className="bg-foreground absolute h-[1.5px] w-4 -rotate-45 rounded-full" />
-    </View>
-  );
-}
-
-function DrawerClose({ onPress, ...props }: DrawerCloseProps) {
-  const { setOpen } = useDrawer('Close');
+function BottomSheetClose({ onPress, ...props }: BottomSheetCloseProps) {
+  const { setOpen } = useBottomSheet('Close');
 
   return (
     <Button
@@ -88,23 +78,23 @@ function DrawerClose({ onPress, ...props }: DrawerCloseProps) {
  * The bottom sheet, presented through Expo UI's `BottomSheet`: SwiftUI's sheet
  * on iOS, Material's on Android, a `<dialog>` on the web. The system draws the
  * sheet's shape, grabber and backdrop, follows the finger and sizes the sheet
- * to its content, or to the drawer's `snapPoints`. On the web, the grabber is
+ * to its content, or to the sheet's `snapPoints`. On the web, the grabber is
  * this component's, placed like iOS's.
  */
-function DrawerContent({
+function BottomSheetContent({
   children,
   className,
   closeLabel = 'Close',
   showCloseButton = false,
   style,
   ...props
-}: DrawerContentProps) {
-  const { open, setOpen, snapPoints } = useDrawer('Content');
+}: BottomSheetContentProps) {
+  const { open, setOpen, snapPoints } = useBottomSheet('Content');
   const background = useColorToken('popover');
   const { height: windowHeight, width: windowWidth } = useWindowDimensions();
   // Material sizes its sheet to the content, so on Android the content takes
   // the largest snap point's height; elsewhere it fills the sheet. Without snap
-  // points, it shrinks to the sheet's max height and `Drawer.Panel` scrolls.
+  // points, it shrinks to the sheet's max height and `BottomSheet.Panel` scrolls.
   const androidHeight =
     Platform.OS === 'android' && snapPoints
       ? Math.max(...snapPoints.map((point) => toHeight(point, windowHeight)))
@@ -116,7 +106,9 @@ function DrawerContent({
       style={[androidHeight === undefined ? null : { height: androidHeight }, style]}
       {...props}
     >
-      <DrawerCloseButtonContext value={showCloseButton}>{children}</DrawerCloseButtonContext>
+      <BottomSheetCloseButtonContext value={showCloseButton}>
+        {children}
+      </BottomSheetCloseButtonContext>
       {showCloseButton ? (
         <Button
           accessibilityLabel={closeLabel}
@@ -132,7 +124,7 @@ function DrawerContent({
   );
 
   const sheet = (
-    <BottomSheet
+    <ExpoBottomSheet
       containerColor={background}
       // The parts pad themselves. On iOS the top clears the grabber drawn over
       // the content and, with the header's 4pt, matches the web header's 24px;
@@ -165,7 +157,7 @@ function DrawerContent({
           {content}
         </RNHostView>
       )}
-    </BottomSheet>
+    </ExpoBottomSheet>
   );
 
   if (Platform.OS !== 'ios') {
@@ -182,12 +174,12 @@ function DrawerContent({
   );
 }
 
-function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
+function BottomSheetDescription({ className, ...props }: BottomSheetDescriptionProps) {
   return <Text className={className} tone="muted" variant="body" {...props} />;
 }
 
 /** The sheet keeps its content above the home indicator, so no bottom inset. */
-function DrawerFooter({ className, ...props }: DrawerFooterProps) {
+function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
   return (
     <View
       className={cn(
@@ -199,8 +191,8 @@ function DrawerFooter({ className, ...props }: DrawerFooterProps) {
   );
 }
 
-function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
-  const hasCloseButton = use(DrawerCloseButtonContext);
+function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
+  const hasCloseButton = use(BottomSheetCloseButtonContext);
 
   return (
     <View
@@ -215,8 +207,12 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
  * The scrolling body between the header and the footer. With snap points, it
  * fills the height they leave.
  */
-function DrawerPanel({ className, contentContainerClassName, ...props }: DrawerPanelProps) {
-  const { snapPoints } = useDrawer('Panel');
+function BottomSheetPanel({
+  className,
+  contentContainerClassName,
+  ...props
+}: BottomSheetPanelProps) {
+  const { snapPoints } = useBottomSheet('Panel');
 
   return (
     <ScrollView
@@ -230,13 +226,13 @@ function DrawerPanel({ className, contentContainerClassName, ...props }: DrawerP
   );
 }
 
-function DrawerRoot({
+function BottomSheetRoot({
   children,
   defaultOpen = false,
   onOpenChange,
   open: openProp,
   snapPoints,
-}: DrawerProps) {
+}: BottomSheetProps) {
   const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange);
   const value = useMemo(
     // An empty list is no snap points, as Expo UI reads it.
@@ -248,15 +244,15 @@ function DrawerRoot({
     [open, setOpen, snapPoints],
   );
 
-  return <DrawerContext value={value}>{children}</DrawerContext>;
+  return <BottomSheetContext value={value}>{children}</BottomSheetContext>;
 }
 
-function DrawerTitle({ className, ...props }: DrawerTitleProps) {
+function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
   return <Text className={cn('font-heading leading-snug', className)} variant="h4" {...props} />;
 }
 
-function DrawerTrigger({ onPress, ...props }: DrawerTriggerProps) {
-  const { setOpen } = useDrawer('Trigger');
+function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {
+  const { setOpen } = useBottomSheet('Trigger');
 
   return (
     <Button
@@ -266,6 +262,16 @@ function DrawerTrigger({ onPress, ...props }: DrawerTriggerProps) {
       }}
       {...props}
     />
+  );
+}
+
+/** The web's `IconX`, drawn with two bars: the package ships no icon set. */
+function CloseIcon() {
+  return (
+    <View className="size-4 items-center justify-center opacity-80">
+      <View className="bg-foreground absolute h-[1.5px] w-4 rotate-45 rounded-full" />
+      <View className="bg-foreground absolute h-[1.5px] w-4 -rotate-45 rounded-full" />
+    </View>
   );
 }
 
@@ -300,21 +306,21 @@ function toSnapPoint(snapPoint: number): SnapPoint {
   return snapPoint <= 1 ? { fraction: snapPoint } : { height: snapPoint };
 }
 
-function useDrawer(part: string) {
-  const context = use(DrawerContext);
-  if (!context) throw new Error(`Drawer.${part} must be inside a Drawer.`);
+function useBottomSheet(part: string) {
+  const context = use(BottomSheetContext);
+  if (!context) throw new Error(`BottomSheet.${part} must be inside a BottomSheet.`);
   return context;
 }
 
-const Drawer = Object.assign(DrawerRoot, {
-  Close: DrawerClose,
-  Content: DrawerContent,
-  Description: DrawerDescription,
-  Footer: DrawerFooter,
-  Header: DrawerHeader,
-  Panel: DrawerPanel,
-  Title: DrawerTitle,
-  Trigger: DrawerTrigger,
+const BottomSheet = Object.assign(BottomSheetRoot, {
+  Close: BottomSheetClose,
+  Content: BottomSheetContent,
+  Description: BottomSheetDescription,
+  Footer: BottomSheetFooter,
+  Header: BottomSheetHeader,
+  Panel: BottomSheetPanel,
+  Title: BottomSheetTitle,
+  Trigger: BottomSheetTrigger,
 });
 
-export { Drawer };
+export { BottomSheet };

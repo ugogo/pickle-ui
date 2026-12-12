@@ -12,16 +12,20 @@ import {
   type DrawerDescriptionProps,
   type DrawerFooterProps,
   type DrawerHeaderProps,
+  drawerInsetClassName,
   type DrawerPanelProps,
   drawerSwipeTransitionClassName,
   type DrawerTitleProps,
   type DrawerTriggerProps,
 } from './Drawer';
 
-// The top padding leaves 3rem of the page above a sheet as tall as the viewport.
-// `touch-none` keeps the page from panning or pulling to refresh under a drag.
-const bottomSheetViewportClassName =
-  'fixed inset-0 z-50 flex touch-none flex-col justify-end pt-12';
+// The top padding leaves 3rem of the page above a sheet as tall as the viewport, and the sides
+// keep an inset `Drawer`'s gap. `touch-none` keeps the page from panning or pulling to refresh
+// under a drag.
+const bottomSheetViewportClassName = cn(
+  'fixed inset-0 z-50 flex touch-none flex-col justify-end px-(--inset) pt-12',
+  drawerInsetClassName,
+);
 
 const bottomSheetPopupClassName = cn(
   'bg-popover text-popover-foreground relative flex max-h-full w-full min-w-0 flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none not-dark:bg-clip-padding',

@@ -53,8 +53,8 @@ whatever color tokens you use. Import it after Tailwind to get the
 ## Theme
 
 `@pickle-ui/tokens/theme` exports `createTheme`, which derives the
-brand-dependent tokens (`--primary`, `--primary-foreground`, `--ring` and
-their sidebar counterparts) for the light and dark themes from one color,
+brand-dependent tokens (`--primary`, `--primary-foreground` and `--ring`)
+for the light and dark themes from one color,
 and `themeToCss`, which writes the result as CSS rules for the web. The
 component packages re-export them as `@pickle-ui/react/theme` and
 `@pickle-ui/react-native/theme`; import from there in an app.

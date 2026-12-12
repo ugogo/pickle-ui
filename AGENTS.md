@@ -48,7 +48,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, internal bu
 - **Package manager:** pnpm workspaces (use `pnpm`, not `npm`/`yarn`). Run scripts from the repository root; they fan out to every package (`pnpm -r`). Target one package with `pnpm --filter @pickle-ui/react <script>`.
 - **Dependencies:** shared lint and format tooling goes in the root `package.json`; anything a package builds, tests or ships with goes in that package's `package.json`.
 - **Upgrades:** an upgrade moves dev dependencies and the lockfile freely, but raises a package's `dependencies` range only when its code needs the newer release. Apps that wait a day before installing a new release (pnpm's `minimumReleaseAge`) can't install a version whose minimum shipped the same day.
-- **Dev / Storybook:** `pnpm run dev` (Storybook for `@pickle-ui/react` on port 6006), `pnpm run dev:native` (Storybook for `@pickle-ui/react-native` on port 6007). GitHub Pages serves the web one at the root and the React Native one under `/react-native/`.
+- **Dev / Storybook:** `pnpm run storybook:web` (Storybook for `@pickle-ui/react` on port 6006), `pnpm run storybook:native` (Storybook for `@pickle-ui/react-native` on port 6007). GitHub Pages serves the web one at the root and the React Native one under `/react-native/`.
 - **Typecheck:** `pnpm run typecheck`.
 - **Build packages:** `pnpm run build`.
 
@@ -109,6 +109,11 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - Visual variants use `cva` with `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
   - Set the default in the destructured props (`size = 'md'`) so an explicit `null` skips both the classes and the attribute.
   - `data-size` only holds a name from the size scale (`xs`, `sm`, `md`, `lg`, `xl`; default `md`), never a number. A prop that also accepts a number (`Input`'s native `size`) writes the scale size it renders.
+  - Font weight follows what the text does, on web and native:
+    - **400** (the default, no class): text you read: body, descriptions, values, table cells, error messages, tooltips.
+    - **500** (`font-medium`): text you act on or that names something: buttons, tabs, items, chips, badges, labels, group labels, table headers, a compact part's title (`Alert.Title`, `Toast.Title`).
+    - **600** (`font-semibold`): headings, through `Text`'s `h1`–`h4` or a title that is one (`Card.Title`, `Dialog.Title`).
+    - Never set 500 on running text: a font without that weight falls back to 400 or 700 on Android.
   - `classNames` (`SlotClassNames`) is only for a facade that renders several parts from one set of props.
 - **Overlays** (Popover, Dialog, Menu, Tooltip…): `Content` owns the portal, the positioner or backdrop, and the popup, so consumers write `<X.Content>` and nothing else. It accepts the positioner's `side`, `align`, `sideOffset` and `alignOffset` with the library's defaults.
 - **`'use client'`**: add it only to modules that call hooks, create context, or attach event handlers themselves. Base UI parts carry their own directive, so thin wrappers stay server-safe and their compound parts work from React Server Components.

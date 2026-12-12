@@ -5,6 +5,7 @@ import { IconCheck, IconPlus, IconSelector, IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { popupGroupLabelClassName, popupSeparatorClassName } from '../_internal/popup-styles';
 import { Input } from './Input';
 
 type ComboboxChipProps = React.ComponentProps<typeof ComboboxPrimitive.Chip> & {
@@ -355,7 +356,7 @@ function ComboboxGroup({ className, ...props }: ComboboxGroupProps) {
 function ComboboxGroupLabel({ className, ...props }: ComboboxGroupLabelProps) {
   return (
     <ComboboxPrimitive.GroupLabel
-      className={cn('text-muted-foreground px-2 py-1.5 text-xs', className)}
+      className={cn(popupGroupLabelClassName, className)}
       data-slot="combobox-group-label"
       {...props}
     />
@@ -474,7 +475,7 @@ function ComboboxRoot<Value, Multiple extends boolean | undefined = false>({
 function ComboboxSeparator({ className, ...props }: ComboboxSeparatorProps) {
   return (
     <ComboboxPrimitive.Separator
-      className={cn('bg-border/50 pointer-events-none -mx-1 my-1 h-px', className)}
+      className={cn(popupSeparatorClassName, className)}
       data-slot="combobox-separator"
       {...props}
     />

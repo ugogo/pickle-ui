@@ -2,6 +2,7 @@ import { createContext, use, useMemo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
+import { Pop } from '../_internal/Pop';
 import { useControllableState } from '../_internal/useControllableState';
 
 // Same sizes as `RadioGroup` in @pickle-ui/react. `hitSlop` stretches the
@@ -83,11 +84,11 @@ function RadioGroupItem({
           className,
         )}
       >
-        {checked ? (
+        <Pop visible={checked}>
           <View
             className={cn('bg-primary rounded-full', indicatorClasses[size], classNames?.indicator)}
           />
-        ) : null}
+        </Pop>
       </View>
       {label ? (
         <Text

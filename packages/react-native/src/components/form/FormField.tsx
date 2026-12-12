@@ -55,7 +55,7 @@ export function FormField({
   );
 
   return (
-    <View className={cn('gap-2.5', className)} {...props}>
+    <View className={cn('gap-2', className)} {...props}>
       {label ? (
         <FormLabel nativeID={labelId} onPress={() => controlRef.current?.focus()}>
           {label}

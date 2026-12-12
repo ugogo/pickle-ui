@@ -43,10 +43,7 @@ function TableCell({ className, ...props }: TableCellProps) {
 function TableFooter({ className, ...props }: TableFooterProps) {
   return (
     <tfoot
-      className={cn(
-        'bg-muted/50 font-medium [&>tr]:last:border-b-0 [&>tr:first-child>*]:border-t',
-        className,
-      )}
+      className={cn('bg-muted/50 [&>tr]:last:border-b-0 [&>tr:first-child>*]:border-t', className)}
       data-slot="table-footer"
       {...props}
     />

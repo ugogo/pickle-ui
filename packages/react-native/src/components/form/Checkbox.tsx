@@ -1,6 +1,9 @@
-import { Pressable, Text, View } from 'react-native';
+import { useMemo } from 'react';
+import { Animated, Pressable, Text, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
+import { useAnimatedTo } from '../_internal/motion';
+import { Pop } from '../_internal/Pop';
 import { useControllableState } from '../_internal/useControllableState';
 
 // Same box sizes as `Checkbox` in @pickle-ui/react. `hitSlop` stretches the
@@ -19,6 +22,8 @@ const checkClasses = {
   sm: 'h-[7px] w-[4px] border-b-[1.25px] border-r-[1.25px]',
 } as const;
 const minusClasses = { md: 'h-[1.5px] w-2', sm: 'h-[1.25px] w-1.5' } as const;
+// The square the check is drawn in, wiped from left to right.
+const tickSize = { md: 12, sm: 10 } as const;
 
 export type CheckboxProps = Omit<
   React.ComponentProps<typeof Pressable>,
@@ -118,35 +123,69 @@ function CheckboxBox({
   size: 'md' | 'sm';
 }) {
   const filled = checked && !indeterminate;
+  // The fill fades like the web indicator, and the check is revealed once the fill shows. Once
+  // the fill has faded out, the check hides again, so it draws on the next check.
+  const fill = useAnimatedTo({ duration: 100, toValue: filled ? 1 : 0 });
+  const tick = useAnimatedTo(
+    filled ? { delay: 50, duration: 150, toValue: 1 } : { delay: 100, duration: 0, toValue: 0 },
+  );
+
+  const side = tickSize[size];
+  // The clip slides in from the left while its content slides the other way, so the check
+  // stays put and shows from left to right.
+  const [clipX, contentX] = useMemo(
+    () => [
+      tick.interpolate({ inputRange: [0, 1], outputRange: [-side, 0] }),
+      tick.interpolate({ inputRange: [0, 1], outputRange: [side, 0] }),
+    ],
+    [side, tick],
+  );
 
   return (
     <View
       className={cn(
-        'items-center justify-center rounded-[4px] border shadow-xs shadow-black/5',
+        'border-input bg-background dark:bg-input/32 items-center justify-center rounded-[4px] border shadow-xs shadow-black/5',
         boxClasses[size],
-        // A checked box is filled in both themes, so the dark input
-        // background must not apply to it.
-        filled
-          ? 'border-primary bg-primary'
-          : cn('border-input bg-background dark:bg-input/32', invalid && 'border-destructive/36'),
+        invalid && 'border-destructive/36',
         (checked || indeterminate || invalid || disabled) && 'shadow-none',
         disabled && 'opacity-64',
         className,
       )}
     >
-      {indeterminate ? (
+      <Animated.View
+        className="bg-primary absolute -inset-px items-center justify-center rounded-[4px]"
+        pointerEvents="none"
+        style={{ opacity: fill }}
+        testID="checkbox-fill"
+      >
+        <Animated.View
+          style={{
+            height: side,
+            overflow: 'hidden',
+            transform: [{ translateX: clipX }],
+            width: side,
+          }}
+          testID="checkbox-check"
+        >
+          <Animated.View
+            className="items-center justify-center"
+            style={{ height: side, transform: [{ translateX: contentX }], width: side }}
+          >
+            <View
+              className={cn(
+                'border-primary-foreground -mt-px rotate-45',
+                checkClasses[size],
+                indicatorClassName,
+              )}
+            />
+          </Animated.View>
+        </Animated.View>
+      </Animated.View>
+      <Pop visible={indeterminate}>
         <View
           className={cn('bg-foreground rounded-full', minusClasses[size], indicatorClassName)}
         />
-      ) : checked ? (
-        <View
-          className={cn(
-            'border-primary-foreground -mt-px rotate-45',
-            checkClasses[size],
-            indicatorClassName,
-          )}
-        />
-      ) : null}
+      </Pop>
     </View>
   );
 }

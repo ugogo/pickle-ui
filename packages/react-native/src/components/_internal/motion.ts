@@ -1,0 +1,57 @@
+import { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Easing, Platform } from 'react-native';
+
+let reduceMotion: boolean | undefined;
+
+/**
+ * An animated value that eases to `toValue` whenever it changes, like the web's `ease-out`
+ * transitions, and starts there, so a value already set on mount doesn't animate. It jumps when
+ * the system asks for less motion, as the web's `motion-reduce:transition-none` does.
+ */
+export function useAnimatedTo({
+  delay = 0,
+  duration,
+  toValue,
+}: {
+  /** Milliseconds to wait before easing. */
+  delay?: number;
+  /** Milliseconds the easing takes. */
+  duration: number;
+  toValue: number;
+}) {
+  // `useAnimatedValue` would do, but react-native-web doesn't export it.
+  const [value] = useState(() => new Animated.Value(toValue));
+  const target = useRef(toValue);
+
+  useEffect(() => {
+    if (target.current === toValue) return;
+    target.current = toValue;
+    const instant = prefersReducedMotion();
+    const animation = Animated.timing(value, {
+      delay: instant ? 0 : delay,
+      duration: instant ? 0 : duration,
+      easing: Easing.out(Easing.cubic),
+      toValue,
+      // react-native-web has no native driver and warns when asked for it.
+      useNativeDriver: Platform.OS !== 'web',
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [delay, duration, toValue, value]);
+
+  return value;
+}
+
+/** Whether the system asks for less motion: read on first use, then kept current. */
+function prefersReducedMotion() {
+  if (reduceMotion === undefined) {
+    reduceMotion = false;
+    void AccessibilityInfo.isReduceMotionEnabled().then((enabled) => {
+      reduceMotion = enabled;
+    });
+    AccessibilityInfo.addEventListener('reduceMotionChanged', (enabled) => {
+      reduceMotion = enabled;
+    });
+  }
+  return reduceMotion;
+}

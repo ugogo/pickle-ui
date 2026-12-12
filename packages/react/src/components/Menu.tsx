@@ -4,6 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
+import { popupGroupLabelClassName, popupSeparatorClassName } from './_internal/popup-styles';
 import { Text, type TextProps } from './Text';
 
 type MenuCheckboxItemProps = React.ComponentProps<typeof MenuPrimitive.CheckboxItem>;
@@ -99,7 +100,7 @@ function MenuGroup({ ...props }: MenuGroupProps) {
 function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
   return (
     <MenuPrimitive.GroupLabel
-      className={cn('text-muted-foreground px-2 py-1.5 text-xs', className)}
+      className={cn(popupGroupLabelClassName, className)}
       data-slot="menu-group-label"
       {...props}
     />
@@ -148,7 +149,7 @@ function MenuRoot({ ...props }: MenuProps) {
 function MenuSeparator({ className, ...props }: MenuSeparatorProps) {
   return (
     <MenuPrimitive.Separator
-      className={cn('bg-border/50 -mx-1 my-1 h-px', className)}
+      className={cn(popupSeparatorClassName, className)}
       data-slot="menu-separator"
       {...props}
     />

@@ -1,4 +1,4 @@
-import { Badge, Card, cn, Drawer, Text, XStack } from '@pickle-ui/react-native';
+import { Badge, BottomSheet, Card, cn, Text, XStack } from '@pickle-ui/react-native';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -11,7 +11,7 @@ type ProjectListProps = {
 
 export function ProjectList({ onShip, projects }: ProjectListProps) {
   const [open, setOpen] = useState(false);
-  // Kept after closing, so the drawer keeps its content while it slides away.
+  // Kept after closing, so the sheet keeps its content while it slides away.
   const [selectedId, setSelectedId] = useState<null | string>(null);
   const selected = projects.find((project) => project.id === selectedId);
 
@@ -49,34 +49,34 @@ export function ProjectList({ onShip, projects }: ProjectListProps) {
         ))}
       </Card.Content>
 
-      {/* A controlled Drawer: the rows open it, so it needs no Drawer.Trigger. */}
-      <Drawer onOpenChange={setOpen} open={open}>
-        <Drawer.Content>
+      {/* A controlled BottomSheet: the rows open it, so it needs no BottomSheet.Trigger. */}
+      <BottomSheet onOpenChange={setOpen} open={open}>
+        <BottomSheet.Content>
           {selected ? (
             <>
-              <Drawer.Header>
-                <Drawer.Title>{selected.name}</Drawer.Title>
-                <Drawer.Description>Owned by {selected.owner}</Drawer.Description>
-              </Drawer.Header>
-              <Drawer.Panel>
+              <BottomSheet.Header>
+                <BottomSheet.Title>{selected.name}</BottomSheet.Title>
+                <BottomSheet.Description>Owned by {selected.owner}</BottomSheet.Description>
+              </BottomSheet.Header>
+              <BottomSheet.Panel>
                 <XStack align="center" justify="between">
                   <Text tone="muted">Status</Text>
                   <Badge variant={selected.status}>{STATUS_LABELS[selected.status]}</Badge>
                 </XStack>
-              </Drawer.Panel>
-              <Drawer.Footer>
-                <Drawer.Close variant="outline">Done</Drawer.Close>
-                <Drawer.Close
+              </BottomSheet.Panel>
+              <BottomSheet.Footer>
+                <BottomSheet.Close variant="outline">Done</BottomSheet.Close>
+                <BottomSheet.Close
                   disabled={selected.status === 'success'}
                   onPress={() => onShip(selected.id)}
                 >
                   Mark as shipped
-                </Drawer.Close>
-              </Drawer.Footer>
+                </BottomSheet.Close>
+              </BottomSheet.Footer>
             </>
           ) : null}
-        </Drawer.Content>
-      </Drawer>
+        </BottomSheet.Content>
+      </BottomSheet>
     </Card>
   );
 }

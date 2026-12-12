@@ -9,7 +9,7 @@ export function FormError({ className, ...props }: FormErrorProps) {
   return (
     <Text
       accessibilityLiveRegion="polite"
-      className={cn('text-destructive font-sans text-sm font-medium', className)}
+      className={cn('text-destructive font-sans text-sm', className)}
       role="alert"
       {...props}
     />

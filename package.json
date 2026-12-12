@@ -8,8 +8,8 @@
     "url": "git+https://github.com/ugogo/pickle-ui.git"
   },
   "scripts": {
-    "dev": "pnpm --filter @pickle-ui/react dev",
-    "dev:native": "pnpm --filter @pickle-ui/react-native dev",
+    "storybook:native": "pnpm --filter @pickle-ui/react-native dev",
+    "storybook:web": "pnpm --filter @pickle-ui/react dev",
     "build": "pnpm -r run build",
     "build-storybook": "pnpm -r run build-storybook",
     "example:web": "pnpm --filter @pickle-ui/example-web dev",

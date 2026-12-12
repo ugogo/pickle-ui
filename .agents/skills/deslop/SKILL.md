@@ -18,7 +18,7 @@ Report in one to three sentences what you changed.
 
 These rules cover Markdown (READMEs, `AGENTS.md`, ADRs, changesets) and code comments, JSDoc included. Follow them when you write, not only when you deslop. Write for a reader who skims: the essential first, nothing else.
 
-Leave alone: `plans/` (an audit's record), `.agents/skills/coss` and `.agents/skills/improve` (upstream copies), `CHANGELOG.md` files (Changesets writes them) and `uniwind-types.d.ts` (Uniwind writes it).
+Leave alone: `.agents/skills/coss` and `.agents/skills/improve` (upstream copies), `CHANGELOG.md` files (Changesets writes them) and `uniwind-types.d.ts` (Uniwind writes it).
 
 ### Code
 
