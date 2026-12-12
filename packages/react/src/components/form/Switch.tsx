@@ -4,6 +4,7 @@ import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { toggleLabelAfterControlClassName } from '../_internal/toggle-styles';
 
 type SwitchControlProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
   classNames?: SlotClassNames<'thumb'>;
@@ -40,8 +41,8 @@ function SwitchControl({ className, classNames, ...props }: SwitchControlProps) 
           'bg-background pointer-events-none block aspect-square h-full origin-left',
           'rounded-(--thumb-size) shadow-sm/5 ring-0 will-change-transform',
           '[transition:translate_.15s,border-radius_.15s,scale_.1s_.1s,transform-origin_.15s]',
-          'in-[[role=switch]:active,[data-slot=label]:active,[data-slot=field-label]:active]:rounded-[var(--thumb-size)/calc(var(--thumb-size)*1.1)]',
-          'in-[[role=switch]:active,[data-slot=label]:active,[data-slot=field-label]:active]:not-data-disabled:scale-x-110',
+          'in-[[role=switch]:active,[data-slot=field-label]:active]:rounded-[var(--thumb-size)/calc(var(--thumb-size)*1.1)]',
+          'in-[[role=switch]:active,[data-slot=field-label]:active]:not-data-disabled:scale-x-110',
           'data-checked:origin-[var(--thumb-size)_50%]',
           'data-checked:translate-x-[calc(var(--thumb-size)-4px)]',
           classNames?.thumb,
@@ -55,13 +56,7 @@ function SwitchControl({ className, classNames, ...props }: SwitchControlProps) 
 function SwitchLabel({ className, htmlFor, ...props }: SwitchLabelProps) {
   return (
     <label
-      className={cn(
-        'flex items-center gap-2 text-sm leading-none font-medium',
-        'group-data-[disabled=true]:pointer-events-none',
-        'group-data-[disabled=true]:opacity-50',
-        'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
-        className,
-      )}
+      className={cn(toggleLabelAfterControlClassName, 'flex items-center gap-2', className)}
       data-slot="switch-label"
       htmlFor={htmlFor}
       {...props}

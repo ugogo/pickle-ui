@@ -4,6 +4,7 @@ import { Animated, Pressable, Text, View } from 'react-native';
 import { cn } from '../../lib/cn';
 import { useAnimatedTo } from '../_internal/motion';
 import { Pop } from '../_internal/Pop';
+import { toggleLabelClassName } from '../_internal/toggle-styles';
 import { useControllableState } from '../_internal/useControllableState';
 
 // Same box sizes as `Checkbox` in @pickle-ui/react. `hitSlop` stretches the
@@ -91,15 +92,7 @@ export function Checkbox({
         size={size}
       />
       {label ? (
-        <Text
-          className={cn(
-            'text-foreground font-sans text-sm leading-none font-medium',
-            disabled && 'opacity-50',
-            classNames?.label,
-          )}
-        >
-          {label}
-        </Text>
+        <Text className={cn(toggleLabelClassName({ disabled }), classNames?.label)}>{label}</Text>
       ) : null}
     </Pressable>
   );

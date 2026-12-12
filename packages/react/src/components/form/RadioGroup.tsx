@@ -5,6 +5,10 @@ import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import {
+  toggleLabelAroundControlClassName,
+  toggleLabelDisabledClassName,
+} from '../_internal/toggle-styles';
 
 type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
   classNames?: SlotClassNames<'indicator' | 'label'>;
@@ -105,10 +109,9 @@ function RadioGroupItemLabel({
   return (
     <label
       className={cn(
-        'flex cursor-pointer items-center gap-2 text-sm leading-none font-medium',
-        disabled && 'text-muted-foreground cursor-not-allowed',
-        'has-[>[data-slot=radio][data-disabled]]:text-muted-foreground',
-        'has-[>[data-slot=radio][data-disabled]]:cursor-not-allowed',
+        toggleLabelAroundControlClassName,
+        'flex cursor-pointer items-center gap-2',
+        disabled && toggleLabelDisabledClassName,
         className,
       )}
       data-slot="radio-label"

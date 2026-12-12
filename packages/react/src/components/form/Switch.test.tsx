@@ -9,6 +9,16 @@ describe('Switch', () => {
     expect(screen.getByRole('switch', { name: 'Notifications' })).toBeInTheDocument();
   });
 
+  it('mutes the label that follows a disabled switch', () => {
+    render(<Switch disabled label="Product updates" />);
+
+    const label = screen.getByText('Product updates');
+
+    // The rule reads the hidden input Base UI renders right before the label.
+    expect(label.previousElementSibling).toBeDisabled();
+    expect(label).toHaveClass('[input:disabled+&]:text-muted-foreground');
+  });
+
   it('applies classNames to the field, thumb, and label slots', () => {
     const { container } = render(
       <Switch

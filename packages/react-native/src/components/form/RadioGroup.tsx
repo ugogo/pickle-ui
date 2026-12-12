@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { Pop } from '../_internal/Pop';
+import { toggleLabelClassName } from '../_internal/toggle-styles';
 import { useControllableState } from '../_internal/useControllableState';
 
 // Same sizes as `RadioGroup` in @pickle-ui/react. `hitSlop` stretches the
@@ -91,15 +92,7 @@ function RadioGroupItem({
         </Pop>
       </View>
       {label ? (
-        <Text
-          className={cn(
-            'font-sans text-sm leading-none font-medium',
-            disabled ? 'text-muted-foreground' : 'text-foreground',
-            classNames?.label,
-          )}
-        >
-          {label}
-        </Text>
+        <Text className={cn(toggleLabelClassName({ disabled }), classNames?.label)}>{label}</Text>
       ) : null}
     </Pressable>
   );

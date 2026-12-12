@@ -58,6 +58,15 @@ describe('Checkbox', () => {
     expect(screen.getByRole('checkbox', { name: 'Partial' })).toBePartiallyChecked();
   });
 
+  it('mutes the label of a disabled checkbox, like a disabled radio', async () => {
+    await render(<Checkbox disabled label="Accept terms" />);
+
+    expect(screen.getByText('Accept terms')).toHaveProp(
+      'className',
+      expect.stringContaining('text-muted-foreground'),
+    );
+  });
+
   it('is disabled and ignores presses', async () => {
     await render(<Checkbox accessibilityLabel="Accept" disabled />);
     const checkbox = screen.getByRole('checkbox', { name: 'Accept' });

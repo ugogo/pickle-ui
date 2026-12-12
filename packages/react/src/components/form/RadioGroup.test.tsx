@@ -95,6 +95,20 @@ describe('RadioGroup', () => {
     );
   });
 
+  it('mutes the labels of a disabled group through their radios', () => {
+    render(
+      <RadioGroup disabled>
+        <RadioGroup.Item label="Email" value="email" />
+      </RadioGroup>,
+    );
+
+    const label = screen.getByText('Email').closest('[data-slot="radio-label"]');
+
+    // The rule reads the disabled radio the label wraps.
+    expect(label?.querySelector(':scope > [data-disabled]')).toBeInTheDocument();
+    expect(label).toHaveClass('has-[>[data-disabled]]:text-muted-foreground');
+  });
+
   it('supports arrow-key roving focus between items', () => {
     render(
       <RadioGroup defaultValue="a">

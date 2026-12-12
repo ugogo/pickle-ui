@@ -5,6 +5,7 @@ import { IconCheck, IconMinus } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { toggleLabelAfterControlClassName } from '../_internal/toggle-styles';
 
 type CheckboxLabelProps = Omit<React.ComponentProps<'label'>, 'htmlFor'> & {
   htmlFor: string;
@@ -96,11 +97,7 @@ function CheckboxControl({
 function CheckboxLabel({ className, htmlFor, ...props }: CheckboxLabelProps) {
   return (
     <label
-      className={cn(
-        'text-sm leading-none font-medium',
-        'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
-        className,
-      )}
+      className={cn(toggleLabelAfterControlClassName, className)}
       data-slot="checkbox-label"
       htmlFor={htmlFor}
       {...props}

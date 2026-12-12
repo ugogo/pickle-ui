@@ -77,6 +77,16 @@ describe('Checkbox', () => {
     expect(screen.getByText('Composed label')).toHaveAttribute('data-slot', 'checkbox-label');
   });
 
+  it('mutes the label that follows a disabled checkbox', () => {
+    render(<Checkbox disabled label="Accept terms" />);
+
+    const label = screen.getByText('Accept terms');
+
+    // The rule reads the hidden input Base UI renders right before the label.
+    expect(label.previousElementSibling).toBeDisabled();
+    expect(label).toHaveClass('[input:disabled+&]:text-muted-foreground');
+  });
+
   it('applies classNames to the field, indicator, and label slots', () => {
     const { container } = render(
       <Checkbox
