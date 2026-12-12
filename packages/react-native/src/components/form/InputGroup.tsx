@@ -109,11 +109,13 @@ function InputGroupInput({ className, disabled, invalid, ref, ...props }: InputG
   const inputRef = useRef<null | TextInputInstance>(null);
   useImperativeHandle(ref, () => inputRef.current as TextInputInstance);
 
-  // A layout effect, so the frame never paints without the input's state.
+  // The web's group reads its inputs in CSS, with `has-[input[aria-invalid]]`.
+  // Uniwind has no `has-*` on native, so each input tells the group its state,
+  // in a layout effect so the frame never paints without it.
   useLayoutEffect(() => {
     const state = { disabled, invalid };
     setInputStates((states) => [...states, state]);
-    return () => setInputStates((states) => states.filter((other) => other !== state));
+    return () => setInputStates((states) => states.filter((inputState) => inputState !== state));
   }, [disabled, invalid, setInputStates]);
 
   return (
