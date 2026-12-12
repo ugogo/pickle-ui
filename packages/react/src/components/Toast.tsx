@@ -187,20 +187,52 @@ function ToastRoot({
       className={cn(
         // Stack geometry, driven by Base UI's --toast-* variables and the
         // viewport's --toast-dir (-1 stacks upwards, 1 stacks downwards).
-        '[--toast-expanded-y:calc(var(--toast-dir)*(var(--toast-offset-y)+var(--toast-index)*var(--toast-gap))+var(--toast-swipe-movement-y))] [--toast-gap:--spacing(3)] [--toast-peek:--spacing(3)] [--toast-scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--toast-shrink:calc(1-var(--toast-scale))] [--toast-stack-height:var(--toast-frontmost-height,var(--toast-height))]',
-        'absolute inset-x-0 z-[calc(1000-var(--toast-index))] h-(--toast-stack-height) w-full select-none in-[[data-position^=bottom]]:bottom-0 in-[[data-position^=bottom]]:origin-bottom in-[[data-position^=top]]:top-0 in-[[data-position^=top]]:origin-top data-expanded:h-(--toast-height)',
-        'translate-x-(--toast-swipe-movement-x) translate-y-[calc(var(--toast-swipe-movement-y)+var(--toast-dir)*(var(--toast-index)*var(--toast-peek)+var(--toast-shrink)*var(--toast-stack-height)))] scale-(--toast-scale) data-expanded:translate-y-(--toast-expanded-y) data-expanded:scale-100',
-        'transition-[translate,scale,opacity,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:opacity-0 data-limited:opacity-0 data-starting-style:translate-y-[calc(var(--toast-dir)*-150%)] [&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:translate-y-[calc(var(--toast-dir)*-150%)]',
-        'data-ending-style:data-[swipe-direction=down]:translate-y-[calc(var(--toast-swipe-movement-y)+150%)] data-ending-style:data-[swipe-direction=left]:translate-x-[calc(var(--toast-swipe-movement-x)-150%)] data-ending-style:data-[swipe-direction=left]:translate-y-(--toast-expanded-y) data-ending-style:data-[swipe-direction=right]:translate-x-[calc(var(--toast-swipe-movement-x)+150%)] data-ending-style:data-[swipe-direction=right]:translate-y-(--toast-expanded-y) data-ending-style:data-[swipe-direction=up]:translate-y-[calc(var(--toast-swipe-movement-y)-150%)]',
+        '[--toast-expanded-y:calc(var(--toast-dir)*(var(--toast-offset-y)+var(--toast-index)*var(--toast-gap))+var(--toast-swipe-movement-y))]',
+        '[--toast-gap:--spacing(3)] [--toast-peek:--spacing(3)]',
+        '[--toast-scale:calc(max(0,1-(var(--toast-index)*0.1)))]',
+        '[--toast-shrink:calc(1-var(--toast-scale))]',
+        '[--toast-stack-height:var(--toast-frontmost-height,var(--toast-height))]',
+        'absolute inset-x-0 z-[calc(1000-var(--toast-index))] h-(--toast-stack-height)',
+        'w-full select-none',
+        'in-[[data-position^=bottom]]:bottom-0 in-[[data-position^=bottom]]:origin-bottom',
+        'in-[[data-position^=top]]:top-0 in-[[data-position^=top]]:origin-top',
+        'data-expanded:h-(--toast-height)',
+        'translate-x-(--toast-swipe-movement-x)',
+        'translate-y-[calc(var(--toast-swipe-movement-y)+var(--toast-dir)*(var(--toast-index)*var(--toast-peek)+var(--toast-shrink)*var(--toast-stack-height)))]',
+        'scale-(--toast-scale)',
+        'data-expanded:translate-y-(--toast-expanded-y) data-expanded:scale-100',
+        'transition-[translate,scale,opacity,height] duration-500',
+        'ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'data-ending-style:opacity-0',
+        'data-limited:opacity-0',
+        'data-starting-style:translate-y-[calc(var(--toast-dir)*-150%)]',
+        '[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:translate-y-[calc(var(--toast-dir)*-150%)]',
+        'data-ending-style:data-[swipe-direction=down]:translate-y-[calc(var(--toast-swipe-movement-y)+150%)]',
+        'data-ending-style:data-[swipe-direction=left]:translate-x-[calc(var(--toast-swipe-movement-x)-150%)]',
+        'data-ending-style:data-[swipe-direction=left]:translate-y-(--toast-expanded-y)',
+        'data-ending-style:data-[swipe-direction=right]:translate-x-[calc(var(--toast-swipe-movement-x)+150%)]',
+        'data-ending-style:data-[swipe-direction=right]:translate-y-(--toast-expanded-y)',
+        'data-ending-style:data-[swipe-direction=up]:translate-y-[calc(var(--toast-swipe-movement-y)-150%)]',
         // Keeps the stack expanded while the pointer crosses the gap.
-        "after:absolute after:inset-x-0 after:h-[calc(var(--toast-gap)+1px)] after:content-[''] in-[[data-position^=bottom]]:after:top-full in-[[data-position^=top]]:after:bottom-full",
-        'bg-popover text-popover-foreground rounded-xl border bg-clip-padding text-sm shadow-lg/5',
+        'after:absolute after:inset-x-0 after:h-[calc(var(--toast-gap)+1px)]',
+        "after:content-['']",
+        'in-[[data-position^=bottom]]:after:top-full',
+        'in-[[data-position^=top]]:after:bottom-full',
+        'bg-popover text-popover-foreground rounded-xl border bg-clip-padding text-sm',
+        'shadow-lg/5',
       )}
       data-slot="toast"
       swipeDirection={swipeDirection}
       toast={toast}
     >
-      <ToastPrimitive.Content className="flex items-start gap-2.5 overflow-hidden px-3.5 py-3 transition-opacity duration-250 data-behind:pointer-events-none data-behind:opacity-0 data-expanded:pointer-events-auto data-expanded:opacity-100">
+      <ToastPrimitive.Content
+        className={cn(
+          'flex items-start gap-2.5 overflow-hidden px-3.5 py-3 transition-opacity',
+          'duration-250',
+          'data-behind:pointer-events-none data-behind:opacity-0',
+          'data-expanded:pointer-events-auto data-expanded:opacity-100',
+        )}
+      >
         {icon ? (
           <div
             aria-hidden

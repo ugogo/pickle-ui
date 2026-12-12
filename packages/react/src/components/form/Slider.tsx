@@ -55,7 +55,8 @@ function SliderMarks({
     <div
       aria-hidden
       className={cn(
-        'text-muted-foreground mt-3 flex w-full items-center justify-between gap-1 px-2.5 text-xs',
+        'text-muted-foreground mt-3 flex w-full items-center justify-between gap-1 px-2.5',
+        'text-xs',
         className,
       )}
       role="presentation"
@@ -119,14 +120,22 @@ function SliderRoot({
       {children}
       <SliderPrimitive.Control
         className={cn(
-          'flex touch-none items-center select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-[orientation=horizontal]:w-full data-[orientation=horizontal]:min-w-44 data-[orientation=horizontal]:py-3 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:flex-col data-[orientation=vertical]:justify-center data-[orientation=vertical]:px-3',
+          'flex touch-none items-center select-none',
+          'data-disabled:pointer-events-none data-disabled:opacity-50',
+          'data-[orientation=horizontal]:w-full data-[orientation=horizontal]:min-w-44',
+          'data-[orientation=horizontal]:py-3',
+          'data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44',
+          'data-[orientation=vertical]:flex-col data-[orientation=vertical]:justify-center',
+          'data-[orientation=vertical]:px-3',
           classNames?.control,
         )}
         data-slot="slider-control"
       >
         <SliderPrimitive.Track
           className={cn(
-            'bg-input relative grow rounded-full select-none data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5',
+            'bg-input relative grow rounded-full select-none',
+            'data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full',
+            'data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5',
             classNames?.track,
           )}
           data-slot="slider-track"
@@ -135,7 +144,9 @@ function SliderRoot({
           {indicator ? (
             <SliderPrimitive.Indicator
               className={cn(
-                'bg-primary rounded-full select-none data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full',
+                'bg-primary rounded-full select-none',
+                'data-[orientation=horizontal]:h-full',
+                'data-[orientation=vertical]:w-full',
                 classNames?.indicator,
               )}
               data-slot="slider-indicator"
@@ -147,7 +158,14 @@ function SliderRoot({
               aria-label={getThumbAriaLabel ? undefined : ariaLabel}
               aria-labelledby={ariaLabelledBy}
               className={cn(
-                'border-primary bg-background ring-ring/50 relative block size-4.5 shrink-0 rounded-full border-2 shadow-sm transition-[color,box-shadow] outline-none select-none before:absolute before:-inset-2.5 before:content-[""] hover:ring-5 has-focus-visible:ring-5 data-disabled:pointer-events-none data-dragging:ring-5',
+                'border-primary bg-background ring-ring/50 relative block size-4.5 shrink-0',
+                'rounded-full border-2 shadow-sm transition-[color,box-shadow] outline-none',
+                'select-none',
+                'before:absolute before:-inset-2.5 before:content-[""]',
+                'hover:ring-5',
+                'has-focus-visible:ring-5',
+                'data-disabled:pointer-events-none',
+                'data-dragging:ring-5',
                 classNames?.thumb,
               )}
               data-slot="slider-thumb"

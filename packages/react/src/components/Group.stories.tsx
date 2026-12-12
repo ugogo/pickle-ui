@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { IconChevronDown, IconGitFork, IconZoomIn, IconZoomOut } from '@tabler/icons-react';
 
+import { cn } from '../lib/utils';
 import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './_internal/Story';
 import { Badge } from './Badge';
 import { Button } from './Button';
@@ -123,7 +124,11 @@ export const All: StoryDefinition = {
         >
           <Group
             aria-label="Zoom controls"
-            className="*:after:absolute *:after:size-full *:after:min-h-11 *:after:rounded-md *:after:bg-fuchsia-500/15 *:after:outline *:after:outline-fuchsia-500/50 *:after:outline-dashed"
+            className={cn(
+              '*:after:absolute *:after:size-full *:after:min-h-11 *:after:rounded-md',
+              '*:after:bg-fuchsia-500/15 *:after:outline *:after:outline-fuchsia-500/50',
+              '*:after:outline-dashed',
+            )}
           >
             <Button aria-label="Zoom out" size="icon-sm" variant="outline">
               <IconZoomOut aria-hidden="true" stroke={2} />
@@ -134,7 +139,11 @@ export const All: StoryDefinition = {
           </Group>
           <Group
             aria-label="Zoom controls"
-            className="*:after:absolute *:after:size-full *:after:min-w-11 *:after:rounded-md *:after:bg-fuchsia-500/15 *:after:outline *:after:outline-fuchsia-500/50 *:after:outline-dashed"
+            className={cn(
+              '*:after:absolute *:after:size-full *:after:min-w-11 *:after:rounded-md',
+              '*:after:bg-fuchsia-500/15 *:after:outline *:after:outline-fuchsia-500/50',
+              '*:after:outline-dashed',
+            )}
             orientation="vertical"
           >
             <Button aria-label="Zoom in" size="icon-sm" variant="outline">

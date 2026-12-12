@@ -77,7 +77,10 @@ function ScrollAreaScrollbar({
   return (
     <ScrollAreaPrimitive.Scrollbar
       className={cn(
-        'pointer-events-none absolute flex touch-none p-0.5 opacity-0 transition-opacity duration-150 select-none data-hovering:pointer-events-auto data-hovering:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100',
+        'pointer-events-none absolute flex touch-none p-0.5 opacity-0 transition-opacity',
+        'duration-150 select-none',
+        'data-hovering:pointer-events-auto data-hovering:opacity-100',
+        'data-scrolling:pointer-events-auto data-scrolling:opacity-100',
         orientation === 'vertical' && 'inset-y-0 right-0 w-2.5 justify-center',
         orientation === 'horizontal' && 'inset-x-0 bottom-0 h-2.5 items-center',
         className,
@@ -95,7 +98,11 @@ function ScrollAreaThumb({ className, ...props }: ScrollAreaThumbProps) {
   return (
     <ScrollAreaPrimitive.Thumb
       className={cn(
-        'bg-border relative rounded-full data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-(--scroll-area-thumb-width) data-[orientation=vertical]:h-(--scroll-area-thumb-height) data-[orientation=vertical]:w-1.5',
+        'bg-border relative rounded-full',
+        'data-[orientation=horizontal]:h-1.5',
+        'data-[orientation=horizontal]:w-(--scroll-area-thumb-width)',
+        'data-[orientation=vertical]:h-(--scroll-area-thumb-height)',
+        'data-[orientation=vertical]:w-1.5',
         className,
       )}
       data-slot="scroll-area-thumb"

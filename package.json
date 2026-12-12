@@ -35,6 +35,7 @@
     "lint-staged": "^17.6.3",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
+    "oxlint-tailwindcss": "^1.17.3",
     "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2"
   },

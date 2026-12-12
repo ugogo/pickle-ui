@@ -43,7 +43,8 @@ export function Textarea({
       <TextInput
         accessibilityState={{ disabled }}
         className={cn(
-          'text-foreground web:field-sizing-content web:resize-none flex-1 py-2 font-sans text-sm outline-none',
+          'text-foreground flex-1 py-2 font-sans text-sm outline-none',
+          'web:field-sizing-content web:resize-none',
           sizeClasses[size],
           classNames?.textarea,
         )}

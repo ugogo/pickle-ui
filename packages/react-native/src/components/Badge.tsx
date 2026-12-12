@@ -6,7 +6,7 @@ import { cn } from '../lib/cn';
 
 // Same variants and sizes as `Badge` in @pickle-ui/react.
 const badgeVariants = cva(
-  'flex-row items-center justify-center gap-1 self-start rounded-sm border border-transparent',
+  ['flex-row items-center justify-center gap-1 self-start rounded-sm border', 'border-transparent'],
   {
     defaultVariants: { size: 'md', variant: 'default' },
     variants: {

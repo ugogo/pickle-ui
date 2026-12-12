@@ -68,9 +68,22 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           className={cn(
-            'border-border bg-popover text-popover-foreground data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 relative z-50 max-h-(--available-height) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg border shadow-lg duration-100',
-            position === 'popper' &&
-              'min-w-(--anchor-width) data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
+            'border-border bg-popover text-popover-foreground relative z-50',
+            'max-h-(--available-height) min-w-36 origin-(--transform-origin)',
+            'overflow-x-hidden overflow-y-auto rounded-lg border shadow-lg duration-100',
+            'data-[side=bottom]:slide-in-from-top-2',
+            'data-[side=left]:slide-in-from-right-2',
+            'data-[side=right]:slide-in-from-left-2',
+            'data-[side=top]:slide-in-from-bottom-2',
+            'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
+            'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+            position === 'popper' && [
+              'min-w-(--anchor-width)',
+              'data-[side=bottom]:translate-y-1',
+              'data-[side=left]:-translate-x-1',
+              'data-[side=right]:translate-x-1',
+              'data-[side=top]:-translate-y-1',
+            ],
             className,
           )}
           data-align-trigger={position === 'item-aligned'}
@@ -112,7 +125,14 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
   return (
     <SelectPrimitive.Item
       className={cn(
-        "focus:bg-accent focus:text-accent-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm font-medium outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        'relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8',
+        'pl-2 text-sm font-medium outline-none select-none',
+        'focus:bg-accent focus:text-accent-foreground',
+        'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
+        'data-disabled:pointer-events-none data-disabled:opacity-50',
+        '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+        "[&_svg:not([class*='size-'])]:size-4",
+        '*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2',
         className,
       )}
       data-slot="select-item"
@@ -165,7 +185,8 @@ function SelectScrollDownButton({
   return (
     <SelectPrimitive.ScrollDownArrow
       className={cn(
-        "bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4",
+        'bg-popover z-10 flex cursor-default items-center justify-center py-1',
+        "[&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       data-slot="select-scroll-down-button"
@@ -183,7 +204,8 @@ function SelectScrollUpButton({
   return (
     <SelectPrimitive.ScrollUpArrow
       className={cn(
-        "bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4",
+        'bg-popover z-10 flex cursor-default items-center justify-center py-1',
+        "[&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       data-slot="select-scroll-up-button"
@@ -208,7 +230,18 @@ function SelectTrigger({ children, className, classNames, ...props }: SelectTrig
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        "border-input bg-background aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground focus-ring enabled:hover:border-ring/50 data-popup-open:border-ring/50 flex h-8 w-fit items-center justify-between gap-1.5 rounded-lg border px-2.5 text-sm whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        'border-input bg-background focus-ring flex h-8 w-fit items-center',
+        'justify-between gap-1.5 rounded-lg border px-2.5 text-sm whitespace-nowrap',
+        'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
+        'data-placeholder:text-muted-foreground',
+        'hover:enabled:border-ring/50',
+        'data-popup-open:border-ring/50',
+        'disabled:cursor-not-allowed disabled:opacity-50',
+        'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+        '*:data-[slot=select-value]:overflow-hidden *:data-[slot=select-value]:flex',
+        '*:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5',
+        '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+        "[&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       data-slot="select-trigger"

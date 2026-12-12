@@ -12,7 +12,17 @@ const dialogViewportClassName =
   'fixed inset-0 z-50 flex flex-col items-center overflow-y-auto p-4 sm:p-6';
 
 const dialogPopupVariants = cva(
-  'bg-popover text-popover-foreground relative my-auto flex w-full min-w-0 flex-col gap-4 rounded-2xl border p-6 shadow-lg/5 duration-200 outline-none not-dark:bg-clip-padding before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-2xl)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
+  [
+    'bg-popover text-popover-foreground relative my-auto flex w-full min-w-0 flex-col',
+    'gap-4 rounded-2xl border p-6 shadow-lg/5 duration-200 outline-none',
+    'not-dark:bg-clip-padding',
+    'before:pointer-events-none before:absolute before:inset-0',
+    'before:rounded-[calc(var(--radius-2xl)-1px)]',
+    'before:shadow-[0_1px_--theme(--color-black/4%)]',
+    'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
+    'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+    'dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
+  ],
   {
     defaultVariants: {
       size: 'md',

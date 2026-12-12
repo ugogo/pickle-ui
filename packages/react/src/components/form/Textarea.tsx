@@ -17,7 +17,22 @@ function Textarea({ className, classNames, size = 'md', ...props }: TextareaProp
   return (
     <span
       className={cn(
-        'border-input bg-background text-foreground ring-ring/24 has-focus-visible:has-aria-invalid:border-destructive/64 has-focus-visible:has-aria-invalid:ring-destructive/16 has-aria-invalid:border-destructive/36 has-focus-visible:border-ring dark:bg-input/32 dark:has-aria-invalid:ring-destructive/24 relative inline-flex w-full rounded-lg border text-sm shadow-xs/5 transition-shadow [contain:inline-size] not-dark:bg-clip-padding before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] not-has-disabled:not-has-focus-visible:not-has-aria-invalid:before:shadow-[0_1px_--theme(--color-black/4%)] has-focus-visible:ring-[3px] has-disabled:opacity-64 has-[:disabled,:focus-visible,[aria-invalid]]:shadow-none dark:not-has-disabled:not-has-focus-visible:not-has-aria-invalid:before:shadow-[0_-1px_--theme(--color-white/6%)] not-has-disabled:not-has-focus-visible:not-has-aria-invalid:hover:border-ring/50',
+        'border-input bg-background text-foreground ring-ring/24 relative inline-flex',
+        'w-full rounded-lg border text-sm shadow-xs/5 transition-shadow',
+        'contain-[inline-size]',
+        'has-focus-visible:has-aria-invalid:border-destructive/64',
+        'has-focus-visible:has-aria-invalid:ring-destructive/16',
+        'has-focus-visible:border-ring has-focus-visible:ring-[3px]',
+        'has-aria-invalid:border-destructive/36',
+        'dark:bg-input/32 dark:has-aria-invalid:ring-destructive/24',
+        'dark:not-has-disabled:not-has-focus-visible:not-has-aria-invalid:before:shadow-[0_-1px_--theme(--color-white/6%)]',
+        'not-dark:bg-clip-padding',
+        'before:pointer-events-none before:absolute before:inset-0',
+        'before:rounded-[calc(var(--radius-lg)-1px)]',
+        'not-has-disabled:not-has-focus-visible:not-has-aria-invalid:before:shadow-[0_1px_--theme(--color-black/4%)]',
+        'not-has-disabled:not-has-focus-visible:not-has-aria-invalid:hover:border-ring/50',
+        'has-disabled:opacity-64',
+        'has-[:disabled,:focus-visible,[aria-invalid]]:shadow-none',
         className,
       )}
       data-size={size}
@@ -25,7 +40,9 @@ function Textarea({ className, classNames, size = 'md', ...props }: TextareaProp
     >
       <textarea
         className={cn(
-          'placeholder:text-muted-foreground/72 field-sizing-content min-h-17.5 w-full resize-none rounded-[inherit] px-3 py-2 outline-none',
+          'field-sizing-content min-h-17.5 w-full resize-none rounded-[inherit] px-3 py-2',
+          'outline-none',
+          'placeholder:text-muted-foreground/72',
           size === 'sm' && 'min-h-16 px-2.5',
           size === 'lg' && 'min-h-18',
           classNames?.textarea,

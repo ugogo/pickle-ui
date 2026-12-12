@@ -94,7 +94,9 @@ function ComboboxChip({
   return (
     <ComboboxPrimitive.Chip
       className={cn(
-        'bg-accent text-accent-foreground data-highlighted:ring-ring/50 flex h-6 items-center gap-0.5 rounded-sm ps-2 text-xs font-medium outline-none data-highlighted:ring-2',
+        'bg-accent text-accent-foreground flex h-6 items-center gap-0.5 rounded-sm ps-2',
+        'text-xs font-medium outline-none',
+        'data-highlighted:ring-ring/50 data-highlighted:ring-2',
         className,
       )}
       data-slot="combobox-chip"
@@ -104,7 +106,10 @@ function ComboboxChip({
       <ComboboxPrimitive.ChipRemove
         aria-label={removeLabel}
         className={cn(
-          'text-muted-foreground hover:text-foreground inline-flex size-5 cursor-default items-center justify-center rounded-sm [&_svg]:size-3.5',
+          'text-muted-foreground inline-flex size-5 cursor-default items-center',
+          'justify-center rounded-sm',
+          'hover:text-foreground',
+          '[&_svg]:size-3.5',
           classNames?.remove,
         )}
         data-slot="combobox-chip-remove"
@@ -119,7 +124,18 @@ function ComboboxChips({ className, ...props }: ComboboxChipsProps) {
   return (
     <ComboboxPrimitive.Chips
       className={cn(
-        'border-input bg-background text-foreground ring-ring/24 has-focus-visible:border-ring has-aria-invalid:border-destructive/36 has-focus-visible:has-aria-invalid:border-destructive/64 has-focus-visible:has-aria-invalid:ring-destructive/16 dark:bg-input/32 dark:has-aria-invalid:ring-destructive/24 relative flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border p-1 text-sm shadow-xs/5 transition-shadow not-dark:bg-clip-padding has-focus-visible:ring-[3px] has-disabled:opacity-64 not-has-disabled:not-has-focus-visible:not-has-aria-invalid:hover:border-ring/50',
+        'border-input bg-background text-foreground ring-ring/24 relative flex min-h-8',
+        'w-full flex-wrap items-center gap-1 rounded-lg border p-1 text-sm shadow-xs/5',
+        'transition-shadow',
+        'has-focus-visible:border-ring',
+        'has-focus-visible:has-aria-invalid:border-destructive/64',
+        'has-focus-visible:has-aria-invalid:ring-destructive/16',
+        'has-focus-visible:ring-[3px]',
+        'has-aria-invalid:border-destructive/36',
+        'dark:bg-input/32 dark:has-aria-invalid:ring-destructive/24',
+        'not-dark:bg-clip-padding',
+        'has-disabled:opacity-64',
+        'not-has-disabled:not-has-focus-visible:not-has-aria-invalid:hover:border-ring/50',
         className,
       )}
       data-slot="combobox-chips"
@@ -134,7 +150,8 @@ function ComboboxChipsInput({ className, ...props }: ComboboxChipsInputProps) {
   return (
     <ComboboxPrimitive.Input
       className={cn(
-        'placeholder:text-muted-foreground/72 h-6 min-w-12 flex-1 bg-transparent px-1.5 outline-none',
+        'h-6 min-w-12 flex-1 bg-transparent px-1.5 outline-none',
+        'placeholder:text-muted-foreground/72',
         className,
       )}
       data-slot="combobox-chips-input"
@@ -180,7 +197,16 @@ function ComboboxContent({
       >
         <ComboboxPrimitive.Popup
           className={cn(
-            'border-border bg-popover text-popover-foreground data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 relative flex max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) flex-col overflow-hidden rounded-lg border shadow-lg duration-100',
+            'border-border bg-popover text-popover-foreground relative flex',
+            'max-h-(--available-height) w-(--anchor-width) min-w-36',
+            'origin-(--transform-origin) flex-col overflow-hidden rounded-lg border shadow-lg',
+            'duration-100',
+            'data-[side=bottom]:slide-in-from-top-2',
+            'data-[side=left]:slide-in-from-right-2',
+            'data-[side=right]:slide-in-from-left-2',
+            'data-[side=top]:slide-in-from-bottom-2',
+            'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
+            'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
             className,
           )}
           data-slot="combobox-content"
@@ -395,7 +421,7 @@ function ComboboxInput({
       />
       {hasActions ? (
         <div
-          className="absolute inset-y-0 end-1 flex items-center gap-0.5"
+          className="absolute inset-y-0 inset-e-1 flex items-center gap-0.5"
           data-slot="combobox-actions"
         >
           {showClear ? <ComboboxClear disabled={disabled} /> : null}
@@ -433,7 +459,9 @@ function ComboboxList({ children, className, ...props }: ComboboxListProps) {
   return (
     <ComboboxPrimitive.List
       className={cn(
-        'max-h-[min(var(--available-height),23rem)] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:hidden',
+        'max-h-[min(var(--available-height),23rem)] scroll-py-1 overflow-y-auto',
+        'overscroll-contain p-1',
+        'data-empty:hidden',
         className,
       )}
       data-slot="combobox-list"
