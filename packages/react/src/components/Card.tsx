@@ -28,7 +28,9 @@ function CardContent({ className, ...props }: CardContentProps) {
   return (
     <div
       className={cn(
-        'flex-1 p-6 in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0 in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:pt-0',
+        'flex-1 p-6',
+        'in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0',
+        'in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:pt-0',
         className,
       )}
       data-slot="card-content"
@@ -66,7 +68,9 @@ function CardHeader({ className, ...props }: CardHeaderProps) {
   return (
     <div
       className={cn(
-        'grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 p-6 in-[[data-slot=card]:has(>[data-slot=card-content])]:pb-4 has-data-[slot=card-action]:grid-cols-[1fr_auto]',
+        'grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 p-6',
+        'in-[[data-slot=card]:has(>[data-slot=card-content])]:pb-4',
+        'has-data-[slot=card-action]:grid-cols-[1fr_auto]',
         className,
       )}
       data-slot="card-header"
@@ -79,7 +83,13 @@ function CardRoot({ className, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        'bg-card text-card-foreground relative flex flex-col rounded-2xl border shadow-xs/5 not-dark:bg-clip-padding before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-2xl)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
+        'bg-card text-card-foreground relative flex flex-col rounded-2xl border',
+        'shadow-xs/5',
+        'not-dark:bg-clip-padding',
+        'before:pointer-events-none before:absolute before:inset-0',
+        'before:rounded-[calc(var(--radius-2xl)-1px)]',
+        'before:shadow-[0_1px_--theme(--color-black/4%)]',
+        'dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
         className,
       )}
       data-slot="card"

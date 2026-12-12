@@ -106,6 +106,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Styling**:
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last with `cn`.
   - Style states through Base UI's data attributes (`data-open`, `data-disabled`, `data-side`), not props.
+  - A class string stays under 80 characters. Split a longer one into an array (`cva` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.
   - Visual variants use `cva` with `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
   - Set the default in the destructured props (`size = 'md'`) so an explicit `null` skips both the classes and the attribute.
   - `data-size` only holds a name from the size scale (`xs`, `sm`, `md`, `lg`, `xl`; default `md`), never a number. A prop that also accepts a number (`Input`'s native `size`) writes the scale size it renders.

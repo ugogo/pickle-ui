@@ -40,8 +40,12 @@ const menuItemVariants = cva(menuItemBaseClassName, {
   variants: {
     variant: {
       default: "[&_svg:not([class*='text-'])]:text-muted-foreground",
-      destructive:
-        'text-destructive data-highlighted:bg-destructive/10 data-highlighted:text-destructive dark:data-highlighted:bg-destructive/20 [&_svg]:text-destructive',
+      destructive: [
+        'text-destructive',
+        'data-highlighted:bg-destructive/10 data-highlighted:text-destructive',
+        'dark:data-highlighted:bg-destructive/20',
+        '[&_svg]:text-destructive',
+      ],
     },
   },
 });
@@ -204,7 +208,8 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
     <MenuPrimitive.SubmenuTrigger
       className={cn(
         menuItemBaseClassName,
-        "data-popup-open:bg-accent data-popup-open:text-accent-foreground [&_svg:not([class*='text-'])]:text-muted-foreground",
+        'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
+        "[&_svg:not([class*='text-'])]:text-muted-foreground",
         className,
       )}
       data-slot="menu-sub-trigger"

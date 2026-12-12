@@ -18,7 +18,9 @@ const drawerMotion =
 
 // How a drawer's popup follows a drag and settles; `BottomSheet` shares it.
 const drawerSwipeTransitionClassName = cn(
-  'transition-transform data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-swiping:select-none',
+  'transition-transform',
+  'data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)]',
+  'data-swiping:select-none',
   drawerMotion,
 );
 
@@ -33,9 +35,13 @@ const drawerEdgeFillClassName =
 
 const drawerPopupVariants = cva(
   cn(
-    'bg-popover text-popover-foreground relative ml-auto flex w-[calc(100%-3rem)] min-w-0 flex-col shadow-lg/5 outline-none not-dark:bg-clip-padding',
+    'bg-popover text-popover-foreground relative ml-auto flex w-[calc(100%-3rem)]',
+    'min-w-0 flex-col shadow-lg/5 outline-none',
+    'not-dark:bg-clip-padding',
     drawerSwipeTransitionClassName,
-    '[transform:translateX(var(--drawer-swipe-movement-x,0px))] data-ending-style:[transform:translateX(calc(100%+var(--inset,0px)))] data-starting-style:[transform:translateX(calc(100%+var(--inset,0px)))]',
+    '[transform:translateX(var(--drawer-swipe-movement-x,0px))]',
+    'data-ending-style:[transform:translateX(calc(100%+var(--inset,0px)))]',
+    'data-starting-style:[transform:translateX(calc(100%+var(--inset,0px)))]',
   ),
   {
     defaultVariants: {
@@ -53,12 +59,14 @@ const drawerPopupVariants = cva(
         // whatever the text direction.
         attached: cn(
           drawerEdgeFillClassName,
-          'rounded-l-2xl border-l **:data-[slot=drawer-footer]:rounded-bl-[calc(var(--radius-2xl)-1px)]',
+          'rounded-l-2xl border-l',
+          '**:data-[slot=drawer-footer]:rounded-bl-[calc(var(--radius-2xl)-1px)]',
         ),
         // Floats inside the viewport, `--inset` away from its edges.
         inset: cn(
           drawerInsetClassName,
-          'my-(--inset) mr-(--inset) rounded-2xl border **:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]',
+          'my-(--inset) mr-(--inset) rounded-2xl border',
+          '**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]',
         ),
         straight: cn(drawerEdgeFillClassName, 'border-l'),
       },
@@ -113,7 +121,11 @@ function DrawerBackdrop({ className, ...props }: DrawerBackdropProps) {
   return (
     <DrawerPrimitive.Backdrop
       className={cn(
-        'fixed inset-0 z-50 bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress,0))] backdrop-blur-sm transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0',
+        'fixed inset-0 z-50 bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress,0))]',
+        'backdrop-blur-sm transition-opacity',
+        'data-ending-style:opacity-0',
+        'data-starting-style:opacity-0',
+        'data-swiping:duration-0',
         drawerMotion,
         className,
       )}
@@ -214,7 +226,8 @@ function DrawerPanel({ className, ...props }: DrawerPanelProps) {
       className={cn(
         // Pulled 4px into the header's padding and padded back, so the 3px focus
         // ring of a field at its top isn't clipped by the scroll container.
-        '-mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-1 pb-6 first:mt-0 first:pt-6',
+        '-mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-1 pb-6',
+        'first:mt-0 first:pt-6',
         className,
       )}
       data-slot="drawer-panel"

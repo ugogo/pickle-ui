@@ -54,7 +54,8 @@ function TableHead({ className, ...props }: TableHeadProps) {
   return (
     <th
       className={cn(
-        'text-muted-foreground h-10 px-4 text-left align-middle text-xs font-medium tracking-wide uppercase',
+        'text-muted-foreground h-10 px-4 text-left align-middle text-xs font-medium',
+        'tracking-wide uppercase',
         className,
       )}
       data-slot="table-head"
@@ -98,7 +99,9 @@ function TableRow({ className, ...props }: TableRowProps) {
     <tr
       className={cn(
         // Separated borders don't draw on rows, so cells draw the row's bottom border.
-        'border-border hover:bg-muted/30 border-b transition-none [:where(&>*)]:[border-bottom:inherit]',
+        'border-border border-b transition-none',
+        'hover:bg-muted/30',
+        '[:where(&>*)]:[border-bottom:inherit]',
         className,
       )}
       data-slot="table-row"

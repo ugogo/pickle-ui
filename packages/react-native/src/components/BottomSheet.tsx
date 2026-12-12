@@ -112,7 +112,7 @@ function BottomSheetContent({
       {showCloseButton ? (
         <Button
           accessibilityLabel={closeLabel}
-          className="absolute end-3 top-1"
+          className="absolute inset-e-3 top-1"
           onPress={() => setOpen(false)}
           size="icon-sm"
           variant="ghost"

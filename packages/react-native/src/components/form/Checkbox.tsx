@@ -144,7 +144,9 @@ function CheckboxBox({
   return (
     <View
       className={cn(
-        'border-input bg-background dark:bg-input/32 items-center justify-center rounded-[4px] border shadow-xs shadow-black/5',
+        'border-input bg-background items-center justify-center rounded-[4px] border',
+        'shadow-xs shadow-black/5',
+        'dark:bg-input/32',
         boxClasses[size],
         invalid && 'border-destructive/36',
         (checked || indeterminate || invalid || disabled) && 'shadow-none',

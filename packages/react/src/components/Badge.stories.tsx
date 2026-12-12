@@ -123,7 +123,9 @@ export const All: StoryDefinition = {
             <button
               className={cn(
                 badgeVariants({ size, variant: 'outline' }),
-                'after:absolute after:size-full after:min-h-11 after:min-w-11 after:rounded-md after:bg-fuchsia-500/15 after:outline after:outline-dashed after:outline-fuchsia-500/50',
+                'after:absolute after:size-full after:min-h-11 after:min-w-11 after:rounded-md',
+                'after:bg-fuchsia-500/15 after:outline after:outline-dashed',
+                'after:outline-fuchsia-500/50',
               )}
               key={size}
               type="button"

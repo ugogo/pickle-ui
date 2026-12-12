@@ -57,7 +57,7 @@ function DialogContent({
           {showCloseButton ? (
             <DialogPrimitive.Close
               aria-label={closeLabel}
-              className="absolute end-3 top-3"
+              className="absolute inset-e-3 top-3"
               data-slot="dialog-close"
               render={<Button size="icon-sm" variant="ghost" />}
             >

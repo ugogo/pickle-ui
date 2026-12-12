@@ -131,7 +131,8 @@ function Matrix({ Cell, cellClassName, className, columns, rows }: ComponentMatr
             {columns.map((column, columnIndex) => (
               <View
                 className={cn(
-                  'border-border bg-background/55 min-h-24 min-w-48 flex-1 items-center justify-center p-4',
+                  'border-border bg-background/55 min-h-24 min-w-48 flex-1 items-center',
+                  'justify-center p-4',
                   rowIndex < rows.length - 1 && 'border-b',
                   columnIndex < columns.length - 1 && 'border-r',
                   cellClassName,
