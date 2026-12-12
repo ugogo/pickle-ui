@@ -5,6 +5,7 @@ import {
   type ReactNode,
   use,
   useImperativeHandle,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -15,7 +16,6 @@ import { cn } from '../../lib/cn';
 import { InputFrame } from '../_internal/InputFrame';
 import { Button, type ButtonProps } from '../Button';
 import { Input, type InputProps } from './Input';
-import { InputGroupStateContext } from './InputGroup.context';
 
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
 
@@ -40,9 +40,11 @@ type InputGroupContextValue = {
   focusInput: () => void;
   hasInlineEnd: boolean;
   hasInlineStart: boolean;
-  setFocused: (focused: boolean) => void;
   setInput: (input: null | TextInputInstance) => void;
+  setInputStates: React.Dispatch<React.SetStateAction<InputState[]>>;
 };
+
+type InputState = Pick<InputProps, 'disabled' | 'invalid'>;
 
 const InputGroupContext = createContext<InputGroupContextValue | null>(null);
 
@@ -101,22 +103,24 @@ function InputGroupButton({
   );
 }
 
-function InputGroupInput({ className, onBlur, onFocus, ref, ...props }: InputGroupInputProps) {
+function InputGroupInput({ className, disabled, invalid, ref, ...props }: InputGroupInputProps) {
   const group = useInputGroup('Input');
+  const { setInputStates } = group;
   const inputRef = useRef<null | TextInputInstance>(null);
   useImperativeHandle(ref, () => inputRef.current as TextInputInstance);
+
+  // A layout effect, so the frame never paints without the input's state.
+  useLayoutEffect(() => {
+    const state = { disabled, invalid };
+    setInputStates((states) => [...states, state]);
+    return () => setInputStates((states) => states.filter((other) => other !== state));
+  }, [disabled, invalid, setInputStates]);
 
   return (
     <Input
       className={cn(group.hasInlineStart && 'ps-2', group.hasInlineEnd && 'pe-2', className)}
-      onBlur={(event) => {
-        group.setFocused(false);
-        onBlur?.(event);
-      }}
-      onFocus={(event) => {
-        group.setFocused(true);
-        onFocus?.(event);
-      }}
+      disabled={disabled}
+      invalid={invalid}
       ref={(node: null | TextInputInstance) => {
         inputRef.current = node;
         // The group focuses the input when an addon is pressed.
@@ -130,13 +134,9 @@ function InputGroupInput({ className, onBlur, onFocus, ref, ...props }: InputGro
 
 /** Places addons around the input and frames the group like an `Input`. */
 function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
-  const [focused, setFocused] = useState(false);
+  const [inputStates, setInputStates] = useState<InputState[]>([]);
   const inputRef = useRef<null | TextInputInstance>(null);
-  const state = use(InputGroupStateContext);
-  const sorted = sortChildren(children);
-  const { parts } = sorted;
-  const disabled = sorted.disabled || Boolean(state?.disabled);
-  const invalid = sorted.invalid || Boolean(state?.invalid);
+  const parts = sortChildren(children);
   const hasInlineEnd = parts['inline-end'].length > 0;
   const hasInlineStart = parts['inline-start'].length > 0;
   const context = useMemo(
@@ -144,10 +144,10 @@ function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
       focusInput: () => inputRef.current?.focus(),
       hasInlineEnd,
       hasInlineStart,
-      setFocused,
       setInput: (input: null | TextInputInstance) => {
         inputRef.current = input;
       },
+      setInputStates,
     }),
     [hasInlineEnd, hasInlineStart],
   );
@@ -158,9 +158,8 @@ function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
     <InputGroupContext value={context}>
       <InputFrame
         className={cn(hasBlock ? 'flex-col' : 'h-8 items-center', className)}
-        disabled={disabled}
-        focused={focused}
-        invalid={invalid}
+        disabled={inputStates.some((state) => state.disabled)}
+        invalid={inputStates.some((state) => state.invalid)}
         role="group"
         {...props}
       >
@@ -188,10 +187,7 @@ function InputGroupText({ className, ...props }: InputGroupTextProps) {
   );
 }
 
-/**
- * Splits the group's direct children by `align`, since React Native has no
- * CSS `order`, and reads `disabled` and `invalid` from its inputs.
- */
+/** Splits the group's direct children by `align`, since React Native has no CSS `order`. */
 function sortChildren(children: ReactNode) {
   const parts: Record<'field' | InputGroupAlign, ReactNode[]> = {
     'block-end': [],
@@ -200,8 +196,6 @@ function sortChildren(children: ReactNode) {
     'inline-end': [],
     'inline-start': [],
   };
-  let disabled = false;
-  let invalid = false;
 
   for (const child of Children.toArray(children)) {
     if (
@@ -211,15 +205,11 @@ function sortChildren(children: ReactNode) {
       const fallback = child.type === InputGroupButton ? 'inline-end' : 'inline-start';
       parts[child.props.align ?? fallback].push(child);
     } else {
-      if (isValidElement<InputGroupInputProps>(child) && child.type === InputGroupInput) {
-        disabled ||= Boolean(child.props.disabled);
-        invalid ||= Boolean(child.props.invalid);
-      }
       parts.field.push(child);
     }
   }
 
-  return { disabled, invalid, parts };
+  return parts;
 }
 
 function useInputGroup(part: string) {

@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { type FieldValues, useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { Form, type FormProps } from './Form';
+import { Form, type FormInputProps, type FormProps } from './Form';
 import { InputGroup } from './InputGroup';
 
 type TestFormValues = {
@@ -81,6 +81,30 @@ const weighingSchema = z.object({
 /** An app's own root, typed like `Form`. */
 function AppForm<FormValues extends FieldValues, Output>(props: FormProps<FormValues, Output>) {
   return <Form {...props} />;
+}
+
+function HandleForm() {
+  const form = useForm({ defaultValues: { handle: '' } });
+
+  useEffect(() => {
+    form.setError('handle', { message: 'Pick another handle.', type: 'manual' });
+  }, [form]);
+
+  return (
+    <Form form={form}>
+      <Form.Field label="Handle" name="handle">
+        <Form.InputGroup testID="handle-group">
+          <InputGroup.Addon>@</InputGroup.Addon>
+          <HandleInput disabled />
+        </Form.InputGroup>
+      </Form.Field>
+    </Form>
+  );
+}
+
+/** An app's own input, built on `Form.Input`. */
+function HandleInput(props: FormInputProps) {
+  return <Form.Input {...props} />;
 }
 
 function WeighingForm({ onSubmit }: { onSubmit: (values: { kilograms: number }) => void }) {
@@ -187,6 +211,17 @@ describe('Form', () => {
     expect(screen.getByTestId('username-group')).toHaveProp(
       'className',
       expect.stringContaining('border-destructive/36'),
+    );
+  });
+
+  it('frames an input group from a Form.Input wrapped in another component', async () => {
+    await render(<HandleForm />);
+
+    expect(await screen.findByText('Pick another handle.')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Handle')).toBeDisabled();
+    expect(screen.getByTestId('handle-group')).toHaveProp(
+      'className',
+      expect.stringMatching(/border-destructive\/36.*opacity-64/),
     );
   });
 
