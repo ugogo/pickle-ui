@@ -80,7 +80,7 @@ function SignUpForm() {
         <Form.Input autoComplete="new-password" secureTextEntry />
       </Form.Field>
 
-      <Form.Field label="Full name">
+      <Form.Field label="Full name" name="firstName">
         <Form.InputGroup>
           <Form.Input accessibilityLabel="First name" name="firstName" placeholder="First" />
           <Form.Input accessibilityLabel="Last name" name="lastName" placeholder="Last" />

@@ -1,5 +1,13 @@
-import { createContext, isValidElement, type ReactNode, use } from 'react';
-import { useFormContext, type UseFormReturn, useFormState } from 'react-hook-form';
+import {
+  createContext,
+  isValidElement,
+  type ReactNode,
+  use,
+  useImperativeHandle,
+  useRef,
+} from 'react';
+import { useController, useFormContext, type UseFormReturn } from 'react-hook-form';
+import { type TextInput } from 'react-native';
 
 export type FormFieldContextValue = {
   /** The field's label, used as its control's accessibility label when it is text. */
@@ -7,11 +15,11 @@ export type FormFieldContextValue = {
   /** The `nativeID` of the field's label, for `aria-labelledby`. */
   labelId?: string;
   name?: string;
-  /** Registers the control the label focuses when pressed. */
-  setControl: (control: FocusTarget | null) => void;
 };
 
-type FocusTarget = { focus: () => void };
+type TextInputInstance = React.ComponentRef<typeof TextInput>;
+
+type TextInputProps = React.ComponentProps<typeof TextInput>;
 
 export const FormFieldContext = createContext<FormFieldContextValue | null>(null);
 
@@ -31,27 +39,74 @@ export function getErrorMessage(error: unknown): ReactNode {
     : undefined;
 }
 
-/**
- * React Hook Form tracks field state but has no DOM to label: this maps the
- * current `Form.Field` onto its control, naming it by the field's label and
- * marking it `invalid` while the field has an error.
- */
-export function useFormControlProps() {
+/** Labels a control with its field's label, unless its own props already do. */
+export function useFieldLabel(props: {
+  accessibilityLabel?: string;
+  'aria-label'?: string;
+  label?: ReactNode;
+}) {
   const field = use(FormFieldContext);
-  const { control, getFieldState } = useFormMethods();
-  const name = field?.name;
-  const formState = useFormState({
-    control,
-    disabled: !name,
-    exact: true,
-    name,
-  });
+
+  if (props.label || props.accessibilityLabel || props['aria-label']) return undefined;
 
   return {
     accessibilityLabel: typeof field?.label === 'string' ? field.label : undefined,
     'aria-labelledby': field?.labelId,
-    invalid: name ? getFieldState(name, formState).invalid : false,
   };
+}
+
+/**
+ * Binds a text input to its form value and names it by the field's label.
+ * The binding's other props pass through.
+ */
+export function useFieldTextInput({
+  name,
+  onBlur,
+  onChangeText,
+  ref,
+  ...props
+}: TextInputProps & { name?: string }): TextInputProps & { invalid: boolean } {
+  const { field, fieldState } = useFieldValue({ name });
+  const labelProps = useFieldLabel(props);
+  const inputRef = useRef<null | TextInputInstance>(null);
+  // React Hook Form focuses the input after a submit with errors, or when the label is pressed.
+  useImperativeHandle(field.ref, () => inputRef.current);
+  useImperativeHandle(ref, () => inputRef.current as TextInputInstance);
+
+  return {
+    ...labelProps,
+    ...props,
+    invalid: fieldState.invalid,
+    onBlur: (event) => {
+      field.onBlur();
+      onBlur?.(event);
+    },
+    onChangeText: (text) => {
+      field.onChange(text);
+      onChangeText?.(text);
+    },
+    ref: inputRef,
+    value: field.value ?? '',
+  };
+}
+
+/** The form value behind a control and its state, under its own name or its field's. */
+export function useFieldValue({
+  defaultValue,
+  name: nameProp,
+}: {
+  defaultValue?: unknown;
+  name?: string;
+}) {
+  const { control } = useFormMethods();
+  const field = use(FormFieldContext);
+  const name = nameProp ?? field?.name;
+
+  if (!name) {
+    throw new Error('A form control requires a name prop or a parent <Form.Field name="...">.');
+  }
+
+  return useController({ control, defaultValue, name });
 }
 
 export function useFormMethods() {
@@ -62,14 +117,4 @@ export function useFormMethods() {
   }
 
   return methods;
-}
-
-export function useRequiredFieldName(name: string | undefined, componentName: string) {
-  const fieldName = name ?? use(FormFieldContext)?.name;
-
-  if (!fieldName) {
-    throw new Error(`${componentName} requires a name prop or a parent <Form.Field name="...">.`);
-  }
-
-  return fieldName;
 }

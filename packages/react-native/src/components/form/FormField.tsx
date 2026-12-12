@@ -1,4 +1,4 @@
-import { type ReactNode, useId, useMemo, useRef } from 'react';
+import { type ReactNode, useId, useMemo } from 'react';
 import { useFormState } from 'react-hook-form';
 import { View } from 'react-native';
 
@@ -13,7 +13,7 @@ export type FormFieldProps = Omit<React.ComponentProps<typeof View>, 'children'>
   description?: ReactNode;
   /** Replaces the error message React Hook Form holds for the field. */
   error?: ReactNode;
-  /** Names the control and focuses it when pressed, like the web's `<label>`. */
+  /** Names the control. Pressed, it focuses the input bound to `name`, like the web's `<label>`. */
   label?: ReactNode;
   name?: string;
 };
@@ -31,7 +31,7 @@ export function FormField({
   name,
   ...props
 }: FormFieldProps) {
-  const { control, getFieldState } = useFormMethods();
+  const { control, getFieldState, setFocus } = useFormMethods();
   const formState = useFormState({
     control,
     disabled: !name,
@@ -41,15 +41,11 @@ export function FormField({
   const fieldError = name ? getFieldState(name, formState).error : undefined;
   const errorMessage = error ?? getErrorMessage(fieldError);
   const labelId = useId();
-  const controlRef = useRef<null | { focus: () => void }>(null);
   const context = useMemo(
     () => ({
       label,
       labelId: label ? labelId : undefined,
       name,
-      setControl: (target: null | { focus: () => void }) => {
-        controlRef.current = target;
-      },
     }),
     [label, labelId, name],
   );
@@ -57,7 +53,7 @@ export function FormField({
   return (
     <View className={cn('gap-2', className)} {...props}>
       {label ? (
-        <FormLabel nativeID={labelId} onPress={() => controlRef.current?.focus()}>
+        <FormLabel nativeID={labelId} onPress={name ? () => setFocus(name) : undefined}>
           {label}
         </FormLabel>
       ) : null}
