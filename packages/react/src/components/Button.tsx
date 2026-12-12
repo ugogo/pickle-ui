@@ -2,6 +2,7 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
+import { variantSpec, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
@@ -10,6 +11,8 @@ import { Spinner } from './Spinner';
 
 /** The shrink a pressed control shows, with `scale` in its transition; `Tabs.Tab` uses it too. */
 const buttonPressClassName = 'motion-safe:active:scale-[0.96]';
+
+const { defaults } = variantSpec.button;
 
 const buttonVariants = cva(
   cn(
@@ -31,10 +34,7 @@ const buttonVariants = cva(
     '[&_svg]:[shape-rendering:geometricPrecision]',
   ),
   {
-    defaultVariants: {
-      size: 'md',
-      variant: 'default',
-    },
+    defaultVariants: defaults,
     variants: {
       size: {
         icon: 'size-8',
@@ -59,7 +59,7 @@ const buttonVariants = cva(
           'in-data-[slot=input-group]:before:rounded-[calc(var(--radius-sm)-1px)]',
           "[&_svg:not([class*='size-'])]:size-3.5",
         ],
-      },
+      } satisfies VariantStyles<'button', 'size'>,
       variant: {
         default: [
           'border-primary bg-primary text-primary-foreground shadow-primary/24 shadow-xs',
@@ -137,7 +137,7 @@ const buttonVariants = cva(
           '*:data-[slot=button-loading-indicator]:text-destructive-subtle-foreground',
           '[:active,[data-pressed]]:bg-destructive-subtle/80',
         ],
-      },
+      } satisfies VariantStyles<'button', 'variant'>,
     },
   },
 );
@@ -161,9 +161,9 @@ function Button({
   loading = false,
   ref,
   render,
-  size = 'md',
+  size = defaults.size,
   type,
-  variant = 'default',
+  variant = defaults.variant,
   ...props
 }: ButtonProps) {
   // A rendered element such as a link has no `disabled` or `type`: it only

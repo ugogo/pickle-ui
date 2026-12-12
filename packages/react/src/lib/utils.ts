@@ -1,3 +1,4 @@
+import { typeScale } from '@pickle-ui/tokens/variant-spec';
 import { type ClassValue, clsx } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
@@ -9,7 +10,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ['body', 'code', 'h1', 'h2', 'h3', 'h4', 'lead', 'small'],
+      text: [...typeScale],
     },
   },
 });

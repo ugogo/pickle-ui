@@ -1,3 +1,4 @@
+import { variantSpec, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { createContext, use } from 'react';
 import { Text as NativeText, Platform, StyleSheet } from 'react-native';
@@ -23,7 +24,7 @@ const textVariants = cva('', {
       destructive: 'text-destructive',
       muted: 'text-muted-foreground',
       primary: 'text-primary',
-    },
+    } satisfies VariantStyles<'text', 'tone'>,
     variant: {
       body: 'text-body',
       code: 'text-code bg-muted',
@@ -33,11 +34,11 @@ const textVariants = cva('', {
       h4: 'text-h4 font-semibold tracking-tight',
       lead: 'text-lead',
       small: 'text-small',
-    },
+    } satisfies VariantStyles<'text', 'variant'>,
     weight: {
       bold: 'font-semibold',
       normal: 'font-normal',
-    },
+    } satisfies VariantStyles<'text', 'weight'>,
   },
 });
 
@@ -58,7 +59,8 @@ export type TextProps = Omit<VariantProps<typeof textVariants>, 'nested'> &
 export function Text({ className, style, tone, truncate, variant, weight, ...props }: TextProps) {
   const nested = use(TextNestingContext);
   // Only a top-level Text defaults to `body`; a nested one keeps its parent's.
-  const resolvedVariant = variant === undefined && !nested ? 'body' : variant;
+  const resolvedVariant =
+    variant === undefined && !nested ? variantSpec.text.defaults.variant : variant;
 
   const text = (
     <NativeText

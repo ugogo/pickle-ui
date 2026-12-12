@@ -1,7 +1,10 @@
+import { variantSpec, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
+
+const { defaults } = variantSpec.badge;
 
 const badgeVariants = cva(
   [
@@ -20,16 +23,13 @@ const badgeVariants = cva(
     '[button&,a&]:pointer-coarse:after:min-w-11',
   ],
   {
-    defaultVariants: {
-      size: 'md',
-      variant: 'default',
-    },
+    defaultVariants: defaults,
     variants: {
       size: {
         lg: 'h-7 min-w-7 px-2 text-sm',
         md: 'h-6 min-w-6 px-1.5 text-xs',
         sm: 'h-5 min-w-5 px-1.5 text-[.625rem] leading-3',
-      },
+      } satisfies VariantStyles<'badge', 'size'>,
       variant: {
         default: 'bg-primary text-primary-foreground [button&,a&]:hover:bg-primary/90',
         destructive:
@@ -50,14 +50,19 @@ const badgeVariants = cva(
         submitted: 'bg-info-subtle text-info-subtle-foreground',
         success: 'bg-success-subtle text-success-subtle-foreground',
         warning: 'bg-warning-subtle text-warning-subtle-foreground',
-      },
+      } satisfies VariantStyles<'badge', 'variant'>,
     },
   },
 );
 
 interface BadgeProps extends React.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
 
-function Badge({ className, size = 'md', variant = 'default', ...props }: BadgeProps) {
+function Badge({
+  className,
+  size = defaults.size,
+  variant = defaults.variant,
+  ...props
+}: BadgeProps) {
   return (
     <span
       className={cn(badgeVariants({ size, variant }), className)}

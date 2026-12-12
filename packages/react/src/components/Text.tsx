@@ -1,18 +1,19 @@
+import { variantSpec, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
 
+const { defaults } = variantSpec.text;
+
 const textVariants = cva('', {
-  defaultVariants: {
-    variant: 'body',
-  },
+  defaultVariants: defaults,
   variants: {
     tone: {
       destructive: 'text-destructive',
       muted: 'text-muted-foreground',
       primary: 'text-primary',
-    },
+    } satisfies VariantStyles<'text', 'tone'>,
     truncate: {
       false: '',
       true: 'truncate',
@@ -26,11 +27,11 @@ const textVariants = cva('', {
       h4: 'text-h4 font-semibold tracking-tight text-balance',
       lead: 'text-lead text-pretty',
       small: 'text-small text-pretty',
-    },
+    } satisfies VariantStyles<'text', 'variant'>,
     weight: {
       bold: 'font-semibold',
       normal: 'font-normal',
-    },
+    } satisfies VariantStyles<'text', 'weight'>,
   },
 });
 
@@ -59,7 +60,7 @@ function Text({
   ref,
   tone,
   truncate,
-  variant = 'body',
+  variant = defaults.variant,
   weight,
   ...props
 }: TextProps) {

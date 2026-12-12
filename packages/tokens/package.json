@@ -26,7 +26,13 @@
       "default": "./dist/theme.js"
     },
     "./theme.css": "./theme.css",
-    "./typography.css": "./typography.css"
+    "./typography.css": "./typography.css",
+    "./variant-spec": {
+      "@pickle-ui/source": "./src/variant-spec.ts",
+      "types": "./dist/variant-spec.d.ts",
+      "import": "./dist/variant-spec.js",
+      "default": "./dist/variant-spec.js"
+    }
   },
   "files": [
     "dist",

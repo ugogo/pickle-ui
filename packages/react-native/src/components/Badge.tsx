@@ -1,3 +1,4 @@
+import { variantSpec, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Children, isValidElement } from 'react';
 import { Text, View } from 'react-native';
@@ -5,16 +6,18 @@ import { Text, View } from 'react-native';
 import { cn } from '../lib/cn';
 
 // Same variants and sizes as `Badge` in @pickle-ui/react.
+const { defaults } = variantSpec.badge;
+
 const badgeVariants = cva(
   ['flex-row items-center justify-center gap-1 self-start rounded-sm border', 'border-transparent'],
   {
-    defaultVariants: { size: 'md', variant: 'default' },
+    defaultVariants: defaults,
     variants: {
       size: {
         lg: 'h-7 min-w-7 px-2',
         md: 'h-6 min-w-6 px-1.5',
         sm: 'h-5 min-w-5 px-1.5',
-      },
+      } satisfies VariantStyles<'badge', 'size'>,
       variant: {
         default: 'bg-primary',
         destructive: 'bg-destructive',
@@ -30,7 +33,7 @@ const badgeVariants = cva(
         submitted: 'bg-info-subtle',
         success: 'bg-success-subtle',
         warning: 'bg-warning-subtle',
-      },
+      } satisfies VariantStyles<'badge', 'variant'>,
     },
   },
 );
@@ -73,8 +76,8 @@ export function Badge({
   children,
   className,
   labelClassName,
-  size = 'md',
-  variant = 'default',
+  size = defaults.size,
+  variant = defaults.variant,
   ...props
 }: BadgeProps) {
   return (

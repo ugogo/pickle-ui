@@ -65,3 +65,18 @@ import { createTheme } from '@pickle-ui/tokens/theme';
 const theme = createTheme({ primary: '#16a34a', radius: '0.5rem' });
 // theme.light['--primary'] === 'oklch(…)', theme.dark['--primary'] === 'oklch(…)'
 ```
+
+## Variant spec
+
+`@pickle-ui/tokens/variant-spec` exports `typeScale`, the names of the type
+scale, and `variantSpec`, the variant, size and tone names of `Badge`,
+`Button` and `Text` with their defaults. Both component packages type their
+styles against it, so the two platforms accept the same names. It holds no
+class names: each platform styles a name its own way.
+
+```ts
+import { variantSpec, type VariantName } from '@pickle-ui/tokens/variant-spec';
+
+type ButtonSize = VariantName<'button', 'size'>; // 'icon' | … | 'xs'
+variantSpec.button.defaults.size; // 'md'
+```

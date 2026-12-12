@@ -1,3 +1,4 @@
+import { variantSpec, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Children, isValidElement } from 'react';
 import { type Insets, Pressable, Text, View } from 'react-native';
@@ -8,10 +9,12 @@ import { Spinner } from './Spinner';
 // Same variants, sizes and dimensions as `Button` in @pickle-ui/react on a
 // phone, with the same text sizes. `hitSlop` stretches every size to a
 // 44pt touch target, like the web's `pointer-coarse` hit area.
+const { defaults } = variantSpec.button;
+
 const buttonVariants = cva(
   'flex-row items-center justify-center gap-2 rounded-lg border disabled:opacity-64',
   {
-    defaultVariants: { size: 'md', variant: 'default' },
+    defaultVariants: defaults,
     variants: {
       size: {
         icon: 'size-8',
@@ -24,7 +27,7 @@ const buttonVariants = cva(
         sm: 'h-7 gap-1.5 px-2.5',
         xl: 'h-10 px-4',
         xs: 'h-6 gap-1 rounded-md px-2',
-      },
+      } satisfies VariantStyles<'button', 'size'>,
       variant: {
         default: [
           'border-primary bg-primary shadow-primary/24 shadow-xs',
@@ -54,7 +57,7 @@ const buttonVariants = cva(
         secondary: 'bg-secondary active:bg-secondary/80 border-transparent',
         'secondary-destructive':
           'bg-destructive-subtle active:bg-destructive-subtle/80 border-transparent',
-      },
+      } satisfies VariantStyles<'button', 'variant'>,
     },
   },
 );
@@ -180,8 +183,8 @@ export function Button({
   disabled,
   labelClassName,
   loading = false,
-  size = 'md',
-  variant = 'default',
+  size = defaults.size,
+  variant = defaults.variant,
   ...props
 }: ButtonProps) {
   const isDisabled = Boolean(disabled || loading);
