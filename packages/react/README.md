@@ -371,8 +371,6 @@ global CSS. Keys match the suffix of the part's `data-slot` attribute:
 />
 
 <Slider classNames={{ thumb: 'size-6', track: 'h-2' }} defaultValue={40} />
-
-<Input className="w-64" classNames={{ input: 'font-mono' }} />
 ```
 
 | Component         | Slots                                    |
@@ -381,7 +379,6 @@ global CSS. Keys match the suffix of the part's `data-slot` attribute:
 | `Checkbox`        | `field`, `indicator`, `label`            |
 | `Combobox.Chip`   | `remove`                                 |
 | `Combobox.Item`   | `indicator`                              |
-| `Input`           | `input` (`className` styles the wrapper) |
 | `RadioGroup.Item` | `indicator`, `label`                     |
 | `Select.Item`     | `indicator`                              |
 | `Select.Trigger`  | `icon`                                   |
@@ -434,19 +431,19 @@ Parts with visual variants also expose the resolved value as a data
 attribute, defaults included, so a rule can target one variant or size. The
 attribute sits on the slot listed here:
 
-| Component                               | `data-slot`                                    | Attributes                                                                   |
-| --------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------- |
-| `Button`, `Badge`                       | `button`, `badge`                              | `data-variant`, `data-size`                                                  |
-| `Alert`, `Menu.Item`                    | `alert`, `menu-item`                           | `data-variant`                                                               |
-| `Text`                                  | `text`                                         | `data-variant`, plus `data-tone`, `data-weight` and `data-truncate` when set |
-| `Dialog.Content`, `AlertDialog.Content` | `dialog-content`, `alert-dialog-content`       | `data-size`                                                                  |
-| `Drawer.Content`                        | `drawer-content`                               | `data-size`, `data-variant`                                                  |
-| `Input`, `Textarea`                     | `input-control`, `textarea-control` (wrappers) | `data-size`                                                                  |
-| `Checkbox`                              | `checkbox`                                     | `data-size`                                                                  |
-| `RadioGroup.Item`                       | `radio`                                        | `data-size`                                                                  |
-| `Group`                                 | `group`                                        | `data-orientation`                                                           |
-| `InputGroup.Addon`                      | `input-group-addon`                            | `data-align`                                                                 |
-| `Toast.Provider`                        | `toast-viewport`                               | `data-position`                                                              |
+| Component                               | `data-slot`                              | Attributes                                                                   |
+| --------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| `Button`, `Badge`                       | `button`, `badge`                        | `data-variant`, `data-size`                                                  |
+| `Alert`, `Menu.Item`                    | `alert`, `menu-item`                     | `data-variant`                                                               |
+| `Text`                                  | `text`                                   | `data-variant`, plus `data-tone`, `data-weight` and `data-truncate` when set |
+| `Dialog.Content`, `AlertDialog.Content` | `dialog-content`, `alert-dialog-content` | `data-size`                                                                  |
+| `Drawer.Content`                        | `drawer-content`                         | `data-size`, `data-variant`                                                  |
+| `Input`, `Textarea`                     | `input`, `textarea`                      | `data-size`                                                                  |
+| `Checkbox`                              | `checkbox`                               | `data-size`                                                                  |
+| `RadioGroup.Item`                       | `radio`                                  | `data-size`                                                                  |
+| `Group`                                 | `group`                                  | `data-orientation`                                                           |
+| `InputGroup.Addon`                      | `input-group-addon`                      | `data-align`                                                                 |
+| `Toast.Provider`                        | `toast-viewport`                         | `data-position`                                                              |
 
 Write these rules in `@layer utilities`. Pickle styles parts with utility
 classes, and Tailwind orders its layers `theme, base, components, utilities`,
@@ -501,6 +498,11 @@ them:
 - **Slot class props.** `labelClassName` on `Checkbox`, `Switch` and
   `RadioGroup.Item` becomes `classNames={{ label }}`; `thumbClassName` and
   `trackClassName` on `Slider` become `classNames={{ thumb, track }}`.
+- **Input and Textarea.** Each renders one element, with no wrapper.
+  `className` styles the `input` or `textarea`, and `data-size` sits on it.
+  Selectors on `[data-slot=input-control]` and `[data-slot=textarea-control]`
+  become `[data-slot=input]` and `[data-slot=textarea]`. `classNames.input` and
+  `classNames.textarea` still work and are deprecated for `className`.
 - **Stylesheet.** `@pickle-ui/react/styles.css` is unchanged as the entry point. It is
   now split into `@pickle-ui/react/theme.css` and `@pickle-ui/react/base.css`, and no longer
   depends on the `shadcn` package.

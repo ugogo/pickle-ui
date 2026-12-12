@@ -9,13 +9,13 @@ const heightClasses = (element: Element) =>
 
 describe('Input', () => {
   it.each(['sm', 'md', 'lg'] as const)('matches the Button height at size %s', (size) => {
-    const { container } = render(
+    render(
       <>
         <Input aria-label="Email" size={size} />
         <Button size={size}>Submit</Button>
       </>,
     );
-    const control = container.querySelector('[data-slot="input-control"]')!;
+    const control = screen.getByRole('textbox', { name: 'Email' });
     const unstyled = render(<Input aria-label="Name" size={size} unstyled />).getByRole('textbox', {
       name: 'Name',
     });
@@ -25,16 +25,19 @@ describe('Input', () => {
     expect(heightClasses(unstyled)).toEqual(heightClasses(button));
   });
 
-  it('styles the control wrapper with className and the input with classNames.input', () => {
+  it('renders one element, styled by className and the deprecated classNames.input', () => {
     const { container } = render(
       <Input aria-label="Email" className="control-x" classNames={{ input: 'input-x' }} />,
     );
-    expect(container.querySelector('[data-slot="input-control"]')).toHaveClass('control-x');
-    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveClass('input-x');
+    const input = screen.getByRole('textbox', { name: 'Email' });
+
+    expect(container.firstElementChild).toBe(input);
+    expect(input).toHaveAttribute('data-slot', 'input');
+    expect(input).toHaveClass('control-x', 'input-x');
   });
 
-  it('exposes the resolved size on the control wrapper', () => {
-    const { container } = render(
+  it('exposes the resolved size on the input', () => {
+    render(
       <>
         <Input aria-label="Default" />
         <Input aria-label="Small" size="sm" />
@@ -42,10 +45,11 @@ describe('Input', () => {
       </>,
     );
 
-    expect(
-      [...container.querySelectorAll('[data-slot="input-control"]')].map((control) =>
-        control.getAttribute('data-size'),
-      ),
-    ).toEqual(['md', 'sm', 'md']);
+    expect(screen.getAllByRole('textbox').map((input) => input.getAttribute('data-size'))).toEqual([
+      'md',
+      'sm',
+      'md',
+    ]);
+    expect(screen.getByRole('textbox', { name: 'Numeric' })).toHaveAttribute('size', '20');
   });
 });

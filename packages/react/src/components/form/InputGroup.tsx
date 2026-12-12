@@ -13,7 +13,7 @@ const inputGroupAddonVariants = cva(
     'flex h-auto cursor-text select-none items-center justify-center gap-2',
     'leading-none',
     '[&>kbd]:rounded-[calc(var(--radius)-5px)]',
-    "in-[[data-slot=input-group]:has([data-slot=input-control],[data-slot=textarea-control])]:[&_svg:not([class*='size-'])]:size-4",
+    "in-[[data-slot=input-group]:has([data-slot=input],[data-slot=textarea])]:[&_svg:not([class*='size-'])]:size-4",
     '[&_svg]:-mx-0.5',
     "not-has-[button]:**:[svg:not([class*='opacity-'])]:opacity-80",
   ],
@@ -119,16 +119,14 @@ function InputGroupRoot({ className, ...props }: InputGroupProps) {
     <div
       className={cn(
         // Divide adjacent inputs, like Group.Separator does between Inputs.
-        '[&>[data-slot=input-control]~[data-slot=input-control]>[data-slot=input]]:border-input',
-        '[&>[data-slot=input-control]~[data-slot=input-control]>[data-slot=input]]:border-s',
+        '[&>[data-slot=input]~[data-slot=input]]:border-input',
+        '[&>[data-slot=input]~[data-slot=input]]:border-s',
         fieldFrameClassName,
         'inline-flex h-8 w-full min-w-0 items-center',
-        'has-data-[align=inline-end]:**:[[data-size=sm]_input]:pe-1.5',
+        'has-data-[align=inline-end]:**:[input[data-size=sm]]:pe-1.5',
         'has-data-[align=inline-end]:**:[input]:pe-2',
-        'has-data-[align=inline-start]:**:[[data-size=sm]_input]:ps-1.5',
+        'has-data-[align=inline-start]:**:[input[data-size=sm]]:ps-1.5',
         'has-data-[align=inline-start]:**:[input]:ps-2',
-        '*:[[data-slot=input-control]]:contents',
-        '*:[[data-slot=input-control]]:before:hidden',
         className,
       )}
       data-slot="input-group"
@@ -145,7 +143,7 @@ function InputGroupText({ className, ...props }: InputGroupTextProps) {
         'text-muted-foreground overflow-hidden flex items-center gap-2 leading-none',
         'whitespace-nowrap',
         '[&_svg]:pointer-events-none [&_svg]:-mx-0.5',
-        "in-[[data-slot=input-group]:has([data-slot=input-control])]:[&_svg:not([class*='size-'])]:size-4",
+        "in-[[data-slot=input-group]:has([data-slot=input])]:[&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

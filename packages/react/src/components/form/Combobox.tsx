@@ -283,8 +283,8 @@ function ComboboxInput({
         render={
           <Input
             className={cn(
-              showClear && showTrigger && '*:data-[slot=input]:pe-14',
-              hasActions && !(showClear && showTrigger) && '*:data-[slot=input]:pe-8',
+              showClear && showTrigger && 'pe-14',
+              hasActions && !(showClear && showTrigger) && 'pe-8',
             )}
             nativeInput
             size={size}

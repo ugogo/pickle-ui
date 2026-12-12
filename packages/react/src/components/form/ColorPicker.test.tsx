@@ -196,7 +196,7 @@ describe('ColorPicker', () => {
     const hex = screen.getByLabelText('Hex color value');
     expect(getInputs()).toEqual(['Hex color value']);
     expect(hex.closest('[data-slot="input-group"]')).toBeNull();
-    expect(hex.closest('[data-slot="input-control"]')).toHaveClass('font-mono', 'custom-class');
+    expect(hex).toHaveClass('font-mono', 'custom-class');
   });
 
   it('follows a controlled value without calling onValueChange', () => {

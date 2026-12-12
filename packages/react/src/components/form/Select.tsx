@@ -225,7 +225,6 @@ function SelectTrigger({ children, className, classNames, ...props }: SelectTrig
       className={cn(
         fieldFrameClassName,
         'flex h-8 w-fit items-center justify-between gap-1.5 px-2.5 whitespace-nowrap',
-        'outline-none',
         'data-placeholder:text-muted-foreground',
         'data-popup-open:border-ring/50',
         'data-disabled:cursor-not-allowed',

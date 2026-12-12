@@ -104,7 +104,6 @@ function ChannelInput(props: ChannelInputProps) {
     <InputGroupInput
       aria-label={channel.label}
       {...inputProps}
-      className="w-14"
       inputMode="numeric"
       max={channel.max}
       min="0"
@@ -645,7 +644,7 @@ function ColorPickerInput(props: ColorPickerInputProps) {
 
   return (
     <InputGroup className={cn('tabular-nums', className)}>
-      {format === 'hex' && <HexInput {...fieldProps} className="flex-1 font-mono" grouped />}
+      {format === 'hex' && <HexInput {...fieldProps} className="font-mono" grouped />}
       {channels.map((channel) => (
         <ChannelInput channel={channel} key={channel.label} {...fieldProps} />
       ))}
