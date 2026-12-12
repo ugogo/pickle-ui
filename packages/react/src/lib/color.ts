@@ -176,6 +176,13 @@ export function colorToString(color: ColorValue, format: ColorFormat = 'hex'): s
   }
 }
 
+/** The whole number `text` starts with, or `null` when it has none or it falls outside 0–`max`. */
+export function parseChannel(text: string, max: number): null | number {
+  const value = Number.parseInt(text, 10);
+
+  return value >= 0 && value <= max ? value : null;
+}
+
 export function parseColorString(value: string): ColorValue | null {
   const trimmed = value.trim();
   const color = parseHsbString(trimmed) ?? parse(trimmed);

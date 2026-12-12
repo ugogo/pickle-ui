@@ -27,6 +27,7 @@ const MODE_ROWS = [
   { key: 'popover', label: 'Popover' },
   { key: 'inline', label: 'Inline' },
   { key: 'disabled', label: 'Disabled' },
+  { key: 'readOnly', label: 'Read-only' },
 ];
 
 type ColorFormat = 'hex' | 'hsb' | 'hsl' | 'rgb';
@@ -124,6 +125,7 @@ function PickerPreview({ format, mode }: { format: string; mode: string }) {
       defaultValue={initialColor}
       disabled={mode === 'disabled'}
       onValueChange={setColor}
+      readOnly={mode === 'readOnly'}
     >
       <ColorPicker.Trigger className="w-52 justify-start gap-2" variant="outline">
         <ColorPicker.Swatch className="size-5" />

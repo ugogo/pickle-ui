@@ -5,6 +5,7 @@ import {
   hexToRgb,
   hslToRgb,
   hsvToRgb,
+  parseChannel,
   parseColorString,
   rgbToHex,
   rgbToHsl,
@@ -138,5 +139,32 @@ describe('rgbToHsv hue preservation', () => {
 
   it('still defaults to hue 0 with no fallback (backward compatible)', () => {
     expect(rgbToHsv({ a: 1, b: 128, g: 128, r: 128 })).toMatchObject({ h: 0 });
+  });
+});
+
+describe('parseChannel', () => {
+  it('accepts both bounds', () => {
+    expect(parseChannel('0', 255)).toBe(0);
+    expect(parseChannel('255', 255)).toBe(255);
+  });
+
+  it('rejects a number outside the range instead of clamping it', () => {
+    expect(parseChannel('256', 255)).toBeNull();
+    expect(parseChannel('361', 360)).toBeNull();
+    expect(parseChannel('-1', 100)).toBeNull();
+  });
+
+  it('rejects text with no number', () => {
+    expect(parseChannel('', 100)).toBeNull();
+    expect(parseChannel('-', 100)).toBeNull();
+    expect(parseChannel('abc', 100)).toBeNull();
+    expect(parseChannel('.5', 100)).toBeNull();
+  });
+
+  it('reads the whole number that partial text starts with', () => {
+    expect(parseChannel('12a', 100)).toBe(12);
+    expect(parseChannel('12.9', 100)).toBe(12);
+    expect(parseChannel(' 7', 100)).toBe(7);
+    expect(parseChannel('007', 100)).toBe(7);
   });
 });
