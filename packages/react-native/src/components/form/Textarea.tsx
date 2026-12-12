@@ -1,8 +1,7 @@
-import { useState } from 'react';
-import { TextInput } from 'react-native';
+import { type TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { InputFrame } from '../_internal/InputFrame';
+import { InputFrame, InputFrameField } from '../_internal/InputFrame';
 
 const sizeClasses = {
   lg: 'min-h-18 px-3',
@@ -29,36 +28,22 @@ export function Textarea({
   className,
   classNames,
   disabled = false,
-  editable = true,
   invalid = false,
-  onBlur,
-  onFocus,
   size = 'md',
   ...props
 }: TextareaProps) {
-  const [focused, setFocused] = useState(false);
-
   return (
-    <InputFrame className={className} disabled={disabled} focused={focused} invalid={invalid}>
-      <TextInput
-        accessibilityState={{ disabled }}
+    <InputFrame className={className}>
+      <InputFrameField
         className={cn(
           'text-foreground flex-1 py-2 font-sans text-sm outline-none',
           'web:field-sizing-content web:resize-none',
           sizeClasses[size],
           classNames?.textarea,
         )}
-        editable={editable && !disabled}
+        disabled={disabled}
+        invalid={invalid}
         multiline
-        onBlur={(event) => {
-          setFocused(false);
-          onBlur?.(event);
-        }}
-        onFocus={(event) => {
-          setFocused(true);
-          onFocus?.(event);
-        }}
-        placeholderTextColorClassName="accent-muted-foreground/72"
         textAlignVertical="top"
         {...props}
       />

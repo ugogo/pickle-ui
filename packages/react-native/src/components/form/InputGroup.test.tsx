@@ -1,7 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
-import { InputGroup } from './InputGroup';
+import { InputGroup, type InputGroupInputProps } from './InputGroup';
+
+/** An app's own input, built on `InputGroup.Input`. */
+function HandleInput(props: InputGroupInputProps) {
+  return <InputGroup.Input accessibilityLabel="Handle" {...props} />;
+}
 
 describe('InputGroup', () => {
   it('places addons by align, whatever their order in the code', async () => {
@@ -73,6 +78,61 @@ describe('InputGroup', () => {
       expect.stringMatching(/border-destructive\/36.*opacity-64/),
     );
     expect(screen.getByLabelText('Email')).toBeDisabled();
+  });
+
+  it('frames the group from an input wrapped in another component', async () => {
+    const onBlur = jest.fn();
+
+    const { rerender } = await render(
+      <InputGroup testID="group">
+        <HandleInput onBlur={onBlur} />
+      </InputGroup>,
+    );
+
+    const group = () => screen.getByTestId('group');
+
+    await fireEvent(screen.getByLabelText('Handle'), 'focus');
+    expect(group()).toHaveProp('className', expect.stringContaining('border-ring'));
+
+    await fireEvent(screen.getByLabelText('Handle'), 'blur');
+    expect(onBlur).toHaveBeenCalledTimes(1);
+    expect(group()).not.toHaveProp('className', expect.stringContaining('border-ring'));
+
+    await rerender(
+      <InputGroup testID="group">
+        <HandleInput disabled invalid />
+      </InputGroup>,
+    );
+
+    expect(group()).toHaveProp(
+      'className',
+      expect.stringMatching(/border-destructive\/36.*opacity-64/),
+    );
+
+    await rerender(<InputGroup testID="group" />);
+    expect(group()).not.toHaveProp('className', expect.stringContaining('opacity-64'));
+  });
+
+  it('frames the group as invalid while any of its inputs is', async () => {
+    const { rerender } = await render(
+      <InputGroup testID="group">
+        <InputGroup.Input accessibilityLabel="First name" invalid />
+        <InputGroup.Input accessibilityLabel="Last name" />
+      </InputGroup>,
+    );
+
+    const invalidFrame = expect.stringContaining('border-destructive/36');
+
+    expect(screen.getByTestId('group')).toHaveProp('className', invalidFrame);
+
+    await rerender(
+      <InputGroup testID="group">
+        <InputGroup.Input accessibilityLabel="First name" />
+        <InputGroup.Input accessibilityLabel="Last name" />
+      </InputGroup>,
+    );
+
+    expect(screen.getByTestId('group')).not.toHaveProp('className', invalidFrame);
   });
 
   it('renders InputGroup.Button as a ghost button after the input', async () => {

@@ -1,8 +1,7 @@
-import { useState } from 'react';
-import { TextInput } from 'react-native';
+import { type TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { InputFrame } from '../_internal/InputFrame';
+import { InputFrame, InputFrameField } from '../_internal/InputFrame';
 
 // Same heights as `Button` for the same size, so they line up side by side,
 // and the web's paddings.
@@ -30,50 +29,28 @@ export function Input({
   className,
   classNames,
   disabled = false,
-  editable = true,
   invalid = false,
-  onBlur,
-  onFocus,
   size = 'md',
   unstyled = false,
   ...props
 }: InputProps) {
-  const [focused, setFocused] = useState(false);
   // `text-[14px]` sets the size without `text-sm`'s line height, which
   // pushes a single-line field's text off center on iOS.
   const input = (
-    <TextInput
-      accessibilityState={{ disabled }}
+    <InputFrameField
       className={cn(
         'text-foreground flex-1 font-sans text-[14px] outline-none',
         paddingClasses[size],
         unstyled ? cn(heightClasses[size], disabled && 'opacity-64') : 'h-full',
         unstyled ? className : classNames?.input,
       )}
-      editable={editable && !disabled}
-      onBlur={(event) => {
-        setFocused(false);
-        onBlur?.(event);
-      }}
-      onFocus={(event) => {
-        setFocused(true);
-        onFocus?.(event);
-      }}
-      placeholderTextColorClassName="accent-muted-foreground/72"
+      disabled={disabled}
+      invalid={invalid}
       {...props}
     />
   );
 
   if (unstyled) return input;
 
-  return (
-    <InputFrame
-      className={cn(heightClasses[size], className)}
-      disabled={disabled}
-      focused={focused}
-      invalid={invalid}
-    >
-      {input}
-    </InputFrame>
-  );
+  return <InputFrame className={cn(heightClasses[size], className)}>{input}</InputFrame>;
 }

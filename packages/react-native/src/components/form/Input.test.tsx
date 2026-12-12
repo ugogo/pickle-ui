@@ -52,6 +52,15 @@ describe('Input', () => {
     expect(control()).toHaveProp('className', expect.stringContaining('border-ring'));
   });
 
+  it('marks the control from the invalid and disabled props', async () => {
+    await render(<Input accessibilityLabel="Email" disabled invalid />);
+
+    expect(screen.getByLabelText('Email').parent).toHaveProp(
+      'className',
+      expect.stringMatching(/border-destructive\/36.*opacity-64/),
+    );
+  });
+
   it('renders the bare field when unstyled', async () => {
     await render(<Input accessibilityLabel="Search" className="x" unstyled />);
 
