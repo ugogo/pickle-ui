@@ -32,7 +32,15 @@ function TooltipContent({
       >
         <TooltipPrimitive.Popup
           className={cn(
-            'bg-foreground text-background data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 relative z-50 w-fit max-w-xs origin-(--transform-origin) rounded-md px-2 py-1 text-xs text-balance duration-100',
+            'bg-foreground text-background relative z-50 w-fit max-w-xs',
+            'origin-(--transform-origin) rounded-md px-2 py-1 text-xs text-balance',
+            'duration-100',
+            'data-[side=bottom]:slide-in-from-top-2',
+            'data-[side=left]:slide-in-from-right-2',
+            'data-[side=right]:slide-in-from-left-2',
+            'data-[side=top]:slide-in-from-bottom-2',
+            'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
+            'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
             className,
           )}
           data-slot="tooltip-content"
@@ -40,7 +48,13 @@ function TooltipContent({
         >
           {children}
           <TooltipPrimitive.Arrow
-            className="bg-foreground size-2 rotate-45 rounded-[1px] data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1"
+            className={cn(
+              'bg-foreground size-2 rotate-45 rounded-[1px]',
+              'data-[side=bottom]:-top-1',
+              'data-[side=left]:-right-1',
+              'data-[side=right]:-left-1',
+              'data-[side=top]:-bottom-1',
+            )}
             data-slot="tooltip-arrow"
           />
         </TooltipPrimitive.Popup>

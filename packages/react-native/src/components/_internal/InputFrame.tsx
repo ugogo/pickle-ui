@@ -24,7 +24,9 @@ export function InputFrame({
   return (
     <View
       className={cn(
-        'border-input bg-background dark:bg-input/32 w-full flex-row rounded-lg border shadow-xs shadow-black/5',
+        'border-input bg-background w-full flex-row rounded-lg border shadow-xs',
+        'shadow-black/5',
+        'dark:bg-input/32',
         invalid && 'border-destructive/36',
         focused && (invalid ? 'border-destructive/64' : 'border-ring'),
         (disabled || focused || invalid) && 'shadow-none',

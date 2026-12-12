@@ -75,7 +75,10 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
     <TabsPrimitive.List
       className={cn(
         // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
-        'scroll-fade-x -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none] data-[orientation=vertical]:flex-col [&::-webkit-scrollbar]:hidden',
+        'scroll-fade-x -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain',
+        'p-1 scrollbar-none',
+        'data-[orientation=vertical]:flex-col',
+        '[&::-webkit-scrollbar]:hidden',
         className,
       )}
       data-slot="tabs-list"
@@ -89,7 +92,9 @@ function TabsPanel({ className, ...props }: TabsPanelProps) {
   return (
     <TabsPrimitive.Panel
       className={cn(
-        'focus-visible:ring-ring focus-visible:ring-offset-background rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-offset-1',
+        'rounded-lg outline-none',
+        'focus-visible:ring-ring focus-visible:ring-offset-background',
+        'focus-visible:ring-2 focus-visible:ring-offset-1',
         className,
       )}
       data-slot="tabs-panel"
@@ -108,7 +113,18 @@ function TabsTab({ className, ...props }: TabsTabProps) {
     <TabsPrimitive.Tab
       className={cn(
         buttonPressClassName,
-        "bg-muted text-foreground not-data-active:hover:bg-accent data-active:bg-primary data-active:text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-background relative inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 font-medium whitespace-nowrap transition-[color,background-color,scale] outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-64 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        'bg-muted text-foreground relative inline-flex h-8 shrink-0 cursor-pointer',
+        'items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium',
+        'whitespace-nowrap transition-[color,background-color,scale] outline-none',
+        'not-data-active:hover:bg-accent',
+        'data-active:bg-primary data-active:text-primary-foreground',
+        'focus-visible:ring-ring focus-visible:ring-offset-background',
+        'focus-visible:ring-2 focus-visible:ring-offset-1',
+        'pointer-coarse:after:absolute pointer-coarse:after:size-full',
+        'pointer-coarse:after:min-h-11',
+        'disabled:pointer-events-none disabled:opacity-64',
+        '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+        "[&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       data-slot="tabs-tab"

@@ -52,6 +52,22 @@ const TYPE_CHECKED = {
   'typescript/prefer-promise-reject-errors': 'error',
 } as const;
 
+// Class-name mistakes and string length: oxfmt already sorts classes (`sortTailwindcss`).
+const TAILWIND = {
+  // No fix: a longer string is split by hand, one string per variant (AGENTS.md, Styling).
+  'tailwindcss/consistent-variant-order': 'error',
+  'tailwindcss/enforce-canonical': 'error',
+  'tailwindcss/enforce-consistent-line-wrapping': ['error', { printWidth: 80 }],
+  'tailwindcss/enforce-shorthand': 'error',
+  'tailwindcss/no-conflicting-classes': 'error',
+  'tailwindcss/no-contradicting-variants': 'error',
+  'tailwindcss/no-dark-without-light': 'error',
+  'tailwindcss/no-deprecated-classes': 'error',
+  'tailwindcss/no-duplicate-classes': 'error',
+  'tailwindcss/no-dynamic-classes': 'error',
+  'tailwindcss/no-unknown-classes': 'error',
+} as const;
+
 const STORYBOOK_RULES = Object.fromEntries(
   Object.entries(storybook.configs['flat/recommended'][1].rules ?? {}).filter(([rule]) =>
     rule.startsWith('storybook/'),
@@ -72,6 +88,7 @@ export default defineConfig({
   jsPlugins: [
     'eslint-plugin-perfectionist',
     'eslint-plugin-storybook',
+    'oxlint-tailwindcss',
     // Its `rules-of-hooks` is the one oxlint's `react` plugin lacks.
     { name: 'react-hooks-js', specifier: 'eslint-plugin-react-hooks' },
   ],
@@ -100,6 +117,11 @@ export default defineConfig({
         ...STORYBOOK_RULES,
         'react-hooks-js/rules-of-hooks': 'off',
       },
+    },
+    // Tests and stories pass placeholder classes (`custom-class`) to check `className`.
+    {
+      files: ['**/*.{stories,test}.{ts,tsx}'],
+      rules: { 'tailwindcss/no-unknown-classes': 'off' },
     },
     // React Native's tests run on Jest, the others on Vitest.
     { files: ['packages/react-native/**'], plugins: ['jest'] },
@@ -153,10 +175,23 @@ export default defineConfig({
     ...perfectionist.configs['recommended-natural'].rules,
     ...RECOMMENDED,
     ...REACT_HOOKS,
+    ...TAILWIND,
     ...TYPE_CHECKED,
     // The automatic JSX runtime imports React itself.
     'react/react-in-jsx-scope': 'off',
     // Reports destructured functions that never read `this`.
     'typescript/unbound-method': 'off',
+  },
+
+  // Each folder's classes are checked against the stylesheet that compiles them; first match wins.
+  settings: {
+    tailwindcss: {
+      entryPoint: [
+        { files: 'examples/mobile/**', use: 'examples/mobile/src/global.css' },
+        { files: 'examples/web/**', use: 'examples/web/src/app.css' },
+        { files: 'packages/react-native/**', use: 'packages/react-native/src/styles.css' },
+        { files: 'packages/react/**', use: 'packages/react/.storybook/storybook.css' },
+      ],
+    },
   },
 });

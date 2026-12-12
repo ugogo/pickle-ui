@@ -56,7 +56,19 @@ function SliderAnatomy() {
     >
       <Slider
         aria-label="anatomy"
-        className="w-full max-w-lg [&_[data-slot=slider-control]]:rounded-md [&_[data-slot=slider-control]]:bg-sky-500/15 [&_[data-slot=slider-control]]:outline [&_[data-slot=slider-control]]:outline-sky-500/40 [&_[data-slot=slider-control]]:outline-dashed [&_[data-slot=slider-thumb]]:before:rounded-full [&_[data-slot=slider-thumb]]:before:bg-fuchsia-500/15 [&_[data-slot=slider-thumb]]:before:outline [&_[data-slot=slider-thumb]]:before:outline-fuchsia-500/50 [&_[data-slot=slider-thumb]]:before:outline-dashed"
+        className={cn(
+          'w-full max-w-lg',
+          '[&_[data-slot=slider-control]]:rounded-md',
+          '[&_[data-slot=slider-control]]:bg-sky-500/15',
+          '[&_[data-slot=slider-control]]:outline',
+          '[&_[data-slot=slider-control]]:outline-sky-500/40',
+          '[&_[data-slot=slider-control]]:outline-dashed',
+          '[&_[data-slot=slider-thumb]]:before:rounded-full',
+          '[&_[data-slot=slider-thumb]]:before:bg-fuchsia-500/15',
+          '[&_[data-slot=slider-thumb]]:before:outline',
+          '[&_[data-slot=slider-thumb]]:before:outline-fuchsia-500/50',
+          '[&_[data-slot=slider-thumb]]:before:outline-dashed',
+        )}
         defaultValue={[45]}
       />
     </Story.Anatomy>

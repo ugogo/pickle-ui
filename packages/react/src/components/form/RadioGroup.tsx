@@ -63,7 +63,18 @@ function RadioGroupItemControl({
   return (
     <RadioPrimitive.Root
       className={cn(
-        'peer group/radio aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 border-input bg-background data-checked:border-primary focus-ring inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border transition-[border-color,box-shadow] aria-invalid:ring-[3px] data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=md]:size-4 data-[size=sm]:size-3.5',
+        'peer group/radio border-input bg-background outline-none inline-flex shrink-0',
+        'cursor-pointer items-center justify-center rounded-full border',
+        'transition-[border-color,box-shadow]',
+        'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
+        'aria-invalid:ring-[3px]',
+        'dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
+        'data-checked:border-primary',
+        'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
+        'focus-visible:ring-offset-background',
+        'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+        'data-[size=md]:size-4',
+        'data-[size=sm]:size-3.5',
         className,
       )}
       data-size={size}
@@ -72,7 +83,12 @@ function RadioGroupItemControl({
     >
       <RadioPrimitive.Indicator
         className={cn(
-          'bg-primary rounded-full group-data-[size=md]/radio:size-2 group-data-[size=sm]/radio:size-1.5 transition-[scale,opacity] duration-100 ease-out motion-reduce:transition-none data-ending-style:scale-0 data-ending-style:opacity-0 data-starting-style:scale-0 data-starting-style:opacity-0',
+          'bg-primary rounded-full transition-[scale,opacity] duration-100 ease-out',
+          'group-data-[size=md]/radio:size-2',
+          'group-data-[size=sm]/radio:size-1.5',
+          'motion-reduce:transition-none',
+          'data-ending-style:scale-0 data-ending-style:opacity-0',
+          'data-starting-style:scale-0 data-starting-style:opacity-0',
           classNames?.indicator,
         )}
         data-slot="radio-indicator"
@@ -91,7 +107,8 @@ function RadioGroupItemLabel({
       className={cn(
         'flex cursor-pointer items-center gap-2 text-sm leading-none font-medium',
         disabled && 'text-muted-foreground cursor-not-allowed',
-        'has-[>[data-slot=radio][data-disabled]]:text-muted-foreground has-[>[data-slot=radio][data-disabled]]:cursor-not-allowed',
+        'has-[>[data-slot=radio][data-disabled]]:text-muted-foreground',
+        'has-[>[data-slot=radio][data-disabled]]:cursor-not-allowed',
         className,
       )}
       data-slot="radio-label"
