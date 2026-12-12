@@ -2,7 +2,7 @@
 '@pickle-ui/react': patch
 ---
 
-**Breaking:** `Input` and `Textarea` render one element, without a wrapper. `data-slot="input-control"` and `data-slot="textarea-control"` are gone: `className` and `data-size` now sit on the `input` (`data-slot="input"`) and the `textarea` (`data-slot="textarea"`). A `className` on `InputGroup.Input`, or on a `Form.Input` in a group, now styles its input. `classNames.input` and `classNames.textarea` are deprecated for `className`.
+**Breaking:** `Input` and `Textarea` render one element, without a wrapper. `data-slot="input-control"` and `data-slot="textarea-control"` are gone: `className` and `data-size` now sit on the `input` (`data-slot="input"`) and the `textarea` (`data-slot="textarea"`). A `className` on `InputGroup.Input`, or on a `Form.Input` in a group, now styles its input. The `classNames` prop of `Input` and `Textarea` is gone: use `className`.
 
 `Input`, `Textarea`, `InputGroup`, `Select.Trigger` and `Combobox.Chips` draw the same frame:
 

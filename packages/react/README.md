@@ -502,7 +502,7 @@ them:
   `className` and `data-size` sit on the `input` or the `textarea`.
   `[data-slot='input-control']` becomes `[data-slot='input']`, and
   `[data-slot='textarea-control']` becomes `[data-slot='textarea']`.
-  `classNames.input` and `classNames.textarea` are deprecated for `className`.
+  `classNames.input` and `classNames.textarea` become `className`.
 - **Stylesheet.** `@pickle-ui/react/styles.css` is unchanged as the entry point. It is
   now split into `@pickle-ui/react/theme.css` and `@pickle-ui/react/base.css`, and no longer
   depends on the `shadcn` package.

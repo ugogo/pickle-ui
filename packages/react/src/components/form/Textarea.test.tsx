@@ -4,13 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { Textarea } from './Textarea';
 
 describe('Textarea', () => {
-  it('renders one element, styled by className and the deprecated classNames.textarea', () => {
-    const { container } = render(
-      <Textarea aria-label="Message" className="class-x" classNames={{ textarea: 'slot-x' }} />,
-    );
+  it('renders one element, styled by className', () => {
+    const { container } = render(<Textarea aria-label="Message" className="class-x" />);
 
     expect(container.firstElementChild).toBe(screen.getByRole('textbox', { name: 'Message' }));
-    expect(container.firstElementChild).toHaveClass('class-x', 'slot-x');
+    expect(container.firstElementChild).toHaveClass('class-x');
   });
 
   it('forwards native textarea props', () => {

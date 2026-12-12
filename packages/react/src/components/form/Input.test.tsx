@@ -25,12 +25,10 @@ describe('Input', () => {
     expect(heightClasses(unstyled)).toEqual(heightClasses(button));
   });
 
-  it('renders one element, styled by className and the deprecated classNames.input', () => {
-    const { container } = render(
-      <Input aria-label="Email" className="class-x" classNames={{ input: 'slot-x' }} />,
-    );
+  it('renders one element, styled by className', () => {
+    const { container } = render(<Input aria-label="Email" className="class-x" />);
     expect(container.firstElementChild).toBe(screen.getByRole('textbox', { name: 'Email' }));
-    expect(container.firstElementChild).toHaveClass('class-x', 'slot-x');
+    expect(container.firstElementChild).toHaveClass('class-x');
   });
 
   it('exposes the resolved size on the input', () => {

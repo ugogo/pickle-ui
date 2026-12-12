@@ -3,7 +3,7 @@
 import { Input as InputPrimitive } from '@base-ui/react/input';
 import * as React from 'react';
 
-import { cn, type SlotClassNames } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { fieldFrameClassName } from '../_internal/field-styles';
 
 // Matches the `Button` height for the same size, so they line up side by side.
@@ -14,8 +14,6 @@ const inputHeights = {
 } as const;
 
 type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputElement>, 'size'> & {
-  /** @deprecated Use `className`. */
-  classNames?: SlotClassNames<'input'>;
   nativeInput?: boolean;
   size?: 'lg' | 'md' | 'sm' | number;
   unstyled?: boolean;
@@ -23,7 +21,6 @@ type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputEleme
 
 function Input({
   className,
-  classNames,
   nativeInput = false,
   size = 'md',
   style,
@@ -52,7 +49,6 @@ function Input({
         'text-muted-foreground',
         'file:me-3 file:bg-transparent file:font-medium file:text-foreground file:text-sm',
       ],
-      classNames?.input,
       className,
     ),
     'data-size': resolvedSize,
