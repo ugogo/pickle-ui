@@ -5,14 +5,8 @@ import { IconCheck, IconPlus, IconSelector, IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { fieldFrameClassName } from '../_internal/field-styles';
-import {
-  popupGroupLabelClassName,
-  popupItemClassName,
-  popupItemIndicatorClassName,
-  popupSeparatorClassName,
-  popupSurfaceClassName,
-} from '../_internal/popup-styles';
+import { fieldFrame } from '../_internal/field-styles';
+import { popup } from '../_internal/popup-styles';
 import { Input } from './Input';
 
 type ComboboxChipProps = React.ComponentProps<typeof ComboboxPrimitive.Chip> & {
@@ -127,11 +121,7 @@ function ComboboxChip({
 function ComboboxChips({ className, ...props }: ComboboxChipsProps) {
   return (
     <ComboboxPrimitive.Chips
-      className={cn(
-        fieldFrameClassName,
-        'flex min-h-8 w-full flex-wrap items-center gap-1 p-1',
-        className,
-      )}
+      className={cn(fieldFrame, 'flex min-h-8 w-full flex-wrap items-center gap-1 p-1', className)}
       data-slot="combobox-chips"
       // Anchor the popup to the whole chips box rather than the inner input.
       render={<ComboboxPrimitive.InputGroup />}
@@ -191,7 +181,7 @@ function ComboboxContent({
       >
         <ComboboxPrimitive.Popup
           className={cn(
-            popupSurfaceClassName,
+            popup.surface,
             'relative flex max-h-(--available-height) w-(--anchor-width) min-w-36',
             'flex-col overflow-hidden',
             className,
@@ -333,7 +323,7 @@ function ComboboxCreateOption({ item }: { item: ComboboxCreateItem }) {
 
   return (
     <ComboboxPrimitive.Item
-      className={cn(popupItemClassName, 'pr-8')}
+      className={cn(popup.item, 'pr-8')}
       data-slot="combobox-create"
       value={item}
     >
@@ -369,7 +359,7 @@ function ComboboxGroup({ className, ...props }: ComboboxGroupProps) {
 function ComboboxGroupLabel({ className, ...props }: ComboboxGroupLabelProps) {
   return (
     <ComboboxPrimitive.GroupLabel
-      className={cn(popupGroupLabelClassName, className)}
+      className={cn(popup.groupLabel, className)}
       data-slot="combobox-group-label"
       {...props}
     />
@@ -419,13 +409,13 @@ function ComboboxInput({
 function ComboboxItem({ children, className, classNames, ...props }: ComboboxItemProps) {
   return (
     <ComboboxPrimitive.Item
-      className={cn(popupItemClassName, 'pr-8', className)}
+      className={cn(popup.item, 'pr-8', className)}
       data-slot="combobox-item"
       {...props}
     >
       {children}
       <span
-        className={cn(popupItemIndicatorClassName, classNames?.indicator)}
+        className={cn(popup.indicator, classNames?.indicator)}
         data-slot="combobox-item-indicator"
       >
         <ComboboxPrimitive.ItemIndicator>
@@ -484,7 +474,7 @@ function ComboboxRoot<Value, Multiple extends boolean | undefined = false>({
 function ComboboxSeparator({ className, ...props }: ComboboxSeparatorProps) {
   return (
     <ComboboxPrimitive.Separator
-      className={cn(popupSeparatorClassName, className)}
+      className={cn(popup.separator, className)}
       data-slot="combobox-separator"
       {...props}
     />

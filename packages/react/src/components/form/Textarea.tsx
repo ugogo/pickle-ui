@@ -2,11 +2,11 @@ import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-import { fieldFrameClassName } from '../_internal/field-styles';
+import { fieldFrame } from '../_internal/field-styles';
 
 const textareaVariants = cva(
   [
-    fieldFrameClassName,
+    fieldFrame,
     'field-sizing-content block w-full resize-none py-2',
     'contain-[inline-size]',
     'placeholder:text-muted-foreground/72',

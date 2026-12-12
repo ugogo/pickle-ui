@@ -3,16 +3,7 @@ import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import {
-  dialogBackdropClassName,
-  dialogDescriptionClassName,
-  dialogFooterClassName,
-  dialogHeaderClassName,
-  dialogPopupVariants,
-  type DialogSize,
-  dialogTitleClassName,
-  dialogViewportClassName,
-} from './_internal/dialog-styles';
+import { dialog, type DialogSize } from './_internal/dialog-styles';
 import { Button } from './Button';
 
 type DialogCloseProps = React.ComponentProps<typeof DialogPrimitive.Close>;
@@ -45,10 +36,10 @@ function DialogContent({
 }: DialogContentProps) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop className={dialogBackdropClassName} data-slot="dialog-backdrop" />
-      <DialogPrimitive.Viewport className={dialogViewportClassName}>
+      <DialogPrimitive.Backdrop className={dialog.backdrop} data-slot="dialog-backdrop" />
+      <DialogPrimitive.Viewport className={dialog.viewport}>
         <DialogPrimitive.Popup
-          className={cn(dialogPopupVariants({ size }), className)}
+          className={cn(dialog.popup({ size }), className)}
           data-size={size}
           data-slot="dialog-content"
           {...props}
@@ -73,7 +64,7 @@ function DialogContent({
 function DialogDescription({ className, ...props }: DialogDescriptionProps) {
   return (
     <DialogPrimitive.Description
-      className={cn(dialogDescriptionClassName, className)}
+      className={cn(dialog.description, className)}
       data-slot="dialog-description"
       {...props}
     />
@@ -81,15 +72,11 @@ function DialogDescription({ className, ...props }: DialogDescriptionProps) {
 }
 
 function DialogFooter({ className, ...props }: DialogFooterProps) {
-  return (
-    <div className={cn(dialogFooterClassName, className)} data-slot="dialog-footer" {...props} />
-  );
+  return <div className={cn(dialog.footer, className)} data-slot="dialog-footer" {...props} />;
 }
 
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
-  return (
-    <div className={cn(dialogHeaderClassName, className)} data-slot="dialog-header" {...props} />
-  );
+  return <div className={cn(dialog.header, className)} data-slot="dialog-header" {...props} />;
 }
 
 function DialogRoot({ ...props }: DialogProps) {
@@ -99,7 +86,7 @@ function DialogRoot({ ...props }: DialogProps) {
 function DialogTitle({ className, ...props }: DialogTitleProps) {
   return (
     <DialogPrimitive.Title
-      className={cn(dialogTitleClassName, className)}
+      className={cn(dialog.title, className)}
       data-slot="dialog-title"
       {...props}
     />

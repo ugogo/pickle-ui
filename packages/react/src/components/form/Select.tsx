@@ -5,14 +5,8 @@ import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { fieldFrameClassName } from '../_internal/field-styles';
-import {
-  popupGroupLabelClassName,
-  popupItemClassName,
-  popupItemIndicatorClassName,
-  popupSeparatorClassName,
-  popupSurfaceClassName,
-} from '../_internal/popup-styles';
+import { fieldFrame } from '../_internal/field-styles';
+import { popup } from '../_internal/popup-styles';
 
 type SelectContentProps = Pick<
   React.ComponentProps<typeof SelectPrimitive.Positioner>,
@@ -76,7 +70,7 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           className={cn(
-            popupSurfaceClassName,
+            popup.surface,
             'relative max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto',
             position === 'popper' && [
               'min-w-(--anchor-width)',
@@ -115,7 +109,7 @@ function SelectGroup({ className, ...props }: SelectGroupProps) {
 function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
   return (
     <SelectPrimitive.GroupLabel
-      className={cn(popupGroupLabelClassName, className)}
+      className={cn(popup.groupLabel, className)}
       data-slot="select-group-label"
       {...props}
     />
@@ -126,7 +120,7 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
   return (
     <SelectPrimitive.Item
       className={cn(
-        popupItemClassName,
+        popup.item,
         'pr-8',
         'focus:bg-accent focus:text-accent-foreground',
         '*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2',
@@ -137,7 +131,7 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
       {...props}
     >
       <span
-        className={cn(popupItemIndicatorClassName, classNames?.indicator)}
+        className={cn(popup.indicator, classNames?.indicator)}
         data-slot="select-item-indicator"
       >
         <SelectPrimitive.ItemIndicator>
@@ -213,7 +207,7 @@ function SelectScrollUpButton({
 function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   return (
     <SelectPrimitive.Separator
-      className={cn(popupSeparatorClassName, className)}
+      className={cn(popup.separator, className)}
       data-slot="select-separator"
       {...props}
     />
@@ -224,7 +218,7 @@ function SelectTrigger({ children, className, classNames, ...props }: SelectTrig
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        fieldFrameClassName,
+        fieldFrame,
         'flex h-8 w-fit items-center justify-between gap-1.5 px-2.5 whitespace-nowrap',
         'data-placeholder:text-muted-foreground',
         'data-popup-open:border-ring/50',

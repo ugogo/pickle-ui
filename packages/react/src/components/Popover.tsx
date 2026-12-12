@@ -2,7 +2,7 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import { popupSurfaceClassName } from './_internal/popup-styles';
+import { popup } from './_internal/popup-styles';
 import { Text } from './Text';
 
 type PopoverAnchorProps = React.ComponentProps<'div'>;
@@ -38,7 +38,7 @@ function PopoverContent({
       >
         <PopoverPrimitive.Popup
           className={cn(
-            popupSurfaceClassName,
+            popup.surface,
             'flex w-72 flex-col gap-4 p-4 text-sm outline-none',
             className,
           )}

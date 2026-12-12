@@ -2,7 +2,7 @@ import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import { popupMotionClassName } from './_internal/popup-styles';
+import { popup } from './_internal/popup-styles';
 
 type TooltipContentProps = Pick<
   React.ComponentProps<typeof TooltipPrimitive.Positioner>,
@@ -33,7 +33,7 @@ function TooltipContent({
       >
         <TooltipPrimitive.Popup
           className={cn(
-            popupMotionClassName,
+            popup.motion,
             'bg-foreground text-background relative z-50 w-fit max-w-xs',
             'rounded-md px-2 py-1 text-xs text-balance',
             className,

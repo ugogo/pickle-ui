@@ -4,13 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import {
-  popupGroupLabelClassName,
-  popupItemClassName,
-  popupItemIndicatorClassName,
-  popupSeparatorClassName,
-  popupSurfaceClassName,
-} from './_internal/popup-styles';
+import { popup } from './_internal/popup-styles';
 import { Text, type TextProps } from './Text';
 
 type MenuCheckboxItemProps = React.ComponentProps<typeof MenuPrimitive.CheckboxItem>;
@@ -34,11 +28,11 @@ type MenuSubTriggerProps = React.ComponentProps<typeof MenuPrimitive.SubmenuTrig
 type MenuTriggerProps = React.ComponentProps<typeof MenuPrimitive.Trigger>;
 
 const menuPopupClassName = [
-  popupSurfaceClassName,
+  popup.surface,
   'max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto p-1 outline-none',
 ];
 
-const menuItemVariants = cva(popupItemClassName, {
+const menuItemVariants = cva(popup.item, {
   defaultVariants: {
     variant: 'default',
   },
@@ -58,11 +52,11 @@ const menuItemVariants = cva(popupItemClassName, {
 function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
-      className={cn(popupItemClassName, 'pr-8', className)}
+      className={cn(popup.item, 'pr-8', className)}
       data-slot="menu-checkbox-item"
       {...props}
     >
-      <span className={popupItemIndicatorClassName} data-slot="menu-checkbox-item-indicator">
+      <span className={popup.indicator} data-slot="menu-checkbox-item-indicator">
         <MenuPrimitive.CheckboxItemIndicator>
           <IconCheck />
         </MenuPrimitive.CheckboxItemIndicator>
@@ -106,7 +100,7 @@ function MenuGroup({ ...props }: MenuGroupProps) {
 function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
   return (
     <MenuPrimitive.GroupLabel
-      className={cn(popupGroupLabelClassName, className)}
+      className={cn(popup.groupLabel, className)}
       data-slot="menu-group-label"
       {...props}
     />
@@ -131,11 +125,11 @@ function MenuRadioGroup({ ...props }: MenuRadioGroupProps) {
 function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
   return (
     <MenuPrimitive.RadioItem
-      className={cn(popupItemClassName, 'pr-8', className)}
+      className={cn(popup.item, 'pr-8', className)}
       data-slot="menu-radio-item"
       {...props}
     >
-      <span className={popupItemIndicatorClassName} data-slot="menu-radio-item-indicator">
+      <span className={popup.indicator} data-slot="menu-radio-item-indicator">
         <MenuPrimitive.RadioItemIndicator>
           <IconCircleFilled className="size-2" />
         </MenuPrimitive.RadioItemIndicator>
@@ -152,7 +146,7 @@ function MenuRoot({ ...props }: MenuProps) {
 function MenuSeparator({ className, ...props }: MenuSeparatorProps) {
   return (
     <MenuPrimitive.Separator
-      className={cn(popupSeparatorClassName, className)}
+      className={cn(popup.separator, className)}
       data-slot="menu-separator"
       {...props}
     />
@@ -206,7 +200,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
   return (
     <MenuPrimitive.SubmenuTrigger
       className={cn(
-        popupItemClassName,
+        popup.item,
         'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
         "[&_svg:not([class*='text-'])]:text-muted-foreground",
         className,

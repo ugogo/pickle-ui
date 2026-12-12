@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-import { fieldFrameClassName } from '../_internal/field-styles';
+import { fieldFrame } from '../_internal/field-styles';
 import { Button, type ButtonProps } from '../Button';
 import { Input, type InputProps } from './Input';
 
@@ -120,7 +120,7 @@ function InputGroupRoot({ className, ...props }: InputGroupProps) {
         // Divide adjacent inputs, like Group.Separator does between Inputs.
         '[&>[data-slot=input]~[data-slot=input]]:border-input',
         '[&>[data-slot=input]~[data-slot=input]]:border-s',
-        fieldFrameClassName,
+        fieldFrame,
         'inline-flex h-8 w-full min-w-0 items-center',
         'has-data-[align=inline-end]:**:[input[data-size=sm]]:pe-1.5',
         'has-data-[align=inline-end]:**:[input]:pe-2',
