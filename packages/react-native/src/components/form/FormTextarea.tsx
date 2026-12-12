@@ -1,4 +1,4 @@
-import { useFieldTextInput } from './Form.context';
+import { useFieldLabel, useFieldRegistration } from './Form.context';
 import { Textarea, type TextareaProps } from './Textarea';
 
 export type FormTextareaProps = Omit<TextareaProps, 'defaultValue' | 'invalid' | 'value'> & {
@@ -6,6 +6,9 @@ export type FormTextareaProps = Omit<TextareaProps, 'defaultValue' | 'invalid' |
 };
 
 /** A `Textarea` bound to the field's value. */
-export function FormTextarea(props: FormTextareaProps) {
-  return <Textarea {...useFieldTextInput(props)} />;
+export function FormTextarea({ name, ...props }: FormTextareaProps) {
+  const registration = useFieldRegistration(name, props);
+  const labelProps = useFieldLabel(props);
+
+  return <Textarea {...labelProps} {...props} {...registration} />;
 }

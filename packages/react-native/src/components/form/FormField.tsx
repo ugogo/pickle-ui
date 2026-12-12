@@ -1,14 +1,9 @@
-import { type ReactNode, useId, useMemo, useState } from 'react';
+import { isValidElement, type ReactNode, useId, useMemo, useState } from 'react';
 import { useFormState } from 'react-hook-form';
 import { View } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import {
-  FormFieldContext,
-  type FormFieldContextValue,
-  getErrorMessage,
-  useFormMethods,
-} from './Form.context';
+import { FormFieldContext, type FormFieldContextValue, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
@@ -46,7 +41,7 @@ export function FormField({
   const fieldError = name ? getFieldState(name, formState).error : undefined;
   const errorMessage = error ?? getErrorMessage(fieldError);
   const labelId = useId();
-  const [inputs] = useState<FormFieldContextValue['inputs']>(() => new Set());
+  const [inputs] = useState<FormFieldContextValue['inputs']>(() => new Map());
   const context = useMemo(
     () => ({
       inputs,
@@ -60,7 +55,7 @@ export function FormField({
   return (
     <View className={cn('gap-2', className)} {...props}>
       {label ? (
-        <FormLabel nativeID={labelId} onPress={() => [...inputs][0]?.current?.focus()}>
+        <FormLabel nativeID={labelId} onPress={() => [...inputs.values()].find(Boolean)?.focus()}>
           {label}
         </FormLabel>
       ) : null}
@@ -72,4 +67,14 @@ export function FormField({
       ) : null}
     </View>
   );
+}
+
+function getErrorMessage(error: unknown): ReactNode {
+  if (!error || typeof error !== 'object') return undefined;
+
+  const message = (error as { message?: unknown }).message;
+
+  return isValidElement(message) || typeof message === 'string' || typeof message === 'number'
+    ? message
+    : undefined;
 }

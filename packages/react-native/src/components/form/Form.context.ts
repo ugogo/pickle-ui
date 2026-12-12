@@ -1,27 +1,21 @@
-import {
-  createContext,
-  isValidElement,
-  type ReactNode,
-  type RefObject,
-  use,
-  useImperativeHandle,
-  useLayoutEffect,
-  useRef,
-} from 'react';
+import { createContext, type ReactNode, use, useId } from 'react';
 import { useController, useFormContext, type UseFormReturn } from 'react-hook-form';
-import { type TextInput } from 'react-native';
+import { type BlurEvent, type TextInput, type TextInputInstance } from 'react-native';
+
+import { composeRefs } from '../../lib/compose-refs';
 
 export type FormFieldContextValue = {
-  /** The text inputs in the field, in order: its label focuses the first one. */
-  inputs: Set<RefObject<null | TextInputInstance>>;
+  /**
+   * The field's text inputs, in order: its label focuses the first one. An input
+   * that detaches leaves `null`, so a re-render keeps its place.
+   */
+  inputs: Map<string, null | TextInputInstance>;
   /** The field's label, used as its control's accessibility label when it is text. */
   label?: ReactNode;
   /** The `nativeID` of the field's label, for `aria-labelledby`. */
   labelId?: string;
   name?: string;
 };
-
-type TextInputInstance = React.ComponentRef<typeof TextInput>;
 
 type TextInputProps = React.ComponentProps<typeof TextInput>;
 
@@ -32,16 +26,6 @@ export const FormInputGroupContext = createContext(false);
 
 /** Submits the form, like pressing a submit button or Enter on the web. */
 export const FormSubmitContext = createContext<() => void>(() => {});
-
-export function getErrorMessage(error: unknown): ReactNode {
-  if (!error || typeof error !== 'object') return undefined;
-
-  const message = (error as { message?: unknown }).message;
-
-  return isValidElement(message) || typeof message === 'string' || typeof message === 'number'
-    ? message
-    : undefined;
-}
 
 /** Labels a control with its field's label, unless its own props already do. */
 export function useFieldLabel(props: {
@@ -60,44 +44,31 @@ export function useFieldLabel(props: {
 }
 
 /**
- * Binds a text input to its form value and names it by the field's label.
- * The binding's other props pass through.
+ * Binds a text input to its form value, under the field's name. Unlike the
+ * web's, it is controlled, and the input's own handlers and ref still run.
  */
-export function useFieldTextInput({
-  name,
-  onBlur,
-  onChangeText,
-  ref,
-  ...props
-}: TextInputProps & { name?: string }): TextInputProps & { invalid: boolean } {
+export function useFieldRegistration(
+  name: string | undefined,
+  { onBlur, onChangeText, ref }: Pick<TextInputProps, 'onBlur' | 'onChangeText' | 'ref'>,
+) {
   const { field, fieldState } = useFieldValue({ name });
-  const labelProps = useFieldLabel(props);
-  const inputRef = useRef<null | TextInputInstance>(null);
-  // React Hook Form focuses the first invalid input after a submit.
-  useImperativeHandle(field.ref, () => inputRef.current);
-  useImperativeHandle(ref, () => inputRef.current as TextInputInstance);
-
   const inputs = use(FormFieldContext)?.inputs;
-  useLayoutEffect(() => {
-    inputs?.add(inputRef);
-    return () => {
-      inputs?.delete(inputRef);
-    };
-  }, [inputs]);
+  const id = useId();
 
   return {
-    ...labelProps,
-    ...props,
     invalid: fieldState.invalid,
-    onBlur: (event) => {
+    onBlur: (event: BlurEvent) => {
       field.onBlur();
       onBlur?.(event);
     },
-    onChangeText: (text) => {
+    onChangeText: (text: string) => {
       field.onChange(text);
       onChangeText?.(text);
     },
-    ref: inputRef,
+    // React Hook Form focuses the first invalid input after a submit.
+    ref: composeRefs(ref, field.ref, (input) => {
+      inputs?.set(id, input);
+    }),
     value: field.value ?? '',
   };
 }

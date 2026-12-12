@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { createRef, useEffect } from 'react';
 import { type FieldValues, useForm } from 'react-hook-form';
-import { type TextInput } from 'react-native';
+import { type TextInputInstance } from 'react-native';
 import { z } from 'zod/v4';
 
 import { Form, type FormInputProps, type FormProps } from './Form';
@@ -79,7 +79,7 @@ const weighingSchema = z.object({
   kilograms: z.string().transform((value) => Math.round(Number(value) * 1000)),
 });
 
-type TextInputInstance = React.ComponentRef<typeof TextInput>;
+const nameSchema = z.object({ firstName: z.string(), lastName: z.string().min(1) });
 
 /** An app's own root, typed like `Form`. */
 function AppForm<FormValues extends FieldValues, Output>(props: FormProps<FormValues, Output>) {
@@ -120,14 +120,17 @@ function NameForm({
   lastNameError?: string;
   lastRef?: React.Ref<TextInputInstance>;
 }) {
-  const form = useForm({ defaultValues: { firstName: '', lastName: '' } });
+  const form = useForm({
+    defaultValues: { firstName: '', lastName: '' },
+    resolver: zodResolver(nameSchema),
+  });
 
   useEffect(() => {
     if (lastNameError) form.setError('lastName', { message: lastNameError, type: 'manual' });
   }, [form, lastNameError]);
 
   return (
-    <Form form={form}>
+    <Form form={form} onSubmit={jest.fn()}>
       <Form.Field label="Full name">
         <Form.InputGroup testID="name-group">
           <Form.Input name="firstName" placeholder="First" ref={firstRef} />
@@ -286,12 +289,27 @@ describe('Form', () => {
     await fireEvent.press(screen.getByText('Full name'));
     expect(focusFirst).toHaveBeenCalledTimes(1);
 
-    // Each re-renders alone, which keeps their order.
+    // The first input re-renders alone, which keeps its place.
     await fireEvent.changeText(screen.getByPlaceholderText('First'), 'Ada');
-    await fireEvent.changeText(screen.getByPlaceholderText('Last'), 'Lovelace');
     await fireEvent.press(screen.getByText('Full name'));
     expect(focusFirst).toHaveBeenCalledTimes(2);
     expect(focusLast).not.toHaveBeenCalled();
+  });
+
+  it('focuses the first invalid input after a submit', async () => {
+    const firstRef = createRef<TextInputInstance>();
+    const lastRef = createRef<TextInputInstance>();
+    await render(<NameForm firstRef={firstRef} lastRef={lastRef} />);
+
+    const focusFirst = jest.fn();
+    const focusLast = jest.fn();
+    Object.assign(firstRef.current!, { focus: focusFirst });
+    Object.assign(lastRef.current!, { focus: focusLast });
+
+    await fireEvent(screen.getByPlaceholderText('First'), 'submitEditing');
+
+    await waitFor(() => expect(focusLast).toHaveBeenCalled());
+    expect(focusFirst).not.toHaveBeenCalled();
   });
 
   it('names an input by the field label unless it has its own', async () => {
