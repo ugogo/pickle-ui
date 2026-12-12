@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { Text } from 'react-native';
+import { createRef } from 'react';
+import { Text, type TextInputInstance } from 'react-native';
 
 import { InputGroup, type InputGroupInputProps } from './InputGroup';
 
@@ -67,6 +68,33 @@ describe('InputGroup', () => {
 
     await fireEvent(screen.getByLabelText('Search'), 'blur');
     expect(screen.getByTestId('group')).not.toHaveProp('className', ring);
+  });
+
+  it('focuses its first input when an addon is pressed', async () => {
+    const minRef = createRef<TextInputInstance>();
+    const maxRef = createRef<TextInputInstance>();
+    const group = (hasMin: boolean) => (
+      <InputGroup>
+        <InputGroup.Addon>$</InputGroup.Addon>
+        {hasMin ? <InputGroup.Input ref={minRef} /> : null}
+        <InputGroup.Input ref={maxRef} />
+      </InputGroup>
+    );
+    const { rerender } = await render(group(true));
+
+    // The test renderer's inputs share one `focus` mock: give each its own.
+    const focusMin = jest.fn();
+    const focusMax = jest.fn();
+    Object.assign(minRef.current!, { focus: focusMin });
+    Object.assign(maxRef.current!, { focus: focusMax });
+
+    await fireEvent.press(screen.getByText('$'));
+    expect(focusMin).toHaveBeenCalledTimes(1);
+    expect(focusMax).not.toHaveBeenCalled();
+
+    await rerender(group(false));
+    await fireEvent.press(screen.getByText('$'));
+    expect(focusMax).toHaveBeenCalledTimes(1);
   });
 
   it('marks the frame from an input wrapped in another component', async () => {

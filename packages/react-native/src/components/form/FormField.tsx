@@ -1,9 +1,9 @@
-import { type ReactNode, useId, useMemo, useRef } from 'react';
+import { isValidElement, type ReactNode, useId, useMemo, useState } from 'react';
 import { get, useFormState } from 'react-hook-form';
 import { View } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { FormFieldContext, getErrorMessage, useFormMethods } from './Form.context';
+import { FormFieldContext, type FormFieldContextValue, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
@@ -13,7 +13,7 @@ export type FormFieldProps = Omit<React.ComponentProps<typeof View>, 'children'>
   description?: ReactNode;
   /** Replaces the error message React Hook Form holds for the field. */
   error?: ReactNode;
-  /** Names the control and focuses it when pressed, like the web's `<label>`. */
+  /** Names the control and focuses the field's first input when pressed, like the web's `<label>`. */
   label?: ReactNode;
   name?: string;
 };
@@ -42,23 +42,21 @@ export function FormField({
   });
   const errorMessage = error ?? getErrorMessage(name && get(errors, name));
   const labelId = useId();
-  const controlRef = useRef<null | { focus: () => void }>(null);
+  const [inputs] = useState<FormFieldContextValue['inputs']>(() => new Map());
   const context = useMemo(
     () => ({
+      inputs,
       label,
       labelId: label ? labelId : undefined,
       name,
-      setControl: (target: null | { focus: () => void }) => {
-        controlRef.current = target;
-      },
     }),
-    [label, labelId, name],
+    [inputs, label, labelId, name],
   );
 
   return (
     <View className={cn('gap-2', className)} {...props}>
       {label ? (
-        <FormLabel nativeID={labelId} onPress={() => controlRef.current?.focus()}>
+        <FormLabel nativeID={labelId} onPress={() => [...inputs.values()].find(Boolean)?.focus()}>
           {label}
         </FormLabel>
       ) : null}
@@ -70,4 +68,14 @@ export function FormField({
       ) : null}
     </View>
   );
+}
+
+function getErrorMessage(error: unknown): ReactNode {
+  if (!error || typeof error !== 'object') return undefined;
+
+  const message = (error as { message?: unknown }).message;
+
+  return isValidElement(message) || typeof message === 'string' || typeof message === 'number'
+    ? message
+    : undefined;
 }
