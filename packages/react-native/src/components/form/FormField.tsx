@@ -1,9 +1,14 @@
-import { type ReactNode, useId, useMemo } from 'react';
+import { type ReactNode, useId, useMemo, useState } from 'react';
 import { useFormState } from 'react-hook-form';
 import { View } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { FormFieldContext, getErrorMessage, useFormMethods } from './Form.context';
+import {
+  FormFieldContext,
+  type FormFieldContextValue,
+  getErrorMessage,
+  useFormMethods,
+} from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
@@ -13,7 +18,7 @@ export type FormFieldProps = Omit<React.ComponentProps<typeof View>, 'children'>
   description?: ReactNode;
   /** Replaces the error message React Hook Form holds for the field. */
   error?: ReactNode;
-  /** Names the control. Pressed, it focuses the input bound to `name`, like the web's `<label>`. */
+  /** Names the control and focuses the field's first input when pressed, like the web's `<label>`. */
   label?: ReactNode;
   name?: string;
 };
@@ -31,7 +36,7 @@ export function FormField({
   name,
   ...props
 }: FormFieldProps) {
-  const { control, getFieldState, setFocus } = useFormMethods();
+  const { control, getFieldState } = useFormMethods();
   const formState = useFormState({
     control,
     disabled: !name,
@@ -41,19 +46,21 @@ export function FormField({
   const fieldError = name ? getFieldState(name, formState).error : undefined;
   const errorMessage = error ?? getErrorMessage(fieldError);
   const labelId = useId();
+  const [inputs] = useState<FormFieldContextValue['inputs']>(() => new Set());
   const context = useMemo(
     () => ({
+      inputs,
       label,
       labelId: label ? labelId : undefined,
       name,
     }),
-    [label, labelId, name],
+    [inputs, label, labelId, name],
   );
 
   return (
     <View className={cn('gap-2', className)} {...props}>
       {label ? (
-        <FormLabel nativeID={labelId} onPress={name ? () => setFocus(name) : undefined}>
+        <FormLabel nativeID={labelId} onPress={() => [...inputs][0]?.current?.focus()}>
           {label}
         </FormLabel>
       ) : null}

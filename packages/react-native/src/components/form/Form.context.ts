@@ -2,14 +2,18 @@ import {
   createContext,
   isValidElement,
   type ReactNode,
+  type RefObject,
   use,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
 } from 'react';
 import { useController, useFormContext, type UseFormReturn } from 'react-hook-form';
 import { type TextInput } from 'react-native';
 
 export type FormFieldContextValue = {
+  /** The text inputs in the field, in order: its label focuses the first one. */
+  inputs: Set<RefObject<null | TextInputInstance>>;
   /** The field's label, used as its control's accessibility label when it is text. */
   label?: ReactNode;
   /** The `nativeID` of the field's label, for `aria-labelledby`. */
@@ -69,9 +73,17 @@ export function useFieldTextInput({
   const { field, fieldState } = useFieldValue({ name });
   const labelProps = useFieldLabel(props);
   const inputRef = useRef<null | TextInputInstance>(null);
-  // React Hook Form focuses the input after a submit with errors, or when the label is pressed.
+  // React Hook Form focuses the first invalid input after a submit.
   useImperativeHandle(field.ref, () => inputRef.current);
   useImperativeHandle(ref, () => inputRef.current as TextInputInstance);
+
+  const inputs = use(FormFieldContext)?.inputs;
+  useLayoutEffect(() => {
+    inputs?.add(inputRef);
+    return () => {
+      inputs?.delete(inputRef);
+    };
+  }, [inputs]);
 
   return {
     ...labelProps,

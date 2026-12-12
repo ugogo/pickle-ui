@@ -110,7 +110,7 @@ function HandleInput(props: FormInputProps) {
   return <Form.Input {...props} />;
 }
 
-/** A field bound to its first input, beside one with its own name. */
+/** A field without a name, around two inputs with their own. */
 function NameForm({
   firstRef,
   lastNameError,
@@ -128,9 +128,9 @@ function NameForm({
 
   return (
     <Form form={form}>
-      <Form.Field label="Full name" name="firstName">
+      <Form.Field label="Full name">
         <Form.InputGroup testID="name-group">
-          <Form.Input placeholder="First" ref={firstRef} />
+          <Form.Input name="firstName" placeholder="First" ref={firstRef} />
           <Form.Input
             accessibilityLabel="Last name"
             name="lastName"
@@ -272,7 +272,7 @@ describe('Form', () => {
     expect(screen.getByTestId('name-group')).toHaveProp('className', invalidFrame);
   });
 
-  it("focuses the input of the field's name when the label is pressed", async () => {
+  it('focuses the first input of the field when its label is pressed', async () => {
     const firstRef = createRef<TextInputInstance>();
     const lastRef = createRef<TextInputInstance>();
     await render(<NameForm firstRef={firstRef} lastRef={lastRef} />);
@@ -284,13 +284,13 @@ describe('Form', () => {
     Object.assign(lastRef.current!, { focus: focusLast });
 
     await fireEvent.press(screen.getByText('Full name'));
-    await waitFor(() => expect(focusFirst).toHaveBeenCalledTimes(1));
+    expect(focusFirst).toHaveBeenCalledTimes(1);
 
-    // Each re-renders alone, the last input after the field's own.
+    // Each re-renders alone, which keeps their order.
     await fireEvent.changeText(screen.getByPlaceholderText('First'), 'Ada');
     await fireEvent.changeText(screen.getByPlaceholderText('Last'), 'Lovelace');
     await fireEvent.press(screen.getByText('Full name'));
-    await waitFor(() => expect(focusFirst).toHaveBeenCalledTimes(2));
+    expect(focusFirst).toHaveBeenCalledTimes(2);
     expect(focusLast).not.toHaveBeenCalled();
   });
 

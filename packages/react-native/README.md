@@ -128,8 +128,7 @@ from the web:
   `<form>`, so `Form` takes `onSubmit` and runs it through `handleSubmit` when
   `Form.Button` is pressed, or the return key in a `Form.Input`, like Enter on
   the web. Give `Form.Button` an `onPress` for another action. A `Form.Field`
-  label names its control, and focuses the input bound to the field's `name`
-  when pressed.
+  label names its control and focuses the field's first input when pressed.
 - **`Button` and `Badge`** wrap text children in their label and render other
   children, such as icons, as they are. Icons don't inherit the label's color
   on native: pass it to the icon, for example with `useColorToken`. An
