@@ -57,6 +57,36 @@
   }
 }
 
+/**
+ * Field states, for the frame a text field draws. The frame is the control
+ * (`Select.Trigger`), wraps it (`Input`, `Textarea`, `Combobox.Chips`) or
+ * wraps several (`InputGroup`, which reads only its inputs, so a focused
+ * addon button leaves it alone).
+ */
+@custom-variant field-focus {
+  &:focus-visible,
+  &:not([data-slot='input-group']):has(:focus-visible),
+  &[data-slot='input-group']:has(input:focus-visible) {
+    @slot;
+  }
+}
+
+@custom-variant field-invalid {
+  &[aria-invalid='true'],
+  &:not([data-slot='input-group']):has([aria-invalid='true']),
+  &[data-slot='input-group']:has(input[aria-invalid='true']) {
+    @slot;
+  }
+}
+
+@custom-variant field-disabled {
+  &[data-disabled],
+  &:not([data-slot='input-group']):has(:disabled),
+  &[data-slot='input-group']:has(input:disabled) {
+    @slot;
+  }
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /**

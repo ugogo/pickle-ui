@@ -40,9 +40,7 @@ interface ColorPickerStore {
   setAlpha: (alpha: number) => void;
   setFormat: (format: ColorFormat, options?: SetOptions) => void;
   setHsv: (hsv: Partial<Omit<HSVColorValue, 'a'>>) => void;
-  setHue: (hue: number) => void;
   setOpen: (open: boolean, options?: SetOptions) => void;
-  setProps: (props: ColorPickerStoreProps) => void;
   /** Keeps the current alpha. */
   setRgb: (rgb: Omit<ColorValue, 'a'>) => void;
   /** Reads the alpha too. A string that is no color sets black. */
@@ -65,10 +63,10 @@ interface SetOptions {
 
 function createColorPickerStore(
   initial: ColorPickerInitialState,
-  initialProps: ColorPickerStoreProps = {},
+  /** A ref, so a transition reads the props of the latest render. */
+  props: { readonly current: ColorPickerStoreProps } = { current: {} },
 ): ColorPickerStore {
   const listeners = new Set<() => void>();
-  let props = initialProps;
   const initialColor = parseColorString(initial.value) ?? { a: 1, b: 0, g: 0, r: 0 };
 
   let state: ColorPickerState = {
@@ -83,7 +81,7 @@ function createColorPickerStore(
   }
 
   function isBlocked(options?: SetOptions) {
-    return isEdit(options) && Boolean(props.readOnly);
+    return isEdit(options) && Boolean(props.current.readOnly);
   }
 
   function notify() {
@@ -101,7 +99,7 @@ function createColorPickerStore(
     state = { ...state, color, hsv };
 
     if (colorChanged && isEdit(options)) {
-      props.onValueChange?.(colorToString(color, state.format));
+      props.current.onValueChange?.(colorToString(color, state.format));
     }
 
     notify();
@@ -134,14 +132,13 @@ function createColorPickerStore(
       state = { ...state, format };
 
       if (isEdit(options)) {
-        props.onFormatChange?.(format);
+        props.current.onFormatChange?.(format);
       }
 
       notify();
     },
 
     setHsv,
-    setHue: (hue) => setHsv({ h: hue }),
 
     // Opening changes no value, so `readOnly` allows it.
     setOpen: (open, options) => {
@@ -150,14 +147,10 @@ function createColorPickerStore(
       state = { ...state, open };
 
       if (isEdit(options)) {
-        props.onOpenChange?.(open);
+        props.current.onOpenChange?.(open);
       }
 
       notify();
-    },
-
-    setProps: (next) => {
-      props = next;
     },
 
     setRgb: ({ b, g, r }) => {

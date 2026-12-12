@@ -1,10 +1,10 @@
-import { variantSpec, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
+import { variantDefaults, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
 
-const { defaults } = variantSpec.badge;
+const defaults = variantDefaults.badge;
 
 const badgeVariants = cva(
   [

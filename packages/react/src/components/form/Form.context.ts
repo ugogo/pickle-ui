@@ -23,8 +23,11 @@ type FormFieldContextValue = {
   /** The id the field's label points to. A group field has none: its rows keep their own. */
   controlId?: string;
   name?: string;
-  /** Renders the field's label as a plain element, for a control `htmlFor` can't label. */
-  setPlainLabel: (plain: boolean) => void;
+  /**
+   * Renders the field's label as a plain element, for a control `htmlFor` can't
+   * label. A group field has none: its label is always plain.
+   */
+  setPlainLabel?: (plain: boolean) => void;
 };
 
 type WithoutAriaInvalid<Props> = Omit<Props, 'aria-invalid'> & {

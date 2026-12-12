@@ -1,4 +1,4 @@
-import { variantSpec, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
+import { variantDefaults, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Children, isValidElement } from 'react';
 import { Text, View } from 'react-native';
@@ -6,7 +6,7 @@ import { Text, View } from 'react-native';
 import { cn } from '../lib/cn';
 
 // Same variants and sizes as `Badge` in @pickle-ui/react.
-const { defaults } = variantSpec.badge;
+const defaults = variantDefaults.badge;
 
 const badgeVariants = cva(
   ['flex-row items-center justify-center gap-1 self-start rounded-sm border', 'border-transparent'],

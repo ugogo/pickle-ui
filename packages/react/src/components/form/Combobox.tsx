@@ -8,9 +8,8 @@ import { cn, type SlotClassNames } from '../../lib/utils';
 import { fieldFrameClassName } from '../_internal/field-styles';
 import {
   popupGroupLabelClassName,
-  popupItemClassName,
+  popupIndicatorItemClassName,
   popupItemIndicatorClassName,
-  popupItemWithIndicatorClassName,
   popupSeparatorClassName,
   popupSurfaceClassName,
 } from '../_internal/popup-styles';
@@ -77,8 +76,6 @@ type ComboboxValueProps = React.ComponentProps<typeof ComboboxPrimitive.Value>;
 
 const ComboboxCreateLabelContext =
   React.createContext<(inputValue: string) => React.ReactNode>(defaultCreateLabel);
-
-const comboboxItemClassName = [popupItemClassName, popupItemWithIndicatorClassName];
 
 const comboboxIconButtonClassName =
   "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 inline-flex size-6 shrink-0 cursor-default items-center justify-center rounded-md outline-none focus-visible:ring-2 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4";
@@ -222,7 +219,7 @@ function ComboboxCreateOption({ item }: { item: ComboboxCreateItem }) {
 
   return (
     <ComboboxPrimitive.Item
-      className={cn(comboboxItemClassName)}
+      className={cn(popupIndicatorItemClassName)}
       data-slot="combobox-create"
       value={item}
     >
@@ -311,7 +308,7 @@ function ComboboxInput({
 function ComboboxItem({ children, className, classNames, ...props }: ComboboxItemProps) {
   return (
     <ComboboxPrimitive.Item
-      className={cn(comboboxItemClassName, className)}
+      className={cn(popupIndicatorItemClassName, className)}
       data-slot="combobox-item"
       {...props}
     >

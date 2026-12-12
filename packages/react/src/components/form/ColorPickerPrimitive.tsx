@@ -209,7 +209,7 @@ function ColorPicker(props: ColorPickerProps) {
     ...implProps
   } = props;
 
-  const storeProps = { onFormatChange, onOpenChange, onValueChange, readOnly };
+  const storeProps = useAsRef({ onFormatChange, onOpenChange, onValueChange, readOnly });
 
   const [store] = React.useState(() =>
     createColorPickerStore(
@@ -221,10 +221,6 @@ function ColorPicker(props: ColorPickerProps) {
       storeProps,
     ),
   );
-
-  useIsomorphicLayoutEffect(() => {
-    store.setProps(storeProps);
-  });
 
   useIsomorphicLayoutEffect(() => {
     if (valueProp !== undefined) {
@@ -538,7 +534,7 @@ function ColorPickerHueSlider(props: React.ComponentProps<typeof Slider>) {
       disabled={context.disabled}
       indicator={false}
       max={360}
-      onValueChange={(value) => store.setHue(getSliderValue(value))}
+      onValueChange={(value) => store.setHsv({ h: getSliderValue(value) })}
       step={1}
       trackStyle={{
         background:

@@ -76,7 +76,11 @@ function FormFieldRoot({
 
   const contextValue = React.useMemo(
     // A group's rows each keep their own id.
-    () => ({ controlId: group ? undefined : controlId, name, setPlainLabel }),
+    () => ({
+      controlId: group ? undefined : controlId,
+      name,
+      setPlainLabel: group ? undefined : setPlainLabel,
+    }),
     [controlId, group, name],
   );
 

@@ -8,7 +8,7 @@ import {
   useLayoutEffect,
   useRef,
 } from 'react';
-import { useController, useFormContext, type UseFormReturn, useFormState } from 'react-hook-form';
+import { useController, useFormContext, type UseFormReturn } from 'react-hook-form';
 import { type TextInput } from 'react-native';
 
 export type FormFieldContextValue = {
@@ -48,27 +48,18 @@ export const FormInputGroupContext = createContext(false);
 /** Submits the form, like pressing a submit button or Enter on the web. */
 export const FormSubmitContext = createContext<() => void>(() => {});
 
-/**
- * React Hook Form tracks field state but has no DOM to label: this names a
- * control by its field's label and marks it `invalid` while `name`, or the
- * field's own, has an error.
- */
-export function useFieldControl({ name: nameProp }: { name?: string } = {}) {
+/** Names a control by its field's label, unless it has a label of its own. */
+export function useFieldLabel(ownLabel?: ReactNode): {
+  accessibilityLabel?: string;
+  'aria-labelledby'?: string;
+} {
   const field = use(FormFieldContext);
-  const { control, getFieldState } = useFormMethods();
-  const name = nameProp ?? field?.name;
 
-  const formState = useFormState({
-    control,
-    disabled: !name,
-    exact: true,
-    name,
-  });
+  if (ownLabel || !field) return {};
 
   return {
-    accessibilityLabel: typeof field?.label === 'string' ? field.label : undefined,
-    'aria-labelledby': field?.labelId,
-    invalid: name ? getFieldState(name, formState).invalid : false,
+    accessibilityLabel: typeof field.label === 'string' ? field.label : undefined,
+    'aria-labelledby': field.labelId,
   };
 }
 
@@ -81,20 +72,17 @@ export function useFieldTextInput<Props extends FieldTextInputProps>(
   componentName: string,
   { name, onBlur, onChangeText, ref, ...props }: Props,
 ) {
-  const field = useFieldValue({ componentName, name });
-  const controlProps = useFieldControl({ name: field.name });
+  const { field, fieldState } = useFieldValue({ componentName, name });
+  const labelProps = useFieldLabel(props.accessibilityLabel ?? props['aria-label']);
   const registerControl = use(FormFieldContext)?.registerControl;
   const inputRef = useRef<null | TextInputInstance>(null);
   useImperativeHandle(ref, () => inputRef.current as TextInputInstance);
   useLayoutEffect(() => registerControl?.(inputRef), [registerControl]);
 
-  // An input with a label of its own is not also named by the field's.
-  const ownLabel = props.accessibilityLabel ?? props['aria-label'];
-
   return {
-    ...controlProps,
-    ...(ownLabel && { 'aria-labelledby': undefined }),
+    ...labelProps,
     ...props,
+    invalid: fieldState.invalid,
     onBlur: (event: Parameters<NonNullable<FieldTextInputProps['onBlur']>>[0]) => {
       field.onBlur();
       onBlur?.(event);
@@ -112,16 +100,15 @@ export function useFieldTextInput<Props extends FieldTextInputProps>(
   };
 }
 
-/** The React Hook Form field of a control that holds its value in props. */
+/** The React Hook Form field, and its state, of a control that holds its value in props. */
 export function useFieldValue({
   defaultValue,
   ...options
 }: FieldNameOptions & { defaultValue?: unknown }) {
   const { control } = useFormMethods();
   const name = useRequiredFieldName(options);
-  const { field } = useController({ control, defaultValue, name });
 
-  return field;
+  return useController({ control, defaultValue, name });
 }
 
 export function useFormMethods() {

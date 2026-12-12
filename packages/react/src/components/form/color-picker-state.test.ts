@@ -16,14 +16,18 @@ function setup(
   const onValueChange = vi.fn();
   const listener = vi.fn();
 
+  const propsRef: { current: ColorPickerStoreProps } = {
+    current: { onFormatChange, onOpenChange, onValueChange, ...props },
+  };
+
   const store = createColorPickerStore(
     { format: 'hex', open: false, value: '#ff0000', ...initial },
-    { onFormatChange, onOpenChange, onValueChange, ...props },
+    propsRef,
   );
 
   store.subscribe(listener);
 
-  return { listener, onFormatChange, onOpenChange, onValueChange, store };
+  return { listener, onFormatChange, onOpenChange, onValueChange, propsRef, store };
 }
 
 describe('initial state', () => {
@@ -60,7 +64,7 @@ describe('color transitions', () => {
   it('sets the hue', () => {
     const { onValueChange, store } = setup();
 
-    store.setHue(240);
+    store.setHsv({ h: 240 });
 
     expect(store.getState().hsv.h).toBe(240);
     expect(onValueChange).toHaveBeenCalledExactlyOnceWith('#0000ff');
@@ -99,7 +103,7 @@ describe('color transitions', () => {
 
     store.setRgb({ b: 0, g: 0, r: 255 });
     store.setHsv({ s: 100 });
-    store.setHue(0);
+    store.setHsv({ h: 0 });
     store.setAlpha(1);
     store.setString('red');
 
@@ -131,7 +135,7 @@ describe('alpha', () => {
     const { store } = setup();
 
     store.setAlpha(0.4);
-    store.setHue(120);
+    store.setHsv({ h: 120 });
     store.setString('#00ff00', { emit: false });
 
     expect(store.getState().color).toEqual({ a: 0.4, b: 0, g: 255, r: 0 });
@@ -160,7 +164,7 @@ describe('hue retention', () => {
   it('moves the hue of a grey without emitting', () => {
     const { listener, onValueChange, store } = setup({ value: '#808080' });
 
-    store.setHue(300);
+    store.setHsv({ h: 300 });
 
     expect(store.getState().hsv.h).toBe(300);
     expect(store.getState().color).toEqual({ a: 1, b: 128, g: 128, r: 128 });
@@ -195,7 +199,7 @@ describe('format', () => {
     const { onValueChange, store } = setup();
 
     store.setFormat('hsb');
-    store.setHue(120);
+    store.setHsv({ h: 120 });
 
     expect(onValueChange).toHaveBeenCalledExactlyOnceWith('hsb(120, 100%, 100%)');
   });
@@ -252,7 +256,7 @@ describe('read-only', () => {
     store.setAlpha(0.5);
     store.setFormat('rgb');
     store.setHsv({ s: 10 });
-    store.setHue(200);
+    store.setHsv({ h: 200 });
     store.setRgb({ b: 1, g: 2, r: 3 });
     store.setString('#00ff00');
 
@@ -274,10 +278,10 @@ describe('read-only', () => {
   });
 
   it('follows the latest props', () => {
-    const { onValueChange, store } = setup({}, { readOnly: true });
+    const { onValueChange, propsRef, store } = setup({}, { readOnly: true });
 
-    store.setProps({ onValueChange });
-    store.setHue(120);
+    propsRef.current = { onValueChange };
+    store.setHsv({ h: 120 });
 
     expect(onValueChange).toHaveBeenCalledExactlyOnceWith('#00ff00');
   });
@@ -289,9 +293,9 @@ describe('subscribe', () => {
     const listener = vi.fn();
     const unsubscribe = store.subscribe(listener);
 
-    store.setHue(120);
+    store.setHsv({ h: 120 });
     unsubscribe();
-    store.setHue(240);
+    store.setHsv({ h: 240 });
 
     expect(listener).toHaveBeenCalledOnce();
   });

@@ -2,7 +2,7 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { variantSpec, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
+import { variantDefaults, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
@@ -12,7 +12,7 @@ import { Spinner } from './Spinner';
 /** The shrink a pressed control shows, with `scale` in its transition; `Tabs.Tab` uses it too. */
 const buttonPressClassName = 'motion-safe:active:scale-[0.96]';
 
-const { defaults } = variantSpec.button;
+const defaults = variantDefaults.button;
 
 const buttonVariants = cva(
   cn(

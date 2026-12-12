@@ -3,11 +3,11 @@ import { TextInput, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 
-type FieldState = 'disabled' | 'invalid';
+type FieldState = { disabled: boolean; invalid: boolean };
 
 type InputFrameContextValue = {
-  /** Counts a field in `state` until the returned function runs. */
-  addField: (state: FieldState) => () => void;
+  /** Shows a field's state on the frame until the returned function runs. */
+  addField: (field: FieldState) => () => void;
   setFocused: (focused: boolean) => void;
 };
 
@@ -30,24 +30,22 @@ export type InputFrameProps = React.ComponentProps<typeof View>;
  */
 export function InputFrame({ children, className, ...props }: InputFrameProps) {
   // A group may hold several fields: one in a state is enough to show it.
-  const [fields, setFields] = useState({ disabled: 0, invalid: 0 });
+  const [fields, setFields] = useState<FieldState[]>([]);
   const [focused, setFocused] = useState(false);
-  const disabled = fields.disabled > 0;
-  const invalid = fields.invalid > 0;
+  const disabled = fields.some((field) => field.disabled);
+  const invalid = fields.some((field) => field.invalid);
 
-  const context = useMemo(() => {
-    const count = (state: FieldState, by: number) =>
-      setFields((current) => ({ ...current, [state]: current[state] + by }));
+  const context = useMemo(
+    () => ({
+      addField: (field: FieldState) => {
+        setFields((current) => [...current, field]);
 
-    return {
-      addField: (state: FieldState) => {
-        count(state, 1);
-
-        return () => count(state, -1);
+        return () => setFields((current) => current.filter((other) => other !== field));
       },
       setFocused,
-    };
-  }, []);
+    }),
+    [],
+  );
 
   return (
     <InputFrameContext value={context}>
@@ -93,9 +91,11 @@ export function InputFrameField({
 }: InputFrameFieldProps) {
   const frame = use(InputFrameContext);
 
-  // Layout effects, so the frame never paints without its field's state.
-  useLayoutEffect(() => (disabled ? frame?.addField('disabled') : undefined), [disabled, frame]);
-  useLayoutEffect(() => (invalid ? frame?.addField('invalid') : undefined), [frame, invalid]);
+  // A layout effect, so the frame never paints without its field's state.
+  useLayoutEffect(
+    () => (disabled || invalid ? frame?.addField({ disabled, invalid }) : undefined),
+    [disabled, frame, invalid],
+  );
 
   return (
     <TextInput

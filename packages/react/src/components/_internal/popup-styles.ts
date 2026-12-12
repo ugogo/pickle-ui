@@ -1,11 +1,12 @@
 /**
  * Shared look for the popups of `Menu`, `Popover`, `Select` and `Combobox`,
  * and for the lists in the three that have one; not part of the public API.
+ * `Tooltip` shares only the motion.
  */
 
 const popupGroupLabelClassName = 'text-muted-foreground px-2 py-1.5 text-xs font-medium';
 
-/** A row of a list. An item with an indicator adds `popupItemWithIndicatorClassName`. */
+/** A row of a list. */
 const popupItemClassName = [
   'relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5',
   'text-sm font-medium outline-none select-none',
@@ -19,15 +20,12 @@ const popupItemClassName = [
 const popupItemIndicatorClassName =
   'pointer-events-none absolute right-2 flex size-4 items-center justify-center';
 
-/** Leaves room for the indicator at the end of an item. */
-const popupItemWithIndicatorClassName = 'pr-8';
+/** A row with room for an indicator at its end. */
+const popupIndicatorItemClassName = [popupItemClassName, 'pr-8'];
 
-const popupSeparatorClassName = 'bg-border/50 pointer-events-none -mx-1 my-1 h-px';
-
-/** The popup itself: its surface, and how it enters and leaves from its side. */
-const popupSurfaceClassName = [
-  'border-border bg-popover text-popover-foreground z-50',
-  'origin-(--transform-origin) rounded-lg border shadow-lg duration-100',
+/** How a popup enters and leaves from its side. */
+const popupMotionClassName = [
+  'origin-(--transform-origin) duration-100',
   'data-[side=bottom]:slide-in-from-top-2',
   'data-[side=left]:slide-in-from-right-2',
   'data-[side=right]:slide-in-from-left-2',
@@ -36,11 +34,21 @@ const popupSurfaceClassName = [
   'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
 ];
 
+const popupSeparatorClassName = 'bg-border/50 pointer-events-none -mx-1 my-1 h-px';
+
+/** The popup itself: its surface and its motion. */
+const popupSurfaceClassName = [
+  'border-border bg-popover text-popover-foreground z-50',
+  'rounded-lg border shadow-lg',
+  popupMotionClassName,
+];
+
 export {
   popupGroupLabelClassName,
+  popupIndicatorItemClassName,
   popupItemClassName,
   popupItemIndicatorClassName,
-  popupItemWithIndicatorClassName,
+  popupMotionClassName,
   popupSeparatorClassName,
   popupSurfaceClassName,
 };

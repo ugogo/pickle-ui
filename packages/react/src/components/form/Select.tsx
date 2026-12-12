@@ -5,12 +5,11 @@ import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { fieldControlFrameClassName } from '../_internal/field-styles';
+import { fieldFrameClassName } from '../_internal/field-styles';
 import {
   popupGroupLabelClassName,
-  popupItemClassName,
+  popupIndicatorItemClassName,
   popupItemIndicatorClassName,
-  popupItemWithIndicatorClassName,
   popupSeparatorClassName,
   popupSurfaceClassName,
 } from '../_internal/popup-styles';
@@ -127,8 +126,7 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
   return (
     <SelectPrimitive.Item
       className={cn(
-        popupItemClassName,
-        popupItemWithIndicatorClassName,
+        popupIndicatorItemClassName,
         'focus:bg-accent focus:text-accent-foreground',
         '*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2',
         className,
@@ -225,8 +223,9 @@ function SelectTrigger({ children, className, classNames, ...props }: SelectTrig
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        fieldControlFrameClassName,
+        fieldFrameClassName,
         'flex h-8 w-fit items-center justify-between gap-1.5 px-2.5 whitespace-nowrap',
+        'outline-none',
         'data-placeholder:text-muted-foreground',
         'data-popup-open:border-ring/50',
         'data-disabled:cursor-not-allowed',

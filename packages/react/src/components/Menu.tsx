@@ -6,9 +6,9 @@ import * as React from 'react';
 import { cn } from '../lib/utils';
 import {
   popupGroupLabelClassName,
+  popupIndicatorItemClassName,
   popupItemClassName,
   popupItemIndicatorClassName,
-  popupItemWithIndicatorClassName,
   popupSeparatorClassName,
   popupSurfaceClassName,
 } from './_internal/popup-styles';
@@ -60,7 +60,7 @@ const menuItemVariants = cva(popupItemClassName, {
 function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
-      className={cn(popupItemClassName, popupItemWithIndicatorClassName, className)}
+      className={cn(popupIndicatorItemClassName, className)}
       data-slot="menu-checkbox-item"
       {...props}
     >
@@ -133,7 +133,7 @@ function MenuRadioGroup({ ...props }: MenuRadioGroupProps) {
 function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
   return (
     <MenuPrimitive.RadioItem
-      className={cn(popupItemClassName, popupItemWithIndicatorClassName, className)}
+      className={cn(popupIndicatorItemClassName, className)}
       data-slot="menu-radio-item"
       {...props}
     >

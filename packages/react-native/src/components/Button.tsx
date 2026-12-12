@@ -1,4 +1,4 @@
-import { variantSpec, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
+import { variantDefaults, type VariantStyles } from '@pickle-ui/tokens/variant-spec';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Children, isValidElement } from 'react';
 import { type Insets, Pressable, Text, View } from 'react-native';
@@ -9,7 +9,7 @@ import { Spinner } from './Spinner';
 // Same variants, sizes and dimensions as `Button` in @pickle-ui/react on a
 // phone, with the same text sizes. `hitSlop` stretches every size to a
 // 44pt touch target, like the web's `pointer-coarse` hit area.
-const { defaults } = variantSpec.button;
+const defaults = variantDefaults.button;
 
 const buttonVariants = cva(
   'flex-row items-center justify-center gap-2 rounded-lg border disabled:opacity-64',
