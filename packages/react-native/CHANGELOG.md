@@ -1,5 +1,22 @@
 # @pickle-ui/react-native
 
+## 1.0.0-beta.14
+
+### Patch Changes
+
+- 9d0a1ac: Remove the `--sidebar-*` tokens and their `*-sidebar-*` color utilities, which no component reads since `Sidebar` was removed; `createTheme` no longer writes them. Form fields put 8px instead of 10px between the label, the control and the description or error.
+  
+  Font weights follow one rule: 400 for text you read, 500 for text you act on or that names something, 600 for headings. Form errors and table footers drop to 400 on the web (errors on native too); `Menu`, `Select` and `Combobox` group labels rise to 500.
+- 2b182e3: Paddings are whole even pixel values: buttons, inputs, textareas, input groups, groups and combobox chips drop the 1px border offset, and the switch track insets its thumb by 2px (now 32×20). Badges get 4px of vertical padding: `sm` 20px, `md` 24px, `lg` 28px, and `h1` / `h2` track at `-0.025em` like the smaller headings. Table rows are whole pixels: the table separates its borders and draws them on the cells.
+- 9d0a1ac: `Drawer` is now `BottomSheet` (`@pickle-ui/react-native/bottom-sheet`), matching the web's `BottomSheet`; its parts and props are unchanged.
+- 61a6fe1: An `InputGroup.Input` or `Form.Input` wrapped in another component now gives its group the disabled and invalid frame. The group's focus ring also shows while a button in it has focus, as with a hardware keyboard. `Form.InputGroup` takes its invalid frame only from its inputs: a plain `InputGroup.Input` in it needs its own `invalid`, where the field's error used to mark the frame.
+- 2b182e3: Apply design review feedback. Removed: the `Sidebar` component and the `sm` size of `Combobox.Input`. Menu, Select and Combobox items are medium weight like buttons; inputs, textareas, input groups and combobox chips darken their border on hover like the select trigger; `Select` lists keep their inner padding without a group; buttons trim 2px of padding on the side holding an icon next to a label (`data-icon-start` / `data-icon-end`) on web and native, unless `className` sets its own padding; badges get more horizontal padding; the slider thumb shows its ring on keyboard focus; alert actions sit top-right; tabs are 32px tall like `md` buttons, with a 44px touch area; headings are tracked tighter on web and native.
+- 9d0a1ac: `BottomSheet` keeps 8px (16px from `sm`) off the screen's sides. `Tabs.Tab` shrinks while pressed like a button. A checkbox's fill fades and its check draws itself from the left, and a radio's dot scales and fades, on web and native. Values already set when a field mounts don't animate, and native follows the system's Reduce Motion setting like the web.
+- 2b182e3: Even out type and spacing: `text-small` gets a 16px line height so wrapped lines no longer touch, `h4` is semibold like the other headings, and on the web `Popover.Title` matches the dialog title's font and weight, popups take the `rounded-lg` radius that nests around their items, and `Select` group labels and the `Select` and `Progress` labels line up with their siblings.
+- Updated dependencies [9d0a1ac]
+- Updated dependencies [2b182e3]
+  - @pickle-ui/tokens@1.0.0-beta.9
+
 ## 1.0.0-beta.13
 
 ### Minor Changes
