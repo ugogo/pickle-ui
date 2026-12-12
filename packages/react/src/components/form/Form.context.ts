@@ -1,8 +1,6 @@
 import * as React from 'react';
 import { useController, useFormContext, type UseFormReturn, useFormState } from 'react-hook-form';
 
-import { useIsomorphicLayoutEffect } from '../../hooks/use-isomorphic-layout-effect';
-
 type FieldControlOptions = {
   /** Used when the field has no id to give. */
   id?: string;
@@ -15,11 +13,6 @@ type FormFieldContextValue = {
   /** The id the field's label points to. A group field has none: its rows keep their own. */
   controlId?: string;
   name?: string;
-  /**
-   * Renders the field's label as a plain element, for a control `htmlFor` can't
-   * label. A group field has none: its label is always plain.
-   */
-  setPlainLabel?: (plain: boolean) => void;
 };
 
 type WithoutAriaInvalid<Props> = Omit<Props, 'aria-invalid'> & {
@@ -97,23 +90,6 @@ function useFormMethods() {
   return methods;
 }
 
-/**
- * Renders the field's label as a plain element named through `aria-labelledby`,
- * for a control a native label can't point to (a group) or would click (a
- * select's trigger).
- */
-function usePlainFieldLabel() {
-  const setPlainLabel = React.useContext(FormFieldContext)?.setPlainLabel;
-
-  useIsomorphicLayoutEffect(() => {
-    if (!setPlainLabel) return;
-
-    setPlainLabel(true);
-
-    return () => setPlainLabel(false);
-  }, [setPlainLabel]);
-}
-
 function useRequiredFieldName(name?: string) {
   const field = React.useContext(FormFieldContext);
   const fieldName = name ?? field?.name;
@@ -132,6 +108,5 @@ export {
   useFieldRegistration,
   useFieldValue,
   useFormMethods,
-  usePlainFieldLabel,
 };
 export type { FormFieldContextValue, WithoutAriaInvalid };

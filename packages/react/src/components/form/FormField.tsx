@@ -22,28 +22,6 @@ function FormField(props: FormFieldProps) {
   return <FormFieldRoot {...props} />;
 }
 
-// A native label focuses its control through htmlFor/id. A control that asks
-// for a plain one (`usePlainFieldLabel`) is named through aria-labelledby.
-function FormFieldLabel({
-  children,
-  controlId,
-  id,
-  native,
-}: {
-  children: React.ReactNode;
-  controlId: string;
-  id: string;
-  native: boolean;
-}) {
-  return native ? (
-    <FormLabel htmlFor={controlId}>{children}</FormLabel>
-  ) : (
-    <FormLabel id={id} nativeLabel={false} render={<span />}>
-      {children}
-    </FormLabel>
-  );
-}
-
 // Shared by Form.Field and Form.GroupField, which sets `group`.
 function FormFieldRoot({
   children,
@@ -72,15 +50,10 @@ function FormFieldRoot({
   const generatedControlId = React.useId();
   const controlId = controlIdProp ?? generatedControlId;
   const labelId = React.useId();
-  const [plainLabel, setPlainLabel] = React.useState(false);
 
   const contextValue = React.useMemo(
     // A group's rows each keep their own id.
-    () => ({
-      controlId: group ? undefined : controlId,
-      name,
-      setPlainLabel: group ? undefined : setPlainLabel,
-    }),
+    () => ({ controlId: group ? undefined : controlId, name }),
     [controlId, group, name],
   );
 
@@ -95,9 +68,14 @@ function FormFieldRoot({
       {...props}
     >
       {label ? (
-        <FormFieldLabel controlId={controlId} id={labelId} native={!group && !plainLabel}>
-          {label}
-        </FormFieldLabel>
+        group ? (
+          // Names the group; there is no single control to point to.
+          <FormLabel id={labelId} nativeLabel={false} render={<span />}>
+            {label}
+          </FormLabel>
+        ) : (
+          <FormLabel htmlFor={controlId}>{label}</FormLabel>
+        )
       ) : null}
       <FormFieldContext.Provider value={contextValue}>{children}</FormFieldContext.Provider>
       {errorMessage ? (

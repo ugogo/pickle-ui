@@ -196,21 +196,16 @@ describe('Form', () => {
       );
     }
 
-    it('gives a text control a native label', () => {
-      render(<LabelForm />);
-
-      expect(screen.getByText('Email address').tagName).toBe('LABEL');
-      expect(screen.getByRole('textbox', { name: 'Email address' })).toBeInTheDocument();
-    });
-
     it.each([
       ['a direct child', false],
       ['wrapped in another element', true],
-    ])('gives a select and a radio group a plain label, %s', (_, wrapped) => {
+    ])('gives every control a native label that names it, %s', (_, wrapped) => {
       render(<LabelForm wrapped={wrapped} />);
 
-      expect(screen.getByText('Role').tagName).toBe('SPAN');
-      expect(screen.getByText('Channel').tagName).toBe('SPAN');
+      expect(screen.getByText('Email address').tagName).toBe('LABEL');
+      expect(screen.getByText('Role').tagName).toBe('LABEL');
+      expect(screen.getByText('Channel').tagName).toBe('LABEL');
+      expect(screen.getByRole('textbox', { name: 'Email address' })).toBeInTheDocument();
       expect(screen.getByRole('combobox', { name: 'Role' })).toBeInTheDocument();
       expect(screen.getByRole('radiogroup', { name: 'Channel' })).toBeInTheDocument();
     });

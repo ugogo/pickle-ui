@@ -2,12 +2,7 @@
 
 import * as React from 'react';
 
-import {
-  useFieldControl,
-  useFieldValue,
-  usePlainFieldLabel,
-  type WithoutAriaInvalid,
-} from './Form.context';
+import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
 import { Select, type SelectProps } from './Select';
 
 type FormSelectProps = WithoutAriaInvalid<SelectProps>;
@@ -17,8 +12,6 @@ function FormSelectRoot({ name, ...props }: FormSelectProps) {
     defaultValue: props.defaultValue,
     name,
   });
-
-  usePlainFieldLabel();
 
   return (
     <Select
