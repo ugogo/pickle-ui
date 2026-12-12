@@ -1,5 +1,5 @@
 import { createContext, isValidElement, type ReactNode, use } from 'react';
-import { useFormContext, type UseFormReturn, useFormState } from 'react-hook-form';
+import { get, useFormContext, type UseFormReturn, useFormState } from 'react-hook-form';
 
 export type FormFieldContextValue = {
   /** The field's label, used as its control's accessibility label when it is text. */
@@ -38,9 +38,9 @@ export function getErrorMessage(error: unknown): ReactNode {
  */
 export function useFormControlProps() {
   const field = use(FormFieldContext);
-  const { control, getFieldState } = useFormMethods();
+  const { control } = useFormMethods();
   const name = field?.name;
-  const formState = useFormState({
+  const { errors } = useFormState({
     control,
     disabled: !name,
     exact: true,
@@ -50,7 +50,7 @@ export function useFormControlProps() {
   return {
     accessibilityLabel: typeof field?.label === 'string' ? field.label : undefined,
     'aria-labelledby': field?.labelId,
-    invalid: name ? getFieldState(name, formState).invalid : false,
+    invalid: Boolean(name && get(errors, name)),
   };
 }
 

@@ -1,5 +1,5 @@
 import { type ReactNode, useId, useMemo, useRef } from 'react';
-import { useFormState } from 'react-hook-form';
+import { get, useFormState } from 'react-hook-form';
 import { View } from 'react-native';
 
 import { cn } from '../../lib/cn';
@@ -31,15 +31,16 @@ export function FormField({
   name,
   ...props
 }: FormFieldProps) {
-  const { control, getFieldState } = useFormMethods();
-  const formState = useFormState({
+  const { control } = useFormMethods();
+  // `getFieldState` would also subscribe to the dirty, touched and validating
+  // states, and React Hook Form sends the last one to every field.
+  const { errors } = useFormState({
     control,
     disabled: !name,
     exact: true,
     name,
   });
-  const fieldError = name ? getFieldState(name, formState).error : undefined;
-  const errorMessage = error ?? getErrorMessage(fieldError);
+  const errorMessage = error ?? getErrorMessage(name && get(errors, name));
   const labelId = useId();
   const controlRef = useRef<null | { focus: () => void }>(null);
   const context = useMemo(
