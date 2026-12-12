@@ -1,17 +1,23 @@
-import { createContext, isValidElement, type ReactNode, use } from 'react';
-import { useFormContext, type UseFormReturn, useFormState } from 'react-hook-form';
+import { createContext, type ReactNode, use, useId } from 'react';
+import { useController, useFormContext, type UseFormReturn } from 'react-hook-form';
+import { type BlurEvent, type TextInput, type TextInputInstance } from 'react-native';
+
+import { composeRefs } from '../../lib/compose-refs';
 
 export type FormFieldContextValue = {
+  /**
+   * The field's text inputs, in order: its label focuses the first one. An input
+   * that detaches leaves `null`, so a re-render keeps its place.
+   */
+  inputs: Map<string, null | TextInputInstance>;
   /** The field's label, used as its control's accessibility label when it is text. */
   label?: ReactNode;
   /** The `nativeID` of the field's label, for `aria-labelledby`. */
   labelId?: string;
   name?: string;
-  /** Registers the control the label focuses when pressed. */
-  setControl: (control: FocusTarget | null) => void;
 };
 
-type FocusTarget = { focus: () => void };
+type TextInputProps = React.ComponentProps<typeof TextInput>;
 
 export const FormFieldContext = createContext<FormFieldContextValue | null>(null);
 
@@ -21,37 +27,69 @@ export const FormInputGroupContext = createContext(false);
 /** Submits the form, like pressing a submit button or Enter on the web. */
 export const FormSubmitContext = createContext<() => void>(() => {});
 
-export function getErrorMessage(error: unknown): ReactNode {
-  if (!error || typeof error !== 'object') return undefined;
-
-  const message = (error as { message?: unknown }).message;
-
-  return isValidElement(message) || typeof message === 'string' || typeof message === 'number'
-    ? message
-    : undefined;
-}
-
-/**
- * React Hook Form tracks field state but has no DOM to label: this maps the
- * current `Form.Field` onto its control, naming it by the field's label and
- * marking it `invalid` while the field has an error.
- */
-export function useFormControlProps() {
+/** Labels a control with its field's label, unless its own props already do. */
+export function useFieldLabel(props: {
+  accessibilityLabel?: string;
+  'aria-label'?: string;
+  label?: ReactNode;
+}) {
   const field = use(FormFieldContext);
-  const { control, getFieldState } = useFormMethods();
-  const name = field?.name;
-  const formState = useFormState({
-    control,
-    disabled: !name,
-    exact: true,
-    name,
-  });
+
+  if (props.label || props.accessibilityLabel || props['aria-label']) return undefined;
 
   return {
     accessibilityLabel: typeof field?.label === 'string' ? field.label : undefined,
     'aria-labelledby': field?.labelId,
-    invalid: name ? getFieldState(name, formState).invalid : false,
   };
+}
+
+/**
+ * Binds a text input to its form value, under the field's name. Unlike the
+ * web's, it is controlled, and the input's own handlers and ref still run.
+ */
+export function useFieldRegistration(
+  name: string | undefined,
+  { onBlur, onChangeText, ref }: Pick<TextInputProps, 'onBlur' | 'onChangeText' | 'ref'>,
+) {
+  const { field, fieldState } = useFieldValue({ name });
+  const inputs = use(FormFieldContext)?.inputs;
+  const id = useId();
+
+  return {
+    invalid: fieldState.invalid,
+    onBlur: (event: BlurEvent) => {
+      field.onBlur();
+      onBlur?.(event);
+    },
+    onChangeText: (text: string) => {
+      field.onChange(text);
+      onChangeText?.(text);
+    },
+    // React Hook Form focuses the first invalid input after a submit.
+    ref: composeRefs(ref, field.ref, (input) => {
+      inputs?.set(id, input);
+    }),
+    value: field.value ?? '',
+  };
+}
+
+/** The form value behind a control and its state, under its own name or its field's. */
+export function useFieldValue({
+  defaultValue,
+  name: nameProp,
+}: {
+  defaultValue?: unknown;
+  name?: string;
+}) {
+  const { control } = useFormMethods();
+  const field = use(FormFieldContext);
+  const name = nameProp ?? field?.name;
+
+  if (!name) {
+    throw new Error('A form control requires a name prop or a parent <Form.Field name="...">.');
+  }
+
+  return useController({ control, defaultValue, name });
 }
 
 export function useFormMethods() {
@@ -62,14 +100,4 @@ export function useFormMethods() {
   }
 
   return methods;
-}
-
-export function useRequiredFieldName(name: string | undefined, componentName: string) {
-  const fieldName = name ?? use(FormFieldContext)?.name;
-
-  if (!fieldName) {
-    throw new Error(`${componentName} requires a name prop or a parent <Form.Field name="...">.`);
-  }
-
-  return fieldName;
 }
