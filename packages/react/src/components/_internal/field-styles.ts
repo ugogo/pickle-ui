@@ -5,8 +5,11 @@ import { cn } from '../../lib/utils';
  * `base.css` defines `field-*` and `label-disabled`.
  */
 const field = {
-  /** The disabled look of `Checkbox`, `Switch` and `RadioGroup.Item`. */
-  controlDisabled: cn(
+  /** The box, track or circle of `Checkbox`, `Switch` and `RadioGroup.Item`. */
+  control: cn(
+    'inline-flex shrink-0 items-center outline-none',
+    'focus-visible:ring-ring focus-visible:ring-2',
+    'focus-visible:ring-offset-background focus-visible:ring-offset-1',
     'data-disabled:cursor-not-allowed',
     // A label around the toggle already fades both.
     'not-in-data-[slot=radio-label]:data-disabled:opacity-64',

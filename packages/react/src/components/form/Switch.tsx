@@ -22,15 +22,12 @@ function SwitchControl({ className, classNames, ...props }: SwitchControlProps) 
   return (
     <SwitchPrimitive.Root
       className={cn(
-        'inline-flex h-[calc(var(--thumb-size)+4px)] w-[calc(var(--thumb-size)*2)]',
-        'shrink-0 items-center rounded-full p-0.5',
-        'transition-[background-color,box-shadow] duration-200 outline-none',
+        field.control,
+        'h-[calc(var(--thumb-size)+4px)] w-[calc(var(--thumb-size)*2)] rounded-full p-0.5',
+        'transition-[background-color,box-shadow] duration-200',
         '[--thumb-size:--spacing(4)]',
-        'focus-visible:ring-ring focus-visible:ring-offset-background',
-        'focus-visible:ring-2 focus-visible:ring-offset-1',
         'data-checked:bg-primary',
         'data-unchecked:bg-input',
-        field.controlDisabled,
         className,
       )}
       data-slot="switch"

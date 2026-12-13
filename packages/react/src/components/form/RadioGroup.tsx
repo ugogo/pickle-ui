@@ -64,16 +64,14 @@ function RadioGroupItemControl({
   return (
     <RadioPrimitive.Root
       className={cn(
-        'peer group/radio border-input bg-background outline-none inline-flex shrink-0',
-        'cursor-pointer items-center justify-center rounded-full border',
+        field.control,
+        'peer group/radio border-input bg-background',
+        'cursor-pointer justify-center rounded-full border',
         'transition-[border-color,box-shadow]',
         'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
         'aria-invalid:ring-[3px]',
         'dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
         'data-checked:border-primary',
-        'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
-        'focus-visible:ring-offset-background',
-        field.controlDisabled,
         'data-[size=md]:size-4',
         'data-[size=sm]:size-3.5',
         className,
