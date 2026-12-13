@@ -48,6 +48,18 @@ describe('rgb <-> hsv', () => {
     });
   });
 
+  it('gives the same color back through hsv', () => {
+    for (let r = 0; r <= 255; r += 15) {
+      for (let g = 0; g <= 255; g += 17) {
+        for (let b = 0; b <= 255; b += 5) {
+          const color = { a: 0.5, b, g, r };
+
+          expect(hsvToRgb(rgbToHsv(color))).toEqual(color);
+        }
+      }
+    }
+  });
+
   // Without a fallback hue, an achromatic color reports hue 0.
   it('reports hue 0 for white (achromatic)', () => {
     expect(rgbToHsv({ a: 1, b: 255, g: 255, r: 255 })).toEqual({
@@ -104,15 +116,17 @@ describe('parseColorString', () => {
 
 describe('colorToString', () => {
   it('formats opaque rgb without the alpha channel', () => {
-    expect(colorToString({ a: 1, b: 0, g: 0, r: 255 }, 'rgb')).toBe('rgb(255, 0, 0)');
+    expect(colorToString(rgbToHsv({ a: 1, b: 0, g: 0, r: 255 }), 'rgb')).toBe('rgb(255, 0, 0)');
   });
 
   it('formats translucent rgb with the alpha channel', () => {
-    expect(colorToString({ a: 0.5, b: 0, g: 0, r: 255 }, 'rgb')).toBe('rgba(255, 0, 0, 0.5)');
+    expect(colorToString(rgbToHsv({ a: 0.5, b: 0, g: 0, r: 255 }), 'rgb')).toBe(
+      'rgba(255, 0, 0, 0.5)',
+    );
   });
 
   it('defaults to hex', () => {
-    expect(colorToString({ a: 1, b: 0, g: 0, r: 0 })).toBe('#000000');
+    expect(colorToString(rgbToHsv({ a: 1, b: 0, g: 0, r: 0 }))).toBe('#000000');
   });
 });
 

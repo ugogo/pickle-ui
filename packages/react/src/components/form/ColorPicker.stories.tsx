@@ -24,8 +24,9 @@ const FORMAT_COLUMNS = [
 ];
 
 const MODE_ROWS = [
-  { key: 'popover', label: 'Popover' },
+  { description: 'Controlled by value', key: 'popover', label: 'Popover' },
   { key: 'inline', label: 'Inline' },
+  { description: 'Opens, but edits nothing', key: 'readOnly', label: 'Read-only' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
@@ -121,9 +122,10 @@ function PickerPreview({ format, mode }: { format: string; mode: string }) {
   return (
     <ColorPicker
       defaultFormat={colorFormat}
-      defaultValue={initialColor}
       disabled={mode === 'disabled'}
       onValueChange={setColor}
+      readOnly={mode === 'readOnly'}
+      value={color}
     >
       <ColorPicker.Trigger className="w-52 justify-start gap-2" variant="outline">
         <ColorPicker.Swatch className="size-5" />
