@@ -9,7 +9,9 @@ describe('cn', () => {
 
   it('keeps every size of the type scale next to a text color', () => {
     const typographyCss = readFileSync(require.resolve('@pickle-ui/tokens/typography.css'), 'utf8');
-    const sizes = [...typographyCss.matchAll(/--text-(\w+):/g)].map(([, name]) => `text-${name}`);
+    const sizes = [...typographyCss.matchAll(/--text-(\w+(?:-\w+)*):/g)].map(
+      ([, name]) => `text-${name}`,
+    );
 
     expect(sizes).toContain('text-body');
     for (const size of sizes) {

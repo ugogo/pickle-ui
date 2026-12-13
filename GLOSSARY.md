@@ -20,7 +20,3 @@ _Avoid_: font sizes, typography tokens
 **Theme**:
 A light and a dark set of token values derived from one brand color, applied over the default tokens.
 _Avoid_: palette, color scheme, skin
-
-**Variant spec**:
-The platform-free description of a component's variant, size and tone names, their defaults and its part names, which each platform's styling must cover.
-_Avoid_: component contract, variant config, schema

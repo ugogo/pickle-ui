@@ -26,7 +26,8 @@ export type WebParity = [
 type Differences<WebProps, NativeProps, Prop extends keyof NativeProps & keyof WebProps> = {
   [Key in Prop]:
     | `native only: ${NamesOnlyIn<NativeProps[Key], WebProps[Key]>}`
-    | `web only: ${NamesOnlyIn<WebProps[Key], NativeProps[Key]>}`;
+    | `web only: ${NamesOnlyIn<WebProps[Key], NativeProps[Key]>}`
+    | ([Extract<WebProps[Key], string>] extends [never] ? `no names: ${Key & string}` : never);
 }[Prop];
 
 type NamesOnlyIn<Names, OtherNames> = Exclude<Extract<Names, string>, OtherNames>;
