@@ -5,7 +5,7 @@ import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-import { fieldFrame } from '../_internal/field-styles';
+import { field } from '../_internal/field-styles';
 
 const inputVariants = cva(
   [
@@ -44,7 +44,7 @@ function Input({
   const resolvedSize = typeof size === 'number' ? 'md' : size;
   const inputProps = {
     className: cn(
-      unstyled ? 'outline-none' : fieldFrame,
+      unstyled ? 'outline-none' : field.frame,
       inputVariants({ size: resolvedSize }),
       props.type === 'search' && [
         '[&::-webkit-search-cancel-button]:appearance-none',

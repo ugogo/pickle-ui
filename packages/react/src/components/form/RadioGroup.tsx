@@ -5,6 +5,7 @@ import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { field } from '../_internal/field-styles';
 
 type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
   classNames?: SlotClassNames<'indicator' | 'label'>;
@@ -39,7 +40,7 @@ function RadioGroupItem({
   }
 
   return (
-    <RadioGroupItemLabel className={classNames?.label} disabled={disabled} id={generatedLabelId}>
+    <RadioGroupItemLabel className={classNames?.label} id={generatedLabelId}>
       <RadioGroupItemControl
         aria-labelledby={generatedLabelId}
         className={className}
@@ -63,16 +64,14 @@ function RadioGroupItemControl({
   return (
     <RadioPrimitive.Root
       className={cn(
-        'peer group/radio border-input bg-background outline-none inline-flex shrink-0',
-        'cursor-pointer items-center justify-center rounded-full border',
+        field.control,
+        'peer group/radio border-input bg-background',
+        'cursor-pointer justify-center rounded-full border',
         'transition-[border-color,box-shadow]',
         'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
         'aria-invalid:ring-[3px]',
         'dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
         'data-checked:border-primary',
-        'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
-        'focus-visible:ring-offset-background',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-50',
         'data-[size=md]:size-4',
         'data-[size=sm]:size-3.5',
         className,
@@ -97,20 +96,10 @@ function RadioGroupItemControl({
   );
 }
 
-function RadioGroupItemLabel({
-  className,
-  disabled,
-  ...props
-}: React.ComponentProps<'label'> & { disabled?: boolean }) {
+function RadioGroupItemLabel({ className, ...props }: React.ComponentProps<'label'>) {
   return (
     <label
-      className={cn(
-        'flex cursor-pointer items-center gap-2 text-sm leading-none font-medium',
-        disabled && 'text-muted-foreground cursor-not-allowed',
-        'has-[>[data-slot=radio][data-disabled]]:text-muted-foreground',
-        'has-[>[data-slot=radio][data-disabled]]:cursor-not-allowed',
-        className,
-      )}
+      className={cn(field.label, 'flex cursor-pointer items-center gap-2', className)}
       data-slot="radio-label"
       {...props}
     />

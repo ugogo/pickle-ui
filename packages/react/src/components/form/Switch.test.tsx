@@ -9,6 +9,18 @@ describe('Switch', () => {
     expect(screen.getByRole('switch', { name: 'Notifications' })).toBeInTheDocument();
   });
 
+  it('fades only the label of the disabled one', () => {
+    render(
+      <>
+        <Switch disabled label="Off" />
+        <Switch label="On" />
+      </>,
+    );
+    // jsdom loads no stylesheet, so check that the selector of `label-disabled` matches.
+    expect(screen.getByText('Off').matches('input:disabled + label')).toBe(true);
+    expect(screen.getByText('On').matches('input:disabled + label')).toBe(false);
+  });
+
   it('applies classNames to the field, thumb, and label slots', () => {
     const { container } = render(
       <Switch

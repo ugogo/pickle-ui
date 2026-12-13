@@ -77,6 +77,18 @@ describe('Checkbox', () => {
     expect(screen.getByText('Composed label')).toHaveAttribute('data-slot', 'checkbox-label');
   });
 
+  it('fades only the label of the disabled one', () => {
+    render(
+      <>
+        <Checkbox disabled label="Off" />
+        <Checkbox label="On" />
+      </>,
+    );
+    // jsdom loads no stylesheet, so check that the selector of `label-disabled` matches.
+    expect(screen.getByText('Off').matches('input:disabled + label')).toBe(true);
+    expect(screen.getByText('On').matches('input:disabled + label')).toBe(false);
+  });
+
   it('applies classNames to the field, indicator, and label slots', () => {
     const { container } = render(
       <Checkbox

@@ -4,6 +4,7 @@ import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { field } from '../_internal/field-styles';
 
 type SwitchControlProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
   classNames?: SlotClassNames<'thumb'>;
@@ -21,15 +22,12 @@ function SwitchControl({ className, classNames, ...props }: SwitchControlProps) 
   return (
     <SwitchPrimitive.Root
       className={cn(
-        'inline-flex h-[calc(var(--thumb-size)+4px)] w-[calc(var(--thumb-size)*2)]',
-        'shrink-0 items-center rounded-full p-0.5',
-        'transition-[background-color,box-shadow] duration-200 outline-none',
+        field.control,
+        'h-[calc(var(--thumb-size)+4px)] w-[calc(var(--thumb-size)*2)] rounded-full p-0.5',
+        'transition-[background-color,box-shadow] duration-200',
         '[--thumb-size:--spacing(4)]',
-        'focus-visible:ring-ring focus-visible:ring-offset-background',
-        'focus-visible:ring-2 focus-visible:ring-offset-1',
         'data-checked:bg-primary',
         'data-unchecked:bg-input',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-64',
         className,
       )}
       data-slot="switch"
@@ -55,13 +53,7 @@ function SwitchControl({ className, classNames, ...props }: SwitchControlProps) 
 function SwitchLabel({ className, htmlFor, ...props }: SwitchLabelProps) {
   return (
     <label
-      className={cn(
-        'flex items-center gap-2 text-sm leading-none font-medium',
-        'group-data-[disabled=true]:pointer-events-none',
-        'group-data-[disabled=true]:opacity-50',
-        'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
-        className,
-      )}
+      className={cn(field.label, 'flex items-center gap-2', className)}
       data-slot="switch-label"
       htmlFor={htmlFor}
       {...props}

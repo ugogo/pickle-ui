@@ -1,9 +1,10 @@
 import { createContext, use, useMemo } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { Pop } from '../_internal/Pop';
 import { useControllableState } from '../_internal/useControllableState';
+import { FormLabel } from './FormLabel';
 
 // Same sizes as `RadioGroup` in @pickle-ui/react. `hitSlop` stretches the
 // circle to a 44pt touch target, vertically only when a label widens it.
@@ -67,7 +68,10 @@ function RadioGroupItem({
       accessibilityState={{ ...accessibilityState, checked, disabled }}
       aria-checked={checked}
       aria-disabled={disabled}
-      className={label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start'}
+      className={cn(
+        'disabled:opacity-64',
+        label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start',
+      )}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : controlHitSlop[size]}
       onPress={() => group.onSelect(value)}
@@ -80,7 +84,6 @@ function RadioGroupItem({
           controlClasses[size],
           checked && 'border-primary',
           invalid && 'border-destructive',
-          disabled && 'opacity-50',
           className,
         )}
       >
@@ -90,17 +93,7 @@ function RadioGroupItem({
           />
         </Pop>
       </View>
-      {label ? (
-        <Text
-          className={cn(
-            'font-sans text-sm leading-none font-medium',
-            disabled ? 'text-muted-foreground' : 'text-foreground',
-            classNames?.label,
-          )}
-        >
-          {label}
-        </Text>
-      ) : null}
+      {label ? <FormLabel className={classNames?.label}>{label}</FormLabel> : null}
     </Pressable>
   );
 }

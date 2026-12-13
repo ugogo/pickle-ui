@@ -5,6 +5,7 @@ import { IconCheck, IconMinus } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { field } from '../_internal/field-styles';
 
 type CheckboxLabelProps = Omit<React.ComponentProps<'label'>, 'htmlFor'> & {
   htmlFor: string;
@@ -28,20 +29,18 @@ function CheckboxControl({
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        'group/checkbox border-input bg-background ring-ring relative inline-flex',
-        'shrink-0 cursor-pointer items-center justify-center rounded-[.25rem] border',
-        'shadow-xs/5 transition-shadow outline-none',
+        field.control,
+        'group/checkbox border-input bg-background ring-ring relative',
+        'cursor-pointer justify-center rounded-[.25rem] border',
+        'shadow-xs/5 transition-shadow',
         'aria-invalid:border-destructive/36',
-        'focus-visible:ring-ring focus-visible:ring-offset-background',
         'aria-invalid:focus-visible:border-destructive/64',
-        'aria-invalid:focus-visible:ring-destructive/48 focus-visible:ring-2',
-        'focus-visible:ring-offset-1',
+        'aria-invalid:focus-visible:ring-destructive/48',
         'dark:not-data-checked:bg-input/32 dark:aria-invalid:ring-destructive/24',
         'dark:not-data-disabled:not-data-checked:not-aria-invalid:before:shadow-[0_-1px_--theme(--color-white/6%)]',
         'not-dark:bg-clip-padding',
         'before:pointer-events-none before:absolute before:inset-0 before:rounded-[3px]',
         'not-data-disabled:not-data-checked:not-aria-invalid:before:shadow-[0_1px_--theme(--color-black/4%)]',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-64',
         'data-[size=md]:size-4.5',
         'data-[size=sm]:size-3.5',
         '[[data-disabled],[data-checked],[aria-invalid]]:shadow-none',
@@ -96,11 +95,7 @@ function CheckboxControl({
 function CheckboxLabel({ className, htmlFor, ...props }: CheckboxLabelProps) {
   return (
     <label
-      className={cn(
-        'text-sm leading-none font-medium',
-        'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
-        className,
-      )}
+      className={cn(field.label, className)}
       data-slot="checkbox-label"
       htmlFor={htmlFor}
       {...props}

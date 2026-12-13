@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
-import { Animated, Pressable, Text, View } from 'react-native';
+import { Animated, Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { useAnimatedTo } from '../_internal/motion';
 import { Pop } from '../_internal/Pop';
 import { useControllableState } from '../_internal/useControllableState';
+import { FormLabel } from './FormLabel';
 
 // Same box sizes as `Checkbox` in @pickle-ui/react. `hitSlop` stretches the
 // box to a 44pt touch target, vertically only when a label already widens it.
@@ -74,7 +75,10 @@ export function Checkbox({
       }}
       aria-checked={indeterminate ? 'mixed' : checked}
       aria-disabled={disabled}
-      className={label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start'}
+      className={cn(
+        'disabled:opacity-64',
+        label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start',
+      )}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : boxHitSlop[size]}
       onPress={() => setChecked(!checked)}
@@ -90,17 +94,7 @@ export function Checkbox({
         invalid={invalid}
         size={size}
       />
-      {label ? (
-        <Text
-          className={cn(
-            'text-foreground font-sans text-sm leading-none font-medium',
-            disabled && 'opacity-50',
-            classNames?.label,
-          )}
-        >
-          {label}
-        </Text>
-      ) : null}
+      {label ? <FormLabel className={classNames?.label}>{label}</FormLabel> : null}
     </Pressable>
   );
 }
@@ -150,7 +144,6 @@ function CheckboxBox({
         boxClasses[size],
         invalid && 'border-destructive/36',
         (checked || indeterminate || invalid || disabled) && 'shadow-none',
-        disabled && 'opacity-64',
         className,
       )}
     >

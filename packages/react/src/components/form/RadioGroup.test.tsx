@@ -80,19 +80,16 @@ describe('RadioGroup', () => {
     expect(radio).toHaveAttribute('aria-checked', 'false');
   });
 
-  it('mutes the label when its item is disabled', () => {
+  it('fades the label when its item is disabled', () => {
     render(
       <RadioGroup>
         <RadioGroup.Item disabled label="Disabled" value="d" />
         <RadioGroup.Item label="Enabled" value="e" />
       </RadioGroup>,
     );
-    expect(screen.getByText('Disabled').closest('[data-slot="radio-label"]')).toHaveClass(
-      'text-muted-foreground',
-    );
-    expect(screen.getByText('Enabled').closest('[data-slot="radio-label"]')).not.toHaveClass(
-      'text-muted-foreground',
-    );
+    // jsdom loads no stylesheet, so check that the selector of `label-disabled` matches.
+    expect(screen.getByText('Disabled').matches('label:has(> input:disabled)')).toBe(true);
+    expect(screen.getByText('Enabled').matches('label:has(> input:disabled)')).toBe(false);
   });
 
   it('supports arrow-key roving focus between items', () => {
