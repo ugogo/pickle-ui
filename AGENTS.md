@@ -27,6 +27,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 - **Platform:** Expo only, built on React Native primitives, styled with token utilities through Uniwind's `className`. No `.web.tsx` bridges to `@pickle-ui/react`; each package exports its own components.
 - **Parity with the web:** reuse the web component's name, part names, `variant` / `size` / `tone` values, phone dimensions (heights, padding, radii) and text sizes (14px for fields and `md` buttons).
   - Check a port against the web example at 402px and the iOS simulator side by side.
+  - List its props that take names in `test/web-parity.ts`, in `packages/react-native`: the typecheck then fails when a name exists on one platform only.
 - **Touch targets:** a control smaller than 44pt reaches 44pt with `hitSlop`, as the web does with its `pointer-coarse` hit area.
 - **Tests:** Jest with `jest-expo` and React Native Testing Library.
 - **Stories:** each component ships a `*.stories.tsx` built with its own `src/components/helpers/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives), titled `components/<Name>` like the web story. Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.

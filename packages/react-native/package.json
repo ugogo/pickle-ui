@@ -41,7 +41,7 @@
     "dev": "storybook dev -p 6007",
     "clean": "node -e \"require('node:fs').rmSync('dist', { force: true, recursive: true })\"",
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p test",
     "storybook": "storybook dev -p 6007",
     "build-storybook": "storybook build",
     "test": "jest",
