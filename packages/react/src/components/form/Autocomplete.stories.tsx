@@ -183,7 +183,7 @@ function CreatableTags() {
         <Autocomplete.Input aria-label="Tags" placeholder="Add tags…" />
         <CreatableList known={known} />
       </Autocomplete>
-      <div className="flex flex-wrap gap-1">
+      <div className="flex min-h-6 flex-wrap gap-1">
         {tags.map((tag) => (
           <button
             aria-label={`Remove ${tag}`}

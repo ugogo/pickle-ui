@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -94,6 +94,33 @@ describe('Autocomplete', () => {
 
     expect(getInput()).toHaveValue('Banana');
     expect(handleValueChange).toHaveBeenLastCalledWith('Banana', expect.anything());
+  });
+
+  it('opens on focus, unless openOnInputClick is off', () => {
+    const handleOpenChange = vi.fn();
+    const renderFruit = (openOnInputClick?: boolean) => (
+      <Autocomplete
+        items={FRUITS}
+        onOpenChange={handleOpenChange}
+        openOnInputClick={openOnInputClick}
+      >
+        <Autocomplete.Input aria-label="Fruit" />
+        <Autocomplete.Content>
+          <Autocomplete.List>{renderItem}</Autocomplete.List>
+        </Autocomplete.Content>
+      </Autocomplete>
+    );
+    const { unmount } = render(renderFruit());
+
+    act(() => getInput().focus());
+    expect(options()).toEqual(FRUITS);
+    expect(handleOpenChange).toHaveBeenCalledExactlyOnceWith(true, expect.anything());
+
+    unmount();
+    render(renderFruit(false));
+
+    act(() => getInput().focus());
+    expect(options()).toEqual([]);
   });
 
   it('highlights the first suggestion, so Enter picks it', () => {

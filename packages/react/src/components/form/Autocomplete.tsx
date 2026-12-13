@@ -1,3 +1,5 @@
+'use client';
+
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
 import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
@@ -32,6 +34,11 @@ type AutocompleteProps<Item> = AutocompletePrimitive.Root.Props<Item> & {
    * @default true, or false with `mode="both"` and `mode="inline"`
    */
   autoHighlight?: 'always' | boolean;
+  /**
+   * Opens the suggestions when the input gets focus, by a click or from the keyboard.
+   * @default true
+   */
+  openOnInputClick?: boolean;
 };
 type AutocompleteSeparatorProps = React.ComponentProps<typeof AutocompletePrimitive.Separator>;
 type AutocompleteStatusProps = React.ComponentProps<typeof AutocompletePrimitive.Status>;
@@ -64,6 +71,8 @@ function AutocompleteContent({
             'flex-col overflow-hidden',
             // Text that matches nothing is fine here: without an Empty or a Status, show no popup.
             'not-has-[:not(:empty)]:hidden',
+            // Picking changes the text, so the items: a fade-out would show the list change.
+            'data-closed:hidden',
             className,
           )}
           data-slot="autocomplete-content"
@@ -111,6 +120,7 @@ function AutocompleteInput({
   className,
   clearLabel = 'Clear',
   disabled,
+  onFocus,
   showClear = false,
   size = 'md',
   ...props
@@ -123,6 +133,11 @@ function AutocompleteInput({
       <AutocompletePrimitive.Input
         data-slot="autocomplete-input"
         disabled={disabled}
+        onFocus={(event) => {
+          onFocus?.(event);
+          // Base UI only opens on a press. A press on an open popup does nothing.
+          event.currentTarget.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        }}
         render={<Input className={cn(showClear && 'pe-8')} nativeInput size={size} />}
         {...props}
       />
@@ -176,6 +191,7 @@ function AutocompleteRoot<Item>({
   // The inline modes write the highlighted suggestion over the text being typed.
   autoHighlight = mode === 'list' || mode === 'none',
   items,
+  openOnInputClick = true,
   ...props
 }: AutocompleteProps<Item>) {
   return (
@@ -185,6 +201,7 @@ function AutocompleteRoot<Item>({
       // Base UI's overloads take a flat list or a grouped one, not their union.
       items={items as readonly Item[]}
       mode={mode}
+      openOnInputClick={openOnInputClick}
     />
   );
 }
