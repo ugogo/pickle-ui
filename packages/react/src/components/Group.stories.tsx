@@ -42,6 +42,11 @@ const PATTERN_ROWS = [
     key: 'two-inputs',
     label: 'Two inputs',
   },
+  {
+    description: 'Input between a prefix and a button',
+    key: 'with-text',
+    label: 'With text',
+  },
 ];
 
 function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -85,6 +90,18 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
             </Popover.Header>
           </Popover.Content>
         </Popover>
+      </Group>
+    );
+  }
+
+  if (row.key === 'with-text') {
+    return (
+      <Group aria-label="Website" className="w-full max-w-xs">
+        <Group.Text>https://</Group.Text>
+        <Input aria-label="Domain" disabled={disabled} placeholder="example.com" />
+        <Button disabled={disabled} variant="outline">
+          Visit
+        </Button>
       </Group>
     );
   }
