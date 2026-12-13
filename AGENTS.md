@@ -79,9 +79,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Shared parts**: a part one component owns and another builds on stays in the owner's module as a named export, never in its entry (`Drawer` → `BottomSheet`, `Popover` → `ColorPicker`). Share components within a family built on one Base UI primitive; across primitives, share styles.
 - **Shared styles** (web): a look several components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
   - Each file exports one object named after the family, its keys named after parts (`field.label`, `popup.item`, `focus.ring`).
-  - A key is `cn(…)`, or `cva(…)` when a prop picks its classes. oxlint doesn't check bare strings and arrays. A component adds its own variants with `cva([field.control, …], { variants })`.
-  - `dialog` is a `tv` from `lib/tv` instead, with one slot per part: `const styles = dialog()`, then `styles.popup({ size })`. It pilots `tv` as a replacement for `cva`, along with `Card` and React Native's `Button` and `Badge`.
-  - A `tv` slot takes `className` (`styles.header({ className })`), except on a Base UI part, whose `className` can be a function: use `cn(styles.title(), className)` there.
+  - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props pick classes is a `tv` itself (`dialog`, React Native's `field`).
   - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant. One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
   - Keep a look with one user in its component, and repeat one or two classes rather than share them.
 - Stories and components import helpers from `./helpers/…` (`../helpers/…` from `src/components/form`).
@@ -92,7 +90,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 `src/index.ts` and `src/entries/*.ts` are the public API. Everything they export is a promise kept until the next major, so they stay small and uniform.
 
 - **One value per component**: the compound itself (`Popover`, `Card`, `InputGroup`). Parts are reached through it (`Popover.Trigger`) and never exported under parallel names (`PopoverTrigger`, `GroupRoot`). Component modules may export parts for reuse inside the library; the public files do not re-export them.
-- **Variants**: export `<name>Variants` only where consumers need the look on an element the component does not render, today `buttonVariants`, `badgeVariants` and `textVariants`. Other cva definitions stay private.
+- **Variants**: export `<name>Variants` only where consumers need the look on an element the component does not render, today `buttonVariants`, `badgeVariants` and `textVariants`. Other `tv` definitions stay private. A public one has no slots, so it returns a string.
 - **Types**: export `<Name>Props` for the root and `<Name><Part>Props` for each part (`PopoverTriggerProps`), nothing else. The root type is always `<Name>Props`, never `<Name>RootProps`; `<Name>RootProps` is reserved for an explicit `.Root` part (`ScrollArea.Root`).
 - **No primitive re-exports**: do not re-export Base UI primitives or a lower-level copy of a component (no `SliderPrimitive`, no `ColorPickerPrimitive`). Consumers who need the headless layer import Base UI directly.
 - **Entries are the source of truth**: a component's public names are written once, in its entry; `src/index.ts` re-exports each entry and nothing else. Keep exports sorted alphabetically.
@@ -112,11 +110,17 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - Parts built on Base UI get `render` for free. Plain parts that need it use `useRender` with `mergeProps` from `@base-ui/react`.
 - **Props**: each part takes the props of the element or Base UI part it renders (`React.ComponentProps<'div'>`, `React.ComponentProps<typeof PopoverPrimitive.Trigger>`) plus its own, and spreads the rest onto it. `ref` is a regular prop; never use `forwardRef`. State props follow Base UI's names: `open` / `defaultOpen` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `disabled`.
 - **Styling**:
-  - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last with `cn`.
+  - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
+  - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native: a slot per part, or `base` alone for a single part. Only one or two classes on an unnamed element stay inline.
+    - Call it once at the top of the module (`const styles = card()`), then `styles.header({ className })` in each part, with the variants that part reads: `styles.popup({ size })`.
+    - On a Base UI part, `className` can be a function, which `tv` rejects: use `cn(styles.title(), className)`.
+    - A class a prop or state turns on is a variant, not a condition in `cn`. An omitted boolean variant gets its `false` classes.
+    - Later variants win, in the order oxlint sorts their names. `className` wins over all of them.
+    - oxlint doesn't check the classes of a slot in `compoundVariants`.
   - Style states through Base UI's data attributes (`data-open`, `data-disabled`, `data-side`), not props.
-  - A class string stays under 80 characters. Split a longer one into an array (`cva` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.
-  - Visual variants use `cva` with `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
-  - Set the default in the destructured props (`size = 'md'`) so an explicit `null` skips both the classes and the attribute.
+  - A class string stays under 80 characters. Split a longer one into an array (`tv` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.
+  - Visual variants are `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
+  - Set the default in the destructured props (`size = 'md'`) so the classes and the attribute agree. `null` is not a variant value.
   - `data-size` only holds a name from the size scale (`xs`, `sm`, `md`, `lg`, `xl`; default `md`), never a number. A prop that also accepts a number (`Input`'s native `size`) writes the scale size it renders.
   - Font weight follows what the text does, on web and native:
     - **400** (the default, no class): text you read: body, descriptions, values, table cells, error messages, tooltips.

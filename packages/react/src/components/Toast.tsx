@@ -8,9 +8,9 @@ import {
   IconInfoCircle,
   IconX,
 } from '@tabler/icons-react';
-import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
+import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { buttonVariants } from './Button';
 import { Spinner } from './Spinner';
@@ -58,24 +58,77 @@ const swipeDirections: Record<ToastPosition, SwipeDirection[]> = {
   'top-right': ['up', 'right'],
 };
 
-const toastViewportVariants = cva(
-  'fixed z-50 flex w-[calc(100%-var(--spacing)*8)] max-w-90 outline-none',
-  {
-    defaultVariants: {
-      position: 'bottom-right',
-    },
-    variants: {
-      position: {
-        'bottom-center': 'bottom-4 left-1/2 -translate-x-1/2 [--toast-dir:-1]',
-        'bottom-left': 'bottom-4 left-4 [--toast-dir:-1]',
-        'bottom-right': 'right-4 bottom-4 [--toast-dir:-1]',
-        'top-center': 'top-4 left-1/2 -translate-x-1/2 [--toast-dir:1]',
-        'top-left': 'top-4 left-4 [--toast-dir:1]',
-        'top-right': 'top-4 right-4 [--toast-dir:1]',
-      },
+const toast = tv({
+  defaultVariants: { position: 'bottom-right' },
+  slots: {
+    action: buttonVariants({ size: 'xs', variant: 'outline' }),
+    actions: 'flex shrink-0 items-center gap-1',
+    base: [
+      // Stack geometry, driven by Base UI's --toast-* variables and the
+      // viewport's --toast-dir (-1 stacks upwards, 1 stacks downwards).
+      '[--toast-expanded-y:calc(var(--toast-dir)*(var(--toast-offset-y)+var(--toast-index)*var(--toast-gap))+var(--toast-swipe-movement-y))]',
+      '[--toast-gap:--spacing(3)] [--toast-peek:--spacing(3)]',
+      '[--toast-scale:calc(max(0,1-(var(--toast-index)*0.1)))]',
+      '[--toast-shrink:calc(1-var(--toast-scale))]',
+      '[--toast-stack-height:var(--toast-frontmost-height,var(--toast-height))]',
+      'absolute inset-x-0 z-[calc(1000-var(--toast-index))] h-(--toast-stack-height)',
+      'w-full select-none',
+      'in-[[data-position^=bottom]]:bottom-0 in-[[data-position^=bottom]]:origin-bottom',
+      'in-[[data-position^=top]]:top-0 in-[[data-position^=top]]:origin-top',
+      'data-expanded:h-(--toast-height)',
+      'translate-x-(--toast-swipe-movement-x)',
+      'translate-y-[calc(var(--toast-swipe-movement-y)+var(--toast-dir)*(var(--toast-index)*var(--toast-peek)+var(--toast-shrink)*var(--toast-stack-height)))]',
+      'scale-(--toast-scale)',
+      'data-expanded:translate-y-(--toast-expanded-y) data-expanded:scale-100',
+      'transition-[translate,scale,opacity,height] duration-500',
+      'ease-[cubic-bezier(0.22,1,0.36,1)]',
+      'data-ending-style:opacity-0',
+      'data-limited:opacity-0',
+      'data-starting-style:translate-y-[calc(var(--toast-dir)*-150%)]',
+      '[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:translate-y-[calc(var(--toast-dir)*-150%)]',
+      'data-ending-style:data-[swipe-direction=down]:translate-y-[calc(var(--toast-swipe-movement-y)+150%)]',
+      'data-ending-style:data-[swipe-direction=left]:translate-x-[calc(var(--toast-swipe-movement-x)-150%)]',
+      'data-ending-style:data-[swipe-direction=left]:translate-y-(--toast-expanded-y)',
+      'data-ending-style:data-[swipe-direction=right]:translate-x-[calc(var(--toast-swipe-movement-x)+150%)]',
+      'data-ending-style:data-[swipe-direction=right]:translate-y-(--toast-expanded-y)',
+      'data-ending-style:data-[swipe-direction=up]:translate-y-[calc(var(--toast-swipe-movement-y)-150%)]',
+      // Keeps the stack expanded while the pointer crosses the gap.
+      'after:absolute after:inset-x-0 after:h-[calc(var(--toast-gap)+1px)]',
+      "after:content-['']",
+      'in-[[data-position^=bottom]]:after:top-full',
+      'in-[[data-position^=top]]:after:bottom-full',
+      'bg-popover text-popover-foreground rounded-xl border bg-clip-padding text-sm',
+      'shadow-lg/5',
+    ],
+    body: 'flex min-w-0 flex-1 flex-col gap-0.5',
+    close: [
+      buttonVariants({ size: 'icon-xs', variant: 'ghost' }),
+      'text-muted-foreground hover:text-foreground -me-1',
+    ],
+    content: [
+      'flex items-start gap-2.5 overflow-hidden px-3.5 py-3 transition-opacity',
+      'duration-250',
+      'data-behind:pointer-events-none data-behind:opacity-0',
+      'data-expanded:pointer-events-auto data-expanded:opacity-100',
+    ],
+    description: 'text-sm leading-5',
+    icon: 'flex h-5 shrink-0 items-center [&_svg]:size-4',
+    title: 'text-sm leading-5 font-medium',
+    viewport: 'fixed z-50 flex w-[calc(100%-var(--spacing)*8)] max-w-90 outline-none',
+  },
+  variants: {
+    position: {
+      'bottom-center': { viewport: 'bottom-4 left-1/2 -translate-x-1/2 [--toast-dir:-1]' },
+      'bottom-left': { viewport: 'bottom-4 left-4 [--toast-dir:-1]' },
+      'bottom-right': { viewport: 'right-4 bottom-4 [--toast-dir:-1]' },
+      'top-center': { viewport: 'top-4 left-1/2 -translate-x-1/2 [--toast-dir:1]' },
+      'top-left': { viewport: 'top-4 left-4 [--toast-dir:1]' },
+      'top-right': { viewport: 'top-4 right-4 [--toast-dir:1]' },
     },
   },
-);
+});
+
+const styles = toast();
 
 const toastIcons: Record<string, React.ReactNode> = {
   error: <IconAlertCircle className="text-destructive" />,
@@ -88,7 +141,7 @@ const toastIcons: Record<string, React.ReactNode> = {
 function ToastAction({ className, ...props }: ToastActionProps) {
   return (
     <ToastPrimitive.Action
-      className={cn(buttonVariants({ size: 'xs', variant: 'outline' }), className)}
+      className={cn(styles.action(), className)}
       data-slot="toast-action"
       {...props}
     />
@@ -104,11 +157,7 @@ function ToastClose({
   return (
     <ToastPrimitive.Close
       aria-label={ariaLabel}
-      className={cn(
-        buttonVariants({ size: 'icon-xs', variant: 'ghost' }),
-        'text-muted-foreground hover:text-foreground -me-1',
-        className,
-      )}
+      className={cn(styles.close(), className)}
       data-slot="toast-close"
       {...props}
     >
@@ -120,7 +169,7 @@ function ToastClose({
 function ToastDescription({ className, ...props }: ToastDescriptionProps) {
   return (
     <ToastPrimitive.Description
-      className={cn('text-sm leading-5', className)}
+      className={cn(styles.description(), className)}
       data-slot="toast-description"
       render={<Text tone="muted" variant="body" />}
       {...props}
@@ -159,7 +208,7 @@ function ToastProvider({
       {children}
       <ToastPrimitive.Portal>
         <ToastPrimitive.Viewport
-          className={toastViewportVariants({ position })}
+          className={styles.viewport({ position })}
           data-position={position}
           data-slot="toast-viewport"
         >
@@ -184,69 +233,22 @@ function ToastRoot({
 
   return (
     <ToastPrimitive.Root
-      className={cn(
-        // Stack geometry, driven by Base UI's --toast-* variables and the
-        // viewport's --toast-dir (-1 stacks upwards, 1 stacks downwards).
-        '[--toast-expanded-y:calc(var(--toast-dir)*(var(--toast-offset-y)+var(--toast-index)*var(--toast-gap))+var(--toast-swipe-movement-y))]',
-        '[--toast-gap:--spacing(3)] [--toast-peek:--spacing(3)]',
-        '[--toast-scale:calc(max(0,1-(var(--toast-index)*0.1)))]',
-        '[--toast-shrink:calc(1-var(--toast-scale))]',
-        '[--toast-stack-height:var(--toast-frontmost-height,var(--toast-height))]',
-        'absolute inset-x-0 z-[calc(1000-var(--toast-index))] h-(--toast-stack-height)',
-        'w-full select-none',
-        'in-[[data-position^=bottom]]:bottom-0 in-[[data-position^=bottom]]:origin-bottom',
-        'in-[[data-position^=top]]:top-0 in-[[data-position^=top]]:origin-top',
-        'data-expanded:h-(--toast-height)',
-        'translate-x-(--toast-swipe-movement-x)',
-        'translate-y-[calc(var(--toast-swipe-movement-y)+var(--toast-dir)*(var(--toast-index)*var(--toast-peek)+var(--toast-shrink)*var(--toast-stack-height)))]',
-        'scale-(--toast-scale)',
-        'data-expanded:translate-y-(--toast-expanded-y) data-expanded:scale-100',
-        'transition-[translate,scale,opacity,height] duration-500',
-        'ease-[cubic-bezier(0.22,1,0.36,1)]',
-        'data-ending-style:opacity-0',
-        'data-limited:opacity-0',
-        'data-starting-style:translate-y-[calc(var(--toast-dir)*-150%)]',
-        '[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:translate-y-[calc(var(--toast-dir)*-150%)]',
-        'data-ending-style:data-[swipe-direction=down]:translate-y-[calc(var(--toast-swipe-movement-y)+150%)]',
-        'data-ending-style:data-[swipe-direction=left]:translate-x-[calc(var(--toast-swipe-movement-x)-150%)]',
-        'data-ending-style:data-[swipe-direction=left]:translate-y-(--toast-expanded-y)',
-        'data-ending-style:data-[swipe-direction=right]:translate-x-[calc(var(--toast-swipe-movement-x)+150%)]',
-        'data-ending-style:data-[swipe-direction=right]:translate-y-(--toast-expanded-y)',
-        'data-ending-style:data-[swipe-direction=up]:translate-y-[calc(var(--toast-swipe-movement-y)-150%)]',
-        // Keeps the stack expanded while the pointer crosses the gap.
-        'after:absolute after:inset-x-0 after:h-[calc(var(--toast-gap)+1px)]',
-        "after:content-['']",
-        'in-[[data-position^=bottom]]:after:top-full',
-        'in-[[data-position^=top]]:after:bottom-full',
-        'bg-popover text-popover-foreground rounded-xl border bg-clip-padding text-sm',
-        'shadow-lg/5',
-      )}
+      className={styles.base()}
       data-slot="toast"
       swipeDirection={swipeDirection}
       toast={toast}
     >
-      <ToastPrimitive.Content
-        className={cn(
-          'flex items-start gap-2.5 overflow-hidden px-3.5 py-3 transition-opacity',
-          'duration-250',
-          'data-behind:pointer-events-none data-behind:opacity-0',
-          'data-expanded:pointer-events-auto data-expanded:opacity-100',
-        )}
-      >
+      <ToastPrimitive.Content className={styles.content()}>
         {icon ? (
-          <div
-            aria-hidden
-            className="flex h-5 shrink-0 items-center [&_svg]:size-4"
-            data-slot="toast-icon"
-          >
+          <div aria-hidden className={styles.icon()} data-slot="toast-icon">
             {icon}
           </div>
         ) : null}
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <div className={styles.body()}>
           <ToastTitle />
           <ToastDescription />
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className={styles.actions()}>
           <ToastAction />
           <ToastClose aria-label={closeLabel} />
         </div>
@@ -258,7 +260,7 @@ function ToastRoot({
 function ToastTitle({ className, ...props }: ToastTitleProps) {
   return (
     <ToastPrimitive.Title
-      className={cn('text-sm leading-5 font-medium', className)}
+      className={cn(styles.title(), className)}
       data-slot="toast-title"
       render={<Text as="h2" variant="body" />}
       {...props}

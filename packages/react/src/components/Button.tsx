@@ -2,15 +2,15 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
+import { type VariantProps } from 'tailwind-variants/lite';
 
-import { cn } from '../lib/utils';
+import { tv } from '../lib/tv';
 import { Spinner } from './Spinner';
 import { focus } from './styles/focus';
 
-const buttonVariants = cva(
-  cn(
+const buttonVariants = tv({
+  base: [
     focus.ring,
     'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2',
     'whitespace-nowrap rounded-lg border font-medium text-sm',
@@ -23,114 +23,109 @@ const buttonVariants = cva(
     "[&_svg:not([class*='size-'])]:size-4",
     '[&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0',
     '[&_svg]:[shape-rendering:geometricPrecision]',
-  ),
-  {
-    defaultVariants: {
-      size: 'md',
-      variant: 'default',
+  ],
+  defaultVariants: { size: 'md', variant: 'default' },
+  variants: {
+    size: {
+      icon: 'size-8',
+      'icon-lg': 'size-9',
+      'icon-sm': 'size-7',
+      'icon-xl': "size-10 [&_svg:not([class*='size-'])]:size-4.5",
+      'icon-xs': [
+        'size-6 rounded-md',
+        'in-data-[slot=input-group]:rounded-sm',
+        "not-in-data-[slot=input-group]:[&_svg:not([class*='size-'])]:size-3.5",
+      ],
+      lg: 'h-9 px-3.5',
+      md: 'h-8 px-3',
+      sm: 'h-7 gap-1.5 px-2.5',
+      xl: "h-10 px-4 text-base [&_svg:not([class*='size-'])]:size-4.5",
+      xs: [
+        'h-6 gap-1 rounded-md px-2 text-xs',
+        'in-data-[slot=input-group]:rounded-sm',
+        "[&_svg:not([class*='size-'])]:size-3.5",
+      ],
     },
-    variants: {
-      size: {
-        icon: 'size-8',
-        'icon-lg': 'size-9',
-        'icon-sm': 'size-7',
-        'icon-xl': "size-10 [&_svg:not([class*='size-'])]:size-4.5",
-        'icon-xs': [
-          'size-6 rounded-md',
-          'in-data-[slot=input-group]:rounded-sm',
-          "not-in-data-[slot=input-group]:[&_svg:not([class*='size-'])]:size-3.5",
-        ],
-        lg: 'h-9 px-3.5',
-        md: 'h-8 px-3',
-        sm: 'h-7 gap-1.5 px-2.5',
-        xl: "h-10 px-4 text-base [&_svg:not([class*='size-'])]:size-4.5",
-        xs: [
-          'h-6 gap-1 rounded-md px-2 text-xs',
-          'in-data-[slot=input-group]:rounded-sm',
-          "[&_svg:not([class*='size-'])]:size-3.5",
-        ],
-      },
-      variant: {
-        default: [
-          'border-primary bg-primary text-primary-foreground shadow-primary/24 shadow-xs',
-          'not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
-          'hover:bg-primary/90',
-          'data-pressed:bg-primary/90',
-          '*:data-[slot=button-loading-indicator]:text-primary-foreground',
-          '[:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)]',
-          '[:disabled,:active,[data-pressed]]:shadow-none',
-        ],
-        destructive: [
-          'border-destructive bg-destructive text-destructive-foreground',
-          'shadow-destructive/24 shadow-xs',
-          'not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
-          'hover:bg-destructive/90',
-          'data-pressed:bg-destructive/90',
-          '*:data-[slot=button-loading-indicator]:text-destructive-foreground',
-          '[:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)]',
-          '[:disabled,:active,[data-pressed]]:shadow-none',
-        ],
-        ghost: [
-          'border-transparent text-foreground',
-          'hover:bg-accent',
-          'data-pressed:bg-accent',
-          '*:data-[slot=button-loading-indicator]:text-foreground',
-        ],
-        'ghost-destructive': [
-          'border-transparent text-destructive-subtle-foreground',
-          'hover:bg-accent',
-          'data-pressed:bg-accent',
-          '*:data-[slot=button-loading-indicator]:text-destructive-subtle-foreground',
-        ],
-        link: [
-          'border-transparent text-foreground underline-offset-4',
-          'active:scale-100',
-          'hover:underline',
-          'data-pressed:underline',
-          '*:data-[slot=button-loading-indicator]:text-foreground',
-        ],
-        outline: [
-          'border-input bg-popover text-foreground shadow-xs/5',
-          'not-dark:bg-clip-padding',
-          'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
-          'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
-          'hover:bg-accent/50',
-          'data-pressed:bg-accent/50',
-          '*:data-[slot=button-loading-indicator]:text-foreground',
-          'dark:bg-input/32 dark:data-pressed:bg-input/64 dark:hover:bg-input/64',
-          '[:disabled,:active,[data-pressed]]:shadow-none',
-          '[:disabled,:active,[data-pressed]]:inset-shadow-transparent',
-        ],
-        'outline-destructive': [
-          'border-input bg-popover text-destructive-subtle-foreground shadow-xs/5',
-          'not-dark:bg-clip-padding',
-          'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
-          'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
-          'hover:border-destructive/32 hover:bg-destructive/4',
-          'data-pressed:border-destructive/32 data-pressed:bg-destructive/4',
-          '*:data-[slot=button-loading-indicator]:text-foreground',
-          'dark:bg-input/32',
-          '[:disabled,:active,[data-pressed]]:shadow-none',
-          '[:disabled,:active,[data-pressed]]:inset-shadow-transparent',
-        ],
-        secondary: [
-          'border-transparent bg-secondary text-secondary-foreground',
-          'hover:bg-secondary/90',
-          'data-pressed:bg-secondary/90',
-          '*:data-[slot=button-loading-indicator]:text-secondary-foreground',
-          '[:active,[data-pressed]]:bg-secondary/80',
-        ],
-        'secondary-destructive': [
-          'border-transparent bg-destructive-subtle text-destructive-subtle-foreground',
-          'hover:bg-destructive-subtle/90',
-          'data-pressed:bg-destructive-subtle/90',
-          '*:data-[slot=button-loading-indicator]:text-destructive-subtle-foreground',
-          '[:active,[data-pressed]]:bg-destructive-subtle/80',
-        ],
-      },
+    variant: {
+      default: [
+        'border-primary bg-primary text-primary-foreground shadow-primary/24 shadow-xs',
+        'not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
+        'hover:bg-primary/90',
+        'data-pressed:bg-primary/90',
+        '*:data-[slot=button-loading-indicator]:text-primary-foreground',
+        '[:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)]',
+        '[:disabled,:active,[data-pressed]]:shadow-none',
+      ],
+      destructive: [
+        'border-destructive bg-destructive text-destructive-foreground',
+        'shadow-destructive/24 shadow-xs',
+        'not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
+        'hover:bg-destructive/90',
+        'data-pressed:bg-destructive/90',
+        '*:data-[slot=button-loading-indicator]:text-destructive-foreground',
+        '[:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)]',
+        '[:disabled,:active,[data-pressed]]:shadow-none',
+      ],
+      ghost: [
+        'border-transparent text-foreground',
+        'hover:bg-accent',
+        'data-pressed:bg-accent',
+        '*:data-[slot=button-loading-indicator]:text-foreground',
+      ],
+      'ghost-destructive': [
+        'border-transparent text-destructive-subtle-foreground',
+        'hover:bg-accent',
+        'data-pressed:bg-accent',
+        '*:data-[slot=button-loading-indicator]:text-destructive-subtle-foreground',
+      ],
+      link: [
+        'border-transparent text-foreground underline-offset-4',
+        'active:scale-100',
+        'hover:underline',
+        'data-pressed:underline',
+        '*:data-[slot=button-loading-indicator]:text-foreground',
+      ],
+      outline: [
+        'border-input bg-popover text-foreground shadow-xs/5',
+        'not-dark:bg-clip-padding',
+        'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
+        'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
+        'hover:bg-accent/50',
+        'data-pressed:bg-accent/50',
+        '*:data-[slot=button-loading-indicator]:text-foreground',
+        'dark:bg-input/32 dark:data-pressed:bg-input/64 dark:hover:bg-input/64',
+        '[:disabled,:active,[data-pressed]]:shadow-none',
+        '[:disabled,:active,[data-pressed]]:inset-shadow-transparent',
+      ],
+      'outline-destructive': [
+        'border-input bg-popover text-destructive-subtle-foreground shadow-xs/5',
+        'not-dark:bg-clip-padding',
+        'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
+        'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
+        'hover:border-destructive/32 hover:bg-destructive/4',
+        'data-pressed:border-destructive/32 data-pressed:bg-destructive/4',
+        '*:data-[slot=button-loading-indicator]:text-foreground',
+        'dark:bg-input/32',
+        '[:disabled,:active,[data-pressed]]:shadow-none',
+        '[:disabled,:active,[data-pressed]]:inset-shadow-transparent',
+      ],
+      secondary: [
+        'border-transparent bg-secondary text-secondary-foreground',
+        'hover:bg-secondary/90',
+        'data-pressed:bg-secondary/90',
+        '*:data-[slot=button-loading-indicator]:text-secondary-foreground',
+        '[:active,[data-pressed]]:bg-secondary/80',
+      ],
+      'secondary-destructive': [
+        'border-transparent bg-destructive-subtle text-destructive-subtle-foreground',
+        'hover:bg-destructive-subtle/90',
+        'data-pressed:bg-destructive-subtle/90',
+        '*:data-[slot=button-loading-indicator]:text-destructive-subtle-foreground',
+        '[:active,[data-pressed]]:bg-destructive-subtle/80',
+      ],
     },
   },
-);
+});
 
 export interface ButtonProps
   extends useRender.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
@@ -174,12 +169,15 @@ function Button({
       </>
     ),
     // Before `className`, so a consumer's padding replaces the trim.
-    className: cn(
-      buttonVariants({ size, variant }),
-      iconSides.start && size && iconStartPadding[size],
-      iconSides.end && size && iconEndPadding[size],
-      className,
-    ),
+    className: buttonVariants({
+      className: [
+        iconSides.start && iconStartPadding[size],
+        iconSides.end && iconEndPadding[size],
+        className,
+      ],
+      size,
+      variant,
+    }),
     'data-icon-end': iconSides.end ? '' : undefined,
     'data-icon-start': iconSides.start ? '' : undefined,
     'data-loading': loading ? '' : undefined,

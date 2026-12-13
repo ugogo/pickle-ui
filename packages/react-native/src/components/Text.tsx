@@ -1,10 +1,10 @@
-import { cva, type VariantProps } from 'class-variance-authority';
 import { createContext, use } from 'react';
 import { Text as NativeText, Platform, StyleSheet } from 'react-native';
+import { type VariantProps } from 'tailwind-variants/lite';
 
-import { cn } from '../lib/cn';
+import { tv } from '../lib/tv';
 
-const textVariants = cva('', {
+const textVariants = tv({
   compoundVariants: [
     {
       className: 'self-start overflow-hidden rounded px-2 py-1',
@@ -17,7 +17,6 @@ const textVariants = cva('', {
     // sets what its props ask for. Padding and radius don't apply inline.
     nested: {
       false: 'text-foreground font-sans',
-      true: '',
     },
     tone: {
       destructive: 'text-destructive',
@@ -65,7 +64,7 @@ export function Text({ className, style, tone, truncate, variant, weight, ...pro
       accessibilityRole={
         !nested && resolvedVariant && HEADINGS.has(resolvedVariant) ? 'header' : undefined
       }
-      className={cn(textVariants({ nested, tone, variant: resolvedVariant, weight }), className)}
+      className={textVariants({ className, nested, tone, variant: resolvedVariant, weight })}
       numberOfLines={truncate && !nested ? 1 : undefined}
       style={resolvedVariant === 'code' ? [styles.code, style] : style}
       {...props}

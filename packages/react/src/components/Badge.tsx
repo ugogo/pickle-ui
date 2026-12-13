@@ -1,11 +1,11 @@
-import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
+import { type VariantProps } from 'tailwind-variants/lite';
 
-import { cn } from '../lib/utils';
+import { tv } from '../lib/tv';
 import { focus } from './styles/focus';
 
-const badgeVariants = cva(
-  [
+const badgeVariants = tv({
+  base: [
     focus.ring,
     'relative inline-flex shrink-0 items-center justify-center gap-1',
     'whitespace-nowrap rounded-sm tabular-nums border border-transparent font-medium',
@@ -19,48 +19,43 @@ const badgeVariants = cva(
     '[button&,a&]:pointer-coarse:after:min-h-11',
     '[button&,a&]:pointer-coarse:after:min-w-11',
   ],
-  {
-    defaultVariants: {
-      size: 'md',
-      variant: 'default',
+  defaultVariants: { size: 'md', variant: 'default' },
+  variants: {
+    size: {
+      lg: 'h-7 min-w-7 px-2 text-sm',
+      md: 'h-6 min-w-6 px-1.5 text-xs',
+      sm: 'h-5 min-w-5 px-1.5 text-[.625rem] leading-3',
     },
-    variants: {
-      size: {
-        lg: 'h-7 min-w-7 px-2 text-sm',
-        md: 'h-6 min-w-6 px-1.5 text-xs',
-        sm: 'h-5 min-w-5 px-1.5 text-[.625rem] leading-3',
-      },
-      variant: {
-        default: 'bg-primary text-primary-foreground [button&,a&]:hover:bg-primary/90',
-        destructive:
-          'bg-destructive text-destructive-foreground [button&,a&]:hover:bg-destructive/90',
-        error: 'bg-destructive-subtle text-destructive-subtle-foreground',
-        expired: 'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
-        failed: 'bg-destructive-subtle text-destructive-subtle-foreground',
-        info: 'bg-info-subtle text-info-subtle-foreground',
-        inProgress: 'bg-info-subtle text-info-subtle-foreground',
-        inReview: 'bg-warning-subtle text-warning-subtle-foreground',
-        outline: [
-          'border-input bg-background text-foreground',
-          'dark:bg-input/32 dark:[button&,a&]:hover:bg-input/48',
-          '[button&,a&]:hover:bg-accent/50',
-        ],
-        pending: 'bg-warning-subtle text-warning-subtle-foreground',
-        secondary: 'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
-        submitted: 'bg-info-subtle text-info-subtle-foreground',
-        success: 'bg-success-subtle text-success-subtle-foreground',
-        warning: 'bg-warning-subtle text-warning-subtle-foreground',
-      },
+    variant: {
+      default: 'bg-primary text-primary-foreground [button&,a&]:hover:bg-primary/90',
+      destructive:
+        'bg-destructive text-destructive-foreground [button&,a&]:hover:bg-destructive/90',
+      error: 'bg-destructive-subtle text-destructive-subtle-foreground',
+      expired: 'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
+      failed: 'bg-destructive-subtle text-destructive-subtle-foreground',
+      info: 'bg-info-subtle text-info-subtle-foreground',
+      inProgress: 'bg-info-subtle text-info-subtle-foreground',
+      inReview: 'bg-warning-subtle text-warning-subtle-foreground',
+      outline: [
+        'border-input bg-background text-foreground',
+        'dark:bg-input/32 dark:[button&,a&]:hover:bg-input/48',
+        '[button&,a&]:hover:bg-accent/50',
+      ],
+      pending: 'bg-warning-subtle text-warning-subtle-foreground',
+      secondary: 'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
+      submitted: 'bg-info-subtle text-info-subtle-foreground',
+      success: 'bg-success-subtle text-success-subtle-foreground',
+      warning: 'bg-warning-subtle text-warning-subtle-foreground',
     },
   },
-);
+});
 
 interface BadgeProps extends React.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, size = 'md', variant = 'default', ...props }: BadgeProps) {
   return (
     <span
-      className={cn(badgeVariants({ size, variant }), className)}
+      className={badgeVariants({ className, size, variant })}
       data-size={size}
       data-slot="badge"
       data-variant={variant}

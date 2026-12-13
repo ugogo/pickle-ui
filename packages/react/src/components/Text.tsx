@@ -1,12 +1,10 @@
-import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
+import { type VariantProps } from 'tailwind-variants/lite';
 
-import { cn } from '../lib/utils';
+import { tv } from '../lib/tv';
 
-const textVariants = cva('', {
-  defaultVariants: {
-    variant: 'body',
-  },
+const textVariants = tv({
+  defaultVariants: { variant: 'body' },
   variants: {
     tone: {
       destructive: 'text-destructive',
@@ -14,7 +12,6 @@ const textVariants = cva('', {
       primary: 'text-primary',
     },
     truncate: {
-      false: '',
       true: 'truncate',
     },
     variant: {
@@ -63,11 +60,10 @@ function Text({
   weight,
   ...props
 }: TextProps) {
-  const resolvedVariant = variant ?? 'body';
-  const Component = as ?? variantElement[resolvedVariant];
+  const Component = as ?? variantElement[variant];
   return (
     <Component
-      className={cn(textVariants({ tone, truncate, variant, weight }), className)}
+      className={textVariants({ className, tone, truncate, variant, weight })}
       data-slot="text"
       data-tone={tone}
       data-truncate={truncate ? '' : undefined}

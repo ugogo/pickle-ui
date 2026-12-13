@@ -1,7 +1,38 @@
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
 import * as React from 'react';
 
+import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
+
+const scrollArea = tv({
+  slots: {
+    base: 'relative',
+    content: 'min-w-full',
+    corner: 'absolute right-0 bottom-0 bg-transparent',
+    scrollbar: [
+      'pointer-events-none absolute flex touch-none p-0.5 opacity-0 transition-opacity',
+      'duration-150 select-none',
+      'data-hovering:pointer-events-auto data-hovering:opacity-100',
+      'data-scrolling:pointer-events-auto data-scrolling:opacity-100',
+    ],
+    thumb: [
+      'bg-border relative rounded-full',
+      'data-[orientation=horizontal]:h-1.5',
+      'data-[orientation=horizontal]:w-(--scroll-area-thumb-width)',
+      'data-[orientation=vertical]:h-(--scroll-area-thumb-height)',
+      'data-[orientation=vertical]:w-1.5',
+    ],
+    viewport: 'size-full rounded-[inherit] outline-none',
+  },
+  variants: {
+    orientation: {
+      horizontal: { scrollbar: 'inset-x-0 bottom-0 h-2.5 items-center' },
+      vertical: { scrollbar: 'inset-y-0 right-0 w-2.5 justify-center' },
+    },
+  },
+});
+
+const styles = scrollArea();
 
 type ScrollAreaContentProps = React.ComponentProps<typeof ScrollAreaPrimitive.Content>;
 type ScrollAreaCornerProps = React.ComponentProps<typeof ScrollAreaPrimitive.Corner>;
@@ -19,7 +50,7 @@ type ScrollAreaViewportProps = React.ComponentProps<typeof ScrollAreaPrimitive.V
 function ScrollAreaContent({ className, ...props }: ScrollAreaContentProps) {
   return (
     <ScrollAreaPrimitive.Content
-      className={cn('min-w-full', className)}
+      className={cn(styles.content(), className)}
       data-slot="scroll-area-content"
       {...props}
     />
@@ -29,7 +60,7 @@ function ScrollAreaContent({ className, ...props }: ScrollAreaContentProps) {
 function ScrollAreaCorner({ className, ...props }: ScrollAreaCornerProps) {
   return (
     <ScrollAreaPrimitive.Corner
-      className={cn('absolute right-0 bottom-0 bg-transparent', className)}
+      className={cn(styles.corner(), className)}
       data-slot="scroll-area-corner"
       {...props}
     />
@@ -61,7 +92,7 @@ function ScrollAreaFacade({
 function ScrollAreaRoot({ className, ...props }: ScrollAreaRootProps) {
   return (
     <ScrollAreaPrimitive.Root
-      className={cn('relative', className)}
+      className={cn(styles.base(), className)}
       data-slot="scroll-area"
       {...props}
     />
@@ -76,15 +107,7 @@ function ScrollAreaScrollbar({
 }: ScrollAreaScrollbarProps) {
   return (
     <ScrollAreaPrimitive.Scrollbar
-      className={cn(
-        'pointer-events-none absolute flex touch-none p-0.5 opacity-0 transition-opacity',
-        'duration-150 select-none',
-        'data-hovering:pointer-events-auto data-hovering:opacity-100',
-        'data-scrolling:pointer-events-auto data-scrolling:opacity-100',
-        orientation === 'vertical' && 'inset-y-0 right-0 w-2.5 justify-center',
-        orientation === 'horizontal' && 'inset-x-0 bottom-0 h-2.5 items-center',
-        className,
-      )}
+      className={cn(styles.scrollbar({ orientation }), className)}
       data-slot="scroll-area-scrollbar"
       orientation={orientation}
       {...props}
@@ -97,14 +120,7 @@ function ScrollAreaScrollbar({
 function ScrollAreaThumb({ className, ...props }: ScrollAreaThumbProps) {
   return (
     <ScrollAreaPrimitive.Thumb
-      className={cn(
-        'bg-border relative rounded-full',
-        'data-[orientation=horizontal]:h-1.5',
-        'data-[orientation=horizontal]:w-(--scroll-area-thumb-width)',
-        'data-[orientation=vertical]:h-(--scroll-area-thumb-height)',
-        'data-[orientation=vertical]:w-1.5',
-        className,
-      )}
+      className={cn(styles.thumb(), className)}
       data-slot="scroll-area-thumb"
       {...props}
     />
@@ -114,7 +130,7 @@ function ScrollAreaThumb({ className, ...props }: ScrollAreaThumbProps) {
 function ScrollAreaViewport({ className, ...props }: ScrollAreaViewportProps) {
   return (
     <ScrollAreaPrimitive.Viewport
-      className={cn('size-full rounded-[inherit] outline-none', className)}
+      className={cn(styles.viewport(), className)}
       data-slot="scroll-area-viewport"
       {...props}
     />

@@ -1,6 +1,10 @@
 import { Text } from 'react-native';
 
-import { cn } from '../../lib/cn';
+import { tv } from '../../lib/tv';
+
+const formError = tv({
+  base: 'text-destructive font-sans text-sm',
+});
 
 export type FormErrorProps = React.ComponentProps<typeof Text>;
 
@@ -9,7 +13,7 @@ export function FormError({ className, ...props }: FormErrorProps) {
   return (
     <Text
       accessibilityLiveRegion="polite"
-      className={cn('text-destructive font-sans text-sm', className)}
+      className={formError({ className })}
       role="alert"
       {...props}
     />

@@ -1,4 +1,3 @@
-import { cn } from '../lib/utils';
 import { Flex, type FlexProps } from './Flex';
 import { type RenderSeparator, separate } from './helpers/separate';
 
@@ -11,9 +10,9 @@ type XStackProps = Omit<FlexProps, 'direction'> & {
   separator?: boolean | RenderSeparator;
 };
 
-function XStack({ children, className, ref, separator, ...props }: XStackProps) {
+function XStack({ children, separator, ...props }: XStackProps) {
   return (
-    <Flex className={cn('flex-row', className)} data-slot="x-stack" ref={ref} {...props}>
+    <Flex data-slot="x-stack" direction="row" {...props}>
       {separate(children, 'vertical', separator)}
     </Flex>
   );

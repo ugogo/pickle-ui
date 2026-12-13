@@ -395,7 +395,7 @@ it:
 
 ### 3. Reuse the variant functions
 
-`Button`, `Badge` and `Text` export their `class-variance-authority` function
+`Button`, `Badge` and `Text` export their `tailwind-variants` function
 (`buttonVariants`, `badgeVariants`, `textVariants`). Apply Pickle's styling to
 any element, or extend a variant without wrapping the component:
 

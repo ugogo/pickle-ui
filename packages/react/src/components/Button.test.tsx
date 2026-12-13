@@ -93,19 +93,6 @@ describe('Button', () => {
     expect(outlineButton).toHaveAttribute('data-size', 'lg');
   });
 
-  it('omits the data attributes when variant and size are null', () => {
-    render(
-      <Button size={null} variant={null}>
-        Unstyled
-      </Button>,
-    );
-
-    const button = screen.getByRole('button', { name: 'Unstyled' });
-    expect(button).not.toHaveAttribute('data-variant');
-    expect(button).not.toHaveAttribute('data-size');
-    expect(button).not.toHaveClass('h-8');
-  });
-
   it('shows a silent loading indicator when loading', () => {
     const { container } = render(<Button loading>Save</Button>);
 

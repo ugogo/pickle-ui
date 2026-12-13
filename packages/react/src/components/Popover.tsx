@@ -1,9 +1,22 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
+import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { popup } from './styles/popup';
 import { Text } from './Text';
+
+const popover = tv({
+  slots: {
+    content: [popup.surface, 'flex w-72 flex-col gap-4 p-4 text-sm outline-none'],
+    description: 'text-muted-foreground',
+    header: 'flex flex-col gap-1 text-sm',
+    positioner: 'z-50',
+    title: 'font-heading text-base',
+  },
+});
+
+const styles = popover();
 
 type PopoverAnchorProps = React.ComponentProps<'div'>;
 type PopoverContentProps = Pick<
@@ -32,16 +45,12 @@ function PopoverContent({
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
         align={align}
-        className="z-50"
+        className={styles.positioner()}
         side={side}
         sideOffset={sideOffset}
       >
         <PopoverPrimitive.Popup
-          className={cn(
-            popup.surface,
-            'flex w-72 flex-col gap-4 p-4 text-sm outline-none',
-            className,
-          )}
+          className={cn(styles.content(), className)}
           data-slot="popover-content"
           {...props}
         />
@@ -52,22 +61,12 @@ function PopoverContent({
 
 function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
   return (
-    <p
-      className={cn('text-muted-foreground', className)}
-      data-slot="popover-description"
-      {...props}
-    />
+    <p className={styles.description({ className })} data-slot="popover-description" {...props} />
   );
 }
 
 function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
-  return (
-    <div
-      className={cn('flex flex-col gap-1 text-sm', className)}
-      data-slot="popover-header"
-      {...props}
-    />
-  );
+  return <div className={styles.header({ className })} data-slot="popover-header" {...props} />;
 }
 
 function PopoverRoot({ ...props }: PopoverProps) {
@@ -78,7 +77,7 @@ function PopoverTitle({ children, className, ...props }: PopoverTitleProps) {
   return (
     <Text
       as="h2"
-      className={cn('font-heading text-base', className)}
+      className={styles.title({ className })}
       data-slot="popover-title"
       variant="h4"
       {...props}

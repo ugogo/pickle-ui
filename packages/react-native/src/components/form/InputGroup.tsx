@@ -13,6 +13,7 @@ import { Pressable, Text, type TextInputInstance, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { composeRefs } from '../../lib/compose-refs';
+import { tv } from '../../lib/tv';
 import { Button, type ButtonProps } from '../Button';
 import { field } from '../helpers/field';
 import { Input, type InputProps } from './Input';
@@ -21,18 +22,48 @@ type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-star
 
 // The web's addon paddings. Addons holding a button sit
 // closer to the edge, like the web's `has-[>button]` margins.
-const addonClasses = {
-  'block-end': 'w-full justify-start px-3 pb-3',
-  'block-start': 'w-full justify-start px-3 pt-3',
-  'inline-end': 'pe-3',
-  'inline-start': 'ps-3',
-} as const;
-const buttonAddonClasses = {
-  'block-end': '',
-  'block-start': '',
-  'inline-end': 'pe-1',
-  'inline-start': 'ps-1',
-} as const;
+const inputGroup = tv({
+  compoundVariants: [
+    {
+      className: { base: 'border-destructive/64 outline-destructive/16' },
+      focused: true,
+      invalid: true,
+    },
+  ],
+  slots: {
+    addon: 'flex-row items-center justify-center gap-2',
+    addonText: 'text-foreground font-sans text-[14px]',
+    base: '',
+    buttonAddon: '',
+    input: '',
+    row: 'flex-row items-center',
+    text: 'text-muted-foreground font-sans text-[14px]',
+  },
+  variants: {
+    align: {
+      'block-end': { addon: 'w-full justify-start px-3 pb-3' },
+      'block-start': { addon: 'w-full justify-start px-3 pt-3' },
+      'inline-end': { addon: 'pe-3', buttonAddon: 'pe-1' },
+      'inline-start': { addon: 'ps-3', buttonAddon: 'ps-1' },
+    },
+    focused: {
+      true: { base: 'border-ring outline-ring/24 outline-3' },
+    },
+    hasBlock: {
+      false: { base: 'h-8 flex-row items-center' },
+      true: { base: 'flex-col' },
+    },
+    hasInlineEnd: {
+      true: { input: 'pe-2' },
+    },
+    hasInlineStart: {
+      true: { input: 'ps-2' },
+    },
+    invalid: { true: {} },
+  },
+});
+
+const styles = inputGroup();
 
 type InputGroupContextValue = {
   hasInlineEnd: boolean;
@@ -75,13 +106,13 @@ function InputGroupAddon({
   return (
     <Pressable
       accessible={false}
-      className={cn('flex-row items-center justify-center gap-2', addonClasses[align], className)}
+      className={styles.addon({ align, className })}
       onPress={() => [...group.inputs.values()].find(Boolean)?.focus()}
       {...props}
     >
       {Children.map(children, (child) =>
         typeof child === 'string' || typeof child === 'number' ? (
-          <Text className="text-foreground font-sans text-[14px]">{child}</Text>
+          <Text className={styles.addonText()}>{child}</Text>
         ) : (
           child
         ),
@@ -98,7 +129,7 @@ function InputGroupButton({
   ...props
 }: InputGroupButtonProps) {
   return (
-    <InputGroupAddon align={align} className={buttonAddonClasses[align]}>
+    <InputGroupAddon align={align} className={styles.buttonAddon({ align })}>
       <Button className={className} size={size} variant={variant} {...props} />
     </InputGroupAddon>
   );
@@ -120,7 +151,11 @@ function InputGroupInput({ className, disabled, invalid, ref, ...props }: InputG
 
   return (
     <Input
-      className={cn(group.hasInlineStart && 'ps-2', group.hasInlineEnd && 'pe-2', className)}
+      className={styles.input({
+        className,
+        hasInlineEnd: group.hasInlineEnd,
+        hasInlineStart: group.hasInlineStart,
+      })}
       disabled={disabled}
       invalid={invalid}
       ref={composeRefs(ref, (input) => {
@@ -161,10 +196,8 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
     <InputGroupContext value={context}>
       <View
         className={cn(
-          field.frame({ disabled, invalid }),
-          focused && 'border-ring outline-ring/24 outline-3',
-          focused && invalid && 'border-destructive/64 outline-destructive/16',
-          hasBlock ? 'flex-col' : 'h-8 flex-row items-center',
+          field({ disabled, invalid }).frame(),
+          styles.base({ focused, hasBlock, invalid }),
           className,
         )}
         onBlur={(event) => {
@@ -181,7 +214,7 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
         {hasBlock ? (
           <>
             {parts['block-start']}
-            <View className="flex-row items-center">{row}</View>
+            <View className={styles.row()}>{row}</View>
             {parts['block-end']}
           </>
         ) : (
@@ -193,13 +226,7 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
 }
 
 function InputGroupText({ className, ...props }: InputGroupTextProps) {
-  return (
-    <Text
-      className={cn('text-muted-foreground font-sans text-[14px]', className)}
-      numberOfLines={1}
-      {...props}
-    />
-  );
+  return <Text className={styles.text({ className })} numberOfLines={1} {...props} />;
 }
 
 /** Splits the group's direct children by `align`, since React Native has no CSS `order`. */

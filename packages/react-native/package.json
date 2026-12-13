@@ -60,7 +60,6 @@
   "license": "MIT",
   "dependencies": {
     "@pickle-ui/tokens": "workspace:*",
-    "class-variance-authority": "^0.7.1",
     "tailwind-merge": "^3.6.0",
     "tailwind-variants": "^4.1.0"
   },

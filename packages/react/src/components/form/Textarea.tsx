@@ -1,26 +1,23 @@
-import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
-import { cn } from '../../lib/utils';
+import { tv } from '../../lib/tv';
 import { field } from '../styles/field';
 
-const textareaVariants = cva(
-  [
+const textarea = tv({
+  base: [
     field.frame,
     'field-sizing-content block w-full resize-none py-2',
     'contain-[inline-size]',
     'placeholder:text-muted-foreground/72',
   ],
-  {
-    variants: {
-      size: {
-        lg: 'min-h-18.5 px-3',
-        md: 'min-h-18 px-3',
-        sm: 'min-h-16.5 px-2.5',
-      },
+  variants: {
+    size: {
+      lg: 'min-h-18.5 px-3',
+      md: 'min-h-18 px-3',
+      sm: 'min-h-16.5 px-2.5',
     },
   },
-);
+});
 
 type TextareaProps = React.ComponentProps<'textarea'> & {
   size?: 'lg' | 'md' | 'sm';
@@ -34,7 +31,7 @@ type TextareaProps = React.ComponentProps<'textarea'> & {
 function Textarea({ className, size = 'md', ...props }: TextareaProps) {
   return (
     <textarea
-      className={cn(textareaVariants({ size }), className)}
+      className={textarea({ className, size })}
       data-size={size}
       data-slot="textarea"
       {...props}

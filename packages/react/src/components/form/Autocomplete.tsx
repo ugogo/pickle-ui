@@ -4,9 +4,49 @@ import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomple
 import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
+import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { popup } from '../styles/popup';
 import { Input } from './Input';
+
+const autocomplete = tv({
+  slots: {
+    clear: [
+      'text-muted-foreground hover:text-foreground absolute inset-y-0 inset-e-1 my-auto',
+      'inline-flex size-6 cursor-default items-center justify-center rounded-md',
+      'focus-visible:ring-ring/50 outline-none focus-visible:ring-2',
+      'disabled:pointer-events-none',
+      "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+    ],
+    content: [
+      popup.surface,
+      'relative flex max-h-(--available-height) w-(--anchor-width) min-w-36',
+      'flex-col overflow-hidden',
+      // Text that matches nothing is fine here: without an Empty or a Status, show no popup.
+      'not-has-[:not(:empty)]:hidden',
+      // Picking changes the text, so the items: a fade-out would show the list change.
+      'data-closed:hidden',
+    ],
+    empty: 'text-muted-foreground text-center text-sm not-empty:py-6 empty:hidden',
+    group: 'scroll-my-1',
+    input: '',
+    inputGroup: 'relative w-full',
+    list: [
+      'max-h-[min(var(--available-height),23rem)] scroll-py-1 overflow-y-auto',
+      'overscroll-contain p-1',
+      'data-empty:hidden',
+    ],
+    positioner: 'z-50',
+    status: 'text-muted-foreground px-3 py-2 text-sm empty:hidden',
+  },
+  variants: {
+    showClear: {
+      true: { input: 'pe-8' },
+    },
+  },
+});
+
+const styles = autocomplete();
 
 type AutocompleteCollectionProps = React.ComponentProps<typeof AutocompletePrimitive.Collection>;
 type AutocompleteContentProps = Pick<
@@ -60,21 +100,12 @@ function AutocompleteContent({
       <AutocompletePrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
-        className="z-50"
+        className={styles.positioner()}
         side={side}
         sideOffset={sideOffset}
       >
         <AutocompletePrimitive.Popup
-          className={cn(
-            popup.surface,
-            'relative flex max-h-(--available-height) w-(--anchor-width) min-w-36',
-            'flex-col overflow-hidden',
-            // Text that matches nothing is fine here: without an Empty or a Status, show no popup.
-            'not-has-[:not(:empty)]:hidden',
-            // Picking changes the text, so the items: a fade-out would show the list change.
-            'data-closed:hidden',
-            className,
-          )}
+          className={cn(styles.content(), className)}
           data-slot="autocomplete-content"
           {...props}
         />
@@ -86,10 +117,7 @@ function AutocompleteContent({
 function AutocompleteEmpty({ className, ...props }: AutocompleteEmptyProps) {
   return (
     <AutocompletePrimitive.Empty
-      className={cn(
-        'text-muted-foreground text-center text-sm not-empty:py-6 empty:hidden',
-        className,
-      )}
+      className={cn(styles.empty(), className)}
       data-slot="autocomplete-empty"
       {...props}
     />
@@ -99,7 +127,7 @@ function AutocompleteEmpty({ className, ...props }: AutocompleteEmptyProps) {
 function AutocompleteGroup({ className, ...props }: AutocompleteGroupProps) {
   return (
     <AutocompletePrimitive.Group
-      className={cn('scroll-my-1', className)}
+      className={cn(styles.group(), className)}
       data-slot="autocomplete-group"
       {...props}
     />
@@ -127,7 +155,7 @@ function AutocompleteInput({
 }: AutocompleteInputProps) {
   return (
     <AutocompletePrimitive.InputGroup
-      className={cn('relative w-full', className)}
+      className={cn(styles.inputGroup(), className)}
       data-slot="autocomplete-input-group"
     >
       <AutocompletePrimitive.Input
@@ -138,19 +166,13 @@ function AutocompleteInput({
           // Base UI only opens on a press. A press on an open popup does nothing.
           event.currentTarget.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
         }}
-        render={<Input className={cn(showClear && 'pe-8')} nativeInput size={size} />}
+        render={<Input className={styles.input({ showClear })} nativeInput size={size} />}
         {...props}
       />
       {showClear ? (
         <AutocompletePrimitive.Clear
           aria-label={clearLabel}
-          className={cn(
-            'text-muted-foreground hover:text-foreground absolute inset-y-0 inset-e-1 my-auto',
-            'inline-flex size-6 cursor-default items-center justify-center rounded-md',
-            'focus-visible:ring-ring/50 outline-none focus-visible:ring-2',
-            'disabled:pointer-events-none',
-            "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-          )}
+          className={styles.clear()}
           data-slot="autocomplete-clear"
           disabled={disabled}
         >
@@ -174,12 +196,7 @@ function AutocompleteItem({ className, ...props }: AutocompleteItemProps) {
 function AutocompleteList({ className, ...props }: AutocompleteListProps) {
   return (
     <AutocompletePrimitive.List
-      className={cn(
-        'max-h-[min(var(--available-height),23rem)] scroll-py-1 overflow-y-auto',
-        'overscroll-contain p-1',
-        'data-empty:hidden',
-        className,
-      )}
+      className={cn(styles.list(), className)}
       data-slot="autocomplete-list"
       {...props}
     />
@@ -219,7 +236,7 @@ function AutocompleteSeparator({ className, ...props }: AutocompleteSeparatorPro
 function AutocompleteStatus({ className, ...props }: AutocompleteStatusProps) {
   return (
     <AutocompletePrimitive.Status
-      className={cn('text-muted-foreground px-3 py-2 text-sm empty:hidden', className)}
+      className={cn(styles.status(), className)}
       data-slot="autocomplete-status"
       {...props}
     />

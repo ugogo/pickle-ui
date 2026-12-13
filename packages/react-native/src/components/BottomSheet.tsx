@@ -3,10 +3,47 @@ import { createContext, use, useMemo } from 'react';
 import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { useColorToken } from '../hooks/useColorToken';
-import { cn } from '../lib/cn';
+import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { useControllableState } from './helpers/useControllableState';
 import { Text, type TextProps } from './Text';
+
+const bottomSheet = tv({
+  slots: {
+    closeButton: 'absolute inset-e-3 top-1',
+    closeIcon: 'size-4 items-center justify-center opacity-80',
+    closeIconFall: 'bg-foreground absolute h-[1.5px] w-4 -rotate-45 rounded-full',
+    closeIconRise: 'bg-foreground absolute h-[1.5px] w-4 rotate-45 rounded-full',
+    content: '',
+    footer: 'border-border bg-muted/72 flex-col-reverse gap-2 border-t px-6 py-4',
+    grabber: 'web:cursor-grab h-5 shrink-0 items-center pt-1.5',
+    grabberBar: 'bg-foreground/25 h-[5px] w-9 rounded-full',
+    // A shorter top than the web's: the sheet's grabber sits above it.
+    header: 'gap-1.5 px-6 pt-1 pb-6',
+    // Pulled 4pt into the header's padding and padded back, so a field's 3pt
+    // focus ring at the top isn't clipped by the scroll view.
+    panel: '-mt-1 shrink',
+    panelContent: 'px-6 pt-1 pb-6',
+    title: 'font-heading leading-snug',
+  },
+  variants: {
+    hasCloseButton: {
+      true: { header: 'pe-12' },
+    },
+    hasSnapPoints: {
+      false: { panel: 'grow-0' },
+      true: { panel: 'grow' },
+    },
+    // What sets the content's height: itself, the sheet, or the snap point in points (`points`).
+    height: {
+      content: { content: 'shrink' },
+      points: {},
+      sheet: { content: 'h-0 grow' },
+    },
+  },
+});
+
+const styles = bottomSheet();
 
 type BottomSheetContextValue = {
   open: boolean;
@@ -99,10 +136,11 @@ function BottomSheetContent({
     Platform.OS === 'android' && snapPoints
       ? Math.max(...snapPoints.map((point) => toHeight(point, windowHeight)))
       : undefined;
+  const height = !snapPoints ? 'content' : androidHeight === undefined ? 'sheet' : 'points';
   const content = (
     <View
       aria-modal
-      className={cn(snapPoints ? androidHeight === undefined && 'h-0 grow' : 'shrink', className)}
+      className={styles.content({ className, height })}
       style={[androidHeight === undefined ? null : { height: androidHeight }, style]}
       {...props}
     >
@@ -112,7 +150,7 @@ function BottomSheetContent({
       {showCloseButton ? (
         <Button
           accessibilityLabel={closeLabel}
-          className="absolute inset-e-3 top-1"
+          className={styles.closeButton()}
           onPress={() => setOpen(false)}
           size="icon-sm"
           variant="ghost"
@@ -139,12 +177,8 @@ function BottomSheetContent({
     >
       {Platform.OS === 'web' ? (
         <>
-          <View
-            aria-hidden
-            className="web:cursor-grab h-5 shrink-0 items-center pt-1.5"
-            ref={keepWebSheetDraggable}
-          >
-            <View className="bg-foreground/25 h-[5px] w-9 rounded-full" />
+          <View aria-hidden className={styles.grabber()} ref={keepWebSheetDraggable}>
+            <View className={styles.grabberBar()} />
           </View>
           {content}
         </>
@@ -180,27 +214,13 @@ function BottomSheetDescription({ className, ...props }: BottomSheetDescriptionP
 
 /** The sheet keeps its content above the home indicator, so no bottom inset. */
 function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
-  return (
-    <View
-      className={cn(
-        'border-border bg-muted/72 flex-col-reverse gap-2 border-t px-6 py-4',
-        className,
-      )}
-      {...props}
-    />
-  );
+  return <View className={styles.footer({ className })} {...props} />;
 }
 
 function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
   const hasCloseButton = use(BottomSheetCloseButtonContext);
 
-  return (
-    <View
-      // A shorter top than the web's: the sheet's grabber sits above it.
-      className={cn('gap-1.5 px-6 pt-1 pb-6', hasCloseButton && 'pe-12', className)}
-      {...props}
-    />
-  );
+  return <View className={styles.header({ className, hasCloseButton })} {...props} />;
 }
 
 /**
@@ -216,10 +236,8 @@ function BottomSheetPanel({
 
   return (
     <ScrollView
-      // Pulled 4pt into the header's padding and padded back, so a field's 3pt
-      // focus ring at the top isn't clipped by the scroll view.
-      className={cn('-mt-1 shrink', snapPoints ? 'grow' : 'grow-0', className)}
-      contentContainerClassName={cn('px-6 pt-1 pb-6', contentContainerClassName)}
+      className={styles.panel({ className, hasSnapPoints: Boolean(snapPoints) })}
+      contentContainerClassName={styles.panelContent({ className: contentContainerClassName })}
       keyboardShouldPersistTaps="handled"
       {...props}
     />
@@ -248,7 +266,7 @@ function BottomSheetRoot({
 }
 
 function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
-  return <Text className={cn('font-heading leading-snug', className)} variant="h4" {...props} />;
+  return <Text className={styles.title({ className })} variant="h4" {...props} />;
 }
 
 function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {
@@ -268,9 +286,9 @@ function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {
 /** The web's `IconX`, drawn with two bars: the package ships no icon set. */
 function CloseIcon() {
   return (
-    <View className="size-4 items-center justify-center opacity-80">
-      <View className="bg-foreground absolute h-[1.5px] w-4 rotate-45 rounded-full" />
-      <View className="bg-foreground absolute h-[1.5px] w-4 -rotate-45 rounded-full" />
+    <View className={styles.closeIcon()}>
+      <View className={styles.closeIconRise()} />
+      <View className={styles.closeIconFall()} />
     </View>
   );
 }

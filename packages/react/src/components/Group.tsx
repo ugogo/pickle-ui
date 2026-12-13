@@ -2,33 +2,55 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
+import { type VariantProps } from 'tailwind-variants/lite';
 
+import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { Separator, type SeparatorProps } from './Separator';
 
-const groupVariants = cva(
-  [
-    'flex w-fit',
-    '*:focus-visible:z-1 *:has-focus-visible:z-1',
-    'has-[>[data-slot=group]]:gap-2',
-    'dark:*:[[data-slot=separator]:has(~button:hover):not(:has(~[data-slot=separator]~[data-slot]:hover)),[data-slot=separator]:has(~[data-slot][data-pressed]):not(:has(~[data-slot=separator]~[data-slot][data-pressed]))]:before:bg-input/64',
-    'dark:*:[button:hover~[data-slot=separator]:not([data-slot]:hover~[data-slot=separator]~[data-slot=separator]),[data-slot][data-pressed]~[data-slot=separator]:not([data-slot][data-pressed]~[data-slot=separator]~[data-slot=separator])]:before:bg-input/64',
-  ],
-  {
-    defaultVariants: {
-      orientation: 'horizontal',
-    },
-    variants: {
-      orientation: {
-        horizontal: [
+const group = tv({
+  defaultVariants: { orientation: 'horizontal' },
+  slots: {
+    base: [
+      'flex w-fit',
+      '*:focus-visible:z-1 *:has-focus-visible:z-1',
+      'has-[>[data-slot=group]]:gap-2',
+      'dark:*:[[data-slot=separator]:has(~button:hover):not(:has(~[data-slot=separator]~[data-slot]:hover)),[data-slot=separator]:has(~[data-slot][data-pressed]):not(:has(~[data-slot=separator]~[data-slot][data-pressed]))]:before:bg-input/64',
+      'dark:*:[button:hover~[data-slot=separator]:not([data-slot]:hover~[data-slot=separator]~[data-slot=separator]),[data-slot][data-pressed]~[data-slot=separator]:not([data-slot][data-pressed]~[data-slot=separator]~[data-slot=separator])]:before:bg-input/64',
+    ],
+    separator: [
+      'bg-input pointer-events-none relative z-2',
+      'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:bg-ring',
+      'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:translate-x-px',
+      'dark:before:bg-input/32',
+      '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:bg-ring',
+      'before:absolute before:inset-0',
+      '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:-translate-x-px',
+    ],
+    text: [
+      'border-input bg-muted text-muted-foreground inline-flex h-8',
+      'items-center gap-2 rounded-lg border px-3 text-sm whitespace-nowrap shadow-xs/5',
+      'outline-none transition-shadow',
+      'not-dark:bg-clip-padding',
+      'inset-shadow-[0_-1px_--theme(--color-black/6%)]',
+      'dark:bg-input/64 dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
+      '[&_svg:not([class*="size-"])]:size-4',
+      '[&_svg]:-mx-0.5 [&_svg]:shrink-0',
+    ],
+  },
+  variants: {
+    orientation: {
+      horizontal: {
+        base: [
           '*:pointer-coarse:after:min-w-auto *:data-slot:has-[~[data-slot]]:rounded-e-none',
           '*:data-slot:has-[~[data-slot]]:border-e-0',
           '*:[[data-slot]~[data-slot]]:rounded-s-none',
           '*:[[data-slot]~[data-slot]]:border-s-0',
         ],
-        vertical: [
+      },
+      vertical: {
+        base: [
           'flex-col',
           '*:pointer-coarse:after:min-h-auto *:data-slot:has-[~[data-slot]]:rounded-b-none',
           '*:data-slot:has-[~[data-slot]]:border-b-0',
@@ -38,9 +60,11 @@ const groupVariants = cva(
       },
     },
   },
-);
+});
 
-type GroupProps = React.ComponentProps<'div'> & VariantProps<typeof groupVariants>;
+const styles = group();
+
+type GroupProps = React.ComponentProps<'div'> & VariantProps<typeof group>;
 
 type GroupSeparatorProps = SeparatorProps;
 
@@ -49,7 +73,7 @@ type GroupTextProps = useRender.ComponentProps<'div'>;
 function GroupRoot({ className, orientation = 'horizontal', ...props }: GroupProps) {
   return (
     <div
-      className={cn(groupVariants({ orientation }), className)}
+      className={styles.base({ className, orientation })}
       data-orientation={orientation}
       data-slot="group"
       role="group"
@@ -60,36 +84,13 @@ function GroupRoot({ className, orientation = 'horizontal', ...props }: GroupPro
 
 function GroupSeparator({ className, orientation = 'vertical', ...props }: GroupSeparatorProps) {
   return (
-    <Separator
-      className={cn(
-        'bg-input pointer-events-none relative z-2',
-        'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:bg-ring',
-        'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:translate-x-px',
-        'dark:before:bg-input/32',
-        '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:bg-ring',
-        'before:absolute before:inset-0',
-        '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:-translate-x-px',
-        className,
-      )}
-      orientation={orientation}
-      {...props}
-    />
+    <Separator className={cn(styles.separator(), className)} orientation={orientation} {...props} />
   );
 }
 
 function GroupText({ className, render, ...props }: GroupTextProps) {
   const defaultProps = {
-    className: cn(
-      'border-input bg-muted text-muted-foreground inline-flex h-8',
-      'items-center gap-2 rounded-lg border px-3 text-sm whitespace-nowrap shadow-xs/5',
-      'outline-none transition-shadow',
-      'not-dark:bg-clip-padding',
-      'inset-shadow-[0_-1px_--theme(--color-black/6%)]',
-      'dark:bg-input/64 dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
-      '[&_svg:not([class*="size-"])]:size-4',
-      '[&_svg]:-mx-0.5 [&_svg]:shrink-0',
-      className,
-    ),
+    className: styles.text({ className }),
     'data-slot': 'group-text',
   };
 
@@ -105,5 +106,5 @@ const Group = Object.assign(GroupRoot, {
   Text: GroupText,
 });
 
-export { Group, GroupRoot, GroupSeparator, GroupText, groupVariants };
+export { Group, GroupRoot, GroupSeparator, GroupText };
 export type { GroupProps, GroupSeparatorProps, GroupTextProps };

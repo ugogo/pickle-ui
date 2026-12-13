@@ -1,6 +1,30 @@
 import * as React from 'react';
 
-import { cn } from '../lib/utils';
+import { tv } from '../lib/tv';
+
+const table = tv({
+  slots: {
+    base: 'w-full caption-bottom border-separate border-spacing-0 text-sm',
+    body: '[&_tr:last-child]:border-0',
+    caption: 'text-muted-foreground mt-4 text-sm',
+    cell: 'p-4 align-middle text-sm',
+    container: 'relative w-full overflow-auto',
+    footer: 'bg-muted/50 [&>tr]:last:border-b-0 [&>tr:first-child>*]:border-t',
+    head: [
+      'text-muted-foreground h-10 px-4 text-left align-middle text-xs font-medium',
+      'tracking-wide uppercase',
+    ],
+    header: '[&_tr]:border-b',
+    row: [
+      // Separated borders don't draw on rows, so cells draw the row's bottom border.
+      'border-border border-b transition-none',
+      'hover:bg-muted/30',
+      '[:where(&>*)]:[border-bottom:inherit]',
+    ],
+  },
+});
+
+const styles = table();
 
 type TableBodyProps = React.ComponentProps<'tbody'>;
 type TableCaptionProps = React.ComponentProps<'caption'>;
@@ -15,57 +39,27 @@ type TableProps = React.ComponentProps<'table'> & {
 type TableRowProps = React.ComponentProps<'tr'>;
 
 function TableBody({ className, ...props }: TableBodyProps) {
-  return (
-    <tbody
-      className={cn('[&_tr:last-child]:border-0', className)}
-      data-slot="table-body"
-      {...props}
-    />
-  );
+  return <tbody className={styles.body({ className })} data-slot="table-body" {...props} />;
 }
 
 function TableCaption({ className, ...props }: TableCaptionProps) {
-  return (
-    <caption
-      className={cn('text-muted-foreground mt-4 text-sm', className)}
-      data-slot="table-caption"
-      {...props}
-    />
-  );
+  return <caption className={styles.caption({ className })} data-slot="table-caption" {...props} />;
 }
 
 function TableCell({ className, ...props }: TableCellProps) {
-  return (
-    <td className={cn('p-4 align-middle text-sm', className)} data-slot="table-cell" {...props} />
-  );
+  return <td className={styles.cell({ className })} data-slot="table-cell" {...props} />;
 }
 
 function TableFooter({ className, ...props }: TableFooterProps) {
-  return (
-    <tfoot
-      className={cn('bg-muted/50 [&>tr]:last:border-b-0 [&>tr:first-child>*]:border-t', className)}
-      data-slot="table-footer"
-      {...props}
-    />
-  );
+  return <tfoot className={styles.footer({ className })} data-slot="table-footer" {...props} />;
 }
 
 function TableHead({ className, ...props }: TableHeadProps) {
-  return (
-    <th
-      className={cn(
-        'text-muted-foreground h-10 px-4 text-left align-middle text-xs font-medium',
-        'tracking-wide uppercase',
-        className,
-      )}
-      data-slot="table-head"
-      {...props}
-    />
-  );
+  return <th className={styles.head({ className })} data-slot="table-head" {...props} />;
 }
 
 function TableHeader({ className, ...props }: TableHeaderProps) {
-  return <thead className={cn('[&_tr]:border-b', className)} data-slot="table-header" {...props} />;
+  return <thead className={styles.header({ className })} data-slot="table-header" {...props} />;
 }
 
 function TableRoot({
@@ -78,16 +72,11 @@ function TableRoot({
 }: TableProps) {
   return (
     <div
-      className={cn('relative w-full overflow-auto', containerClassName)}
+      className={styles.container({ className: containerClassName })}
       data-slot="table-container"
       {...containerProps}
     >
-      <table
-        className={cn('w-full caption-bottom border-separate border-spacing-0 text-sm', className)}
-        data-slot="table"
-        ref={ref}
-        {...props}
-      >
+      <table className={styles.base({ className })} data-slot="table" ref={ref} {...props}>
         {children}
       </table>
     </div>
@@ -95,19 +84,7 @@ function TableRoot({
 }
 
 function TableRow({ className, ...props }: TableRowProps) {
-  return (
-    <tr
-      className={cn(
-        // Separated borders don't draw on rows, so cells draw the row's bottom border.
-        'border-border border-b transition-none',
-        'hover:bg-muted/30',
-        '[:where(&>*)]:[border-bottom:inherit]',
-        className,
-      )}
-      data-slot="table-row"
-      {...props}
-    />
-  );
+  return <tr className={styles.row({ className })} data-slot="table-row" {...props} />;
 }
 
 const Table = Object.assign(TableRoot, {

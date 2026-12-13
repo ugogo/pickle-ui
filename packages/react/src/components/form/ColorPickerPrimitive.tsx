@@ -15,7 +15,7 @@ import {
   rgbToHex,
   rgbToHsl,
 } from '../../lib/color';
-import { cn } from '../../lib/utils';
+import { tv } from '../../lib/tv';
 import { Button } from '../Button';
 import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
 import {
@@ -27,6 +27,29 @@ import { Input } from './Input';
 import { InputGroup, InputGroupInput } from './InputGroup';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './Select';
 import { Slider } from './Slider';
+
+const colorPicker = tv({
+  slots: {
+    area: 'relative h-40 w-full cursor-crosshair touch-none rounded-sm border',
+    areaClip: 'absolute inset-0 overflow-hidden rounded-sm',
+    areaLayer: 'absolute inset-0',
+    areaThumb: [
+      'absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2',
+      'border-white shadow-sm',
+    ],
+    content: 'flex w-[340px] flex-col gap-4 p-4',
+    hexInput: 'font-mono',
+    input: 'tabular-nums',
+    swatch: 'box-border size-8 shrink-0 rounded-sm border shadow-sm',
+  },
+  variants: {
+    disabled: {
+      true: { area: 'pointer-events-none opacity-50', swatch: 'opacity-50' },
+    },
+  },
+});
+
+const styles = colorPicker();
 
 type DivProps = useRender.ComponentProps<'div'>;
 
@@ -204,31 +227,28 @@ function ColorPickerArea(props: DivProps) {
       ...areaProps,
       children: (
         <>
-          <div className="absolute inset-0 overflow-hidden rounded-sm">
+          <div className={styles.areaClip()}>
             <div
-              className="absolute inset-0"
+              className={styles.areaLayer()}
               style={{
                 backgroundColor: `rgb(${backgroundHue.r}, ${backgroundHue.g}, ${backgroundHue.b})`,
               }}
             />
             <div
-              className="absolute inset-0"
+              className={styles.areaLayer()}
               style={{
                 background: 'linear-gradient(to right, #fff, transparent)',
               }}
             />
             <div
-              className="absolute inset-0"
+              className={styles.areaLayer()}
               style={{
                 background: 'linear-gradient(to bottom, transparent, #000)',
               }}
             />
           </div>
           <div
-            className={cn(
-              'absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2',
-              'border-white shadow-sm',
-            )}
+            className={styles.areaThumb()}
             style={{
               left: `${hsv.s}%`,
               top: `${100 - hsv.v}%`,
@@ -236,11 +256,7 @@ function ColorPickerArea(props: DivProps) {
           />
         </>
       ),
-      className: cn(
-        'relative h-40 w-full cursor-crosshair touch-none rounded-sm border',
-        disabled && 'pointer-events-none opacity-50',
-        className,
-      ),
+      className: styles.area({ className, disabled }),
       onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
         if (disabled) return;
         onPointerDown?.(event);
@@ -276,7 +292,7 @@ function ColorPickerContent(props: ColorPickerContentProps) {
       'data-slot': 'color-picker-content',
       ...(popoverContentProps as React.ComponentProps<'div'>),
       children,
-      className: cn('flex w-[340px] flex-col gap-4 p-4', className),
+      className: styles.content({ className }),
     },
     render: render as undefined | useRender.RenderProp,
   });
@@ -293,7 +309,7 @@ function ColorPickerContent(props: ColorPickerContentProps) {
       side={side}
       sideOffset={sideOffset}
       {...popoverContentProps}
-      className={cn('flex w-[340px] flex-col gap-4 p-4', className)}
+      className={styles.content({ className })}
     >
       {children}
     </PopoverContent>
@@ -352,7 +368,7 @@ function ColorPickerFormatSelect(props: ColorPickerFormatSelectProps) {
       readOnly={selectProps.readOnly || context.readOnly}
       value={context.format}
     >
-      <SelectTrigger className={cn(className)} data-slot="color-picker-format-select-trigger">
+      <SelectTrigger className={className} data-slot="color-picker-format-select-trigger">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -404,12 +420,12 @@ function ColorPickerInput(props: ColorPickerInputProps) {
   };
 
   return (
-    <InputGroup className={cn('tabular-nums', className)}>
+    <InputGroup className={styles.input({ className })}>
       {format === 'hex' && (
         <InputGroupInput
           aria-label="Hex color value"
           {...fieldProps}
-          className="font-mono"
+          className={styles.hexInput()}
           onChange={(event) => {
             const parsedColor = parseColorString(event.target.value);
 
@@ -524,11 +540,7 @@ function ColorPickerSwatch(props: DivProps) {
       'data-slot': 'color-picker-swatch',
       role: 'img',
       ...swatchProps,
-      className: cn(
-        'box-border size-8 shrink-0 rounded-sm border shadow-sm',
-        disabled && 'opacity-50',
-        className,
-      ),
+      className: styles.swatch({ className, disabled }),
       style: {
         ...(color.a < 1
           ? {

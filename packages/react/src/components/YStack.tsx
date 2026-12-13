@@ -1,4 +1,3 @@
-import { cn } from '../lib/utils';
 import { Flex, type FlexProps } from './Flex';
 import { type RenderSeparator, separate } from './helpers/separate';
 
@@ -11,9 +10,9 @@ type YStackProps = Omit<FlexProps, 'direction'> & {
   separator?: boolean | RenderSeparator;
 };
 
-function YStack({ children, className, ref, separator, ...props }: YStackProps) {
+function YStack({ children, separator, ...props }: YStackProps) {
   return (
-    <Flex className={cn('flex-col', className)} data-slot="y-stack" ref={ref} {...props}>
+    <Flex data-slot="y-stack" direction="column" {...props}>
       {separate(children, 'horizontal', separator)}
     </Flex>
   );

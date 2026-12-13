@@ -1,7 +1,11 @@
 import { IconLoader2 } from '@tabler/icons-react';
 import * as React from 'react';
 
-import { cn } from '../lib/utils';
+import { tv } from '../lib/tv';
+
+const spinner = tv({
+  base: 'animate-spin',
+});
 
 type SpinnerProps = React.ComponentProps<typeof IconLoader2>;
 
@@ -16,7 +20,7 @@ function Spinner({ 'aria-hidden': ariaHidden, className, ...props }: SpinnerProp
     <IconLoader2
       aria-hidden={ariaHidden}
       aria-label={decorative ? undefined : 'Loading'}
-      className={cn('animate-spin', className)}
+      className={spinner({ className })}
       role={decorative ? undefined : 'status'}
       {...props}
     />

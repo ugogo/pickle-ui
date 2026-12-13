@@ -2,25 +2,43 @@
 
 import { Radio as RadioPrimitive } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
-import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
+import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
-const radioVariants = cva(
-  [
-    field.control,
-    'peer group/radio border-input bg-background',
-    'cursor-pointer justify-center rounded-full border',
-    'transition-[border-color,box-shadow]',
-    'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
-    'aria-invalid:ring-[3px]',
-    'dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
-    'data-checked:border-primary',
-  ],
-  { variants: { size: { md: 'size-4', sm: 'size-3.5' } } },
-);
+const radioGroup = tv({
+  slots: {
+    base: 'grid gap-2',
+    indicator: [
+      'bg-primary rounded-full transition-[scale,opacity] duration-100 ease-out',
+      'group-data-[size=md]/radio:size-2',
+      'group-data-[size=sm]/radio:size-1.5',
+      'motion-reduce:transition-none',
+      'data-ending-style:scale-0 data-ending-style:opacity-0',
+      'data-starting-style:scale-0 data-starting-style:opacity-0',
+    ],
+    item: [
+      field.control,
+      'peer group/radio border-input bg-background',
+      'cursor-pointer justify-center rounded-full border',
+      'transition-[border-color,box-shadow]',
+      'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
+      'aria-invalid:ring-[3px]',
+      'dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
+      'data-checked:border-primary',
+    ],
+  },
+  variants: {
+    size: {
+      md: { item: 'size-4' },
+      sm: { item: 'size-3.5' },
+    },
+  },
+});
+
+const styles = radioGroup();
 
 type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
   label?: React.ReactNode;
@@ -52,22 +70,12 @@ function RadioGroupItemControl({
 }: Omit<RadioGroupItemProps, 'label'>) {
   return (
     <RadioPrimitive.Root
-      className={cn(radioVariants({ size }), className)}
+      className={cn(styles.item({ size }), className)}
       data-size={size}
       data-slot="radio"
       {...props}
     >
-      <RadioPrimitive.Indicator
-        className={cn(
-          'bg-primary rounded-full transition-[scale,opacity] duration-100 ease-out',
-          'group-data-[size=md]/radio:size-2',
-          'group-data-[size=sm]/radio:size-1.5',
-          'motion-reduce:transition-none',
-          'data-ending-style:scale-0 data-ending-style:opacity-0',
-          'data-starting-style:scale-0 data-starting-style:opacity-0',
-        )}
-        data-slot="radio-indicator"
-      />
+      <RadioPrimitive.Indicator className={styles.indicator()} data-slot="radio-indicator" />
     </RadioPrimitive.Root>
   );
 }
@@ -75,7 +83,7 @@ function RadioGroupItemControl({
 function RadioGroupRoot({ className, ...props }: RadioGroupProps) {
   return (
     <RadioGroupPrimitive
-      className={cn('grid gap-2', className)}
+      className={cn(styles.base(), className)}
       data-slot="radio-group"
       {...props}
     />

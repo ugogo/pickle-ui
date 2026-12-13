@@ -1,8 +1,29 @@
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
+import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { popup } from './styles/popup';
+
+const tooltip = tv({
+  slots: {
+    arrow: [
+      'bg-foreground size-2 rotate-45 rounded-[1px]',
+      'data-[side=bottom]:-top-1',
+      'data-[side=left]:-right-1',
+      'data-[side=right]:-left-1',
+      'data-[side=top]:-bottom-1',
+    ],
+    content: [
+      popup.motion,
+      'bg-foreground text-background relative z-50 w-fit max-w-xs',
+      'rounded-md px-2 py-1 text-xs text-balance',
+    ],
+    positioner: 'z-50',
+  },
+});
+
+const styles = tooltip();
 
 type TooltipContentProps = Pick<
   React.ComponentProps<typeof TooltipPrimitive.Positioner>,
@@ -27,31 +48,17 @@ function TooltipContent({
       <TooltipPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
-        className="z-50"
+        className={styles.positioner()}
         side={side}
         sideOffset={sideOffset}
       >
         <TooltipPrimitive.Popup
-          className={cn(
-            popup.motion,
-            'bg-foreground text-background relative z-50 w-fit max-w-xs',
-            'rounded-md px-2 py-1 text-xs text-balance',
-            className,
-          )}
+          className={cn(styles.content(), className)}
           data-slot="tooltip-content"
           {...props}
         >
           {children}
-          <TooltipPrimitive.Arrow
-            className={cn(
-              'bg-foreground size-2 rotate-45 rounded-[1px]',
-              'data-[side=bottom]:-top-1',
-              'data-[side=left]:-right-1',
-              'data-[side=right]:-left-1',
-              'data-[side=top]:-bottom-1',
-            )}
-            data-slot="tooltip-arrow"
-          />
+          <TooltipPrimitive.Arrow className={styles.arrow()} data-slot="tooltip-arrow" />
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>

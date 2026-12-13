@@ -1,70 +1,78 @@
-import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
+import { type VariantProps } from 'tailwind-variants/lite';
 
-import { cn } from '../lib/utils';
+import { tv } from '../lib/tv';
 import { Text, type TextProps } from './Text';
 
-const alertVariants = cva(
-  [
-    'relative grid w-full grid-cols-[1fr] items-start gap-x-3 gap-y-0.5 rounded-xl',
-    'border px-3.5 py-3 text-sm',
-    'has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
-    'has-[>[data-slot=alert-icon]]:grid-cols-[auto_1fr]',
-    'has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
-  ],
-  {
-    defaultVariants: {
-      variant: 'default',
-    },
-    variants: {
-      variant: {
-        default: 'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',
-        destructive: [
+const alert = tv({
+  defaultVariants: { variant: 'default' },
+  slots: {
+    action: [
+      'col-start-2 row-span-2 row-start-1 flex items-center gap-1.5 self-start',
+      '[[data-slot=alert-icon]~&]:col-start-3',
+    ],
+    base: [
+      'relative grid w-full grid-cols-[1fr] items-start gap-x-3 gap-y-0.5 rounded-xl',
+      'border px-3.5 py-3 text-sm',
+      'has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
+      'has-[>[data-slot=alert-icon]]:grid-cols-[auto_1fr]',
+      'has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
+    ],
+    description: 'col-start-1 flex flex-col gap-2 text-sm [[data-slot=alert-icon]~&]:col-start-2',
+    icon: [
+      'col-start-1 row-start-1 flex h-5 items-center',
+      '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+      "[&_svg:not([class*='size-'])]:size-4",
+    ],
+    title: 'col-start-1 text-sm leading-5 font-medium [[data-slot=alert-icon]~&]:col-start-2',
+  },
+  variants: {
+    variant: {
+      default: {
+        base: 'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',
+      },
+      destructive: {
+        base: [
           'border-destructive/32 bg-destructive-subtle text-foreground',
           '*:data-[slot=alert-icon]:text-destructive',
         ],
-        info: 'border-info/32 bg-info-subtle text-foreground *:data-[slot=alert-icon]:text-info',
-        success: [
+      },
+      info: {
+        base: 'border-info/32 bg-info-subtle text-foreground *:data-[slot=alert-icon]:text-info',
+      },
+      success: {
+        base: [
           'border-success/32 bg-success-subtle text-foreground',
           '*:data-[slot=alert-icon]:text-success',
         ],
-        warning: [
+      },
+      warning: {
+        base: [
           'border-warning/32 bg-warning-subtle text-foreground',
           '*:data-[slot=alert-icon]:text-warning',
         ],
       },
     },
   },
-);
+});
+
+const styles = alert();
 
 type AlertActionProps = React.ComponentProps<'div'>;
 type AlertDescriptionProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
 type AlertIconProps = React.ComponentProps<'div'>;
-type AlertProps = React.ComponentProps<'div'> & VariantProps<typeof alertVariants>;
+type AlertProps = React.ComponentProps<'div'> & VariantProps<typeof alert>;
 type AlertTitleProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
 
 function AlertAction({ className, ...props }: AlertActionProps) {
-  return (
-    <div
-      className={cn(
-        'col-start-2 row-span-2 row-start-1 flex items-center gap-1.5 self-start',
-        '[[data-slot=alert-icon]~&]:col-start-3',
-        className,
-      )}
-      data-slot="alert-action"
-      {...props}
-    />
-  );
+  return <div className={styles.action({ className })} data-slot="alert-action" {...props} />;
 }
 
 function AlertDescription({ className, ...props }: AlertDescriptionProps) {
   return (
     <Text
       as="div"
-      className={cn(
-        'col-start-1 flex flex-col gap-2 text-sm [[data-slot=alert-icon]~&]:col-start-2',
-        className,
-      )}
+      className={styles.description({ className })}
       data-slot="alert-description"
       tone="muted"
       variant="body"
@@ -80,17 +88,7 @@ function AlertDescription({ className, ...props }: AlertDescriptionProps) {
  */
 function AlertIcon({ className, ...props }: AlertIconProps) {
   return (
-    <div
-      aria-hidden
-      className={cn(
-        'col-start-1 row-start-1 flex h-5 items-center',
-        '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-        "[&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      data-slot="alert-icon"
-      {...props}
-    />
+    <div aria-hidden className={styles.icon({ className })} data-slot="alert-icon" {...props} />
   );
 }
 
@@ -103,7 +101,7 @@ function AlertIcon({ className, ...props }: AlertIconProps) {
 function AlertRoot({ className, variant = 'default', ...props }: AlertProps) {
   return (
     <div
-      className={cn(alertVariants({ variant }), className)}
+      className={styles.base({ className, variant })}
       data-slot="alert"
       data-variant={variant}
       {...props}
@@ -115,10 +113,7 @@ function AlertTitle({ className, ...props }: AlertTitleProps) {
   return (
     <Text
       as="div"
-      className={cn(
-        'col-start-1 text-sm leading-5 font-medium [[data-slot=alert-icon]~&]:col-start-2',
-        className,
-      )}
+      className={styles.title({ className })}
       data-slot="alert-title"
       variant="body"
       {...props}
