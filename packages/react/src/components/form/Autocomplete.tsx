@@ -25,7 +25,14 @@ type AutocompleteInputProps = Omit<
 };
 type AutocompleteItemProps = React.ComponentProps<typeof AutocompletePrimitive.Item>;
 type AutocompleteListProps = React.ComponentProps<typeof AutocompletePrimitive.List>;
-type AutocompleteProps<Item> = AutocompletePrimitive.Root.Props<Item>;
+type AutocompleteProps<Item> = AutocompletePrimitive.Root.Props<Item> & {
+  /**
+   * Highlights the first suggestion as the user types, so Enter picks it.
+   * `'always'` highlights it before any typing too.
+   * @default true, or false with `mode="both"` and `mode="inline"`
+   */
+  autoHighlight?: 'always' | boolean;
+};
 type AutocompleteSeparatorProps = React.ComponentProps<typeof AutocompletePrimitive.Separator>;
 type AutocompleteStatusProps = React.ComponentProps<typeof AutocompletePrimitive.Status>;
 
@@ -164,9 +171,22 @@ function AutocompleteList({ className, ...props }: AutocompleteListProps) {
   );
 }
 
-function AutocompleteRoot<Item>(props: AutocompleteProps<Item>) {
-  // Base UI's overloads take a flat list or a grouped one, not their union.
-  return <AutocompletePrimitive.Root {...props} items={props.items as readonly Item[]} />;
+function AutocompleteRoot<Item>({
+  mode = 'list',
+  // The inline modes write the highlighted suggestion over the text being typed.
+  autoHighlight = mode === 'list' || mode === 'none',
+  items,
+  ...props
+}: AutocompleteProps<Item>) {
+  return (
+    <AutocompletePrimitive.Root
+      {...props}
+      autoHighlight={autoHighlight}
+      // Base UI's overloads take a flat list or a grouped one, not their union.
+      items={items as readonly Item[]}
+      mode={mode}
+    />
+  );
 }
 
 function AutocompleteSeparator({ className, ...props }: AutocompleteSeparatorProps) {

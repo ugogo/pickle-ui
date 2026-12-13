@@ -89,11 +89,43 @@ describe('Autocomplete', () => {
     );
 
     type('ba');
-    fireEvent.keyDown(getInput(), { key: 'ArrowDown' });
-    fireEvent.keyDown(getInput(), { key: 'Enter' });
+    fireEvent.click(screen.getByRole('option', { name: 'Banana' }));
 
     expect(getInput()).toHaveValue('Banana');
     expect(handleValueChange).toHaveBeenLastCalledWith('Banana', expect.anything());
+  });
+
+  it('highlights the first suggestion, so Enter picks it', () => {
+    render(
+      <Autocomplete items={FRUITS}>
+        <Autocomplete.Input aria-label="Fruit" />
+        <Autocomplete.Content>
+          <Autocomplete.List>{renderItem}</Autocomplete.List>
+        </Autocomplete.Content>
+      </Autocomplete>,
+    );
+
+    type('an');
+    fireEvent.keyDown(getInput(), { key: 'Enter' });
+
+    expect(getInput()).toHaveValue('Banana');
+  });
+
+  it('leaves the typed text alone with inline completion', () => {
+    render(
+      <Autocomplete items={FRUITS} mode="both">
+        <Autocomplete.Input aria-label="Fruit" />
+        <Autocomplete.Content>
+          <Autocomplete.List>{renderItem}</Autocomplete.List>
+        </Autocomplete.Content>
+      </Autocomplete>,
+    );
+
+    type('an');
+    expect(getInput()).toHaveValue('an');
+
+    fireEvent.keyDown(getInput(), { key: 'ArrowDown' });
+    expect(getInput()).toHaveValue('Banana');
   });
 
   it('clears the text with the clear button', () => {
