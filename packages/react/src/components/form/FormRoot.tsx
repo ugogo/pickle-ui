@@ -11,8 +11,12 @@ import {
 import { tv } from '../../lib/tv';
 
 const formRoot = tv({
-  base: 'space-y-6',
+  slots: {
+    base: 'space-y-6',
+  },
 });
+
+const styles = formRoot();
 
 /** `Output` is what the form's resolver returns, when it differs from the typed values. */
 type FormProps<FormValues extends FieldValues = FieldValues, Output = FormValues> = Omit<
@@ -31,7 +35,7 @@ function FormRoot<FormValues extends FieldValues = FieldValues, Output = FormVal
 }: FormProps<FormValues, Output>) {
   const content = (
     <form
-      className={formRoot({ className })}
+      className={styles.base({ className })}
       data-slot="form"
       noValidate
       onSubmit={onSubmit ? form.handleSubmit(onSubmit) : undefined}

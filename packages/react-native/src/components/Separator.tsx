@@ -3,14 +3,18 @@ import { View } from 'react-native';
 import { tv } from '../lib/tv';
 
 const separator = tv({
-  base: 'bg-border shrink-0',
+  slots: {
+    base: 'bg-border shrink-0',
+  },
   variants: {
     orientation: {
-      horizontal: 'h-px w-full',
-      vertical: 'w-px self-stretch',
+      horizontal: { base: 'h-px w-full' },
+      vertical: { base: 'w-px self-stretch' },
     },
   },
 });
+
+const styles = separator();
 
 export type SeparatorProps = React.ComponentProps<typeof View> & {
   orientation?: 'horizontal' | 'vertical';
@@ -22,5 +26,5 @@ export type SeparatorProps = React.ComponentProps<typeof View> & {
  * separator trait, so they skip it like any non-focusable view.
  */
 export function Separator({ className, orientation = 'horizontal', ...props }: SeparatorProps) {
-  return <View className={separator({ className, orientation })} role="separator" {...props} />;
+  return <View className={styles.base({ className, orientation })} role="separator" {...props} />;
 }

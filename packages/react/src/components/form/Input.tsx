@@ -8,40 +8,48 @@ import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const input = tv({
-  base: [
-    'w-full min-w-0',
-    'placeholder:text-muted-foreground/72',
-    // The browser's autofill colors are `!important`, so clip its background and repaint the text.
-    'autofill:bg-clip-text',
-    'autofill:[-webkit-text-fill-color:--theme(--color-foreground)]',
-  ],
+  slots: {
+    base: [
+      'w-full min-w-0',
+      'placeholder:text-muted-foreground/72',
+      // The browser's autofill colors are `!important`, so clip its background and repaint the text.
+      'autofill:bg-clip-text',
+      'autofill:[-webkit-text-fill-color:--theme(--color-foreground)]',
+    ],
+  },
   variants: {
     // First, so the file input's color replaces the frame's. `leading-none` comes after the frame,
     // whose `text-sm` would drop it.
     framed: {
-      false: 'leading-none outline-none',
-      true: [field.frame, 'leading-none'],
+      false: { base: 'leading-none outline-none' },
+      true: { base: [field.frame, 'leading-none'] },
     },
     // Matches the `Button` height for the same size, so they line up side by side.
     size: {
-      lg: 'h-9 px-3.5',
-      md: 'h-8 px-3',
-      sm: 'h-7 px-2.5',
+      lg: { base: 'h-9 px-3.5' },
+      md: { base: 'h-8 px-3' },
+      sm: { base: 'h-7 px-2.5' },
     },
     type: {
-      file: [
-        'text-muted-foreground',
-        'file:me-3 file:bg-transparent file:font-medium file:text-foreground file:text-sm',
-      ],
-      search: [
-        '[&::-webkit-search-cancel-button]:appearance-none',
-        '[&::-webkit-search-decoration]:appearance-none',
-        '[&::-webkit-search-results-button]:appearance-none',
-        '[&::-webkit-search-results-decoration]:appearance-none',
-      ],
+      file: {
+        base: [
+          'text-muted-foreground',
+          'file:me-3 file:bg-transparent file:font-medium file:text-foreground file:text-sm',
+        ],
+      },
+      search: {
+        base: [
+          '[&::-webkit-search-cancel-button]:appearance-none',
+          '[&::-webkit-search-decoration]:appearance-none',
+          '[&::-webkit-search-results-button]:appearance-none',
+          '[&::-webkit-search-results-decoration]:appearance-none',
+        ],
+      },
     },
   },
 });
+
+const styles = input();
 
 type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputElement>, 'size'> & {
   nativeInput?: boolean;
@@ -60,7 +68,7 @@ function Input({
   const resolvedSize = typeof size === 'number' ? 'md' : size;
   const inputProps = {
     className: cn(
-      input({
+      styles.base({
         framed: !unstyled,
         size: resolvedSize,
         // Any other type adds no class.

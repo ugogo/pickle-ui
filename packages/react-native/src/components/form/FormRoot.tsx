@@ -10,8 +10,12 @@ import { tv } from '../../lib/tv';
 import { FormSubmitContext } from './Form.context';
 
 const formRoot = tv({
-  base: 'gap-6',
+  slots: {
+    base: 'gap-6',
+  },
 });
+
+const styles = formRoot();
 
 /** `Output` is what the form's resolver returns, when it differs from the typed values. */
 export type FormProps<
@@ -44,7 +48,7 @@ export function FormRoot<FormValues extends FieldValues = FieldValues, Output = 
   return (
     <FormProvider {...form}>
       <FormSubmitContext value={submit}>
-        <View className={formRoot({ className })} {...props} />
+        <View className={styles.base({ className })} {...props} />
       </FormSubmitContext>
     </FormProvider>
   );

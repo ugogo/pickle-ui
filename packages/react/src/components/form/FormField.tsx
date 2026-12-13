@@ -12,8 +12,12 @@ import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
 
 const formField = tv({
-  base: 'grid gap-2',
+  slots: {
+    base: 'grid gap-2',
+  },
 });
+
+const styles = formField();
 
 type FormFieldProps = Omit<React.ComponentProps<typeof Field.Root>, 'children'> & {
   children: React.ReactNode;
@@ -65,7 +69,7 @@ function FormFieldRoot({
 
   return (
     <Field.Root
-      className={cn(formField(), className)}
+      className={cn(styles.base(), className)}
       data-slot="field"
       {...(group && {
         'aria-labelledby': label ? labelId : undefined,

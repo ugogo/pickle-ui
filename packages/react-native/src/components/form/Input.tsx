@@ -6,20 +6,24 @@ import { field } from '../helpers/field';
 // Same heights as `Button` for the same size, so they line up side by side,
 // and the web's paddings.
 const input = tv({
-  // `text-[14px]` sets the size without `text-sm`'s line height, which
-  // pushes a single-line field's text off center on iOS.
-  base: 'text-foreground font-sans text-[14px]',
+  slots: {
+    // `text-[14px]` sets the size without `text-sm`'s line height, which
+    // pushes a single-line field's text off center on iOS.
+    base: 'text-foreground font-sans text-[14px]',
+  },
   variants: {
     size: {
-      lg: 'h-9 px-3.5',
-      md: 'h-8 px-3',
-      sm: 'h-7 px-2.5',
+      lg: { base: 'h-9 px-3.5' },
+      md: { base: 'h-8 px-3' },
+      sm: { base: 'h-7 px-2.5' },
     },
     unstyled: {
-      true: 'flex-1 outline-0',
+      true: { base: 'flex-1 outline-0' },
     },
   },
 });
+
+const styles = input();
 
 export type InputProps = React.ComponentProps<typeof TextInput> & {
   /** Dims the field and stops editing, like the web's `disabled`. */
@@ -46,7 +50,7 @@ export function Input({
   return (
     <TextInput
       accessibilityState={{ disabled }}
-      className={input({
+      className={styles.base({
         className: [!unstyled && [frame(), focus()], className],
         size,
         unstyled,

@@ -4,15 +4,19 @@ import { tv } from '../../lib/tv';
 import { field } from '../helpers/field';
 
 const textarea = tv({
-  base: ['text-foreground py-2 font-sans text-sm', 'web:field-sizing-content web:resize-none'],
+  slots: {
+    base: ['text-foreground py-2 font-sans text-sm', 'web:field-sizing-content web:resize-none'],
+  },
   variants: {
     size: {
-      lg: 'min-h-18.5 px-3',
-      md: 'min-h-18 px-3',
-      sm: 'min-h-16.5 px-2.5',
+      lg: { base: 'min-h-18.5 px-3' },
+      md: { base: 'min-h-18 px-3' },
+      sm: { base: 'min-h-16.5 px-2.5' },
     },
   },
 });
+
+const styles = textarea();
 
 export type TextareaProps = Omit<React.ComponentProps<typeof TextInput>, 'multiline'> & {
   /** Dims the field and stops editing, like the web's `disabled`. */
@@ -39,7 +43,7 @@ export function Textarea({
   return (
     <TextInput
       accessibilityState={{ disabled }}
-      className={textarea({ className: [frame(), focus(), className], size })}
+      className={styles.base({ className: [frame(), focus(), className], size })}
       editable={editable && !disabled}
       multiline
       placeholderTextColorClassName="accent-muted-foreground/72"

@@ -4,8 +4,12 @@ import * as React from 'react';
 import { tv } from '../lib/tv';
 
 const spinner = tv({
-  base: 'animate-spin',
+  slots: {
+    base: 'animate-spin',
+  },
 });
+
+const styles = spinner();
 
 type SpinnerProps = React.ComponentProps<typeof IconLoader2>;
 
@@ -20,7 +24,7 @@ function Spinner({ 'aria-hidden': ariaHidden, className, ...props }: SpinnerProp
     <IconLoader2
       aria-hidden={ariaHidden}
       aria-label={decorative ? undefined : 'Loading'}
-      className={spinner({ className })}
+      className={styles.base({ className })}
       role={decorative ? undefined : 'status'}
       {...props}
     />

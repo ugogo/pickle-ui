@@ -9,8 +9,12 @@ import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
 
 const formField = tv({
-  base: 'gap-2',
+  slots: {
+    base: 'gap-2',
+  },
 });
+
+const styles = formField();
 
 export type FormFieldProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
   children: ReactNode;
@@ -58,7 +62,7 @@ export function FormField({
   );
 
   return (
-    <View className={formField({ className })} {...props}>
+    <View className={styles.base({ className })} {...props}>
       {label ? (
         <FormLabel nativeID={labelId} onPress={() => [...inputs.values()].find(Boolean)?.focus()}>
           {label}
