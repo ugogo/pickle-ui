@@ -13,7 +13,7 @@ import { FormLabel } from './FormLabel';
 
 const formField = tv({
   slots: {
-    root: 'grid gap-2',
+    base: 'grid gap-2',
   },
 });
 
@@ -69,7 +69,7 @@ function FormFieldRoot({
 
   return (
     <Field.Root
-      className={cn(styles.root(), className)}
+      className={cn(styles.base(), className)}
       data-slot="field"
       {...(group && {
         'aria-labelledby': label ? labelId : undefined,

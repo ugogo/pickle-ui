@@ -11,43 +11,43 @@ const alert = tv({
       'col-start-2 row-span-2 row-start-1 flex items-center gap-1.5 self-start',
       '[[data-slot=alert-icon]~&]:col-start-3',
     ],
-    description: 'col-start-1 flex flex-col gap-2 text-sm [[data-slot=alert-icon]~&]:col-start-2',
-    icon: [
-      'col-start-1 row-start-1 flex h-5 items-center',
-      '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-      "[&_svg:not([class*='size-'])]:size-4",
-    ],
-    root: [
+    base: [
       'relative grid w-full grid-cols-[1fr] items-start gap-x-3 gap-y-0.5 rounded-xl',
       'border px-3.5 py-3 text-sm',
       'has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
       'has-[>[data-slot=alert-icon]]:grid-cols-[auto_1fr]',
       'has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
     ],
+    description: 'col-start-1 flex flex-col gap-2 text-sm [[data-slot=alert-icon]~&]:col-start-2',
+    icon: [
+      'col-start-1 row-start-1 flex h-5 items-center',
+      '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+      "[&_svg:not([class*='size-'])]:size-4",
+    ],
     title: 'col-start-1 text-sm leading-5 font-medium [[data-slot=alert-icon]~&]:col-start-2',
   },
   variants: {
     variant: {
       default: {
-        root: 'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',
+        base: 'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',
       },
       destructive: {
-        root: [
+        base: [
           'border-destructive/32 bg-destructive-subtle text-foreground',
           '*:data-[slot=alert-icon]:text-destructive',
         ],
       },
       info: {
-        root: 'border-info/32 bg-info-subtle text-foreground *:data-[slot=alert-icon]:text-info',
+        base: 'border-info/32 bg-info-subtle text-foreground *:data-[slot=alert-icon]:text-info',
       },
       success: {
-        root: [
+        base: [
           'border-success/32 bg-success-subtle text-foreground',
           '*:data-[slot=alert-icon]:text-success',
         ],
       },
       warning: {
-        root: [
+        base: [
           'border-warning/32 bg-warning-subtle text-foreground',
           '*:data-[slot=alert-icon]:text-warning',
         ],
@@ -101,7 +101,7 @@ function AlertIcon({ className, ...props }: AlertIconProps) {
 function AlertRoot({ className, variant = 'default', ...props }: AlertProps) {
   return (
     <div
-      className={styles.root({ className, variant })}
+      className={styles.base({ className, variant })}
       data-slot="alert"
       data-variant={variant}
       {...props}

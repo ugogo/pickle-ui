@@ -5,7 +5,7 @@ import { tv } from '../lib/tv';
 
 const spinner = tv({
   slots: {
-    root: 'animate-spin',
+    base: 'animate-spin',
   },
 });
 
@@ -24,7 +24,7 @@ function Spinner({ 'aria-hidden': ariaHidden, className, ...props }: SpinnerProp
     <IconLoader2
       aria-hidden={ariaHidden}
       aria-label={decorative ? undefined : 'Loading'}
-      className={styles.root({ className })}
+      className={styles.base({ className })}
       role={decorative ? undefined : 'status'}
       {...props}
     />

@@ -8,7 +8,7 @@ import { cn } from '../../lib/utils';
 
 const formError = tv({
   slots: {
-    root: 'text-destructive text-sm',
+    base: 'text-destructive text-sm',
   },
 });
 
@@ -18,7 +18,7 @@ type FormErrorProps = React.ComponentProps<typeof Field.Error>;
 
 function FormError({ className, ...props }: FormErrorProps) {
   return (
-    <Field.Error className={cn(styles.root(), className)} data-slot="field-error" {...props} />
+    <Field.Error className={cn(styles.base(), className)} data-slot="field-error" {...props} />
   );
 }
 

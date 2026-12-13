@@ -4,12 +4,12 @@ import { tv } from '../lib/tv';
 
 const separator = tv({
   slots: {
-    root: 'bg-border shrink-0',
+    base: 'bg-border shrink-0',
   },
   variants: {
     orientation: {
-      horizontal: { root: 'h-px w-full' },
-      vertical: { root: 'w-px self-stretch' },
+      horizontal: { base: 'h-px w-full' },
+      vertical: { base: 'w-px self-stretch' },
     },
   },
 });
@@ -26,5 +26,5 @@ export type SeparatorProps = React.ComponentProps<typeof View> & {
  * separator trait, so they skip it like any non-focusable view.
  */
 export function Separator({ className, orientation = 'horizontal', ...props }: SeparatorProps) {
-  return <View className={styles.root({ className, orientation })} role="separator" {...props} />;
+  return <View className={styles.base({ className, orientation })} role="separator" {...props} />;
 }

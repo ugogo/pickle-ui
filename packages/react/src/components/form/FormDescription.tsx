@@ -8,7 +8,7 @@ import { cn } from '../../lib/utils';
 
 const formDescription = tv({
   slots: {
-    root: 'text-muted-foreground text-sm',
+    base: 'text-muted-foreground text-sm',
   },
 });
 
@@ -19,7 +19,7 @@ type FormDescriptionProps = React.ComponentProps<typeof Field.Description>;
 function FormDescription({ className, ...props }: FormDescriptionProps) {
   return (
     <Field.Description
-      className={cn(styles.root(), className)}
+      className={cn(styles.base(), className)}
       data-slot="field-description"
       {...props}
     />

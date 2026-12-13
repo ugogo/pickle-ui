@@ -10,7 +10,7 @@ import { FormLabel } from './FormLabel';
 
 const formField = tv({
   slots: {
-    root: 'gap-2',
+    base: 'gap-2',
   },
 });
 
@@ -62,7 +62,7 @@ export function FormField({
   );
 
   return (
-    <View className={styles.root({ className })} {...props}>
+    <View className={styles.base({ className })} {...props}>
       {label ? (
         <FormLabel nativeID={labelId} onPress={() => [...inputs.values()].find(Boolean)?.focus()}>
           {label}

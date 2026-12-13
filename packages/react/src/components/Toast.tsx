@@ -63,20 +63,7 @@ const toast = tv({
   slots: {
     action: buttonVariants({ size: 'xs', variant: 'outline' }),
     actions: 'flex shrink-0 items-center gap-1',
-    body: 'flex min-w-0 flex-1 flex-col gap-0.5',
-    close: [
-      buttonVariants({ size: 'icon-xs', variant: 'ghost' }),
-      'text-muted-foreground hover:text-foreground -me-1',
-    ],
-    content: [
-      'flex items-start gap-2.5 overflow-hidden px-3.5 py-3 transition-opacity',
-      'duration-250',
-      'data-behind:pointer-events-none data-behind:opacity-0',
-      'data-expanded:pointer-events-auto data-expanded:opacity-100',
-    ],
-    description: 'text-sm leading-5',
-    icon: 'flex h-5 shrink-0 items-center [&_svg]:size-4',
-    root: [
+    base: [
       // Stack geometry, driven by Base UI's --toast-* variables and the
       // viewport's --toast-dir (-1 stacks upwards, 1 stacks downwards).
       '[--toast-expanded-y:calc(var(--toast-dir)*(var(--toast-offset-y)+var(--toast-index)*var(--toast-gap))+var(--toast-swipe-movement-y))]',
@@ -113,6 +100,19 @@ const toast = tv({
       'bg-popover text-popover-foreground rounded-xl border bg-clip-padding text-sm',
       'shadow-lg/5',
     ],
+    body: 'flex min-w-0 flex-1 flex-col gap-0.5',
+    close: [
+      buttonVariants({ size: 'icon-xs', variant: 'ghost' }),
+      'text-muted-foreground hover:text-foreground -me-1',
+    ],
+    content: [
+      'flex items-start gap-2.5 overflow-hidden px-3.5 py-3 transition-opacity',
+      'duration-250',
+      'data-behind:pointer-events-none data-behind:opacity-0',
+      'data-expanded:pointer-events-auto data-expanded:opacity-100',
+    ],
+    description: 'text-sm leading-5',
+    icon: 'flex h-5 shrink-0 items-center [&_svg]:size-4',
     title: 'text-sm leading-5 font-medium',
     viewport: 'fixed z-50 flex w-[calc(100%-var(--spacing)*8)] max-w-90 outline-none',
   },
@@ -233,7 +233,7 @@ function ToastRoot({
 
   return (
     <ToastPrimitive.Root
-      className={styles.root()}
+      className={styles.base()}
       data-slot="toast"
       swipeDirection={swipeDirection}
       toast={toast}

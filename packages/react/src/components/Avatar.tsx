@@ -6,6 +6,10 @@ import { cn } from '../lib/utils';
 
 const avatar = tv({
   slots: {
+    base: [
+      'bg-background inline-flex size-8 shrink-0 items-center justify-center',
+      'overflow-hidden rounded-full align-middle text-xs font-medium select-none',
+    ],
     fallback: [
       'bg-muted text-muted-foreground flex size-full items-center justify-center',
       'rounded-full',
@@ -13,10 +17,6 @@ const avatar = tv({
     group: 'flex -space-x-3',
     groupItem: 'ring-background relative ring-2',
     image: 'size-full object-cover',
-    root: [
-      'bg-background inline-flex size-8 shrink-0 items-center justify-center',
-      'overflow-hidden rounded-full align-middle text-xs font-medium select-none',
-    ],
   },
 });
 
@@ -77,7 +77,7 @@ function AvatarImage({ className, ...props }: AvatarImageProps) {
 
 function AvatarRoot({ className, ...props }: AvatarProps) {
   return (
-    <AvatarPrimitive.Root className={cn(styles.root(), className)} data-slot="avatar" {...props} />
+    <AvatarPrimitive.Root className={cn(styles.base(), className)} data-slot="avatar" {...props} />
   );
 }
 

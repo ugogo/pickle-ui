@@ -9,7 +9,7 @@ import { field } from '../styles/field';
 
 const input = tv({
   slots: {
-    root: [
+    base: [
       'w-full min-w-0',
       'placeholder:text-muted-foreground/72',
       // The browser's autofill colors are `!important`, so clip its background and repaint the text.
@@ -21,24 +21,24 @@ const input = tv({
     // First, so the file input's color replaces the frame's. `leading-none` comes after the frame,
     // whose `text-sm` would drop it.
     framed: {
-      false: { root: 'leading-none outline-none' },
-      true: { root: [field.frame, 'leading-none'] },
+      false: { base: 'leading-none outline-none' },
+      true: { base: [field.frame, 'leading-none'] },
     },
     // Matches the `Button` height for the same size, so they line up side by side.
     size: {
-      lg: { root: 'h-9 px-3.5' },
-      md: { root: 'h-8 px-3' },
-      sm: { root: 'h-7 px-2.5' },
+      lg: { base: 'h-9 px-3.5' },
+      md: { base: 'h-8 px-3' },
+      sm: { base: 'h-7 px-2.5' },
     },
     type: {
       file: {
-        root: [
+        base: [
           'text-muted-foreground',
           'file:me-3 file:bg-transparent file:font-medium file:text-foreground file:text-sm',
         ],
       },
       search: {
-        root: [
+        base: [
           '[&::-webkit-search-cancel-button]:appearance-none',
           '[&::-webkit-search-decoration]:appearance-none',
           '[&::-webkit-search-results-button]:appearance-none',
@@ -68,7 +68,7 @@ function Input({
   const resolvedSize = typeof size === 'number' ? 'md' : size;
   const inputProps = {
     className: cn(
-      styles.root({
+      styles.base({
         framed: !unstyled,
         size: resolvedSize,
         // Any other type adds no class.

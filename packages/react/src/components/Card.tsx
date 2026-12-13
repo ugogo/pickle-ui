@@ -6,6 +6,15 @@ import { Text, type TextProps } from './Text';
 const card = tv({
   slots: {
     action: 'col-start-2 row-span-2 row-start-1 inline-flex self-start justify-self-end',
+    base: [
+      'bg-card text-card-foreground relative flex flex-col rounded-2xl border',
+      'shadow-xs/5',
+      'not-dark:bg-clip-padding',
+      'before:pointer-events-none before:absolute before:inset-0',
+      'before:rounded-[calc(var(--radius-2xl)-1px)]',
+      'before:shadow-[0_1px_--theme(--color-black/4%)]',
+      'dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
+    ],
     content: [
       'flex-1 p-6',
       'in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0',
@@ -17,15 +26,6 @@ const card = tv({
       'grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 p-6',
       'in-[[data-slot=card]:has(>[data-slot=card-content])]:pb-4',
       'has-data-[slot=card-action]:grid-cols-[1fr_auto]',
-    ],
-    root: [
-      'bg-card text-card-foreground relative flex flex-col rounded-2xl border',
-      'shadow-xs/5',
-      'not-dark:bg-clip-padding',
-      'before:pointer-events-none before:absolute before:inset-0',
-      'before:rounded-[calc(var(--radius-2xl)-1px)]',
-      'before:shadow-[0_1px_--theme(--color-black/4%)]',
-      'dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
     ],
     title: 'font-heading leading-none font-semibold text-balance',
   },
@@ -70,7 +70,7 @@ function CardHeader({ className, ...props }: CardHeaderProps) {
 }
 
 function CardRoot({ className, ...props }: CardProps) {
-  return <div className={styles.root({ className })} data-slot="card" {...props} />;
+  return <div className={styles.base({ className })} data-slot="card" {...props} />;
 }
 
 function CardTitle({ className, ...props }: CardTitleProps) {

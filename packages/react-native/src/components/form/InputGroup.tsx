@@ -25,7 +25,7 @@ type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-star
 const inputGroup = tv({
   compoundVariants: [
     {
-      className: { root: 'border-destructive/64 outline-destructive/16' },
+      className: { base: 'border-destructive/64 outline-destructive/16' },
       focused: true,
       invalid: true,
     },
@@ -33,9 +33,9 @@ const inputGroup = tv({
   slots: {
     addon: 'flex-row items-center justify-center gap-2',
     addonText: 'text-foreground font-sans text-[14px]',
+    base: '',
     buttonAddon: '',
     input: '',
-    root: '',
     row: 'flex-row items-center',
     text: 'text-muted-foreground font-sans text-[14px]',
   },
@@ -47,11 +47,11 @@ const inputGroup = tv({
       'inline-start': { addon: 'ps-3', buttonAddon: 'ps-1' },
     },
     focused: {
-      true: { root: 'border-ring outline-ring/24 outline-3' },
+      true: { base: 'border-ring outline-ring/24 outline-3' },
     },
     hasBlock: {
-      false: { root: 'h-8 flex-row items-center' },
-      true: { root: 'flex-col' },
+      false: { base: 'h-8 flex-row items-center' },
+      true: { base: 'flex-col' },
     },
     hasInlineEnd: {
       true: { input: 'pe-2' },
@@ -197,7 +197,7 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
       <View
         className={cn(
           field({ disabled, invalid }).frame(),
-          styles.root({ focused, hasBlock, invalid }),
+          styles.base({ focused, hasBlock, invalid }),
           className,
         )}
         onBlur={(event) => {

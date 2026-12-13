@@ -6,9 +6,9 @@ import { cn } from '../lib/utils';
 
 const scrollArea = tv({
   slots: {
+    base: 'relative',
     content: 'min-w-full',
     corner: 'absolute right-0 bottom-0 bg-transparent',
-    root: 'relative',
     scrollbar: [
       'pointer-events-none absolute flex touch-none p-0.5 opacity-0 transition-opacity',
       'duration-150 select-none',
@@ -92,7 +92,7 @@ function ScrollAreaFacade({
 function ScrollAreaRoot({ className, ...props }: ScrollAreaRootProps) {
   return (
     <ScrollAreaPrimitive.Root
-      className={cn(styles.root(), className)}
+      className={cn(styles.base(), className)}
       data-slot="scroll-area"
       {...props}
     />

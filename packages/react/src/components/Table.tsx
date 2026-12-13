@@ -4,6 +4,7 @@ import { tv } from '../lib/tv';
 
 const table = tv({
   slots: {
+    base: 'w-full caption-bottom border-separate border-spacing-0 text-sm',
     body: '[&_tr:last-child]:border-0',
     caption: 'text-muted-foreground mt-4 text-sm',
     cell: 'p-4 align-middle text-sm',
@@ -14,7 +15,6 @@ const table = tv({
       'tracking-wide uppercase',
     ],
     header: '[&_tr]:border-b',
-    root: 'w-full caption-bottom border-separate border-spacing-0 text-sm',
     row: [
       // Separated borders don't draw on rows, so cells draw the row's bottom border.
       'border-border border-b transition-none',
@@ -76,7 +76,7 @@ function TableRoot({
       data-slot="table-container"
       {...containerProps}
     >
-      <table className={styles.root({ className })} data-slot="table" ref={ref} {...props}>
+      <table className={styles.base({ className })} data-slot="table" ref={ref} {...props}>
         {children}
       </table>
     </div>

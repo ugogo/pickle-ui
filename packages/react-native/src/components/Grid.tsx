@@ -14,7 +14,7 @@ type GridPlaceContent = 'baseline' | 'stretch' | LayoutJustify;
 type GridTrackCount = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
 const grid = tv({
-  slots: { cell: 'flex-1', root: '', row: 'flex-row' },
+  slots: { base: '', cell: 'flex-1', row: 'flex-row' },
   // Cells are columns: `items-*` places an item across the cell's width and `justify-*` down its
   // height. `distribution` spreads the cells along each row and `placeContent` the rows down the
   // grid, like CSS `justify-content` and `align-content`. Cells share each row's width, so only a
@@ -38,14 +38,14 @@ const grid = tv({
       stretch: { cell: 'items-stretch' },
     },
     placeContent: {
-      around: { root: 'justify-around' },
-      baseline: { root: 'justify-start' },
-      between: { root: 'justify-between' },
-      center: { root: 'justify-center' },
-      end: { root: 'justify-end' },
-      evenly: { root: 'justify-evenly' },
-      start: { root: 'justify-start' },
-      stretch: { root: 'justify-start', row: 'grow' },
+      around: { base: 'justify-around' },
+      baseline: { base: 'justify-start' },
+      between: { base: 'justify-between' },
+      center: { base: 'justify-center' },
+      end: { base: 'justify-end' },
+      evenly: { base: 'justify-evenly' },
+      start: { base: 'justify-start' },
+      stretch: { base: 'justify-start', row: 'grow' },
     },
     // A cell can't stretch an item vertically, so `stretch` and `baseline` place it at the top; give
     // the item `flex-1` to fill its cell's height.
@@ -118,7 +118,7 @@ export function Grid({
 
   return (
     <View
-      className={styles.root({ className: [layout({ gapY }), className], placeContent })}
+      className={styles.base({ className: [layout({ gapY }), className], placeContent })}
       {...props}
     >
       {Array.from({ length: rowCount }, (_, row) => (
