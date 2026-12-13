@@ -60,6 +60,20 @@ function Icon({
   );
 }
 
+/** A labelled box for the layout stories. */
+function Item({ children, className }: { children: string; className?: string }) {
+  return (
+    <View
+      className={cn(
+        'border-border bg-muted items-center justify-center rounded-md border px-4 py-3',
+        className,
+      )}
+    >
+      <Text>{children}</Text>
+    </View>
+  );
+}
+
 // Same layout as `Story` in @pickle-ui/react, built on React Native
 // primitives: a 12rem column of row labels, then one column per matrix
 // column that grows from 12rem, like the web's `minmax(12rem, 1fr)`, since
@@ -162,6 +176,7 @@ function Section({ children, title }: { children: ReactNode; title: string }) {
 
 const Story = Object.assign(Layout, {
   Icon,
+  Item,
   Layout,
   Matrix,
   Section,

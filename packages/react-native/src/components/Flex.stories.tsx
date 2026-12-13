@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { Flex } from './Flex';
 import { Story } from './helpers/Story';
-import { StoryItem as Item } from './helpers/StoryItem';
 
 const meta = {
   component: Flex,
@@ -18,9 +17,9 @@ export const All: StoryDefinition = {
     <Story.Layout className="max-w-6xl" title="Flex">
       <Story.Section title="Direction and spacing">
         <Flex direction="column" gap={3}>
-          <Item className="min-h-16">First</Item>
-          <Item className="min-h-16">Second</Item>
-          <Item className="min-h-16">Third</Item>
+          <Story.Item className="min-h-16">First</Story.Item>
+          <Story.Item className="min-h-16">Second</Story.Item>
+          <Story.Item className="min-h-16">Third</Story.Item>
         </Flex>
       </Story.Section>
 
@@ -31,26 +30,26 @@ export const All: StoryDefinition = {
           gap={4}
           justify="between"
         >
-          <Item className="min-h-16 min-w-20">Start</Item>
-          <Item className="min-h-16 min-w-20">Center</Item>
-          <Item className="min-h-16 min-w-20">End</Item>
+          <Story.Item className="min-h-16 min-w-20">Start</Story.Item>
+          <Story.Item className="min-h-16 min-w-20">Center</Story.Item>
+          <Story.Item className="min-h-16 min-w-20">End</Story.Item>
         </Flex>
       </Story.Section>
 
       <Story.Section title="Wrapping">
         <Flex gap={3} wrap="wrap">
           {['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label) => (
-            <Item className="min-h-16 min-w-24" key={label}>
+            <Story.Item className="min-h-16 min-w-24" key={label}>
               {label}
-            </Item>
+            </Story.Item>
           ))}
         </Flex>
       </Story.Section>
 
       <Story.Section title="Responsive override">
         <Flex className="flex-col md:flex-row" gap={3}>
-          <Item className="min-h-16">Column on small screens</Item>
-          <Item className="min-h-16">Row from md</Item>
+          <Story.Item className="min-h-16">Column on small screens</Story.Item>
+          <Story.Item className="min-h-16">Row from md</Story.Item>
         </Flex>
       </Story.Section>
     </Story.Layout>
