@@ -5,7 +5,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
  * font sizes, so they must not be mistaken for text colors and dropped next
  * to one.
  */
-const twMerge = extendTailwindMerge({
+export const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: ['body', 'code', 'h1', 'h2', 'h3', 'h4', 'lead', 'small'],

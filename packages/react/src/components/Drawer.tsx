@@ -8,6 +8,8 @@ import { Button } from './Button';
 import { dialog } from './styles/dialog';
 import { drawer } from './styles/drawer';
 
+const dialogStyles = dialog();
+
 // Fills the gap past the screen edge when a drag pulls a docked drawer inwards.
 const edgeFill = cn(
   'after:bg-popover after:pointer-events-none after:absolute after:inset-y-0',
@@ -170,7 +172,7 @@ function DrawerContent({
 function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
   return (
     <DrawerPrimitive.Description
-      className={cn(dialog.description, className)}
+      className={cn(dialogStyles.description(), className)}
       data-slot="drawer-description"
       {...props}
     />
@@ -180,7 +182,9 @@ function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
 function DrawerFooter({ className, ...props }: DrawerFooterProps) {
   return (
     <div
-      className={cn(dialog.footer, 'bg-muted/72 mt-auto border-t px-6 py-4', className)}
+      className={dialogStyles.footer({
+        className: ['bg-muted/72 mt-auto border-t px-6 py-4', className],
+      })}
       data-slot="drawer-footer"
       {...props}
     />
@@ -224,7 +228,7 @@ function DrawerRoot(props: DrawerProps) {
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
   return (
     <DrawerPrimitive.Title
-      className={cn(dialog.title, className)}
+      className={cn(dialogStyles.title(), className)}
       data-slot="drawer-title"
       {...props}
     />

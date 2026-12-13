@@ -1,69 +1,46 @@
-import { cva, type VariantProps } from 'class-variance-authority';
 import { Children, isValidElement } from 'react';
 import { Text, View } from 'react-native';
+import { type VariantProps } from 'tailwind-variants/lite';
 
-import { cn } from '../lib/cn';
+import { tv } from '../lib/tv';
 
 // Same variants and sizes as `Badge` in @pickle-ui/react.
-const badgeVariants = cva(
-  ['flex-row items-center justify-center gap-1 self-start rounded-sm border', 'border-transparent'],
-  {
-    defaultVariants: { size: 'md', variant: 'default' },
-    variants: {
-      size: {
-        lg: 'h-7 min-w-7 px-2',
-        md: 'h-6 min-w-6 px-1.5',
-        sm: 'h-5 min-w-5 px-1.5',
-      },
-      variant: {
-        default: 'bg-primary',
-        destructive: 'bg-destructive',
-        error: 'bg-destructive-subtle',
-        expired: 'bg-secondary',
-        failed: 'bg-destructive-subtle',
-        info: 'bg-info-subtle',
-        inProgress: 'bg-info-subtle',
-        inReview: 'bg-warning-subtle',
-        outline: 'border-input bg-background dark:bg-input/32',
-        pending: 'bg-warning-subtle',
-        secondary: 'bg-secondary',
-        submitted: 'bg-info-subtle',
-        success: 'bg-success-subtle',
-        warning: 'bg-warning-subtle',
-      },
-    },
-  },
-);
-
-const labelVariants = cva('font-sans font-medium', {
+const badge = tv({
   defaultVariants: { size: 'md', variant: 'default' },
+  slots: {
+    base: [
+      'flex-row items-center justify-center gap-1 self-start rounded-sm border',
+      'border-transparent',
+    ],
+    label: 'font-sans font-medium',
+  },
   variants: {
     size: {
-      lg: 'text-sm',
-      md: 'text-xs',
-      sm: 'text-[10px] leading-3',
+      lg: { base: 'h-7 min-w-7 px-2', label: 'text-sm' },
+      md: { base: 'h-6 min-w-6 px-1.5', label: 'text-xs' },
+      sm: { base: 'h-5 min-w-5 px-1.5', label: 'text-[10px] leading-3' },
     },
     variant: {
-      default: 'text-primary-foreground',
-      destructive: 'text-destructive-foreground',
-      error: 'text-destructive-subtle-foreground',
-      expired: 'text-secondary-foreground',
-      failed: 'text-destructive-subtle-foreground',
-      info: 'text-info-subtle-foreground',
-      inProgress: 'text-info-subtle-foreground',
-      inReview: 'text-warning-subtle-foreground',
-      outline: 'text-foreground',
-      pending: 'text-warning-subtle-foreground',
-      secondary: 'text-secondary-foreground',
-      submitted: 'text-info-subtle-foreground',
-      success: 'text-success-subtle-foreground',
-      warning: 'text-warning-subtle-foreground',
+      default: { base: 'bg-primary', label: 'text-primary-foreground' },
+      destructive: { base: 'bg-destructive', label: 'text-destructive-foreground' },
+      error: { base: 'bg-destructive-subtle', label: 'text-destructive-subtle-foreground' },
+      expired: { base: 'bg-secondary', label: 'text-secondary-foreground' },
+      failed: { base: 'bg-destructive-subtle', label: 'text-destructive-subtle-foreground' },
+      info: { base: 'bg-info-subtle', label: 'text-info-subtle-foreground' },
+      inProgress: { base: 'bg-info-subtle', label: 'text-info-subtle-foreground' },
+      inReview: { base: 'bg-warning-subtle', label: 'text-warning-subtle-foreground' },
+      outline: { base: 'border-input bg-background dark:bg-input/32', label: 'text-foreground' },
+      pending: { base: 'bg-warning-subtle', label: 'text-warning-subtle-foreground' },
+      secondary: { base: 'bg-secondary', label: 'text-secondary-foreground' },
+      submitted: { base: 'bg-info-subtle', label: 'text-info-subtle-foreground' },
+      success: { base: 'bg-success-subtle', label: 'text-success-subtle-foreground' },
+      warning: { base: 'bg-warning-subtle', label: 'text-warning-subtle-foreground' },
     },
   },
 });
 
 export type BadgeProps = React.ComponentProps<typeof View> &
-  VariantProps<typeof badgeVariants> & {
+  VariantProps<typeof badge> & {
     /** Text is wrapped in the label; other children, such as icons, render as they are. */
     children: React.ReactNode;
     labelClassName?: string;
@@ -77,11 +54,13 @@ export function Badge({
   variant = 'default',
   ...props
 }: BadgeProps) {
+  const styles = badge({ size, variant });
+
   return (
-    <View className={cn(badgeVariants({ size, variant }), className)} {...props}>
+    <View className={styles.base({ className })} {...props}>
       {Children.map(children, (child) =>
         typeof child === 'string' || typeof child === 'number' ? (
-          <Text className={cn(labelVariants({ size, variant }), labelClassName)}>{child}</Text>
+          <Text className={styles.label({ className: labelClassName })}>{child}</Text>
         ) : isValidElement(child) ? (
           child
         ) : null,

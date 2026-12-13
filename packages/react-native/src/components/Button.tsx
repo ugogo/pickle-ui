@@ -1,133 +1,113 @@
-import { cva, type VariantProps } from 'class-variance-authority';
 import { Children, isValidElement } from 'react';
 import { type Insets, Pressable, Text, View } from 'react-native';
+import { type VariantProps } from 'tailwind-variants/lite';
 
-import { cn } from '../lib/cn';
+import { tv } from '../lib/tv';
 import { Spinner } from './Spinner';
 
 // Same variants, sizes and dimensions as `Button` in @pickle-ui/react on a
 // phone, with the same text sizes. `hitSlop` stretches every size to a
 // 44pt touch target, like the web's `pointer-coarse` hit area.
-const buttonVariants = cva(
-  'flex-row items-center justify-center gap-2 rounded-lg border disabled:opacity-64',
-  {
-    defaultVariants: { size: 'md', variant: 'default' },
-    variants: {
-      size: {
-        icon: 'size-8',
-        'icon-lg': 'size-9',
-        'icon-sm': 'size-7',
-        'icon-xl': 'size-10',
-        'icon-xs': 'size-6 rounded-md',
-        lg: 'h-9 px-3.5',
-        md: 'h-8 px-3',
-        sm: 'h-7 gap-1.5 px-2.5',
-        xl: 'h-10 px-4',
-        xs: 'h-6 gap-1 rounded-md px-2',
-      },
-      variant: {
-        default: [
+const button = tv({
+  compoundVariants: [{ className: { label: 'underline' }, pressed: true, variant: 'link' }],
+  defaultVariants: { size: 'md', variant: 'default' },
+  slots: {
+    base: 'flex-row items-center justify-center gap-2 rounded-lg border disabled:opacity-64',
+    // The web's 1px inner highlight on solid buttons. Uniwind draws
+    // `inset-shadow` outside the view, so a top border on an overlay stands in.
+    highlight: 'absolute inset-0 rounded-lg border-t',
+    label: 'font-sans font-medium',
+    // Sized and dimmed like the web button's icons, in the label's color.
+    spinner: 'size-4 opacity-80',
+  },
+  variants: {
+    pressed: {
+      false: { highlight: 'border-white/16' },
+      true: { highlight: 'border-black/8' },
+    },
+    size: {
+      icon: { base: 'size-8', label: 'text-sm' },
+      'icon-lg': { base: 'size-9', label: 'text-sm' },
+      'icon-sm': { base: 'size-7', label: 'text-sm' },
+      'icon-xl': { base: 'size-10', label: 'text-sm' },
+      'icon-xs': { base: 'size-6 rounded-md', highlight: 'rounded-md', label: 'text-sm' },
+      lg: { base: 'h-9 px-3.5', label: 'text-sm' },
+      md: { base: 'h-8 px-3', label: 'text-sm' },
+      sm: { base: 'h-7 gap-1.5 px-2.5', label: 'text-sm' },
+      xl: { base: 'h-10 px-4', label: 'text-base' },
+      xs: { base: 'h-6 gap-1 rounded-md px-2', highlight: 'rounded-md', label: 'text-xs' },
+    },
+    variant: {
+      default: {
+        base: [
           'border-primary bg-primary shadow-primary/24 shadow-xs',
           'active:bg-primary/90',
           'disabled:shadow-none',
         ],
-        destructive: [
+        label: 'text-primary-foreground',
+        spinner: 'text-primary-foreground',
+      },
+      destructive: {
+        base: [
           'border-destructive bg-destructive shadow-destructive/24 shadow-xs',
           'active:bg-destructive/90',
           'disabled:shadow-none',
         ],
-        ghost: 'active:bg-accent border-transparent',
-        'ghost-destructive': 'active:bg-accent border-transparent',
-        link: 'border-transparent',
-        outline: [
+        label: 'text-destructive-foreground',
+        spinner: 'text-destructive-foreground',
+      },
+      ghost: {
+        base: 'active:bg-accent border-transparent',
+        label: 'text-foreground',
+        spinner: 'text-foreground',
+      },
+      'ghost-destructive': {
+        base: 'active:bg-accent border-transparent',
+        label: 'text-destructive-subtle-foreground',
+        spinner: 'text-destructive-subtle-foreground',
+      },
+      link: {
+        base: 'border-transparent',
+        label: 'text-foreground',
+        spinner: 'text-foreground',
+      },
+      outline: {
+        base: [
           'border-input bg-popover shadow-xs shadow-black/5',
           'active:bg-accent/50',
           'dark:bg-input/32 dark:active:bg-input/64',
           'disabled:shadow-none',
         ],
-        'outline-destructive': [
+        label: 'text-foreground',
+        spinner: 'text-foreground',
+      },
+      'outline-destructive': {
+        base: [
           'border-input bg-popover shadow-xs shadow-black/5',
           'active:border-destructive/32 active:bg-destructive/4',
           'dark:bg-input/32',
           'disabled:shadow-none',
         ],
-        secondary: 'bg-secondary active:bg-secondary/80 border-transparent',
-        'secondary-destructive':
-          'bg-destructive-subtle active:bg-destructive-subtle/80 border-transparent',
+        label: 'text-destructive-subtle-foreground',
+        spinner: 'text-foreground',
+      },
+      secondary: {
+        base: 'bg-secondary active:bg-secondary/80 border-transparent',
+        label: 'text-secondary-foreground',
+        spinner: 'text-secondary-foreground',
+      },
+      'secondary-destructive': {
+        base: 'bg-destructive-subtle active:bg-destructive-subtle/80 border-transparent',
+        label: 'text-destructive-subtle-foreground',
+        spinner: 'text-destructive-subtle-foreground',
       },
     },
   },
-);
-
-const labelVariants = cva('font-sans font-medium', {
-  compoundVariants: [{ className: 'underline', pressed: true, variant: 'link' }],
-  defaultVariants: { size: 'md', variant: 'default' },
-  variants: {
-    pressed: { false: '', true: '' },
-    size: {
-      icon: 'text-sm',
-      'icon-lg': 'text-sm',
-      'icon-sm': 'text-sm',
-      'icon-xl': 'text-sm',
-      'icon-xs': 'text-sm',
-      lg: 'text-sm',
-      md: 'text-sm',
-      sm: 'text-sm',
-      xl: 'text-base',
-      xs: 'text-xs',
-    },
-    variant: {
-      default: 'text-primary-foreground',
-      destructive: 'text-destructive-foreground',
-      ghost: 'text-foreground',
-      'ghost-destructive': 'text-destructive-subtle-foreground',
-      link: 'text-foreground',
-      outline: 'text-foreground',
-      'outline-destructive': 'text-destructive-subtle-foreground',
-      secondary: 'text-secondary-foreground',
-      'secondary-destructive': 'text-destructive-subtle-foreground',
-    },
-  },
 });
 
-// Sized and dimmed like the web button's icons, in the label's color.
-const spinnerVariants = cva('size-4 opacity-80', {
-  variants: {
-    variant: {
-      default: 'text-primary-foreground',
-      destructive: 'text-destructive-foreground',
-      ghost: 'text-foreground',
-      'ghost-destructive': 'text-destructive-subtle-foreground',
-      link: 'text-foreground',
-      outline: 'text-foreground',
-      'outline-destructive': 'text-foreground',
-      secondary: 'text-secondary-foreground',
-      'secondary-destructive': 'text-destructive-subtle-foreground',
-    },
-  },
-});
-
-// The web's 1px inner highlight on solid buttons. Uniwind draws
-// `inset-shadow` outside the view, so a top border on an overlay stands in.
-const highlightVariants = cva('absolute inset-0 rounded-lg border-t', {
-  variants: {
-    pressed: { false: 'border-white/16', true: 'border-black/8' },
-    size: {
-      icon: '',
-      'icon-lg': '',
-      'icon-sm': '',
-      'icon-xl': '',
-      'icon-xs': 'rounded-md',
-      lg: '',
-      md: '',
-      sm: '',
-      xl: '',
-      xs: 'rounded-md',
-    },
-  },
-});
-
-type ButtonSize = NonNullable<VariantProps<typeof buttonVariants>['size']>;
+type ButtonSize = NonNullable<ButtonVariants['size']>;
+// `pressed` is the button's own state, not a prop.
+type ButtonVariants = Omit<VariantProps<typeof button>, 'pressed'>;
 
 // Half the gap between each size and a 44pt touch target, vertical only for
 // buttons with a label, whose width already reaches it.
@@ -144,8 +124,8 @@ const HIT_SLOP: Record<ButtonSize, Insets | number> = {
   xs: { bottom: 10, top: 10 },
 };
 
-export type ButtonProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> &
-  VariantProps<typeof buttonVariants> & {
+export type ButtonProps = ButtonVariants &
+  Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
     /**
      * Text is wrapped in the label; other children, such as icons, render as
      * they are. Icon-only buttons need an `icon*` size and an
@@ -187,6 +167,7 @@ export function Button({
   const isDisabled = Boolean(disabled || loading);
   const isSolid = variant === 'default' || variant === 'destructive';
   const iconSides = getIconSides(children);
+  const styles = button({ size, variant });
 
   return (
     <Pressable
@@ -197,31 +178,31 @@ export function Button({
         disabled: isDisabled,
       }}
       // Before `className`, so a consumer's padding replaces the trim.
-      className={cn(
-        buttonVariants({ size, variant }),
-        iconSides.start && size && iconStartPadding[size],
-        iconSides.end && size && iconEndPadding[size],
-        className,
-      )}
+      className={styles.base({
+        className: [
+          iconSides.start && iconStartPadding[size],
+          iconSides.end && iconEndPadding[size],
+          className,
+        ],
+      })}
       disabled={isDisabled}
-      hitSlop={size ? HIT_SLOP[size] : undefined}
+      hitSlop={HIT_SLOP[size]}
       {...props}
     >
       {({ pressed }) => (
         <>
           {isSolid && !isDisabled ? (
-            <View className={highlightVariants({ pressed, size })} pointerEvents="none" />
+            <View className={styles.highlight({ pressed })} pointerEvents="none" />
           ) : null}
           {/* While loading, the content stays in place, invisible, so the
               button keeps its width under the spinner. */}
           {Children.map(children, (child) =>
             typeof child === 'string' || typeof child === 'number' ? (
               <Text
-                className={cn(
-                  labelVariants({ pressed, size, variant }),
-                  loading && 'opacity-0',
-                  labelClassName,
-                )}
+                className={styles.label({
+                  className: [loading && 'opacity-0', labelClassName],
+                  pressed,
+                })}
               >
                 {child}
               </Text>
@@ -235,7 +216,7 @@ export function Button({
           )}
           {loading ? (
             <View className="absolute">
-              <Spinner aria-hidden className={spinnerVariants({ variant })} />
+              <Spinner aria-hidden className={styles.spinner()} />
             </View>
           ) : null}
         </>

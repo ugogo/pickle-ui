@@ -79,7 +79,9 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Shared parts**: a part one component owns and another builds on stays in the owner's module as a named export, never in its entry (`Drawer` → `BottomSheet`, `Popover` → `ColorPicker`). Share components within a family built on one Base UI primitive; across primitives, share styles.
 - **Shared styles** (web): a look several components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
   - Each file exports one object named after the family, its keys named after parts (`field.label`, `popup.item`, `focus.ring`).
-  - A key is `cn(…)`, or `cva(…)` when a prop picks its classes (`dialog.popup({ size })`). oxlint doesn't check bare strings and arrays. A component adds its own variants with `cva([field.control, …], { variants })`.
+  - A key is `cn(…)`, or `cva(…)` when a prop picks its classes. oxlint doesn't check bare strings and arrays. A component adds its own variants with `cva([field.control, …], { variants })`.
+  - `dialog` is a `tv` from `lib/tv` instead, with one slot per part: `const styles = dialog()`, then `styles.popup({ size })`. It pilots `tv` as a replacement for `cva`, along with `Card` and React Native's `Button` and `Badge`.
+  - A `tv` slot takes `className` (`styles.header({ className })`), except on a Base UI part, whose `className` can be a function: use `cn(styles.title(), className)` there.
   - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant. One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
   - Keep a look with one user in its component, and repeat one or two classes rather than share them.
 - Stories and components import helpers from `./helpers/…` (`../helpers/…` from `src/components/form`).
