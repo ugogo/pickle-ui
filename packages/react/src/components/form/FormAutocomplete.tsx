@@ -38,13 +38,8 @@ function FormAutocompleteRoot<Item>({ name, ...props }: FormAutocompleteProps<It
     name,
   });
 
-  const control = React.useMemo(
-    () => ({ name: field.name, onBlur: field.onBlur }),
-    [field.name, field.onBlur],
-  );
-
   return (
-    <FormControlContext.Provider value={control}>
+    <FormControlContext.Provider value={field}>
       <Autocomplete<Item>
         {...props}
         inputRef={field.ref}

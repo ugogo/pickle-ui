@@ -18,13 +18,8 @@ function FormSelectRoot({ name, ...props }: FormSelectProps) {
     name,
   });
 
-  const control = React.useMemo(
-    () => ({ name: field.name, onBlur: field.onBlur }),
-    [field.name, field.onBlur],
-  );
-
   return (
-    <FormControlContext.Provider value={control}>
+    <FormControlContext.Provider value={field}>
       <Select
         {...props}
         inputRef={field.ref}
