@@ -63,15 +63,13 @@ function useColorPickerState({
   function setHsv(nextHsv: HSVColorValue) {
     if (readOnly) return;
 
-    const nextColor = hsvToRgb(nextHsv);
+    const text = colorToString(nextHsv, format);
 
-    // A grey's hue moves without changing the color.
-    if (isColorEqual(color, nextColor)) {
+    // Some edits change neither the color nor its text, like the hue of a grey in hex.
+    if (isColorEqual(color, hsvToRgb(nextHsv)) && text === colorToString(hsv, format)) {
       setPicked({ hsv: nextHsv, text: value ?? picked.text });
       return;
     }
-
-    const text = colorToString(nextHsv, format);
 
     setPicked({ hsv: nextHsv, text });
     onValueChange?.(text);

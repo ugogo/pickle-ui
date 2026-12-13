@@ -120,6 +120,51 @@ describe('ColorPicker value', () => {
     expect(screen.getByLabelText('Hue')).toHaveValue('200');
   });
 
+  it('reports an HSB edit too small to change the RGB color', () => {
+    const handleValueChange = vi.fn();
+
+    render(
+      <ColorPicker
+        defaultFormat="hsb"
+        defaultValue="#05070a"
+        inline
+        onValueChange={handleValueChange}
+      >
+        {controls}
+      </ColorPicker>,
+    );
+
+    for (const hue of [212, 211, 210]) {
+      change(screen.getByRole('textbox', { name: /Hue/ }), hue);
+    }
+
+    expect(handleValueChange.mock.calls).toEqual([
+      ['hsb(212, 50%, 4%)'],
+      ['hsb(211, 50%, 4%)'],
+      ['hsb(210, 50%, 4%)'],
+    ]);
+  });
+
+  it('picks from the screen and keeps the alpha', async () => {
+    vi.stubGlobal(
+      'EyeDropper',
+      class {
+        open = () => Promise.resolve({ sRGBHex: '#16a34a' });
+      },
+    );
+
+    render(
+      <ColorPicker defaultValue="#3b82f680" inline>
+        {controls}
+      </ColorPicker>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pick from screen' }));
+
+    expect(await screen.findByDisplayValue('#16a34a')).toBeInTheDocument();
+    expect(fieldValues()).toEqual(['#16a34a', '50']);
+  });
+
   it('shows the value the app gives, not the edit it ignored', () => {
     const { rerender } = render(
       <ColorPicker inline value="#3b82f6">

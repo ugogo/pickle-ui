@@ -9,4 +9,4 @@
 - A controlled hex `value` no longer resets the alpha on the next edit, and the hue of a grey can be typed in the HSB field.
 - `onOpenChange` no longer fires when the `open` prop changes.
 - `ColorPicker.Input` follows its own `disabled` and `readOnly`. With `withoutAlpha`, its hex field sits in an `InputGroup` like the other formats, so `className` goes to the group.
-- The HSB text matches the HSB fields. It could differ by 1.
+- The HSB text matches the HSB fields. It could differ by 1. `onValueChange` also fires when only that text changes, as with the hue of a grey.
