@@ -4,7 +4,7 @@ import { Field } from '@base-ui/react/field';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-import { field } from '../_internal/field-styles';
+import { field } from '../styles/field';
 
 type FormLabelProps = React.ComponentProps<typeof Field.Label>;
 

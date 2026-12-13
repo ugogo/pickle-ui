@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import { popup } from './_internal/popup-styles';
+import { popup } from './styles/popup';
 import { Text, type TextProps } from './Text';
 
 type MenuCheckboxItemProps = React.ComponentProps<typeof MenuPrimitive.CheckboxItem>;
@@ -27,10 +27,11 @@ type MenuSubProps = React.ComponentProps<typeof MenuPrimitive.SubmenuRoot>;
 type MenuSubTriggerProps = React.ComponentProps<typeof MenuPrimitive.SubmenuTrigger>;
 type MenuTriggerProps = React.ComponentProps<typeof MenuPrimitive.Trigger>;
 
-const menuPopupClassName = [
+const menuSurface = cn(
   popup.surface,
-  'max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto p-1 outline-none',
-];
+  'max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto',
+  'p-1 outline-none',
+);
 
 const menuItemVariants = cva(popup.item, {
   defaultVariants: {
@@ -84,7 +85,7 @@ function MenuContent({
         sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup
-          className={cn(menuPopupClassName, className)}
+          className={cn(menuSurface, className)}
           data-slot="menu-content"
           {...props}
         />
@@ -187,7 +188,7 @@ function MenuSubContent({
         sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup
-          className={cn(menuPopupClassName, className)}
+          className={cn(menuSurface, className)}
           data-slot="menu-sub-content"
           {...props}
         />

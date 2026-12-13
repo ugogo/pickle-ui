@@ -155,6 +155,23 @@ export default defineConfig({
         ],
       },
     },
+    // The public files export components, never what those are built from.
+    {
+      files: ['packages/{react,react-native}/src/{index,entries/*}.ts'],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          {
+            patterns: [
+              {
+                message: 'Not public API: import a component, not its internals or styles.',
+                regex: '^@/|/components/(_internal|styles)/',
+              },
+            ],
+          },
+        ],
+      },
+    },
 
     {
       env: { node: true },

@@ -5,7 +5,7 @@ import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-import { field } from '../_internal/field-styles';
+import { field } from '../styles/field';
 
 const inputVariants = cva(
   [

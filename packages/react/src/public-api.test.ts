@@ -25,6 +25,55 @@ const entryNames = readdirSync(entriesDir)
 const exportNames = Object.keys(publicApi).sort();
 
 describe('public API', () => {
+  it('only changes its names on purpose', () => {
+    expect(exportNames).toMatchInlineSnapshot(`
+      [
+        "Alert",
+        "AlertDialog",
+        "Avatar",
+        "Badge",
+        "BottomSheet",
+        "Button",
+        "Card",
+        "Checkbox",
+        "ColorPicker",
+        "Combobox",
+        "Dialog",
+        "Drawer",
+        "Flex",
+        "Form",
+        "Grid",
+        "Group",
+        "Input",
+        "InputGroup",
+        "Menu",
+        "Popover",
+        "Progress",
+        "RadioGroup",
+        "ScrollArea",
+        "Select",
+        "Separator",
+        "Slider",
+        "Spinner",
+        "Switch",
+        "Table",
+        "Tabs",
+        "Text",
+        "Textarea",
+        "Toast",
+        "Tooltip",
+        "XStack",
+        "YStack",
+        "badgeVariants",
+        "buttonVariants",
+        "cn",
+        "createTheme",
+        "textVariants",
+        "themeToCss",
+      ]
+    `);
+  });
+
   it('only exports components and the allowed helpers', () => {
     const unexpected = exportNames.filter(
       (name) => !NON_COMPONENT_EXPORTS.includes(name) && !/^[A-Z][A-Za-z]*$/.test(name),

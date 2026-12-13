@@ -6,7 +6,7 @@ import * as React from 'react';
 import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect';
 import { useComposedRefs } from '../lib/compose-refs';
 import { cn } from '../lib/utils';
-import { buttonPressClassName } from './Button';
+import { focus } from './styles/focus';
 
 type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
 type TabsPanelProps = React.ComponentProps<typeof TabsPrimitive.Panel>;
@@ -91,12 +91,7 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
 function TabsPanel({ className, ...props }: TabsPanelProps) {
   return (
     <TabsPrimitive.Panel
-      className={cn(
-        'rounded-lg outline-none',
-        'focus-visible:ring-ring focus-visible:ring-offset-background',
-        'focus-visible:ring-2 focus-visible:ring-offset-1',
-        className,
-      )}
+      className={cn(focus.ring, 'rounded-lg', className)}
       data-slot="tabs-panel"
       {...props}
     />
@@ -112,14 +107,13 @@ function TabsTab({ className, ...props }: TabsTabProps) {
   return (
     <TabsPrimitive.Tab
       className={cn(
-        buttonPressClassName,
+        focus.ring,
         'bg-muted text-foreground relative inline-flex h-8 shrink-0 cursor-pointer',
         'items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium',
-        'whitespace-nowrap transition-[color,background-color,scale] outline-none',
+        'whitespace-nowrap transition-[color,background-color,scale]',
+        'motion-safe:active:scale-[0.96]',
         'not-data-active:hover:bg-accent',
         'data-active:bg-primary data-active:text-primary-foreground',
-        'focus-visible:ring-ring focus-visible:ring-offset-background',
-        'focus-visible:ring-2 focus-visible:ring-offset-1',
         'pointer-coarse:after:absolute pointer-coarse:after:size-full',
         'pointer-coarse:after:min-h-11',
         'disabled:pointer-events-none disabled:opacity-64',

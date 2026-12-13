@@ -2,10 +2,25 @@
 
 import { Radio as RadioPrimitive } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
+import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { field } from '../_internal/field-styles';
+import { field } from '../styles/field';
+
+const radioVariants = cva(
+  [
+    field.control,
+    'peer group/radio border-input bg-background',
+    'cursor-pointer justify-center rounded-full border',
+    'transition-[border-color,box-shadow]',
+    'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
+    'aria-invalid:ring-[3px]',
+    'dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
+    'data-checked:border-primary',
+  ],
+  { variants: { size: { md: 'size-4', sm: 'size-3.5' } } },
+);
 
 type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
   classNames?: SlotClassNames<'indicator' | 'label'>;
@@ -63,19 +78,7 @@ function RadioGroupItemControl({
 }: RadioGroupItemProps) {
   return (
     <RadioPrimitive.Root
-      className={cn(
-        field.control,
-        'peer group/radio border-input bg-background',
-        'cursor-pointer justify-center rounded-full border',
-        'transition-[border-color,box-shadow]',
-        'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
-        'aria-invalid:ring-[3px]',
-        'dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
-        'data-checked:border-primary',
-        'data-[size=md]:size-4',
-        'data-[size=sm]:size-3.5',
-        className,
-      )}
+      className={cn(radioVariants({ size }), className)}
       data-size={size}
       data-slot="radio"
       {...props}

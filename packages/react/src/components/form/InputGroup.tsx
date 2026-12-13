@@ -4,8 +4,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-import { field } from '../_internal/field-styles';
 import { Button, type ButtonProps } from '../Button';
+import { field } from '../styles/field';
 import { Input, type InputProps } from './Input';
 
 const inputGroupAddonVariants = cva(

@@ -1,0 +1,20 @@
+import { cn } from '../../lib/utils';
+
+// iOS sheet curve, as in coss ui's Drawer. Moves use `transform`, which Base
+// UI's inline drag offset replaces, where `translate-*` would add to it.
+const motion = cn('duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none');
+
+/** Shared look for `Drawer` and `BottomSheet`. */
+const drawer = {
+  /** How far the popup floats from the screen's edges, read through `--inset`. */
+  inset: cn('[--inset:--spacing(2)] sm:[--inset:--spacing(4)]'),
+  motion,
+  /** How the popup follows a drag and settles. */
+  swipe: cn(
+    'transition-transform data-swiping:select-none',
+    'data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)]',
+    motion,
+  ),
+};
+
+export { drawer };

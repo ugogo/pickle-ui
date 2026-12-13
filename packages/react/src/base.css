@@ -75,14 +75,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /**
- * Shared focus-visible ring for components that opt into focus-ring.
- */
-@utility focus-ring {
-  @apply transition-shadow outline-none;
-  @apply focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:outline-none;
-}
-
-/**
  * Fades the ends of a horizontal scroller past which content hides, in CSS: a
  * scroll-driven animation sets each end's width. Where it can't scroll, or
  * the browser has no scroll-driven animations, nothing fades.
