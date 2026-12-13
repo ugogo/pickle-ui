@@ -19,6 +19,14 @@ function FormRadioGroupRoot({ id, name, ...props }: FormRadioGroupProps) {
       {...controlProps}
       inputRef={field.ref}
       name={field.name}
+      onBlur={(event) => {
+        // Moving between the radios stays in the field.
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          field.onBlur();
+        }
+
+        props.onBlur?.(event);
+      }}
       onValueChange={(value, eventDetails) => {
         field.onChange(value);
         props.onValueChange?.(value, eventDetails);

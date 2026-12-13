@@ -50,7 +50,6 @@ function FormFieldRoot({
   const { errors } = useFormState({
     control,
     disabled: !name,
-    exact: true,
     name,
   });
 

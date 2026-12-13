@@ -45,7 +45,6 @@ export function FormField({
   const { errors } = useFormState({
     control,
     disabled: !name,
-    exact: true,
     name,
   });
   const errorMessage = error ?? getErrorMessage(name && get(errors, name));

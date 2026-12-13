@@ -80,7 +80,7 @@ const buttonVariants = tv({
       ],
       link: [
         'border-transparent text-foreground underline-offset-4',
-        'active:scale-100',
+        'motion-safe:active:scale-100',
         'hover:underline',
         'data-pressed:underline',
         '*:data-[slot=button-loading-indicator]:text-foreground',

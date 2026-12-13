@@ -35,6 +35,22 @@ describe('Text', () => {
     expect(styled).toHaveAttribute('data-truncate', '');
   });
 
+  it('drops the classes that would wrap a truncated text again', () => {
+    render(
+      <>
+        <Text truncate>Prop</Text>
+        <Text className="truncate" variant="h3">
+          Class
+        </Text>
+      </>,
+    );
+
+    expect(screen.getByText('Prop')).toHaveClass('truncate');
+    expect(screen.getByText('Prop')).not.toHaveClass('text-pretty');
+    expect(screen.getByText('Class')).toHaveClass('truncate');
+    expect(screen.getByText('Class')).not.toHaveClass('text-balance');
+  });
+
   it('keeps the body size next to a tone color', () => {
     render(<Text tone="muted">Muted body size</Text>);
     const el = screen.getByText('Muted body size');

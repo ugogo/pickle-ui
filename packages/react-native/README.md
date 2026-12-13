@@ -10,7 +10,8 @@ rendered in the browser through react-native-web.
 
 ## Use Pickle UI
 
-In an Expo app, install the package with Uniwind and Tailwind:
+In an Expo app, install the package with Uniwind and Tailwind CSS v4.2 or
+later:
 
 ```bash
 npx expo install @pickle-ui/react-native@beta uniwind tailwindcss @expo/ui

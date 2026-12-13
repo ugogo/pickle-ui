@@ -2,7 +2,12 @@
 
 import * as React from 'react';
 
-import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
+import {
+  FormControlContext,
+  useFieldControl,
+  useFieldValue,
+  type WithoutAriaInvalid,
+} from './Form.context';
 import { Select, type SelectProps } from './Select';
 
 type FormSelectProps = WithoutAriaInvalid<SelectProps>;
@@ -13,27 +18,57 @@ function FormSelectRoot({ name, ...props }: FormSelectProps) {
     name,
   });
 
+  const control = React.useMemo(
+    () => ({ name: field.name, onBlur: field.onBlur }),
+    [field.name, field.onBlur],
+  );
+
   return (
-    <Select
-      {...props}
-      inputRef={field.ref}
-      name={field.name}
-      onValueChange={(value, eventDetails) => {
-        field.onChange(value);
-        props.onValueChange?.(value, eventDetails);
-      }}
-      value={field.value}
-    />
+    <FormControlContext.Provider value={control}>
+      <Select
+        {...props}
+        inputRef={field.ref}
+        name={field.name}
+        onOpenChange={(open, eventDetails) => {
+          // Tabbing out of the open list skips the trigger, so its blur never comes.
+          if (!open && eventDetails.reason === 'focus-out') {
+            field.onBlur();
+          }
+
+          props.onOpenChange?.(open, eventDetails);
+        }}
+        onValueChange={(value, eventDetails) => {
+          field.onChange(value);
+          props.onValueChange?.(value, eventDetails);
+        }}
+        value={field.value}
+      />
+    </FormControlContext.Provider>
   );
 }
 
 function FormSelectTrigger({
   id,
+  onBlur,
   ...props
 }: WithoutAriaInvalid<React.ComponentProps<typeof Select.Trigger>>) {
-  const controlProps = useFieldControl({ id });
+  const control = React.useContext(FormControlContext);
+  const controlProps = useFieldControl({ id, name: control?.name });
 
-  return <Select.Trigger {...props} {...controlProps} />;
+  return (
+    <Select.Trigger
+      {...props}
+      {...controlProps}
+      onBlur={(event) => {
+        // Opening the list moves the focus into it, which doesn't leave the field.
+        if (event.currentTarget.getAttribute('aria-expanded') !== 'true') {
+          control?.onBlur();
+        }
+
+        onBlur?.(event);
+      }}
+    />
+  );
 }
 
 const FormSelect = Object.assign(FormSelectRoot, {

@@ -15,6 +15,8 @@ const tabs = tv({
       // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
       'scroll-fade-x -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain',
       'p-1 scrollbar-none',
+      // Room for the tabs' 44px touch targets, which the list would clip.
+      'pointer-coarse:-my-1.5 pointer-coarse:py-1.5',
       'data-[orientation=vertical]:flex-col',
       '[&::-webkit-scrollbar]:hidden',
     ],

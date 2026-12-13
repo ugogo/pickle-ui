@@ -121,7 +121,10 @@ export const All: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Truncation">
-        <div className="max-w-xs">
+        <div className="flex max-w-xs flex-col gap-4">
+          <Text className="border border-dashed" truncate variant="h3">
+            A heading that is too long for its line
+          </Text>
           <Text className="border border-dashed" truncate variant="body">
             This is a very long line of text that will be truncated because there is not enough
             horizontal space to display it all.

@@ -100,7 +100,7 @@
     "react": "^19.0.0",
     "react-hook-form": "^7.0.0",
     "react-native": "*",
-    "tailwindcss": "^4.0.0",
+    "tailwindcss": "^4.2.0",
     "uniwind": "^1.13.0"
   }
 }

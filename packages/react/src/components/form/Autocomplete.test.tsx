@@ -96,7 +96,7 @@ describe('Autocomplete', () => {
     expect(handleValueChange).toHaveBeenLastCalledWith('Banana', expect.anything());
   });
 
-  it('opens on focus, unless openOnInputClick is off', () => {
+  it('opens when tabbed to, unless openOnInputClick is off', () => {
     const handleOpenChange = vi.fn();
     const renderFruit = (openOnInputClick?: boolean) => (
       <Autocomplete
@@ -110,16 +110,36 @@ describe('Autocomplete', () => {
         </Autocomplete.Content>
       </Autocomplete>
     );
+    const tabIn = () => {
+      act(() => getInput().focus());
+      fireEvent.keyUp(getInput(), { key: 'Tab' });
+    };
     const { unmount } = render(renderFruit());
 
-    act(() => getInput().focus());
+    tabIn();
     expect(options()).toEqual(FRUITS);
     expect(handleOpenChange).toHaveBeenCalledExactlyOnceWith(true, expect.anything());
 
     unmount();
     render(renderFruit(false));
 
+    tabIn();
+    expect(options()).toEqual([]);
+  });
+
+  it('stays closed when code focuses it', () => {
+    render(
+      <Autocomplete items={FRUITS}>
+        <Autocomplete.Input aria-label="Fruit" />
+        <Autocomplete.Content>
+          <Autocomplete.List>{renderItem}</Autocomplete.List>
+        </Autocomplete.Content>
+      </Autocomplete>,
+    );
+
     act(() => getInput().focus());
+
+    expect(getInput()).toHaveFocus();
     expect(options()).toEqual([]);
   });
 
