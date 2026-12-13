@@ -244,7 +244,11 @@ function ColorPickerArea(props: DivProps) {
       onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
         if (disabled) return;
         onPointerDown?.(event);
-        if (event.defaultPrevented) return;
+        if (event.defaultPrevented) {
+          // The browser captures a touch by itself, and the move handler reads the capture as a drag.
+          event.currentTarget.releasePointerCapture(event.pointerId);
+          return;
+        }
 
         // The browser releases the capture when the drag ends or is cancelled.
         event.currentTarget.setPointerCapture(event.pointerId);

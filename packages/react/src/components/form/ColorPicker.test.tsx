@@ -246,6 +246,25 @@ describe('ColorPicker.Area', () => {
 
     expect(handleValueChange.mock.calls).toEqual([['hsb(0, 20%, 80%)'], ['hsb(0, 100%, 60%)']]);
   });
+
+  it('picks nothing from a touch the app prevented', () => {
+    const handleValueChange = vi.fn();
+    const { container } = render(
+      <ColorPicker inline onValueChange={handleValueChange}>
+        <ColorPicker.Area onPointerDown={(event) => event.preventDefault()} />
+      </ColorPicker>,
+    );
+    const area = container.querySelector<HTMLElement>('[data-slot="color-picker-area"]')!;
+    // A browser captures a touch before the handlers run.
+    let captured = true;
+    area.hasPointerCapture = () => captured;
+    area.releasePointerCapture = () => (captured = false);
+
+    fireEvent.pointerDown(area, { clientX: 20, clientY: 20 });
+    fireEvent.pointerMove(area, { clientX: 50, clientY: 50 });
+
+    expect(handleValueChange).not.toHaveBeenCalled();
+  });
 });
 
 describe('ColorPicker in a form', () => {
