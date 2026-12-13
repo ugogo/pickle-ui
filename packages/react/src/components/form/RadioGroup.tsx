@@ -30,43 +30,23 @@ type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
 
 type RadioGroupProps = React.ComponentProps<typeof RadioGroupPrimitive>;
 
-function RadioGroupItem({
-  className,
-  classNames,
-  disabled,
-  id,
-  label,
-  size,
-  ...props
-}: RadioGroupItemProps) {
-  const generatedLabelId = React.useId();
+function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
+  const labelId = React.useId();
 
   if (!label) {
-    return (
-      <RadioGroupItemControl
-        className={className}
-        classNames={classNames}
-        disabled={disabled}
-        id={id}
-        size={size}
-        {...props}
-      />
-    );
+    return <RadioGroupItemControl {...props} />;
   }
 
   return (
-    <RadioGroupItemLabel className={classNames?.label} id={generatedLabelId}>
-      <RadioGroupItemControl
-        aria-labelledby={generatedLabelId}
-        className={className}
-        classNames={classNames}
-        disabled={disabled}
-        id={id}
-        size={size}
-        {...props}
-      />
-      {label}
-    </RadioGroupItemLabel>
+    <label
+      className={cn(field.toggleLabel, props.classNames?.label)}
+      data-slot="radio-label"
+      id={labelId}
+    >
+      {/* Inside a field, Base UI would name the radio after the field's label. */}
+      <RadioGroupItemControl aria-labelledby={labelId} {...props} />
+      <span>{label}</span>
+    </label>
   );
 }
 
@@ -75,7 +55,7 @@ function RadioGroupItemControl({
   classNames,
   size = 'md',
   ...props
-}: RadioGroupItemProps) {
+}: Omit<RadioGroupItemProps, 'label'>) {
   return (
     <RadioPrimitive.Root
       className={cn(radioVariants({ size }), className)}
@@ -99,16 +79,6 @@ function RadioGroupItemControl({
   );
 }
 
-function RadioGroupItemLabel({ className, ...props }: React.ComponentProps<'label'>) {
-  return (
-    <label
-      className={cn(field.label, 'flex cursor-pointer items-center gap-2', className)}
-      data-slot="radio-label"
-      {...props}
-    />
-  );
-}
-
 function RadioGroupRoot({ className, ...props }: RadioGroupProps) {
   return (
     <RadioGroupPrimitive
@@ -119,12 +89,8 @@ function RadioGroupRoot({ className, ...props }: RadioGroupProps) {
   );
 }
 
-const RadioGroupItemWithLabel = Object.assign(RadioGroupItem, {
-  Label: RadioGroupItemLabel,
-});
-
 const RadioGroup = Object.assign(RadioGroupRoot, {
-  Item: RadioGroupItemWithLabel,
+  Item: RadioGroupItem,
 });
 
 export { RadioGroup };

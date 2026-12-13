@@ -55,7 +55,7 @@ export const All: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Label">
-        <Switch defaultChecked id="story-switch-label" label="Notifications" />
+        <Switch defaultChecked label="Notifications" />
       </Story.Section>
     </Story.Layout>
   ),

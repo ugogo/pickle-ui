@@ -376,12 +376,12 @@ global CSS. Keys match the suffix of the part's `data-slot` attribute:
 | Component         | Slots                                    |
 | ----------------- | ---------------------------------------- |
 | `Button`          | `loadingIndicator`                       |
-| `Checkbox`        | `field`, `indicator`, `label`            |
+| `Checkbox`        | `indicator`, `label`                     |
 | `RadioGroup.Item` | `indicator`, `label`                     |
 | `Select.Item`     | `indicator`                              |
 | `Select.Trigger`  | `icon`                                   |
 | `Slider`          | `control`, `indicator`, `thumb`, `track` |
-| `Switch`          | `field`, `label`, `thumb`                |
+| `Switch`          | `label`, `thumb`                         |
 
 The `SlotClassNames<'a' | 'b'>` type is exported for wrappers that forward
 these props.
@@ -501,6 +501,12 @@ them:
   `[data-slot='input-control']` becomes `[data-slot='input']`, and
   `[data-slot='textarea-control']` becomes `[data-slot='textarea']`.
   `classNames.input` and `classNames.textarea` become `className`.
+- **Checkbox, Switch and RadioGroup.** The label wraps the control.
+  `Checkbox.Label`, `Switch.Label` and `RadioGroup.Item.Label` become the
+  `label` prop. `classNames.field` becomes
+  `classNames.label`, and `[data-slot='checkbox-field']` and
+  `[data-slot='switch-field']` become `[data-slot='checkbox-label']` and
+  `[data-slot='switch-label']`.
 - **Stylesheet.** `@pickle-ui/react/styles.css` is unchanged as the entry point. It is
   now split into `@pickle-ui/react/theme.css` and `@pickle-ui/react/base.css`, and no longer
   depends on the `shadcn` package.

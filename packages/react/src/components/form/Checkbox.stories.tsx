@@ -73,7 +73,18 @@ export const All: StoryDefinition = {
 
       <Story.Section title="Label">
         <YStack gap={3}>
-          <Checkbox id="story-checkbox-label" label="Accept terms" />
+          <Checkbox label="Accept terms" />
+          <Checkbox
+            label={
+              <>
+                I accept the{' '}
+                <a className="underline" href="#terms">
+                  terms of service
+                </a>
+                , including the billing terms.
+              </>
+            }
+          />
           <Checkbox disabled label="Disabled" />
         </YStack>
       </Story.Section>
