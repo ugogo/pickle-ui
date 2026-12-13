@@ -2,14 +2,14 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
+import { focus } from './styles/focus';
 
 const badgeVariants = cva(
   [
+    focus.ring,
     'relative inline-flex shrink-0 items-center justify-center gap-1',
     'whitespace-nowrap rounded-sm tabular-nums border border-transparent font-medium',
-    'outline-none transition-shadow',
-    'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
-    'focus-visible:ring-offset-background',
+    'transition-shadow',
     'disabled:pointer-events-none disabled:opacity-64',
     "[&_svg:not([class*='opacity-'])]:opacity-80",
     "[&_svg:not([class*='size-'])]:size-3",

@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { Story } from '../_internal/Story';
+import { Story } from '../helpers/Story';
 import { Text } from '../Text';
 import { Form } from './Form';
 import { InputGroup } from './InputGroup';

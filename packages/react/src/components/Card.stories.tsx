@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { IconArrowUpRight, IconDots } from '@tabler/icons-react';
 
-import { Story } from './_internal/Story';
 import { Button } from './Button';
 import { Card } from './Card';
+import { Story } from './helpers/Story';
 import { Text } from './Text';
 
 const meta = {

@@ -2,10 +2,30 @@
 
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
 import { IconCheck, IconMinus } from '@tabler/icons-react';
+import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { field } from '../_internal/field-styles';
+import { field } from '../styles/field';
+
+const checkboxVariants = cva(
+  [
+    field.control,
+    'group/checkbox border-input bg-background ring-ring relative',
+    'cursor-pointer justify-center rounded-[.25rem] border',
+    'shadow-xs/5 transition-shadow',
+    'aria-invalid:border-destructive/36',
+    'aria-invalid:focus-visible:border-destructive/64',
+    'aria-invalid:focus-visible:ring-destructive/48',
+    'dark:not-data-checked:bg-input/32 dark:aria-invalid:ring-destructive/24',
+    'dark:not-data-disabled:not-data-checked:not-aria-invalid:before:shadow-[0_-1px_--theme(--color-white/6%)]',
+    'not-dark:bg-clip-padding',
+    'before:pointer-events-none before:absolute before:inset-0 before:rounded-[3px]',
+    'not-data-disabled:not-data-checked:not-aria-invalid:before:shadow-[0_1px_--theme(--color-black/4%)]',
+    '[[data-disabled],[data-checked],[aria-invalid]]:shadow-none',
+  ],
+  { variants: { size: { md: 'size-4.5', sm: 'size-3.5' } } },
+);
 
 type CheckboxLabelProps = Omit<React.ComponentProps<'label'>, 'htmlFor'> & {
   htmlFor: string;
@@ -28,24 +48,7 @@ function CheckboxControl({
 }: Omit<CheckboxProps, 'label'>) {
   return (
     <CheckboxPrimitive.Root
-      className={cn(
-        field.control,
-        'group/checkbox border-input bg-background ring-ring relative',
-        'cursor-pointer justify-center rounded-[.25rem] border',
-        'shadow-xs/5 transition-shadow',
-        'aria-invalid:border-destructive/36',
-        'aria-invalid:focus-visible:border-destructive/64',
-        'aria-invalid:focus-visible:ring-destructive/48',
-        'dark:not-data-checked:bg-input/32 dark:aria-invalid:ring-destructive/24',
-        'dark:not-data-disabled:not-data-checked:not-aria-invalid:before:shadow-[0_-1px_--theme(--color-white/6%)]',
-        'not-dark:bg-clip-padding',
-        'before:pointer-events-none before:absolute before:inset-0 before:rounded-[3px]',
-        'not-data-disabled:not-data-checked:not-aria-invalid:before:shadow-[0_1px_--theme(--color-black/4%)]',
-        'data-[size=md]:size-4.5',
-        'data-[size=sm]:size-3.5',
-        '[[data-disabled],[data-checked],[aria-invalid]]:shadow-none',
-        className,
-      )}
+      className={cn(checkboxVariants({ size }), className)}
       data-size={size}
       data-slot="checkbox"
       nativeButton={nativeButton}

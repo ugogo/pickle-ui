@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 import { IconEye, IconEyeOff, IconSearch } from '@tabler/icons-react-native';
 import { useState } from 'react';
 
-import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
+import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { InputGroup } from './InputGroup';
 
 const meta = {

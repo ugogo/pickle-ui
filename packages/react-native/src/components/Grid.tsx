@@ -8,7 +8,7 @@ import {
   type LayoutAlign,
   type LayoutGap,
   type LayoutJustify,
-} from './_internal/layout';
+} from './helpers/layout';
 
 // React Native has no CSS grid, so `Grid` places its children itself: one row
 // of equal `flex-1` cells per grid row, spaced by `gapX`, and the rows stacked

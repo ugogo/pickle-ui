@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { Badge, type BadgeProps } from './Badge';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
   component: Badge,

@@ -5,7 +5,7 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { Story } from '../_internal/Story';
+import { Story } from '../helpers/Story';
 import { Checkbox } from './Checkbox';
 import { Form } from './Form';
 

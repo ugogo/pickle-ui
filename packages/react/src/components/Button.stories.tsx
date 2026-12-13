@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { IconArrowRight, IconPlus } from '@tabler/icons-react';
 
-import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './_internal/Story';
 import { Button, type ButtonProps } from './Button';
+import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helpers/Story';
 
 const meta = {
   component: Button,

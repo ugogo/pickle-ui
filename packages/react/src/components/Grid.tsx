@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import { getLayoutClasses, type LayoutStyleProps } from './_internal/layout';
+import { getLayoutClasses, type LayoutStyleProps } from './helpers/layout';
 
 const columnClasses = {
   1: 'grid-cols-1',

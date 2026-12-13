@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 
+import { Button } from './Button';
+import { Dialog, type DialogContentProps } from './Dialog';
+import { Input } from './form/Input';
 import {
   type ComponentMatrixCellProps,
   type ComponentMatrixColumn,
   type ComponentMatrixRow,
   Story,
-} from './_internal/Story';
-import { Button } from './Button';
-import { Dialog, type DialogContentProps } from './Dialog';
-import { Input } from './form/Input';
+} from './helpers/Story';
 import { Text } from './Text';
 
 const meta = {

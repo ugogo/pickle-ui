@@ -1,4 +1,5 @@
 import { cn } from '../../lib/utils';
+import { focus } from './focus';
 
 /**
  * Shared look for the form controls and their labels; not part of the public API.
@@ -7,9 +8,8 @@ import { cn } from '../../lib/utils';
 const field = {
   /** The box, track or circle of `Checkbox`, `Switch` and `RadioGroup.Item`. */
   control: cn(
-    'inline-flex shrink-0 items-center outline-none',
-    'focus-visible:ring-ring focus-visible:ring-2',
-    'focus-visible:ring-offset-background focus-visible:ring-offset-1',
+    'inline-flex shrink-0 items-center',
+    focus.ring,
     'data-disabled:cursor-not-allowed',
     // A label around the toggle already fades both.
     'not-in-data-[slot=radio-label]:data-disabled:opacity-64',

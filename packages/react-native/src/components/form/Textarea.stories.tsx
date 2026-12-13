@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
+import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Textarea, type TextareaProps } from './Textarea';
 
 const meta = {

@@ -12,22 +12,21 @@ import {
   type DrawerDescriptionProps,
   type DrawerFooterProps,
   type DrawerHeaderProps,
-  drawerInsetClassName,
   type DrawerPanelProps,
-  drawerSwipeTransitionClassName,
   type DrawerTitleProps,
   type DrawerTriggerProps,
 } from './Drawer';
+import { drawer } from './styles/drawer';
 
 // The top padding leaves 3rem of the page above a sheet as tall as the viewport, and the sides
 // keep an inset `Drawer`'s gap. `touch-none` keeps the page from panning or pulling to refresh
 // under a drag.
-const bottomSheetViewportClassName = cn(
+const sheetViewport = cn(
   'fixed inset-0 z-50 flex touch-none flex-col justify-end px-(--inset) pt-12',
-  drawerInsetClassName,
+  drawer.inset,
 );
 
-const bottomSheetPopupClassName = cn(
+const sheetPopup = cn(
   'bg-popover text-popover-foreground relative flex max-h-full w-full min-w-0',
   'flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none',
   'not-dark:bg-clip-padding',
@@ -36,7 +35,7 @@ const bottomSheetPopupClassName = cn(
   '[--sheet-inset:max(env(safe-area-inset-bottom,0px),var(--drawer-keyboard-inset,0px))]',
   'pb-(--sheet-inset)',
   'has-data-[slot=bottom-sheet-footer]:pb-0',
-  drawerSwipeTransitionClassName,
+  drawer.swipe,
   // `snapPoints` on the root rest the sheet lower by `--drawer-snap-point-offset`.
   '[transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))]',
   'data-ending-style:[transform:translateY(100%)]',
@@ -92,10 +91,10 @@ function BottomSheetContent({
           className={cn(hasSnapPoints && 'opacity-100')}
           data-slot="bottom-sheet-backdrop"
         />
-        <DrawerPrimitive.Viewport className={bottomSheetViewportClassName}>
+        <DrawerPrimitive.Viewport className={sheetViewport}>
           <DrawerPrimitive.Popup
             className={cn(
-              bottomSheetPopupClassName,
+              sheetPopup,
               // Keeps the title clear of the close button.
               showCloseButton && '**:data-[slot=bottom-sheet-header]:pr-12',
               className,

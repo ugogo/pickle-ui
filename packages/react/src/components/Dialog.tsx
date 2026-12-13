@@ -3,8 +3,8 @@ import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import { dialog, type DialogSize } from './_internal/dialog-styles';
 import { Button } from './Button';
+import { dialog, type DialogSize } from './styles/dialog';
 
 type DialogCloseProps = React.ComponentProps<typeof DialogPrimitive.Close>;
 type DialogContentProps = React.ComponentProps<typeof DialogPrimitive.Popup> & {

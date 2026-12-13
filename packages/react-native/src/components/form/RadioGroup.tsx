@@ -2,8 +2,8 @@ import { createContext, use, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { Pop } from '../_internal/Pop';
-import { useControllableState } from '../_internal/useControllableState';
+import { Pop } from '../helpers/Pop';
+import { useControllableState } from '../helpers/useControllableState';
 import { FormLabel } from './FormLabel';
 
 // Same sizes as `RadioGroup` in @pickle-ui/react. `hitSlop` stretches the

@@ -5,8 +5,8 @@ import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { field } from '../_internal/field-styles';
-import { popup } from '../_internal/popup-styles';
+import { field } from '../styles/field';
+import { popup } from '../styles/popup';
 
 type SelectContentProps = Pick<
   React.ComponentProps<typeof SelectPrimitive.Positioner>,

@@ -3,11 +3,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconChevronDown, IconGitFork, IconZoomIn, IconZoomOut } from '@tabler/icons-react';
 
 import { cn } from '../lib/utils';
-import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './_internal/Story';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Input } from './form/Input';
 import { Group } from './Group';
+import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helpers/Story';
 import { Popover } from './Popover';
 
 const meta = {

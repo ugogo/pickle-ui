@@ -20,7 +20,7 @@ Guidance for AI agents (and humans) working in this repository.
 - A change that renames or removes something they use updates them in the same PR.
 - A new customization technique worth copying is shown there with a `Customization N` comment.
 
-In `@pickle-ui/react`, exported components live in `src/components`, internal building blocks in `src/components/_internal`, shared helpers in `src/lib`, and each exported component ships a `*.stories.tsx` for Storybook. Paths in the sections below are relative to `packages/react`.
+In `@pickle-ui/react`, exported components live in `src/components`, private helpers in `src/components/helpers`, shared styles in `src/components/styles`, `cn` and other utilities in `src/lib`, and each exported component ships a `*.stories.tsx` for Storybook. Paths in the sections below are relative to `packages/react`.
 
 `@pickle-ui/react-native` follows the same layout (`src/components`, `src/entries`, `src/index.ts`, a `*.test.tsx` per component) and the Public API and Component API rules below where React Native allows: no Base UI, no `render` prop and no `data-*` attributes.
 
@@ -29,7 +29,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, internal bu
   - Check a port against the web example at 402px and the iOS simulator side by side.
 - **Touch targets:** a control smaller than 44pt reaches 44pt with `hitSlop`, as the web does with its `pointer-coarse` hit area.
 - **Tests:** Jest with `jest-expo` and React Native Testing Library.
-- **Stories:** each component ships a `*.stories.tsx` built with its own `src/components/_internal/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives), titled `components/<Name>` like the web story. Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
+- **Stories:** each component ships a `*.stories.tsx` built with its own `src/components/helpers/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives), titled `components/<Name>` like the web story. Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
 - **Styles:** apps import only `src/styles.css`. It imports `tailwindcss`, `uniwind`, `@pickle-ui/tokens/native.css` and `./base.css` (the components' `@source`, the type scale and the native font defaults), in that order, then replaces the tokens' `--font-*` variables: they refer to themselves, which the web resolves but Uniwind can't.
 - **Import order:** keep Tailwind and Uniwind in that file. Uniwind compiles each imported stylesheet on its own to find themes, so a stylesheet that imports the tokens must import both before them, or the `@variant light` / `@variant dark` blocks and Uniwind's `--spacing` utilities fail to compile.
 - **`base.css`:** only imports `@pickle-ui/tokens/typography.css` and declares the font defaults in `@theme default` (theme variables, no themes), so it also works after an app's own token set.
@@ -73,10 +73,15 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Exported components**: one top-level file per component in `src/components` (e.g. `Button.tsx`, `Card.tsx`), each with a co-located `*.stories.tsx` for Storybook and a `*.test.tsx`.
 - **Form components**: form controls (e.g. `Input.tsx`, `Select.tsx`, `Checkbox.tsx`) and the React Hook Form bindings (`Form.tsx`, `FormInput.tsx`, …) live in `src/components/form`, with stories titled `components/Form/<Name>`.
 - **Subpath entries**: each exported component gets a `src/entries/<kebab-name>.ts` exporting it and its types, so consumers can import `@pickle-ui/react/<kebab-name>`. `src/index.ts` only re-exports every entry (`export * from './entries/<kebab-name>'`).
-- **Internal components**: helpers and Storybook-only utilities that are not part of the public API belong in `src/components/_internal` (e.g. `Story.tsx`, `VisuallyHiddenInput.tsx`). Do not export these from `src/index.ts`.
+- **Helpers**: private components, functions and Storybook-only utilities belong in `src/components/helpers` (e.g. `separate.tsx`, `VisuallyHiddenInput.tsx`). Name a Storybook-only file `Story*.tsx`: the build leaves those out. oxlint stops `src/index.ts` and the entries from importing `helpers` or `styles`.
 - **Implementation modules**: a large component may keep its implementation in a separate file next to its facade (e.g. `form/ColorPickerPrimitive.tsx` behind `form/ColorPicker.tsx`). Only the facade is public; the implementation module is never exported from `src/index.ts` or an entry.
-- **Shared parts**: a part or class string one component owns and another builds on stays in the owner's module as a named export, never in its entry (`Drawer` → `BottomSheet`, `Popover` → `ColorPicker`); when the dependent already imports the owner, add no `_internal` file. A look shared by peers, none building on another, lives in `_internal/<family>-styles.ts` as one object named after the family (`dialog.title`, `popup.item`), its classes in `cn(…)` so oxlint checks them. Share components within a family built on one Base UI primitive; across primitives, share class strings.
-- Stories import internal utilities from `./_internal/…` (`../_internal/…` from `src/components/form`); exported components import internal modules the same way (e.g. `../_internal/VisuallyHiddenInput`).
+- **Shared parts**: a part one component owns and another builds on stays in the owner's module as a named export, never in its entry (`Drawer` → `BottomSheet`, `Popover` → `ColorPicker`). Share components within a family built on one Base UI primitive; across primitives, share styles.
+- **Shared styles** (web): a look several components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
+  - Each file exports one object named after the family, its keys named after parts (`field.label`, `popup.item`, `focus.ring`).
+  - A key is `cn(…)`, or `cva(…)` when a prop picks its classes (`dialog.popup({ size })`). oxlint doesn't check bare strings and arrays. A component adds its own variants with `cva([field.control, …], { variants })`.
+  - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant. One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
+  - Keep a look with one user in its component, and repeat one or two classes rather than share them.
+- Stories and components import helpers from `./helpers/…` (`../helpers/…` from `src/components/form`).
 - Imports inside `src` are relative, never the `@/` alias: the examples compile `src` directly, where the alias doesn't resolve. oxlint rejects `@/` imports there; convert the ones the `shadcn` CLI writes (its `components.json` aliases still read `paths` in `tsconfig.json`).
 
 ## Public API

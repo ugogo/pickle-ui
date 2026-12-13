@@ -2,7 +2,7 @@ import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import { popup } from './_internal/popup-styles';
+import { popup } from './styles/popup';
 
 type TooltipContentProps = Pick<
   React.ComponentProps<typeof TooltipPrimitive.Positioner>,

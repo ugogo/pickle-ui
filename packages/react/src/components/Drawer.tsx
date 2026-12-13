@@ -4,37 +4,22 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import { dialog } from './_internal/dialog-styles';
 import { Button } from './Button';
-
-// iOS sheet curve, as in coss ui's Drawer. Moves use `transform`, which Base
-// UI's inline drag offset replaces, where `translate-*` would add to it.
-const drawerMotion =
-  'duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none';
-
-// How a drawer's popup follows a drag and settles; `BottomSheet` shares it.
-const drawerSwipeTransitionClassName = cn(
-  'transition-transform',
-  'data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)]',
-  'data-swiping:select-none',
-  drawerMotion,
-);
-
-const drawerViewportClassName = 'fixed inset-0 z-50 flex';
-
-/** How far an inset sheet floats from the screen's edges, read through `--inset`. */
-const drawerInsetClassName = '[--inset:--spacing(2)] sm:[--inset:--spacing(4)]';
+import { dialog } from './styles/dialog';
+import { drawer } from './styles/drawer';
 
 // Fills the gap past the screen edge when a drag pulls a docked drawer inwards.
-const drawerEdgeFillClassName =
-  'after:bg-popover after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-12';
+const edgeFill = cn(
+  'after:bg-popover after:pointer-events-none after:absolute after:inset-y-0',
+  'after:left-full after:w-12',
+);
 
 const drawerPopupVariants = cva(
   cn(
     'bg-popover text-popover-foreground relative ml-auto flex w-[calc(100%-3rem)]',
     'min-w-0 flex-col shadow-lg/5 outline-none',
     'not-dark:bg-clip-padding',
-    drawerSwipeTransitionClassName,
+    drawer.swipe,
     '[transform:translateX(var(--drawer-swipe-movement-x,0px))]',
     'data-ending-style:[transform:translateX(calc(100%+var(--inset,0px)))]',
     'data-starting-style:[transform:translateX(calc(100%+var(--inset,0px)))]',
@@ -54,17 +39,17 @@ const drawerPopupVariants = cva(
         // Physical sides throughout: the drawer slides in from the right
         // whatever the text direction.
         attached: cn(
-          drawerEdgeFillClassName,
+          edgeFill,
           'rounded-l-2xl border-l',
           '**:data-[slot=drawer-footer]:rounded-bl-[calc(var(--radius-2xl)-1px)]',
         ),
         // Floats inside the viewport, `--inset` away from its edges.
         inset: cn(
-          drawerInsetClassName,
+          drawer.inset,
           'my-(--inset) mr-(--inset) rounded-2xl border',
           '**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]',
         ),
-        straight: cn(drawerEdgeFillClassName, 'border-l'),
+        straight: cn(edgeFill, 'border-l'),
       },
     },
   },
@@ -122,7 +107,7 @@ function DrawerBackdrop({ className, ...props }: DrawerBackdropProps) {
         'data-ending-style:opacity-0',
         'data-starting-style:opacity-0',
         'data-swiping:duration-0',
-        drawerMotion,
+        drawer.motion,
         className,
       )}
       data-slot="drawer-backdrop"
@@ -161,7 +146,7 @@ function DrawerContent({
   return (
     <DrawerPrimitive.Portal>
       <DrawerBackdrop />
-      <DrawerPrimitive.Viewport className={drawerViewportClassName}>
+      <DrawerPrimitive.Viewport className="fixed inset-0 z-50 flex">
         <DrawerPrimitive.Popup
           className={cn(
             drawerPopupVariants({ size, variant }),
@@ -262,13 +247,7 @@ const Drawer = Object.assign(DrawerRoot, {
 });
 
 // The parts `BottomSheet` builds on; `entries/drawer.ts` exports only `Drawer`.
-export {
-  Drawer,
-  DrawerBackdrop,
-  DrawerCloseButton,
-  drawerInsetClassName,
-  drawerSwipeTransitionClassName,
-};
+export { Drawer, DrawerBackdrop, DrawerCloseButton };
 export type {
   DrawerCloseProps,
   DrawerContentProps,

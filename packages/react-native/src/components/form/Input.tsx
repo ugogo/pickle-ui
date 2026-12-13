@@ -1,7 +1,7 @@
 import { TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { InputFrame } from '../_internal/InputFrame';
+import { InputFrame } from '../helpers/InputFrame';
 
 // Same heights as `Button` for the same size, so they line up side by side,
 // and the web's paddings.

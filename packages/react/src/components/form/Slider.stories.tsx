@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { cn } from '../../lib/utils';
-import { type ComponentMatrixCellProps, hitAreaClassName, Story } from '../_internal/Story';
+import { type ComponentMatrixCellProps, hitAreaClassName, Story } from '../helpers/Story';
 import { Slider } from './Slider';
 
 const meta = {

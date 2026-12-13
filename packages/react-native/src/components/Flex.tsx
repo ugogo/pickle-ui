@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
 import { cn } from '../lib/cn';
-import { getLayoutClasses, type LayoutStyleProps } from './_internal/layout';
+import { getLayoutClasses, type LayoutStyleProps } from './helpers/layout';
 
 const directionClasses = {
   column: 'flex-col',

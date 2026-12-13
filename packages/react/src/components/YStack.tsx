@@ -1,6 +1,6 @@
 import { cn } from '../lib/utils';
-import { type RenderSeparator, separate } from './_internal/separate';
 import { Flex, type FlexProps } from './Flex';
+import { type RenderSeparator, separate } from './helpers/separate';
 
 type YStackProps = Omit<FlexProps, 'direction'> & {
   /**

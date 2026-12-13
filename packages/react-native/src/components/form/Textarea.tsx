@@ -1,7 +1,7 @@
 import { TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { InputFrame } from '../_internal/InputFrame';
+import { InputFrame } from '../helpers/InputFrame';
 
 const sizeClasses = {
   lg: 'min-h-18 px-3',

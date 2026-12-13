@@ -4,8 +4,8 @@ import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { useColorToken } from '../hooks/useColorToken';
 import { cn } from '../lib/cn';
-import { useControllableState } from './_internal/useControllableState';
 import { Button, type ButtonProps } from './Button';
+import { useControllableState } from './helpers/useControllableState';
 import { Text, type TextProps } from './Text';
 
 type BottomSheetContextValue = {

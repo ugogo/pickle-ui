@@ -13,8 +13,8 @@ import { Pressable, Text, type TextInputInstance, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { composeRefs } from '../../lib/compose-refs';
-import { InputFrame } from '../_internal/InputFrame';
 import { Button, type ButtonProps } from '../Button';
+import { InputFrame } from '../helpers/InputFrame';
 import { Input, type InputProps } from './Input';
 
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';

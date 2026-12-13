@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { Story } from './_internal/Story';
-import { StoryItem as Item } from './_internal/StoryItem';
 import { Grid } from './Grid';
+import { Story } from './helpers/Story';
 
 const meta = {
   component: Grid,
@@ -19,9 +18,9 @@ export const All: StoryDefinition = {
       <Story.Section title="Columns and gaps">
         <Grid columns={3} gap={4}>
           {['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'].map((label) => (
-            <Item className="min-h-20" key={label}>
+            <Story.Item className="min-h-20" key={label}>
               {label}
-            </Item>
+            </Story.Item>
           ))}
         </Grid>
       </Story.Section>
@@ -29,9 +28,9 @@ export const All: StoryDefinition = {
       <Story.Section title="Rows and column flow">
         <Grid flow="column" gapX={4} gapY={2} rows={2}>
           {['A', 'B', 'C', 'D', 'E', 'F'].map((label) => (
-            <Item className="min-h-20" key={label}>
+            <Story.Item className="min-h-20" key={label}>
               {label}
-            </Item>
+            </Story.Item>
           ))}
         </Grid>
       </Story.Section>
@@ -43,9 +42,9 @@ export const All: StoryDefinition = {
           gap={4}
           placeItems="center"
         >
-          <Item className="min-h-40">Tall item</Item>
-          <Item>Centered</Item>
-          <Item className="flex-1">Full height</Item>
+          <Story.Item className="min-h-40">Tall item</Story.Item>
+          <Story.Item>Centered</Story.Item>
+          <Story.Item className="flex-1">Full height</Story.Item>
         </Grid>
       </Story.Section>
     </Story.Layout>

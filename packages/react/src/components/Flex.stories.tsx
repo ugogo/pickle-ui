@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Story } from './_internal/Story';
 import { Flex } from './Flex';
+import { Story } from './helpers/Story';
 import { Text } from './Text';
 
 const meta = {

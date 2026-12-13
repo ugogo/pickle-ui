@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { useEffect, useState } from 'react';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Progress } from './Progress';
 import { Text } from './Text';
 import { XStack } from './XStack';

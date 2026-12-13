@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { Story } from './_internal/Story';
-import { StoryItem as Item } from './_internal/StoryItem';
+import { Story } from './helpers/Story';
 import { XStack } from './XStack';
 
 const meta = {
@@ -18,9 +17,9 @@ export const All: StoryDefinition = {
     <Story.Layout className="max-w-6xl" title="XStack">
       <Story.Section title="Horizontal spacing">
         <XStack gap={3}>
-          <Item>Avatar</Item>
-          <Item>Profile details</Item>
-          <Item>Status</Item>
+          <Story.Item>Avatar</Story.Item>
+          <Story.Item>Profile details</Story.Item>
+          <Story.Item>Status</Story.Item>
         </XStack>
       </Story.Section>
 
@@ -30,23 +29,23 @@ export const All: StoryDefinition = {
           className="border-border min-h-48 rounded-md border border-dashed p-4"
           justify="between"
         >
-          <Item>Leading action</Item>
-          <Item>Trailing action</Item>
+          <Story.Item>Leading action</Story.Item>
+          <Story.Item>Trailing action</Story.Item>
         </XStack>
       </Story.Section>
 
       <Story.Section title="Separators">
         <XStack gap={3} separator>
-          <Item>Groceries</Item>
-          <Item>Chores</Item>
-          <Item>Calendar</Item>
+          <Story.Item>Groceries</Story.Item>
+          <Story.Item>Chores</Story.Item>
+          <Story.Item>Calendar</Story.Item>
         </XStack>
       </Story.Section>
 
       <Story.Section title="Responsive override">
         <XStack className="max-sm:flex-col" gap={3}>
-          <Item>Horizontal by default</Item>
-          <Item>Vertical below sm</Item>
+          <Story.Item>Horizontal by default</Story.Item>
+          <Story.Item>Vertical below sm</Story.Item>
         </XStack>
       </Story.Section>
     </Story.Layout>

@@ -5,8 +5,8 @@ import { IconCheck, IconPlus, IconSelector, IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { field } from '../_internal/field-styles';
-import { popup } from '../_internal/popup-styles';
+import { field } from '../styles/field';
+import { popup } from '../styles/popup';
 import { Input } from './Input';
 
 type ComboboxChipProps = React.ComponentProps<typeof ComboboxPrimitive.Chip> & {
@@ -79,8 +79,13 @@ const EMPTY_VALUE: never[] = [];
 const ComboboxCreateLabelContext =
   React.createContext<(inputValue: string) => React.ReactNode>(defaultCreateLabel);
 
-const comboboxIconButtonClassName =
-  "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 inline-flex size-6 shrink-0 cursor-default items-center justify-center rounded-md outline-none focus-visible:ring-2 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4";
+const iconButton = cn(
+  'text-muted-foreground hover:text-foreground inline-flex size-6 shrink-0',
+  'cursor-default items-center justify-center rounded-md outline-none',
+  'focus-visible:ring-ring/50 focus-visible:ring-2',
+  'disabled:pointer-events-none',
+  "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+);
 
 function ComboboxChip({
   children,
@@ -148,7 +153,7 @@ function ComboboxClear({ children, className, ...props }: ComboboxClearProps) {
   return (
     <ComboboxPrimitive.Clear
       aria-label="Clear"
-      className={cn(comboboxIconButtonClassName, className)}
+      className={cn(iconButton, className)}
       data-slot="combobox-clear"
       {...props}
     >
@@ -495,7 +500,7 @@ function ComboboxTrigger({ children, className, ...props }: ComboboxTriggerProps
   return (
     <ComboboxPrimitive.Trigger
       aria-label="Open popup"
-      className={cn(comboboxIconButtonClassName, className)}
+      className={cn(iconButton, className)}
       data-slot="combobox-trigger"
       {...props}
     >
