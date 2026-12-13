@@ -47,9 +47,6 @@ function Checkbox({ label, ...props }: CheckboxProps) {
 function CheckboxControl({
   className,
   classNames,
-  nativeButton = true,
-  // react-doctor-disable-next-line react-doctor/control-has-associated-label -- consumers provide aria-label/aria-labelledby, or Checkbox wraps this button in its label
-  render = <button type="button" />,
   size = 'md',
   ...props
 }: Omit<CheckboxProps, 'label'>) {
@@ -58,8 +55,6 @@ function CheckboxControl({
       className={cn(checkboxVariants({ size }), className)}
       data-size={size}
       data-slot="checkbox"
-      nativeButton={nativeButton}
-      render={render}
       {...props}
     >
       <CheckboxPrimitive.Indicator
