@@ -17,7 +17,7 @@ const field = {
     focus.ring,
     'data-disabled:cursor-not-allowed',
     // A label around the toggle already fades both.
-    'not-in-[label[data-slot]]:data-disabled:opacity-64',
+    'not-in-[label[data-slot]:has(>input:disabled)]:data-disabled:opacity-64',
   ),
   /** The frame of the text fields. */
   frame: cn(
@@ -34,7 +34,7 @@ const field = {
   ),
   /** The label of a field. */
   label,
-  /** The label around a toggle and its text. */
+  /** The label around a toggle and its text, which sits in a `span` so a link in it gets no gap. */
   toggleLabel: cn(label, 'flex cursor-pointer items-center gap-2'),
 };
 
