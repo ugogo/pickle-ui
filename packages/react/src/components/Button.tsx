@@ -5,7 +5,7 @@ import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
-import { cn, type SlotClassNames } from '../lib/utils';
+import { cn } from '../lib/utils';
 import { Spinner } from './Spinner';
 import { focus } from './styles/focus';
 
@@ -134,7 +134,6 @@ const buttonVariants = cva(
 
 export interface ButtonProps
   extends useRender.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
-  classNames?: SlotClassNames<'loadingIndicator'>;
   loading?: boolean;
 }
 
@@ -146,7 +145,6 @@ export interface ButtonProps
 function Button({
   children,
   className,
-  classNames,
   disabled,
   loading = false,
   ref,
@@ -169,7 +167,7 @@ function Button({
         {loading ? (
           <Spinner
             aria-hidden
-            className={cn('pointer-events-none absolute', classNames?.loadingIndicator)}
+            className="pointer-events-none absolute"
             data-slot="button-loading-indicator"
           />
         ) : null}

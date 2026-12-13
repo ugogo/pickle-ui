@@ -3,7 +3,7 @@ import { IconCheck, IconMinus } from '@tabler/icons-react';
 import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
-import { cn, type SlotClassNames } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const checkboxVariants = cva(
@@ -26,7 +26,6 @@ const checkboxVariants = cva(
 );
 
 type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & {
-  classNames?: SlotClassNames<'indicator' | 'label'>;
   label?: React.ReactNode;
   size?: 'md' | 'sm';
 };
@@ -37,19 +36,14 @@ function Checkbox({ label, ...props }: CheckboxProps) {
   }
 
   return (
-    <label className={cn(field.toggleLabel, props.classNames?.label)} data-slot="checkbox-label">
+    <label className={field.toggleLabel} data-slot="checkbox-label">
       <CheckboxControl {...props} />
       <span>{label}</span>
     </label>
   );
 }
 
-function CheckboxControl({
-  className,
-  classNames,
-  size = 'md',
-  ...props
-}: Omit<CheckboxProps, 'label'>) {
+function CheckboxControl({ className, size = 'md', ...props }: Omit<CheckboxProps, 'label'>) {
   return (
     <CheckboxPrimitive.Root
       className={cn(checkboxVariants({ size }), className)}
@@ -67,7 +61,6 @@ function CheckboxControl({
           'motion-reduce:transition-none',
           'data-ending-style:opacity-0',
           'data-starting-style:opacity-0',
-          classNames?.indicator,
         )}
         data-slot="checkbox-indicator"
       >

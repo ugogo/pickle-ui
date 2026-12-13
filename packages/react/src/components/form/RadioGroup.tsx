@@ -5,7 +5,7 @@ import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
-import { cn, type SlotClassNames } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const radioVariants = cva(
@@ -23,7 +23,6 @@ const radioVariants = cva(
 );
 
 type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
-  classNames?: SlotClassNames<'indicator' | 'label'>;
   label?: React.ReactNode;
   size?: 'md' | 'sm';
 };
@@ -38,11 +37,7 @@ function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
   }
 
   return (
-    <label
-      className={cn(field.toggleLabel, props.classNames?.label)}
-      data-slot="radio-label"
-      id={labelId}
-    >
+    <label className={field.toggleLabel} data-slot="radio-label" id={labelId}>
       {/* Inside a field, Base UI would name the radio after the field's label. */}
       <RadioGroupItemControl aria-labelledby={labelId} {...props} />
       <span>{label}</span>
@@ -52,7 +47,6 @@ function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
 
 function RadioGroupItemControl({
   className,
-  classNames,
   size = 'md',
   ...props
 }: Omit<RadioGroupItemProps, 'label'>) {
@@ -71,7 +65,6 @@ function RadioGroupItemControl({
           'motion-reduce:transition-none',
           'data-ending-style:scale-0 data-ending-style:opacity-0',
           'data-starting-style:scale-0 data-starting-style:opacity-0',
-          classNames?.indicator,
         )}
         data-slot="radio-indicator"
       />

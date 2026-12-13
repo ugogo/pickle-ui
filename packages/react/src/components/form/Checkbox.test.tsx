@@ -77,20 +77,12 @@ describe('Checkbox', () => {
     expect(screen.getByText('On').closest('label:has(> input:disabled)')).toBeNull();
   });
 
-  it('applies classNames to the indicator and label slots', () => {
-    const { container } = render(
-      <Checkbox
-        classNames={{
-          indicator: 'indicator-x',
-          label: 'label-x',
-        }}
-        defaultChecked
-        label="Accept"
-      />,
-    );
-    expect(container.querySelector('[data-slot="checkbox-indicator"]')).toHaveClass('indicator-x');
-    expect(screen.getByText('Accept').closest('[data-slot="checkbox-label"]')).toHaveClass(
-      'label-x',
-    );
+  it('renders the parts its styles can reach', () => {
+    const { container } = render(<Checkbox defaultChecked label="Accept" />);
+    expect(
+      container.querySelector(
+        '[data-slot=checkbox-label] > [data-slot=checkbox] > [data-slot=checkbox-indicator]',
+      ),
+    ).not.toBeNull();
   });
 });

@@ -142,15 +142,4 @@ describe('Button', () => {
     expect(link).toHaveAttribute('aria-disabled', 'true');
     expect(link).not.toHaveAttribute('disabled');
   });
-
-  it('applies classNames to the loading indicator slot', () => {
-    const { container } = render(
-      <Button classNames={{ loadingIndicator: 'spinner-x' }} loading>
-        Save
-      </Button>,
-    );
-    expect(container.querySelector('[data-slot="button-loading-indicator"]')).toHaveClass(
-      'spinner-x',
-    );
-  });
 });

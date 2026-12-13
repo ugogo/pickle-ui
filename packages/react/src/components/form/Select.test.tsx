@@ -89,10 +89,10 @@ describe('Select', () => {
     expect(screen.getByRole('combobox')).toHaveTextContent('Light');
   });
 
-  it('applies classNames to the trigger icon slot', () => {
+  it('renders the parts its styles can reach', () => {
     const { container } = render(
-      <Select defaultValue="a">
-        <Select.Trigger classNames={{ icon: 'icon-x' }}>
+      <Select defaultOpen defaultValue="a">
+        <Select.Trigger>
           <Select.Value />
         </Select.Trigger>
         <Select.Content>
@@ -100,6 +100,11 @@ describe('Select', () => {
         </Select.Content>
       </Select>,
     );
-    expect(container.querySelector('[data-slot="select-trigger-icon"]')).toHaveClass('icon-x');
+    expect(
+      container.querySelector('[data-slot=select-trigger] > [data-slot=select-trigger-icon]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot=select-item] > [data-slot=select-item-indicator]'),
+    ).not.toBeNull();
   });
 });

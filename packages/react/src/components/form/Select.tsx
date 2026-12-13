@@ -4,7 +4,7 @@ import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler/icons-react';
 import * as React from 'react';
 
-import { cn, type SlotClassNames } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 import { popup } from '../styles/popup';
 
@@ -21,15 +21,11 @@ type SelectItemData = {
   label: React.ReactNode;
   value: unknown;
 };
-type SelectItemProps = React.ComponentProps<typeof SelectPrimitive.Item> & {
-  classNames?: SlotClassNames<'indicator'>;
-};
+type SelectItemProps = React.ComponentProps<typeof SelectPrimitive.Item>;
 type SelectLabelProps = React.ComponentProps<typeof SelectPrimitive.Label>;
 type SelectProps = React.ComponentProps<typeof SelectPrimitive.Root>;
 type SelectSeparatorProps = React.ComponentProps<typeof SelectPrimitive.Separator>;
-type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> & {
-  classNames?: SlotClassNames<'icon'>;
-};
+type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger>;
 
 type SelectValueProps = React.ComponentProps<typeof SelectPrimitive.Value>;
 
@@ -118,7 +114,7 @@ function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
   );
 }
 
-function SelectItem({ children, className, classNames, ...props }: SelectItemProps) {
+function SelectItem({ children, className, ...props }: SelectItemProps) {
   return (
     <SelectPrimitive.Item
       className={cn(
@@ -132,10 +128,7 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
       label={typeof children === 'string' ? children : undefined}
       {...props}
     >
-      <span
-        className={cn(popup.indicator, classNames?.indicator)}
-        data-slot="select-item-indicator"
-      >
+      <span className={popup.indicator} data-slot="select-item-indicator">
         <SelectPrimitive.ItemIndicator>
           <IconCheck />
         </SelectPrimitive.ItemIndicator>
@@ -215,7 +208,7 @@ function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   );
 }
 
-function SelectTrigger({ children, className, classNames, ...props }: SelectTriggerProps) {
+function SelectTrigger({ children, className, ...props }: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
       className={cn(
@@ -234,10 +227,7 @@ function SelectTrigger({ children, className, classNames, ...props }: SelectTrig
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon
-        className={cn('text-muted-foreground', classNames?.icon)}
-        data-slot="select-trigger-icon"
-      >
+      <SelectPrimitive.Icon className="text-muted-foreground" data-slot="select-trigger-icon">
         <IconSelector className="pointer-events-none size-4" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
