@@ -35,7 +35,7 @@ const field = {
   /** The label of a field. */
   label,
   /** The label around a toggle and its text, which sits in a `span` so a link in it gets no gap. */
-  toggleLabel: cn(label, 'flex cursor-pointer items-center gap-2'),
+  toggleLabel: cn(label, 'flex w-fit cursor-pointer items-center gap-2'),
 };
 
 export { field };
