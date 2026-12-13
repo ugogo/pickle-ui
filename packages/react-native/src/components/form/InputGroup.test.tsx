@@ -98,7 +98,7 @@ describe('InputGroup', () => {
   });
 
   it('marks the frame from an input wrapped in another component', async () => {
-    const marked = expect.stringMatching(/border-destructive\/36.*opacity-64/);
+    const marked = expect.stringMatching(/opacity-64.*border-destructive\/36/);
     const unmarked = expect.not.stringMatching(/border-destructive|opacity-64/);
 
     const { rerender } = await render(
