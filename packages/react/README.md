@@ -501,8 +501,9 @@ them:
   `[data-slot='input-control']` becomes `[data-slot='input']`, and
   `[data-slot='textarea-control']` becomes `[data-slot='textarea']`.
   `classNames.input` and `classNames.textarea` become `className`.
-- **Checkbox and Switch.** The label wraps the control. `Checkbox.Label` and
-  `Switch.Label` become the `label` prop. `classNames.field` becomes
+- **Checkbox, Switch and RadioGroup.** The label wraps the control.
+  `Checkbox.Label`, `Switch.Label` and `RadioGroup.Item.Label` become the
+  `label` prop. `classNames.field` becomes
   `classNames.label`, and `[data-slot='checkbox-field']` and
   `[data-slot='switch-field']` become `[data-slot='checkbox-label']` and
   `[data-slot='switch-label']`.

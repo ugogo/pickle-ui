@@ -122,18 +122,6 @@ describe('RadioGroup', () => {
     expect(radio).toHaveAttribute('aria-checked', 'false');
   });
 
-  it('renders compound RadioGroup.Item.Label', () => {
-    render(
-      <RadioGroup>
-        <RadioGroup.Item.Label>
-          <RadioGroup.Item value="x" />
-          Custom label
-        </RadioGroup.Item.Label>
-      </RadioGroup>,
-    );
-    expect(screen.getByText('Custom label')).toHaveAttribute('data-slot', 'radio-label');
-  });
-
   it('applies classNames to the indicator and label slots', () => {
     const { container } = render(
       <RadioGroup defaultValue="a">
