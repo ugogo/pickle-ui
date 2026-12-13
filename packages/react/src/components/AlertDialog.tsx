@@ -3,16 +3,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import {
-  dialogBackdropClassName,
-  dialogDescriptionClassName,
-  dialogFooterClassName,
-  dialogHeaderClassName,
-  dialogPopupVariants,
-  type DialogSize,
-  dialogTitleClassName,
-  dialogViewportClassName,
-} from './_internal/dialog-styles';
+import { dialog, type DialogSize } from './_internal/dialog-styles';
 
 type AlertDialogCloseProps = React.ComponentProps<typeof AlertDialogPrimitive.Close>;
 type AlertDialogContentProps = React.ComponentProps<typeof AlertDialogPrimitive.Popup> & {
@@ -41,12 +32,12 @@ function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogCon
   return (
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Backdrop
-        className={dialogBackdropClassName}
+        className={dialog.backdrop}
         data-slot="alert-dialog-backdrop"
       />
-      <AlertDialogPrimitive.Viewport className={dialogViewportClassName}>
+      <AlertDialogPrimitive.Viewport className={dialog.viewport}>
         <AlertDialogPrimitive.Popup
-          className={cn(dialogPopupVariants({ size }), className)}
+          className={cn(dialog.popup({ size }), className)}
           data-size={size}
           data-slot="alert-dialog-content"
           // The Dialog root used for pointer dismissal would render `dialog`.
@@ -61,7 +52,7 @@ function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogCon
 function AlertDialogDescription({ className, ...props }: AlertDialogDescriptionProps) {
   return (
     <AlertDialogPrimitive.Description
-      className={cn(dialogDescriptionClassName, className)}
+      className={cn(dialog.description, className)}
       data-slot="alert-dialog-description"
       {...props}
     />
@@ -70,21 +61,13 @@ function AlertDialogDescription({ className, ...props }: AlertDialogDescriptionP
 
 function AlertDialogFooter({ className, ...props }: AlertDialogFooterProps) {
   return (
-    <div
-      className={cn(dialogFooterClassName, className)}
-      data-slot="alert-dialog-footer"
-      {...props}
-    />
+    <div className={cn(dialog.footer, className)} data-slot="alert-dialog-footer" {...props} />
   );
 }
 
 function AlertDialogHeader({ className, ...props }: AlertDialogHeaderProps) {
   return (
-    <div
-      className={cn(dialogHeaderClassName, className)}
-      data-slot="alert-dialog-header"
-      {...props}
-    />
+    <div className={cn(dialog.header, className)} data-slot="alert-dialog-header" {...props} />
   );
 }
 
@@ -101,7 +84,7 @@ function AlertDialogRoot({ disablePointerDismissal = false, ...props }: AlertDia
 function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps) {
   return (
     <AlertDialogPrimitive.Title
-      className={cn(dialogTitleClassName, className)}
+      className={cn(dialog.title, className)}
       data-slot="alert-dialog-title"
       {...props}
     />

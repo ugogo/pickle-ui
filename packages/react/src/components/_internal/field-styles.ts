@@ -1,6 +1,7 @@
-/** Frame shared by the text fields; not part of the public API. `base.css` defines `field-*`. */
+import { cn } from '../../lib/utils';
 
-const fieldFrameClassName = [
+/** Frame shared by the text fields; not part of the public API. `base.css` defines `field-*`. */
+const fieldFrame = cn(
   'border-input bg-background text-foreground ring-ring/24 rounded-lg border',
   'text-sm outline-none transition-shadow',
   'not-dark:bg-clip-padding dark:bg-input/32',
@@ -11,6 +12,6 @@ const fieldFrameClassName = [
   'field-invalid:border-destructive/36 field-invalid:ring-destructive/16',
   'field-focus:field-invalid:border-destructive/64',
   'field-disabled:opacity-64',
-];
+);
 
-export { fieldFrameClassName };
+export { fieldFrame };

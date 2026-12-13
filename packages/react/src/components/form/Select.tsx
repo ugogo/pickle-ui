@@ -5,8 +5,8 @@ import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { fieldFrameClassName } from '../_internal/field-styles';
-import { popupGroupLabelClassName, popupSeparatorClassName } from '../_internal/popup-styles';
+import { fieldFrame } from '../_internal/field-styles';
+import { popup } from '../_internal/popup-styles';
 
 type SelectContentProps = Pick<
   React.ComponentProps<typeof SelectPrimitive.Positioner>,
@@ -64,20 +64,14 @@ function SelectContent({
       <SelectPrimitive.Positioner
         align={align}
         alignItemWithTrigger={position === 'item-aligned'}
+        className="z-50"
         side={side}
         sideOffset={sideOffset}
       >
         <SelectPrimitive.Popup
           className={cn(
-            'border-border bg-popover text-popover-foreground relative z-50',
-            'max-h-(--available-height) min-w-36 origin-(--transform-origin)',
-            'overflow-x-hidden overflow-y-auto rounded-lg border shadow-lg duration-100',
-            'data-[side=bottom]:slide-in-from-top-2',
-            'data-[side=left]:slide-in-from-right-2',
-            'data-[side=right]:slide-in-from-left-2',
-            'data-[side=top]:slide-in-from-bottom-2',
-            'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
-            'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+            popup.surface,
+            'relative max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto',
             position === 'popper' && [
               'min-w-(--anchor-width)',
               'data-[side=bottom]:translate-y-1',
@@ -115,7 +109,7 @@ function SelectGroup({ className, ...props }: SelectGroupProps) {
 function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
   return (
     <SelectPrimitive.GroupLabel
-      className={cn(popupGroupLabelClassName, className)}
+      className={cn(popup.groupLabel, className)}
       data-slot="select-group-label"
       {...props}
     />
@@ -126,13 +120,9 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
   return (
     <SelectPrimitive.Item
       className={cn(
-        'relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8',
-        'pl-2 text-sm font-medium outline-none select-none',
+        popup.item,
+        'pr-8',
         'focus:bg-accent focus:text-accent-foreground',
-        'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
-        'data-disabled:pointer-events-none data-disabled:opacity-50',
-        '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-        "[&_svg:not([class*='size-'])]:size-4",
         '*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2',
         className,
       )}
@@ -141,14 +131,11 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
       {...props}
     >
       <span
-        className={cn(
-          'pointer-events-none absolute right-2 flex size-4 items-center justify-center',
-          classNames?.indicator,
-        )}
+        className={cn(popup.indicator, classNames?.indicator)}
         data-slot="select-item-indicator"
       >
         <SelectPrimitive.ItemIndicator>
-          <IconCheck className="pointer-events-none" />
+          <IconCheck />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
@@ -220,7 +207,7 @@ function SelectScrollUpButton({
 function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   return (
     <SelectPrimitive.Separator
-      className={cn(popupSeparatorClassName, className)}
+      className={cn(popup.separator, className)}
       data-slot="select-separator"
       {...props}
     />
@@ -231,7 +218,7 @@ function SelectTrigger({ children, className, classNames, ...props }: SelectTrig
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        fieldFrameClassName,
+        fieldFrame,
         'flex h-8 w-fit items-center justify-between gap-1.5 px-2.5 whitespace-nowrap',
         'data-placeholder:text-muted-foreground',
         'data-popup-open:border-ring/50',

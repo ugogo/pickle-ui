@@ -4,11 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
-import {
-  dialogDescriptionClassName,
-  dialogFooterClassName,
-  dialogTitleClassName,
-} from './_internal/dialog-styles';
+import { dialog } from './_internal/dialog-styles';
 import { Button } from './Button';
 
 // iOS sheet curve, as in coss ui's Drawer. Moves use `transform`, which Base
@@ -189,7 +185,7 @@ function DrawerContent({
 function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
   return (
     <DrawerPrimitive.Description
-      className={cn(dialogDescriptionClassName, className)}
+      className={cn(dialog.description, className)}
       data-slot="drawer-description"
       {...props}
     />
@@ -199,7 +195,7 @@ function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
 function DrawerFooter({ className, ...props }: DrawerFooterProps) {
   return (
     <div
-      className={cn(dialogFooterClassName, 'bg-muted/72 mt-auto border-t px-6 py-4', className)}
+      className={cn(dialog.footer, 'bg-muted/72 mt-auto border-t px-6 py-4', className)}
       data-slot="drawer-footer"
       {...props}
     />
@@ -243,7 +239,7 @@ function DrawerRoot(props: DrawerProps) {
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
   return (
     <DrawerPrimitive.Title
-      className={cn(dialogTitleClassName, className)}
+      className={cn(dialog.title, className)}
       data-slot="drawer-title"
       {...props}
     />
