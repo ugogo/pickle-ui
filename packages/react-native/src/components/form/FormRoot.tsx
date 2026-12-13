@@ -6,8 +6,16 @@ import {
 } from 'react-hook-form';
 import { View } from 'react-native';
 
-import { cn } from '../../lib/cn';
+import { tv } from '../../lib/tv';
 import { FormSubmitContext } from './Form.context';
+
+const formRoot = tv({
+  slots: {
+    base: 'gap-6',
+  },
+});
+
+const styles = formRoot();
 
 /** `Output` is what the form's resolver returns, when it differs from the typed values. */
 export type FormProps<
@@ -40,7 +48,7 @@ export function FormRoot<FormValues extends FieldValues = FieldValues, Output = 
   return (
     <FormProvider {...form}>
       <FormSubmitContext value={submit}>
-        <View className={cn('gap-6', className)} {...props} />
+        <View className={styles.base({ className })} {...props} />
       </FormSubmitContext>
     </FormProvider>
   );

@@ -1,26 +1,27 @@
 import { View } from 'react-native';
+import { type VariantProps } from 'tailwind-variants/lite';
 
-import { cn } from '../lib/cn';
-import { getLayoutClasses, type LayoutStyleProps } from './helpers/layout';
+import { tv } from '../lib/tv';
+import { layout } from './helpers/layout';
 
-const directionClasses = {
-  column: 'flex-col',
-  'column-reverse': 'flex-col-reverse',
-  row: 'flex-row',
-  'row-reverse': 'flex-row-reverse',
-} as const;
+const flex = tv({
+  extend: layout,
+  variants: {
+    direction: {
+      column: 'flex-col',
+      'column-reverse': 'flex-col-reverse',
+      row: 'flex-row',
+      'row-reverse': 'flex-row-reverse',
+    },
+    wrap: {
+      nowrap: 'flex-nowrap',
+      wrap: 'flex-wrap',
+      'wrap-reverse': 'flex-wrap-reverse',
+    },
+  },
+});
 
-const wrapClasses = {
-  nowrap: 'flex-nowrap',
-  wrap: 'flex-wrap',
-  'wrap-reverse': 'flex-wrap-reverse',
-} as const;
-
-export type FlexProps = LayoutStyleProps &
-  Omit<React.ComponentProps<typeof View>, keyof LayoutStyleProps> & {
-    direction?: keyof typeof directionClasses;
-    wrap?: keyof typeof wrapClasses;
-  };
+export type FlexProps = React.ComponentProps<typeof View> & VariantProps<typeof flex>;
 
 /**
  * A `View` laid out with flexbox props, like `Flex` in @pickle-ui/react. It
@@ -40,12 +41,7 @@ export function Flex({
 }: FlexProps) {
   return (
     <View
-      className={cn(
-        getLayoutClasses({ align, gap, gapX, gapY, justify }),
-        directionClasses[direction],
-        wrap === undefined ? undefined : wrapClasses[wrap],
-        className,
-      )}
+      className={flex({ align, className, direction, gap, gapX, gapY, justify, wrap })}
       {...props}
     />
   );

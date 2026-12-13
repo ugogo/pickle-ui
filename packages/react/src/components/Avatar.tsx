@@ -1,7 +1,26 @@
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
 import * as React from 'react';
 
+import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
+
+const avatar = tv({
+  slots: {
+    base: [
+      'bg-background inline-flex size-8 shrink-0 items-center justify-center',
+      'overflow-hidden rounded-full align-middle text-xs font-medium select-none',
+    ],
+    fallback: [
+      'bg-muted text-muted-foreground flex size-full items-center justify-center',
+      'rounded-full',
+    ],
+    group: 'flex -space-x-3',
+    groupItem: 'ring-background relative ring-2',
+    image: 'size-full object-cover',
+  },
+});
+
+const styles = avatar();
 
 type AvatarFallbackProps = React.ComponentProps<typeof AvatarPrimitive.Fallback>;
 
@@ -19,11 +38,7 @@ type AvatarProps = React.ComponentProps<typeof AvatarPrimitive.Root>;
 function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
   return (
     <AvatarPrimitive.Fallback
-      className={cn(
-        'bg-muted text-muted-foreground flex size-full items-center justify-center',
-        'rounded-full',
-        className,
-      )}
+      className={cn(styles.fallback(), className)}
       data-slot="avatar-fallback"
       {...props}
     />
@@ -32,14 +47,14 @@ function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
 
 function AvatarGroup({ children, className, ...props }: AvatarGroupProps) {
   return (
-    <div className={cn('flex -space-x-3', className)} data-slot="avatar-group" {...props}>
+    <div className={styles.group({ className })} data-slot="avatar-group" {...props}>
       {React.Children.map(children, (child, index) => {
         if (!React.isValidElement<AvatarGroupChildProps>(child)) {
           return child;
         }
 
         return React.cloneElement(child, {
-          className: cn('ring-background relative ring-2', child.props.className),
+          className: styles.groupItem({ className: child.props.className }),
           style: {
             ...child.props.style,
             zIndex: index + 1,
@@ -53,7 +68,7 @@ function AvatarGroup({ children, className, ...props }: AvatarGroupProps) {
 function AvatarImage({ className, ...props }: AvatarImageProps) {
   return (
     <AvatarPrimitive.Image
-      className={cn('size-full object-cover', className)}
+      className={cn(styles.image(), className)}
       data-slot="avatar-image"
       {...props}
     />
@@ -62,15 +77,7 @@ function AvatarImage({ className, ...props }: AvatarImageProps) {
 
 function AvatarRoot({ className, ...props }: AvatarProps) {
   return (
-    <AvatarPrimitive.Root
-      className={cn(
-        'bg-background inline-flex size-8 shrink-0 items-center justify-center',
-        'overflow-hidden rounded-full align-middle text-xs font-medium select-none',
-        className,
-      )}
-      data-slot="avatar"
-      {...props}
-    />
+    <AvatarPrimitive.Root className={cn(styles.base(), className)} data-slot="avatar" {...props} />
   );
 }
 

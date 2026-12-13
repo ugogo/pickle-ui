@@ -4,11 +4,20 @@ import { Field } from '@base-ui/react/field';
 import * as React from 'react';
 import { get, useFormState } from 'react-hook-form';
 
+import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { FormFieldContext, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
+
+const formField = tv({
+  slots: {
+    base: 'grid gap-2',
+  },
+});
+
+const styles = formField();
 
 type FormFieldProps = Omit<React.ComponentProps<typeof Field.Root>, 'children'> & {
   children: React.ReactNode;
@@ -60,7 +69,7 @@ function FormFieldRoot({
 
   return (
     <Field.Root
-      className={cn('grid gap-2', className)}
+      className={cn(styles.base(), className)}
       data-slot="field"
       {...(group && {
         'aria-labelledby': label ? labelId : undefined,

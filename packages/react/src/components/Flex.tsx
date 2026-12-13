@@ -1,26 +1,30 @@
 import * as React from 'react';
+import { type VariantProps } from 'tailwind-variants/lite';
 
-import { cn } from '../lib/utils';
-import { getLayoutClasses, type LayoutStyleProps } from './helpers/layout';
+import { tv } from '../lib/tv';
+import { layout } from './helpers/layout';
 
-const directionClasses = {
-  column: 'flex-col',
-  'column-reverse': 'flex-col-reverse',
-  row: 'flex-row',
-  'row-reverse': 'flex-row-reverse',
-} as const;
+const flex = tv({
+  base: 'flex',
+  extend: layout,
+  variants: {
+    direction: {
+      column: 'flex-col',
+      'column-reverse': 'flex-col-reverse',
+      row: 'flex-row',
+      'row-reverse': 'flex-row-reverse',
+    },
+    wrap: {
+      nowrap: 'flex-nowrap',
+      wrap: 'flex-wrap',
+      'wrap-reverse': 'flex-wrap-reverse',
+    },
+  },
+});
 
-const wrapClasses = {
-  nowrap: 'flex-nowrap',
-  wrap: 'flex-wrap',
-  'wrap-reverse': 'flex-wrap-reverse',
-} as const;
-
-type FlexProps = LayoutStyleProps &
-  Omit<React.ComponentProps<'div'>, keyof LayoutStyleProps> & {
+type FlexProps = Omit<React.ComponentProps<'div'>, keyof VariantProps<typeof flex>> &
+  VariantProps<typeof flex> & {
     as?: React.ElementType;
-    direction?: keyof typeof directionClasses;
-    wrap?: keyof typeof wrapClasses;
   };
 
 function Flex({
@@ -40,13 +44,7 @@ function Flex({
 
   return (
     <Component
-      className={cn(
-        'flex',
-        getLayoutClasses({ align, gap, gapX, gapY, justify }),
-        direction === undefined ? undefined : directionClasses[direction],
-        wrap === undefined ? undefined : wrapClasses[wrap],
-        className,
-      )}
+      className={flex({ align, className, direction, gap, gapX, gapY, justify, wrap })}
       data-slot="flex"
       ref={ref}
       {...props}

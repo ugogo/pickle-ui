@@ -2,11 +2,19 @@ import { isValidElement, type ReactNode, useId, useMemo, useState } from 'react'
 import { get, useFormState } from 'react-hook-form';
 import { View } from 'react-native';
 
-import { cn } from '../../lib/cn';
+import { tv } from '../../lib/tv';
 import { FormFieldContext, type FormFieldContextValue, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
+
+const formField = tv({
+  slots: {
+    base: 'gap-2',
+  },
+});
+
+const styles = formField();
 
 export type FormFieldProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
   children: ReactNode;
@@ -54,7 +62,7 @@ export function FormField({
   );
 
   return (
-    <View className={cn('gap-2', className)} {...props}>
+    <View className={styles.base({ className })} {...props}>
       {label ? (
         <FormLabel nativeID={labelId} onPress={() => [...inputs.values()].find(Boolean)?.focus()}>
           {label}

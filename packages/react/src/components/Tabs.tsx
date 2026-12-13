@@ -5,8 +5,38 @@ import * as React from 'react';
 
 import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect';
 import { useComposedRefs } from '../lib/compose-refs';
+import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { focus } from './styles/focus';
+
+const tabs = tv({
+  slots: {
+    list: [
+      // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
+      'scroll-fade-x -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain',
+      'p-1 scrollbar-none',
+      'data-[orientation=vertical]:flex-col',
+      '[&::-webkit-scrollbar]:hidden',
+    ],
+    panel: [focus.ring, 'rounded-lg'],
+    tab: [
+      focus.ring,
+      'bg-muted text-foreground relative inline-flex h-8 shrink-0 cursor-pointer',
+      'items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium',
+      'whitespace-nowrap transition-[color,background-color,scale]',
+      'motion-safe:active:scale-[0.96]',
+      'not-data-active:hover:bg-accent',
+      'data-active:bg-primary data-active:text-primary-foreground',
+      'pointer-coarse:after:absolute pointer-coarse:after:size-full',
+      'pointer-coarse:after:min-h-11',
+      'disabled:pointer-events-none disabled:opacity-64',
+      '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+      "[&_svg:not([class*='size-'])]:size-4",
+    ],
+  },
+});
+
+const styles = tabs();
 
 type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
 type TabsPanelProps = React.ComponentProps<typeof TabsPrimitive.Panel>;
@@ -73,14 +103,7 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
 
   return (
     <TabsPrimitive.List
-      className={cn(
-        // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
-        'scroll-fade-x -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain',
-        'p-1 scrollbar-none',
-        'data-[orientation=vertical]:flex-col',
-        '[&::-webkit-scrollbar]:hidden',
-        className,
-      )}
+      className={cn(styles.list(), className)}
       data-slot="tabs-list"
       ref={composedRef}
       {...props}
@@ -91,7 +114,7 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
 function TabsPanel({ className, ...props }: TabsPanelProps) {
   return (
     <TabsPrimitive.Panel
-      className={cn(focus.ring, 'rounded-lg', className)}
+      className={cn(styles.panel(), className)}
       data-slot="tabs-panel"
       {...props}
     />
@@ -105,25 +128,7 @@ function TabsRoot(props: TabsProps) {
 
 function TabsTab({ className, ...props }: TabsTabProps) {
   return (
-    <TabsPrimitive.Tab
-      className={cn(
-        focus.ring,
-        'bg-muted text-foreground relative inline-flex h-8 shrink-0 cursor-pointer',
-        'items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium',
-        'whitespace-nowrap transition-[color,background-color,scale]',
-        'motion-safe:active:scale-[0.96]',
-        'not-data-active:hover:bg-accent',
-        'data-active:bg-primary data-active:text-primary-foreground',
-        'pointer-coarse:after:absolute pointer-coarse:after:size-full',
-        'pointer-coarse:after:min-h-11',
-        'disabled:pointer-events-none disabled:opacity-64',
-        '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-        "[&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      data-slot="tabs-tab"
-      {...props}
-    />
+    <TabsPrimitive.Tab className={cn(styles.tab(), className)} data-slot="tabs-tab" {...props} />
   );
 }
 

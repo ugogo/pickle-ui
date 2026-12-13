@@ -4,4 +4,4 @@ Both platforms need the same design knowledge as code, such as the theme derived
 
 What crosses into tokens is names, values and pure functions. Class strings stay in each platform's package: the web and React Native style the same variant with different utilities (`hover:` and `data-*` against `active:` and separate label classes), so sharing them would split one component's styling across two packages.
 
-Variant names are not shared this way. Each platform's `cva` maps already declare them, so `packages/react-native/test/web-parity.ts` compares the two packages' prop types instead of both reading a third list.
+Variant names are not shared this way. Each platform's `tv` variants already declare them, so `packages/react-native/test/web-parity.ts` compares the two packages' prop types instead of both reading a third list.

@@ -2,7 +2,17 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, Platform, View } from 'react-native';
 import { useResolveClassNames } from 'uniwind';
 
-import { cn } from '../lib/cn';
+import { tv } from '../lib/tv';
+
+const spinner = tv({
+  slots: {
+    base: 'items-center justify-center',
+    box: 'text-foreground size-6',
+    ring: 'size-3/4 rounded-full',
+  },
+});
+
+const styles = spinner();
 
 export type SpinnerProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
   /** Hides the spinner from screen readers, when visible text already says what is loading. */
@@ -24,7 +34,7 @@ export function Spinner({
   ...props
 }: SpinnerProps) {
   const [turn] = useState(() => new Animated.Value(0));
-  const box = cn('text-foreground size-6', className);
+  const box = styles.box({ className });
   // React Native has no `currentColor`: the ring reads the `text-*` color, and
   // its stroke follows the box like the icon's (2px at 24px).
   const { color, width } = useResolveClassNames(box);
@@ -55,12 +65,12 @@ export function Spinner({
       accessibilityRole={ariaHidden ? undefined : 'progressbar'}
       accessible={!ariaHidden}
       aria-hidden={ariaHidden}
-      className={cn('items-center justify-center', box)}
+      className={styles.base({ className: box })}
       style={[style, { transform: [{ rotate }] }]}
       {...props}
     >
       <View
-        className="size-3/4 rounded-full"
+        className={styles.ring()}
         style={{
           borderColor: typeof color === 'string' ? color : undefined,
           borderTopColor: 'transparent',

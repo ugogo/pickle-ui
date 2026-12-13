@@ -1,26 +1,27 @@
-import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
-import { cn } from '../../lib/utils';
+import { tv } from '../../lib/tv';
 import { field } from '../styles/field';
 
-const textareaVariants = cva(
-  [
-    field.frame,
-    'field-sizing-content block w-full resize-none py-2',
-    'contain-[inline-size]',
-    'placeholder:text-muted-foreground/72',
-  ],
-  {
-    variants: {
-      size: {
-        lg: 'min-h-18.5 px-3',
-        md: 'min-h-18 px-3',
-        sm: 'min-h-16.5 px-2.5',
-      },
+const textarea = tv({
+  slots: {
+    base: [
+      field.frame,
+      'field-sizing-content block w-full resize-none py-2',
+      'contain-[inline-size]',
+      'placeholder:text-muted-foreground/72',
+    ],
+  },
+  variants: {
+    size: {
+      lg: { base: 'min-h-18.5 px-3' },
+      md: { base: 'min-h-18 px-3' },
+      sm: { base: 'min-h-16.5 px-2.5' },
     },
   },
-);
+});
+
+const styles = textarea();
 
 type TextareaProps = React.ComponentProps<'textarea'> & {
   size?: 'lg' | 'md' | 'sm';
@@ -34,7 +35,7 @@ type TextareaProps = React.ComponentProps<'textarea'> & {
 function Textarea({ className, size = 'md', ...props }: TextareaProps) {
   return (
     <textarea
-      className={cn(textareaVariants({ size }), className)}
+      className={styles.base({ className, size })}
       data-size={size}
       data-slot="textarea"
       {...props}

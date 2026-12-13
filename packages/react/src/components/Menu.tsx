@@ -1,8 +1,9 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { IconCheck, IconChevronRight, IconCircleFilled } from '@tabler/icons-react';
-import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
+import { type VariantProps } from 'tailwind-variants/lite';
 
+import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { popup } from './styles/popup';
 import { Text, type TextProps } from './Text';
@@ -15,8 +16,7 @@ type MenuContentProps = Pick<
   React.ComponentProps<typeof MenuPrimitive.Popup>;
 type MenuGroupLabelProps = React.ComponentProps<typeof MenuPrimitive.GroupLabel>;
 type MenuGroupProps = React.ComponentProps<typeof MenuPrimitive.Group>;
-type MenuItemProps = React.ComponentProps<typeof MenuPrimitive.Item> &
-  VariantProps<typeof menuItemVariants>;
+type MenuItemProps = React.ComponentProps<typeof MenuPrimitive.Item> & VariantProps<typeof menu>;
 type MenuProps = React.ComponentProps<typeof MenuPrimitive.Root>;
 type MenuRadioGroupProps = React.ComponentProps<typeof MenuPrimitive.RadioGroup>;
 type MenuRadioItemProps = React.ComponentProps<typeof MenuPrimitive.RadioItem>;
@@ -27,33 +27,47 @@ type MenuSubProps = React.ComponentProps<typeof MenuPrimitive.SubmenuRoot>;
 type MenuSubTriggerProps = React.ComponentProps<typeof MenuPrimitive.SubmenuTrigger>;
 type MenuTriggerProps = React.ComponentProps<typeof MenuPrimitive.Trigger>;
 
-const menuSurface = cn(
-  popup.surface,
-  'max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto',
-  'p-1 outline-none',
-);
-
-const menuItemVariants = cva(popup.item, {
-  defaultVariants: {
-    variant: 'default',
+const menu = tv({
+  defaultVariants: { variant: 'default' },
+  slots: {
+    checkableItem: [popup.item, 'pr-8'],
+    content: [
+      popup.surface,
+      'max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto',
+      'p-1 outline-none',
+    ],
+    item: popup.item,
+    positioner: 'z-50 outline-none',
+    radioDot: 'size-2',
+    shortcut: 'ml-auto text-xs tracking-widest',
+    subTrigger: [
+      popup.item,
+      'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
+      "[&_svg:not([class*='text-'])]:text-muted-foreground",
+    ],
+    subTriggerIcon: 'ml-auto',
   },
   variants: {
     variant: {
-      default: "[&_svg:not([class*='text-'])]:text-muted-foreground",
-      destructive: [
-        'text-destructive',
-        'data-highlighted:bg-destructive/10 data-highlighted:text-destructive',
-        'dark:data-highlighted:bg-destructive/20',
-        '[&_svg]:text-destructive',
-      ],
+      default: { item: "[&_svg:not([class*='text-'])]:text-muted-foreground" },
+      destructive: {
+        item: [
+          'text-destructive',
+          'data-highlighted:bg-destructive/10 data-highlighted:text-destructive',
+          'dark:data-highlighted:bg-destructive/20',
+          '[&_svg]:text-destructive',
+        ],
+      },
     },
   },
 });
 
+const styles = menu();
+
 function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
-      className={cn(popup.item, 'pr-8', className)}
+      className={cn(styles.checkableItem(), className)}
       data-slot="menu-checkbox-item"
       {...props}
     >
@@ -80,12 +94,12 @@ function MenuContent({
       <MenuPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
-        className="z-50 outline-none"
+        className={styles.positioner()}
         side={side}
         sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup
-          className={cn(menuSurface, className)}
+          className={cn(styles.content(), className)}
           data-slot="menu-content"
           {...props}
         />
@@ -111,7 +125,7 @@ function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
 function MenuItem({ className, variant = 'default', ...props }: MenuItemProps) {
   return (
     <MenuPrimitive.Item
-      className={cn(menuItemVariants({ variant }), className)}
+      className={cn(styles.item({ variant }), className)}
       data-slot="menu-item"
       data-variant={variant}
       {...props}
@@ -126,13 +140,13 @@ function MenuRadioGroup({ ...props }: MenuRadioGroupProps) {
 function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
   return (
     <MenuPrimitive.RadioItem
-      className={cn(popup.item, 'pr-8', className)}
+      className={cn(styles.checkableItem(), className)}
       data-slot="menu-radio-item"
       {...props}
     >
       <span className={popup.indicator} data-slot="menu-radio-item-indicator">
         <MenuPrimitive.RadioItemIndicator>
-          <IconCircleFilled className="size-2" />
+          <IconCircleFilled className={styles.radioDot()} />
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}
@@ -158,7 +172,7 @@ function MenuShortcut({ className, ...props }: MenuShortcutProps) {
   return (
     <Text
       as="span"
-      className={cn('ml-auto text-xs tracking-widest', className)}
+      className={styles.shortcut({ className })}
       data-slot="menu-shortcut"
       tone="muted"
       {...props}
@@ -183,12 +197,12 @@ function MenuSubContent({
       <MenuPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
-        className="z-50 outline-none"
+        className={styles.positioner()}
         side={side}
         sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup
-          className={cn(menuSurface, className)}
+          className={cn(styles.content(), className)}
           data-slot="menu-sub-content"
           {...props}
         />
@@ -200,17 +214,12 @@ function MenuSubContent({
 function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) {
   return (
     <MenuPrimitive.SubmenuTrigger
-      className={cn(
-        popup.item,
-        'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
-        "[&_svg:not([class*='text-'])]:text-muted-foreground",
-        className,
-      )}
+      className={cn(styles.subTrigger(), className)}
       data-slot="menu-sub-trigger"
       {...props}
     >
       {children}
-      <IconChevronRight className="ml-auto" />
+      <IconChevronRight className={styles.subTriggerIcon()} />
     </MenuPrimitive.SubmenuTrigger>
   );
 }

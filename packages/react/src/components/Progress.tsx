@@ -1,7 +1,20 @@
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 import * as React from 'react';
 
+import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
+
+const progress = tv({
+  slots: {
+    base: 'grid w-full gap-2',
+    indicator: 'bg-primary h-full rounded-full transition-[width] duration-300',
+    label: 'text-sm font-medium',
+    track: 'bg-muted h-2 w-full overflow-hidden rounded-full',
+    value: 'text-muted-foreground text-right text-sm tabular-nums',
+  },
+});
+
+const styles = progress();
 
 type ProgressIndicatorProps = React.ComponentProps<typeof ProgressPrimitive.Indicator> & {
   indicatorClassName?: string;
@@ -16,11 +29,7 @@ type ProgressValueProps = React.ComponentProps<typeof ProgressPrimitive.Value>;
 function ProgressIndicator({ className, indicatorClassName, ...props }: ProgressIndicatorProps) {
   return (
     <ProgressPrimitive.Indicator
-      className={cn(
-        'bg-primary h-full rounded-full transition-[width] duration-300',
-        className,
-        indicatorClassName,
-      )}
+      className={cn(styles.indicator(), className, indicatorClassName)}
       data-slot="progress-indicator"
       {...props}
     />
@@ -30,7 +39,7 @@ function ProgressIndicator({ className, indicatorClassName, ...props }: Progress
 function ProgressLabel({ className, ...props }: ProgressLabelProps) {
   return (
     <ProgressPrimitive.Label
-      className={cn('text-sm font-medium', className)}
+      className={cn(styles.label(), className)}
       data-slot="progress-label"
       {...props}
     />
@@ -40,7 +49,7 @@ function ProgressLabel({ className, ...props }: ProgressLabelProps) {
 function ProgressRoot({ children, className, ...props }: ProgressProps) {
   return (
     <ProgressPrimitive.Root
-      className={cn('grid w-full gap-2', className)}
+      className={cn(styles.base(), className)}
       data-slot="progress"
       {...props}
     >
@@ -56,7 +65,7 @@ function ProgressRoot({ children, className, ...props }: ProgressProps) {
 function ProgressTrack({ children, className, ...props }: ProgressTrackProps) {
   return (
     <ProgressPrimitive.Track
-      className={cn('bg-muted h-2 w-full overflow-hidden rounded-full', className)}
+      className={cn(styles.track(), className)}
       data-slot="progress-track"
       {...props}
     >
@@ -68,7 +77,7 @@ function ProgressTrack({ children, className, ...props }: ProgressTrackProps) {
 function ProgressValue({ className, ...props }: ProgressValueProps) {
   return (
     <ProgressPrimitive.Value
-      className={cn('text-muted-foreground text-right text-sm tabular-nums', className)}
+      className={cn(styles.value(), className)}
       data-slot="progress-value"
       {...props}
     />

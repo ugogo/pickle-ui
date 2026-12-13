@@ -1,15 +1,40 @@
 import { createContext, use, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { cn } from '../../lib/cn';
+import { tv } from '../../lib/tv';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
 import { FormLabel } from './FormLabel';
 
-// Same sizes as `RadioGroup` in @pickle-ui/react. `hitSlop` stretches the
-// circle to a 44pt touch target, vertically only when a label widens it.
-const controlClasses = { md: 'size-4', sm: 'size-3.5' } as const;
-const indicatorClasses = { md: 'size-2', sm: 'size-1.5' } as const;
+// Same sizes as `RadioGroup` in @pickle-ui/react.
+const radioGroup = tv({
+  slots: {
+    base: 'gap-2',
+    control: 'border-input bg-background items-center justify-center rounded-full border',
+    indicator: 'bg-primary rounded-full',
+    item: 'disabled:opacity-64',
+  },
+  variants: {
+    checked: {
+      true: { control: 'border-primary' },
+    },
+    invalid: {
+      true: { control: 'border-destructive' },
+    },
+    labelled: {
+      false: { item: 'self-start' },
+      true: { item: 'flex-row items-center gap-2' },
+    },
+    size: {
+      md: { control: 'size-4', indicator: 'size-2' },
+      sm: { control: 'size-3.5', indicator: 'size-1.5' },
+    },
+  },
+});
+
+const styles = radioGroup();
+
+// Stretches the circle to a 44pt touch target, vertically only when a label widens it.
 const controlHitSlop = { md: 14, sm: 15 } as const;
 const fieldHitSlop = {
   md: { bottom: 14, top: 14 },
@@ -68,29 +93,19 @@ function RadioGroupItem({
       accessibilityState={{ ...accessibilityState, checked, disabled }}
       aria-checked={checked}
       aria-disabled={disabled}
-      className={cn(
-        'disabled:opacity-64',
-        label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start',
-      )}
+      className={styles.item({
+        className: label ? classNames?.field : undefined,
+        labelled: Boolean(label),
+      })}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : controlHitSlop[size]}
       onPress={() => group.onSelect(value)}
       role="radio"
       {...props}
     >
-      <View
-        className={cn(
-          'border-input bg-background items-center justify-center rounded-full border',
-          controlClasses[size],
-          checked && 'border-primary',
-          invalid && 'border-destructive',
-          className,
-        )}
-      >
+      <View className={styles.control({ checked, className, invalid, size })}>
         <Pop visible={checked}>
-          <View
-            className={cn('bg-primary rounded-full', indicatorClasses[size], classNames?.indicator)}
-          />
+          <View className={styles.indicator({ className: classNames?.indicator, size })} />
         </Pop>
       </View>
       {label ? <FormLabel className={classNames?.label}>{label}</FormLabel> : null}
@@ -125,7 +140,7 @@ function RadioGroupRoot({
 
   return (
     <RadioGroupContext value={context}>
-      <View className={cn('gap-2', className)} role="radiogroup" {...props} />
+      <View className={styles.base({ className })} role="radiogroup" {...props} />
     </RadioGroupContext>
   );
 }

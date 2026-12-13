@@ -1,16 +1,29 @@
 import { TextInput } from 'react-native';
 
-import { cn } from '../../lib/cn';
+import { tv } from '../../lib/tv';
 import { field } from '../helpers/field';
 
 // Same heights as `Button` for the same size, so they line up side by side,
 // and the web's paddings.
-const heightClasses = { lg: 'h-9', md: 'h-8', sm: 'h-7' } as const;
-const paddingClasses = {
-  lg: 'px-3.5',
-  md: 'px-3',
-  sm: 'px-2.5',
-} as const;
+const input = tv({
+  slots: {
+    // `text-[14px]` sets the size without `text-sm`'s line height, which
+    // pushes a single-line field's text off center on iOS.
+    base: 'text-foreground font-sans text-[14px]',
+  },
+  variants: {
+    size: {
+      lg: { base: 'h-9 px-3.5' },
+      md: { base: 'h-8 px-3' },
+      sm: { base: 'h-7 px-2.5' },
+    },
+    unstyled: {
+      true: { base: 'flex-1 outline-0' },
+    },
+  },
+});
+
+const styles = input();
 
 export type InputProps = React.ComponentProps<typeof TextInput> & {
   /** Dims the field and stops editing, like the web's `disabled`. */
@@ -32,20 +45,16 @@ export function Input({
   unstyled = false,
   ...props
 }: InputProps) {
-  // `text-[14px]` sets the size without `text-sm`'s line height, which
-  // pushes a single-line field's text off center on iOS.
+  const { focus, frame } = field({ disabled, invalid });
+
   return (
     <TextInput
       accessibilityState={{ disabled }}
-      className={cn(
-        unstyled
-          ? 'flex-1 outline-0'
-          : cn(field.frame({ disabled, invalid }), field.focus({ invalid })),
-        'text-foreground font-sans text-[14px]',
-        heightClasses[size],
-        paddingClasses[size],
-        className,
-      )}
+      className={styles.base({
+        className: [!unstyled && [frame(), focus()], className],
+        size,
+        unstyled,
+      })}
       editable={editable && !disabled}
       placeholderTextColorClassName="accent-muted-foreground/72"
       {...props}

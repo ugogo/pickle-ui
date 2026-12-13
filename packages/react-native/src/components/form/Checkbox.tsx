@@ -1,28 +1,62 @@
 import { useMemo } from 'react';
 import { Animated, Pressable, View } from 'react-native';
 
-import { cn } from '../../lib/cn';
+import { tv } from '../../lib/tv';
 import { useAnimatedTo } from '../helpers/motion';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
 import { FormLabel } from './FormLabel';
 
-// Same box sizes as `Checkbox` in @pickle-ui/react. `hitSlop` stretches the
-// box to a 44pt touch target, vertically only when a label already widens it.
-const boxClasses = { md: 'size-4.5', sm: 'size-3.5' } as const;
+// Same box sizes as `Checkbox` in @pickle-ui/react. The web draws Tabler's check and minus icons.
+// Without SVG, the check is the bottom and right borders of a rotated box, and the minus a bar.
+const checkbox = tv({
+  slots: {
+    base: 'disabled:opacity-64',
+    box: [
+      'border-input bg-background items-center justify-center rounded-[4px] border',
+      'shadow-xs shadow-black/5',
+      'dark:bg-input/32',
+    ],
+    check: 'border-primary-foreground -mt-px rotate-45',
+    fill: 'bg-primary absolute -inset-px items-center justify-center rounded-[4px]',
+    minus: 'bg-foreground rounded-full',
+    tick: 'items-center justify-center',
+  },
+  variants: {
+    flat: {
+      true: { box: 'shadow-none' },
+    },
+    invalid: {
+      true: { box: 'border-destructive/36' },
+    },
+    labelled: {
+      false: { base: 'self-start' },
+      true: { base: 'flex-row items-center gap-2' },
+    },
+    size: {
+      md: {
+        box: 'size-4.5',
+        check: 'h-[9px] w-[5px] border-b-[1.5px] border-r-[1.5px]',
+        minus: 'h-[1.5px] w-2',
+      },
+      sm: {
+        box: 'size-3.5',
+        check: 'h-[7px] w-[4px] border-b-[1.25px] border-r-[1.25px]',
+        minus: 'h-[1.25px] w-1.5',
+      },
+    },
+  },
+});
+
+const styles = checkbox();
+
+// Stretches the box to a 44pt touch target, vertically only when a label already widens it.
 const boxHitSlop = { md: 13, sm: 15 } as const;
 const fieldHitSlop = {
   md: { bottom: 13, top: 13 },
   sm: { bottom: 15, top: 15 },
 } as const;
 
-// The web draws Tabler's check and minus icons. Without SVG, the check is the
-// bottom and right borders of a rotated box, and the minus a bar.
-const checkClasses = {
-  md: 'h-[9px] w-[5px] border-b-[1.5px] border-r-[1.5px]',
-  sm: 'h-[7px] w-[4px] border-b-[1.25px] border-r-[1.25px]',
-} as const;
-const minusClasses = { md: 'h-[1.5px] w-2', sm: 'h-[1.25px] w-1.5' } as const;
 // The square the check is drawn in, wiped from left to right.
 const tickSize = { md: 12, sm: 10 } as const;
 
@@ -75,10 +109,10 @@ export function Checkbox({
       }}
       aria-checked={indeterminate ? 'mixed' : checked}
       aria-disabled={disabled}
-      className={cn(
-        'disabled:opacity-64',
-        label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start',
-      )}
+      className={styles.base({
+        className: label ? classNames?.field : undefined,
+        labelled: Boolean(label),
+      })}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : boxHitSlop[size]}
       onPress={() => setChecked(!checked)}
@@ -137,18 +171,15 @@ function CheckboxBox({
 
   return (
     <View
-      className={cn(
-        'border-input bg-background items-center justify-center rounded-[4px] border',
-        'shadow-xs shadow-black/5',
-        'dark:bg-input/32',
-        boxClasses[size],
-        invalid && 'border-destructive/36',
-        (checked || indeterminate || invalid || disabled) && 'shadow-none',
+      className={styles.box({
         className,
-      )}
+        flat: checked || indeterminate || invalid || disabled,
+        invalid,
+        size,
+      })}
     >
       <Animated.View
-        className="bg-primary absolute -inset-px items-center justify-center rounded-[4px]"
+        className={styles.fill()}
         pointerEvents="none"
         style={{ opacity: fill }}
         testID="checkbox-fill"
@@ -163,23 +194,15 @@ function CheckboxBox({
           testID="checkbox-check"
         >
           <Animated.View
-            className="items-center justify-center"
+            className={styles.tick()}
             style={{ height: side, transform: [{ translateX: contentX }], width: side }}
           >
-            <View
-              className={cn(
-                'border-primary-foreground -mt-px rotate-45',
-                checkClasses[size],
-                indicatorClassName,
-              )}
-            />
+            <View className={styles.check({ className: indicatorClassName, size })} />
           </Animated.View>
         </Animated.View>
       </Animated.View>
       <Pop visible={indeterminate}>
-        <View
-          className={cn('bg-foreground rounded-full', minusClasses[size], indicatorClassName)}
-        />
+        <View className={styles.minus({ className: indicatorClassName, size })} />
       </Pop>
     </View>
   );

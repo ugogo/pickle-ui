@@ -1,8 +1,24 @@
 import { Children, isValidElement } from 'react';
 import { View } from 'react-native';
 
-import { cn } from '../lib/cn';
+import { tv } from '../lib/tv';
 import { Text, type TextProps } from './Text';
+
+const card = tv({
+  slots: {
+    action: 'self-start',
+    base: 'border-border bg-card gap-4 rounded-2xl border py-6 shadow-xs shadow-black/5',
+    content: 'px-6',
+    description: 'text-sm',
+    footer: 'flex-row items-center px-6',
+    header: 'gap-1.5 px-6',
+    headerText: 'flex-1 gap-1.5',
+    headerWithAction: 'flex-row items-start gap-4 px-6',
+    title: 'text-card-foreground font-heading',
+  },
+});
+
+const styles = card();
 
 export type CardActionProps = React.ComponentProps<typeof View>;
 export type CardContentProps = React.ComponentProps<typeof View>;
@@ -16,19 +32,21 @@ export type CardTitleProps = Omit<TextProps, 'tone' | 'variant'>;
 // reproduces the web's spacing between header, content and footer.
 
 function CardAction({ className, ...props }: CardActionProps) {
-  return <View className={cn('self-start', className)} {...props} />;
+  return <View className={styles.action({ className })} {...props} />;
 }
 
 function CardContent({ className, ...props }: CardContentProps) {
-  return <View className={cn('px-6', className)} {...props} />;
+  return <View className={styles.content({ className })} {...props} />;
 }
 
 function CardDescription({ className, ...props }: CardDescriptionProps) {
-  return <Text className={cn('text-sm', className)} tone="muted" variant="body" {...props} />;
+  return (
+    <Text className={styles.description({ className })} tone="muted" variant="body" {...props} />
+  );
 }
 
 function CardFooter({ className, ...props }: CardFooterProps) {
-  return <View className={cn('flex-row items-center px-6', className)} {...props} />;
+  return <View className={styles.footer({ className })} {...props} />;
 }
 
 /**
@@ -44,39 +62,29 @@ function CardHeader({ children, className, ...props }: CardHeaderProps) {
 
   if (actions.length === 0) {
     return (
-      <View className={cn('gap-1.5 px-6', className)} {...props}>
+      <View className={styles.header({ className })} {...props}>
         {children}
       </View>
     );
   }
 
   return (
-    <View className={cn('flex-row items-start gap-4 px-6', className)} {...props}>
-      <View className="flex-1 gap-1.5">{rest}</View>
+    <View className={styles.headerWithAction({ className })} {...props}>
+      <View className={styles.headerText()}>{rest}</View>
       {actions}
     </View>
   );
 }
 
 function CardRoot({ className, ...props }: CardProps) {
-  return (
-    <View
-      className={cn(
-        'border-border bg-card gap-4 rounded-2xl border py-6 shadow-xs shadow-black/5',
-        className,
-      )}
-      {...props}
-    />
-  );
+  return <View className={styles.base({ className })} {...props} />;
 }
 
 // Keeps the type scale's line height where the web sets `leading-none`: iOS
 // clips a text's glyphs to its line box, and a heading font's ascenders rise
 // above a line as tall as its font size.
 function CardTitle({ className, ...props }: CardTitleProps) {
-  return (
-    <Text className={cn('text-card-foreground font-heading', className)} variant="h3" {...props} />
-  );
+  return <Text className={styles.title({ className })} variant="h3" {...props} />;
 }
 
 const Card = Object.assign(CardRoot, {

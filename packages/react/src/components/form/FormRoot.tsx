@@ -8,7 +8,15 @@ import {
   type UseFormReturn,
 } from 'react-hook-form';
 
-import { cn } from '../../lib/utils';
+import { tv } from '../../lib/tv';
+
+const formRoot = tv({
+  slots: {
+    base: 'space-y-6',
+  },
+});
+
+const styles = formRoot();
 
 /** `Output` is what the form's resolver returns, when it differs from the typed values. */
 type FormProps<FormValues extends FieldValues = FieldValues, Output = FormValues> = Omit<
@@ -27,7 +35,7 @@ function FormRoot<FormValues extends FieldValues = FieldValues, Output = FormVal
 }: FormProps<FormValues, Output>) {
   const content = (
     <form
-      className={cn('space-y-6', className)}
+      className={styles.base({ className })}
       data-slot="form"
       noValidate
       onSubmit={onSubmit ? form.handleSubmit(onSubmit) : undefined}
