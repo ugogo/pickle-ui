@@ -77,7 +77,7 @@ describe('Checkbox', () => {
     expect(screen.getByText('Composed label')).toHaveAttribute('data-slot', 'checkbox-label');
   });
 
-  it('mutes only the label of the disabled one', () => {
+  it('fades only the label of the disabled one', () => {
     render(
       <>
         <Checkbox disabled label="Off" />
@@ -86,7 +86,7 @@ describe('Checkbox', () => {
     );
     // jsdom loads no stylesheet, so check that the class's selector matches.
     const label = screen.getByText('Off');
-    expect(label).toHaveClass('[input:disabled+&]:text-muted-foreground');
+    expect(label).toHaveClass('[input:disabled+&]:opacity-64');
     expect(label.matches('input:disabled + label')).toBe(true);
     expect(screen.getByText('On').matches('input:disabled + label')).toBe(false);
   });

@@ -72,7 +72,7 @@ function RadioGroupItemControl({
         'data-checked:border-primary',
         'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
         'focus-visible:ring-offset-background',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+        'data-disabled:cursor-not-allowed data-disabled:opacity-64',
         'data-[size=md]:size-4',
         'data-[size=sm]:size-3.5',
         className,
@@ -106,8 +106,9 @@ function RadioGroupItemLabel({
     <label
       className={cn(
         'flex cursor-pointer items-center gap-2 text-sm leading-none font-medium',
-        disabled && 'text-muted-foreground cursor-not-allowed',
-        'has-[>[data-slot=radio][data-disabled]]:text-muted-foreground',
+        // Fades the text, not the label: the radio inside already fades itself.
+        disabled && 'text-foreground/64 cursor-not-allowed',
+        'has-[>[data-slot=radio][data-disabled]]:text-foreground/64',
         'has-[>[data-slot=radio][data-disabled]]:cursor-not-allowed',
         className,
       )}

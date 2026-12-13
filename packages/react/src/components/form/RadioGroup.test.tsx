@@ -80,7 +80,7 @@ describe('RadioGroup', () => {
     expect(radio).toHaveAttribute('aria-checked', 'false');
   });
 
-  it('mutes the label when its item is disabled', () => {
+  it('fades the label when its item is disabled', () => {
     render(
       <RadioGroup>
         <RadioGroup.Item disabled label="Disabled" value="d" />
@@ -88,10 +88,10 @@ describe('RadioGroup', () => {
       </RadioGroup>,
     );
     expect(screen.getByText('Disabled').closest('[data-slot="radio-label"]')).toHaveClass(
-      'text-muted-foreground',
+      'text-foreground/64',
     );
     expect(screen.getByText('Enabled').closest('[data-slot="radio-label"]')).not.toHaveClass(
-      'text-muted-foreground',
+      'text-foreground/64',
     );
   });
 

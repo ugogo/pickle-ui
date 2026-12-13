@@ -68,12 +68,12 @@ describe('Checkbox', () => {
     expect(checkbox).not.toBeChecked();
   });
 
-  it('mutes the label of a disabled checkbox', async () => {
+  it('fades the label of a disabled checkbox', async () => {
     await render(<Checkbox disabled label="Accept terms" />);
 
     expect(screen.getByText('Accept terms')).toHaveProp(
       'className',
-      expect.stringContaining('text-muted-foreground'),
+      expect.stringContaining('opacity-64'),
     );
   });
 

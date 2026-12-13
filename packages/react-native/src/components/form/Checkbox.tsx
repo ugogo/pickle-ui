@@ -93,8 +93,8 @@ export function Checkbox({
       {label ? (
         <Text
           className={cn(
-            'font-sans text-sm leading-none font-medium',
-            disabled ? 'text-muted-foreground' : 'text-foreground',
+            'text-foreground font-sans text-sm leading-none font-medium',
+            disabled && 'opacity-64',
             classNames?.label,
           )}
         >
