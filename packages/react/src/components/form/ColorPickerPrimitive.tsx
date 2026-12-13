@@ -1,11 +1,9 @@
 'use client';
 
-import { useDirection } from '@base-ui/react/direction-provider';
 import { useRender } from '@base-ui/react/use-render';
 import { IconColorPicker } from '@tabler/icons-react';
 import * as React from 'react';
 
-import { useAsRef } from '../../hooks/use-as-ref';
 import {
   type ColorFormat,
   colorFormats,
@@ -17,10 +15,8 @@ import {
   rgbToHex,
   rgbToHsl,
 } from '../../lib/color';
-import { useComposedRefs } from '../../lib/compose-refs';
 import { cn } from '../../lib/utils';
 import { Button } from '../Button';
-import { VisuallyHiddenInput } from '../helpers/VisuallyHiddenInput';
 import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
 import {
   type ColorPickerState,
@@ -32,19 +28,6 @@ import { InputGroup, InputGroupInput } from './InputGroup';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './Select';
 import { Slider } from './Slider';
 
-const ROOT_NAME = 'ColorPicker';
-const TRIGGER_NAME = 'ColorPickerTrigger';
-const CONTENT_NAME = 'ColorPickerContent';
-const AREA_NAME = 'ColorPickerArea';
-const HUE_SLIDER_NAME = 'ColorPickerHueSlider';
-const ALPHA_SLIDER_NAME = 'ColorPickerAlphaSlider';
-const SWATCH_NAME = 'ColorPickerSwatch';
-const EYE_DROPPER_NAME = 'ColorPickerEyeDropper';
-const FORMAT_SELECT_NAME = 'ColorPickerFormatSelect';
-const INPUT_NAME = 'ColorPickerInput';
-
-type AreaElement = React.ComponentRef<typeof ColorPickerArea>;
-
 type DivProps = useRender.ComponentProps<'div'>;
 
 /**
@@ -53,8 +36,6 @@ type DivProps = useRender.ComponentProps<'div'>;
 interface EyeDropper {
   open: (options?: { signal?: AbortSignal }) => Promise<{ sRGBHex: string }>;
 }
-
-type RootElement = React.ComponentRef<typeof ColorPicker>;
 
 function getSliderValue(value: number | readonly number[]) {
   return Array.isArray(value) ? (value[0] ?? 0) : value;
@@ -69,14 +50,10 @@ declare global {
 }
 
 interface ColorPickerContextValue extends ColorPickerState {
-  dir: Direction;
   disabled?: boolean;
   inline?: boolean;
   readOnly?: boolean;
-  required?: boolean;
 }
-
-type Direction = 'ltr' | 'rtl';
 
 const ColorPickerContext = React.createContext<ColorPickerContextValue | null>(null);
 
@@ -106,12 +83,10 @@ interface ColorPickerProps
     ColorPickerStateProps,
     Omit<DivProps, 'defaultValue' | 'onValueChange'>,
     Pick<React.ComponentProps<typeof Popover>, 'defaultOpen' | 'modal' | 'open'> {
-  dir?: Direction;
   disabled?: boolean;
   inline?: boolean;
   name?: string;
   onOpenChange?: (open: boolean) => void;
-  required?: boolean;
 }
 
 type ColorPickerTriggerProps = React.ComponentProps<typeof Button>;
@@ -130,7 +105,6 @@ function ColorPicker(props: ColorPickerProps) {
     defaultFormat,
     defaultOpen,
     defaultValue,
-    dir: dirProp,
     disabled,
     format,
     inline,
@@ -141,9 +115,7 @@ function ColorPicker(props: ColorPickerProps) {
     onValueChange,
     open,
     readOnly,
-    ref,
     render,
-    required,
     value,
     ...rootProps
   } = props;
@@ -158,40 +130,20 @@ function ColorPicker(props: ColorPickerProps) {
     value,
   });
 
-  const contextDir = useDirection();
-  const dir = dirProp ?? contextDir;
-
-  const [formTrigger, setFormTrigger] = React.useState<null | RootElement>(null);
-  const composedRef = useComposedRefs(ref, (node) => setFormTrigger(node));
-  const isFormControl = formTrigger ? !!formTrigger.closest('form') : true;
-
-  const root = useRender({
-    defaultTagName: 'div',
-    props: rootProps,
-    ref: composedRef,
-    render,
-  });
+  const root = useRender({ defaultTagName: 'div', props: rootProps, render });
 
   const content = (
     <>
       {root}
-      {isFormControl && (
-        <VisuallyHiddenInput
-          control={formTrigger}
-          disabled={disabled}
-          name={name}
-          readOnly={readOnly}
-          required={required}
-          type="hidden"
-          value={rgbToHex(state.color)}
-        />
+      {name && (
+        <input disabled={disabled} name={name} type="hidden" value={rgbToHex(state.color)} />
       )}
     </>
   );
 
   return (
     // react-doctor-disable-next-line react-doctor/jsx-no-constructed-context-values -- it changes with every color and with the app's inline callbacks, so a memo would not hold
-    <ColorPickerContext.Provider value={{ ...state, dir, disabled, inline, readOnly, required }}>
+    <ColorPickerContext.Provider value={{ ...state, disabled, inline, readOnly }}>
       {inline ? (
         content
       ) : (
@@ -206,7 +158,7 @@ function ColorPicker(props: ColorPickerProps) {
 function ColorPickerAlphaSlider(props: React.ComponentProps<typeof Slider>) {
   const { className, ...sliderProps } = props;
 
-  const { color, disabled, hsv, setHsv } = useColorPickerContext(ALPHA_SLIDER_NAME);
+  const { color, disabled, hsv, setHsv } = useColorPickerContext();
 
   const gradientColor = `rgb(${color.r}, ${color.g}, ${color.b})`;
 
@@ -231,76 +183,17 @@ function ColorPickerAlphaSlider(props: React.ComponentProps<typeof Slider>) {
 }
 
 function ColorPickerArea(props: DivProps) {
-  const {
-    className,
-    onPointerDown: onPointerDownProp,
-    onPointerMove: onPointerMoveProp,
-    onPointerUp: onPointerUpProp,
-    ref,
-    render,
-    ...areaProps
-  } = props;
+  const { className, onPointerDown, onPointerMove, render, ...areaProps } = props;
 
-  const propsRef = useAsRef({
-    onPointerDown: onPointerDownProp,
-    onPointerMove: onPointerMoveProp,
-    onPointerUp: onPointerUpProp,
-  });
+  const { disabled, hsv, setHsv } = useColorPickerContext();
 
-  const { disabled, hsv, setHsv } = useColorPickerContext(AREA_NAME);
+  function pickAt(event: React.PointerEvent<HTMLDivElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, 1 - (event.clientY - rect.top) / rect.height));
 
-  const isDraggingRef = React.useRef(false);
-  const areaRef = React.useRef<HTMLDivElement>(null);
-  const composedRef = useComposedRefs(ref, areaRef);
-
-  const updateColorFromPosition = React.useCallback(
-    (clientX: number, clientY: number) => {
-      if (!areaRef.current) return;
-
-      const rect = areaRef.current.getBoundingClientRect();
-      const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      const y = Math.max(0, Math.min(1, 1 - (clientY - rect.top) / rect.height));
-
-      setHsv({ ...hsv, s: Math.round(x * 100), v: Math.round(y * 100) });
-    },
-    [hsv, setHsv],
-  );
-
-  const onPointerDown = React.useCallback(
-    (event: React.PointerEvent<AreaElement>) => {
-      if (disabled) return;
-      propsRef.current.onPointerDown?.(event);
-      if (event.defaultPrevented) return;
-
-      isDraggingRef.current = true;
-      areaRef.current?.setPointerCapture(event.pointerId);
-      updateColorFromPosition(event.clientX, event.clientY);
-    },
-    [disabled, updateColorFromPosition, propsRef],
-  );
-
-  const onPointerMove = React.useCallback(
-    (event: React.PointerEvent<AreaElement>) => {
-      propsRef.current.onPointerMove?.(event);
-      if (event.defaultPrevented) return;
-
-      if (isDraggingRef.current) {
-        updateColorFromPosition(event.clientX, event.clientY);
-      }
-    },
-    [updateColorFromPosition, propsRef],
-  );
-
-  const onPointerUp = React.useCallback(
-    (event: React.PointerEvent<AreaElement>) => {
-      propsRef.current.onPointerUp?.(event);
-      if (event.defaultPrevented) return;
-
-      isDraggingRef.current = false;
-      areaRef.current?.releasePointerCapture(event.pointerId);
-    },
-    [propsRef],
-  );
+    setHsv({ ...hsv, s: Math.round(x * 100), v: Math.round(y * 100) });
+  }
 
   const backgroundHue = hsvToRgb({ a: 1, h: hsv.h, s: 100, v: 100 });
 
@@ -348,11 +241,22 @@ function ColorPickerArea(props: DivProps) {
         disabled && 'pointer-events-none opacity-50',
         className,
       ),
-      onPointerDown,
-      onPointerMove,
-      onPointerUp,
+      onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
+        if (disabled) return;
+        onPointerDown?.(event);
+        if (event.defaultPrevented) return;
+
+        // The browser releases the capture when the drag ends or is cancelled.
+        event.currentTarget.setPointerCapture(event.pointerId);
+        pickAt(event);
+      },
+      onPointerMove: (event: React.PointerEvent<HTMLDivElement>) => {
+        onPointerMove?.(event);
+        if (event.defaultPrevented) return;
+
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) pickAt(event);
+      },
     },
-    ref: composedRef,
     render,
   });
 }
@@ -360,7 +264,7 @@ function ColorPickerArea(props: DivProps) {
 function ColorPickerContent(props: ColorPickerContentProps) {
   const { align, children, className, render, side, sideOffset, ...popoverContentProps } = props;
 
-  const context = useColorPickerContext(CONTENT_NAME);
+  const context = useColorPickerContext();
   const inlineContent = useRender({
     defaultTagName: 'div',
     enabled: Boolean(context.inline),
@@ -395,7 +299,7 @@ function ColorPickerContent(props: ColorPickerContentProps) {
 function ColorPickerEyeDropper(props: React.ComponentProps<typeof Button>) {
   const { children, disabled, size: sizeProp, ...buttonProps } = props;
 
-  const context = useColorPickerContext(EYE_DROPPER_NAME);
+  const context = useColorPickerContext();
 
   const onEyeDropper = async () => {
     if (!window.EyeDropper) return;
@@ -433,7 +337,7 @@ function ColorPickerEyeDropper(props: React.ComponentProps<typeof Button>) {
 function ColorPickerFormatSelect(props: ColorPickerFormatSelectProps) {
   const { className, disabled, ...selectProps } = props;
 
-  const context = useColorPickerContext(FORMAT_SELECT_NAME);
+  const context = useColorPickerContext();
 
   return (
     <Select
@@ -461,7 +365,7 @@ function ColorPickerFormatSelect(props: ColorPickerFormatSelectProps) {
 function ColorPickerHueSlider(props: React.ComponentProps<typeof Slider>) {
   const { className, ...sliderProps } = props;
 
-  const { disabled, hsv, setHsv } = useColorPickerContext(HUE_SLIDER_NAME);
+  const { disabled, hsv, setHsv } = useColorPickerContext();
 
   return (
     <Slider
@@ -485,7 +389,7 @@ function ColorPickerHueSlider(props: React.ComponentProps<typeof Slider>) {
 function ColorPickerInput(props: ColorPickerInputProps) {
   const { className, withoutAlpha, ...inputProps } = props;
 
-  const context = useColorPickerContext(INPUT_NAME);
+  const context = useColorPickerContext();
   const { color, format, hsv, setColor, setHsv } = context;
 
   const hsl = rgbToHsl(color);
@@ -605,7 +509,7 @@ function ColorPickerInput(props: ColorPickerInputProps) {
 function ColorPickerSwatch(props: DivProps) {
   const { className, render, ...swatchProps } = props;
 
-  const { color, disabled, format, hsv } = useColorPickerContext(SWATCH_NAME);
+  const { color, disabled, format, hsv } = useColorPickerContext();
 
   const colorString = `rgba(${color.r}, ${color.g}, ${color.b}, ${color.a})`;
 
@@ -637,7 +541,7 @@ function ColorPickerSwatch(props: DivProps) {
 function ColorPickerTrigger(props: ColorPickerTriggerProps) {
   const { disabled, render, ...triggerProps } = props;
 
-  const context = useColorPickerContext(TRIGGER_NAME);
+  const context = useColorPickerContext();
 
   const isDisabled = disabled || context.disabled;
 
@@ -673,10 +577,10 @@ function NumberInput({ max, onValueChange, value, ...props }: NumberInputProps) 
   );
 }
 
-function useColorPickerContext(consumerName: string) {
+function useColorPickerContext() {
   const context = React.useContext(ColorPickerContext);
   if (!context) {
-    throw new Error(`\`${consumerName}\` must be used within \`${ROOT_NAME}\``);
+    throw new Error('ColorPicker parts must be rendered inside <ColorPicker>.');
   }
   return context;
 }

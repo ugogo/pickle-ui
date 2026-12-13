@@ -220,6 +220,56 @@ describe('ColorPicker open', () => {
   });
 });
 
+describe('ColorPicker.Area', () => {
+  it('picks while the pointer is down and stops when the drag is cancelled', () => {
+    const handleValueChange = vi.fn();
+    const { container } = render(
+      <ColorPicker defaultFormat="hsb" inline onValueChange={handleValueChange}>
+        {controls}
+      </ColorPicker>,
+    );
+    const area = container.querySelector<HTMLElement>('[data-slot="color-picker-area"]')!;
+    // jsdom has neither layout nor pointer capture.
+    let captured = false;
+    area.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
+    area.setPointerCapture = () => (captured = true);
+    area.hasPointerCapture = () => captured;
+
+    fireEvent.pointerMove(area, { clientX: 10, clientY: 10 });
+    expect(handleValueChange).not.toHaveBeenCalled();
+
+    fireEvent.pointerDown(area, { clientX: 20, clientY: 20 });
+    fireEvent.pointerMove(area, { clientX: 150, clientY: 40 });
+    fireEvent.pointerCancel(area);
+    captured = false;
+    fireEvent.pointerMove(area, { clientX: 50, clientY: 50 });
+
+    expect(handleValueChange.mock.calls).toEqual([['hsb(0, 20%, 80%)'], ['hsb(0, 100%, 60%)']]);
+  });
+});
+
+describe('ColorPicker in a form', () => {
+  it('submits its color under its name, before any edit too', () => {
+    const { container } = render(
+      <form>
+        <ColorPicker defaultValue="#3b82f6" inline name="brand">
+          {controls}
+        </ColorPicker>
+        <ColorPicker disabled inline name="off">
+          {controls}
+        </ColorPicker>
+      </form>,
+    );
+    const submitted = () => [...new FormData(container.querySelector('form')!).entries()];
+
+    expect(submitted()).toEqual([['brand', '#3b82f6']]);
+
+    change(screen.getAllByRole('textbox', { name: /Hex/ })[0], '#00ff00');
+
+    expect(submitted()).toEqual([['brand', '#00ff00']]);
+  });
+});
+
 describe('ColorPicker readOnly', () => {
   it.each(['hex', 'rgb', 'hsl', 'hsb'] as const)('blocks every edit in %s', (format) => {
     vi.stubGlobal('EyeDropper', class {});
