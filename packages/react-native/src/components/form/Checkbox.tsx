@@ -75,7 +75,10 @@ export function Checkbox({
       }}
       aria-checked={indeterminate ? 'mixed' : checked}
       aria-disabled={disabled}
-      className={label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start'}
+      className={cn(
+        'disabled:opacity-64',
+        label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start',
+      )}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : boxHitSlop[size]}
       onPress={() => setChecked(!checked)}
@@ -91,9 +94,7 @@ export function Checkbox({
         invalid={invalid}
         size={size}
       />
-      {label ? (
-        <FormLabel className={cn(disabled && 'opacity-64', classNames?.label)}>{label}</FormLabel>
-      ) : null}
+      {label ? <FormLabel className={classNames?.label}>{label}</FormLabel> : null}
     </Pressable>
   );
 }
@@ -143,7 +144,6 @@ function CheckboxBox({
         boxClasses[size],
         invalid && 'border-destructive/36',
         (checked || indeterminate || invalid || disabled) && 'shadow-none',
-        disabled && 'opacity-64',
         className,
       )}
     >

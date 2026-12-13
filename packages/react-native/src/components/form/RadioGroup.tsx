@@ -68,7 +68,10 @@ function RadioGroupItem({
       accessibilityState={{ ...accessibilityState, checked, disabled }}
       aria-checked={checked}
       aria-disabled={disabled}
-      className={label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start'}
+      className={cn(
+        'disabled:opacity-64',
+        label ? cn('flex-row items-center gap-2', classNames?.field) : 'self-start',
+      )}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : controlHitSlop[size]}
       onPress={() => group.onSelect(value)}
@@ -81,7 +84,6 @@ function RadioGroupItem({
           controlClasses[size],
           checked && 'border-primary',
           invalid && 'border-destructive',
-          disabled && 'opacity-64',
           className,
         )}
       >
@@ -91,9 +93,7 @@ function RadioGroupItem({
           />
         </Pop>
       </View>
-      {label ? (
-        <FormLabel className={cn(disabled && 'opacity-64', classNames?.label)}>{label}</FormLabel>
-      ) : null}
+      {label ? <FormLabel className={classNames?.label}>{label}</FormLabel> : null}
     </Pressable>
   );
 }
