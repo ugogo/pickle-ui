@@ -11,7 +11,7 @@ const motion = cn(
 );
 
 /**
- * Shared look for the popups of `Menu`, `Popover`, `Select` and `Combobox`,
+ * Shared look for the popups of `Autocomplete`, `Menu`, `Popover` and `Select`,
  * and for the lists in all but `Popover`; not part of the public API.
  * `Tooltip` shares only the motion.
  */

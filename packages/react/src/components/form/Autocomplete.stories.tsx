@@ -1,0 +1,299 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import * as React from 'react';
+
+import {
+  type ComponentMatrixCellProps,
+  type ComponentMatrixColumn,
+  type ComponentMatrixRow,
+  Story,
+} from '../helpers/Story';
+import { Text } from '../Text';
+import { Autocomplete } from './Autocomplete';
+
+const meta = {
+  component: Autocomplete,
+  parameters: {
+    layout: 'fullscreen',
+  },
+  title: 'components/Form/Autocomplete',
+} satisfies Meta<typeof Autocomplete>;
+
+export default meta;
+
+type FruitAutocompleteProps = {
+  clearable?: boolean;
+  disabled?: boolean;
+  filled?: boolean;
+  focus?: boolean;
+  invalid?: boolean;
+  size?: 'lg' | 'md';
+};
+
+type ProduceGroup = {
+  items: string[];
+  value: string;
+};
+
+type StoryDefinition = StoryObj<typeof meta>;
+
+const FRUITS = [
+  'Apple',
+  'Banana',
+  'Blueberry',
+  'Cherry',
+  'Grape',
+  'Kiwi',
+  'Mango',
+  'Orange',
+  'Peach',
+  'Pear',
+  'Pineapple',
+  'Strawberry',
+];
+
+const PRODUCE: ProduceGroup[] = [
+  { items: ['Apple', 'Banana', 'Cherry'], value: 'Fruits' },
+  { items: ['Carrot', 'Leek', 'Spinach'], value: 'Vegetables' },
+];
+
+const STATE_COLUMNS: (ComponentMatrixColumn & { props: FruitAutocompleteProps })[] = [
+  { description: 'Nothing typed yet', key: 'placeholder', label: 'Placeholder', props: {} },
+  { key: 'filled', label: 'Filled', props: { filled: true } },
+  {
+    description: 'Keyboard focus on the input',
+    key: 'focus',
+    label: 'Focus',
+    props: { filled: true, focus: true },
+  },
+  { key: 'disabled', label: 'Disabled', props: { disabled: true, filled: true } },
+  {
+    description: 'aria-invalid on the input',
+    key: 'invalid',
+    label: 'Invalid',
+    props: { filled: true, invalid: true },
+  },
+];
+
+const INPUT_ROWS: (ComponentMatrixRow & { clearable: boolean })[] = [
+  { clearable: false, description: 'Autocomplete.Input', key: 'default', label: 'Default' },
+  { clearable: true, description: 'showClear', key: 'clearable', label: 'Clearable' },
+];
+
+const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' })[] = [
+  { description: 'Default, 32px', key: 'md', label: 'md', size: 'md' },
+  { description: '36px', key: 'lg', label: 'lg', size: 'lg' },
+];
+
+const FEATURE_COLUMNS: ComponentMatrixColumn[] = [
+  { description: 'A label wired to the input', key: 'label', label: 'Label' },
+  { description: 'Autocomplete.Group and GroupLabel', key: 'groups', label: 'Groups' },
+  { description: 'filter prop', key: 'filter', label: 'Custom filter' },
+  { description: 'mode="both"', key: 'inline', label: 'Inline completion' },
+  { description: 'Autocomplete.Empty', key: 'empty', label: 'Empty message' },
+  { description: 'Autocomplete.Status', key: 'status', label: 'Status' },
+];
+
+function CountedFruit() {
+  const [text, setText] = React.useState('');
+  const matches = FRUITS.filter((fruit) => fruit.toLowerCase().includes(text.trim().toLowerCase()));
+
+  return (
+    <Autocomplete filteredItems={matches} items={FRUITS} onValueChange={setText} value={text}>
+      <Autocomplete.Input aria-label="Fruit (counted)" placeholder="Type to count…" />
+      <Autocomplete.Content>
+        <Autocomplete.Status>
+          {matches.length} {matches.length === 1 ? 'suggestion' : 'suggestions'}
+        </Autocomplete.Status>
+        <FruitList />
+      </Autocomplete.Content>
+    </Autocomplete>
+  );
+}
+
+function EmptyMessage() {
+  return (
+    <Autocomplete items={FRUITS}>
+      <Autocomplete.Input aria-label="Fruit (with a message)" placeholder="Type “zzz”" />
+      <Autocomplete.Content>
+        <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
+        <FruitList />
+      </Autocomplete.Content>
+    </Autocomplete>
+  );
+}
+
+function FeatureCell({ column }: ComponentMatrixCellProps) {
+  const Feature = FEATURES[column.key];
+
+  return <Feature />;
+}
+
+function FruitAutocomplete({
+  clearable,
+  disabled,
+  filled,
+  focus,
+  invalid,
+  size,
+}: FruitAutocompleteProps) {
+  return (
+    <Autocomplete defaultValue={filled ? 'Apple' : undefined} disabled={disabled} items={FRUITS}>
+      <Autocomplete.Input
+        aria-invalid={invalid || undefined}
+        aria-label="Fruit"
+        // Targeted by the pseudo-states parameter below: only the input gets
+        // :focus-visible, not the clear button.
+        data-pseudo-focus={focus || undefined}
+        placeholder="Type a fruit"
+        showClear={clearable}
+        size={size}
+      />
+      <Autocomplete.Content>
+        <FruitList />
+      </Autocomplete.Content>
+    </Autocomplete>
+  );
+}
+
+function FruitList() {
+  return (
+    <Autocomplete.List>
+      {(fruit: string) => (
+        <Autocomplete.Item key={fruit} value={fruit}>
+          {fruit}
+        </Autocomplete.Item>
+      )}
+    </Autocomplete.List>
+  );
+}
+
+function GroupedProduce() {
+  return (
+    <Autocomplete items={PRODUCE}>
+      <Autocomplete.Input aria-label="Produce" placeholder="Search produce…" />
+      <Autocomplete.Content>
+        <Autocomplete.List>
+          {(group: ProduceGroup, index: number) => (
+            <Autocomplete.Group items={group.items} key={group.value}>
+              {index > 0 ? <Autocomplete.Separator /> : null}
+              <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
+              <Autocomplete.Collection>
+                {(item: string) => (
+                  <Autocomplete.Item key={item} value={item}>
+                    {item}
+                  </Autocomplete.Item>
+                )}
+              </Autocomplete.Collection>
+            </Autocomplete.Group>
+          )}
+        </Autocomplete.List>
+      </Autocomplete.Content>
+    </Autocomplete>
+  );
+}
+
+function InlineFruit() {
+  return (
+    <Autocomplete items={FRUITS} mode="both">
+      <Autocomplete.Input aria-label="Fruit (inline)" placeholder="Type, then arrow down" />
+      <Autocomplete.Content>
+        <FruitList />
+      </Autocomplete.Content>
+    </Autocomplete>
+  );
+}
+
+function LabelledFruit() {
+  return (
+    <Autocomplete defaultValue="Mango" items={FRUITS}>
+      <div className="flex w-full flex-col gap-2">
+        <label htmlFor="favorite-fruit">
+          <Text as="span" className="font-medium">
+            Favorite fruit
+          </Text>
+        </label>
+        <Autocomplete.Input id="favorite-fruit" placeholder="Any fruit…" showClear />
+      </div>
+      <Autocomplete.Content>
+        <FruitList />
+      </Autocomplete.Content>
+    </Autocomplete>
+  );
+}
+
+function SizeCell({ column, row }: ComponentMatrixCellProps) {
+  const { size } = SIZE_COLUMNS.find((item) => item.key === column.key)!;
+  const { clearable } = INPUT_ROWS.find((item) => item.key === row.key)!;
+
+  return <FruitAutocomplete clearable={clearable} filled size={size} />;
+}
+
+function StartsWithFruit() {
+  return (
+    <Autocomplete
+      filter={(fruit, query) => fruit.toLowerCase().startsWith(query.toLowerCase())}
+      items={FRUITS}
+    >
+      <Autocomplete.Input aria-label="Fruit (starts with)" placeholder="Type the first letters" />
+      <Autocomplete.Content>
+        <FruitList />
+      </Autocomplete.Content>
+    </Autocomplete>
+  );
+}
+
+function StateCell({ column, row }: ComponentMatrixCellProps) {
+  const { props } = STATE_COLUMNS.find((state) => state.key === column.key)!;
+  const { clearable } = INPUT_ROWS.find((item) => item.key === row.key)!;
+
+  return <FruitAutocomplete {...props} clearable={clearable} />;
+}
+
+const FEATURES: Record<string, () => React.ReactNode> = {
+  empty: EmptyMessage,
+  filter: StartsWithFruit,
+  groups: GroupedProduce,
+  inline: InlineFruit,
+  label: LabelledFruit,
+  status: CountedFruit,
+};
+
+export const All: StoryDefinition = {
+  parameters: {
+    pseudo: { focusVisible: ['[data-pseudo-focus]'] },
+  },
+  render: () => (
+    <Story.Layout className="max-w-6xl" title="Autocomplete">
+      <Story.Section title="States">
+        <Story.Matrix
+          Cell={StateCell}
+          cellClassName="*:w-full"
+          cellWidth="14rem"
+          columns={STATE_COLUMNS}
+          rows={INPUT_ROWS}
+        />
+      </Story.Section>
+
+      <Story.Section title="Sizes">
+        <Story.Matrix
+          Cell={SizeCell}
+          cellClassName="*:w-full"
+          cellWidth="16rem"
+          columns={SIZE_COLUMNS}
+          rows={INPUT_ROWS}
+        />
+      </Story.Section>
+
+      <Story.Section title="Features">
+        <Story.Matrix
+          Cell={FeatureCell}
+          cellClassName="*:w-full"
+          cellWidth="14rem"
+          columns={FEATURE_COLUMNS}
+          rows={[{ description: 'Type to try it', key: 'example', label: 'Example' }]}
+        />
+      </Story.Section>
+    </Story.Layout>
+  ),
+};

@@ -1,0 +1,139 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+
+import { Autocomplete } from './Autocomplete';
+
+const FRUITS = ['Apple', 'Banana', 'Cherry'];
+
+function getInput() {
+  return screen.getByRole('combobox', { name: 'Fruit' });
+}
+
+function options() {
+  return screen.queryAllByRole('option').map((option) => option.textContent);
+}
+
+function renderItem(fruit: string) {
+  return (
+    <Autocomplete.Item key={fruit} value={fruit}>
+      {fruit}
+    </Autocomplete.Item>
+  );
+}
+
+function type(value: string) {
+  fireEvent.focus(getInput());
+  // Base UI only treats events with an inputType as typed queries.
+  fireEvent.input(getInput(), { inputType: 'insertText', target: { value } });
+}
+
+describe('Autocomplete', () => {
+  it('suggests the items that match the text', () => {
+    render(
+      <Autocomplete items={FRUITS}>
+        <Autocomplete.Input aria-label="Fruit" />
+        <Autocomplete.Content>
+          <Autocomplete.List>{renderItem}</Autocomplete.List>
+        </Autocomplete.Content>
+      </Autocomplete>,
+    );
+
+    expect(options()).toEqual([]);
+
+    type('an');
+
+    expect(options()).toEqual(['Banana']);
+  });
+
+  it('keeps text that matches no item as the value', async () => {
+    const handleValueChange = vi.fn();
+
+    render(
+      <Autocomplete items={FRUITS} onValueChange={handleValueChange}>
+        <Autocomplete.Input aria-label="Fruit" />
+        <Autocomplete.Content>
+          <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
+          <Autocomplete.List>{renderItem}</Autocomplete.List>
+        </Autocomplete.Content>
+      </Autocomplete>,
+    );
+
+    type('Papaya');
+    expect(await screen.findByText('No suggestion.')).toBeInTheDocument();
+
+    fireEvent.blur(getInput());
+
+    expect(getInput()).toHaveValue('Papaya');
+    expect(handleValueChange).toHaveBeenLastCalledWith('Papaya', expect.anything());
+  });
+
+  it('fills the input with the picked item', () => {
+    const handleValueChange = vi.fn();
+
+    render(
+      <Autocomplete
+        items={[{ label: 'Banana', value: 'banana' }]}
+        onValueChange={handleValueChange}
+      >
+        <Autocomplete.Input aria-label="Fruit" />
+        <Autocomplete.Content>
+          <Autocomplete.List>
+            {(fruit: { label: string; value: string }) => (
+              <Autocomplete.Item key={fruit.value} value={fruit}>
+                {fruit.label}
+              </Autocomplete.Item>
+            )}
+          </Autocomplete.List>
+        </Autocomplete.Content>
+      </Autocomplete>,
+    );
+
+    type('ba');
+    fireEvent.keyDown(getInput(), { key: 'ArrowDown' });
+    fireEvent.keyDown(getInput(), { key: 'Enter' });
+
+    expect(getInput()).toHaveValue('Banana');
+    expect(handleValueChange).toHaveBeenLastCalledWith('Banana', expect.anything());
+  });
+
+  it('clears the text with the clear button', () => {
+    render(
+      <Autocomplete defaultValue="Apple" items={FRUITS}>
+        <Autocomplete.Input aria-label="Fruit" clearLabel="Effacer" showClear />
+      </Autocomplete>,
+    );
+
+    fireEvent.click(screen.getByLabelText('Effacer'));
+
+    expect(getInput()).toHaveValue('');
+  });
+
+  it('suggests grouped items under their label', () => {
+    const groups = [
+      { items: FRUITS, value: 'Fruits' },
+      { items: ['Carrot'], value: 'Vegetables' },
+    ];
+
+    render(
+      <Autocomplete items={groups}>
+        <Autocomplete.Input aria-label="Fruit" />
+        <Autocomplete.Content>
+          <Autocomplete.List>
+            {(group: (typeof groups)[number]) => (
+              <Autocomplete.Group items={group.items} key={group.value}>
+                <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
+                <Autocomplete.Collection>{renderItem}</Autocomplete.Collection>
+              </Autocomplete.Group>
+            )}
+          </Autocomplete.List>
+        </Autocomplete.Content>
+      </Autocomplete>,
+    );
+
+    type('car');
+
+    expect(screen.getByRole('group', { name: 'Vegetables' })).toBeInTheDocument();
+    expect(screen.queryByText('Fruits')).not.toBeInTheDocument();
+    expect(options()).toEqual(['Carrot']);
+  });
+});

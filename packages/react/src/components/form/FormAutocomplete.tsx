@@ -1,0 +1,54 @@
+'use client';
+
+import * as React from 'react';
+
+import { Autocomplete, type AutocompleteProps } from './Autocomplete';
+import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
+
+type FormAutocompleteProps<Item> = WithoutAriaInvalid<AutocompleteProps<Item>>;
+
+function FormAutocompleteInput({
+  id,
+  ...props
+}: WithoutAriaInvalid<React.ComponentProps<typeof Autocomplete.Input>>) {
+  const controlProps = useFieldControl({ id });
+
+  return <Autocomplete.Input {...props} {...controlProps} />;
+}
+
+function FormAutocompleteRoot<Item>({ name, ...props }: FormAutocompleteProps<Item>) {
+  const field = useFieldValue({
+    defaultValue: props.defaultValue,
+    name,
+  });
+
+  return (
+    <Autocomplete<Item>
+      {...props}
+      inputRef={field.ref}
+      name={field.name}
+      onValueChange={(value, eventDetails) => {
+        field.onChange(value);
+        props.onValueChange?.(value, eventDetails);
+      }}
+      // Keep the input controlled while the form value is still unset.
+      value={field.value ?? ''}
+    />
+  );
+}
+
+const FormAutocomplete = Object.assign(FormAutocompleteRoot, {
+  Collection: Autocomplete.Collection,
+  Content: Autocomplete.Content,
+  Empty: Autocomplete.Empty,
+  Group: Autocomplete.Group,
+  GroupLabel: Autocomplete.GroupLabel,
+  Input: FormAutocompleteInput,
+  Item: Autocomplete.Item,
+  List: Autocomplete.List,
+  Separator: Autocomplete.Separator,
+  Status: Autocomplete.Status,
+});
+
+export { FormAutocomplete };
+export type { FormAutocompleteProps };
