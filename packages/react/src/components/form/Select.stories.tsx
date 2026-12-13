@@ -22,6 +22,9 @@ type ThemeSelectStateProps = {
   value?: string;
 };
 
+// More than fits on screen, so the popup shows its scroll arrows.
+const QUANTITIES = Array.from({ length: 100 }, (_, index) => String(index + 1));
+
 const STATE_COLUMNS: {
   key: string;
   label: string;
@@ -98,6 +101,21 @@ export const All: StoryDefinition = {
           <Select.Content>
             <Select.Item value="designer">Designer</Select.Item>
             <Select.Item value="engineer">Engineer</Select.Item>
+          </Select.Content>
+        </Select>
+      </Story.Section>
+
+      <Story.Section title="Long list over the trigger">
+        <Select defaultValue="50">
+          <Select.Trigger aria-label="Quantity" className="w-44">
+            <Select.Value />
+          </Select.Trigger>
+          <Select.Content position="item-aligned">
+            {QUANTITIES.map((quantity) => (
+              <Select.Item key={quantity} value={quantity}>
+                {quantity}
+              </Select.Item>
+            ))}
           </Select.Content>
         </Select>
       </Story.Section>

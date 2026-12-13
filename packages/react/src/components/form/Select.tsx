@@ -72,6 +72,8 @@ function SelectContent({
           className={cn(
             popup.surface,
             'relative max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto',
+            // Over the trigger, Base UI sizes the popup itself and the list scrolls.
+            'data-[side=none]:max-h-none',
             position === 'popper' && [
               'min-w-(--anchor-width)',
               'data-[side=bottom]:translate-y-1',
@@ -86,7 +88,7 @@ function SelectContent({
           {...props}
         >
           <SelectScrollUpButton />
-          <SelectPrimitive.List className="p-1" data-slot="select-list">
+          <SelectPrimitive.List className="scroll-py-6 p-1" data-slot="select-list">
             {children}
           </SelectPrimitive.List>
           <SelectScrollDownButton />
@@ -173,7 +175,8 @@ function SelectScrollDownButton({
   return (
     <SelectPrimitive.ScrollDownArrow
       className={cn(
-        'bg-popover z-10 flex cursor-default items-center justify-center py-1',
+        'inset-x-0 bottom-0 z-10',
+        'bg-popover flex cursor-default items-center justify-center py-1',
         "[&_svg:not([class*='size-'])]:size-4",
         className,
       )}
@@ -192,7 +195,8 @@ function SelectScrollUpButton({
   return (
     <SelectPrimitive.ScrollUpArrow
       className={cn(
-        'bg-popover z-10 flex cursor-default items-center justify-center py-1',
+        'inset-x-0 top-0 z-10',
+        'bg-popover flex cursor-default items-center justify-center py-1',
         "[&_svg:not([class*='size-'])]:size-4",
         className,
       )}
