@@ -4,8 +4,8 @@ import { Animated, Pressable, View } from 'react-native';
 import { cn } from '../../lib/cn';
 import { useAnimatedTo } from '../_internal/motion';
 import { Pop } from '../_internal/Pop';
-import { ToggleLabel } from '../_internal/ToggleLabel';
 import { useControllableState } from '../_internal/useControllableState';
+import { FormLabel } from './FormLabel';
 
 // Same box sizes as `Checkbox` in @pickle-ui/react. `hitSlop` stretches the
 // box to a 44pt touch target, vertically only when a label already widens it.
@@ -92,9 +92,7 @@ export function Checkbox({
         size={size}
       />
       {label ? (
-        <ToggleLabel className={classNames?.label} disabled={disabled}>
-          {label}
-        </ToggleLabel>
+        <FormLabel className={cn(disabled && 'opacity-64', classNames?.label)}>{label}</FormLabel>
       ) : null}
     </Pressable>
   );

@@ -66,6 +66,12 @@
 @custom-variant field-invalid (&:where([aria-invalid='true'], :has(input[aria-invalid='true'])));
 @custom-variant field-disabled (&:where([data-disabled], :disabled, :has(input:disabled)));
 
+/**
+ * A label whose field or toggle is disabled. Base UI renders a hidden `input` after a toggle, so
+ * the label either comes right after that input or wraps it.
+ */
+@custom-variant label-disabled (&:where([data-disabled], input:disabled + *, :has(> input:disabled)));
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /**

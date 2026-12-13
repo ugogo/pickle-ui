@@ -3,8 +3,8 @@ import { Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { Pop } from '../_internal/Pop';
-import { ToggleLabel } from '../_internal/ToggleLabel';
 import { useControllableState } from '../_internal/useControllableState';
+import { FormLabel } from './FormLabel';
 
 // Same sizes as `RadioGroup` in @pickle-ui/react. `hitSlop` stretches the
 // circle to a 44pt touch target, vertically only when a label widens it.
@@ -92,9 +92,7 @@ function RadioGroupItem({
         </Pop>
       </View>
       {label ? (
-        <ToggleLabel className={classNames?.label} disabled={disabled}>
-          {label}
-        </ToggleLabel>
+        <FormLabel className={cn(disabled && 'opacity-64', classNames?.label)}>{label}</FormLabel>
       ) : null}
     </Pressable>
   );

@@ -84,7 +84,7 @@ describe('Checkbox', () => {
         <Checkbox label="On" />
       </>,
     );
-    // jsdom loads no stylesheet, so check that the selector in `toggle.label` matches.
+    // jsdom loads no stylesheet, so check that the selector of `label-disabled` matches.
     expect(screen.getByText('Off').matches('input:disabled + label')).toBe(true);
     expect(screen.getByText('On').matches('input:disabled + label')).toBe(false);
   });

@@ -14,4 +14,17 @@ const fieldFrame = cn(
   'field-disabled:opacity-64',
 );
 
-export { fieldFrame };
+/** The label of a field or a toggle. `base.css` defines `label-disabled`. */
+const fieldLabel = cn(
+  'text-sm font-medium',
+  'label-disabled:cursor-not-allowed label-disabled:opacity-64',
+);
+
+/** The disabled look of `Checkbox`, `Switch` and `RadioGroup.Item`. */
+const fieldToggle = cn(
+  'data-disabled:cursor-not-allowed',
+  // A label around the toggle already fades both.
+  'not-in-data-[slot=radio-label]:data-disabled:opacity-64',
+);
+
+export { fieldFrame, fieldLabel, fieldToggle };
