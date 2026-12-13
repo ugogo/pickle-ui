@@ -5,7 +5,7 @@ import { Switch, type SwitchProps } from './Switch';
 
 type FormSwitchProps = WithoutAriaInvalid<SwitchProps>;
 
-function FormSwitchRoot({ id, name, ...props }: FormSwitchProps) {
+function FormSwitch({ id, name, ...props }: FormSwitchProps) {
   const field = useFieldValue({
     defaultValue: props.defaultChecked ?? false,
     name,
@@ -27,10 +27,6 @@ function FormSwitchRoot({ id, name, ...props }: FormSwitchProps) {
     />
   );
 }
-
-const FormSwitch = Object.assign(FormSwitchRoot, {
-  Label: Switch.Label,
-});
 
 export { FormSwitch };
 export type { FormSwitchProps };

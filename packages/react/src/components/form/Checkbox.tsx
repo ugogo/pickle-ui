@@ -1,5 +1,3 @@
-'use client';
-
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
 import { IconCheck, IconMinus } from '@tabler/icons-react';
 import { cva } from 'class-variance-authority';
@@ -27,21 +25,30 @@ const checkboxVariants = cva(
   { variants: { size: { md: 'size-4.5', sm: 'size-3.5' } } },
 );
 
-type CheckboxLabelProps = Omit<React.ComponentProps<'label'>, 'htmlFor'> & {
-  htmlFor: string;
-};
-
 type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & {
-  classNames?: SlotClassNames<'field' | 'indicator' | 'label'>;
+  classNames?: SlotClassNames<'indicator' | 'label'>;
   label?: React.ReactNode;
   size?: 'md' | 'sm';
 };
+
+function Checkbox({ label, ...props }: CheckboxProps) {
+  if (!label) {
+    return <CheckboxControl {...props} />;
+  }
+
+  return (
+    <label className={cn(field.toggleLabel, props.classNames?.label)} data-slot="checkbox-label">
+      <CheckboxControl {...props} />
+      <span>{label}</span>
+    </label>
+  );
+}
 
 function CheckboxControl({
   className,
   classNames,
   nativeButton = true,
-  // react-doctor-disable-next-line react-doctor/control-has-associated-label -- consumers provide aria-label/aria-labelledby, or CheckboxRoot wires this button to the sibling label by id
+  // react-doctor-disable-next-line react-doctor/control-has-associated-label -- consumers provide aria-label/aria-labelledby, or Checkbox wraps this button in its label
   render = <button type="button" />,
   size = 'md',
   ...props
@@ -95,39 +102,5 @@ function CheckboxControl({
   );
 }
 
-function CheckboxLabel({ className, htmlFor, ...props }: CheckboxLabelProps) {
-  return (
-    <label
-      className={cn(field.label, className)}
-      data-slot="checkbox-label"
-      htmlFor={htmlFor}
-      {...props}
-    />
-  );
-}
-
-function CheckboxRoot({ classNames, id, label, ...props }: CheckboxProps) {
-  const generatedId = React.useId();
-
-  if (!label) {
-    return <CheckboxControl classNames={classNames} id={id} {...props} />;
-  }
-
-  const checkboxId = id ?? generatedId;
-
-  return (
-    <div className={cn('flex items-center gap-2', classNames?.field)} data-slot="checkbox-field">
-      <CheckboxControl classNames={classNames} id={checkboxId} {...props} />
-      <CheckboxLabel className={classNames?.label} htmlFor={checkboxId}>
-        {label}
-      </CheckboxLabel>
-    </div>
-  );
-}
-
-const Checkbox = Object.assign(CheckboxRoot, {
-  Label: CheckboxLabel,
-});
-
 export { Checkbox };
-export type { CheckboxLabelProps, CheckboxProps };
+export type { CheckboxProps };

@@ -1,6 +1,11 @@
 import { cn } from '../../lib/utils';
 import { focus } from './focus';
 
+const label = cn(
+  'text-sm font-medium',
+  'label-disabled:cursor-not-allowed label-disabled:opacity-64',
+);
+
 /**
  * Shared look for the form controls and their labels; not part of the public API.
  * `base.css` defines `field-*` and `label-disabled`.
@@ -12,7 +17,7 @@ const field = {
     focus.ring,
     'data-disabled:cursor-not-allowed',
     // A label around the toggle already fades both.
-    'not-in-data-[slot=radio-label]:data-disabled:opacity-64',
+    'not-in-[label[data-slot]]:data-disabled:opacity-64',
   ),
   /** The frame of the text fields. */
   frame: cn(
@@ -27,8 +32,10 @@ const field = {
     'field-focus:field-invalid:border-destructive/64',
     'field-disabled:opacity-64',
   ),
-  /** The label of a field or a toggle. */
-  label: cn('text-sm font-medium', 'label-disabled:cursor-not-allowed label-disabled:opacity-64'),
+  /** The label of a field. */
+  label,
+  /** The label around a toggle and its text. */
+  toggleLabel: cn(label, 'flex cursor-pointer items-center gap-2'),
 };
 
 export { field };

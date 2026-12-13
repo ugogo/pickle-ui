@@ -376,12 +376,12 @@ global CSS. Keys match the suffix of the part's `data-slot` attribute:
 | Component         | Slots                                    |
 | ----------------- | ---------------------------------------- |
 | `Button`          | `loadingIndicator`                       |
-| `Checkbox`        | `field`, `indicator`, `label`            |
+| `Checkbox`        | `indicator`, `label`                     |
 | `RadioGroup.Item` | `indicator`, `label`                     |
 | `Select.Item`     | `indicator`                              |
 | `Select.Trigger`  | `icon`                                   |
 | `Slider`          | `control`, `indicator`, `thumb`, `track` |
-| `Switch`          | `field`, `label`, `thumb`                |
+| `Switch`          | `label`, `thumb`                         |
 
 The `SlotClassNames<'a' | 'b'>` type is exported for wrappers that forward
 these props.

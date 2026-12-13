@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { fireEvent } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { Checkbox } from './Checkbox';
 
@@ -12,7 +12,7 @@ describe('Checkbox', () => {
     expect(checkbox).not.toBeChecked();
   });
 
-  it('renders the control as a native button for sibling labels', () => {
+  it('renders the control as a native button', () => {
     render(<Checkbox aria-label="Accept" />);
     expect(screen.getByRole('checkbox', { name: 'Accept' }).tagName).toBe('BUTTON');
   });
@@ -36,13 +36,16 @@ describe('Checkbox', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('clicking the label toggles the checkbox', () => {
-    render(<Checkbox label="Accept terms" />);
-    const label = screen.getByText('Accept terms');
-    const checkbox = screen.getByRole('checkbox');
-    expect(checkbox).not.toBeChecked();
-    fireEvent.click(label);
+  it.each(['checkbox', 'text', 'row'])('toggles once when its %s is clicked', (target) => {
+    const onCheckedChange = vi.fn();
+    render(<Checkbox label="Accept terms" onCheckedChange={onCheckedChange} />);
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' });
+    const text = screen.getByText('Accept terms');
+
+    fireEvent.click({ checkbox, row: text.closest('label')!, text }[target]!);
+
     expect(checkbox).toBeChecked();
+    expect(onCheckedChange).toHaveBeenCalledTimes(1);
   });
 
   it('renders as indeterminate', () => {
@@ -67,16 +70,6 @@ describe('Checkbox', () => {
     expect(root).toHaveClass('my-class');
   });
 
-  it('renders Checkbox.Label as a standalone label element', () => {
-    render(
-      <>
-        <Checkbox aria-label="Composed" id="cb-compose" />
-        <Checkbox.Label htmlFor="cb-compose">Composed label</Checkbox.Label>
-      </>,
-    );
-    expect(screen.getByText('Composed label')).toHaveAttribute('data-slot', 'checkbox-label');
-  });
-
   it('fades only the label of the disabled one', () => {
     render(
       <>
@@ -85,15 +78,14 @@ describe('Checkbox', () => {
       </>,
     );
     // jsdom loads no stylesheet, so check that the selector of `label-disabled` matches.
-    expect(screen.getByText('Off').matches('input:disabled + label')).toBe(true);
-    expect(screen.getByText('On').matches('input:disabled + label')).toBe(false);
+    expect(screen.getByText('Off').closest('label:has(> input:disabled)')).not.toBeNull();
+    expect(screen.getByText('On').closest('label:has(> input:disabled)')).toBeNull();
   });
 
-  it('applies classNames to the field, indicator, and label slots', () => {
+  it('applies classNames to the indicator and label slots', () => {
     const { container } = render(
       <Checkbox
         classNames={{
-          field: 'field-x',
           indicator: 'indicator-x',
           label: 'label-x',
         }}
@@ -101,8 +93,9 @@ describe('Checkbox', () => {
         label="Accept"
       />,
     );
-    expect(container.querySelector('[data-slot="checkbox-field"]')).toHaveClass('field-x');
     expect(container.querySelector('[data-slot="checkbox-indicator"]')).toHaveClass('indicator-x');
-    expect(screen.getByText('Accept')).toHaveClass('label-x');
+    expect(screen.getByText('Accept').closest('[data-slot="checkbox-label"]')).toHaveClass(
+      'label-x',
+    );
   });
 });

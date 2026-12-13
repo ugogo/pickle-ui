@@ -88,8 +88,8 @@ describe('RadioGroup', () => {
       </RadioGroup>,
     );
     // jsdom loads no stylesheet, so check that the selector of `label-disabled` matches.
-    expect(screen.getByText('Disabled').matches('label:has(> input:disabled)')).toBe(true);
-    expect(screen.getByText('Enabled').matches('label:has(> input:disabled)')).toBe(false);
+    expect(screen.getByText('Disabled').closest('label:has(> input:disabled)')).not.toBeNull();
+    expect(screen.getByText('Enabled').closest('label:has(> input:disabled)')).toBeNull();
   });
 
   it('supports arrow-key roving focus between items', () => {

@@ -65,7 +65,7 @@ function RadioGroupItem({
         size={size}
         {...props}
       />
-      {label}
+      <span>{label}</span>
     </RadioGroupItemLabel>
   );
 }
@@ -100,13 +100,7 @@ function RadioGroupItemControl({
 }
 
 function RadioGroupItemLabel({ className, ...props }: React.ComponentProps<'label'>) {
-  return (
-    <label
-      className={cn(field.label, 'flex cursor-pointer items-center gap-2', className)}
-      data-slot="radio-label"
-      {...props}
-    />
-  );
+  return <label className={cn(field.toggleLabel, className)} data-slot="radio-label" {...props} />;
 }
 
 function RadioGroupRoot({ className, ...props }: RadioGroupProps) {

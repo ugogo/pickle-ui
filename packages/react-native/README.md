@@ -120,10 +120,9 @@ from the web:
 - **Form fields** take `invalid` and `disabled` props where the web reads the
   `aria-invalid` and `disabled` attributes, and draw the web's focus ring
   while they have focus.
-- **`Checkbox` and `RadioGroup.Item`** take a `label` prop: a separate label
-  element couldn't toggle the control. Text styles don't cascade on native, so
-  `classNames.field` styles the row around the control and `classNames.label`
-  the label text.
+- **`Checkbox` and `RadioGroup.Item`** have one more slot. Text styles don't
+  cascade on native, so `classNames.field` styles the row around the control
+  and `classNames.label` only the label text.
 - **`Form`** needs `react-hook-form` (a peer dependency). React Native has no
   `<form>`, so `Form` takes `onSubmit` and runs it through `handleSubmit` when
   `Form.Button` is pressed, or the return key in a `Form.Input`, like Enter on
