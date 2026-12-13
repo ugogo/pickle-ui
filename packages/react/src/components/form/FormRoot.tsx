@@ -12,7 +12,7 @@ import { tv } from '../../lib/tv';
 
 const formRoot = tv({
   slots: {
-    base: 'space-y-6',
+    root: 'space-y-6',
   },
 });
 
@@ -35,7 +35,7 @@ function FormRoot<FormValues extends FieldValues = FieldValues, Output = FormVal
 }: FormProps<FormValues, Output>) {
   const content = (
     <form
-      className={styles.base({ className })}
+      className={styles.root({ className })}
       data-slot="form"
       noValidate
       onSubmit={onSubmit ? form.handleSubmit(onSubmit) : undefined}

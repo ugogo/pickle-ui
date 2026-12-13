@@ -7,7 +7,6 @@ import { cn } from '../../lib/utils';
 
 const slider = tv({
   slots: {
-    base: 'data-[orientation=horizontal]:w-full',
     control: [
       'flex touch-none items-center select-none',
       'data-disabled:pointer-events-none data-disabled:opacity-50',
@@ -30,6 +29,7 @@ const slider = tv({
       'text-xs',
     ],
     markTick: 'bg-muted-foreground/70 h-1 w-px',
+    root: 'data-[orientation=horizontal]:w-full',
     thumb: [
       'border-primary bg-background ring-ring/50 relative block size-4.5 shrink-0',
       'rounded-full border-2 shadow-sm transition-[color,box-shadow] outline-none',
@@ -152,7 +152,7 @@ function SliderRoot({
   return (
     <SliderPrimitive.Root
       aria-labelledby={ariaLabelledBy}
-      className={cn(styles.base(), className)}
+      className={cn(styles.root(), className)}
       data-slot="slider"
       defaultValue={defaultValue}
       max={max}

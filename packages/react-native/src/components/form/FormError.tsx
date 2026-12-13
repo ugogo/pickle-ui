@@ -4,7 +4,7 @@ import { tv } from '../../lib/tv';
 
 const formError = tv({
   slots: {
-    base: 'text-destructive font-sans text-sm',
+    root: 'text-destructive font-sans text-sm',
   },
 });
 
@@ -17,7 +17,7 @@ export function FormError({ className, ...props }: FormErrorProps) {
   return (
     <Text
       accessibilityLiveRegion="polite"
-      className={styles.base({ className })}
+      className={styles.root({ className })}
       role="alert"
       {...props}
     />

@@ -9,10 +9,10 @@ import { FormLabel } from './FormLabel';
 // Same sizes as `RadioGroup` in @pickle-ui/react.
 const radioGroup = tv({
   slots: {
-    base: 'gap-2',
     control: 'border-input bg-background items-center justify-center rounded-full border',
     indicator: 'bg-primary rounded-full',
     item: 'disabled:opacity-64',
+    root: 'gap-2',
   },
   variants: {
     checked: {
@@ -140,7 +140,7 @@ function RadioGroupRoot({
 
   return (
     <RadioGroupContext value={context}>
-      <View className={styles.base({ className })} role="radiogroup" {...props} />
+      <View className={styles.root({ className })} role="radiogroup" {...props} />
     </RadioGroupContext>
   );
 }

@@ -5,7 +5,7 @@ import { field } from '../styles/field';
 
 const textarea = tv({
   slots: {
-    base: [
+    root: [
       field.frame,
       'field-sizing-content block w-full resize-none py-2',
       'contain-[inline-size]',
@@ -14,9 +14,9 @@ const textarea = tv({
   },
   variants: {
     size: {
-      lg: { base: 'min-h-18.5 px-3' },
-      md: { base: 'min-h-18 px-3' },
-      sm: { base: 'min-h-16.5 px-2.5' },
+      lg: { root: 'min-h-18.5 px-3' },
+      md: { root: 'min-h-18 px-3' },
+      sm: { root: 'min-h-16.5 px-2.5' },
     },
   },
 });
@@ -35,7 +35,7 @@ type TextareaProps = React.ComponentProps<'textarea'> & {
 function Textarea({ className, size = 'md', ...props }: TextareaProps) {
   return (
     <textarea
-      className={styles.base({ className, size })}
+      className={styles.root({ className, size })}
       data-size={size}
       data-slot="textarea"
       {...props}

@@ -7,7 +7,7 @@ import { field } from '../styles/field';
 
 const toggle = tv({
   slots: {
-    base: [
+    root: [
       field.control,
       'h-[calc(var(--thumb-size)+4px)] w-[calc(var(--thumb-size)*2)] rounded-full p-0.5',
       'transition-[background-color,box-shadow] duration-200',
@@ -37,7 +37,7 @@ type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
 function Switch({ className, label, ...props }: SwitchProps) {
   return (
     <label className={field.toggleLabel} data-slot="switch-label">
-      <SwitchPrimitive.Root className={cn(styles.base(), className)} data-slot="switch" {...props}>
+      <SwitchPrimitive.Root className={cn(styles.root(), className)} data-slot="switch" {...props}>
         <SwitchPrimitive.Thumb className={styles.thumb()} data-slot="switch-thumb" />
       </SwitchPrimitive.Root>
       <span>{label}</span>

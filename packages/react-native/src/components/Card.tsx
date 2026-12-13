@@ -7,13 +7,13 @@ import { Text, type TextProps } from './Text';
 const card = tv({
   slots: {
     action: 'self-start',
-    base: 'border-border bg-card gap-4 rounded-2xl border py-6 shadow-xs shadow-black/5',
     content: 'px-6',
     description: 'text-sm',
     footer: 'flex-row items-center px-6',
     header: 'gap-1.5 px-6',
     headerText: 'flex-1 gap-1.5',
     headerWithAction: 'flex-row items-start gap-4 px-6',
+    root: 'border-border bg-card gap-4 rounded-2xl border py-6 shadow-xs shadow-black/5',
     title: 'text-card-foreground font-heading',
   },
 });
@@ -77,7 +77,7 @@ function CardHeader({ children, className, ...props }: CardHeaderProps) {
 }
 
 function CardRoot({ className, ...props }: CardProps) {
-  return <View className={styles.base({ className })} {...props} />;
+  return <View className={styles.root({ className })} {...props} />;
 }
 
 // Keeps the type scale's line height where the web sets `leading-none`: iOS

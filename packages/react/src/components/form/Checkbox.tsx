@@ -8,21 +8,6 @@ import { field } from '../styles/field';
 
 const checkbox = tv({
   slots: {
-    base: [
-      field.control,
-      'group/checkbox border-input bg-background ring-ring relative',
-      'cursor-pointer justify-center rounded-[.25rem] border',
-      'shadow-xs/5 transition-shadow',
-      'aria-invalid:border-destructive/36',
-      'aria-invalid:focus-visible:border-destructive/64',
-      'aria-invalid:focus-visible:ring-destructive/48',
-      'dark:not-data-checked:bg-input/32 dark:aria-invalid:ring-destructive/24',
-      'not-dark:bg-clip-padding',
-      'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
-      'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
-      '[[data-disabled],[data-checked],[aria-invalid=true]]:shadow-none',
-      '[[data-disabled],[data-checked],[aria-invalid=true]]:inset-shadow-transparent',
-    ],
     check: [
       'transition-[stroke-dashoffset] delay-50 duration-150 ease-out',
       '[stroke-dasharray:24]',
@@ -48,11 +33,26 @@ const checkbox = tv({
       'group-data-[size=sm]/checkbox:size-2.5',
       '[[data-indeterminate]_&]:block',
     ],
+    root: [
+      field.control,
+      'group/checkbox border-input bg-background ring-ring relative',
+      'cursor-pointer justify-center rounded-[.25rem] border',
+      'shadow-xs/5 transition-shadow',
+      'aria-invalid:border-destructive/36',
+      'aria-invalid:focus-visible:border-destructive/64',
+      'aria-invalid:focus-visible:ring-destructive/48',
+      'dark:not-data-checked:bg-input/32 dark:aria-invalid:ring-destructive/24',
+      'not-dark:bg-clip-padding',
+      'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
+      'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
+      '[[data-disabled],[data-checked],[aria-invalid=true]]:shadow-none',
+      '[[data-disabled],[data-checked],[aria-invalid=true]]:inset-shadow-transparent',
+    ],
   },
   variants: {
     size: {
-      md: { base: 'size-4.5' },
-      sm: { base: 'size-3.5' },
+      md: { root: 'size-4.5' },
+      sm: { root: 'size-3.5' },
     },
   },
 });
@@ -80,7 +80,7 @@ function Checkbox({ label, ...props }: CheckboxProps) {
 function CheckboxControl({ className, size = 'md', ...props }: Omit<CheckboxProps, 'label'>) {
   return (
     <CheckboxPrimitive.Root
-      className={cn(styles.base({ size }), className)}
+      className={cn(styles.root({ size }), className)}
       data-size={size}
       data-slot="checkbox"
       {...props}

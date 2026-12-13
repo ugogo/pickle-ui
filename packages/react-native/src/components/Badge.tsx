@@ -8,33 +8,33 @@ import { tv } from '../lib/tv';
 const badge = tv({
   defaultVariants: { size: 'md', variant: 'default' },
   slots: {
-    base: [
+    label: 'font-sans font-medium',
+    root: [
       'flex-row items-center justify-center gap-1 self-start rounded-sm border',
       'border-transparent',
     ],
-    label: 'font-sans font-medium',
   },
   variants: {
     size: {
-      lg: { base: 'h-7 min-w-7 px-2', label: 'text-sm' },
-      md: { base: 'h-6 min-w-6 px-1.5', label: 'text-xs' },
-      sm: { base: 'h-5 min-w-5 px-1.5', label: 'text-[10px] leading-3' },
+      lg: { label: 'text-sm', root: 'h-7 min-w-7 px-2' },
+      md: { label: 'text-xs', root: 'h-6 min-w-6 px-1.5' },
+      sm: { label: 'text-[10px] leading-3', root: 'h-5 min-w-5 px-1.5' },
     },
     variant: {
-      default: { base: 'bg-primary', label: 'text-primary-foreground' },
-      destructive: { base: 'bg-destructive', label: 'text-destructive-foreground' },
-      error: { base: 'bg-destructive-subtle', label: 'text-destructive-subtle-foreground' },
-      expired: { base: 'bg-secondary', label: 'text-secondary-foreground' },
-      failed: { base: 'bg-destructive-subtle', label: 'text-destructive-subtle-foreground' },
-      info: { base: 'bg-info-subtle', label: 'text-info-subtle-foreground' },
-      inProgress: { base: 'bg-info-subtle', label: 'text-info-subtle-foreground' },
-      inReview: { base: 'bg-warning-subtle', label: 'text-warning-subtle-foreground' },
-      outline: { base: 'border-input bg-background dark:bg-input/32', label: 'text-foreground' },
-      pending: { base: 'bg-warning-subtle', label: 'text-warning-subtle-foreground' },
-      secondary: { base: 'bg-secondary', label: 'text-secondary-foreground' },
-      submitted: { base: 'bg-info-subtle', label: 'text-info-subtle-foreground' },
-      success: { base: 'bg-success-subtle', label: 'text-success-subtle-foreground' },
-      warning: { base: 'bg-warning-subtle', label: 'text-warning-subtle-foreground' },
+      default: { label: 'text-primary-foreground', root: 'bg-primary' },
+      destructive: { label: 'text-destructive-foreground', root: 'bg-destructive' },
+      error: { label: 'text-destructive-subtle-foreground', root: 'bg-destructive-subtle' },
+      expired: { label: 'text-secondary-foreground', root: 'bg-secondary' },
+      failed: { label: 'text-destructive-subtle-foreground', root: 'bg-destructive-subtle' },
+      info: { label: 'text-info-subtle-foreground', root: 'bg-info-subtle' },
+      inProgress: { label: 'text-info-subtle-foreground', root: 'bg-info-subtle' },
+      inReview: { label: 'text-warning-subtle-foreground', root: 'bg-warning-subtle' },
+      outline: { label: 'text-foreground', root: 'border-input bg-background dark:bg-input/32' },
+      pending: { label: 'text-warning-subtle-foreground', root: 'bg-warning-subtle' },
+      secondary: { label: 'text-secondary-foreground', root: 'bg-secondary' },
+      submitted: { label: 'text-info-subtle-foreground', root: 'bg-info-subtle' },
+      success: { label: 'text-success-subtle-foreground', root: 'bg-success-subtle' },
+      warning: { label: 'text-warning-subtle-foreground', root: 'bg-warning-subtle' },
     },
   },
 });
@@ -57,7 +57,7 @@ export function Badge({
   const styles = badge({ size, variant });
 
   return (
-    <View className={styles.base({ className })} {...props}>
+    <View className={styles.root({ className })} {...props}>
       {Children.map(children, (child) =>
         typeof child === 'string' || typeof child === 'number' ? (
           <Text className={styles.label({ className: labelClassName })}>{child}</Text>

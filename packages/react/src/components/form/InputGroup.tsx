@@ -18,7 +18,7 @@ const inputGroup = tv({
       "[&_svg]:-mx-0.5 [&_svg:not([class*='size-'])]:size-4",
       "not-has-[button]:**:[svg:not([class*='opacity-'])]:opacity-80",
     ],
-    base: [
+    root: [
       // Divide adjacent inputs, like Group.Separator does between Inputs.
       '[&>[data-slot=input]~[data-slot=input]]:border-input',
       '[&>[data-slot=input]~[data-slot=input]]:border-s',
@@ -139,7 +139,7 @@ function InputGroupInput(props: InputGroupInputProps) {
 
 function InputGroupRoot({ className, ...props }: InputGroupProps) {
   return (
-    <div className={styles.base({ className })} data-slot="input-group" role="group" {...props} />
+    <div className={styles.root({ className })} data-slot="input-group" role="group" {...props} />
   );
 }
 

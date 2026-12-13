@@ -5,13 +5,13 @@ import { field } from '../helpers/field';
 
 const textarea = tv({
   slots: {
-    base: ['text-foreground py-2 font-sans text-sm', 'web:field-sizing-content web:resize-none'],
+    root: ['text-foreground py-2 font-sans text-sm', 'web:field-sizing-content web:resize-none'],
   },
   variants: {
     size: {
-      lg: { base: 'min-h-18.5 px-3' },
-      md: { base: 'min-h-18 px-3' },
-      sm: { base: 'min-h-16.5 px-2.5' },
+      lg: { root: 'min-h-18.5 px-3' },
+      md: { root: 'min-h-18 px-3' },
+      sm: { root: 'min-h-16.5 px-2.5' },
     },
   },
 });
@@ -43,7 +43,7 @@ export function Textarea({
   return (
     <TextInput
       accessibilityState={{ disabled }}
-      className={styles.base({ className: [frame(), focus(), className], size })}
+      className={styles.root({ className: [frame(), focus(), className], size })}
       editable={editable && !disabled}
       multiline
       placeholderTextColorClassName="accent-muted-foreground/72"

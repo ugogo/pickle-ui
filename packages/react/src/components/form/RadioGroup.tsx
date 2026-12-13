@@ -10,7 +10,6 @@ import { field } from '../styles/field';
 
 const radioGroup = tv({
   slots: {
-    base: 'grid gap-2',
     indicator: [
       'bg-primary rounded-full transition-[scale,opacity] duration-100 ease-out',
       'group-data-[size=md]/radio:size-2',
@@ -29,6 +28,7 @@ const radioGroup = tv({
       'dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
       'data-checked:border-primary',
     ],
+    root: 'grid gap-2',
   },
   variants: {
     size: {
@@ -83,7 +83,7 @@ function RadioGroupItemControl({
 function RadioGroupRoot({ className, ...props }: RadioGroupProps) {
   return (
     <RadioGroupPrimitive
-      className={cn(styles.base(), className)}
+      className={cn(styles.root(), className)}
       data-slot="radio-group"
       {...props}
     />

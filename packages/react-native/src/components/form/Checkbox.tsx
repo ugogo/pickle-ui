@@ -11,7 +11,6 @@ import { FormLabel } from './FormLabel';
 // Without SVG, the check is the bottom and right borders of a rotated box, and the minus a bar.
 const checkbox = tv({
   slots: {
-    base: 'disabled:opacity-64',
     box: [
       'border-input bg-background items-center justify-center rounded-[4px] border',
       'shadow-xs shadow-black/5',
@@ -20,6 +19,7 @@ const checkbox = tv({
     check: 'border-primary-foreground -mt-px rotate-45',
     fill: 'bg-primary absolute -inset-px items-center justify-center rounded-[4px]',
     minus: 'bg-foreground rounded-full',
+    root: 'disabled:opacity-64',
     tick: 'items-center justify-center',
   },
   variants: {
@@ -30,8 +30,8 @@ const checkbox = tv({
       true: { box: 'border-destructive/36' },
     },
     labelled: {
-      false: { base: 'self-start' },
-      true: { base: 'flex-row items-center gap-2' },
+      false: { root: 'self-start' },
+      true: { root: 'flex-row items-center gap-2' },
     },
     size: {
       md: {
@@ -109,7 +109,7 @@ export function Checkbox({
       }}
       aria-checked={indeterminate ? 'mixed' : checked}
       aria-disabled={disabled}
-      className={styles.base({
+      className={styles.root({
         className: label ? classNames?.field : undefined,
         labelled: Boolean(label),
       })}

@@ -11,7 +11,7 @@ import { FormSubmitContext } from './Form.context';
 
 const formRoot = tv({
   slots: {
-    base: 'gap-6',
+    root: 'gap-6',
   },
 });
 
@@ -48,7 +48,7 @@ export function FormRoot<FormValues extends FieldValues = FieldValues, Output = 
   return (
     <FormProvider {...form}>
       <FormSubmitContext value={submit}>
-        <View className={styles.base({ className })} {...props} />
+        <View className={styles.root({ className })} {...props} />
       </FormSubmitContext>
     </FormProvider>
   );

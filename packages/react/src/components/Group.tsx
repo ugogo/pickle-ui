@@ -12,7 +12,7 @@ import { Separator, type SeparatorProps } from './Separator';
 const group = tv({
   defaultVariants: { orientation: 'horizontal' },
   slots: {
-    base: [
+    root: [
       'flex w-fit',
       '*:focus-visible:z-1 *:has-focus-visible:z-1',
       'has-[>[data-slot=group]]:gap-2',
@@ -42,7 +42,7 @@ const group = tv({
   variants: {
     orientation: {
       horizontal: {
-        base: [
+        root: [
           '*:pointer-coarse:after:min-w-auto *:data-slot:has-[~[data-slot]]:rounded-e-none',
           '*:data-slot:has-[~[data-slot]]:border-e-0',
           '*:[[data-slot]~[data-slot]]:rounded-s-none',
@@ -50,7 +50,7 @@ const group = tv({
         ],
       },
       vertical: {
-        base: [
+        root: [
           'flex-col',
           '*:pointer-coarse:after:min-h-auto *:data-slot:has-[~[data-slot]]:rounded-b-none',
           '*:data-slot:has-[~[data-slot]]:border-b-0',
@@ -73,7 +73,7 @@ type GroupTextProps = useRender.ComponentProps<'div'>;
 function GroupRoot({ className, orientation = 'horizontal', ...props }: GroupProps) {
   return (
     <div
-      className={styles.base({ className, orientation })}
+      className={styles.root({ className, orientation })}
       data-orientation={orientation}
       data-slot="group"
       role="group"

@@ -111,7 +111,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Props**: each part takes the props of the element or Base UI part it renders (`React.ComponentProps<'div'>`, `React.ComponentProps<typeof PopoverPrimitive.Trigger>`) plus its own, and spreads the rest onto it. `ref` is a regular prop; never use `forwardRef`. State props follow Base UI's names: `open` / `defaultOpen` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `disabled`.
 - **Styling**:
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
-  - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native, with a slot per part, even for a single one (`base`). Only one or two classes on an unnamed element stay inline.
+  - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native, with a slot per part. The outer one is `root`, even when it is the only one. Only one or two classes on an unnamed element stay inline.
     - Call it once at the top of the module (`const styles = card()`), then `styles.header({ className })` in each part, with the variants that part reads: `styles.popup({ size })`.
     - Without slots, `tv` returns a string. Only the public `<name>Variants`, native `Text` and the layout components (`Flex`, web `Grid`, which extend `layout`) do.
     - On a Base UI part, `className` can be a function, which `tv` rejects: use `cn(styles.title(), className)`.

@@ -6,9 +6,9 @@ import { cn } from '../lib/utils';
 
 const progress = tv({
   slots: {
-    base: 'grid w-full gap-2',
     indicator: 'bg-primary h-full rounded-full transition-[width] duration-300',
     label: 'text-sm font-medium',
+    root: 'grid w-full gap-2',
     track: 'bg-muted h-2 w-full overflow-hidden rounded-full',
     value: 'text-muted-foreground text-right text-sm tabular-nums',
   },
@@ -49,7 +49,7 @@ function ProgressLabel({ className, ...props }: ProgressLabelProps) {
 function ProgressRoot({ children, className, ...props }: ProgressProps) {
   return (
     <ProgressPrimitive.Root
-      className={cn(styles.base(), className)}
+      className={cn(styles.root(), className)}
       data-slot="progress"
       {...props}
     >

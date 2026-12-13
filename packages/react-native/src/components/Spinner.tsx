@@ -6,9 +6,9 @@ import { tv } from '../lib/tv';
 
 const spinner = tv({
   slots: {
-    base: 'items-center justify-center',
     box: 'text-foreground size-6',
     ring: 'size-3/4 rounded-full',
+    root: 'items-center justify-center',
   },
 });
 
@@ -65,7 +65,7 @@ export function Spinner({
       accessibilityRole={ariaHidden ? undefined : 'progressbar'}
       accessible={!ariaHidden}
       aria-hidden={ariaHidden}
-      className={styles.base({ className: box })}
+      className={styles.root({ className: box })}
       style={[style, { transform: [{ rotate }] }]}
       {...props}
     >
