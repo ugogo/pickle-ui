@@ -5,6 +5,7 @@ import * as React from 'react';
 
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { Checkbox } from './Checkbox';
 import { InputGroup, type InputGroupInputProps } from './InputGroup';
 
 const meta = {
@@ -45,6 +46,11 @@ const PATTERN_ROWS = [
     description: 'Trailing text addon',
     key: 'domain',
     label: 'Domain',
+  },
+  {
+    description: 'Trailing checkbox',
+    key: 'checkbox',
+    label: 'Checkbox',
   },
 ];
 
@@ -88,6 +94,17 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
           {...inputProps}
         />
         <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
+      </InputGroup>
+    );
+  }
+
+  if (row.key === 'checkbox') {
+    return (
+      <InputGroup className="w-full max-w-64">
+        <InputGroup.Input aria-label="Pattern" placeholder="Find…" {...inputProps} />
+        <InputGroup.Addon align="inline-end">
+          <Checkbox disabled={inputProps.disabled} label="Regex" size="sm" />
+        </InputGroup.Addon>
       </InputGroup>
     );
   }

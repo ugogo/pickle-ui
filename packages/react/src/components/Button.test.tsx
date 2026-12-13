@@ -129,4 +129,12 @@ describe('Button', () => {
     expect(link).toHaveAttribute('aria-disabled', 'true');
     expect(link).not.toHaveAttribute('disabled');
   });
+
+  it('does not shrink a link on press', () => {
+    render(<Button variant="link">Documentation</Button>);
+    const button = screen.getByRole('button', { name: 'Documentation' });
+
+    expect(button).toHaveClass('motion-safe:active:scale-100');
+    expect(button).not.toHaveClass('motion-safe:active:scale-[0.96]');
+  });
 });

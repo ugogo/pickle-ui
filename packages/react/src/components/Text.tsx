@@ -4,6 +4,8 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { tv } from '../lib/tv';
 
 const textVariants = tv({
+  // After the variants, so it replaces their `text-pretty` or `text-balance`.
+  compoundVariants: [{ class: 'truncate', truncate: true }],
   defaultVariants: { variant: 'body' },
   variants: {
     tone: {
@@ -12,7 +14,7 @@ const textVariants = tv({
       primary: 'text-primary',
     },
     truncate: {
-      true: 'truncate',
+      true: '',
     },
     variant: {
       body: 'text-body text-pretty',

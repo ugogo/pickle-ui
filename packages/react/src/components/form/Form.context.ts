@@ -25,6 +25,12 @@ type WithoutAriaInvalid<Props> = Omit<Props, 'aria-invalid'> & {
   'aria-invalid'?: never;
 };
 
+/**
+ * What a control made of parts publishes for the part that takes the focus: the
+ * root binds the value, and that part shows the error and reports the blur.
+ */
+const FormControlContext = React.createContext<null | { name: string; onBlur: () => void }>(null);
+
 const FormFieldContext = React.createContext<FormFieldContextValue | null>(null);
 
 /**
@@ -47,7 +53,6 @@ function useFieldControl({ id, name: nameProp }: FieldControlOptions = {}) {
   const { errors } = useFormState({
     control,
     disabled: !name,
-    exact: true,
     name,
   });
 
@@ -106,6 +111,7 @@ function useRequiredFieldName(name?: string) {
 }
 
 export {
+  FormControlContext,
   FormFieldContext,
   FormInputGroupContext,
   useFieldControl,

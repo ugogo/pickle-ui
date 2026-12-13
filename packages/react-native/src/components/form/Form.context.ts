@@ -10,10 +10,8 @@ export type FormFieldContextValue = {
    * that detaches leaves `null`, so a re-render keeps its place.
    */
   inputs: Map<string, null | TextInputInstance>;
-  /** The field's label, used as its control's accessibility label when it is text. */
-  label?: ReactNode;
-  /** The `nativeID` of the field's label, for `aria-labelledby`. */
-  labelId?: string;
+  /** Names the field's control by its label. A field without a label has none. */
+  labelProps?: { accessibilityLabel?: string; 'aria-labelledby': string };
   name?: string;
 };
 
@@ -37,10 +35,7 @@ export function useFieldLabel(props: {
 
   if (props.label || props.accessibilityLabel || props['aria-label']) return undefined;
 
-  return {
-    accessibilityLabel: typeof field?.label === 'string' ? field.label : undefined,
-    'aria-labelledby': field?.labelId,
-  };
+  return field?.labelProps;
 }
 
 /**

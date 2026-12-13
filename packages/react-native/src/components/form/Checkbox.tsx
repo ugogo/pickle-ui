@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { Animated, Pressable, View } from 'react-native';
 
 import { tv } from '../../lib/tv';
@@ -161,13 +160,8 @@ function CheckboxBox({
   const side = tickSize[size];
   // The clip slides in from the left while its content slides the other way, so the check
   // stays put and shows from left to right.
-  const [clipX, contentX] = useMemo(
-    () => [
-      tick.interpolate({ inputRange: [0, 1], outputRange: [-side, 0] }),
-      tick.interpolate({ inputRange: [0, 1], outputRange: [side, 0] }),
-    ],
-    [side, tick],
-  );
+  const clipX = tick.interpolate({ inputRange: [0, 1], outputRange: [-side, 0] });
+  const contentX = tick.interpolate({ inputRange: [0, 1], outputRange: [side, 0] });
 
   return (
     <View

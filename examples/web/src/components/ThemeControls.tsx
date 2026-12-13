@@ -4,7 +4,7 @@ import { Menu } from '@pickle-ui/react/menu';
 import { createTheme, themeToCss } from '@pickle-ui/react/theme';
 import { Tooltip } from '@pickle-ui/react/tooltip';
 import { IconDeviceDesktop, IconMoon, IconRefresh, IconSun } from '@tabler/icons-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Scheme = 'dark' | 'light' | 'system';
 
@@ -42,7 +42,7 @@ export function ThemeControls() {
   // The picked color is the light brand; `createTheme` derives the dark one.
   // `themeToCss` writes `:root` and `.dark` rules, so portals (dialogs, toasts)
   // pick them up too. Until a color is picked, app.css's overrides apply.
-  const css = useMemo(() => (brand ? themeToCss(createTheme({ primary: brand })) : null), [brand]);
+  const css = brand ? themeToCss(createTheme({ primary: brand })) : null;
 
   const SchemeIcon = SCHEME_ICONS[scheme];
 

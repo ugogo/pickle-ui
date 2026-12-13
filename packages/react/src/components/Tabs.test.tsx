@@ -125,4 +125,25 @@ describe('Tabs', () => {
 
     await waitFor(() => expect(scrollLeft).toBe(100));
   });
+
+  it('keeps watching the same list when it re-renders', () => {
+    const observe = vi.spyOn(MutationObserver.prototype, 'observe');
+    const ref = vi.fn();
+    const strip = (label: string) => (
+      <Tabs defaultValue="overview">
+        <Tabs.List aria-label={label} ref={ref}>
+          <Tabs.Tab value="overview">Overview</Tabs.Tab>
+        </Tabs.List>
+      </Tabs>
+    );
+    const { rerender } = render(strip('Project'));
+    const list = screen.getByRole('tablist');
+    const count = observe.mock.calls.filter(([node]) => node === list).length;
+
+    rerender(strip('Team'));
+
+    expect(count).toBe(1);
+    expect(observe.mock.calls.filter(([node]) => node === list)).toHaveLength(count);
+    expect(ref).toHaveBeenLastCalledWith(list);
+  });
 });

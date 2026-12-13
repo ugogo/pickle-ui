@@ -186,6 +186,114 @@ describe('Form', () => {
     expect(onEmailRender).toHaveBeenCalled();
   });
 
+  it('shows the errors of nested fields validated by their parent name', async () => {
+    function AddressForm() {
+      const form = useForm({
+        defaultValues: { address: { street: '' } },
+        resolver: zodResolver(z.object({ address: z.object({ street: required }) })),
+      });
+
+      return (
+        <Form form={form} onSubmit={vi.fn()}>
+          <Form.Field label="Street" name="address.street">
+            <Form.Input />
+          </Form.Field>
+          <button onClick={() => void form.trigger('address')} type="button">
+            Next
+          </button>
+        </Form>
+      );
+    }
+
+    render(<AddressForm />);
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+
+    expect(await screen.findByText('Required')).toBeInTheDocument();
+    expect(screen.getByLabelText('Street')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  describe('controlled controls with their own name', () => {
+    const rules = {
+      channel: required,
+      city: required,
+      role: required,
+      terms: z.boolean().refine(Boolean),
+      updates: z.boolean().refine(Boolean),
+    };
+
+    /** Each control stands alone, without a `Form.Field`, and validates on blur. */
+    function BareForm() {
+      const form = useForm({
+        defaultValues: { channel: '', city: '', role: '', terms: false, updates: false },
+        mode: 'onBlur',
+        resolver: zodResolver(z.object(rules)),
+      });
+
+      return (
+        <Form form={form} onSubmit={vi.fn()}>
+          <Form.Autocomplete items={['Lisbon']} name="city">
+            <Form.Autocomplete.Input aria-label="City" />
+          </Form.Autocomplete>
+          <Form.Select name="role">
+            <Form.Select.Trigger aria-label="Role">
+              <Form.Select.Value />
+            </Form.Select.Trigger>
+            <Form.Select.Content>
+              <Form.Select.Item value="designer">Designer</Form.Select.Item>
+            </Form.Select.Content>
+          </Form.Select>
+          <Form.Checkbox aria-label="Terms" name="terms" />
+          <Form.Switch label="Updates" name="updates" />
+          <Form.RadioGroup aria-label="Channel" name="channel">
+            <Form.RadioGroup.Item label="Email" value="email" />
+            <Form.RadioGroup.Item label="SMS" value="sms" />
+          </Form.RadioGroup>
+        </Form>
+      );
+    }
+
+    it.each([
+      ['combobox', 'City'],
+      ['combobox', 'Role'],
+      ['checkbox', 'Terms'],
+      ['switch', 'Updates'],
+    ])('validates the %s %s on blur', async (role, name) => {
+      render(<BareForm />);
+      const control = screen.getByRole(role, { name });
+
+      fireEvent.focus(control);
+      expect(control).not.toHaveAttribute('aria-invalid', 'true');
+      fireEvent.blur(control);
+
+      await waitFor(() => expect(control).toHaveAttribute('aria-invalid', 'true'));
+    });
+
+    it('validates a radio group once the focus leaves it', async () => {
+      render(<BareForm />);
+      const group = screen.getByRole('radiogroup', { name: 'Channel' });
+      const [email, sms] = screen.getAllByRole('radio');
+
+      fireEvent.blur(email, { relatedTarget: sms });
+      await React.act(async () => {});
+      expect(group).not.toHaveAttribute('aria-invalid', 'true');
+
+      fireEvent.blur(sms);
+      await waitFor(() => expect(group).toHaveAttribute('aria-invalid', 'true'));
+    });
+
+    it('does not validate a select when its list opens', async () => {
+      render(<BareForm />);
+      const trigger = screen.getByRole('combobox', { name: 'Role' });
+
+      fireEvent.click(trigger);
+      await screen.findByRole('option', { name: 'Designer' });
+      fireEvent.blur(trigger);
+      await React.act(async () => {});
+
+      expect(trigger).not.toHaveAttribute('aria-invalid', 'true');
+    });
+  });
+
   it('marks controlled boolean fields invalid from React Hook Form state', async () => {
     render(
       <TestForm

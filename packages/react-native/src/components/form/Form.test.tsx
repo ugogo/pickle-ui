@@ -5,6 +5,7 @@ import { type FieldValues, useForm } from 'react-hook-form';
 import { type TextInputInstance } from 'react-native';
 import { z } from 'zod/v4';
 
+import { Button } from '../Button';
 import { Form, type FormInputProps, type FormProps } from './Form';
 import { InputGroup } from './InputGroup';
 
@@ -284,6 +285,29 @@ describe('Form', () => {
     await fireEvent.changeText(screen.getByLabelText('Email'), 'ugo@example.com');
     await waitFor(() => expect(screen.queryByText('Required')).toBeNull());
     expect(onEmailRender).toHaveBeenCalled();
+  });
+
+  it('shows the errors of nested fields validated by their parent name', async () => {
+    function AddressForm() {
+      const form = useForm({
+        defaultValues: { address: { street: '' } },
+        resolver: zodResolver(z.object({ address: z.object({ street: required }) })),
+      });
+
+      return (
+        <Form form={form} onSubmit={jest.fn()}>
+          <Form.Field label="Street" name="address.street">
+            <Form.Input />
+          </Form.Field>
+          <Button onPress={() => void form.trigger('address')}>Next</Button>
+        </Form>
+      );
+    }
+
+    await render(<AddressForm />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Next' }));
+
+    expect(await screen.findByText('Required')).toBeOnTheScreen();
   });
 
   it('frames an input group as invalid from the field', async () => {

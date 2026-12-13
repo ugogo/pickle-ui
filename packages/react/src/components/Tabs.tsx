@@ -4,7 +4,7 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import * as React from 'react';
 
 import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect';
-import { useComposedRefs } from '../lib/compose-refs';
+import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { focus } from './styles/focus';
@@ -15,6 +15,8 @@ const tabs = tv({
       // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
       'scroll-fade-x -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain',
       'p-1 scrollbar-none',
+      // Room for the tabs' 44px touch targets, which the list would clip.
+      'pointer-coarse:-my-1.5 pointer-coarse:py-1.5',
       'data-[orientation=vertical]:flex-col',
       '[&::-webkit-scrollbar]:hidden',
     ],
@@ -73,7 +75,6 @@ function revealActiveTab(list: HTMLElement) {
 function TabsList({ className, ref, ...props }: TabsListProps) {
   // State, not a ref: a new node (another `render` element) is observed in its turn.
   const [list, setList] = React.useState<HTMLDivElement | null>(null);
-  const composedRef = useComposedRefs(ref, setList);
 
   // Before paint, so the strip never shows scrolled to its start first.
   useIsomorphicLayoutEffect(() => {
@@ -105,7 +106,7 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
     <TabsPrimitive.List
       className={cn(styles.list(), className)}
       data-slot="tabs-list"
-      ref={composedRef}
+      ref={composeRefs(ref, setList)}
       {...props}
     />
   );

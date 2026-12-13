@@ -96,7 +96,7 @@ function InputGroupAddon({ align = 'inline-start', className, ...props }: InputG
       onMouseDown={(event) => {
         const target = event.target as HTMLElement;
         const isInteractive = target.closest(
-          "button, a, input, select, textarea, [role='button'], [role='combobox'], [role='listbox'], [data-slot='select-trigger']",
+          "button, a, input, label, select, textarea, [role='button'], [role='checkbox'], [role='combobox'], [role='listbox'], [role='radio'], [role='switch'], [data-slot='select-trigger']",
         );
 
         if (isInteractive) {

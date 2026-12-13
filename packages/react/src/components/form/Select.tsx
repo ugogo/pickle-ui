@@ -190,10 +190,8 @@ function SelectLabel({ className, ...props }: SelectLabelProps) {
 }
 
 function SelectRoot({ children, items, ...props }: SelectProps) {
-  const derivedItems = React.useMemo(() => deriveSelectItems(children), [children]);
-
   return (
-    <SelectPrimitive.Root items={items ?? derivedItems} {...props}>
+    <SelectPrimitive.Root items={items ?? deriveSelectItems(children)} {...props}>
       {children}
     </SelectPrimitive.Root>
   );

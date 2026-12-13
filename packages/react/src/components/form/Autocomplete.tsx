@@ -75,7 +75,7 @@ type AutocompleteProps<Item> = AutocompletePrimitive.Root.Props<Item> & {
    */
   autoHighlight?: 'always' | boolean;
   /**
-   * Opens the suggestions when the input gets focus, by a click or from the keyboard.
+   * Opens the suggestions when the user clicks the input or tabs to it.
    * @default true
    */
   openOnInputClick?: boolean;
@@ -148,7 +148,7 @@ function AutocompleteInput({
   className,
   clearLabel = 'Clear',
   disabled,
-  onFocus,
+  onKeyUp,
   showClear = false,
   size = 'md',
   ...props
@@ -161,10 +161,14 @@ function AutocompleteInput({
       <AutocompletePrimitive.Input
         data-slot="autocomplete-input"
         disabled={disabled}
-        onFocus={(event) => {
-          onFocus?.(event);
-          // Base UI only opens on a press. A press on an open popup does nothing.
-          event.currentTarget.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        onKeyUp={(event) => {
+          onKeyUp?.(event);
+
+          // Base UI only opens on a press, so tabbing in sends one: the key that moves the focus
+          // here comes up here. Focus set by code, as on a failed submit, opens nothing.
+          if (event.key === 'Tab') {
+            event.currentTarget.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+          }
         }}
         render={<Input className={styles.input({ showClear })} nativeInput size={size} />}
         {...props}

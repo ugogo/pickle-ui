@@ -14,7 +14,7 @@ expects it:
 pnpm add @pickle-ui/react tailwindcss react-hook-form
 ```
 
-Pickle requires Tailwind CSS v4 and React 18 or 19.
+Pickle requires Tailwind CSS v4.3 or later and React 18 or 19.
 
 To match Pickle's Storybook typography, install Geist and JetBrains Mono:
 

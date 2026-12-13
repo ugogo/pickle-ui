@@ -24,9 +24,10 @@ export function useAnimatedTo({
   const target = useRef(toValue);
 
   useEffect(() => {
+    // Read on mount too: the first answer comes late, and the first animation needs it.
+    const instant = prefersReducedMotion();
     if (target.current === toValue) return;
     target.current = toValue;
-    const instant = prefersReducedMotion();
     const animation = Animated.timing(value, {
       delay: instant ? 0 : delay,
       duration: instant ? 0 : duration,
