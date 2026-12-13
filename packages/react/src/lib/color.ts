@@ -98,21 +98,18 @@ export function isColorEqual(a: ColorValue, b: ColorValue) {
   return a.r === b.r && a.g === b.g && a.b === b.b && a.a === b.a;
 }
 
-export function isHsvEqual(a: HSVColorValue, b: HSVColorValue) {
-  return a.h === b.h && a.s === b.s && a.v === b.v && a.a === b.a;
-}
-
 export function rgbToHex(color: ColorValue): string {
   return formatHex(toCuloriRgb(color)) ?? '#000000';
 }
 
+/** Not rounded, so that `hsvToRgb` gives the same color back. */
 export function rgbToHsv(color: ColorValue, fallbackHue = 0): HSVColorValue {
   const hsv = toHsv(toCuloriRgb(color));
 
   return {
-    h: Math.round(hsv.h ?? fallbackHue),
-    s: Math.round(hsv.s * 100),
-    v: Math.round(hsv.v * 100),
+    h: hsv.h ?? fallbackHue,
+    s: hsv.s * 100,
+    v: hsv.v * 100,
     a: alphaToValue(hsv.alpha),
   };
 }
@@ -151,7 +148,10 @@ export function hslToRgb(hsl: { h: number; s: number; l: number }, alpha = 1): C
   );
 }
 
-export function colorToString(color: ColorValue, format: ColorFormat = 'hex'): string {
+/** Takes HSV, so that the `hsb()` text matches it: going through RGB can move the hue by 1. */
+export function colorToString(hsv: HSVColorValue, format: ColorFormat = 'hex'): string {
+  const color = hsvToRgb(hsv);
+
   switch (format) {
     case 'hex':
       return rgbToHex(color);
@@ -166,10 +166,8 @@ export function colorToString(color: ColorValue, format: ColorFormat = 'hex'): s
         : `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
     }
     case 'hsb': {
-      const hsv = rgbToHsv(color);
-      return color.a < 1
-        ? `hsba(${hsv.h}, ${hsv.s}%, ${hsv.v}%, ${color.a})`
-        : `hsb(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`;
+      const channels = `${Math.round(hsv.h)}, ${Math.round(hsv.s)}%, ${Math.round(hsv.v)}%`;
+      return color.a < 1 ? `hsba(${channels}, ${color.a})` : `hsb(${channels})`;
     }
     default:
       return rgbToHex(color);
