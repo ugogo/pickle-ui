@@ -16,20 +16,7 @@ describe('Input', () => {
   ] as const)('matches the Button height at size %s', async (size, height) => {
     await render(<Input accessibilityLabel="Email" size={size} />);
 
-    expect(screen.getByLabelText('Email').parent).toHaveProp(
-      'className',
-      expect.stringContaining(height),
-    );
-  });
-
-  it('styles the control with className and the field with classNames.input', async () => {
-    await render(
-      <Input accessibilityLabel="Email" className="control-x" classNames={{ input: 'input-x' }} />,
-    );
-
-    const field = screen.getByLabelText('Email');
-    expect(field).toHaveProp('className', expect.stringContaining('input-x'));
-    expect(field.parent).toHaveProp('className', expect.stringContaining('control-x'));
+    expect(screen.getByLabelText('Email')).toHaveProp('className', expect.stringContaining(height));
   });
 
   it('stops editing when disabled', async () => {
@@ -48,26 +35,12 @@ describe('Input', () => {
     expect(onFocus).toHaveBeenCalledTimes(1);
   });
 
-  it('shows a focus ring until it loses focus', async () => {
-    await render(<Input accessibilityLabel="Email" />);
-
-    const field = screen.getByLabelText('Email');
-    const ring = expect.stringContaining('border-ring');
-    expect(field.parent).not.toHaveProp('className', ring);
-
-    await fireEvent(field, 'focus');
-    expect(field.parent).toHaveProp('className', ring);
-
-    await fireEvent(field, 'blur');
-    expect(field.parent).not.toHaveProp('className', ring);
-  });
-
   it('marks the control from the disabled and invalid props', async () => {
     await render(<Input accessibilityLabel="Email" disabled invalid />);
 
-    expect(screen.getByLabelText('Email').parent).toHaveProp(
+    expect(screen.getByLabelText('Email')).toHaveProp(
       'className',
-      expect.stringMatching(/border-destructive\/36.*opacity-64/),
+      expect.stringMatching(/opacity-64.*border-destructive\/36/),
     );
   });
 

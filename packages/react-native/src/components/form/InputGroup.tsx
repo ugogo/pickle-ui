@@ -14,7 +14,7 @@ import { Pressable, Text, type TextInputInstance, View } from 'react-native';
 import { cn } from '../../lib/cn';
 import { composeRefs } from '../../lib/compose-refs';
 import { Button, type ButtonProps } from '../Button';
-import { InputFrame } from '../helpers/InputFrame';
+import { field } from '../helpers/field';
 import { Input, type InputProps } from './Input';
 
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
@@ -132,8 +132,12 @@ function InputGroupInput({ className, disabled, invalid, ref, ...props }: InputG
   );
 }
 
-/** Places addons around the input and frames the group like an `Input`. */
-function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
+/**
+ * Places addons around the input and frames the group like an `Input`. The
+ * frame hears its inputs' focus, since React Native's focus events bubble.
+ */
+function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: InputGroupProps) {
+  const [focused, setFocused] = useState(false);
   const [inputStates, setInputStates] = useState<InputState[]>([]);
   const [inputs] = useState<InputGroupContextValue['inputs']>(() => new Map());
   const parts = sortChildren(children);
@@ -149,14 +153,28 @@ function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
     [hasInlineEnd, hasInlineStart, inputs],
   );
   const hasBlock = parts['block-start'].length > 0 || parts['block-end'].length > 0;
+  const disabled = inputStates.some((state) => state.disabled);
+  const invalid = inputStates.some((state) => state.invalid);
   const row = [...parts['inline-start'], ...parts.field, ...parts['inline-end']];
 
   return (
     <InputGroupContext value={context}>
-      <InputFrame
-        className={cn(hasBlock ? 'flex-col' : 'h-8 items-center', className)}
-        disabled={inputStates.some((state) => state.disabled)}
-        invalid={inputStates.some((state) => state.invalid)}
+      <View
+        className={cn(
+          field.frame({ disabled, invalid }),
+          focused && 'border-ring outline-ring/24 outline-3',
+          focused && invalid && 'border-destructive/64 outline-destructive/16',
+          hasBlock ? 'flex-col' : 'h-8 flex-row items-center',
+          className,
+        )}
+        onBlur={(event) => {
+          setFocused(false);
+          onBlur?.(event);
+        }}
+        onFocus={(event) => {
+          setFocused(true);
+          onFocus?.(event);
+        }}
         role="group"
         {...props}
       >
@@ -169,7 +187,7 @@ function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
         ) : (
           row
         )}
-      </InputFrame>
+      </View>
     </InputGroupContext>
   );
 }

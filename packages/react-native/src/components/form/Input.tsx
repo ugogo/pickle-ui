@@ -1,7 +1,7 @@
 import { TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { InputFrame } from '../helpers/InputFrame';
+import { field } from '../helpers/field';
 
 // Same heights as `Button` for the same size, so they line up side by side,
 // and the web's paddings.
@@ -13,8 +13,6 @@ const paddingClasses = {
 } as const;
 
 export type InputProps = React.ComponentProps<typeof TextInput> & {
-  /** Class overrides for the inner `TextInput`; `className` styles the control around it. */
-  classNames?: { input?: string };
   /** Dims the field and stops editing, like the web's `disabled`. */
   disabled?: boolean;
   /** Marks the value as invalid, like the web's `aria-invalid`. */
@@ -27,7 +25,6 @@ export type InputProps = React.ComponentProps<typeof TextInput> & {
 /** A single-line text field, like `Input` in @pickle-ui/react. */
 export function Input({
   className,
-  classNames,
   disabled = false,
   editable = true,
   invalid = false,
@@ -37,30 +34,21 @@ export function Input({
 }: InputProps) {
   // `text-[14px]` sets the size without `text-sm`'s line height, which
   // pushes a single-line field's text off center on iOS.
-  const input = (
+  return (
     <TextInput
       accessibilityState={{ disabled }}
       className={cn(
-        'text-foreground flex-1 font-sans text-[14px] outline-none',
+        unstyled
+          ? 'flex-1 outline-0'
+          : cn(field.frame({ disabled, invalid }), field.focus({ invalid })),
+        'text-foreground font-sans text-[14px]',
+        heightClasses[size],
         paddingClasses[size],
-        unstyled ? cn(heightClasses[size], disabled && 'opacity-64') : 'h-full',
-        unstyled ? className : classNames?.input,
+        className,
       )}
       editable={editable && !disabled}
       placeholderTextColorClassName="accent-muted-foreground/72"
       {...props}
     />
-  );
-
-  if (unstyled) return input;
-
-  return (
-    <InputFrame
-      className={cn(heightClasses[size], className)}
-      disabled={disabled}
-      invalid={invalid}
-    >
-      {input}
-    </InputFrame>
   );
 }

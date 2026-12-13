@@ -262,7 +262,7 @@ describe('Form', () => {
 
     expect(await screen.findByText('Enter a valid email address.')).toBeOnTheScreen();
     expect(screen.queryByText("We'll send a confirmation link.")).toBeNull();
-    expect(screen.getByLabelText('Email').parent).toHaveProp(
+    expect(screen.getByLabelText('Email')).toHaveProp(
       'className',
       expect.stringContaining('border-destructive/36'),
     );
@@ -305,7 +305,7 @@ describe('Form', () => {
     expect(screen.getByLabelText('Handle')).toBeDisabled();
     expect(screen.getByTestId('handle-group')).toHaveProp(
       'className',
-      expect.stringMatching(/border-destructive\/36.*opacity-64/),
+      expect.stringMatching(/opacity-64.*border-destructive\/36/),
     );
   });
 
