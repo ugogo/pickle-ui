@@ -2,6 +2,7 @@
 // component there and re-export it here (see "Public API" in AGENTS.md).
 export * from './entries/alert';
 export * from './entries/alert-dialog';
+export * from './entries/autocomplete';
 export * from './entries/avatar';
 export * from './entries/badge';
 export * from './entries/bottom-sheet';
@@ -10,7 +11,6 @@ export * from './entries/card';
 export * from './entries/checkbox';
 export * from './entries/cn';
 export * from './entries/color-picker';
-export * from './entries/combobox';
 export * from './entries/dialog';
 export * from './entries/drawer';
 export * from './entries/flex';

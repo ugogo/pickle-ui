@@ -1,8 +1,8 @@
 'use client';
 
 import { Button } from '../Button';
+import { FormAutocomplete, type FormAutocompleteProps } from './FormAutocomplete';
 import { FormCheckbox, type FormCheckboxProps } from './FormCheckbox';
-import { FormCombobox, type FormComboboxProps } from './FormCombobox';
 import { FormDescription, type FormDescriptionProps } from './FormDescription';
 import { FormError, type FormErrorProps } from './FormError';
 import { FormField, type FormFieldProps } from './FormField';
@@ -21,9 +21,9 @@ import { FormSwitch, type FormSwitchProps } from './FormSwitch';
 import { FormTextarea, type FormTextareaProps } from './FormTextarea';
 
 const Form = Object.assign(FormRoot, {
+  Autocomplete: FormAutocomplete,
   Button,
   Checkbox: FormCheckbox,
-  Combobox: FormCombobox,
   Description: FormDescription,
   Error: FormError,
   Field: FormField,
@@ -39,8 +39,8 @@ const Form = Object.assign(FormRoot, {
 
 export { Form };
 export type {
+  FormAutocompleteProps,
   FormCheckboxProps,
-  FormComboboxProps,
   FormDescriptionProps,
   FormErrorProps,
   FormFieldProps,

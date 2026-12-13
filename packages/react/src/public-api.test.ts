@@ -30,6 +30,7 @@ describe('public API', () => {
       [
         "Alert",
         "AlertDialog",
+        "Autocomplete",
         "Avatar",
         "Badge",
         "BottomSheet",
@@ -37,7 +38,6 @@ describe('public API', () => {
         "Card",
         "Checkbox",
         "ColorPicker",
-        "Combobox",
         "Dialog",
         "Drawer",
         "Flex",

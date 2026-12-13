@@ -93,6 +93,7 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | `@pickle-ui/react/alert`                               | `Alert` with `Icon`, `Title`, `Description`, `Action`                                                                        |
 | `@pickle-ui/react/alert-dialog`                        | `AlertDialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`                                 |
+| `@pickle-ui/react/autocomplete`                        | `Autocomplete`, a text input with suggestions, with `Input`, `Content`, `List`, `Item`, `Group`, `Empty`, …                  |
 | `@pickle-ui/react/avatar`                              | `Avatar` with `Image`, `Fallback`, `Group`                                                                                   |
 | `@pickle-ui/react/badge`                               | `Badge`, `badgeVariants`                                                                                                     |
 | `@pickle-ui/react/bottom-sheet`                        | `BottomSheet`, rising from below, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`    |
@@ -100,7 +101,6 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | `@pickle-ui/react/card`                                | `Card` with `Header`, `Title`, `Description`, `Action`, `Content`, `Footer`                                                  |
 | `@pickle-ui/react/checkbox`                            | `Checkbox` with `Label`                                                                                                      |
 | `@pickle-ui/react/color-picker`                        | `ColorPicker` with `Trigger`, `Content`, `Area`, `HueSlider`, `AlphaSlider`, `Swatch`, `Input`, …                            |
-| `@pickle-ui/react/combobox`                            | `Combobox` with `Input`, `Content`, `List`, `Item`, `Chips`, …                                                               |
 | `@pickle-ui/react/dialog`                              | `Dialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`                                      |
 | `@pickle-ui/react/drawer`                              | `Drawer`, sliding in from the right, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close` |
 | `@pickle-ui/react/flex`, `@pickle-ui/react/grid`       | `Flex`, `Grid` layout primitives                                                                                             |
@@ -286,7 +286,7 @@ text on it, which also works as colored text on a neutral surface.
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | `--background`, `--foreground`                      | Page background and default text.                                                          |
 | `--card`, `--card-foreground`                       | `Card` surface and text.                                                                   |
-| `--popover`, `--popover-foreground`                 | Floating surfaces: `Popover`, `Select`, `Combobox`, outline buttons.                       |
+| `--popover`, `--popover-foreground`                 | Floating surfaces: `Popover`, `Select`, `Autocomplete`, outline buttons.                   |
 | `--primary`, `--primary-foreground`                 | Solid primary actions and the text on them.                                                |
 | `--secondary`, `--secondary-foreground`             | Secondary buttons and badges.                                                              |
 | `--muted`, `--muted-foreground`                     | Subdued backgrounds and secondary text.                                                    |
@@ -377,8 +377,6 @@ global CSS. Keys match the suffix of the part's `data-slot` attribute:
 | ----------------- | ---------------------------------------- |
 | `Button`          | `loadingIndicator`                       |
 | `Checkbox`        | `field`, `indicator`, `label`            |
-| `Combobox.Chip`   | `remove`                                 |
-| `Combobox.Item`   | `indicator`                              |
 | `RadioGroup.Item` | `indicator`, `label`                     |
 | `Select.Item`     | `indicator`                              |
 | `Select.Trigger`  | `icon`                                   |
