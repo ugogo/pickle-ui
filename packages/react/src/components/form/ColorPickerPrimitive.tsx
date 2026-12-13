@@ -26,8 +26,8 @@ import {
 } from '../../lib/color';
 import { useComposedRefs } from '../../lib/compose-refs';
 import { cn } from '../../lib/utils';
-import { VisuallyHiddenInput } from '../_internal/VisuallyHiddenInput';
 import { Button } from '../Button';
+import { VisuallyHiddenInput } from '../helpers/VisuallyHiddenInput';
 import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
 import { Input } from './Input';
 import { InputGroup, InputGroupInput } from './InputGroup';

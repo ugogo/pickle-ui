@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { Story } from './_internal/Story';
-import { StoryItem as Item } from './_internal/StoryItem';
 import { Flex } from './Flex';
+import { Story } from './helpers/Story';
+import { StoryItem as Item } from './helpers/StoryItem';
 
 const meta = {
   component: Flex,

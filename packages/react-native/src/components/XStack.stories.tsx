@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { Story } from './_internal/Story';
-import { StoryItem as Item } from './_internal/StoryItem';
+import { Story } from './helpers/Story';
+import { StoryItem as Item } from './helpers/StoryItem';
 import { XStack } from './XStack';
 
 const meta = {

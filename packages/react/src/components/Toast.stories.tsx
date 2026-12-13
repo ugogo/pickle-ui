@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import * as React from 'react';
 
-import { Story } from './_internal/Story';
 import { Button } from './Button';
+import { Story } from './helpers/Story';
 import { Text } from './Text';
 import { Toast, type ToastProviderProps } from './Toast';
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { Avatar } from './Avatar';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
   component: Avatar,

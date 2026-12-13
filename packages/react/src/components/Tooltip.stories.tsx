@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { IconCopy, IconEdit, IconTrash } from '@tabler/icons-react';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { Button } from './Button';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Text } from './Text';
 import { Tooltip, type TooltipContentProps } from './Tooltip';
 

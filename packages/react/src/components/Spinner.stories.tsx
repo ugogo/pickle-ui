@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Story } from './_internal/Story';
+import { Story } from './helpers/Story';
 import { Spinner } from './Spinner';
 import { Text } from './Text';
 

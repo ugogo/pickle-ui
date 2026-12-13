@@ -3,8 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconEye, IconEyeOff, IconSearch } from '@tabler/icons-react';
 import * as React from 'react';
 
-import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
 import { Button } from '../Button';
+import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { InputGroup, type InputGroupInputProps } from './InputGroup';
 
 const meta = {

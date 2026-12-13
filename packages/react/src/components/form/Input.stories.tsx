@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
 import { Button } from '../Button';
+import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { XStack } from '../XStack';
 import { Input } from './Input';
 

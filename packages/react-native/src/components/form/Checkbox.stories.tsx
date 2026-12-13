@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
+import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { YStack } from '../YStack';
 import { Checkbox, type CheckboxProps } from './Checkbox';
 

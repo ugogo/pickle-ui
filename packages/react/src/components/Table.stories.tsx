@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Story } from './_internal/Story';
 import { Badge } from './Badge';
+import { Story } from './helpers/Story';
 import { Table } from './Table';
 import { Text } from './Text';
 

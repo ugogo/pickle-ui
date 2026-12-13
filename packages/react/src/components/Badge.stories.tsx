@@ -11,8 +11,8 @@ import {
 } from '@tabler/icons-react';
 
 import { cn } from '../lib/utils';
-import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './_internal/Story';
 import { Badge, type BadgeProps, badgeVariants } from './Badge';
+import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helpers/Story';
 
 const meta = {
   component: Badge,

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { useForm } from 'react-hook-form';
 
-import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
+import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Form, type FormFieldProps } from './Form';
 
 const meta = {

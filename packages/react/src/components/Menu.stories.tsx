@@ -11,8 +11,8 @@ import {
 } from '@tabler/icons-react';
 import { useState } from 'react';
 
-import { Story } from './_internal/Story';
 import { Button } from './Button';
+import { Story } from './helpers/Story';
 import { Menu } from './Menu';
 
 const meta = {

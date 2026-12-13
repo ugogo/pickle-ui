@@ -7,7 +7,7 @@ import {
   type ComponentMatrixColumn,
   type ComponentMatrixRow,
   Story,
-} from '../_internal/Story';
+} from '../helpers/Story';
 import { Text } from '../Text';
 import { Combobox } from './Combobox';
 

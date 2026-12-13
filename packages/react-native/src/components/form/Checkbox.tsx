@@ -2,9 +2,9 @@ import { useMemo } from 'react';
 import { Animated, Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { useAnimatedTo } from '../_internal/motion';
-import { Pop } from '../_internal/Pop';
-import { useControllableState } from '../_internal/useControllableState';
+import { useAnimatedTo } from '../helpers/motion';
+import { Pop } from '../helpers/Pop';
+import { useControllableState } from '../helpers/useControllableState';
 import { FormLabel } from './FormLabel';
 
 // Same box sizes as `Checkbox` in @pickle-ui/react. `hitSlop` stretches the

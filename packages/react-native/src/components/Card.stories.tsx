@@ -3,9 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 import { IconArrowUpRight, IconDots } from '@tabler/icons-react-native';
 import { View } from 'react-native';
 
-import { Story } from './_internal/Story';
 import { Button } from './Button';
 import { Card } from './Card';
+import { Story } from './helpers/Story';
 import { Text } from './Text';
 
 const meta = {

@@ -8,9 +8,9 @@ import {
   IconTerminal2,
 } from '@tabler/icons-react';
 
-import { Story } from './_internal/Story';
 import { Alert, type AlertProps } from './Alert';
 import { Button } from './Button';
+import { Story } from './helpers/Story';
 import { Text } from './Text';
 
 const meta = {

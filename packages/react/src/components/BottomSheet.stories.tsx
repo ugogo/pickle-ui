@@ -5,11 +5,11 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { BottomSheet } from './BottomSheet';
 import { Button } from './Button';
 import { Form } from './form/Form';
 import { Input } from './form/Input';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Text } from './Text';
 
 const meta = {

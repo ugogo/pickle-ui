@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { IconPlus } from '@tabler/icons-react-native';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { Button, type ButtonProps } from './Button';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
   component: Button,

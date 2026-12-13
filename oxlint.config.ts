@@ -165,7 +165,7 @@ export default defineConfig({
             patterns: [
               {
                 message: 'Not public API: import a component, not its internals or styles.',
-                regex: '^@/|/components/(_internal|styles)/',
+                regex: '^@/|/components/(helpers|styles)/',
               },
             ],
           },

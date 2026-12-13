@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { AlertDialog, type AlertDialogContentProps, type AlertDialogProps } from './AlertDialog';
 import { Button } from './Button';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
   component: AlertDialog,

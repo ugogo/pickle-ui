@@ -3,11 +3,11 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 import { View } from 'react-native';
 import { ScopedVariables } from 'uniwind';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
 import { Input } from './form/Input';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Text, type TextProps } from './Text';
 
 const meta = {

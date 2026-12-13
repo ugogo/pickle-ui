@@ -6,10 +6,10 @@ import { useForm } from 'react-hook-form';
 import { View } from 'react-native';
 import { z } from 'zod/v4';
 
-import { type ComponentMatrixCellProps, Story } from './_internal/Story';
 import { BottomSheet } from './BottomSheet';
 import { Form } from './form/Form';
 import { Input } from './form/Input';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Text } from './Text';
 
 const meta = {
