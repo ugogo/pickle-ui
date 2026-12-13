@@ -175,7 +175,8 @@ function SelectScrollDownButton({
   return (
     <SelectPrimitive.ScrollDownArrow
       className={cn(
-        'bg-popover inset-x-0 bottom-0 z-10 flex cursor-default items-center justify-center py-1',
+        'inset-x-0 bottom-0 z-10',
+        'bg-popover flex cursor-default items-center justify-center py-1',
         "[&_svg:not([class*='size-'])]:size-4",
         className,
       )}
@@ -194,7 +195,8 @@ function SelectScrollUpButton({
   return (
     <SelectPrimitive.ScrollUpArrow
       className={cn(
-        'bg-popover inset-x-0 top-0 z-10 flex cursor-default items-center justify-center py-1',
+        'inset-x-0 top-0 z-10',
+        'bg-popover flex cursor-default items-center justify-center py-1',
         "[&_svg:not([class*='size-'])]:size-4",
         className,
       )}
