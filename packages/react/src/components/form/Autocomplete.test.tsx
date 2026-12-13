@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Autocomplete } from './Autocomplete';
@@ -167,5 +168,43 @@ describe('Autocomplete', () => {
     expect(screen.getByRole('group', { name: 'Vegetables' })).toBeInTheDocument();
     expect(screen.queryByText('Fruits')).not.toBeInTheDocument();
     expect(options()).toEqual(['Carrot']);
+  });
+
+  it('offers the typed text when the app adds it to the items', () => {
+    const handlePick = vi.fn();
+
+    function CreatableFruit() {
+      const [text, setText] = React.useState('');
+
+      return (
+        <Autocomplete
+          items={text ? [...FRUITS, text] : FRUITS}
+          onValueChange={(nextText, { reason }) => {
+            setText(nextText);
+
+            if (reason === 'item-press') {
+              handlePick(nextText);
+            }
+          }}
+        >
+          <Autocomplete.Input aria-label="Fruit" />
+          <Autocomplete.Content>
+            <Autocomplete.List>{renderItem}</Autocomplete.List>
+          </Autocomplete.Content>
+        </Autocomplete>
+      );
+    }
+
+    render(<CreatableFruit />);
+
+    type('an');
+    expect(options()).toEqual(['Banana', 'an']);
+
+    type('Papaya');
+    expect(handlePick).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(getInput(), { key: 'Enter' });
+    expect(handlePick).toHaveBeenCalledExactlyOnceWith('Papaya');
+    expect(getInput()).toHaveValue('Papaya');
   });
 });

@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { IconPlus, IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
+import { badgeVariants } from '../Badge';
 import {
   type ComponentMatrixCellProps,
   type ComponentMatrixColumn,
@@ -92,6 +94,8 @@ const FEATURE_COLUMNS: ComponentMatrixColumn[] = [
   { description: 'mode="both"', key: 'inline', label: 'Inline completion' },
   { description: 'Autocomplete.Empty', key: 'empty', label: 'Empty message' },
   { description: 'Autocomplete.Status', key: 'status', label: 'Status' },
+  { description: 'The typed text as a last item', key: 'creatable', label: 'Creatable' },
+  { description: 'Several values, kept by the app', key: 'tags', label: 'Creatable tags' },
 ];
 
 function CountedFruit() {
@@ -108,6 +112,92 @@ function CountedFruit() {
         <FruitList />
       </Autocomplete.Content>
     </Autocomplete>
+  );
+}
+
+function CreatableFruit() {
+  const [fruits, setFruits] = React.useState(FRUITS);
+  const [text, setText] = React.useState('');
+
+  return (
+    <Autocomplete
+      items={isMissing(fruits, text) ? [...fruits, text.trim()] : fruits}
+      onValueChange={(nextText, { reason }) => {
+        setText(nextText);
+
+        if (reason === 'item-press') {
+          setFruits([...new Set([...fruits, nextText])]);
+        }
+      }}
+      value={text}
+    >
+      <Autocomplete.Input aria-label="Fruit (creatable)" placeholder="Type a new fruit…" />
+      <CreatableList known={fruits} />
+    </Autocomplete>
+  );
+}
+
+function CreatableList({ known }: { known: string[] }) {
+  return (
+    <Autocomplete.Content>
+      <Autocomplete.List>
+        {(item: string) => (
+          <Autocomplete.Item key={item} value={item}>
+            {known.includes(item) ? (
+              item
+            ) : (
+              <>
+                <IconPlus className="text-muted-foreground" />
+                Create "{item}"
+              </>
+            )}
+          </Autocomplete.Item>
+        )}
+      </Autocomplete.List>
+    </Autocomplete.Content>
+  );
+}
+
+function CreatableTags() {
+  const [known, setKnown] = React.useState(['Design', 'Engineering', 'Marketing']);
+  const [tags, setTags] = React.useState(['Design']);
+  const [text, setText] = React.useState('');
+  const suggestions = known.filter((tag) => !tags.includes(tag));
+
+  return (
+    <div className="flex flex-col gap-2">
+      <Autocomplete
+        items={isMissing(known, text) ? [...suggestions, text.trim()] : suggestions}
+        onValueChange={(nextText, { reason }) => {
+          if (reason !== 'item-press') {
+            setText(nextText);
+            return;
+          }
+
+          setKnown([...new Set([...known, nextText])]);
+          setTags([...tags, nextText]);
+          setText('');
+        }}
+        value={text}
+      >
+        <Autocomplete.Input aria-label="Tags" placeholder="Add tags…" />
+        <CreatableList known={known} />
+      </Autocomplete>
+      <div className="flex flex-wrap gap-1">
+        {tags.map((tag) => (
+          <button
+            aria-label={`Remove ${tag}`}
+            className={badgeVariants({ variant: 'secondary' })}
+            key={tag}
+            onClick={() => setTags(tags.filter((item) => item !== tag))}
+            type="button"
+          >
+            {tag}
+            <IconX />
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -204,6 +294,12 @@ function InlineFruit() {
   );
 }
 
+function isMissing(items: string[], text: string) {
+  const name = text.trim().toLowerCase();
+
+  return name !== '' && !items.some((item) => item.toLowerCase() === name);
+}
+
 function LabelledFruit() {
   return (
     <Autocomplete defaultValue="Mango" items={FRUITS}>
@@ -251,12 +347,14 @@ function StateCell({ column, row }: ComponentMatrixCellProps) {
 }
 
 const FEATURES: Record<string, () => React.ReactNode> = {
+  creatable: CreatableFruit,
   empty: EmptyMessage,
   filter: StartsWithFruit,
   groups: GroupedProduce,
   inline: InlineFruit,
   label: LabelledFruit,
   status: CountedFruit,
+  tags: CreatableTags,
 };
 
 export const All: StoryDefinition = {
