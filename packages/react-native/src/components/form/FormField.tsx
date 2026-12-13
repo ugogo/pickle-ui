@@ -49,6 +49,12 @@ export function FormField({
   });
   const errorMessage = error ?? getErrorMessage(name && get(errors, name));
   const labelId = useId();
+  const labelProps = label
+    ? {
+        accessibilityLabel: typeof label === 'string' ? label : undefined,
+        'aria-labelledby': labelId,
+      }
+    : undefined;
   const [inputs] = useState<FormFieldContextValue['inputs']>(() => new Map());
 
   return (
@@ -58,9 +64,7 @@ export function FormField({
           {label}
         </FormLabel>
       ) : null}
-      <FormFieldContext value={{ inputs, label, labelId: label ? labelId : undefined, name }}>
-        {children}
-      </FormFieldContext>
+      <FormFieldContext value={{ inputs, labelProps, name }}>{children}</FormFieldContext>
       {errorMessage ? (
         <FormError>{errorMessage}</FormError>
       ) : description ? (
