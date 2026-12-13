@@ -121,7 +121,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
     - **500** (`font-medium`): text you act on or that names something: buttons, tabs, items, chips, badges, labels, group labels, table headers, a compact part's title (`Alert.Title`, `Toast.Title`).
     - **600** (`font-semibold`): headings, through `Text`'s `h1`–`h4` or a title that is one (`Card.Title`, `Dialog.Title`).
     - Never set 500 on running text: a font without that weight falls back to 400 or 700 on Android.
-  - `classNames` (`SlotClassNames`) is only for a facade that renders several parts from one set of props.
+  - `classNames` is only for a facade that renders several nested parts from one set of props (`Slider`). Elsewhere consumers reach a part from `className`, through its `data-slot` (`*:data-[slot=switch-thumb]:bg-info`). React Native has no such selector, so its components keep `classNames`.
 - **Overlays** (Popover, Dialog, Menu, Tooltip…): `Content` owns the portal, the positioner or backdrop, and the popup, so consumers write `<X.Content>` and nothing else. It accepts the positioner's `side`, `align`, `sideOffset` and `alignOffset` with the library's defaults.
 - **`'use client'`**: add it only to modules that call hooks, create context, or attach event handlers themselves. Base UI parts carry their own directive, so thin wrappers stay server-safe and their compound parts work from React Server Components.
 - **Accessibility**: icon-only controls require an accessible name (`aria-label`); text visible only to screen readers is part of the component, not left to the consumer. Built-in strings are English defaults that a prop can replace (a `closeLabel` prop, the `aria-label` of a status), so apps in other languages never fork a component.

@@ -2,7 +2,7 @@ import type { CSSProperties, Ref } from 'react';
 
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 
-import { cn, type SlotClassNames } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 
 type SliderLabelProps = SliderPrimitive.Label.Props & {
   ref?: Ref<HTMLDivElement>;
@@ -17,7 +17,8 @@ type SliderMarksProps = {
 };
 
 type SliderProps = SliderPrimitive.Root.Props & {
-  classNames?: SlotClassNames<'control' | 'indicator' | 'thumb' | 'track'>;
+  /** Class overrides per part, keyed by the suffix of its `data-slot`. */
+  classNames?: Partial<Record<'control' | 'indicator' | 'thumb' | 'track', string>>;
   getAriaLabel?: SliderPrimitive.Thumb.Props['getAriaLabel'];
   getAriaValueText?: SliderPrimitive.Thumb.Props['getAriaValueText'];
   /** Draws the filled track. `false` for a custom track, as in the color picker. Defaults to `true`. */

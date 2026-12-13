@@ -33,13 +33,12 @@ describe('Switch', () => {
     expect(screen.getByText('On').closest('label:has(> input:disabled)')).toBeNull();
   });
 
-  it('applies classNames to the thumb and label slots', () => {
-    const { container } = render(
-      <Switch classNames={{ label: 'label-x', thumb: 'thumb-x' }} label="Notifications" />,
-    );
-    expect(container.querySelector('[data-slot="switch-thumb"]')).toHaveClass('thumb-x');
-    expect(screen.getByText('Notifications').closest('[data-slot="switch-label"]')).toHaveClass(
-      'label-x',
-    );
+  it('renders the parts its styles can reach', () => {
+    const { container } = render(<Switch label="Notifications" />);
+    expect(
+      container.querySelector(
+        '[data-slot=switch-label] > [data-slot=switch] > [data-slot=switch-thumb]',
+      ),
+    ).not.toBeNull();
   });
 });

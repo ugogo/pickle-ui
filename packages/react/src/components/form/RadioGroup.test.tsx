@@ -122,19 +122,16 @@ describe('RadioGroup', () => {
     expect(radio).toHaveAttribute('aria-checked', 'false');
   });
 
-  it('applies classNames to the indicator and label slots', () => {
+  it('renders the parts its styles can reach', () => {
     const { container } = render(
       <RadioGroup defaultValue="a">
-        <RadioGroup.Item
-          classNames={{ indicator: 'indicator-x', label: 'label-x' }}
-          label="Option A"
-          value="a"
-        />
+        <RadioGroup.Item label="Option A" value="a" />
       </RadioGroup>,
     );
-    expect(container.querySelector('[data-slot="radio-indicator"]')).toHaveClass('indicator-x');
-    expect(screen.getByText('Option A').closest('[data-slot="radio-label"]')).toHaveClass(
-      'label-x',
-    );
+    expect(
+      container.querySelector(
+        '[data-slot=radio-label] > [data-slot=radio] > [data-slot=radio-indicator]',
+      ),
+    ).not.toBeNull();
   });
 });

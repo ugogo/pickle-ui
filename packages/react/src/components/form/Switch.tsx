@@ -1,18 +1,17 @@
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 import * as React from 'react';
 
-import { cn, type SlotClassNames } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 type SwitchLabelContent = Exclude<React.ReactNode, boolean | null | undefined>;
 type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
-  classNames?: SlotClassNames<'label' | 'thumb'>;
   label: SwitchLabelContent;
 };
 
-function Switch({ className, classNames, label, ...props }: SwitchProps) {
+function Switch({ className, label, ...props }: SwitchProps) {
   return (
-    <label className={cn(field.toggleLabel, classNames?.label)} data-slot="switch-label">
+    <label className={field.toggleLabel} data-slot="switch-label">
       <SwitchPrimitive.Root
         className={cn(
           field.control,
@@ -35,7 +34,6 @@ function Switch({ className, classNames, label, ...props }: SwitchProps) {
             'in-[label:active]:not-data-disabled:scale-x-110',
             'data-checked:origin-[var(--thumb-size)_50%]',
             'data-checked:translate-x-[calc(var(--thumb-size)-4px)]',
-            classNames?.thumb,
           )}
           data-slot="switch-thumb"
         />

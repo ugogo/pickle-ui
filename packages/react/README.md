@@ -125,7 +125,7 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | `@pickle-ui/react/textarea`                            | `Textarea`, growing with its content                                                                                         |
 | `@pickle-ui/react/toast`                               | `Toast` with `Provider`, `useToast` and the `manager` for toasts outside React                                               |
 | `@pickle-ui/react/tooltip`                             | `Tooltip` with `Trigger`, `Content`, `Provider`                                                                              |
-| `@pickle-ui/react/cn`                                  | `cn` class helper, `SlotClassNames` type                                                                                     |
+| `@pickle-ui/react/cn`                                  | `cn` class helper                                                                                                            |
 | `@pickle-ui/react/theme`                               | `createTheme`, `themeToCss`                                                                                                  |
 
 Interactive components and their parts take Base UI's `render` prop to swap
@@ -360,31 +360,38 @@ import { cn } from '@pickle-ui/react/cn';
 <Badge className={cn('uppercase', isNew && 'animate-pulse')}>New</Badge>;
 ```
 
-Components that render several parts from one props object also take a
-`classNames` object keyed by slot, so you can reach an inner part without
-global CSS. Keys match the suffix of the part's `data-slot` attribute:
+To style a part a component renders itself, target its `data-slot` from
+`className`:
 
 ```tsx
-<Checkbox
-  classNames={{ indicator: 'bg-success', label: 'text-muted-foreground' }}
-  label="Remember me"
-/>
-
-<Slider classNames={{ thumb: 'size-6', track: 'h-2' }} defaultValue={40} />
+<Checkbox className="*:data-[slot=checkbox-indicator]:bg-success" label="Remember me" />
 ```
 
-| Component         | Slots                                    |
-| ----------------- | ---------------------------------------- |
-| `Button`          | `loadingIndicator`                       |
-| `Checkbox`        | `indicator`, `label`                     |
-| `RadioGroup.Item` | `indicator`, `label`                     |
-| `Select.Item`     | `indicator`                              |
-| `Select.Trigger`  | `icon`                                   |
-| `Slider`          | `control`, `indicator`, `thumb`, `track` |
-| `Switch`          | `label`, `thumb`                         |
+| `className` on    | Slots                      |
+| ----------------- | -------------------------- |
+| `Button`          | `button-loading-indicator` |
+| `Checkbox`        | `checkbox-indicator`       |
+| `RadioGroup.Item` | `radio-indicator`          |
+| `Select.Item`     | `select-item-indicator`    |
+| `Select.Trigger`  | `select-trigger-icon`      |
+| `Switch`          | `switch-thumb`             |
 
-The `SlotClassNames<'a' | 'b'>` type is exported for wrappers that forward
-these props.
+The label of a `Checkbox`, `RadioGroup.Item` or `Switch` wraps the control, so
+target `checkbox-label`, `radio-label` or `switch-label` from an element around
+it:
+
+```tsx
+<div className="**:data-[slot=checkbox-label]:gap-4">
+  <Checkbox label="Remember me" />
+</div>
+```
+
+`Slider` renders four nested parts, so it takes a `classNames` object with
+`control`, `indicator`, `thumb` and `track`:
+
+```tsx
+<Slider classNames={{ thumb: 'size-6', track: 'h-2' }} defaultValue={40} />
+```
 
 ### 3. Reuse the variant functions
 
@@ -493,9 +500,10 @@ them:
 - **Chart palette.** The light `--chart-1` … `--chart-5` values changed to
   match the dark hues (blue, emerald, amber, purple, rose). Override them if
   your charts relied on the previous colors.
-- **Slot class props.** `labelClassName` on `Checkbox`, `Switch` and
-  `RadioGroup.Item` becomes `classNames={{ label }}`; `thumbClassName` and
-  `trackClassName` on `Slider` become `classNames={{ thumb, track }}`.
+- **Slot class props.** `thumbClassName` and `trackClassName` on `Slider`
+  become `classNames={{ thumb, track }}`. `labelClassName` on `Checkbox`,
+  `Switch` and `RadioGroup.Item`, and `classNames` everywhere but on `Slider`,
+  become [`data-slot` classes](#2-pass-classname).
 - **Input and Textarea.** Each renders one element, without a wrapper.
   `className` and `data-size` sit on the `input` or the `textarea`.
   `[data-slot='input-control']` becomes `[data-slot='input']`, and
@@ -503,8 +511,7 @@ them:
   `classNames.input` and `classNames.textarea` become `className`.
 - **Checkbox, Switch and RadioGroup.** The label wraps the control.
   `Checkbox.Label`, `Switch.Label` and `RadioGroup.Item.Label` become the
-  `label` prop. `classNames.field` becomes
-  `classNames.label`, and `[data-slot='checkbox-field']` and
+  `label` prop. `[data-slot='checkbox-field']` and
   `[data-slot='switch-field']` become `[data-slot='checkbox-label']` and
   `[data-slot='switch-label']`.
 - **Stylesheet.** `@pickle-ui/react/styles.css` is unchanged as the entry point. It is

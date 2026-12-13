@@ -7,5 +7,5 @@
 **Breaking:**
 
 - `Checkbox.Label`, `Switch.Label`, `RadioGroup.Item.Label` and their `Form` versions are gone, with the `CheckboxLabelProps` and `SwitchLabelProps` types. Use the `label` prop, which takes any content.
-- `classNames.field` and the `checkbox-field` and `switch-field` slots are gone. `classNames.label` and the `checkbox-label` and `switch-label` slots now style the whole row.
+- `classNames.field` and the `checkbox-field` and `switch-field` slots are gone. The `checkbox-label` and `switch-label` slots now style the whole row.
 - `Checkbox` renders a `span` with `role="checkbox"` instead of a `<button>`, like `Switch` and `RadioGroup.Item`. Target `data-disabled` or `aria-disabled` instead of `:disabled`.
