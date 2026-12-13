@@ -5,6 +5,7 @@ import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { toggle } from '../_internal/toggle-styles';
 
 type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
   classNames?: SlotClassNames<'indicator' | 'label'>;
@@ -39,7 +40,7 @@ function RadioGroupItem({
   }
 
   return (
-    <RadioGroupItemLabel className={classNames?.label} disabled={disabled} id={generatedLabelId}>
+    <RadioGroupItemLabel className={classNames?.label} id={generatedLabelId}>
       <RadioGroupItemControl
         aria-labelledby={generatedLabelId}
         className={className}
@@ -72,7 +73,7 @@ function RadioGroupItemControl({
         'data-checked:border-primary',
         'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
         'focus-visible:ring-offset-background',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-64',
+        toggle.control,
         'data-[size=md]:size-4',
         'data-[size=sm]:size-3.5',
         className,
@@ -97,21 +98,10 @@ function RadioGroupItemControl({
   );
 }
 
-function RadioGroupItemLabel({
-  className,
-  disabled,
-  ...props
-}: React.ComponentProps<'label'> & { disabled?: boolean }) {
+function RadioGroupItemLabel({ className, ...props }: React.ComponentProps<'label'>) {
   return (
     <label
-      className={cn(
-        'flex cursor-pointer items-center gap-2 text-sm leading-none font-medium',
-        // Fades the text, not the label: the radio inside already fades itself.
-        disabled && 'text-foreground/64 cursor-not-allowed',
-        'has-[>[data-slot=radio][data-disabled]]:text-foreground/64',
-        'has-[>[data-slot=radio][data-disabled]]:cursor-not-allowed',
-        className,
-      )}
+      className={cn(toggle.label, 'flex cursor-pointer items-center gap-2', className)}
       data-slot="radio-label"
       {...props}
     />

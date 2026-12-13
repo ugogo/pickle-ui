@@ -4,6 +4,7 @@ import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { toggle } from '../_internal/toggle-styles';
 
 type SwitchControlProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
   classNames?: SlotClassNames<'thumb'>;
@@ -29,7 +30,7 @@ function SwitchControl({ className, classNames, ...props }: SwitchControlProps) 
         'focus-visible:ring-2 focus-visible:ring-offset-1',
         'data-checked:bg-primary',
         'data-unchecked:bg-input',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-64',
+        toggle.control,
         className,
       )}
       data-slot="switch"
@@ -55,12 +56,7 @@ function SwitchControl({ className, classNames, ...props }: SwitchControlProps) 
 function SwitchLabel({ className, htmlFor, ...props }: SwitchLabelProps) {
   return (
     <label
-      className={cn(
-        'flex items-center gap-2 text-sm leading-none font-medium',
-        // Base UI renders a hidden input between the control and its label.
-        '[input:disabled+&]:opacity-64 [input:disabled+&]:cursor-not-allowed',
-        className,
-      )}
+      className={cn(toggle.label, 'flex items-center gap-2', className)}
       data-slot="switch-label"
       htmlFor={htmlFor}
       {...props}

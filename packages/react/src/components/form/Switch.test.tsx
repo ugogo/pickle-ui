@@ -16,10 +16,8 @@ describe('Switch', () => {
         <Switch label="On" />
       </>,
     );
-    // jsdom loads no stylesheet, so check that the class's selector matches.
-    const label = screen.getByText('Off');
-    expect(label).toHaveClass('[input:disabled+&]:opacity-64');
-    expect(label.matches('input:disabled + label')).toBe(true);
+    // jsdom loads no stylesheet, so check that the selector in `toggle.label` matches.
+    expect(screen.getByText('Off').matches('input:disabled + label')).toBe(true);
     expect(screen.getByText('On').matches('input:disabled + label')).toBe(false);
   });
 

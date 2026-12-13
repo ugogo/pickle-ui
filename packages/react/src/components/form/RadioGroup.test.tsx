@@ -87,12 +87,9 @@ describe('RadioGroup', () => {
         <RadioGroup.Item label="Enabled" value="e" />
       </RadioGroup>,
     );
-    expect(screen.getByText('Disabled').closest('[data-slot="radio-label"]')).toHaveClass(
-      'text-foreground/64',
-    );
-    expect(screen.getByText('Enabled').closest('[data-slot="radio-label"]')).not.toHaveClass(
-      'text-foreground/64',
-    );
+    // jsdom loads no stylesheet, so check that the selector in `toggle.label` matches.
+    expect(screen.getByText('Disabled').matches('label:has(> input:disabled)')).toBe(true);
+    expect(screen.getByText('Enabled').matches('label:has(> input:disabled)')).toBe(false);
   });
 
   it('supports arrow-key roving focus between items', () => {

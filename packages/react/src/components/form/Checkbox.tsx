@@ -5,6 +5,7 @@ import { IconCheck, IconMinus } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
+import { toggle } from '../_internal/toggle-styles';
 
 type CheckboxLabelProps = Omit<React.ComponentProps<'label'>, 'htmlFor'> & {
   htmlFor: string;
@@ -41,7 +42,7 @@ function CheckboxControl({
         'not-dark:bg-clip-padding',
         'before:pointer-events-none before:absolute before:inset-0 before:rounded-[3px]',
         'not-data-disabled:not-data-checked:not-aria-invalid:before:shadow-[0_1px_--theme(--color-black/4%)]',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-64',
+        toggle.control,
         'data-[size=md]:size-4.5',
         'data-[size=sm]:size-3.5',
         '[[data-disabled],[data-checked],[aria-invalid]]:shadow-none',
@@ -96,12 +97,7 @@ function CheckboxControl({
 function CheckboxLabel({ className, htmlFor, ...props }: CheckboxLabelProps) {
   return (
     <label
-      className={cn(
-        'text-sm leading-none font-medium',
-        // Base UI renders a hidden input between the control and its label.
-        '[input:disabled+&]:opacity-64 [input:disabled+&]:cursor-not-allowed',
-        className,
-      )}
+      className={cn(toggle.label, className)}
       data-slot="checkbox-label"
       htmlFor={htmlFor}
       {...props}
