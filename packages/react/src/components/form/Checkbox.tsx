@@ -98,7 +98,8 @@ function CheckboxLabel({ className, htmlFor, ...props }: CheckboxLabelProps) {
     <label
       className={cn(
         'text-sm leading-none font-medium',
-        'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
+        // Base UI renders a hidden input between the control and its label.
+        '[input:disabled+&]:text-muted-foreground [input:disabled+&]:cursor-not-allowed',
         className,
       )}
       data-slot="checkbox-label"

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { type ComponentMatrixCellProps, Story } from '../_internal/Story';
+import { YStack } from '../YStack';
 import { Checkbox, type CheckboxProps } from './Checkbox';
 
 const meta = {
@@ -56,7 +57,10 @@ export const All: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Label">
-        <Checkbox label="Accept terms" />
+        <YStack gap={3}>
+          <Checkbox label="Accept terms" />
+          <Checkbox disabled label="Disabled" />
+        </YStack>
       </Story.Section>
     </Story.Layout>
   ),

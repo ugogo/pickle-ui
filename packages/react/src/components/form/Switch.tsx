@@ -57,9 +57,8 @@ function SwitchLabel({ className, htmlFor, ...props }: SwitchLabelProps) {
     <label
       className={cn(
         'flex items-center gap-2 text-sm leading-none font-medium',
-        'group-data-[disabled=true]:pointer-events-none',
-        'group-data-[disabled=true]:opacity-50',
-        'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
+        // Base UI renders a hidden input between the control and its label.
+        '[input:disabled+&]:text-muted-foreground [input:disabled+&]:cursor-not-allowed',
         className,
       )}
       data-slot="switch-label"
