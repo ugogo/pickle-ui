@@ -1,4 +1,4 @@
-import { isValidElement, type ReactNode, useId, useMemo, useState } from 'react';
+import { isValidElement, type ReactNode, useId, useState } from 'react';
 import { get, useFormState } from 'react-hook-form';
 import { View } from 'react-native';
 
@@ -50,15 +50,6 @@ export function FormField({
   const errorMessage = error ?? getErrorMessage(name && get(errors, name));
   const labelId = useId();
   const [inputs] = useState<FormFieldContextValue['inputs']>(() => new Map());
-  const context = useMemo(
-    () => ({
-      inputs,
-      label,
-      labelId: label ? labelId : undefined,
-      name,
-    }),
-    [inputs, label, labelId, name],
-  );
 
   return (
     <View className={styles.base({ className })} {...props}>
@@ -67,7 +58,9 @@ export function FormField({
           {label}
         </FormLabel>
       ) : null}
-      <FormFieldContext value={context}>{children}</FormFieldContext>
+      <FormFieldContext value={{ inputs, label, labelId: label ? labelId : undefined, name }}>
+        {children}
+      </FormFieldContext>
       {errorMessage ? (
         <FormError>{errorMessage}</FormError>
       ) : description ? (

@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { Animated } from 'react-native';
 
 import { useAnimatedTo } from './motion';
@@ -10,10 +9,7 @@ import { useAnimatedTo } from './motion';
  */
 export function Pop({ children, visible }: { children: React.ReactNode; visible: boolean }) {
   const progress = useAnimatedTo({ duration: 100, toValue: visible ? 1 : 0 });
-  const scale = useMemo(
-    () => progress.interpolate({ inputRange: [0, 1], outputRange: [0.5, 1] }),
-    [progress],
-  );
+  const scale = progress.interpolate({ inputRange: [0, 1], outputRange: [0.5, 1] });
 
   return (
     <Animated.View style={{ opacity: progress, transform: [{ scale }] }}>{children}</Animated.View>

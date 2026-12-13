@@ -43,9 +43,4 @@ function setRef<T>(ref: PossibleRef<T>, value: T) {
   }
 }
 
-function useComposedRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
-  // eslint-disable-next-line react/exhaustive-deps, react/use-memo -- memoized by every ref: the spread `refs` is the dependency list
-  return React.useCallback(composeRefs(...refs), refs);
-}
-
-export { composeRefs, useComposedRefs };
+export { composeRefs };
