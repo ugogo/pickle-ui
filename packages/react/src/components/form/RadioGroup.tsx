@@ -5,7 +5,7 @@ import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { fieldLabel, fieldToggle } from '../_internal/field-styles';
+import { field } from '../_internal/field-styles';
 
 type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
   classNames?: SlotClassNames<'indicator' | 'label'>;
@@ -73,7 +73,7 @@ function RadioGroupItemControl({
         'data-checked:border-primary',
         'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
         'focus-visible:ring-offset-background',
-        fieldToggle,
+        field.controlDisabled,
         'data-[size=md]:size-4',
         'data-[size=sm]:size-3.5',
         className,
@@ -101,7 +101,7 @@ function RadioGroupItemControl({
 function RadioGroupItemLabel({ className, ...props }: React.ComponentProps<'label'>) {
   return (
     <label
-      className={cn(fieldLabel, 'flex cursor-pointer items-center gap-2', className)}
+      className={cn(field.label, 'flex cursor-pointer items-center gap-2', className)}
       data-slot="radio-label"
       {...props}
     />

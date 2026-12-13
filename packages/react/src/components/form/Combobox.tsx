@@ -5,7 +5,7 @@ import { IconCheck, IconPlus, IconSelector, IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { fieldFrame } from '../_internal/field-styles';
+import { field } from '../_internal/field-styles';
 import { popup } from '../_internal/popup-styles';
 import { Input } from './Input';
 
@@ -121,7 +121,7 @@ function ComboboxChip({
 function ComboboxChips({ className, ...props }: ComboboxChipsProps) {
   return (
     <ComboboxPrimitive.Chips
-      className={cn(fieldFrame, 'flex min-h-8 w-full flex-wrap items-center gap-1 p-1', className)}
+      className={cn(field.frame, 'flex min-h-8 w-full flex-wrap items-center gap-1 p-1', className)}
       data-slot="combobox-chips"
       // Anchor the popup to the whole chips box rather than the inner input.
       render={<ComboboxPrimitive.InputGroup />}

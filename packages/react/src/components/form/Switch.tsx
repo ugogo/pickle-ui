@@ -4,7 +4,7 @@ import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { fieldLabel, fieldToggle } from '../_internal/field-styles';
+import { field } from '../_internal/field-styles';
 
 type SwitchControlProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
   classNames?: SlotClassNames<'thumb'>;
@@ -30,7 +30,7 @@ function SwitchControl({ className, classNames, ...props }: SwitchControlProps) 
         'focus-visible:ring-2 focus-visible:ring-offset-1',
         'data-checked:bg-primary',
         'data-unchecked:bg-input',
-        fieldToggle,
+        field.controlDisabled,
         className,
       )}
       data-slot="switch"
@@ -56,7 +56,7 @@ function SwitchControl({ className, classNames, ...props }: SwitchControlProps) 
 function SwitchLabel({ className, htmlFor, ...props }: SwitchLabelProps) {
   return (
     <label
-      className={cn(fieldLabel, 'flex items-center gap-2', className)}
+      className={cn(field.label, 'flex items-center gap-2', className)}
       data-slot="switch-label"
       htmlFor={htmlFor}
       {...props}

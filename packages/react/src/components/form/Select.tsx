@@ -5,7 +5,7 @@ import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler
 import * as React from 'react';
 
 import { cn, type SlotClassNames } from '../../lib/utils';
-import { fieldFrame, fieldLabel } from '../_internal/field-styles';
+import { field } from '../_internal/field-styles';
 import { popup } from '../_internal/popup-styles';
 
 type SelectContentProps = Pick<
@@ -148,7 +148,7 @@ function SelectItem({ children, className, classNames, ...props }: SelectItemPro
 function SelectLabel({ className, ...props }: SelectLabelProps) {
   return (
     <SelectPrimitive.Label
-      className={cn(fieldLabel, className)}
+      className={cn(field.label, className)}
       data-slot="select-label"
       {...props}
     />
@@ -219,7 +219,7 @@ function SelectTrigger({ children, className, classNames, ...props }: SelectTrig
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        fieldFrame,
+        field.frame,
         'flex h-8 w-fit items-center justify-between gap-1.5 px-2.5 whitespace-nowrap',
         'data-placeholder:text-muted-foreground',
         'data-popup-open:border-ring/50',
