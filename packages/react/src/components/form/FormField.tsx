@@ -35,7 +35,7 @@ function FormField({
   label,
   ...props
 }: FormFieldProps) {
-  const state = useFieldState({ disabled, error, name: props.name });
+  const fieldState = useFieldState({ disabled, error, name: props.name });
 
   return (
     <Field.Root
@@ -46,7 +46,7 @@ function FormField({
       {...props}
     >
       {label ? <FormLabel>{label}</FormLabel> : null}
-      <FormFieldContext.Provider value={state}>{children}</FormFieldContext.Provider>
+      <FormFieldContext.Provider value={fieldState}>{children}</FormFieldContext.Provider>
       {description ? <FormDescription>{description}</FormDescription> : null}
       {state.errorMessage ? <FormError match>{state.errorMessage}</FormError> : null}
     </Field.Root>

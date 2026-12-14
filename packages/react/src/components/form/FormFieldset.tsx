@@ -45,7 +45,7 @@ function FormFieldset({
   name,
   ...props
 }: FormFieldsetProps) {
-  const state = useFieldState({ disabled, error, name });
+  const fieldState = useFieldState({ disabled, error, name });
   const descriptionId = React.useId();
   const errorId = React.useId();
 
@@ -68,7 +68,7 @@ function FormFieldset({
           {legend}
         </Fieldset.Legend>
       ) : null}
-      <FormFieldsetContext.Provider value={state}>{children}</FormFieldsetContext.Provider>
+      <FormFieldsetContext.Provider value={fieldState}>{children}</FormFieldsetContext.Provider>
       {description ? (
         <Text className={styles.description()} data-slot="fieldset-description" id={descriptionId}>
           {description}
