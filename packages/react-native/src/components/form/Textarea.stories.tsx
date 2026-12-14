@@ -1,11 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
+
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { Text } from '../Text';
+import { YStack } from '../YStack';
+import { Form } from './Form';
 import { Textarea, type TextareaProps } from './Textarea';
 
 const meta = {
   component: Textarea,
-  parameters: { layout: 'fullscreen' },
   title: 'components/Form/Textarea',
 } satisfies Meta<typeof Textarea>;
 
@@ -45,7 +52,62 @@ function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+/** Outside a `Form.Field`, an `accessibilityLabel` names the field. */
+export const Default: StoryDefinition = {
+  args: {
+    accessibilityLabel: 'Message',
+    placeholder: 'Write a message',
+  },
+};
+
+export const Controlled: StoryDefinition = {
+  render: () => {
+    const [bio, setBio] = React.useState('');
+
+    return (
+      <YStack className="max-w-sm" gap={2}>
+        <Textarea
+          accessibilityLabel="Bio"
+          onChangeText={setBio}
+          placeholder="Tell us about yourself"
+          value={bio}
+        />
+        <Text tone="muted">{bio.length} of 160 characters</Text>
+      </YStack>
+    );
+  },
+};
+
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({
+      defaultValues: { bio: '' },
+      resolver: zodResolver(
+        z.object({
+          bio: z
+            .string()
+            .trim()
+            .min(1, 'Write a short bio.')
+            .max(160, 'Keep it under 160 characters.'),
+        }),
+      ),
+    });
+    const [saved, setSaved] = React.useState(false);
+
+    return (
+      <Form className="max-w-md" form={form} onSubmit={() => setSaved(true)}>
+        <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
+          <Form.Textarea placeholder="Tell us about yourself" />
+        </Form.Field>
+        <Form.Button>Save bio</Form.Button>
+        {saved ? <Text tone="muted">Bio saved.</Text> : null}
+      </Form>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Textarea">
       <Story.Section title="Sizes and states">

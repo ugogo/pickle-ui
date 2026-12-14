@@ -1,39 +1,88 @@
 ---
 name: pickle-ui-react
-description: Builds web interfaces with @pickle-ui/react, Pickle UI's React components on Base UI and Tailwind CSS v4. Covers setup, choosing and composing components, forms with React Hook Form, theming with tokens and createTheme, and styling through className, data-slot and variant attributes. Use whenever a project has @pickle-ui/react installed or the user mentions Pickle UI on the web.
+description: Builds web interfaces with @pickle-ui/react, Pickle UI's React components on Base UI and Tailwind CSS v4. Covers setup, choosing and composing components, forms with React Hook Form, toasts, theming with tokens and createTheme, and styling through className, data-slot and variant attributes. Use whenever a project has @pickle-ui/react installed or the user mentions Pickle UI on the web.
 ---
 
 # Build with @pickle-ui/react
 
-## Read first
+The package documents its installed version. Paths below start at `node_modules/@pickle-ui/react`.
 
-The docs for the installed version ship in the package:
+## Steps
 
-- `node_modules/@pickle-ui/react/README.md` is the index: setup, every subpath with its parts, theming, and the `data-slot` and variant attributes. Read it first.
-- `node_modules/@pickle-ui/react/src/components/<Name>.tsx` (`src/components/form/<Name>.tsx` for form controls) holds a component's parts, props and variant values.
-- `<Name>.stories.tsx` next to it shows the component composed as intended. Copy its shape.
-- Don't read the compiled JavaScript in `dist/*.js`. The sources above and the `.d.ts` types are the API.
+1. **Check the setup.** The app's stylesheet imports `@pickle-ui/react/styles.css` after `tailwindcss`, and one `Toast.Provider` wraps the app if it shows toasts. If either is missing, apply all of `README.md` § Install.
+2. **Pick the components** with [Choose a component](#choose-a-component).
+3. **Look each one up** in the table of `README.md` § Components: its subpath, parts, variants and sizes. Then read the section your task needs:
+   - § Forms for any form.
+   - § Recipes for a toast, a form in a dialog, a confirmation that waits for a request, an overlay opened from a menu item, a labelled field, a tooltip on a disabled button.
+   - § Theming for tokens, brand colors, `data-slot` and the variant attributes.
+4. **Read each component's usage stories**: `src/components/<Name>.stories.tsx`, or `src/components/form/<Name>.stories.tsx` for a form control. Start at `export const Default`: every story from there to `All` is a composition to copy, and the code above it serves `All`. Stories import from `./<Name>`: in an app, import from the subpath.
+5. **Read the source for a prop the stories don't show**: `<Name>.tsx` beside the stories. The `tv` block at the top holds the variant values (`helpers/layout.ts` for `Flex`, `Grid` and the stacks), each `<Name><Part>Props` type holds a part's own props, and the comments above the parts hold their constraints. A part typed `React.ComponentProps<typeof …Primitive.X>` takes the props of that Base UI part, documented at `https://base-ui.com/react/components/<name>`.
+6. **Write the UI** by the [rules](#rules).
+7. **Typecheck and run the project's tests.** You are done when both pass and every rule holds for the code you wrote.
 
-If the package isn't installed yet, follow the README's "Use Pickle UI" section.
+`All`, the last story of a file, is the library's review page. It draws with `helpers/Story`, which the package doesn't export: leave it.
+
+## Choose a component
+
+| Need                                                | Use                                                  |
+| --------------------------------------------------- | ---------------------------------------------------- |
+| A confirmation the user must answer                 | `AlertDialog`                                        |
+| A modal with content or a form                      | `Dialog`, or `BottomSheet` on a phone-sized layout   |
+| A panel from the side of the screen                 | `Drawer`                                             |
+| Content anchored to a button                        | `Popover`                                            |
+| A list of actions                                   | `Menu`                                               |
+| A hint on hover or focus                            | `Tooltip`                                            |
+| Feedback after an action                            | `Toast`                                              |
+| A notice inside the page                            | `Alert`                                              |
+| One value from a fixed list                         | `Select`, or `RadioGroup` to show every option       |
+| Free text with suggestions                          | `Autocomplete`                                       |
+| Several values from a list                          | `CheckboxGroup`                                      |
+| A boolean                                           | `Switch` or `Checkbox`, each with its `label` prop   |
+| An input with a prefix, a suffix or a button inside | `InputGroup`                                         |
+| Buttons or inputs attached side by side             | `Group`                                              |
+| A row or a column                                   | `XStack` or `YStack`; `Flex` and `Grid` for the rest |
+| A status or a count                                 | `Badge`                                              |
+| Waiting                                             | `Button` with `loading`, `Spinner`, or `Progress`    |
+| Any text                                            | `Text` with a `variant`                              |
+
+The table covers the choices that are easy to get wrong. `README.md` § Components lists every component; a need none of them covers is built from `Text`, the layout components and token classes.
 
 ## Rules
 
-- **Import from the subpath**: `import { Dialog } from '@pickle-ui/react/dialog'`. Exports are named, never default.
-- **Reach parts through the component**: `<Dialog.Title>`, never `DialogTitle`. The root is `<Dialog>` itself; only `ScrollArea` has a `.Root`.
-- **Swap the element with `render`**: `<Button render={<a href="/docs" />}>Docs</Button>`. There is no `asChild`. `Text`, `Flex`, `Grid`, `XStack` and `YStack` take `as` instead.
-- **Overlays are one part**: each overlay's `Content` (`Dialog.Content`, `Popover.Content`, …) already renders the portal and the backdrop or positioner. Position `Popover`, `Menu`, `Tooltip`, `Select` and `Autocomplete` popups with `side`, `align`, `sideOffset` or `alignOffset` on `Content`, and render any overlay into your own container with `portalProps={{ container }}`. Put a long `Dialog` body in `Dialog.Panel`, which scrolls between header and footer.
-- **Bottom sheets**: `BottomSheet` rises from the bottom edge and closes on a swipe down; `Drawer` slides in from the right, or from the left with `side="left"`. Swipes in `BottomSheet.Footer` never close it, nor do swipes in `BottomSheet.Panel` but with `snapPoints`, where a swipe the Panel can't scroll moves the sheet: put `data-base-ui-swipe-ignore` on other content of the sheet that holds a field. List `snapPoints` from the lowest to the highest; the Panel scrolls at the last one, and the Footer stays at the bottom of the screen at each.
-- **State props follow Base UI**: `open` / `defaultOpen` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `disabled`.
-- **Text goes in `Text`** with a `variant` (`h1` … `h4`, `lead`, `body`, `small`, `code`), not raw `h1`–`h6`, `p` or `span`.
-- **Forms**: pass `useForm()`'s return to `<Form form={form}>`, wrap each control in its own `Form.Field` with a `label` and `name`, and use the bound controls (`Form.Input`, `Form.Select`, …). Pass `items` to `Select` when its items sit in a component of your own. Checkboxes that share an array value go in `Form.CheckboxGroup`; an input with an addon is a `Form.InputGroup` with a `Form.InputGroup.Input`; several fields or rows of controls go in `Form.Fieldset` with a `legend`. Validate in the schema, without `required`, `type="email"` or other browser constraints: they turn the control red with no message.
-- **Name every control**: an icon-only button needs an `aria-label`.
-- **Style with tokens**: `bg-primary`, `text-muted-foreground`, `border-input`, never raw palette colors such as `bg-blue-500` on themed surfaces. `className` merges last and wins. Components listed in the README take `classNames` for inner slots. Global rules target `data-slot` and `data-variant` / `data-size` inside `@layer utilities`.
+### Composition
+
+- **Import from the subpath**: `import { Dialog } from '@pickle-ui/react/dialog'`. Exports are named.
+- **Reach parts through the component**: `<Dialog.Title>`. The root is `<Dialog>` itself; only `ScrollArea` has a `.Root`.
+- **Swap the element with `render`**: `<Button render={<a href="/docs" />}>Docs</Button>`, and `<Dialog.Trigger render={<Button />}>` for a trigger that is a button. `Text`, `Flex`, `Grid`, `XStack` and `YStack` take `as` instead.
+- **State props follow Base UI**: `open` / `defaultOpen` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `checked` / `defaultChecked` / `onCheckedChange`, `disabled`.
+- **Text goes in `Text`** with a `variant` (`h1` … `h4`, `lead`, `body`, `small`, `code`), in place of raw `h1`–`h6`, `p` or `span`.
+- **Name every control**: a button holding only an icon takes an `icon` size and an `aria-label`.
+
+### Overlays
+
+- **`Content` is the whole overlay**: it renders the portal, the backdrop or positioner, and the popup. Write `<Dialog.Content>` and nothing around it.
+- **Position a popup on `Content`** with `side`, `align`, `sideOffset` or `alignOffset` (`Popover`, `Menu`, `Tooltip`, `Select`, `Autocomplete`). `Drawer` takes `side` on the root. Render any overlay into your own container with `portalProps={{ container }}`.
+- **A long body goes in `Panel`** (`Dialog`, `Drawer`, `BottomSheet`), which scrolls between the header and the footer.
+- **`Toast` renders nothing in place**: mount one `Toast.Provider` near the root, then call `Toast.useToast().add({ title, description, type })`.
+- **`BottomSheet` closes on a swipe down.** A swipe in its `Footer` never closes it. Before you set `snapPoints`, read the comments in `src/components/BottomSheet.tsx`: list them from the lowest to the highest, and put `data-base-ui-swipe-ignore` on content outside the `Panel` that holds a field.
+
+### Forms
+
+- **Bind with `Form`**: pass `useForm()`'s return to `<Form form={form} onSubmit={…}>`, wrap each control in its own `Form.Field` with a `label` and a `name`, and use the bound controls (`Form.Input`, `Form.Select`, …).
+- **Validate in the schema.** Use `inputMode="email"` for the email keyboard: `required`, `type="email"` and the other browser constraints turn the control red with no message.
+- **Group with `Form.Fieldset`** and a `legend`: several fields, a row of checkboxes, or a `Form.InputGroup` with several inputs.
+- **Pass `items` to `Select`** when its items sit in a component of your own.
+
+### Styling
+
+- **Style with tokens**: `bg-primary`, `text-muted-foreground`, `border-input`. A raw palette color such as `bg-blue-500` ignores the theme and dark mode.
+- **`className` merges last and wins.** Reach an inner part through its `data-slot`: `className="*:data-[slot=switch-thumb]:bg-info"`. Only `Slider` takes `classNames`.
+- **Global rules** target `data-slot`, `data-variant` and `data-size` inside `@layer utilities`.
 - **Dark mode** is the `dark` class on an ancestor. Pickle never reads `prefers-color-scheme` on its own.
-- **Brand colors** come from `createTheme` in `@pickle-ui/react/theme`, not hand-written `--primary` values for both schemes.
+- **Brand colors** come from `createTheme` in `@pickle-ui/react/theme`, which derives both schemes from one color.
 
-## When you're done
+## Report
 
-1. Typecheck and run the project's tests.
-2. Report each command you ran with its result, and anything the README or types got wrong or left out.
+Report each command you ran with its result, and anything the README or the types got wrong or left out.
 
 When a component does something its README entry or types say it won't, work around it, then offer once to report it on https://github.com/ugogo/pickle-ui/issues. Show the issue to the user and file it only after a yes.

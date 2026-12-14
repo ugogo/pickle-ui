@@ -30,7 +30,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
   - List its props that take names in `test/web-parity.ts`, in `packages/react-native`: the typecheck then fails when a name exists on one platform only.
 - **Touch targets:** a control smaller than 44pt reaches 44pt with `hitSlop`, as the web does with its `pointer-coarse` hit area.
 - **Tests:** Jest with `jest-expo` and React Native Testing Library.
-- **Stories:** each component ships a `*.stories.tsx` built with its own `src/components/helpers/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives), titled `components/<Name>` like the web story. Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
+- **Stories:** each component ships a `*.stories.tsx` following [Stories](#stories), titled `components/<Name>` like the web story. Its `All` draws with the package's own `src/components/helpers/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives). Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
 - **Styles:** apps import only `src/styles.css`. It imports `tailwindcss`, `uniwind`, `@pickle-ui/tokens/native.css` and `./base.css` (the components' `@source`, the type scale and the native font defaults), in that order, then replaces the tokens' `--font-*` variables: they refer to themselves, which the web resolves but Uniwind can't.
 - **Import order:** keep Tailwind and Uniwind in that file. Uniwind compiles each imported stylesheet on its own to find themes, so a stylesheet that imports the tokens must import both before them, or the `@variant light` / `@variant dark` blocks and Uniwind's `--spacing` utilities fail to compile.
 - **`base.css`:** only imports `@pickle-ui/tokens/typography.css` and declares the font defaults in `@theme default` (theme variables, no themes), so it also works after an app's own token set.
@@ -137,15 +137,32 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **`'use client'`**: add it only to modules that call hooks, create context, or attach event handlers themselves. Base UI parts carry their own directive, so thin wrappers stay server-safe and their compound parts work from React Server Components.
 - **Accessibility**: icon-only controls require an accessible name (`aria-label`); text visible only to screen readers is part of the component, not left to the consumer. Built-in strings are English defaults that a prop can replace (a `closeLabel` prop, the `aria-label` of a status), so apps in other languages never fork a component.
 - Use the shared `Text` component for headings and text content in exported components and Storybook stories instead of raw typography elements such as `h1`–`h6`, `p`, and `span`.
-- Storybook stories should demonstrate the compound API consumers are expected to use.
+
+## Stories
+
+A story file has two kinds of story, for two readers. `src/stories.test.ts` checks their order and that only `All` draws with `Story.*`.
+
+- **Usage stories** come first, `Default` before the others. Each is one composition a consumer would copy.
+  - They are the examples of record: `src` ships, and the agent skills send consumers to them. Cross-component recipes go in the README.
+  - Write the JSX out in `render`, with the public API only and realistic content. No `Story.*`, no helper component, no module-level data: the story reads on its own.
+  - The exception is a story about a component of the consumer's own (`Select`'s `CustomItems`): that component sits right above the story.
+  - State lives in the render function: `render: () => { const [open, setOpen] = React.useState(false); … }`.
+  - A component without parts writes `Default` with `args`, so Controls drive it.
+  - Name a story after what it shows (`WithIcon`, `Controlled`, `Vertical`). One per composition, never one per variant value: the matrix shows those.
+- **`All`** comes last and is optional. It is the page for visual review.
+  - It holds what nobody copies: the variants and states side by side, the anatomy, and the stress cases (overflow, very long content, nesting).
+  - It is a `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width. Variants go in a `Story.Matrix` of `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, drawn by a `…Cell` component.
+  - It sets `parameters: { layout: 'fullscreen' }`. The meta sets no layout.
+- A section is a usage story when a consumer would build a feature from it, and belongs in `All` when it only checks rendering.
+- Stories have no `play` function: behavior is tested in `<Name>.test.tsx`.
 
 ## Adding a component
 
 1. `src/components/<Name>.tsx` (or `src/components/form/<Name>.tsx` for a form control) following the Component API above.
-2. `<Name>.stories.tsx` copied from its closest sibling's story (`Drawer` for a sheet, `Popover` for a popup): one `All` story in `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width, its variants in a `Story.Matrix` of `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, drawn by a `…Cell` component; and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
+2. `<Name>.stories.tsx` following [Stories](#stories), copied from its closest sibling's story (`Drawer` for a sheet, `Popover` for a popup); and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
 3. Export the compound and its prop types from `src/entries/<kebab-name>.ts`, and add `export * from './entries/<kebab-name>'` to `src/index.ts`.
 4. A form control that React Hook Form should drive also gets a `Form<Name>.tsx` binding attached to `Form`.
-5. Add the subpath to the README table.
+5. Add its row to the README table: subpath, parts, variants and sizes. `src/agent-skill.test.ts` checks the parts.
 6. `pnpm run typecheck`, `pnpm run lint`, `pnpm run test` and `pnpm run build` pass.
 
 ## Stability

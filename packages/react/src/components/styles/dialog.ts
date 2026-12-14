@@ -42,7 +42,8 @@ const dialog = tv({
   variants: {
     // Keeps the title clear of the close button.
     showCloseButton: {
-      true: { popup: '*:data-[slot=dialog-header]:pe-6' },
+      // Any depth: a `Form` may wrap the header, as in `Drawer` and `BottomSheet`.
+      true: { popup: '**:data-[slot=dialog-header]:pe-6' },
     },
     size: {
       lg: { popup: 'max-w-2xl' },

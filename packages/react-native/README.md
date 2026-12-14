@@ -8,7 +8,7 @@ the same dimensions, on React Native primitives.
 Browse them in the [Storybook](https://ugogo.github.io/pickle-ui/react-native/),
 rendered in the browser through react-native-web.
 
-## Use Pickle UI
+## Install
 
 In an Expo app, install the package with Uniwind and Tailwind CSS v4.2 or
 later:
@@ -145,10 +145,10 @@ from the web:
 
 ## Use with AI agents
 
-The package ships an agent skill matching the installed version, at
-`node_modules/@pickle-ui/react-native/skills/pickle-ui-react-native/SKILL.md`. It points the agent
-at this README and the component sources, and lists the API rules to
-follow.
+The package ships an agent skill for the installed version, at
+`node_modules/@pickle-ui/react-native/skills/pickle-ui-react-native/SKILL.md`.
+It tells the agent the rules to follow, and where the package documents the
+rest.
 
 Point your agent at it from your project's `AGENTS.md` or `CLAUDE.md`:
 
@@ -157,8 +157,9 @@ Before building UI with @pickle-ui/react-native, read
 node_modules/@pickle-ui/react-native/skills/pickle-ui-react-native/SKILL.md.
 ```
 
-Or copy the `pickle-ui-react-native` folder into your agent's skills directory, such as
-`.claude/skills` or `.agents/skills`.
+Or copy the `pickle-ui-react-native` folder into your agent's skills directory,
+such as `.claude/skills` or `.agents/skills`, and copy it again after each
+upgrade.
 
 ## Theming
 

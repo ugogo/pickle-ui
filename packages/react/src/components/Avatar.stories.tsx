@@ -5,7 +5,6 @@ import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
   component: Avatar,
-  parameters: { layout: 'fullscreen' },
   title: 'components/Avatar',
 } satisfies Meta<typeof Avatar>;
 
@@ -60,7 +59,36 @@ function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+/** The fallback shows while the image loads, and stays when there is none. */
+export const Default: StoryDefinition = {
+  render: () => (
+    <Avatar>
+      <Avatar.Image alt="Maya Chen" src="https://i.pravatar.cc/128?u=maya-chen" />
+      <Avatar.Fallback>MC</Avatar.Fallback>
+    </Avatar>
+  ),
+};
+
+export const Group: StoryDefinition = {
+  render: () => (
+    <Avatar.Group>
+      <Avatar>
+        <Avatar.Image alt="Maya Chen" src="https://i.pravatar.cc/128?u=maya-chen" />
+        <Avatar.Fallback>MC</Avatar.Fallback>
+      </Avatar>
+      <Avatar>
+        <Avatar.Image alt="Alex Rivera" src="https://i.pravatar.cc/128?u=alex-rivera" />
+        <Avatar.Fallback>AR</Avatar.Fallback>
+      </Avatar>
+      <Avatar>
+        <Avatar.Fallback>JL</Avatar.Fallback>
+      </Avatar>
+    </Avatar.Group>
+  ),
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Avatar">
       <Story.Section title="States">
@@ -86,17 +114,6 @@ export const All: StoryDefinition = {
             <Avatar.Fallback>AR</Avatar.Fallback>
           </Avatar>
         </div>
-      </Story.Section>
-
-      <Story.Section title="Grouped">
-        <Avatar.Group>
-          {people.map((person) => (
-            <Avatar key={person.name}>
-              {person.src ? <Avatar.Image alt={person.name} src={person.src} /> : null}
-              <Avatar.Fallback>{person.fallback}</Avatar.Fallback>
-            </Avatar>
-          ))}
-        </Avatar.Group>
       </Story.Section>
     </Story.Layout>
   ),

@@ -12,9 +12,6 @@ import { Popover } from './Popover';
 
 const meta = {
   component: Group,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Group',
 } satisfies Meta<typeof Group>;
 
@@ -117,7 +114,72 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+export const Default: StoryDefinition = {
+  render: () => (
+    <Group aria-label="Pagination">
+      <Button variant="outline">Previous</Button>
+      <Group.Separator />
+      <Button variant="outline">Next</Button>
+    </Group>
+  ),
+};
+
+/** A vertical group takes horizontal separators. */
+export const Vertical: StoryDefinition = {
+  render: () => (
+    <Group aria-label="Zoom controls" orientation="vertical">
+      <Button aria-label="Zoom in" size="icon" variant="outline">
+        <IconZoomIn aria-hidden="true" stroke={2} />
+      </Button>
+      <Group.Separator orientation="horizontal" />
+      <Button aria-label="Zoom out" size="icon" variant="outline">
+        <IconZoomOut aria-hidden="true" stroke={2} />
+      </Button>
+    </Group>
+  ),
+};
+
+export const WithPopup: StoryDefinition = {
+  render: () => (
+    <Group aria-label="Repository actions">
+      <Button variant="outline">
+        <IconGitFork aria-hidden="true" stroke={2} />
+        Fork
+        <Badge variant="secondary">48</Badge>
+      </Button>
+      <Group.Separator />
+      <Popover>
+        <Popover.Trigger
+          render={<Button aria-label="Fork options" size="icon" variant="outline" />}
+        >
+          <IconChevronDown aria-hidden="true" stroke={2} />
+        </Popover.Trigger>
+        <Popover.Content align="end" className="w-64">
+          <Popover.Header>
+            <Popover.Title>Existing forks</Popover.Title>
+            <Popover.Description>You do not have any forks of this repository.</Popover.Description>
+          </Popover.Header>
+        </Popover.Content>
+      </Popover>
+    </Group>
+  ),
+};
+
+/** `Group.Text` is a label that takes the look of a control. */
+export const WithInput: StoryDefinition = {
+  render: () => (
+    <Group aria-label="Website" className="w-full max-w-xs">
+      <Group.Text>https://</Group.Text>
+      <Group.Separator />
+      <Input aria-label="Domain" placeholder="example.com" />
+      <Group.Separator />
+      <Button variant="outline">Visit</Button>
+    </Group>
+  ),
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Group">
       <Story.Section title="Patterns and states">

@@ -1,1 +1,8 @@
 @import '../src/styles.css';
+
+/* Usage stories have no `Story.Layout` to paint the theme's background. */
+@layer base {
+  body {
+    @apply bg-background;
+  }
+}

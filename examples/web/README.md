@@ -53,7 +53,7 @@ pnpm example:web   # from the repository root, then open http://localhost:5173
      `tsconfig.json`: they only make this monorepo read Pickle's sources.
    - The `<script>` in `index.html`, if you offer dark mode. It sets the
      `dark` class before the first paint. Pickle only reacts to that class;
-     see [dark mode](../../packages/react/README.md#use-pickle-ui) for the
+     see [dark mode](../../packages/react/README.md#dark-mode) for the
      rules.
    - `src/App.tsx`, `src/projects.ts` and `src/components` for the full
      screen.

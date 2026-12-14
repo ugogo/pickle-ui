@@ -1,18 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { zodResolver } from '@hookform/resolvers/zod';
 import { IconEye, IconEyeOff, IconSearch } from '@tabler/icons-react';
 import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
 
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Checkbox } from './Checkbox';
+import { Form } from './Form';
 import { InputGroup, type InputGroupInputProps } from './InputGroup';
 
 const meta = {
   component: InputGroup,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Form/InputGroup',
 } satisfies Meta<typeof InputGroup>;
 
@@ -193,7 +194,96 @@ function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
   );
 }
 
+export const Default: StoryDefinition = {
+  render: () => (
+    <InputGroup className="max-w-sm">
+      <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" />
+      <InputGroup.Addon>
+        <IconSearch aria-hidden size={16} />
+      </InputGroup.Addon>
+    </InputGroup>
+  ),
+};
+
+/** An addon goes before the input, or after it with `align="inline-end"`. */
+export const WithText: StoryDefinition = {
+  render: () => (
+    <div className="grid max-w-sm gap-3">
+      <InputGroup>
+        <InputGroup.Input aria-label="Amount in USD" defaultValue="1200" inputMode="decimal" />
+        <InputGroup.Addon>$</InputGroup.Addon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroup.Input aria-label="Pickle subdomain ending in .dev" defaultValue="pickle" />
+        <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
+      </InputGroup>
+    </div>
+  ),
+};
+
+/** `InputGroup.Button` is a ghost icon button in a trailing addon. */
+export const WithButton: StoryDefinition = {
+  render: () => {
+    const [visible, setVisible] = React.useState(false);
+
+    return (
+      <InputGroup className="max-w-sm">
+        <InputGroup.Input
+          aria-label="Password"
+          autoComplete="current-password"
+          placeholder="Enter your password"
+          type={visible ? 'text' : 'password'}
+        />
+        <InputGroup.Button
+          aria-label={visible ? 'Hide password' : 'Show password'}
+          onClick={() => setVisible(!visible)}
+        >
+          {visible ? <IconEyeOff aria-hidden size={16} /> : <IconEye aria-hidden size={16} />}
+        </InputGroup.Button>
+      </InputGroup>
+    );
+  },
+};
+
+/** `align="block-end"` puts the addon under the control, as a toolbar. */
+export const WithTextarea: StoryDefinition = {
+  render: () => (
+    <InputGroup className="max-w-sm">
+      <InputGroup.Textarea aria-label="Message" placeholder="Write a message…" />
+      <InputGroup.Addon align="block-end">
+        <InputGroup.Text>Markdown</InputGroup.Text>
+        <Button className="ms-auto" size="sm">
+          Send
+        </Button>
+      </InputGroup.Addon>
+    </InputGroup>
+  ),
+};
+
+/** `Form.InputGroup.Input` is the bound part: the field names it and shows its error. */
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({
+      defaultValues: { website: '' },
+      resolver: zodResolver(z.object({ website: z.string().trim().min(1, 'Enter a domain.') })),
+    });
+
+    return (
+      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+        <Form.Field label="Website" name="website">
+          <Form.InputGroup>
+            <Form.InputGroup.Addon>https://</Form.InputGroup.Addon>
+            <Form.InputGroup.Input inputMode="url" placeholder="pickle.dev" />
+          </Form.InputGroup>
+        </Form.Field>
+        <Form.Button type="submit">Save website</Form.Button>
+      </Form>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="InputGroup">
       <Story.Section title="Patterns and states">

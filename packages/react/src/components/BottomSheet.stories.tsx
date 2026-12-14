@@ -14,9 +14,6 @@ import { Text } from './Text';
 
 const meta = {
   component: BottomSheet,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/BottomSheet',
 } satisfies Meta<typeof BottomSheet>;
 
@@ -170,7 +167,104 @@ function ProfileForm({ onSaved }: { onSaved: () => void }) {
   );
 }
 
+export const Default: StoryDefinition = {
+  render: () => (
+    <BottomSheet>
+      <BottomSheet.Trigger render={<Button variant="outline" />}>Share</BottomSheet.Trigger>
+      <BottomSheet.Content>
+        <BottomSheet.Header>
+          <BottomSheet.Title>Share link</BottomSheet.Title>
+          <BottomSheet.Description>
+            Anyone with the link can view this project.
+          </BottomSheet.Description>
+        </BottomSheet.Header>
+        <BottomSheet.Panel>
+          <Input aria-label="Link" readOnly value="https://pickle-ui.dev/p/8f2a" />
+        </BottomSheet.Panel>
+        <BottomSheet.Footer>
+          <BottomSheet.Close render={<Button />}>Done</BottomSheet.Close>
+        </BottomSheet.Footer>
+      </BottomSheet.Content>
+    </BottomSheet>
+  ),
+};
+
+/**
+ * Opens at half height and drags up to full height. List `snapPoints` from
+ * the lowest to the highest: the panel scrolls at the last one.
+ */
+export const SnapPoints: StoryDefinition = {
+  render: () => (
+    <BottomSheet snapPoints={[0.5, 1]}>
+      <BottomSheet.Trigger render={<Button variant="outline" />}>Activity</BottomSheet.Trigger>
+      <BottomSheet.Content>
+        <BottomSheet.Header>
+          <BottomSheet.Title>Activity</BottomSheet.Title>
+          <BottomSheet.Description>Drag up to see all 24 deployments.</BottomSheet.Description>
+        </BottomSheet.Header>
+        <BottomSheet.Panel className="grid content-start gap-2">
+          {Array.from({ length: 24 }, (_, index) => (
+            <div className="rounded-lg border px-3 py-2" key={index}>
+              <Text>Deployment #{240 - index}</Text>
+            </div>
+          ))}
+        </BottomSheet.Panel>
+      </BottomSheet.Content>
+    </BottomSheet>
+  ),
+};
+
+/**
+ * A `Form` around the header, panel and footer, so `Form.Button` in the footer
+ * submits it. `contents` and `space-y-0` leave their layout to the sheet.
+ */
+export const WithForm: StoryDefinition = {
+  render: () => {
+    const [open, setOpen] = React.useState(false);
+    const form = useForm({
+      defaultValues: { name: 'Ada Lovelace', username: 'ada' },
+      resolver: zodResolver(
+        z.object({
+          name: z.string().trim().min(1, 'Enter your name.'),
+          username: z.string().trim().min(2, 'Use at least 2 characters.'),
+        }),
+      ),
+    });
+
+    return (
+      <BottomSheet onOpenChange={setOpen} open={open}>
+        <BottomSheet.Trigger render={<Button variant="outline" />}>
+          Edit profile
+        </BottomSheet.Trigger>
+        <BottomSheet.Content>
+          <Form className="contents space-y-0" form={form} onSubmit={() => setOpen(false)}>
+            <BottomSheet.Header>
+              <BottomSheet.Title>Edit profile</BottomSheet.Title>
+              <BottomSheet.Description>
+                Make changes, then save when you are done.
+              </BottomSheet.Description>
+            </BottomSheet.Header>
+            <BottomSheet.Panel className="space-y-6">
+              <Form.Field label="Name" name="name">
+                <Form.Input autoComplete="name" />
+              </Form.Field>
+              <Form.Field label="Username" name="username">
+                <Form.Input autoComplete="username" />
+              </Form.Field>
+            </BottomSheet.Panel>
+            <BottomSheet.Footer>
+              <BottomSheet.Close render={<Button variant="outline" />}>Cancel</BottomSheet.Close>
+              <Form.Button type="submit">Save changes</Form.Button>
+            </BottomSheet.Footer>
+          </Form>
+        </BottomSheet.Content>
+      </BottomSheet>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="BottomSheet">
       <Story.Section title="Content">

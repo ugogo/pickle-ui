@@ -12,9 +12,6 @@ import { Text, type TextProps } from './Text';
 
 const meta = {
   component: Text,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Text',
 } satisfies Meta<typeof Text>;
 
@@ -99,7 +96,47 @@ function WeightCell({ row }: ComponentMatrixCellProps) {
   );
 }
 
+export const Default: StoryDefinition = {
+  args: { children: 'Deploys run every Monday from main.' },
+};
+
+export const HeadingAndBody: StoryDefinition = {
+  render: () => (
+    <View className="gap-2">
+      <Text variant="h2">Weekly report</Text>
+      <Text tone="muted" variant="lead">
+        Every project, every Monday.
+      </Text>
+      <Text>A summary of deploys, incidents and open reviews, sent to your inbox.</Text>
+    </View>
+  ),
+};
+
+/** A nested `Text` inherits its parent's size, color and font, and sets only its own props. */
+export const Nested: StoryDefinition = {
+  render: () => (
+    <View className="gap-3">
+      <Text>
+        Deploys run <Text weight="bold">every Monday</Text> from <Text variant="code">main</Text>.
+      </Text>
+      <Text tone="muted" variant="lead">
+        The <Text tone="primary">beta</Text> keeps its parent&apos;s size.
+      </Text>
+    </View>
+  ),
+};
+
+/** `truncate` cuts the text to one line, at the width its container gives it. */
+export const Truncated: StoryDefinition = {
+  render: () => (
+    <View className="border-border w-64 rounded-md border p-3">
+      <Text truncate>A project name long enough to run past the edge of its container</Text>
+    </View>
+  ),
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Text">
       <Story.Section title="Variant scale">
@@ -131,30 +168,12 @@ export const All: StoryDefinition = {
         />
       </Story.Section>
 
-      <Story.Section title="Nested">
-        <View className="gap-3">
-          <Text>
-            Deploys run <Text weight="bold">every Monday</Text> from{' '}
-            <Text variant="code">main</Text>.
-          </Text>
-          <Text tone="muted" variant="lead">
-            The <Text tone="primary">beta</Text> keeps its parent&apos;s size.
-          </Text>
-        </View>
-      </Story.Section>
-
       <Story.Section title="App font">
         <Story.Matrix
           Cell={FontCell}
           columns={FONT_COLUMNS}
           rows={[{ key: 'card', label: 'Components' }]}
         />
-      </Story.Section>
-
-      <Story.Section title="Truncate">
-        <View className="border-border w-64 rounded-md border p-3">
-          <Text truncate>A project name long enough to run past the edge of its container</Text>
-        </View>
       </Story.Section>
     </Story.Layout>
   ),

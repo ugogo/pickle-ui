@@ -1,13 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
+
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { Text } from '../Text';
+import { Form } from './Form';
 import { Switch, type SwitchProps } from './Switch';
 
 const meta = {
   component: Switch,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Form/Switch',
 } satisfies Meta<typeof Switch>;
 
@@ -42,7 +46,49 @@ function SwitchStateCell({ column }: ComponentMatrixCellProps) {
   return <Switch label={column.label} {...STATE_PROPS[column.key]} />;
 }
 
+export const Default: StoryDefinition = {
+  args: { defaultChecked: true, label: 'Notifications' },
+};
+
+/** Without a `label`, name the switch with `aria-label`, as in a table row. */
+export const WithoutLabel: StoryDefinition = {
+  render: () => <Switch aria-label="Enable Ada Lovelace" defaultChecked />,
+};
+
+export const Controlled: StoryDefinition = {
+  render: () => {
+    const [checked, setChecked] = React.useState(false);
+
+    return (
+      <div className="grid gap-3">
+        <Switch checked={checked} label="Dark mode" onCheckedChange={setChecked} />
+        <Text variant="small">Dark mode: {checked ? 'on' : 'off'}</Text>
+      </div>
+    );
+  },
+};
+
+/** The field takes the `name`. The switch keeps its own label, so the field has none. */
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({
+      defaultValues: { productUpdates: true },
+      resolver: zodResolver(z.object({ productUpdates: z.boolean() })),
+    });
+
+    return (
+      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+        <Form.Field description="About one email a month." name="productUpdates">
+          <Form.Switch label="Email me about new features" />
+        </Form.Field>
+        <Form.Button type="submit">Save preferences</Form.Button>
+      </Form>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Switch">
       <Story.Section title="States">
@@ -52,15 +98,6 @@ export const All: StoryDefinition = {
           columns={STATE_COLUMNS}
           rows={[{ key: 'switch', label: 'Switch' }]}
         />
-      </Story.Section>
-
-      <Story.Section title="Label">
-        <Switch defaultChecked label="Notifications" />
-      </Story.Section>
-
-      <Story.Section title="Without a label">
-        {/* A table row names its switch with aria-label. */}
-        <Switch aria-label="Enable Ada Lovelace" defaultChecked />
       </Story.Section>
 
       <Story.Section title="Right to left">

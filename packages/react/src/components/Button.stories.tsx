@@ -1,15 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { IconArrowRight, IconPlus } from '@tabler/icons-react';
+import * as React from 'react';
 
 import { Button, type ButtonProps } from './Button';
 import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helpers/Story';
 
 const meta = {
   component: Button,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Button',
 } satisfies Meta<typeof Button>;
 
@@ -138,7 +136,70 @@ function ButtonStateCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+export const Default: StoryDefinition = {
+  args: { children: 'Save changes' },
+};
+
+export const WithIcon: StoryDefinition = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button>
+        <IconPlus aria-hidden="true" stroke={2} />
+        Add member
+      </Button>
+      <Button variant="outline">
+        Next
+        <IconArrowRight aria-hidden="true" stroke={2} />
+      </Button>
+    </div>
+  ),
+};
+
+/** An icon alone takes an `icon` size and an `aria-label`. */
+export const IconOnly: StoryDefinition = {
+  render: () => (
+    <Button aria-label="Add member" size="icon" variant="outline">
+      <IconPlus aria-hidden="true" stroke={2} />
+    </Button>
+  ),
+};
+
+/** `loading` shows a spinner over the label and blocks clicks. */
+export const Loading: StoryDefinition = {
+  render: () => {
+    const [saving, setSaving] = React.useState(false);
+
+    return (
+      <Button
+        loading={saving}
+        onClick={() => {
+          setSaving(true);
+          setTimeout(() => setSaving(false), 1500);
+        }}
+      >
+        Save changes
+      </Button>
+    );
+  },
+};
+
+/** `render` swaps the element and keeps the button's look. */
+export const AsLink: StoryDefinition = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button render={<a href="#docs" />} variant="outline">
+        Documentation
+      </Button>
+      <Button render={<a href="#signup" />}>Create account</Button>
+      <Button disabled render={<a href="#billing" />} variant="outline">
+        Billing (disabled)
+      </Button>
+    </div>
+  ),
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Button">
       <Story.Section title="Variants and states">
@@ -185,21 +246,6 @@ export const All: StoryDefinition = {
             <IconPlus aria-hidden="true" stroke={2} />
           </Button>
         </Story.Anatomy>
-      </Story.Section>
-
-      <Story.Section title="Render as a link">
-        <div className="flex flex-wrap items-center gap-3">
-          <Button render={<a href="#docs" />} variant="outline">
-            Documentation
-          </Button>
-          <Button render={<a href="#signup" />}>Create account</Button>
-          <Button render={<a href="#settings" />} size="sm" variant="ghost">
-            Settings
-          </Button>
-          <Button disabled render={<a href="#billing" />} variant="outline">
-            Billing (disabled)
-          </Button>
-        </div>
       </Story.Section>
     </Story.Layout>
   ),

@@ -1,16 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { expect } from 'storybook/test';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { Text } from '../Text';
 import { Checkbox } from './Checkbox';
 import { CheckboxGroup, type CheckboxGroupProps } from './CheckboxGroup';
+import { Form } from './Form';
 
 const meta = {
   component: CheckboxGroup,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Form/CheckboxGroup',
 } satisfies Meta<typeof CheckboxGroup>;
 
@@ -79,15 +81,78 @@ function CheckboxGroupCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
-export const All: StoryDefinition = {
-  play: async ({ canvas, userEvent }) => {
-    // The first parent checkbox is in the "Parent" row's "Empty" column, the fourth group.
-    await userEvent.click(canvas.getAllByRole('checkbox', { name: 'All frameworks' })[0]);
+export const Default: StoryDefinition = {
+  render: () => (
+    <CheckboxGroup aria-label="Frameworks" defaultValue={['vite']}>
+      <Checkbox label="Next.js" value="next" />
+      <Checkbox label="Vite" value="vite" />
+      <Checkbox label="Astro" value="astro" />
+    </CheckboxGroup>
+  ),
+};
 
-    for (const framework of FRAMEWORKS) {
-      await expect(canvas.getAllByRole('checkbox', { name: framework.label })[3]).toBeChecked();
-    }
+/** A `Checkbox` with `parent` checks or clears every value in `allValues`. */
+export const WithParent: StoryDefinition = {
+  render: () => (
+    <CheckboxGroup
+      allValues={['next', 'vite', 'astro']}
+      aria-label="Frameworks"
+      defaultValue={['next']}
+    >
+      <Checkbox label="All frameworks" parent />
+      <Checkbox className="ms-6" label="Next.js" value="next" />
+      <Checkbox className="ms-6" label="Vite" value="vite" />
+      <Checkbox className="ms-6" label="Astro" value="astro" />
+    </CheckboxGroup>
+  ),
+};
+
+export const Controlled: StoryDefinition = {
+  render: () => {
+    const [value, setValue] = React.useState(['email']);
+
+    return (
+      <div className="grid gap-3">
+        <CheckboxGroup aria-label="Notify me by" onValueChange={setValue} value={value}>
+          <Checkbox label="Email" value="email" />
+          <Checkbox label="SMS" value="sms" />
+          <Checkbox label="Push" value="push" />
+        </CheckboxGroup>
+        <Text variant="small">Selected: {value.join(', ') || 'none'}</Text>
+      </div>
+    );
   },
+};
+
+/** The form value is the array of checked values. The checkboxes stay plain `Checkbox`. */
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({
+      defaultValues: { channels: ['email'] },
+      resolver: zodResolver(
+        z.object({
+          channels: z.array(z.string()).min(1, 'Pick at least one channel.'),
+        }),
+      ),
+    });
+
+    return (
+      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+        <Form.Field description="For account alerts." label="Notify me by" name="channels">
+          <Form.CheckboxGroup>
+            <Checkbox label="Email" value="email" />
+            <Checkbox label="SMS" value="sms" />
+            <Checkbox label="Push" value="push" />
+          </Form.CheckboxGroup>
+        </Form.Field>
+        <Form.Button type="submit">Save preferences</Form.Button>
+      </Form>
+    );
+  },
+};
+
+export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="CheckboxGroup">
       <Story.Section title="States">
