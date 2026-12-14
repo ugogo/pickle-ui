@@ -6,6 +6,8 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 
 import './storybook.css';
 
+const STORY_MAX_WIDTH = 672;
+
 function ThemeSync({ theme }: { theme: string }) {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -22,8 +24,14 @@ const withTheme: Decorator = (Story, context) =>
     createElement(Story),
   );
 
+// Usage stories stay at a reading width. `All` is fullscreen and sets its own.
+const withMaxWidth: Decorator = (Story, context) =>
+  context.parameters.layout === 'fullscreen'
+    ? createElement(Story)
+    : createElement('div', { style: { maxWidth: STORY_MAX_WIDTH } }, createElement(Story));
+
 const preview: Preview = {
-  decorators: [withTheme],
+  decorators: [withMaxWidth, withTheme],
   globalTypes: {
     theme: {
       description: 'Color scheme',

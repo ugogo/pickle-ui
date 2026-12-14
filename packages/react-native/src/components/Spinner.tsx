@@ -43,7 +43,8 @@ export function Spinner({
   useEffect(() => {
     const loop = Animated.loop(
       Animated.timing(turn, {
-        duration: 1000,
+        // A turn in 0.6s, as on the web.
+        duration: 600,
         easing: Easing.linear,
         toValue: 1,
         // react-native-web has no native driver and warns when asked for it.

@@ -469,7 +469,7 @@ export function InviteDialog() {
             <Dialog.Title>Invite a member</Dialog.Title>
             <Dialog.Description>They get an email with a link.</Dialog.Description>
           </Dialog.Header>
-          <Dialog.Panel className="space-y-6">
+          <Dialog.Panel className="space-y-4">
             <Form.Field label="Email" name="email">
               <Form.Input autoComplete="email" inputMode="email" />
             </Form.Field>
@@ -583,7 +583,7 @@ function MemberActions({
             <Drawer.Header>
               <Drawer.Title>Edit member</Drawer.Title>
             </Drawer.Header>
-            <Drawer.Panel className="space-y-6">
+            <Drawer.Panel className="space-y-4">
               <Form.Field label="Name" name="name">
                 <Form.Input autoComplete="name" />
               </Form.Field>

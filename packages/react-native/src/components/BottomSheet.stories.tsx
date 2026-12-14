@@ -209,7 +209,7 @@ export const WithForm: StoryDefinition = {
                 Make changes to your profile, then save when you are done.
               </BottomSheet.Description>
             </BottomSheet.Header>
-            <BottomSheet.Panel contentContainerClassName="gap-6">
+            <BottomSheet.Panel contentContainerClassName="gap-4">
               <Form.Field label="Name" name="name">
                 <Form.Input autoComplete="name" />
               </Form.Field>

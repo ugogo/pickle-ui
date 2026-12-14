@@ -151,7 +151,7 @@ function ProfileForm({ onSaved }: { onSaved: () => void }) {
           Make changes to your profile, then save when you are done.
         </BottomSheet.Description>
       </BottomSheet.Header>
-      <BottomSheet.Panel className="space-y-6">
+      <BottomSheet.Panel className="space-y-4">
         <Form.Field label="Name" name="name">
           <Form.Input autoComplete="name" />
         </Form.Field>
@@ -244,7 +244,7 @@ export const WithForm: StoryDefinition = {
                 Make changes, then save when you are done.
               </BottomSheet.Description>
             </BottomSheet.Header>
-            <BottomSheet.Panel className="space-y-6">
+            <BottomSheet.Panel className="space-y-4">
               <Form.Field label="Name" name="name">
                 <Form.Input autoComplete="name" />
               </Form.Field>

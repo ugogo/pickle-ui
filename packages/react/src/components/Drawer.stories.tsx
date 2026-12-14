@@ -157,7 +157,7 @@ function ProfileForm({ onSaved }: { onSaved: () => void }) {
           Make changes to your profile, then save when you are done.
         </Drawer.Description>
       </Drawer.Header>
-      <Drawer.Panel className="space-y-6">
+      <Drawer.Panel className="space-y-4">
         <Form.Field label="Name" name="name">
           <Form.Input autoComplete="name" />
         </Form.Field>
@@ -271,7 +271,7 @@ export const WithForm: StoryDefinition = {
               <Drawer.Title>Edit profile</Drawer.Title>
               <Drawer.Description>Make changes, then save when you are done.</Drawer.Description>
             </Drawer.Header>
-            <Drawer.Panel className="space-y-6">
+            <Drawer.Panel className="space-y-4">
               <Form.Field label="Name" name="name">
                 <Form.Input autoComplete="name" />
               </Form.Field>

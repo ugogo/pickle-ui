@@ -107,7 +107,7 @@ function FormContent({ onDone }: ContentProps) {
           Make changes to your profile, then save when you are done.
         </Dialog.Description>
       </Dialog.Header>
-      <Dialog.Panel className="space-y-6">
+      <Dialog.Panel className="space-y-4">
         <Form.Field label="Name" name="name">
           <Form.Input autoComplete="name" />
         </Form.Field>
@@ -291,7 +291,7 @@ export const WithForm: StoryDefinition = {
               <Dialog.Title>Edit profile</Dialog.Title>
               <Dialog.Description>Make changes, then save when you are done.</Dialog.Description>
             </Dialog.Header>
-            <Dialog.Panel className="space-y-6">
+            <Dialog.Panel className="space-y-4">
               <Form.Field label="Name" name="name">
                 <Form.Input autoComplete="name" />
               </Form.Field>

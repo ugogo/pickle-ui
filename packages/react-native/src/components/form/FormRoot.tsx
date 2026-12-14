@@ -11,7 +11,7 @@ import { FormSubmitContext } from './Form.context';
 
 const formRoot = tv({
   slots: {
-    base: 'gap-6',
+    base: 'gap-4',
   },
 });
 
