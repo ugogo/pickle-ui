@@ -11,6 +11,7 @@ type FormCheckboxGroupProps = WithoutAriaInvalid<CheckboxGroupProps> & {
 function FormCheckboxGroup({ id, name, ...props }: FormCheckboxGroupProps) {
   const field = useFieldValue({
     defaultValue: props.defaultValue ?? [],
+    disabled: props.disabled,
     name,
   });
 
@@ -20,8 +21,7 @@ function FormCheckboxGroup({ id, name, ...props }: FormCheckboxGroupProps) {
     <CheckboxGroup
       {...props}
       {...controlProps}
-      // React Hook Form's `disabled`, on the form or the control.
-      disabled={props.disabled || field.disabled}
+      disabled={field.disabled}
       onBlur={(event) => {
         // Moving between the checkboxes stays in the field.
         if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -34,8 +34,12 @@ function FormCheckboxGroup({ id, name, ...props }: FormCheckboxGroupProps) {
         field.onChange(value);
         props.onValueChange?.(value, eventDetails);
       }}
-      // `setFocus` and a failed submit focus the first checkbox.
-      ref={(group) => field.ref(group?.querySelector('[role="checkbox"]'))}
+      // `setFocus` and a failed submit focus the first checkbox, found when they call.
+      ref={(group) =>
+        field.ref(
+          group && { focus: () => group.querySelector<HTMLElement>('[role="checkbox"]')?.focus() },
+        )
+      }
       value={field.value}
     />
   );

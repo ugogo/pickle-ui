@@ -4,7 +4,6 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
-import { cn } from '../../lib/utils';
 import { Button, type ButtonProps } from '../Button';
 import { field } from '../styles/field';
 import { Input, type InputProps } from './Input';
@@ -32,8 +31,11 @@ const inputGroup = tv({
       'has-data-[align=inline-end]:**:[input]:pe-2',
       'has-data-[align=inline-start]:**:[input[data-size=sm]]:ps-1.5',
       'has-data-[align=inline-start]:**:[input]:ps-2',
+      // 2px shorter than a framed `Input`: the group's border adds them back.
+      '**:[input[data-size=sm]]:h-6.5',
+      '**:[input[data-size=md]]:h-7.5',
+      '**:[input[data-size=lg]]:h-8.5',
     ],
-    input: '',
     text: [
       'text-muted-foreground overflow-hidden flex items-center gap-2 leading-none',
       'whitespace-nowrap',
@@ -75,12 +77,6 @@ const inputGroup = tv({
           '[[data-size=sm]+&]:ps-2.5',
         ],
       },
-    },
-    // 2px shorter than a framed `Input`: the group's border adds them back.
-    size: {
-      lg: { input: 'h-8.5' },
-      md: { input: 'h-7.5' },
-      sm: { input: 'h-6.5' },
     },
   },
 });
@@ -153,15 +149,8 @@ function InputGroupButton({
   );
 }
 
-function InputGroupInput({ className, size = 'md', ...props }: InputGroupInputProps) {
-  return (
-    <Input
-      className={cn(styles.input({ size: typeof size === 'number' ? 'md' : size }), className)}
-      size={size}
-      unstyled
-      {...props}
-    />
-  );
+function InputGroupInput(props: InputGroupInputProps) {
+  return <Input unstyled {...props} />;
 }
 
 function InputGroupRoot({ className, ...props }: InputGroupProps) {

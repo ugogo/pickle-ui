@@ -123,7 +123,7 @@ describe('Menu', () => {
     );
   });
 
-  it('renders in the portal container, at the anchor it is given', async () => {
+  it('renders in the portal container with an anchor', async () => {
     const container = document.createElement('div');
 
     document.body.append(container);

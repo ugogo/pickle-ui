@@ -8,6 +8,7 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { tv } from '../lib/tv';
 import { Spinner } from './Spinner';
 import { focus } from './styles/focus';
+import { touch } from './styles/touch';
 
 const buttonVariants = tv({
   base: [
@@ -15,8 +16,7 @@ const buttonVariants = tv({
     'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2',
     'whitespace-nowrap rounded-lg border font-medium text-sm',
     'transition-[box-shadow,scale] motion-safe:active:scale-[0.96]',
-    'pointer-coarse:after:absolute pointer-coarse:after:size-full',
-    'pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11',
+    touch.target,
     'disabled:pointer-events-none disabled:opacity-64',
     'aria-disabled:pointer-events-none aria-disabled:opacity-64',
     'data-loading:select-none data-loading:text-transparent',
@@ -156,7 +156,7 @@ function Button({
   const isNativeButton = render === undefined;
   const isDisabled = Boolean(loading || disabled);
   const renderType = React.isValidElement(render) ? render.type : undefined;
-  const takesDisabled = isNativeButton || typeof renderType !== 'string' || renderType === 'button';
+  const takesDisabled = typeof renderType !== 'string' || renderType === 'button';
   const isDisabledElement = isDisabled && !takesDisabled;
   const iconSides = getIconSides(children);
   const defaultProps = {

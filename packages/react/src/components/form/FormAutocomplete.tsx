@@ -35,6 +35,7 @@ function FormAutocompleteInput({
 function FormAutocompleteRoot<Item>({ name, ...props }: FormAutocompleteProps<Item>) {
   const field = useFieldValue({
     defaultValue: props.defaultValue,
+    disabled: props.disabled,
     name,
   });
 
@@ -42,8 +43,7 @@ function FormAutocompleteRoot<Item>({ name, ...props }: FormAutocompleteProps<It
     <FormControlContext.Provider value={field}>
       <Autocomplete<Item>
         {...props}
-        // React Hook Form's `disabled`, on the form or the control.
-        disabled={props.disabled || field.disabled}
+        disabled={field.disabled}
         inputRef={field.ref}
         name={field.name}
         onValueChange={(value, eventDetails) => {

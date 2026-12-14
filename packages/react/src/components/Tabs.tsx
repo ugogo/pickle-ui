@@ -8,6 +8,7 @@ import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { focus } from './styles/focus';
+import { touch } from './styles/touch';
 
 const tabs = tv({
   slots: {
@@ -30,8 +31,7 @@ const tabs = tv({
       'not-data-active:hover:bg-accent',
       // Unlike coss, the active tab fills itself: a sliding indicator puts a label on the wrong fill.
       'data-active:bg-primary data-active:text-primary-foreground',
-      'pointer-coarse:after:absolute pointer-coarse:after:size-full',
-      'pointer-coarse:after:min-h-11',
+      touch.target,
       'data-disabled:pointer-events-none data-disabled:opacity-64',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",

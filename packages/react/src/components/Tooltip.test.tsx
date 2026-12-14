@@ -43,7 +43,7 @@ describe('Tooltip', () => {
     expect(screen.getByText('Save changes')).toHaveAttribute('data-side', 'bottom');
   });
 
-  it('renders in the portal container, at the anchor it is given', () => {
+  it('renders in the portal container with an anchor', () => {
     const container = document.createElement('div');
 
     document.body.append(container);

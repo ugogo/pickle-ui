@@ -63,7 +63,7 @@ function CardDescription({
   ...props
 }: CardDescriptionProps) {
   const defaultProps = {
-    className: textVariants({
+    ...textProps({
       className: styles.description({ className }),
       tone: 'muted',
       truncate,
@@ -102,12 +102,7 @@ function CardRoot({ className, ref, render, ...props }: CardProps) {
 
 function CardTitle({ className, ref, render, truncate, weight, ...props }: CardTitleProps) {
   const defaultProps = {
-    className: textVariants({
-      className: styles.title({ className }),
-      truncate,
-      variant: 'h3',
-      weight,
-    }),
+    ...textProps({ className: styles.title({ className }), truncate, variant: 'h3', weight }),
     'data-slot': 'card-title',
   };
 
@@ -117,6 +112,23 @@ function CardTitle({ className, ref, render, truncate, weight, ...props }: CardT
     ref,
     render,
   });
+}
+
+// What `Text` renders on its element, for the parts that render their own.
+function textProps({
+  className,
+  tone,
+  truncate,
+  variant,
+  weight,
+}: Pick<TextProps, 'className' | 'tone' | 'truncate' | 'variant' | 'weight'>) {
+  return {
+    className: textVariants({ className, tone, truncate, variant, weight }),
+    'data-tone': tone,
+    'data-truncate': truncate ? '' : undefined,
+    'data-variant': variant,
+    'data-weight': weight,
+  };
 }
 
 const Card = Object.assign(CardRoot, {

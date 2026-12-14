@@ -36,4 +36,21 @@ describe('Card', () => {
     );
     expect(screen.getByText('Shipped').tagName).toBe('DIV');
   });
+
+  it('writes the text variant attributes of its title and description, as Text does', () => {
+    render(
+      <Card>
+        <Card.Title truncate>Account</Card.Title>
+        <Card.Description weight="bold">Manage your profile.</Card.Description>
+      </Card>,
+    );
+
+    const title = screen.getByRole('heading', { name: 'Account' });
+    const description = screen.getByText('Manage your profile.');
+
+    expect(title).toHaveAttribute('data-variant', 'h3');
+    expect(title).toHaveAttribute('data-truncate', '');
+    expect(description).toHaveAttribute('data-tone', 'muted');
+    expect(description).toHaveAttribute('data-weight', 'bold');
+  });
 });

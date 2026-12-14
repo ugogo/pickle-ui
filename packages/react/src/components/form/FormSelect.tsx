@@ -21,6 +21,7 @@ function FormSelectRoot<Value, Multiple extends boolean | undefined = false>({
 }: FormSelectProps<Value, Multiple>) {
   const field = useFieldValue({
     defaultValue: props.defaultValue,
+    disabled: props.disabled,
     name,
   });
 
@@ -28,8 +29,7 @@ function FormSelectRoot<Value, Multiple extends boolean | undefined = false>({
     <FormControlContext.Provider value={field}>
       <Select<Value, Multiple>
         {...props}
-        // React Hook Form's `disabled`, on the form or the control.
-        disabled={props.disabled || field.disabled}
+        disabled={field.disabled}
         inputRef={field.ref}
         name={field.name}
         onOpenChange={(open, eventDetails) => {

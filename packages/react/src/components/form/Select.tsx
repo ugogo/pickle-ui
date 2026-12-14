@@ -8,6 +8,7 @@ import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 import { popup } from '../styles/popup';
+import { touch } from '../styles/touch';
 
 const select = tv({
   slots: {
@@ -36,8 +37,7 @@ const select = tv({
       field.frame,
       'relative flex h-8 w-full min-w-0 items-center justify-between gap-1.5 px-2.5',
       'whitespace-nowrap',
-      'pointer-coarse:after:absolute pointer-coarse:after:size-full',
-      'pointer-coarse:after:min-h-11',
+      touch.target,
       'data-placeholder:text-muted-foreground',
       'data-popup-open:border-ring/50',
       'data-disabled:cursor-not-allowed',

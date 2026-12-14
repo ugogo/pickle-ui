@@ -8,6 +8,7 @@ type FormRadioGroupProps = WithoutAriaInvalid<RadioGroupProps>;
 function FormRadioGroupRoot({ id, name, ...props }: FormRadioGroupProps) {
   const field = useFieldValue({
     defaultValue: props.defaultValue,
+    disabled: props.disabled,
     name,
   });
 
@@ -17,8 +18,7 @@ function FormRadioGroupRoot({ id, name, ...props }: FormRadioGroupProps) {
     <RadioGroup
       {...props}
       {...controlProps}
-      // React Hook Form's `disabled`, on the form or the control.
-      disabled={props.disabled || field.disabled}
+      disabled={field.disabled}
       inputRef={field.ref}
       name={field.name}
       onBlur={(event) => {

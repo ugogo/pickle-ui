@@ -135,7 +135,7 @@ describe('Select', () => {
     expect(onValueChange).toHaveBeenCalledWith('engineer', expect.anything());
   });
 
-  it('offsets the popup along its alignment axis', () => {
+  it('opens with an alignOffset', () => {
     render(
       <Select defaultOpen>
         <Select.Trigger>

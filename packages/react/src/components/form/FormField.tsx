@@ -64,21 +64,15 @@ function FormFieldRoot({
   const disabled = Boolean(disabledProp || parent?.disabled || formDisabled);
 
   // Unlike coss, the field names its control's id, so a label works without one; `useId` keeps it
-  // unique across forms and rows.
+  // unique across forms and rows. Base UI points the label to the id the control registers.
   const generatedControlId = React.useId();
-  const [ownControlId, setOwnControlId] = React.useState<string>();
-  const controlId = ownControlId ?? controlIdProp ?? generatedControlId;
+  const controlId = controlIdProp ?? generatedControlId;
   const labelId = React.useId();
 
   const contextValue = React.useMemo(
     // A group's rows each keep their own id.
-    () => ({
-      controlId: group ? undefined : (controlIdProp ?? generatedControlId),
-      disabled,
-      name,
-      setOwnControlId: group ? undefined : setOwnControlId,
-    }),
-    [controlIdProp, disabled, generatedControlId, group, name],
+    () => ({ controlId: group ? undefined : controlId, disabled, name }),
+    [controlId, disabled, group, name],
   );
 
   return (
@@ -100,7 +94,7 @@ function FormFieldRoot({
             {label}
           </FormLabel>
         ) : (
-          <FormLabel htmlFor={controlId}>{label}</FormLabel>
+          <FormLabel>{label}</FormLabel>
         )
       ) : null}
       <InsideFieldContext.Provider value>

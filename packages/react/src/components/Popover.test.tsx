@@ -46,7 +46,7 @@ describe('Popover', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
-  it('passes alignOffset, anchor and portalProps on', async () => {
+  it('renders in the portal container with an anchor and alignOffset', async () => {
     const container = document.createElement('div');
     const anchor = document.createElement('div');
 

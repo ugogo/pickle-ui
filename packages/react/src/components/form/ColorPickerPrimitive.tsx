@@ -6,6 +6,7 @@ import { IconColorPicker } from '@tabler/icons-react';
 import * as React from 'react';
 
 import {
+  clamp,
   type ColorFormat,
   colorFormats,
   colorToString,
@@ -245,15 +246,17 @@ function ColorPickerArea(props: ColorPickerAreaProps) {
 
     event.preventDefault();
 
-    const clamp = (value: number) => Math.max(0, Math.min(100, value));
-
-    setHsv({ ...hsv, s: clamp(saturation + move[0]), v: clamp(brightness + move[1]) });
+    setHsv({
+      ...hsv,
+      s: clamp(saturation + move[0], 0, 100),
+      v: clamp(brightness + move[1], 0, 100),
+    });
   }
 
   function pickAt(event: React.PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-    const y = Math.max(0, Math.min(1, 1 - (event.clientY - rect.top) / rect.height));
+    const x = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+    const y = clamp(1 - (event.clientY - rect.top) / rect.height, 0, 1);
 
     setHsv({ ...hsv, s: Math.round(x * 100), v: Math.round(y * 100) });
   }

@@ -11,6 +11,7 @@ const progress = tv({
       'bg-primary h-full rounded-full transition-[width] duration-300',
       // Base UI leaves the width unset while `value` is null.
       'data-indeterminate:animate-progress-indeterminate data-indeterminate:w-1/3',
+      'rtl:[--progress-dir:-1]',
       'motion-reduce:data-indeterminate:animate-pulse',
       'motion-reduce:data-indeterminate:w-full',
     ],
