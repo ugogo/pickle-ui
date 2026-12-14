@@ -84,7 +84,7 @@ export type CheckboxProps = Omit<
  */
 export function Checkbox({
   accessibilityState,
-  checked: checkedProp,
+  checked,
   className,
   classNames,
   defaultChecked = false,
@@ -96,17 +96,18 @@ export function Checkbox({
   size = 'md',
   ...props
 }: CheckboxProps) {
-  const [checked, setChecked] = useControllableState(checkedProp, defaultChecked, onCheckedChange);
+  // `checked` stays out of the spread: a `Pressable` has none.
+  const [isChecked, setChecked] = useControllableState(checked, defaultChecked, onCheckedChange);
   return (
     // `role` and `aria-*` are React Native's current accessibility props;
     // `accessibilityState` keeps any extra state the caller passes.
     <Pressable
       accessibilityState={{
         ...accessibilityState,
-        checked: indeterminate ? 'mixed' : checked,
+        checked: indeterminate ? 'mixed' : isChecked,
         disabled,
       }}
-      aria-checked={indeterminate ? 'mixed' : checked}
+      aria-checked={indeterminate ? 'mixed' : isChecked}
       aria-disabled={disabled}
       className={styles.base({
         className: label ? classNames?.field : undefined,
@@ -114,12 +115,12 @@ export function Checkbox({
       })}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : boxHitSlop[size]}
-      onPress={() => setChecked(!checked)}
+      onPress={() => setChecked(!isChecked)}
       role="checkbox"
       {...props}
     >
       <CheckboxBox
-        checked={checked}
+        checked={isChecked}
         className={className}
         disabled={disabled}
         indeterminate={indeterminate}

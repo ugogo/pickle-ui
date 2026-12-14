@@ -134,26 +134,24 @@ interface NumberInputProps extends Omit<
   value: number;
 }
 
-function ColorPicker(props: ColorPickerProps) {
-  const {
-    defaultFormat,
-    defaultOpen,
-    defaultValue,
-    disabled,
-    format,
-    inline,
-    modal,
-    name,
-    onFormatChange,
-    onOpenChange,
-    onValueChange,
-    open,
-    readOnly,
-    render,
-    value,
-    ...rootProps
-  } = props;
-
+function ColorPicker({
+  defaultFormat,
+  defaultOpen,
+  defaultValue,
+  disabled,
+  format,
+  inline,
+  modal,
+  name,
+  onFormatChange,
+  onOpenChange,
+  onValueChange,
+  open,
+  readOnly,
+  render,
+  value,
+  ...props
+}: ColorPickerProps) {
   const state = useColorPickerState({
     defaultFormat,
     defaultValue,
@@ -164,7 +162,7 @@ function ColorPicker(props: ColorPickerProps) {
     value,
   });
 
-  const root = useRender({ defaultTagName: 'div', props: rootProps, render });
+  const root = useRender({ defaultTagName: 'div', props, render });
 
   const content = (
     <>
@@ -189,9 +187,7 @@ function ColorPicker(props: ColorPickerProps) {
   );
 }
 
-function ColorPickerAlphaSlider(props: React.ComponentProps<typeof Slider>) {
-  const { className, ...sliderProps } = props;
-
+function ColorPickerAlphaSlider({ className, ...props }: React.ComponentProps<typeof Slider>) {
   const { color, disabled, hsv, setHsv } = useColorPickerContext();
 
   const gradientColor = `rgb(${color.r}, ${color.g}, ${color.b})`;
@@ -200,7 +196,7 @@ function ColorPickerAlphaSlider(props: React.ComponentProps<typeof Slider>) {
     <Slider
       aria-label="Alpha"
       data-slot="color-picker-alpha-slider"
-      {...sliderProps}
+      {...props}
       className={className}
       disabled={disabled}
       indicator={false}
@@ -217,18 +213,16 @@ function ColorPickerAlphaSlider(props: React.ComponentProps<typeof Slider>) {
   );
 }
 
-function ColorPickerArea(props: ColorPickerAreaProps) {
-  const {
-    'aria-label': ariaLabel = 'Saturation and brightness',
-    className,
-    getAriaValueText = (saturation, brightness) =>
-      `Saturation ${saturation}%, brightness ${brightness}%`,
-    onPointerDown,
-    onPointerMove,
-    render,
-    ...areaProps
-  } = props;
-
+function ColorPickerArea({
+  'aria-label': ariaLabel = 'Saturation and brightness',
+  className,
+  getAriaValueText = (saturation, brightness) =>
+    `Saturation ${saturation}%, brightness ${brightness}%`,
+  onPointerDown,
+  onPointerMove,
+  render,
+  ...props
+}: ColorPickerAreaProps) {
   const { disabled, hsv, readOnly, setHsv } = useColorPickerContext();
   const saturation = Math.round(hsv.s);
   const brightness = Math.round(hsv.v);
@@ -268,7 +262,7 @@ function ColorPickerArea(props: ColorPickerAreaProps) {
     defaultTagName: 'div',
     props: {
       'data-slot': 'color-picker-area',
-      ...areaProps,
+      ...props,
       children: (
         <>
           <div className={styles.areaClip()}>
@@ -337,16 +331,22 @@ function ColorPickerArea(props: ColorPickerAreaProps) {
   });
 }
 
-function ColorPickerContent(props: ColorPickerContentProps) {
-  const { align, children, className, render, side, sideOffset, ...popoverContentProps } = props;
-
+function ColorPickerContent({
+  align,
+  children,
+  className,
+  render,
+  side,
+  sideOffset,
+  ...props
+}: ColorPickerContentProps) {
   const context = useColorPickerContext();
   const inlineContent = useRender({
     defaultTagName: 'div',
     enabled: Boolean(context.inline),
     props: {
       'data-slot': 'color-picker-content',
-      ...(popoverContentProps as React.ComponentProps<'div'>),
+      ...(props as React.ComponentProps<'div'>),
       children,
       className: styles.content({ className }),
     },
@@ -364,7 +364,7 @@ function ColorPickerContent(props: ColorPickerContentProps) {
       render={render}
       side={side}
       sideOffset={sideOffset}
-      {...popoverContentProps}
+      {...props}
       className={styles.content({ className })}
     >
       {children}
@@ -372,9 +372,7 @@ function ColorPickerContent(props: ColorPickerContentProps) {
   );
 }
 
-function ColorPickerEyeDropper(props: React.ComponentProps<typeof Button>) {
-  const { children, disabled, size: sizeProp, ...buttonProps } = props;
-
+function ColorPickerEyeDropper({ children, ...props }: React.ComponentProps<typeof Button>) {
   const context = useColorPickerContext();
 
   const onEyeDropper = async () => {
@@ -399,10 +397,9 @@ function ColorPickerEyeDropper(props: React.ComponentProps<typeof Button>) {
   return (
     <Button
       data-slot="color-picker-eye-dropper"
-      {...buttonProps}
-      disabled={disabled || context.disabled || context.readOnly}
+      {...props}
+      disabled={props.disabled || context.disabled || context.readOnly}
       onClick={onEyeDropper}
-      size={sizeProp}
       variant="outline"
     >
       {children ?? <IconColorPicker />}
@@ -410,18 +407,21 @@ function ColorPickerEyeDropper(props: React.ComponentProps<typeof Button>) {
   );
 }
 
-function ColorPickerFormatSelect(props: ColorPickerFormatSelectProps) {
-  const { 'aria-label': ariaLabel = 'Color format', className, disabled, ...selectProps } = props;
-
+function ColorPickerFormatSelect({
+  'aria-label': ariaLabel = 'Color format',
+  className,
+  disabled,
+  ...props
+}: ColorPickerFormatSelectProps) {
   const context = useColorPickerContext();
 
   return (
     <Select
       data-slot="color-picker-format-select"
-      {...selectProps}
+      {...props}
       disabled={disabled || context.disabled}
       onValueChange={(value) => context.setFormat(value as ColorFormat)}
-      readOnly={selectProps.readOnly || context.readOnly}
+      readOnly={props.readOnly || context.readOnly}
       value={context.format}
     >
       <SelectTrigger
@@ -443,16 +443,14 @@ function ColorPickerFormatSelect(props: ColorPickerFormatSelectProps) {
   );
 }
 
-function ColorPickerHueSlider(props: React.ComponentProps<typeof Slider>) {
-  const { className, ...sliderProps } = props;
-
+function ColorPickerHueSlider({ className, ...props }: React.ComponentProps<typeof Slider>) {
   const { disabled, hsv, setHsv } = useColorPickerContext();
 
   return (
     <Slider
       aria-label="Hue"
       data-slot="color-picker-hue-slider"
-      {...sliderProps}
+      {...props}
       className={className}
       disabled={disabled}
       indicator={false}
@@ -468,9 +466,7 @@ function ColorPickerHueSlider(props: React.ComponentProps<typeof Slider>) {
   );
 }
 
-function ColorPickerInput(props: ColorPickerInputProps) {
-  const { className, withoutAlpha, ...inputProps } = props;
-
+function ColorPickerInput({ className, withoutAlpha, ...props }: ColorPickerInputProps) {
   const context = useColorPickerContext();
   const { color, format, hsv, setColor, setHsv } = context;
   // The text typed in the hex field, kept until it leaves: "#16a" is not a color yet.
@@ -485,9 +481,9 @@ function ColorPickerInput(props: ColorPickerInputProps) {
 
   const hsl = rgbToHsl(color);
   const fieldProps = {
-    ...inputProps,
-    disabled: inputProps.disabled || context.disabled,
-    readOnly: inputProps.readOnly || context.readOnly,
+    ...props,
+    disabled: props.disabled || context.disabled,
+    readOnly: props.readOnly || context.readOnly,
   };
 
   return (
@@ -603,9 +599,7 @@ function ColorPickerInput(props: ColorPickerInputProps) {
   );
 }
 
-function ColorPickerSwatch(props: DivProps) {
-  const { className, render, ...swatchProps } = props;
-
+function ColorPickerSwatch({ className, render, ...props }: DivProps) {
   const { color, disabled, format, hsv } = useColorPickerContext();
 
   const colorString = `rgba(${color.r}, ${color.g}, ${color.b}, ${color.a})`;
@@ -616,7 +610,7 @@ function ColorPickerSwatch(props: DivProps) {
       'aria-label': `Current color: ${colorToString(hsv, format)}`,
       'data-slot': 'color-picker-swatch',
       role: 'img',
-      ...swatchProps,
+      ...props,
       className: styles.swatch({ className, disabled }),
       style: {
         ...(color.a < 1
@@ -631,9 +625,7 @@ function ColorPickerSwatch(props: DivProps) {
   });
 }
 
-function ColorPickerTrigger(props: ColorPickerTriggerProps) {
-  const { disabled, render, ...triggerProps } = props;
-
+function ColorPickerTrigger({ disabled, render, ...props }: ColorPickerTriggerProps) {
   const context = useColorPickerContext();
 
   const isDisabled = disabled || context.disabled;
@@ -643,7 +635,7 @@ function ColorPickerTrigger(props: ColorPickerTriggerProps) {
       data-slot="color-picker-trigger"
       disabled={isDisabled}
       render={<Button render={render} />}
-      {...triggerProps}
+      {...props}
     />
   );
 }

@@ -40,11 +40,11 @@ function parseHsv(text: string, fallbackHue?: number) {
 function useColorPickerState({
   defaultFormat = 'hex',
   defaultValue = '#000000',
-  format: formatProp,
   onFormatChange,
   onValueChange,
   readOnly,
   value,
+  ...props
 }: ColorPickerStateProps): ColorPickerState {
   const [pickedFormat, setPickedFormat] = React.useState(defaultFormat);
   const [picked, setPicked] = React.useState(() => {
@@ -53,7 +53,7 @@ function useColorPickerState({
     return { hsv: parseHsv(text), text };
   });
 
-  const format = formatProp ?? pickedFormat;
+  const format = props.format ?? pickedFormat;
   // Text loses what the picker knows: hex has no alpha, a grey no hue. So a `value` that is the
   // text of the last pick stands for that pick, and only another one is parsed.
   const hsv =

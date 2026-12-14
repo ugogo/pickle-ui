@@ -87,10 +87,8 @@ function useFieldControl(props: FieldControlOptions = {}) {
 }
 
 /** Registers an uncontrolled control, such as a native input, under the field's name. */
-function useFieldRegistration(nameProp?: string) {
-  const name = useRequiredFieldName(nameProp);
-
-  return useFormMethods().register(name);
+function useFieldRegistration(name?: string) {
+  return useFormMethods().register(useRequiredFieldName(name));
 }
 
 /**
@@ -119,19 +117,13 @@ function useFieldState({ disabled, error, name }: FieldStateOptions) {
 }
 
 /** The form value behind a controlled control, under the field's name. */
-function useFieldValue({
-  defaultValue,
-  name: nameProp,
-}: {
-  defaultValue?: unknown;
-  name?: string;
-}) {
+function useFieldValue(props: { defaultValue?: unknown; name?: string }) {
   const { control } = useFormMethods();
-  const name = useRequiredFieldName(nameProp);
+  const name = useRequiredFieldName(props.name);
 
   const { field } = useController({
     control,
-    defaultValue,
+    defaultValue: props.defaultValue,
     name,
   });
 
