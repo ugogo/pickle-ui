@@ -150,15 +150,14 @@ function Button({
   variant = 'default',
   ...props
 }: ButtonProps) {
-  // A rendered element such as a link has no `disabled` or `type`: it only
-  // reports the state through `aria-disabled`. A component, such as
-  // `Dialog.Trigger`, takes `disabled` itself, but one may render a link, so
-  // anything but a button also leaves the tab order and ignores clicks.
+  // A rendered element reports the state through `aria-disabled`, leaves the
+  // tab order and ignores clicks. Only a button or a component, such as
+  // `Dialog.Trigger`, also gets `disabled`: a link has none.
   const isNativeButton = render === undefined;
   const isDisabled = Boolean(loading || disabled);
-  const renderType = React.isValidElement(render) ? render.type : undefined;
-  const takesDisabled = typeof renderType !== 'string' || renderType === 'button';
-  const isDisabledElement = isDisabled && !isNativeButton && renderType !== 'button';
+  const isBlocked = isDisabled && !isNativeButton;
+  const takesDisabled =
+    !React.isValidElement(render) || typeof render.type !== 'string' || render.type === 'button';
   const iconSides = getIconSides(children);
   const defaultProps = {
     'aria-disabled': (isNativeButton ? loading : isDisabled) || undefined,
@@ -191,8 +190,8 @@ function Button({
     'data-slot': 'button',
     'data-variant': variant,
     disabled: takesDisabled ? isDisabled : undefined,
-    onClick: isDisabledElement ? (event: React.MouseEvent) => event.preventDefault() : undefined,
-    tabIndex: isDisabledElement ? -1 : undefined,
+    onClick: isBlocked ? (event: React.MouseEvent) => event.preventDefault() : undefined,
+    tabIndex: isBlocked ? -1 : undefined,
     type: isNativeButton ? (type ?? 'button') : type,
   };
 
