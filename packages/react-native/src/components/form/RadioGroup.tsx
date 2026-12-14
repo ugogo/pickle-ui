@@ -75,6 +75,7 @@ function RadioGroupItem({
   accessibilityState,
   className,
   classNames,
+  disabled: disabledProp = false,
   invalid = false,
   label,
   size = 'md',
@@ -85,7 +86,7 @@ function RadioGroupItem({
   if (!group) throw new Error('RadioGroup.Item must be inside a RadioGroup.');
 
   const checked = group.value === value;
-  const disabled = group.disabled || Boolean(props.disabled);
+  const disabled = group.disabled || disabledProp;
 
   return (
     <Pressable
@@ -96,12 +97,11 @@ function RadioGroupItem({
         className: label ? classNames?.field : undefined,
         labelled: Boolean(label),
       })}
+      disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : controlHitSlop[size]}
       onPress={() => group.onSelect(value)}
       role="radio"
       {...props}
-      // After the spread, so the group's `disabled` reaches the item.
-      disabled={disabled}
     >
       <View className={styles.control({ checked, className, invalid, size })}>
         <Pop visible={checked}>
@@ -118,12 +118,11 @@ function RadioGroupRoot({
   defaultValue,
   disabled = false,
   onValueChange,
-  value,
+  value: valueProp,
   ...props
 }: RadioGroupProps) {
-  // `value` stays out of the spread: a `View` has none.
-  const [selected, setSelected] = useControllableState(
-    value,
+  const [value, setValue] = useControllableState(
+    valueProp,
     defaultValue,
     onValueChange as ((value: string | undefined) => void) | undefined,
   );
@@ -132,11 +131,11 @@ function RadioGroupRoot({
     () => ({
       disabled,
       onSelect: (next: string) => {
-        if (next !== selected) setSelected(next);
+        if (next !== value) setValue(next);
       },
-      value: selected,
+      value,
     }),
-    [disabled, selected, setSelected],
+    [disabled, setValue, value],
   );
 
   return (
