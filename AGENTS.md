@@ -176,7 +176,7 @@ Models to copy: `Alert` (one story, one matrix), `Dialog` (an overlay, with `Edg
   - After the matrices come two optional sections, titled `Anatomy` and `Edge cases`, in that order.
   - Each case shows once. `Edge cases` never repeats a matrix cell, and two matrices never share both axes: merge them, with the second comparison as extra rows (`Checkbox`'s `With a label`).
   - A cell differs from its neighbors in the one value its row and column name. Rows or columns that draw the same thing merge into one.
-  - A component with nothing to compare in a matrix has no `All`. Neither has one whose matrix another component's `All` already draws (`XStack` and `YStack` after `Flex`).
+  - A component with nothing to compare in a matrix has no `All`, and draws no edge case (`Tabs`, `Table`). Neither has one whose matrix another component's `All` already draws (`XStack` and `YStack` after `Flex`).
 - Stories have no `play` function.
 
 ## Adding a component
