@@ -546,44 +546,6 @@ describe('Form', () => {
       }
     });
 
-    it('submits the text of inputs in its items under their own names', async () => {
-      const handleSubmit = vi.fn();
-
-      function ContactForm() {
-        const form = useForm({ defaultValues: { contact: '', email: '', phone: '' } });
-
-        return (
-          <Form form={form} onSubmit={handleSubmit}>
-            <Form.GroupField label="Contact" name="contact">
-              <Form.GroupField.Item>
-                <Form.Input aria-label="Email" name="email" />
-              </Form.GroupField.Item>
-              <Form.GroupField.Item>
-                <Form.Input aria-label="Phone" name="phone" />
-              </Form.GroupField.Item>
-            </Form.GroupField>
-            <Form.Button type="submit">Submit</Form.Button>
-          </Form>
-        );
-      }
-
-      render(<ContactForm />);
-      fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
-        target: { value: 'ada@example.com' },
-      });
-      fireEvent.change(screen.getByRole('textbox', { name: 'Phone' }), {
-        target: { value: '555' },
-      });
-      fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
-
-      await waitFor(() => {
-        expect(handleSubmit).toHaveBeenCalledWith(
-          { contact: '', email: 'ada@example.com', phone: '555' },
-          expect.anything(),
-        );
-      });
-    });
-
     it('describes the rows with the field error', async () => {
       render(<ListForm withErrors />);
 
@@ -698,49 +660,6 @@ describe('Form', () => {
 
       expect(screen.getByRole('checkbox', { name: 'I accept' })).toBeInTheDocument();
       expect(screen.getByRole('switch', { name: 'Email me' })).toBeInTheDocument();
-    });
-
-    it('gives each radio in a field an id of its own, so a label can point to it', () => {
-      function ChannelForm() {
-        const form = useForm({ defaultValues: { channel: '' } });
-
-        return (
-          <Form form={form}>
-            <Form.Field label="Channel" name="channel">
-              <Form.RadioGroup>
-                <Form.RadioGroup.Item id="channel-email" value="email" />
-                <label htmlFor="channel-email">Email</label>
-                <Form.RadioGroup.Item id="channel-sms" value="sms" />
-                <label htmlFor="channel-sms">SMS</label>
-              </Form.RadioGroup>
-            </Form.Field>
-          </Form>
-        );
-      }
-
-      render(<ChannelForm />);
-      fireEvent.click(screen.getByText('SMS'));
-
-      expect(screen.getByRole('radio', { name: 'SMS' })).toBeChecked();
-      expect(screen.getByRole('radio', { name: 'Email' })).not.toBeChecked();
-    });
-
-    it('keeps the id set on the control and points the label to it', () => {
-      function IdForm() {
-        const form = useForm({ defaultValues: { email: '' } });
-
-        return (
-          <Form form={form}>
-            <Form.Field label="Email" name="email">
-              <Form.Input id="signup-email" />
-            </Form.Field>
-          </Form>
-        );
-      }
-
-      render(<IdForm />);
-
-      expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('id', 'signup-email');
     });
 
     it('renders Form.Input on the element passed to render, under its own name', () => {

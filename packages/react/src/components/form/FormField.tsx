@@ -6,7 +6,6 @@ import { get, useFormState } from 'react-hook-form';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
-import { InsideFieldContext } from '../helpers/field';
 import { FormFieldContext, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
@@ -63,22 +62,16 @@ function FormFieldRoot({
   const invalid = Boolean(group ? errorMessage : (error ?? fieldError));
   const disabled = Boolean(disabledProp || parent?.disabled || formDisabled);
 
-  // Unlike coss, the field names its control's id, so a label works without one; `useId` keeps it
-  // unique across forms and rows.
+  // The label focuses the control by this id; `useId` keeps it unique across
+  // forms and rows.
   const generatedControlId = React.useId();
-  const [ownControlId, setOwnControlId] = React.useState<string>();
-  const controlId = ownControlId ?? controlIdProp ?? generatedControlId;
+  const controlId = controlIdProp ?? generatedControlId;
   const labelId = React.useId();
 
   const contextValue = React.useMemo(
     // A group's rows each keep their own id.
-    () => ({
-      controlId: group ? undefined : (controlIdProp ?? generatedControlId),
-      disabled,
-      name,
-      setOwnControlId: group ? undefined : setOwnControlId,
-    }),
-    [controlIdProp, disabled, generatedControlId, group, name],
+    () => ({ controlId: group ? undefined : controlId, disabled, name }),
+    [controlId, disabled, group, name],
   );
 
   return (
@@ -103,9 +96,7 @@ function FormFieldRoot({
           <FormLabel htmlFor={controlId}>{label}</FormLabel>
         )
       ) : null}
-      <InsideFieldContext.Provider value>
-        <FormFieldContext.Provider value={contextValue}>{children}</FormFieldContext.Provider>
-      </InsideFieldContext.Provider>
+      <FormFieldContext.Provider value={contextValue}>{children}</FormFieldContext.Provider>
       {description ? <FormDescription>{description}</FormDescription> : null}
       {errorMessage ? <FormError match>{errorMessage}</FormError> : null}
     </Field.Root>

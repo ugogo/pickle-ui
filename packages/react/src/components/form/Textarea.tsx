@@ -68,8 +68,6 @@ function Textarea({
           className={styles.base({ className, framed: !unstyled, size })}
           data-size={size}
           data-slot="textarea"
-          // Base UI names a control after its field; one with a name of its own keeps it.
-          name={name ?? controlProps.name}
         />
       )}
       value={value}

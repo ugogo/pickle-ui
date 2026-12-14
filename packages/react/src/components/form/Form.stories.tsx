@@ -178,11 +178,11 @@ const groceries = [
   { label: 'Butter', value: 'butter' },
 ];
 
-type GroupFieldValues = { contact: string; email: string; list: string[]; phone: string };
+type GroupFieldValues = { list: string[]; pantry: string[] };
 
 function GroupFieldForm() {
   const form = useForm<GroupFieldValues>({
-    defaultValues: { contact: '', email: '', list: ['eggs'], phone: '' },
+    defaultValues: { list: ['eggs'], pantry: [] },
   });
 
   return (
@@ -196,17 +196,12 @@ function GroupFieldForm() {
         </Form.CheckboxGroup>
       </Form.Field>
 
-      <Form.GroupField
-        description="Each row keeps its own label and name."
-        label="Contact"
-        name="contact"
-      >
-        <Form.GroupField.Item>
-          <Form.Input aria-label="Email" inputMode="email" name="email" placeholder="Email" />
-        </Form.GroupField.Item>
-        <Form.GroupField.Item>
-          <Form.Input aria-label="Phone" inputMode="tel" name="phone" placeholder="Phone" />
-        </Form.GroupField.Item>
+      <Form.GroupField description="Each row keeps its own label." label="Pantry" name="pantry">
+        {groceries.map((item) => (
+          <Form.GroupField.Item key={item.value}>
+            <Checkbox label={item.label} />
+          </Form.GroupField.Item>
+        ))}
       </Form.GroupField>
     </Form>
   );

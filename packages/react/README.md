@@ -244,18 +244,17 @@ checkbox's `value` joins the array when it is checked. Add `allValues` and a
 </Form.Field>
 ```
 
-A field whose content is not one control (rows with their own names, a stepper,
-buttons) goes in `Form.GroupField`: a group named by its label. Wrap each row's
-control in `Form.GroupField.Item` so it keeps its own label, id and name.
+A field whose content is not one control (a list of rows, a stepper, buttons)
+goes in `Form.GroupField`: a group named by its label. Wrap each row's control in
+`Form.GroupField.Item` so it keeps its own label and id.
 
 ```tsx
-<Form.GroupField label="Contact" name="contact">
-  <Form.GroupField.Item>
-    <Form.Input aria-label="Email" name="email" />
-  </Form.GroupField.Item>
-  <Form.GroupField.Item>
-    <Form.Input aria-label="Phone" name="phone" />
-  </Form.GroupField.Item>
+<Form.GroupField label="Grocery list" name="list">
+  {ingredients.map((ingredient) => (
+    <Form.GroupField.Item key={ingredient.id}>
+      <Checkbox label={ingredient.name} />
+    </Form.GroupField.Item>
+  ))}
 </Form.GroupField>
 ```
 

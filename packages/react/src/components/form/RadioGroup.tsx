@@ -1,13 +1,11 @@
 'use client';
 
-import { Field } from '@base-ui/react/field';
 import { Radio as RadioPrimitive } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
-import { InsideFieldContext } from '../helpers/field';
 import { field } from '../styles/field';
 
 const radioGroup = tv({
@@ -50,24 +48,18 @@ type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
 type RadioGroupProps = React.ComponentProps<typeof RadioGroupPrimitive>;
 
 function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
-  const insideField = React.useContext(InsideFieldContext);
   const labelId = React.useId();
 
-  const item = label ? (
+  if (!label) {
+    return <RadioGroupItemControl {...props} />;
+  }
+
+  return (
     <label className={field.toggleLabel} data-slot="radio-label" id={labelId}>
       {/* Inside a field, Base UI would name the radio after the field's label. */}
       <RadioGroupItemControl aria-labelledby={labelId} {...props} />
       <span>{label}</span>
     </label>
-  ) : (
-    <RadioGroupItemControl {...props} />
-  );
-
-  // In a field, the radios would share the field's id: each one is a field item, as in coss.
-  return insideField ? (
-    <Field.Item render={({ children }) => <>{children}</>}>{item}</Field.Item>
-  ) : (
-    item
   );
 }
 
