@@ -18,4 +18,22 @@ describe('Card', () => {
     expect(screen.getByRole('heading', { name: 'Account' })).toBeInTheDocument();
     expect(screen.getByText('Manage your profile.')).toBeInTheDocument();
   });
+
+  it('renders its root, title and description on the elements passed to render', () => {
+    render(
+      <Card render={<a href="/projects/brine" />}>
+        <Card.Header>
+          <Card.Title render={<h2 />}>Brine dashboard</Card.Title>
+          <Card.Description render={<div />}>Shipped</Card.Description>
+        </Card.Header>
+      </Card>,
+    );
+
+    expect(screen.getByRole('link')).toHaveAttribute('data-slot', 'card');
+    expect(screen.getByRole('heading', { level: 2, name: 'Brine dashboard' })).toHaveAttribute(
+      'data-slot',
+      'card-title',
+    );
+    expect(screen.getByText('Shipped').tagName).toBe('DIV');
+  });
 });

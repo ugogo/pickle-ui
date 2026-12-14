@@ -28,10 +28,11 @@ const tabs = tv({
       'whitespace-nowrap transition-[color,background-color,scale]',
       'motion-safe:active:scale-[0.96]',
       'not-data-active:hover:bg-accent',
+      // Unlike coss, the active tab fills itself: a sliding indicator puts a label on the wrong fill.
       'data-active:bg-primary data-active:text-primary-foreground',
       'pointer-coarse:after:absolute pointer-coarse:after:size-full',
       'pointer-coarse:after:min-h-11',
-      'disabled:pointer-events-none disabled:opacity-64',
+      'data-disabled:pointer-events-none data-disabled:opacity-64',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
     ],

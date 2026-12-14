@@ -25,4 +25,15 @@ describe('Progress', () => {
 
     expect(screen.getByText('Design')).toBeInTheDocument();
   });
+
+  it('sweeps a short bar while the value is unknown, instead of filling the track', () => {
+    const { container } = render(<Progress aria-label="Upload" value={null} />);
+    const indicator = container.querySelector('[data-slot="progress-indicator"]');
+
+    expect(indicator).toHaveAttribute('data-indeterminate');
+    expect(indicator).toHaveClass(
+      'data-indeterminate:w-1/3',
+      'data-indeterminate:animate-progress-indeterminate',
+    );
+  });
 });

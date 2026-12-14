@@ -73,7 +73,7 @@ export const All: StoryDefinition = {
       <Story.Section title="Labeled progress">
         <YStack gap={6}>
           <Progress className="max-w-sm grid-cols-[1fr_auto]" value={72}>
-            <Progress.Label>Design capacity</Progress.Label>
+            <Progress.Label>Uploading photos</Progress.Label>
             <Progress.Value />
             <Progress.Track className="col-span-2">
               <Progress.Indicator />
@@ -86,16 +86,25 @@ export const All: StoryDefinition = {
         <AnimatedProgress />
       </Story.Section>
 
+      <Story.Section title="Unknown duration">
+        <Progress className="max-w-sm" value={null}>
+          <Progress.Label>Preparing the export</Progress.Label>
+          <Progress.Track>
+            <Progress.Indicator />
+          </Progress.Track>
+        </Progress>
+      </Story.Section>
+
       <Story.Section title="Custom indicator">
         <Progress className="max-w-sm" value={63}>
           <XStack className="mb-2" justify="between">
-            <Progress.Label>Engineering</Progress.Label>
+            <Progress.Label>Installing updates</Progress.Label>
             <Text tone="muted" variant="small">
               63%
             </Text>
           </XStack>
           <Progress.Track>
-            <Progress.Indicator indicatorClassName="bg-chart-2" />
+            <Progress.Indicator className="bg-chart-2" />
           </Progress.Track>
         </Progress>
       </Story.Section>

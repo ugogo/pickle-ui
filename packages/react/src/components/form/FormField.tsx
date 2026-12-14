@@ -63,8 +63,8 @@ function FormFieldRoot({
   const invalid = Boolean(group ? errorMessage : (error ?? fieldError));
   const disabled = Boolean(disabledProp || parent?.disabled || formDisabled);
 
-  // The label focuses the control by this id; `useId` keeps it unique across
-  // forms and rows.
+  // Unlike coss, the field names its control's id, so a label works without one; `useId` keeps it
+  // unique across forms and rows.
   const generatedControlId = React.useId();
   const [ownControlId, setOwnControlId] = React.useState<string>();
   const controlId = ownControlId ?? controlIdProp ?? generatedControlId;

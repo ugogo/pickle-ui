@@ -109,6 +109,21 @@
   }
 }
 
+@theme {
+  --animate-progress-indeterminate: progress-indeterminate 1.5s ease-in-out infinite;
+}
+
+/* A third of the track sweeping across it, from the start side in either direction. */
+@keyframes progress-indeterminate {
+  from {
+    margin-inline-start: -33.3%;
+  }
+
+  to {
+    margin-inline-start: 100%;
+  }
+}
+
 @keyframes scroll-fade-start {
   from {
     --scroll-fade-start: 0px;

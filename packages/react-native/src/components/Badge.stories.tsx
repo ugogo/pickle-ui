@@ -30,15 +30,6 @@ const SEMANTIC_ROWS: { key: BadgeVariant; label: string }[] = [
   { key: 'destructive', label: 'Destructive' },
 ];
 
-const STATUS_ROWS: { key: BadgeVariant; label: string }[] = [
-  { key: 'pending', label: 'Pending' },
-  { key: 'submitted', label: 'Submitted' },
-  { key: 'inProgress', label: 'In progress' },
-  { key: 'inReview', label: 'In review' },
-  { key: 'failed', label: 'Failed' },
-  { key: 'expired', label: 'Expired' },
-];
-
 const SIZE_COLUMNS: { description: string; key: BadgeSize; label: string }[] = [
   { description: 'h-4', key: 'sm', label: 'Small' },
   { description: 'h-4.5', key: 'md', label: 'Medium' },
@@ -67,15 +58,6 @@ export const All: StoryDefinition = {
           cellClassName="min-h-16"
           columns={DISPLAY_COLUMNS}
           rows={SEMANTIC_ROWS}
-        />
-      </Story.Section>
-
-      <Story.Section title="Statuses">
-        <Story.Matrix
-          Cell={BadgeCell}
-          cellClassName="min-h-16"
-          columns={DISPLAY_COLUMNS}
-          rows={STATUS_ROWS}
         />
       </Story.Section>
 

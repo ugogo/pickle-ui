@@ -3,12 +3,12 @@ import * as React from 'react';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
+import { focus } from './styles/focus';
 
 const scrollArea = tv({
   slots: {
     base: 'relative',
-    content: 'min-w-full',
-    corner: 'absolute right-0 bottom-0 bg-transparent',
+    corner: 'absolute inset-e-0 bottom-0 bg-transparent',
     scrollbar: [
       'pointer-events-none absolute flex touch-none p-0.5 opacity-0 transition-opacity',
       'duration-150 select-none',
@@ -22,12 +22,12 @@ const scrollArea = tv({
       'data-[orientation=vertical]:h-(--scroll-area-thumb-height)',
       'data-[orientation=vertical]:w-1.5',
     ],
-    viewport: 'size-full rounded-[inherit] outline-none',
+    viewport: ['size-full rounded-[inherit]', focus.ring],
   },
   variants: {
     orientation: {
       horizontal: { scrollbar: 'inset-x-0 bottom-0 h-2.5 items-center' },
-      vertical: { scrollbar: 'inset-y-0 right-0 w-2.5 justify-center' },
+      vertical: { scrollbar: 'inset-y-0 inset-e-0 w-2.5 justify-center' },
     },
   },
 });
@@ -47,11 +47,15 @@ type ScrollAreaScrollbarProps = React.ComponentProps<typeof ScrollAreaPrimitive.
 type ScrollAreaThumbProps = React.ComponentProps<typeof ScrollAreaPrimitive.Thumb>;
 type ScrollAreaViewportProps = React.ComponentProps<typeof ScrollAreaPrimitive.Viewport>;
 
-function ScrollAreaContent({ className, ...props }: ScrollAreaContentProps) {
+function ScrollAreaContent({ style, ...props }: ScrollAreaContentProps) {
   return (
     <ScrollAreaPrimitive.Content
-      className={cn(styles.content(), className)}
       data-slot="scroll-area-content"
+      // Base UI's inline `min-width: fit-content` lets long text widen a vertical area.
+      style={(state) => ({
+        minWidth: 0,
+        ...(typeof style === 'function' ? style(state) : style),
+      })}
       {...props}
     />
   );

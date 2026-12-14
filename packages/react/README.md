@@ -51,12 +51,20 @@ Create `app.css`:
   html {
     @apply font-sans antialiased;
   }
+
+  #root {
+    @apply isolate;
+  }
 }
 ```
 
 `relative` on `body` anchors the dialog and drawer backdrops: on iOS 26 Safari
 they are positioned absolutely, as a fixed backdrop leaves a gap under the
 toolbar.
+
+`isolate` on the element your app renders into (`#root` here) makes it a
+stacking context, so popups, which render at the end of `body`, paint above a
+`z-index` anywhere in the app.
 
 The font packages are optional. Omit their imports and the `@theme` block to
 use Tailwind's system font stacks.
@@ -103,7 +111,7 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | `@pickle-ui/react/bottom-sheet`                        | `BottomSheet`, rising from below, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`            |
 | `@pickle-ui/react/button`                              | `Button`, `buttonVariants`                                                                                                           |
 | `@pickle-ui/react/card`                                | `Card` with `Header`, `Title`, `Description`, `Action`, `Content`, `Footer`                                                          |
-| `@pickle-ui/react/checkbox`                            | `Checkbox` with `Label`                                                                                                              |
+| `@pickle-ui/react/checkbox`                            | `Checkbox`, with an optional `label`                                                                                                 |
 | `@pickle-ui/react/checkbox-group`                      | `CheckboxGroup`, checkboxes sharing one array value, with an optional select-all parent                                              |
 | `@pickle-ui/react/color-picker`                        | `ColorPicker` with `Trigger`, `Content`, `Area`, `HueSlider`, `AlphaSlider`, `Swatch`, `Input`, …                                    |
 | `@pickle-ui/react/dialog`                              | `Dialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`                                     |
@@ -123,7 +131,7 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | `@pickle-ui/react/separator`                           | `Separator`                                                                                                                          |
 | `@pickle-ui/react/slider`                              | `Slider` with `Label`, `Value`, `Marks`                                                                                              |
 | `@pickle-ui/react/spinner`                             | `Spinner`                                                                                                                            |
-| `@pickle-ui/react/switch`                              | `Switch` with `Label`                                                                                                                |
+| `@pickle-ui/react/switch`                              | `Switch`, with an optional `label`                                                                                                   |
 | `@pickle-ui/react/table`                               | `Table` with `Header`, `Body`, `Footer`, `Row`, `Head`, `Cell`, `Caption`                                                            |
 | `@pickle-ui/react/tabs`                                | `Tabs` with `List`, `Tab`, `Panel`                                                                                                   |
 | `@pickle-ui/react/text`                                | `Text`, `textVariants` for headings and body copy                                                                                    |

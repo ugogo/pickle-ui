@@ -215,9 +215,10 @@ function AutocompleteList({ className, ...props }: AutocompleteListProps) {
 
 function AutocompleteRoot<Item>({
   mode = 'list',
-  // The inline modes write the highlighted suggestion over the text being typed.
+  // Unlike coss, Enter picks the first match. The inline modes write it over the typed text.
   autoHighlight = mode === 'list' || mode === 'none',
   items,
+  // Unlike coss, a click or Tab shows the suggestions, so they are found without typing.
   openOnInputClick = true,
   ...props
 }: AutocompleteProps<Item>) {

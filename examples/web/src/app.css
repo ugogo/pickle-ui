@@ -37,6 +37,11 @@
   html {
     @apply font-sans antialiased;
   }
+
+  /* A stacking context for the app, so popups portaled into `body` paint above all of it. */
+  #root {
+    @apply isolate;
+  }
 }
 
 /*

@@ -1,7 +1,12 @@
-import * as React from 'react';
+'use client';
+
+import type * as React from 'react';
+
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 
 import { tv } from '../lib/tv';
-import { Text, type TextProps } from './Text';
+import { type TextProps, textVariants } from './Text';
 
 const card = tv({
   slots: {
@@ -35,11 +40,11 @@ const styles = card();
 
 type CardActionProps = React.ComponentProps<'div'>;
 type CardContentProps = React.ComponentProps<'div'>;
-type CardDescriptionProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
+type CardDescriptionProps = Pick<TextProps, 'truncate' | 'weight'> & useRender.ComponentProps<'p'>;
 type CardFooterProps = React.ComponentProps<'div'>;
 type CardHeaderProps = React.ComponentProps<'div'>;
-type CardProps = React.ComponentProps<'div'>;
-type CardTitleProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
+type CardProps = useRender.ComponentProps<'div'>;
+type CardTitleProps = Pick<TextProps, 'truncate' | 'weight'> & useRender.ComponentProps<'h3'>;
 
 function CardAction({ className, ...props }: CardActionProps) {
   return <div className={styles.action({ className })} data-slot="card-action" {...props} />;
@@ -49,16 +54,31 @@ function CardContent({ className, ...props }: CardContentProps) {
   return <div className={styles.content({ className })} data-slot="card-content" {...props} />;
 }
 
-function CardDescription({ className, ...props }: CardDescriptionProps) {
-  return (
-    <Text
-      className={styles.description({ className })}
-      data-slot="card-description"
-      tone="muted"
-      variant="body"
-      {...props}
-    />
-  );
+function CardDescription({
+  className,
+  ref,
+  render,
+  truncate,
+  weight,
+  ...props
+}: CardDescriptionProps) {
+  const defaultProps = {
+    className: textVariants({
+      className: styles.description({ className }),
+      tone: 'muted',
+      truncate,
+      variant: 'body',
+      weight,
+    }),
+    'data-slot': 'card-description',
+  };
+
+  return useRender({
+    defaultTagName: 'p',
+    props: mergeProps<'p'>(defaultProps, props),
+    ref,
+    render,
+  });
 }
 
 function CardFooter({ className, ...props }: CardFooterProps) {
@@ -69,14 +89,34 @@ function CardHeader({ className, ...props }: CardHeaderProps) {
   return <div className={styles.header({ className })} data-slot="card-header" {...props} />;
 }
 
-function CardRoot({ className, ...props }: CardProps) {
-  return <div className={styles.base({ className })} data-slot="card" {...props} />;
+function CardRoot({ className, ref, render, ...props }: CardProps) {
+  const defaultProps = { className: styles.base({ className }), 'data-slot': 'card' };
+
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(defaultProps, props),
+    ref,
+    render,
+  });
 }
 
-function CardTitle({ className, ...props }: CardTitleProps) {
-  return (
-    <Text className={styles.title({ className })} data-slot="card-title" variant="h3" {...props} />
-  );
+function CardTitle({ className, ref, render, truncate, weight, ...props }: CardTitleProps) {
+  const defaultProps = {
+    className: textVariants({
+      className: styles.title({ className }),
+      truncate,
+      variant: 'h3',
+      weight,
+    }),
+    'data-slot': 'card-title',
+  };
+
+  return useRender({
+    defaultTagName: 'h3',
+    props: mergeProps<'h3'>(defaultProps, props),
+    ref,
+    render,
+  });
 }
 
 const Card = Object.assign(CardRoot, {

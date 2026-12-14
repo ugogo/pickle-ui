@@ -196,6 +196,9 @@ export const All: StoryDefinition = {
           <Button render={<a href="#settings" />} size="sm" variant="ghost">
             Settings
           </Button>
+          <Button disabled render={<a href="#billing" />} variant="outline">
+            Billing (disabled)
+          </Button>
         </div>
       </Story.Section>
     </Story.Layout>

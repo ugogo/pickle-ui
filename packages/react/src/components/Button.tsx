@@ -18,6 +18,7 @@ const buttonVariants = tv({
     'pointer-coarse:after:absolute pointer-coarse:after:size-full',
     'pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11',
     'disabled:pointer-events-none disabled:opacity-64',
+    'aria-disabled:pointer-events-none aria-disabled:opacity-64',
     'data-loading:select-none data-loading:text-transparent',
     "[&_svg:not([class*='opacity-'])]:opacity-80",
     "[&_svg:not([class*='size-'])]:size-4",
@@ -150,9 +151,13 @@ function Button({
   ...props
 }: ButtonProps) {
   // A rendered element such as a link has no `disabled` or `type`: it only
-  // reports the state through `aria-disabled`.
+  // reports the state through `aria-disabled`. A component, such as
+  // `Dialog.Trigger`, takes `disabled` itself.
   const isNativeButton = render === undefined;
   const isDisabled = Boolean(loading || disabled);
+  const renderType = React.isValidElement(render) ? render.type : undefined;
+  const takesDisabled = isNativeButton || typeof renderType !== 'string' || renderType === 'button';
+  const isDisabledElement = isDisabled && !takesDisabled;
   const iconSides = getIconSides(children);
   const defaultProps = {
     'aria-disabled': (isNativeButton ? loading : isDisabled) || undefined,
@@ -184,7 +189,9 @@ function Button({
     'data-size': size,
     'data-slot': 'button',
     'data-variant': variant,
-    disabled: isNativeButton ? isDisabled : undefined,
+    disabled: takesDisabled ? isDisabled : undefined,
+    onClick: isDisabledElement ? (event: React.MouseEvent) => event.preventDefault() : undefined,
+    tabIndex: isDisabledElement ? -1 : undefined,
     type: isNativeButton ? (type ?? 'button') : type,
   };
 

@@ -70,7 +70,7 @@ const bottomSheet = tv({
     },
     // Where the sheet rests, as `SnapPointsContext` holds it. Base UI's progress hides the backdrop
     // at a lower snap point; keep it whole. The panel scrolls once the sheet is at its top snap
-    // point, so a drag below it moves the sheet.
+    // point, so a drag below it moves the sheet. Unlike coss: the content is reached by raising it.
     snapState: {
       lower: { backdrop: 'opacity-100', panel: 'overflow-hidden' },
       none: {},

@@ -14,6 +14,7 @@ const input = tv({
     { className: { base: 'leading-7.5' }, size: 'md', type: 'file' },
     { className: { base: 'leading-8.5' }, size: 'lg', type: 'file' },
   ],
+  // Unlike coss, one element: an inset shadow draws the highlight a wrapper held.
   slots: {
     base: [
       'w-full min-w-0',

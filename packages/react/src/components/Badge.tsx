@@ -1,4 +1,7 @@
-import * as React from 'react';
+'use client';
+
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
@@ -31,37 +34,36 @@ const badgeVariants = tv({
       destructive:
         'bg-destructive text-destructive-foreground [button&,a&]:hover:bg-destructive/90',
       error: 'bg-destructive-subtle text-destructive-subtle-foreground',
-      expired: 'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
-      failed: 'bg-destructive-subtle text-destructive-subtle-foreground',
       info: 'bg-info-subtle text-info-subtle-foreground',
-      inProgress: 'bg-info-subtle text-info-subtle-foreground',
-      inReview: 'bg-warning-subtle text-warning-subtle-foreground',
       outline: [
         'border-input bg-background text-foreground',
         'dark:bg-input/32 dark:[button&,a&]:hover:bg-input/48',
         '[button&,a&]:hover:bg-accent/50',
       ],
-      pending: 'bg-warning-subtle text-warning-subtle-foreground',
       secondary: 'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
-      submitted: 'bg-info-subtle text-info-subtle-foreground',
       success: 'bg-success-subtle text-success-subtle-foreground',
       warning: 'bg-warning-subtle text-warning-subtle-foreground',
     },
   },
 });
 
-interface BadgeProps extends React.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
+interface BadgeProps extends useRender.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
 
-function Badge({ className, size = 'md', variant = 'default', ...props }: BadgeProps) {
-  return (
-    <span
-      className={badgeVariants({ className, size, variant })}
-      data-size={size}
-      data-slot="badge"
-      data-variant={variant}
-      {...props}
-    />
-  );
+/** Use `render` for a badge that is a link or a button: `<Badge render={<a href="/inbox" />}>`. */
+function Badge({ className, ref, render, size = 'md', variant = 'default', ...props }: BadgeProps) {
+  const defaultProps = {
+    className: badgeVariants({ className, size, variant }),
+    'data-size': size,
+    'data-slot': 'badge',
+    'data-variant': variant,
+  };
+
+  return useRender({
+    defaultTagName: 'span',
+    props: mergeProps<'span'>(defaultProps, props),
+    ref,
+    render,
+  });
 }
 
 export { Badge, badgeVariants };

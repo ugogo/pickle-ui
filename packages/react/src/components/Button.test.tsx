@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { Button } from './Button';
+import { Dialog } from './Dialog';
 
 describe('Button', () => {
   it('renders its children and defaults to type="button"', () => {
@@ -128,6 +129,38 @@ describe('Button', () => {
     const link = screen.getByRole('link', { name: 'Documentation' });
     expect(link).toHaveAttribute('aria-disabled', 'true');
     expect(link).not.toHaveAttribute('disabled');
+  });
+
+  it('keeps a disabled link out of reach', () => {
+    render(
+      <Button disabled render={<a href="/docs" />}>
+        Documentation
+      </Button>,
+    );
+
+    const link = screen.getByRole('link', { name: 'Documentation' });
+    expect(link).toHaveAttribute('tabindex', '-1');
+    expect(link).toHaveClass('aria-disabled:pointer-events-none', 'aria-disabled:opacity-64');
+    expect(fireEvent.click(link)).toBe(false);
+  });
+
+  it('passes disabled to a component it renders', () => {
+    render(
+      <Dialog>
+        <Button disabled render={<Dialog.Trigger />}>
+          Open
+        </Button>
+        <Dialog.Content>
+          <Dialog.Title>Dialog</Dialog.Title>
+        </Dialog.Content>
+      </Dialog>,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Open' });
+    fireEvent.click(trigger);
+
+    expect(trigger).toBeDisabled();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('does not shrink a link on press', () => {
