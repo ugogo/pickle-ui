@@ -283,6 +283,7 @@ const FEATURES: Record<string, () => React.ReactNode> = {
   tags: CreatableTags,
 };
 
+/** Without `Autocomplete.Empty`, text that matches nothing shows no popup. */
 export const Default: StoryDefinition = {
   render: () => (
     <Autocomplete items={['Apple', 'Banana', 'Cherry', 'Mango', 'Orange', 'Pear']}>
@@ -293,6 +294,7 @@ export const Default: StoryDefinition = {
         showClear
       />
       <Autocomplete.Content>
+        <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
         <Autocomplete.List>
           {(fruit: string) => (
             <Autocomplete.Item key={fruit} value={fruit}>
@@ -334,72 +336,6 @@ export const Grouped: StoryDefinition = {
       </Autocomplete.Content>
     </Autocomplete>
   ),
-};
-
-/** Without `Autocomplete.Empty`, text that matches nothing shows no popup. */
-export const WithEmptyMessage: StoryDefinition = {
-  render: () => (
-    <Autocomplete items={['Apple', 'Banana', 'Cherry', 'Mango', 'Orange', 'Pear']}>
-      <Autocomplete.Input aria-label="Fruit" className="max-w-xs" placeholder="Type “zzz”" />
-      <Autocomplete.Content>
-        <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
-        <Autocomplete.List>
-          {(fruit: string) => (
-            <Autocomplete.Item key={fruit} value={fruit}>
-              {fruit}
-            </Autocomplete.Item>
-          )}
-        </Autocomplete.List>
-      </Autocomplete.Content>
-    </Autocomplete>
-  ),
-};
-
-/** The app adds the typed text to `items` as a last one, and keeps it once picked. */
-export const Creatable: StoryDefinition = {
-  render: () => {
-    const [fruits, setFruits] = React.useState(['Apple', 'Banana', 'Cherry']);
-    const [text, setText] = React.useState('');
-    const name = text.trim();
-    const isNew =
-      name !== '' && !fruits.some((fruit) => fruit.toLowerCase() === name.toLowerCase());
-
-    return (
-      <Autocomplete
-        items={isNew ? [...fruits, name] : fruits}
-        onValueChange={(nextText, { reason }) => {
-          setText(nextText);
-
-          if (reason === 'item-press') {
-            setFruits([...new Set([...fruits, nextText])]);
-          }
-        }}
-        value={text}
-      >
-        <Autocomplete.Input
-          aria-label="Fruit"
-          className="max-w-xs"
-          placeholder="Type a new fruit…"
-        />
-        <Autocomplete.Content>
-          <Autocomplete.List>
-            {(fruit: string) => (
-              <Autocomplete.Item key={fruit} value={fruit}>
-                {fruits.includes(fruit) ? (
-                  fruit
-                ) : (
-                  <>
-                    <IconPlus aria-hidden="true" className="text-muted-foreground" />
-                    Create "{fruit}"
-                  </>
-                )}
-              </Autocomplete.Item>
-            )}
-          </Autocomplete.List>
-        </Autocomplete.Content>
-      </Autocomplete>
-    );
-  },
 };
 
 export const InForm: StoryDefinition = {

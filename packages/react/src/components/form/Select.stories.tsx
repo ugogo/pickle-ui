@@ -6,6 +6,7 @@ import { z } from 'zod/v4';
 
 import { cn } from '../../lib/utils';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { Text } from '../Text';
 import { Form } from './Form';
 import { Select } from './Select';
 
@@ -91,42 +92,17 @@ export const Default: StoryDefinition = {
         <Select.Value />
       </Select.Trigger>
       <Select.Content>
-        <Select.Item value="designer">Designer</Select.Item>
-        <Select.Item value="engineer">Engineer</Select.Item>
-        <Select.Item value="manager">Manager</Select.Item>
-      </Select.Content>
-    </Select>
-  ),
-};
-
-export const WithPlaceholder: StoryDefinition = {
-  render: () => (
-    <Select>
-      <Select.Trigger aria-label="Theme" className="w-56">
-        <Select.Value placeholder="Select a theme" />
-      </Select.Trigger>
-      <Select.Content>
         <Select.Group>
-          <Select.GroupLabel>Theme</Select.GroupLabel>
-          <Select.Item value="light">Light</Select.Item>
-          <Select.Item value="dark">Dark</Select.Item>
-          <Select.Item value="system">System</Select.Item>
+          <Select.GroupLabel>Product</Select.GroupLabel>
+          <Select.Item value="designer">Designer</Select.Item>
+          <Select.Item value="engineer">Engineer</Select.Item>
         </Select.Group>
-      </Select.Content>
-    </Select>
-  ),
-};
-
-export const Multiple: StoryDefinition = {
-  render: () => (
-    <Select defaultValue={['light', 'dark']} multiple>
-      <Select.Trigger aria-label="Themes" className="w-56">
-        <Select.Value placeholder="Themes" />
-      </Select.Trigger>
-      <Select.Content>
-        <Select.Item value="light">Light</Select.Item>
-        <Select.Item value="dark">Dark</Select.Item>
-        <Select.Item value="system">System</Select.Item>
+        <Select.Separator />
+        <Select.Group>
+          <Select.GroupLabel>Operations</Select.GroupLabel>
+          <Select.Item value="manager">Manager</Select.Item>
+          <Select.Item value="recruiter">Recruiter</Select.Item>
+        </Select.Group>
       </Select.Content>
     </Select>
   ),
@@ -158,11 +134,17 @@ export const CustomItems: StoryDefinition = {
   ),
 };
 
+/** An empty value shows the placeholder. `multiple` holds an array. */
 export const InForm: StoryDefinition = {
   render: () => {
     const form = useForm({
-      defaultValues: { role: '' },
-      resolver: zodResolver(z.object({ role: z.string().min(1, 'Select a role.') })),
+      defaultValues: { role: '', teams: ['design'] },
+      resolver: zodResolver(
+        z.object({
+          role: z.string().min(1, 'Select a role.'),
+          teams: z.array(z.string()).min(1, 'Select at least one team.'),
+        }),
+      ),
     });
 
     return (
@@ -176,6 +158,18 @@ export const InForm: StoryDefinition = {
               <Form.Select.Item value="designer">Designer</Form.Select.Item>
               <Form.Select.Item value="engineer">Engineer</Form.Select.Item>
               <Form.Select.Item value="manager">Manager</Form.Select.Item>
+            </Form.Select.Content>
+          </Form.Select>
+        </Form.Field>
+        <Form.Field label="Teams" name="teams">
+          <Form.Select multiple>
+            <Form.Select.Trigger>
+              <Form.Select.Value placeholder="Select teams" />
+            </Form.Select.Trigger>
+            <Form.Select.Content>
+              <Form.Select.Item value="design">Design</Form.Select.Item>
+              <Form.Select.Item value="platform">Platform</Form.Select.Item>
+              <Form.Select.Item value="growth">Growth</Form.Select.Item>
             </Form.Select.Content>
           </Form.Select>
         </Form.Field>
@@ -197,19 +191,24 @@ export const All: StoryDefinition = {
         />
       </Story.Section>
 
-      <Story.Section title="Long list over the trigger">
-        <Select defaultValue="50">
-          <Select.Trigger aria-label="Quantity" className="w-44">
-            <Select.Value />
-          </Select.Trigger>
-          <Select.Content position="item-aligned">
-            {QUANTITIES.map((quantity) => (
-              <Select.Item key={quantity} value={quantity}>
-                {quantity}
-              </Select.Item>
-            ))}
-          </Select.Content>
-        </Select>
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            A list taller than the screen, opened over the trigger
+          </Text>
+          <Select defaultValue="50">
+            <Select.Trigger aria-label="Quantity" className="w-44">
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Content position="item-aligned">
+              {QUANTITIES.map((quantity) => (
+                <Select.Item key={quantity} value={quantity}>
+                  {quantity}
+                </Select.Item>
+              ))}
+            </Select.Content>
+          </Select>
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

@@ -73,6 +73,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 
 - **Exported components**: one top-level file per component in `src/components` (e.g. `Button.tsx`, `Card.tsx`), each with a co-located `*.stories.tsx` for Storybook and a `*.test.tsx`.
 - **Form components**: form controls (e.g. `Input.tsx`, `Select.tsx`, `Checkbox.tsx`) and the React Hook Form bindings (`Form.tsx`, `FormInput.tsx`, …) live in `src/components/form`, with stories titled `components/Form/<Name>`.
+- **Layout components**: `Flex`, `Grid`, `XStack` and `YStack` live in `src/components/layout`, with stories titled `components/Layout/<Name>`. Their subpaths don't change (`@pickle-ui/react/flex`).
 - **Subpath entries**: each exported component gets a `src/entries/<kebab-name>.ts` exporting it and its types, so consumers can import `@pickle-ui/react/<kebab-name>`. `src/index.ts` only re-exports every entry (`export * from './entries/<kebab-name>'`).
 - **Helpers**: private components, functions and Storybook-only utilities belong in `src/components/helpers` (e.g. `separate.tsx`, `layout.ts`). Name a Storybook-only file `Story*.tsx`: the build leaves those out. oxlint stops `src/index.ts` and the entries from importing `helpers` or `styles`.
 - **Implementation modules**: a large component may keep its implementation in a separate file next to its facade (e.g. `form/ColorPickerPrimitive.tsx` behind `form/ColorPicker.tsx`). Only the facade is public; the implementation module is never exported from `src/index.ts` or an entry.
@@ -82,7 +83,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props pick classes is a `tv` itself (`dialog`, React Native's `field`).
   - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant. One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
   - Keep a look with one user in its component, and repeat one or two classes rather than share them.
-- Stories and components import helpers from `./helpers/…` (`../helpers/…` from `src/components/form`).
+- Stories and components import helpers from `./helpers/…` (`../helpers/…` from `src/components/form` and `src/components/layout`).
 - Imports inside `src` are relative, never the `@/` alias: the examples compile `src` directly, where the alias doesn't resolve. oxlint rejects `@/` imports there; convert the ones the `shadcn` CLI writes (its `components.json` aliases still read `paths` in `tsconfig.json`).
 
 ## Public API
@@ -140,25 +141,26 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 
 ## Stories
 
-A story file has two kinds of story, for two readers. `src/stories.test.ts` checks their order and that only `All` draws with `Story.*`.
+A story file has two kinds of story, for two readers. `src/stories.test.ts` checks their number, their order and the shape of `All`.
 
 - **Usage stories** come first, `Default` before the others. Each is one composition a consumer would copy.
+  - A file has three at most: `Default` and the two that show the most of the API. Merge two related compositions rather than add a fourth.
   - They are the examples of record: `src` ships, and the agent skills send consumers to them. Cross-component recipes go in the README.
   - Write the JSX out in `render`, with the public API only and realistic content. No `Story.*`, no helper component, no module-level data: the story reads on its own.
   - The exception is a story about a component of the consumer's own (`Select`'s `CustomItems`): that component sits right above the story.
   - State lives in the render function: `render: () => { const [open, setOpen] = React.useState(false); … }`.
   - A component without parts writes `Default` with `args`, so Controls drive it.
-  - Name a story after what it shows (`WithIcon`, `Controlled`, `Vertical`). One per composition, never one per variant value: the matrix shows those.
-- **`All`** comes last and is optional. It is the page for visual review.
-  - It holds what nobody copies: the variants and states side by side, the anatomy, and the stress cases (overflow, very long content, nesting).
-  - It is a `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width. Variants go in a `Story.Matrix` of `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, drawn by a `…Cell` component.
-  - It sets `parameters: { layout: 'fullscreen' }`. The meta sets no layout.
-- A section is a usage story when a consumer would build a feature from it, and belongs in `All` when it only checks rendering.
+  - Name a story after what it shows (`WithIcon`, `Controlled`, `Vertical`), never after a variant value: the matrix shows those.
+- **`All`** comes last. It is the page for visual review, and has one shape in every file.
+  - It is a `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width, and sets `parameters: { layout: 'fullscreen' }`. The meta sets no layout.
+  - Its sections each hold one `Story.Matrix`: variants and states first, then sizes, then any other comparison. A matrix takes `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, and a `…Cell` component.
+  - After the matrices come two optional sections, titled `Anatomy` (parts and hit areas) and `Edge cases` (overflow, very long content, nesting), in that order.
+  - A component with nothing to compare in a matrix has no `All`.
 - Stories have no `play` function: behavior is tested in `<Name>.test.tsx`.
 
 ## Adding a component
 
-1. `src/components/<Name>.tsx` (or `src/components/form/<Name>.tsx` for a form control) following the Component API above.
+1. `src/components/<Name>.tsx` (`src/components/form/<Name>.tsx` for a form control, `src/components/layout/<Name>.tsx` for a layout component) following the Component API above.
 2. `<Name>.stories.tsx` following [Stories](#stories), copied from its closest sibling's story (`Drawer` for a sheet, `Popover` for a popup); and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
 3. Export the compound and its prop types from `src/entries/<kebab-name>.ts`, and add `export * from './entries/<kebab-name>'` to `src/index.ts`.
 4. A form control that React Hook Form should drive also gets a `Form<Name>.tsx` binding attached to `Form`.

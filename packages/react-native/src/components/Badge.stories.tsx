@@ -5,8 +5,8 @@ import { IconCheck } from '@tabler/icons-react-native';
 import { useColorToken } from '../hooks/useColorToken';
 import { Badge, type BadgeProps } from './Badge';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
+import { XStack } from './layout/XStack';
 import { Text } from './Text';
-import { XStack } from './XStack';
 
 const meta = {
   // `children` is required, so stories written with `render` need a value.

@@ -12,12 +12,12 @@ The package documents its installed version. Paths below start at `node_modules/
 1. **Check the setup.** The app's global stylesheet imports `@pickle-ui/react-native/styles.css`, and `metro.config.js` wraps its config in `withUniwindConfig`. If either is missing, apply all of `README.md` § Install.
 2. **Pick the components** from the table of `README.md` § Exports. It lists every export with its subpath, parts, props and variant values. A web component missing from it (`Dialog`, `Menu`, `Select`, …) doesn't exist here: build it from the exports and token classes.
 3. **Read the list under that table** for each component you use: it says where native differs from the web.
-4. **Read each component's usage stories**: `src/components/<Name>.stories.tsx`, or `src/components/form/<Name>.stories.tsx` for a form control. Start at `export const Default`: every story from there to `All` is a composition to copy, and the code above it serves `All`. Stories import from `./<Name>`: in an app, import from the subpath.
+4. **Read each component's usage stories**: `src/components/<Name>.stories.tsx` (`form/<Name>` for a form control, `layout/<Name>` for `Flex`, `Grid` and the stacks). Start at `export const Default`: every story from there to `All` is a composition to copy, and the code above it serves `All`. Stories import from `./<Name>`: in an app, import from the subpath.
 5. **Read the source for a prop the stories don't show**: `<Name>.tsx` beside the stories.
 6. **Write the UI** by the [rules](#rules).
 7. **Typecheck and run the project's tests.** You are done when both pass and every rule holds for the code you wrote.
 
-`All`, the last story of a file, is the library's review page. It draws with `helpers/Story`, which the package doesn't export: leave it.
+`All`, the last story of most files, is the library's review page. It draws with `helpers/Story`, which the package doesn't export: leave it.
 
 ## Rules
 

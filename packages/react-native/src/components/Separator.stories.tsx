@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
+import { XStack } from './layout/XStack';
+import { YStack } from './layout/YStack';
 import { Separator } from './Separator';
 import { Text } from './Text';
-import { XStack } from './XStack';
-import { YStack } from './YStack';
 
 const meta = {
   component: Separator,

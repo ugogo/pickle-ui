@@ -8,8 +8,8 @@ import { z } from 'zod/v4';
 
 import { useColorToken } from '../../hooks/useColorToken';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
-import { YStack } from '../YStack';
 import { Form } from './Form';
 import { InputGroup } from './InputGroup';
 
@@ -129,49 +129,36 @@ export const Default: StoryDefinition = {
   },
 };
 
-/** `InputGroup.Button` sits at the end; an icon alone needs an `accessibilityLabel`. */
+/**
+ * `InputGroup.Button` sits at the end; an icon alone needs an
+ * `accessibilityLabel`. `InputGroup.Input` takes the state props.
+ */
 export const WithButton: StoryDefinition = {
   render: () => {
+    const [password, setPassword] = React.useState('');
     const [visible, setVisible] = React.useState(false);
     const color = useColorToken('foreground');
     const Icon = visible ? IconEyeOff : IconEye;
 
     return (
-      <InputGroup className="max-w-sm">
-        <InputGroup.Input
-          accessibilityLabel="Password"
-          autoComplete="current-password"
-          placeholder="Enter your password"
-          secureTextEntry={!visible}
-        />
-        <InputGroup.Button
-          accessibilityLabel={visible ? 'Hide password' : 'Show password'}
-          onPress={() => setVisible(!visible)}
-        >
-          <Icon color={color} size={16} strokeWidth={2} />
-        </InputGroup.Button>
-      </InputGroup>
-    );
-  },
-};
-
-/** `InputGroup.Input` takes the state props; a text addon is written as a string. */
-export const Controlled: StoryDefinition = {
-  render: () => {
-    const [amount, setAmount] = React.useState('1200');
-
-    return (
       <YStack className="max-w-sm" gap={2}>
         <InputGroup>
-          <InputGroup.Addon>$</InputGroup.Addon>
           <InputGroup.Input
-            accessibilityLabel="Amount in USD"
-            inputMode="decimal"
-            onChangeText={setAmount}
-            value={amount}
+            accessibilityLabel="Password"
+            autoComplete="new-password"
+            onChangeText={setPassword}
+            placeholder="Choose a password"
+            secureTextEntry={!visible}
+            value={password}
           />
+          <InputGroup.Button
+            accessibilityLabel={visible ? 'Hide password' : 'Show password'}
+            onPress={() => setVisible(!visible)}
+          >
+            <Icon color={color} size={16} strokeWidth={2} />
+          </InputGroup.Button>
         </InputGroup>
-        <Text tone="muted">Monthly budget: ${amount || '0'}</Text>
+        <Text tone="muted">{password.length} of 12 characters.</Text>
       </YStack>
     );
   },
@@ -218,5 +205,3 @@ export const All: StoryDefinition = {
     </Story.Layout>
   ),
 };
-
-// Below `All`: the cells draw with `Story.Icon`, which only `All` may use.

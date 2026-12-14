@@ -50,11 +50,6 @@ export const Default: StoryDefinition = {
   args: { defaultChecked: true, label: 'Notifications' },
 };
 
-/** Without a `label`, name the switch with `aria-label`, as in a table row. */
-export const WithoutLabel: StoryDefinition = {
-  render: () => <Switch aria-label="Enable Ada Lovelace" defaultChecked />,
-};
-
 export const Controlled: StoryDefinition = {
   render: () => {
     const [checked, setChecked] = React.useState(false);
@@ -100,10 +95,15 @@ export const All: StoryDefinition = {
         />
       </Story.Section>
 
-      <Story.Section title="Right to left">
-        <div className="flex gap-6" dir="rtl">
-          <Switch label="مطفأ" />
-          <Switch defaultChecked label="مفعّل" />
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Right to left
+          </Text>
+          <div className="flex gap-6" dir="rtl">
+            <Switch label="مطفأ" />
+            <Switch defaultChecked label="مفعّل" />
+          </div>
         </div>
       </Story.Section>
     </Story.Layout>

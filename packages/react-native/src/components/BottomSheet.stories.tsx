@@ -8,7 +8,6 @@ import { z } from 'zod/v4';
 
 import { BottomSheet } from './BottomSheet';
 import { Form } from './form/Form';
-import { Input } from './form/Input';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Text } from './Text';
 
@@ -112,60 +111,17 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** `showCloseButton` adds a close button to the corner, for a sheet without a footer. */
-export const WithCloseButton: StoryDefinition = {
-  render: () => (
-    <BottomSheet>
-      <BottomSheet.Trigger variant="outline">Share</BottomSheet.Trigger>
-      <BottomSheet.Content showCloseButton>
-        <BottomSheet.Header>
-          <BottomSheet.Title>Share link</BottomSheet.Title>
-          <BottomSheet.Description>
-            Anyone with the link can view this project.
-          </BottomSheet.Description>
-        </BottomSheet.Header>
-        <BottomSheet.Panel>
-          <Input readOnly value="https://pickle-ui.dev/p/8f2a" />
-        </BottomSheet.Panel>
-      </BottomSheet.Content>
-    </BottomSheet>
-  ),
-};
-
-/** `BottomSheet.Panel` scrolls between the header and the footer, which stay in view. */
-export const ScrollingPanel: StoryDefinition = {
-  render: () => (
-    <BottomSheet>
-      <BottomSheet.Trigger variant="outline">Activity</BottomSheet.Trigger>
-      <BottomSheet.Content>
-        <BottomSheet.Header>
-          <BottomSheet.Title>Activity</BottomSheet.Title>
-          <BottomSheet.Description>The last 24 deployments.</BottomSheet.Description>
-        </BottomSheet.Header>
-        <BottomSheet.Panel contentContainerClassName="gap-2">
-          {Array.from({ length: 24 }, (_, index) => (
-            <View className="border-border rounded-lg border px-3 py-2" key={index}>
-              <Text>Deployment #{240 - index}</Text>
-            </View>
-          ))}
-        </BottomSheet.Panel>
-        <BottomSheet.Footer>
-          <BottomSheet.Close variant="outline">Close</BottomSheet.Close>
-        </BottomSheet.Footer>
-      </BottomSheet.Content>
-    </BottomSheet>
-  ),
-};
-
 /**
  * A snap point up to 1 is a fraction of the screen's height, a larger one a
  * height in points. This sheet rests at half and drags up to 90%.
+ * `showCloseButton` adds a close button to the corner, for a sheet without a
+ * footer.
  */
 export const SnapPoints: StoryDefinition = {
   render: () => (
     <BottomSheet snapPoints={[0.5, 0.9]}>
       <BottomSheet.Trigger variant="outline">Notifications</BottomSheet.Trigger>
-      <BottomSheet.Content>
+      <BottomSheet.Content showCloseButton>
         <BottomSheet.Header>
           <BottomSheet.Title>Notifications</BottomSheet.Title>
           <BottomSheet.Description>12 since your last visit.</BottomSheet.Description>

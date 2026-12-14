@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { Story } from './helpers/Story';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
+import { XStack } from './layout/XStack';
 import { Spinner } from './Spinner';
 import { Text } from './Text';
-import { XStack } from './XStack';
 
 const meta = {
   component: Spinner,
@@ -12,6 +12,26 @@ const meta = {
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
+
+// The keys are the classes: written out in full so Uniwind finds them.
+const SIZE_COLUMNS = [
+  { description: '16px', key: 'size-4', label: 'size-4' },
+  { description: '24px, the default', key: 'size-6', label: 'size-6' },
+  { description: '32px', key: 'size-8', label: 'size-8' },
+];
+
+const COLOR_ROWS = [
+  { description: 'text-foreground', key: 'text-foreground', label: 'Default' },
+  {
+    description: 'text-muted-foreground',
+    key: 'text-muted-foreground',
+    label: 'Muted',
+  },
+];
+
+function SpinnerCell({ column, row }: ComponentMatrixCellProps) {
+  return <Spinner className={`${column.key} ${row.key}`} />;
+}
 
 /** Announced as "Loading" unless `accessibilityLabel` renames it. */
 export const Default: StoryDefinition = {
@@ -32,12 +52,8 @@ export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-3xl" title="Spinner">
-      <Story.Section title="Sizes">
-        <XStack align="center" gap={6}>
-          <Spinner className="size-4" />
-          <Spinner className="size-6" />
-          <Spinner className="size-8" />
-        </XStack>
+      <Story.Section title="Sizes and colors">
+        <Story.Matrix Cell={SpinnerCell} columns={SIZE_COLUMNS} rows={COLOR_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

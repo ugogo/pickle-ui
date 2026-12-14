@@ -7,9 +7,9 @@ import { z } from 'zod/v4';
 
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { XStack } from '../layout/XStack';
+import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
-import { XStack } from '../XStack';
-import { YStack } from '../YStack';
 import { Form } from './Form';
 import { Input } from './Input';
 
@@ -90,27 +90,28 @@ export const Default: StoryDefinition = {
   },
 };
 
+/** An `Input` and a `Button` of the same `size` share a height. */
 export const Controlled: StoryDefinition = {
   render: () => {
     const [name, setName] = React.useState('Weekend groceries');
 
     return (
       <YStack className="max-w-sm" gap={2}>
-        <Input accessibilityLabel="List name" onChangeText={setName} value={name} />
+        <XStack gap={2}>
+          <Input
+            accessibilityLabel="List name"
+            className="flex-1"
+            onChangeText={setName}
+            value={name}
+          />
+          <Button onPress={() => setName('')} variant="outline">
+            Clear
+          </Button>
+        </XStack>
         <Text tone="muted">Saved as: {name.trim() || 'Untitled list'}</Text>
       </YStack>
     );
   },
-};
-
-/** An `Input` and a `Button` of the same `size` share a height. */
-export const WithButton: StoryDefinition = {
-  render: () => (
-    <XStack className="max-w-sm" gap={2}>
-      <Input accessibilityLabel="Email" className="flex-1" inputMode="email" placeholder="Email" />
-      <Button variant="outline">Subscribe</Button>
-    </XStack>
-  ),
 };
 
 export const InForm: StoryDefinition = {

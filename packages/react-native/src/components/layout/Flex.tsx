@@ -1,11 +1,10 @@
-import * as React from 'react';
+import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
-import { tv } from '../lib/tv';
-import { layout } from './helpers/layout';
+import { tv } from '../../lib/tv';
+import { layout } from '../helpers/layout';
 
 const flex = tv({
-  base: 'flex',
   extend: layout,
   variants: {
     direction: {
@@ -22,35 +21,28 @@ const flex = tv({
   },
 });
 
-type FlexProps = Omit<React.ComponentProps<'div'>, keyof VariantProps<typeof flex>> &
-  VariantProps<typeof flex> & {
-    as?: React.ElementType;
-  };
+export type FlexProps = React.ComponentProps<typeof View> & VariantProps<typeof flex>;
 
-function Flex({
+/**
+ * A `View` laid out with flexbox props, like `Flex` in @pickle-ui/react. It
+ * defaults to a row, as on the web, where React Native's `View` stacks its
+ * children in a column.
+ */
+export function Flex({
   align,
-  as,
   className,
-  direction,
+  direction = 'row',
   gap,
   gapX,
   gapY,
   justify,
-  ref,
   wrap,
   ...props
 }: FlexProps) {
-  const Component = as ?? 'div';
-
   return (
-    <Component
+    <View
       className={flex({ align, className, direction, gap, gapX, gapY, justify, wrap })}
-      data-slot="flex"
-      ref={ref}
       {...props}
     />
   );
 }
-
-export { Flex };
-export type { FlexProps };

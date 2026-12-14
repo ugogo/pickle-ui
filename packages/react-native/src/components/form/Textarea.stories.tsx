@@ -6,8 +6,8 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
-import { YStack } from '../YStack';
 import { Form } from './Form';
 import { Textarea, type TextareaProps } from './Textarea';
 

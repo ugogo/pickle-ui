@@ -154,21 +154,6 @@ export const ErrorState: StoryDefinition = {
   },
 };
 
-/** A control with a `label` of its own needs none on the field. */
-export const ControlLabel: StoryDefinition = {
-  render: () => {
-    const form = useForm({ defaultValues: { productUpdates: true } });
-
-    return (
-      <Form className="max-w-xs" form={form} onSubmit={() => {}}>
-        <Form.Field description="At most one email a month." name="productUpdates">
-          <Form.Switch label="Email me about new features" />
-        </Form.Field>
-      </Form>
-    );
-  },
-};
-
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (

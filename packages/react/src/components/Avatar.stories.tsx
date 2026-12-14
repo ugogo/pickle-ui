@@ -40,6 +40,12 @@ const people: {
 const AVATAR_ROWS = [
   { key: 'image', label: 'Image' },
   { key: 'fallback', label: 'Fallback' },
+  {
+    description: 'keepMounted on an image that fails to load',
+    key: 'broken',
+    label: 'Broken image',
+  },
+  { description: 'rounded-lg on the root', key: 'square', label: 'Square' },
 ];
 
 const AVATAR_COLUMNS = people.map((person) => ({
@@ -52,8 +58,10 @@ function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const src = row.key === 'broken' ? '/missing-avatar.png' : person.src;
 
   return (
-    <Avatar>
-      {row.key === 'fallback' || !src ? null : <Avatar.Image alt={person.name} src={src} />}
+    <Avatar className={row.key === 'square' ? 'rounded-lg' : undefined}>
+      {row.key === 'fallback' || !src ? null : (
+        <Avatar.Image alt={person.name} keepMounted={row.key === 'broken'} src={src} />
+      )}
       <Avatar.Fallback>{person.fallback}</Avatar.Fallback>
     </Avatar>
   );
@@ -91,29 +99,13 @@ export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Avatar">
-      <Story.Section title="States">
+      <Story.Section title="States and shape">
         <Story.Matrix
           Cell={AvatarMatrixCell}
           cellWidth="9rem"
           columns={AVATAR_COLUMNS}
           rows={AVATAR_ROWS}
         />
-      </Story.Section>
-
-      <Story.Section title="Square, and an image kept mounted">
-        <div className="flex items-center gap-4">
-          <Avatar className="rounded-lg">
-            <Avatar.Fallback>JL</Avatar.Fallback>
-          </Avatar>
-          <Avatar className="rounded-lg">
-            <Avatar.Image alt="Maya Chen" src="https://i.pravatar.cc/128?u=maya-chen" />
-            <Avatar.Fallback>MC</Avatar.Fallback>
-          </Avatar>
-          <Avatar>
-            <Avatar.Image alt="Alex Rivera" keepMounted src="/missing-avatar.png" />
-            <Avatar.Fallback>AR</Avatar.Fallback>
-          </Avatar>
-        </div>
       </Story.Section>
     </Story.Layout>
   ),

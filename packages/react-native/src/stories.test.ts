@@ -2,8 +2,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Guards "Stories" in AGENTS.md: usage stories first, `All` last, and only
-// `All` draws with the `Story` helper.
+// Guards "Stories" in AGENTS.md: at most three usage stories, first, without the
+// `Story` helper; then `All`, made of matrices, `Anatomy` and `Edge cases`.
 
 const components = join(__dirname, 'components');
 
@@ -47,6 +47,39 @@ describe('stories', () => {
         return usage.includes('<Story.') || (!names.includes('All') && source.includes('/Story'));
       })
       .map(({ file }) => file);
+
+    expect(broken).toEqual([]);
+  });
+
+  it('have three usage stories at most', () => {
+    const broken = stories
+      .filter(({ source }) => !source.includes("/examples'"))
+      .filter(({ names }) => names.filter((name) => name !== 'All').length > 3)
+      .map(({ file, names }) => `${file}: ${names.length - Number(names.includes('All'))}`);
+
+    expect(broken).toEqual([]);
+  });
+
+  it('build `All` from matrices, then `Anatomy`, then `Edge cases`', () => {
+    const broken = stories.flatMap(({ file, names, source }) => {
+      if (!names.includes('All')) {
+        return [];
+      }
+
+      const all = source.slice(source.search(/^export const All\b/m));
+      const sections = [
+        ...all.matchAll(/<Story\.Section[^>]*title="([^"]+)"[^>]*>([\s\S]*?)<\/Story\.Section>/g),
+      ].map(([, title, body]) => (body.includes('<Story.Matrix') ? 'matrix' : title));
+      const order = sections.map((kind) => ['matrix', 'Anatomy', 'Edge cases'].indexOf(kind));
+      const sorted = order.every((rank, index) => rank >= (order[index - 1] ?? 0));
+      const valid =
+        sections.includes('matrix') &&
+        !order.includes(-1) &&
+        sorted &&
+        order.filter((rank) => rank > 0).length === new Set(order.filter((rank) => rank > 0)).size;
+
+      return valid ? [] : [`${file}: ${sections.join(', ') || 'no section'}`];
+    });
 
     expect(broken).toEqual([]);
   });

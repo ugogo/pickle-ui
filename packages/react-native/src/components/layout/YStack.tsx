@@ -1,7 +1,7 @@
+import { type RenderSeparator, separate } from '../helpers/separate';
 import { Flex, type FlexProps } from './Flex';
-import { type RenderSeparator, separate } from './helpers/separate';
 
-type XStackProps = Omit<FlexProps, 'direction'> & {
+export type YStackProps = Omit<FlexProps, 'direction'> & {
   /**
    * Renders a separator between each two children: a decorative `Separator`
    * for `true`, or what a function returns, given the separator's index and
@@ -10,13 +10,10 @@ type XStackProps = Omit<FlexProps, 'direction'> & {
   separator?: boolean | RenderSeparator;
 };
 
-function XStack({ children, separator, ...props }: XStackProps) {
+export function YStack({ children, separator, ...props }: YStackProps) {
   return (
-    <Flex data-slot="x-stack" direction="row" {...props}>
-      {separate(children, 'vertical', separator)}
+    <Flex direction="column" {...props}>
+      {separate(children, 'horizontal', separator)}
     </Flex>
   );
 }
-
-export { XStack };
-export type { XStackProps };

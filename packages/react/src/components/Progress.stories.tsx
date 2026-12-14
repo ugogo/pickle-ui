@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Progress } from './Progress';
 import { Text } from './Text';
-import { XStack } from './XStack';
 
 const meta = {
   // `value` is required, so stories written with `render` need one.
@@ -81,22 +80,6 @@ export const Indeterminate: StoryDefinition = {
   ),
 };
 
-export const CustomIndicator: StoryDefinition = {
-  render: () => (
-    <Progress className="max-w-sm" value={63}>
-      <XStack className="mb-2" justify="between">
-        <Progress.Label>Installing updates</Progress.Label>
-        <Text tone="muted" variant="small">
-          63%
-        </Text>
-      </XStack>
-      <Progress.Track>
-        <Progress.Indicator className="bg-chart-2" />
-      </Progress.Track>
-    </Progress>
-  ),
-};
-
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
@@ -110,8 +93,13 @@ export const All: StoryDefinition = {
         />
       </Story.Section>
 
-      <Story.Section title="Animated">
-        <AnimatedProgress />
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            A value that changes every 900ms
+          </Text>
+          <AnimatedProgress />
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

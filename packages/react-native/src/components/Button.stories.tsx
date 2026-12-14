@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { IconPlus } from '@tabler/icons-react-native';
+import { IconDots, IconPlus } from '@tabler/icons-react-native';
 import * as React from 'react';
 
 import { useColorToken } from '../hooks/useColorToken';
 import { Button, type ButtonProps } from './Button';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
+import { XStack } from './layout/XStack';
 
 const meta = {
   // `children` is required, so stories written with `render` need a value.
@@ -144,29 +145,25 @@ export const Default: StoryDefinition = {
   args: { children: 'Save changes' },
 };
 
-/** Icons don't inherit the label's color on native: pass it with `useColorToken`. */
+/**
+ * Icons don't inherit the label's color on native: pass it with `useColorToken`.
+ * An icon alone takes an `icon` size and an `accessibilityLabel`.
+ */
 export const WithIcon: StoryDefinition = {
   render: () => {
-    const color = useColorToken('primary-foreground');
+    const primaryForeground = useColorToken('primary-foreground');
+    const foreground = useColorToken('foreground');
 
     return (
-      <Button>
-        <IconPlus color={color} size={16} strokeWidth={2} />
-        Add member
-      </Button>
-    );
-  },
-};
-
-/** An icon alone takes an `icon` size and an `accessibilityLabel`. */
-export const IconOnly: StoryDefinition = {
-  render: () => {
-    const color = useColorToken('foreground');
-
-    return (
-      <Button accessibilityLabel="Add member" size="icon" variant="outline">
-        <IconPlus color={color} size={16} strokeWidth={2} />
-      </Button>
+      <XStack gap={2}>
+        <Button>
+          <IconPlus color={primaryForeground} size={16} strokeWidth={2} />
+          Add member
+        </Button>
+        <Button accessibilityLabel="More actions" size="icon" variant="outline">
+          <IconDots color={foreground} size={16} strokeWidth={2} />
+        </Button>
+      </XStack>
     );
   },
 };

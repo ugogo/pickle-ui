@@ -205,46 +205,6 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** An addon goes before the input, or after it with `align="inline-end"`. */
-export const WithText: StoryDefinition = {
-  render: () => (
-    <div className="grid max-w-sm gap-3">
-      <InputGroup>
-        <InputGroup.Input aria-label="Amount in USD" defaultValue="1200" inputMode="decimal" />
-        <InputGroup.Addon>$</InputGroup.Addon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroup.Input aria-label="Pickle subdomain ending in .dev" defaultValue="pickle" />
-        <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
-      </InputGroup>
-    </div>
-  ),
-};
-
-/** `InputGroup.Button` is a ghost icon button in a trailing addon. */
-export const WithButton: StoryDefinition = {
-  render: () => {
-    const [visible, setVisible] = React.useState(false);
-
-    return (
-      <InputGroup className="max-w-sm">
-        <InputGroup.Input
-          aria-label="Password"
-          autoComplete="current-password"
-          placeholder="Enter your password"
-          type={visible ? 'text' : 'password'}
-        />
-        <InputGroup.Button
-          aria-label={visible ? 'Hide password' : 'Show password'}
-          onClick={() => setVisible(!visible)}
-        >
-          {visible ? <IconEyeOff aria-hidden size={16} /> : <IconEye aria-hidden size={16} />}
-        </InputGroup.Button>
-      </InputGroup>
-    );
-  },
-};
-
 /** `align="block-end"` puts the addon under the control, as a toolbar. */
 export const WithTextarea: StoryDefinition = {
   render: () => (
@@ -260,23 +220,37 @@ export const WithTextarea: StoryDefinition = {
   ),
 };
 
-/** `Form.InputGroup.Input` is the bound part: the field names it and shows its error. */
+/**
+ * `Form.InputGroup.Input` is the bound part: the field names it and shows its error.
+ * `Button` is a ghost icon button in a trailing addon.
+ */
 export const InForm: StoryDefinition = {
   render: () => {
+    const [visible, setVisible] = React.useState(false);
     const form = useForm({
-      defaultValues: { website: '' },
-      resolver: zodResolver(z.object({ website: z.string().trim().min(1, 'Enter a domain.') })),
+      defaultValues: { password: '' },
+      resolver: zodResolver(
+        z.object({ password: z.string().min(8, 'Use at least 8 characters.') }),
+      ),
     });
 
     return (
       <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
-        <Form.Field label="Website" name="website">
+        <Form.Field label="Password" name="password">
           <Form.InputGroup>
-            <Form.InputGroup.Addon>https://</Form.InputGroup.Addon>
-            <Form.InputGroup.Input inputMode="url" placeholder="pickle.dev" />
+            <Form.InputGroup.Input
+              autoComplete="new-password"
+              type={visible ? 'text' : 'password'}
+            />
+            <Form.InputGroup.Button
+              aria-label={visible ? 'Hide password' : 'Show password'}
+              onClick={() => setVisible(!visible)}
+            >
+              {visible ? <IconEyeOff aria-hidden size={16} /> : <IconEye aria-hidden size={16} />}
+            </Form.InputGroup.Button>
           </Form.InputGroup>
         </Form.Field>
-        <Form.Button type="submit">Save website</Form.Button>
+        <Form.Button type="submit">Create account</Form.Button>
       </Form>
     );
   },

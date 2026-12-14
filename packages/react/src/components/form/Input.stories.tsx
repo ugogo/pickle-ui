@@ -6,7 +6,7 @@ import { z } from 'zod/v4';
 
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
-import { XStack } from '../XStack';
+import { XStack } from '../layout/XStack';
 import { Form } from './Form';
 import { Input } from './Input';
 

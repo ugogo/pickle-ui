@@ -2,9 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 
+import { cn } from '../lib/utils';
 import { Button } from './Button';
-import { Story } from './helpers/Story';
-import { ScrollArea } from './ScrollArea';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
+import { ScrollArea, type ScrollAreaProps } from './ScrollArea';
 import { Text } from './Text';
 
 const meta = {
@@ -15,10 +16,47 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
+const ORIENTATION_COLUMNS = [
+  { description: 'The default', key: 'vertical', label: 'Vertical' },
+  { description: 'Content sized with w-max', key: 'horizontal', label: 'Horizontal' },
+  { description: 'Adds the corner', key: 'both', label: 'Both' },
+];
+
+const CONTENT_ROWS = [
+  { description: 'Scrollbars drawn without hovering', key: 'overflows', label: 'Overflows' },
+  { description: 'No scrollbar is rendered', key: 'fits', label: 'Fits' },
+];
+
+const CONTENT_CLASS_NAMES: Record<string, string> = {
+  both: 'grid w-max grid-flow-col grid-rows-3 gap-2 p-3',
+  horizontal: 'flex w-max gap-2 p-3',
+  vertical: 'grid gap-2 p-3',
+};
+
 const releases = Array.from({ length: 18 }, (_, index) => ({
   date: `Jun ${20 - index}`,
   version: `0.${18 - index}.0`,
 }));
+
+function OrientationCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <ScrollArea
+      className={cn(
+        'border-border h-32 w-48 rounded-md border',
+        // Scrollbars only show on hover or while scrolling.
+        '*:data-[slot=scroll-area-scrollbar]:opacity-100',
+      )}
+      contentClassName={row.key === 'fits' ? 'p-3' : CONTENT_CLASS_NAMES[column.key]}
+      orientation={column.key as ScrollAreaProps['orientation']}
+    >
+      {Array.from({ length: row.key === 'fits' ? 1 : 12 }, (_, index) => (
+        <div className="bg-muted flex h-10 w-24 items-center justify-center rounded-md" key={index}>
+          <Text as="span">Item {index + 1}</Text>
+        </div>
+      ))}
+    </ScrollArea>
+  );
+}
 
 function Releases() {
   return (
@@ -89,31 +127,23 @@ export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="ScrollArea">
-      <Story.Section title="Both axes">
-        <ScrollArea
-          className="border-border h-44 w-full rounded-md border"
-          contentClassName="w-max p-4"
-          orientation="both"
-        >
-          <div className="grid grid-cols-8 gap-3">
-            {Array.from({ length: 24 }, (_, index) => (
-              <div
-                className="bg-muted flex h-20 w-32 items-center justify-center rounded-md"
-                key={index}
-              >
-                <Text as="span">Item {index + 1}</Text>
-              </div>
-            ))}
-          </div>
-        </ScrollArea>
+      <Story.Section title="Orientations">
+        <Story.Matrix Cell={OrientationCell} columns={ORIENTATION_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
 
-      <Story.Section title="Right to left">
-        <DirectionProvider direction="rtl">
-          <div dir="rtl">
-            <Releases />
+      <Story.Section title="Edge cases">
+        <div className="grid gap-10">
+          <div className="grid gap-3">
+            <Text tone="muted" variant="small">
+              Right to left: the scrollbar moves to the left edge
+            </Text>
+            <DirectionProvider direction="rtl">
+              <div dir="rtl">
+                <Releases />
+              </div>
+            </DirectionProvider>
           </div>
-        </DirectionProvider>
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

@@ -139,32 +139,6 @@ export const Vertical: StoryDefinition = {
   ),
 };
 
-export const WithPopup: StoryDefinition = {
-  render: () => (
-    <Group aria-label="Repository actions">
-      <Button variant="outline">
-        <IconGitFork aria-hidden="true" stroke={2} />
-        Fork
-        <Badge variant="secondary">48</Badge>
-      </Button>
-      <Group.Separator />
-      <Popover>
-        <Popover.Trigger
-          render={<Button aria-label="Fork options" size="icon" variant="outline" />}
-        >
-          <IconChevronDown aria-hidden="true" stroke={2} />
-        </Popover.Trigger>
-        <Popover.Content align="end" className="w-64">
-          <Popover.Header>
-            <Popover.Title>Existing forks</Popover.Title>
-            <Popover.Description>You do not have any forks of this repository.</Popover.Description>
-          </Popover.Header>
-        </Popover.Content>
-      </Popover>
-    </Group>
-  ),
-};
-
 /** `Group.Text` is a label that takes the look of a control. */
 export const WithInput: StoryDefinition = {
   render: () => (

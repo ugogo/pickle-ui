@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { IconArrowRight, IconPlus } from '@tabler/icons-react';
-import * as React from 'react';
 
 import { Button, type ButtonProps } from './Button';
 import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helpers/Story';
@@ -140,6 +139,7 @@ export const Default: StoryDefinition = {
   args: { children: 'Save changes' },
 };
 
+/** An icon alone takes an `icon` size and an `aria-label`. */
 export const WithIcon: StoryDefinition = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
@@ -151,36 +151,11 @@ export const WithIcon: StoryDefinition = {
         Next
         <IconArrowRight aria-hidden="true" stroke={2} />
       </Button>
+      <Button aria-label="Add member" size="icon" variant="outline">
+        <IconPlus aria-hidden="true" stroke={2} />
+      </Button>
     </div>
   ),
-};
-
-/** An icon alone takes an `icon` size and an `aria-label`. */
-export const IconOnly: StoryDefinition = {
-  render: () => (
-    <Button aria-label="Add member" size="icon" variant="outline">
-      <IconPlus aria-hidden="true" stroke={2} />
-    </Button>
-  ),
-};
-
-/** `loading` shows a spinner over the label and blocks clicks. */
-export const Loading: StoryDefinition = {
-  render: () => {
-    const [saving, setSaving] = React.useState(false);
-
-    return (
-      <Button
-        loading={saving}
-        onClick={() => {
-          setSaving(true);
-          setTimeout(() => setSaving(false), 1500);
-        }}
-      >
-        Save changes
-      </Button>
-    );
-  },
 };
 
 /** `render` swaps the element and keeps the button's look. */
@@ -206,6 +181,10 @@ export const All: StoryDefinition = {
         <Story.Matrix Cell={ButtonStateCell} columns={STATE_COLUMNS} rows={VARIANT_ROWS} />
       </Story.Section>
 
+      <Story.Section title="Sizes">
+        <Story.Matrix Cell={ButtonSizeCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
+      </Story.Section>
+
       <Story.Section title="Content patterns">
         <Story.Matrix
           Cell={ButtonContentCell}
@@ -216,10 +195,6 @@ export const All: StoryDefinition = {
           ]}
           rows={CONTENT_ROWS}
         />
-      </Story.Section>
-
-      <Story.Section title="Sizes">
-        <Story.Matrix Cell={ButtonSizeCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
 
       <Story.Section title="Anatomy">

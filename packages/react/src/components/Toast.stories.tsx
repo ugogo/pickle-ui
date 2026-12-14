@@ -3,8 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 
 import { Button } from './Button';
-import { Story } from './helpers/Story';
-import { Text } from './Text';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Toast, type ToastProviderProps } from './Toast';
 
 const meta = {
@@ -16,75 +15,117 @@ export default meta;
 type Position = NonNullable<ToastProviderProps['position']>;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const POSITIONS: Position[] = [
-  'top-left',
-  'top-center',
-  'top-right',
-  'bottom-left',
-  'bottom-center',
-  'bottom-right',
+const TYPE_ROWS = [
+  { description: 'No type: no icon', key: 'default', label: 'Default' },
+  { description: 'type: "success"', key: 'success', label: 'Success' },
+  { description: 'type: "error"', key: 'error', label: 'Error' },
+  { description: 'type: "warning"', key: 'warning', label: 'Warning' },
+  { description: 'type: "info"', key: 'info', label: 'Info' },
+  { description: 'type: "loading", what promise() shows first', key: 'loading', label: 'Loading' },
 ];
 
-const TYPES = [
-  {
-    description: 'Your changes have been saved.',
-    title: 'Saved',
-    type: 'success',
-  },
-  {
-    description: 'We could not reach the server.',
-    title: 'Upload failed',
-    type: 'error',
-  },
-  {
-    description: 'Your session expires in 5 minutes.',
-    title: 'Heads up',
-    type: 'warning',
-  },
-  {
-    description: 'A new version is available.',
-    title: 'Update ready',
-    type: 'info',
-  },
-  {
-    description: 'Neutral toasts render without an icon.',
-    title: 'Event created',
-    type: undefined,
-  },
-] as const;
+const CONTENT_COLUMNS = [
+  { description: 'title alone', key: 'title', label: 'Title' },
+  { description: 'title and description', key: 'description', label: 'Description' },
+  { description: 'actionProps adds a button', key: 'action', label: 'Action' },
+];
 
-function PromiseTriggers() {
+const OUTCOME_ROWS = [
+  { description: 'Loading, then success after 2s', key: 'resolves', label: 'Resolves' },
+  { description: 'Loading, then error after 2s', key: 'rejects', label: 'Rejects' },
+];
+
+const MESSAGE_COLUMNS = [
+  { description: 'Each state is a string', key: 'string', label: 'Strings' },
+  { description: 'Each state is { title, description }', key: 'object', label: 'Objects' },
+];
+
+const VERTICAL_ROWS = [
+  { description: 'Swipe up to dismiss', key: 'top', label: 'Top' },
+  {
+    description: 'Swipe down to dismiss. The default, on the right',
+    key: 'bottom',
+    label: 'Bottom',
+  },
+];
+
+const HORIZONTAL_COLUMNS = [
+  { description: 'Also swipes left', key: 'left', label: 'Left' },
+  { description: 'Swipes up or down only', key: 'center', label: 'Center' },
+  { description: 'Also swipes right', key: 'right', label: 'Right' },
+];
+
+/** The position of `All`'s one provider, and its setter. */
+const PositionContext = React.createContext<[Position, (position: Position) => void]>([
+  'bottom-right',
+  () => undefined,
+]);
+
+function PositionCell({ column, row }: ComponentMatrixCellProps) {
+  const [position, setPosition] = React.useContext(PositionContext);
+  const value = `${row.key}-${column.key}` as Position;
+
+  return (
+    <Button
+      onClick={() => {
+        setPosition(value);
+        Toast.manager.add({ title: `Toasts now appear ${value}` });
+      }}
+      variant={value === position ? 'default' : 'outline'}
+    >
+      {value}
+    </Button>
+  );
+}
+
+function PromiseCell({ column, row }: ComponentMatrixCellProps) {
   const toast = Toast.useToast();
 
   return (
-    <div className="flex flex-wrap gap-3">
-      <Button
-        onClick={() =>
-          toast.promise(wait(2000), {
-            error: 'Could not publish.',
-            loading: { description: 'Publishing your post…', title: 'Busy' },
-            success: { description: 'Your post is live.', title: 'Published' },
-          })
-        }
-        variant="outline"
-      >
-        Promise (resolves)
-      </Button>
-      <Button
-        onClick={() =>
-          toast
-            .promise(wait(2000, true), {
-              error: { description: 'Try again later.', title: 'Failed' },
-              loading: { description: 'Publishing your post…', title: 'Busy' },
-              success: 'Your post is live.',
-            })
-            .catch(() => undefined)
-        }
-        variant="outline"
-      >
-        Promise (rejects)
-      </Button>
-    </div>
+    <Button
+      onClick={() =>
+        toast
+          .promise(
+            wait(2000, row.key === 'rejects'),
+            column.key === 'string'
+              ? {
+                  error: 'Could not publish.',
+                  loading: 'Publishing your post…',
+                  success: 'Your post is live.',
+                }
+              : {
+                  error: { description: 'Try again later.', title: 'Failed' },
+                  loading: { description: 'Publishing your post…', title: 'Busy' },
+                  success: { description: 'Your post is live.', title: 'Published' },
+                },
+          )
+          .catch(() => undefined)
+      }
+      variant="outline"
+    >
+      Publish
+    </Button>
+  );
+}
+
+function TypeCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <Button
+      onClick={() => {
+        const id = Toast.manager.add({
+          actionProps:
+            column.key === 'action'
+              ? { children: 'Undo', onClick: () => Toast.manager.close(id) }
+              : undefined,
+          description: column.key === 'title' ? undefined : 'Your changes have been saved.',
+          title: `${row.label} toast`,
+          type: row.key === 'default' ? undefined : row.key,
+        });
+      }}
+      variant="outline"
+    >
+      Show
+    </Button>
   );
 }
 
@@ -126,35 +167,6 @@ export const Default: StoryDefinition = {
   },
 };
 
-/** `actionProps` adds a button to the toast, here to undo and close it. */
-export const WithAction: StoryDefinition = {
-  decorators: [
-    (StoryFn) => (
-      <Toast.Provider>
-        <StoryFn />
-      </Toast.Provider>
-    ),
-  ],
-  render: () => {
-    const toast = Toast.useToast();
-
-    return (
-      <Button
-        onClick={() => {
-          const id = toast.add({
-            actionProps: { children: 'Undo', onClick: () => toast.close(id) },
-            description: 'The file was moved to the trash.',
-            title: 'File deleted',
-          });
-        }}
-        variant="outline"
-      >
-        Delete file
-      </Button>
-    );
-  },
-};
-
 /** `promise` shows a loading toast, then replaces it once the promise settles. */
 export const WithPromise: StoryDefinition = {
   decorators: [
@@ -184,18 +196,22 @@ export const WithPromise: StoryDefinition = {
   },
 };
 
-/** `Toast.manager` adds a toast from anywhere, including outside React. */
+/**
+ * `Toast.manager` adds a toast from anywhere, including outside React.
+ * `actionProps` adds a button to the toast, here to close it.
+ */
 export const WithManager: StoryDefinition = {
   render: () => (
     <Toast.Provider position="top-center">
       <Button
-        onClick={() =>
-          Toast.manager.add({
+        onClick={() => {
+          const id = Toast.manager.add({
+            actionProps: { children: 'Later', onClick: () => Toast.manager.close(id) },
             description: 'A new version is available.',
             title: 'Update ready',
             type: 'info',
-          })
-        }
+          });
+        }}
         variant="outline"
       >
         Check for updates
@@ -207,53 +223,26 @@ export const WithManager: StoryDefinition = {
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => {
-    const [position, setPosition] = React.useState<Position>('bottom-right');
+    const state = React.useState<Position>('bottom-right');
 
     return (
-      <Toast.Provider position={position}>
-        <Story.Layout className="max-w-5xl" title="Toast">
-          <Story.Section title="Types (global manager)">
-            <Text className="mb-4" tone="muted">
-              <Text as="code" variant="code">
-                Toast.manager.add()
-              </Text>{' '}
-              works anywhere, including outside React.
-            </Text>
-            <div className="flex flex-wrap gap-3">
-              {TYPES.map(({ description, title, type }) => (
-                <Button
-                  key={title}
-                  onClick={() => Toast.manager.add({ description, title, type })}
-                  variant="outline"
-                >
-                  {type ?? 'default'}
-                </Button>
-              ))}
-            </div>
-          </Story.Section>
+      <PositionContext.Provider value={state}>
+        <Toast.Provider position={state[0]}>
+          <Story.Layout className="max-w-5xl" title="Toast">
+            <Story.Section title="Types">
+              <Story.Matrix Cell={TypeCell} columns={CONTENT_COLUMNS} rows={TYPE_ROWS} />
+            </Story.Section>
 
-          <Story.Section title="Promise states (Toast.useToast)">
-            <PromiseTriggers />
-          </Story.Section>
+            <Story.Section title="Promise states">
+              <Story.Matrix Cell={PromiseCell} columns={MESSAGE_COLUMNS} rows={OUTCOME_ROWS} />
+            </Story.Section>
 
-          <Story.Section title="Position">
-            <div className="flex flex-wrap gap-3">
-              {POSITIONS.map((value) => (
-                <Button
-                  key={value}
-                  onClick={() => {
-                    setPosition(value);
-                    Toast.manager.add({ title: `Toasts now appear ${value}` });
-                  }}
-                  variant={value === position ? 'default' : 'outline'}
-                >
-                  {value}
-                </Button>
-              ))}
-            </div>
-          </Story.Section>
-        </Story.Layout>
-      </Toast.Provider>
+            <Story.Section title="Positions">
+              <Story.Matrix Cell={PositionCell} columns={HORIZONTAL_COLUMNS} rows={VERTICAL_ROWS} />
+            </Story.Section>
+          </Story.Layout>
+        </Toast.Provider>
+      </PositionContext.Provider>
     );
   },
 };

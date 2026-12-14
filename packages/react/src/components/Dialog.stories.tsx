@@ -219,29 +219,6 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** `open` and `onOpenChange` control the dialog, here to close it once an action is done. */
-export const Controlled: StoryDefinition = {
-  render: () => {
-    const [open, setOpen] = React.useState(false);
-
-    return (
-      <Dialog onOpenChange={setOpen} open={open}>
-        <Dialog.Trigger render={<Button variant="outline" />}>Sign out</Dialog.Trigger>
-        <Dialog.Content showCloseButton={false} size="sm">
-          <Dialog.Header>
-            <Dialog.Title>Session expiring</Dialog.Title>
-            <Dialog.Description>You will be signed out in two minutes.</Dialog.Description>
-          </Dialog.Header>
-          <Dialog.Footer>
-            <Dialog.Close render={<Button variant="outline" />}>Sign out</Dialog.Close>
-            <Button onClick={() => setOpen(false)}>Stay signed in</Button>
-          </Dialog.Footer>
-        </Dialog.Content>
-      </Dialog>
-    );
-  },
-};
-
 /** `Dialog.Panel` scrolls between the header and the footer, which stay in view. */
 export const ScrollingPanel: StoryDefinition = {
   render: () => (
@@ -317,8 +294,13 @@ export const All: StoryDefinition = {
       <Story.Section title="Sizes and content">
         <Story.Matrix Cell={DialogMatrixCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
-      <Story.Section title="Nested">
-        <NestedDialog />
+      <Story.Section title="Edge cases">
+        <div className="grid justify-items-start gap-3">
+          <Text tone="muted" variant="small">
+            Nested: the first dialog fades and shrinks behind the next one
+          </Text>
+          <NestedDialog />
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

@@ -57,20 +57,6 @@ export const WithAction: StoryDefinition = {
   ),
 };
 
-export const WithoutContent: StoryDefinition = {
-  render: () => (
-    <Card className="max-w-lg">
-      <Card.Header>
-        <Card.Title>Invite your team</Card.Title>
-        <Card.Description>Members can view and edit every project.</Card.Description>
-      </Card.Header>
-      <Card.Footer>
-        <Button>Send invites</Button>
-      </Card.Footer>
-    </Card>
-  ),
-};
-
 /** `render` swaps the element: the root becomes a link. */
 export const AsLink: StoryDefinition = {
   render: () => (

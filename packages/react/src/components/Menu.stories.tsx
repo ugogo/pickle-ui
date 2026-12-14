@@ -13,8 +13,9 @@ import {
 import * as React from 'react';
 
 import { Button } from './Button';
-import { Story } from './helpers/Story';
-import { Menu } from './Menu';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
+import { Menu, type MenuContentProps } from './Menu';
+import { Text } from './Text';
 
 const meta = {
   component: Menu,
@@ -23,6 +24,19 @@ const meta = {
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
+
+const ALIGN_COLUMNS = [
+  { description: 'Starts with the trigger, the default', key: 'start', label: 'Start' },
+  { description: 'Centered on the trigger', key: 'center', label: 'Center' },
+  { description: 'Ends with the trigger', key: 'end', label: 'End' },
+];
+
+const SIDE_ROWS = [
+  { description: 'Below the trigger, the default', key: 'bottom', label: 'Bottom' },
+  { description: 'Above the trigger', key: 'top', label: 'Top' },
+  { description: 'Right of the trigger', key: 'right', label: 'Right' },
+  { description: 'Left of the trigger', key: 'left', label: 'Left' },
+];
 
 function AccountMenu({ label = 'My account' }: { label?: string }) {
   const [showStatusBar, setShowStatusBar] = React.useState(true);
@@ -97,6 +111,24 @@ function AccountMenu({ label = 'My account' }: { label?: string }) {
   );
 }
 
+function MenuPositionCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <Menu>
+      <Menu.Trigger render={<Button variant="outline" />}>Open</Menu.Trigger>
+      <Menu.Content
+        align={column.key as MenuContentProps['align']}
+        side={row.key as MenuContentProps['side']}
+      >
+        <Menu.Item>Rename</Menu.Item>
+        <Menu.Item>Duplicate</Menu.Item>
+        <Menu.Item disabled>Archive</Menu.Item>
+        <Menu.Separator />
+        <Menu.Item variant="destructive">Delete</Menu.Item>
+      </Menu.Content>
+    </Menu>
+  );
+}
+
 export const Default: StoryDefinition = {
   render: () => (
     <Menu>
@@ -112,7 +144,7 @@ export const Default: StoryDefinition = {
   ),
 };
 
-export const WithGroups: StoryDefinition = {
+export const WithGroupsAndSubmenu: StoryDefinition = {
   render: () => (
     <Menu>
       <Menu.Trigger render={<Button variant="outline" />}>My account</Menu.Trigger>
@@ -134,6 +166,22 @@ export const WithGroups: StoryDefinition = {
             Settings
             <Menu.Shortcut>⌘,</Menu.Shortcut>
           </Menu.Item>
+          <Menu.Sub>
+            <Menu.SubTrigger>
+              <IconUserPlus />
+              Invite users
+            </Menu.SubTrigger>
+            <Menu.SubContent>
+              <Menu.Item>
+                <IconMail />
+                Email
+              </Menu.Item>
+              <Menu.Item>
+                <IconMessage />
+                Message
+              </Menu.Item>
+            </Menu.SubContent>
+          </Menu.Sub>
         </Menu.Group>
         <Menu.Separator />
         <Menu.Item variant="destructive">
@@ -146,17 +194,18 @@ export const WithGroups: StoryDefinition = {
   ),
 };
 
-export const WithCheckboxItems: StoryDefinition = {
+export const WithCheckboxAndRadioItems: StoryDefinition = {
   render: () => {
     const [showStatusBar, setShowStatusBar] = React.useState(true);
     const [showActivity, setShowActivity] = React.useState(false);
+    const [theme, setTheme] = React.useState('system');
 
     return (
       <Menu>
         <Menu.Trigger render={<Button variant="outline" />}>View</Menu.Trigger>
         <Menu.Content className="w-56">
           <Menu.Group>
-            <Menu.GroupLabel>View</Menu.GroupLabel>
+            <Menu.GroupLabel>Panels</Menu.GroupLabel>
             <Menu.CheckboxItem checked={showStatusBar} onCheckedChange={setShowStatusBar}>
               Status bar
             </Menu.CheckboxItem>
@@ -164,20 +213,7 @@ export const WithCheckboxItems: StoryDefinition = {
               Activity panel
             </Menu.CheckboxItem>
           </Menu.Group>
-        </Menu.Content>
-      </Menu>
-    );
-  },
-};
-
-export const WithRadioGroup: StoryDefinition = {
-  render: () => {
-    const [theme, setTheme] = React.useState('system');
-
-    return (
-      <Menu>
-        <Menu.Trigger render={<Button variant="outline" />}>Theme</Menu.Trigger>
-        <Menu.Content className="w-56">
+          <Menu.Separator />
           <Menu.Group>
             <Menu.GroupLabel>Theme</Menu.GroupLabel>
             <Menu.RadioGroup onValueChange={(value) => setTheme(value as string)} value={theme}>
@@ -192,62 +228,24 @@ export const WithRadioGroup: StoryDefinition = {
   },
 };
 
-export const WithSubmenu: StoryDefinition = {
-  render: () => (
-    <Menu>
-      <Menu.Trigger render={<Button variant="outline" />}>Team</Menu.Trigger>
-      <Menu.Content className="w-56">
-        <Menu.Item>
-          <IconSettings />
-          Settings
-        </Menu.Item>
-        <Menu.Sub>
-          <Menu.SubTrigger>
-            <IconUserPlus />
-            Invite users
-          </Menu.SubTrigger>
-          <Menu.SubContent>
-            <Menu.Item>
-              <IconMail />
-              Email
-            </Menu.Item>
-            <Menu.Item>
-              <IconMessage />
-              Message
-            </Menu.Item>
-          </Menu.SubContent>
-        </Menu.Sub>
-      </Menu.Content>
-    </Menu>
-  ),
-};
-
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Menu">
-      <Story.Section title="Alignment">
-        <div className="flex gap-4">
-          {(['start', 'center', 'end'] as const).map((align) => (
-            <Menu key={align}>
-              <Menu.Trigger render={<Button variant="outline" />}>Align {align}</Menu.Trigger>
-              <Menu.Content align={align}>
-                <Menu.Item>Rename</Menu.Item>
-                <Menu.Item>Duplicate</Menu.Item>
-                <Menu.Item disabled>Archive</Menu.Item>
-                <Menu.Separator />
-                <Menu.Item variant="destructive">Delete</Menu.Item>
-              </Menu.Content>
-            </Menu>
-          ))}
-        </div>
+      <Story.Section title="Side and alignment">
+        <Story.Matrix Cell={MenuPositionCell} columns={ALIGN_COLUMNS} rows={SIDE_ROWS} />
       </Story.Section>
-      <Story.Section title="Right to left">
-        <DirectionProvider direction="rtl">
-          <div dir="rtl">
-            <AccountMenu label="Account (RTL)" />
-          </div>
-        </DirectionProvider>
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Right to left
+          </Text>
+          <DirectionProvider direction="rtl">
+            <div dir="rtl">
+              <AccountMenu label="Account (RTL)" />
+            </div>
+          </DirectionProvider>
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

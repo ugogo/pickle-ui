@@ -135,6 +135,15 @@ export const All: StoryDefinition = {
         />
       </Story.Section>
 
+      <Story.Section title="Sizes">
+        <Story.Matrix
+          Cell={SizeBadgeCell}
+          cellClassName="min-h-16"
+          columns={DISPLAY_COLUMNS}
+          rows={SIZE_ROWS}
+        />
+      </Story.Section>
+
       <Story.Section title="Anatomy">
         <Story.Anatomy
           legend={[
@@ -161,15 +170,6 @@ export const All: StoryDefinition = {
             </button>
           ))}
         </Story.Anatomy>
-      </Story.Section>
-
-      <Story.Section title="Sizes">
-        <Story.Matrix
-          Cell={SizeBadgeCell}
-          cellClassName="min-h-16"
-          columns={DISPLAY_COLUMNS}
-          rows={SIZE_ROWS}
-        />
       </Story.Section>
     </Story.Layout>
   ),

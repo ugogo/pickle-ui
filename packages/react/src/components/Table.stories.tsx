@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Badge } from './Badge';
-import { Story } from './helpers/Story';
 import { Table } from './Table';
 import { Text } from './Text';
 
@@ -12,30 +11,6 @@ const meta = {
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
-
-const deployments = [
-  {
-    branch: 'main',
-    environment: 'Production',
-    id: 'dep-1042',
-    status: 'Success',
-    statusVariant: 'success' as const,
-  },
-  {
-    branch: 'release/2.4',
-    environment: 'Staging',
-    id: 'dep-1041',
-    status: 'Running',
-    statusVariant: 'info' as const,
-  },
-  {
-    branch: 'feat/billing',
-    environment: 'Preview',
-    id: 'dep-1040',
-    status: 'Failed',
-    statusVariant: 'error' as const,
-  },
-];
 
 export const Default: StoryDefinition = {
   render: () => {
@@ -145,37 +120,5 @@ export const WithFooter: StoryDefinition = {
         </Table.Row>
       </Table.Footer>
     </Table>
-  ),
-};
-
-export const All: StoryDefinition = {
-  parameters: { layout: 'fullscreen' },
-  render: () => (
-    <Story.Layout className="max-w-5xl" title="Table">
-      <Story.Section title="Narrower than its columns">
-        <div className="max-w-sm">
-          <Table aria-label="Deployments with notes">
-            <Table.Header>
-              <Table.Row>
-                <Table.Head>Deployment</Table.Head>
-                <Table.Head>Branch</Table.Head>
-                <Table.Head>Notes</Table.Head>
-              </Table.Row>
-            </Table.Header>
-            <Table.Body>
-              {deployments.map((deployment) => (
-                <Table.Row key={deployment.id}>
-                  <Table.Cell>{deployment.id}</Table.Cell>
-                  <Table.Cell>{deployment.branch}</Table.Cell>
-                  <Table.Cell className="min-w-64 whitespace-normal">
-                    Long text opts in to wrapping with whitespace-normal.
-                  </Table.Cell>
-                </Table.Row>
-              ))}
-            </Table.Body>
-          </Table>
-        </div>
-      </Story.Section>
-    </Story.Layout>
   ),
 };

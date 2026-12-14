@@ -6,8 +6,8 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
-import { YStack } from '../YStack';
 import { Checkbox, type CheckboxProps } from './Checkbox';
 import { Form } from './Form';
 
@@ -45,6 +45,12 @@ const STATE_PROPS = Object.fromEntries(
   STATE_COLUMNS.map((state) => [state.key, state.props]),
 ) as Record<string, Partial<CheckboxProps>>;
 
+function CheckboxLabelCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <Checkbox label="Accept terms" size={row.key as CheckboxSize} {...STATE_PROPS[column.key]} />
+  );
+}
+
 function CheckboxStateCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Checkbox
@@ -57,23 +63,6 @@ function CheckboxStateCell({ column, row }: ComponentMatrixCellProps) {
 
 export const Default: StoryDefinition = {
   args: { label: 'Accept terms' },
-};
-
-export const Controlled: StoryDefinition = {
-  render: () => {
-    const [subscribed, setSubscribed] = React.useState(false);
-
-    return (
-      <YStack gap={3}>
-        <Checkbox
-          checked={subscribed}
-          label="Email me product updates"
-          onCheckedChange={setSubscribed}
-        />
-        <Text tone="muted">{subscribed ? 'Subscribed' : 'Not subscribed'}</Text>
-      </YStack>
-    );
-  },
 };
 
 /** `indeterminate` shows a minus while only some of the group is checked. */
@@ -139,11 +128,8 @@ export const All: StoryDefinition = {
         <Story.Matrix Cell={CheckboxStateCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
 
-      <Story.Section title="Label">
-        <YStack gap={3}>
-          <Checkbox label="Accept terms" />
-          <Checkbox disabled label="Disabled" />
-        </YStack>
+      <Story.Section title="With a label">
+        <Story.Matrix Cell={CheckboxLabelCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

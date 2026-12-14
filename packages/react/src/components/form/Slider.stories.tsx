@@ -63,27 +63,14 @@ export const Default: StoryDefinition = {
   args: { 'aria-label': 'Volume', className: 'max-w-sm', defaultValue: 40 },
 };
 
-export const WithLabel: StoryDefinition = {
-  render: () => (
-    <Slider className="max-w-sm" defaultValue={45}>
-      <div className="mb-3 flex items-center justify-between">
-        <Slider.Label>Intensity</Slider.Label>
-        <Slider.Value />
-      </div>
-    </Slider>
-  ),
-};
-
-/** An array value draws a thumb per number, named "Price minimum" and "Price maximum". */
-export const Range: StoryDefinition = {
-  render: () => <Slider aria-label="Price" className="max-w-sm" defaultValue={[20, 80]} />,
-};
-
-/** `Slider.Marks` sits after the slider and takes the same `max` and `step`. */
-export const WithMarks: StoryDefinition = {
+/**
+ * An array value draws a thumb per number, named "Months minimum" and "Months maximum".
+ * `Slider.Marks` sits after the slider and takes the same `max` and `step`.
+ */
+export const RangeWithMarks: StoryDefinition = {
   render: () => (
     <div className="max-w-sm">
-      <Slider aria-label="Months" defaultValue={6} max={12} step={1} />
+      <Slider aria-label="Months" defaultValue={[3, 9]} max={12} step={1} />
       <Slider.Marks labelInterval={2} max={12} step={1} />
     </div>
   ),
