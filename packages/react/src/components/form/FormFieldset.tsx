@@ -52,14 +52,14 @@ function FormFieldset({
   const describedBy = [
     props['aria-describedby'],
     description && descriptionId,
-    state.errorMessage && errorId,
+    fieldState.errorMessage && errorId,
   ];
 
   return (
     <Fieldset.Root
       className={cn(styles.base(), className)}
       data-slot="fieldset"
-      disabled={state.disabled}
+      disabled={fieldState.disabled}
       {...props}
       aria-describedby={describedBy.filter(Boolean).join(' ') || undefined}
     >
@@ -74,9 +74,9 @@ function FormFieldset({
           {description}
         </Text>
       ) : null}
-      {state.errorMessage ? (
+      {fieldState.errorMessage ? (
         <Text as="div" className={styles.error()} data-slot="fieldset-error" id={errorId}>
-          {state.errorMessage}
+          {fieldState.errorMessage}
         </Text>
       ) : null}
     </Fieldset.Root>

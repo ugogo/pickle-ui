@@ -41,14 +41,14 @@ function FormField({
     <Field.Root
       className={cn(styles.base(), className)}
       data-slot="field"
-      disabled={state.disabled}
-      invalid={state.invalid}
+      disabled={fieldState.disabled}
+      invalid={fieldState.invalid}
       {...props}
     >
       {label ? <FormLabel>{label}</FormLabel> : null}
       <FormFieldContext.Provider value={fieldState}>{children}</FormFieldContext.Provider>
       {description ? <FormDescription>{description}</FormDescription> : null}
-      {state.errorMessage ? <FormError match>{state.errorMessage}</FormError> : null}
+      {fieldState.errorMessage ? <FormError match>{fieldState.errorMessage}</FormError> : null}
     </Field.Root>
   );
 }
