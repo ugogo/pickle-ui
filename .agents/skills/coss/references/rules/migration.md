@@ -66,8 +66,8 @@ Use these snippets as fast conversion templates when migrating shadcn/Radix code
 ```tsx
 // coss/Base UI
 const items = [
-  { label: 'Next.js', value: 'next' },
-  { label: 'Vite', value: 'vite' },
+  { label: "Next.js", value: "next" },
+  { label: "Vite", value: "vite" },
 ];
 
 <Select items={items}>
@@ -81,7 +81,7 @@ const items = [
       </SelectItem>
     ))}
   </SelectPopup>
-</Select>;
+</Select>
 ```
 
 ### Toggle Group: `type` -> `multiple`
@@ -96,7 +96,7 @@ const items = [
 
 ```tsx
 // coss/Base UI
-<ToggleGroup defaultValue={['daily']}>
+<ToggleGroup defaultValue={["daily"]}>
   <ToggleGroupItem value="daily">Daily</ToggleGroupItem>
   <ToggleGroupItem value="weekly">Weekly</ToggleGroupItem>
 </ToggleGroup>
@@ -125,7 +125,7 @@ const items = [
 
 ```tsx
 // coss/Base UI
-<Accordion defaultValue={['item-1']}>
+<Accordion defaultValue={["item-1"]}>
   <AccordionItem value="item-1">...</AccordionItem>
 </Accordion>
 ```
@@ -146,12 +146,7 @@ coss wraps [Base UI OTP Field](https://base-ui.com/react/components/otp-field) (
 
 ```tsx
 // coss
-<OTPField
-  aria-label="Verification code"
-  length={6}
-  value={value}
-  onValueChange={setValue}
->
+<OTPField aria-label="Verification code" length={6} value={value} onValueChange={setValue}>
   <OTPFieldInput />
   <OTPFieldInput aria-label="Character 2 of 6" />
 </OTPField>

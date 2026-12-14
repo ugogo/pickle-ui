@@ -39,8 +39,9 @@ import {
   ComboboxPopup,
   ComboboxSeparator,
   ComboboxValue,
+  createComboboxItems,
   useComboboxFilter,
-} from '@/components/ui/combobox';
+} from "@/components/ui/combobox"
 ```
 
 ## Minimal pattern
@@ -66,6 +67,8 @@ const items = [
 
 For form-bound comboboxes, prefer `Field` composition (`Field` + `FieldLabel` + `FieldError`) instead of standalone controls.
 
+Use `createComboboxItems` when object items should derive stable primitive selection values and labels. Define static collections at module scope and memoize dynamic collections.
+
 ## Patterns from coss particles
 
 - **Portal forwarding**: optional `portalProps` on `ComboboxPopup` → Base UI `Combobox.Portal` (`keepMounted`, `container`, …). See [portal-props.md](../portal-props.md).
@@ -82,11 +85,7 @@ Combobox with label in a Field:
     <ComboboxPopup>
       <ComboboxEmpty>No results found.</ComboboxEmpty>
       <ComboboxList>
-        {(item) => (
-          <ComboboxItem key={item.value} value={item}>
-            {item.label}
-          </ComboboxItem>
-        )}
+        {(item) => <ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>}
       </ComboboxList>
     </ComboboxPopup>
   </Combobox>
@@ -115,4 +114,6 @@ See `p-combobox-1` through `p-combobox-9` for sizes, label, auto-highlight, clea
 - with clear button: `p-combobox-7`
 - with groups: `p-combobox-8`
 - with multiple selection: `p-combobox-9`
+- multiple team selection rendered as separate stacked rows: `p-combobox-19`
+- multiple team selection rendered as a divided stack: `p-combobox-20`
 - related search/selection references: `p-autocomplete-1`, `p-select-1`, `p-input-group-1`

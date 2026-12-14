@@ -26,19 +26,15 @@ import {
   FieldDescription,
   FieldError,
   FieldLabel,
-} from '@/components/ui/field';
-import { Form } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
+} from "@/components/ui/field"
+import { Form } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
 ```
 
 ## Minimal pattern
 
 ```tsx
-<Form
-  onSubmit={(e) => {
-    /* handle submit */
-  }}
->
+<Form onSubmit={(e) => {/* handle submit */}}>
   <Field>
     <FieldLabel>Email</FieldLabel>
     <Input name="email" type="email" required />
@@ -51,7 +47,7 @@ import { Input } from '@/components/ui/input';
 ## Patterns from coss particles
 
 - `Form` usage in particles is intentionally lightweight; use the Base UI forms handbook patterns below for deeper validation/library integrations.
-- **Dialog / sheet / drawer:** Header **outside** the form; **`Form className="contents"`** wraps **panel + footer** only (`p-dialog-1`, `p-sheet-1`, `p-sheet-2`, `p-drawer-10`, `p-drawer-12`).
+- **Dialog / drawer:** Header **outside** the form; **`Form className="contents"`** wraps **panel + footer** only (`p-dialog-1`, `p-drawer-10`, `p-drawer-12`).
 
 ## Patterns from coss/Base UI forms
 
@@ -80,3 +76,4 @@ import { Input } from '@/components/ui/input';
 ## Further reading
 
 - Base UI Forms handbook: `https://base-ui.com/react/handbook/forms.md`
+

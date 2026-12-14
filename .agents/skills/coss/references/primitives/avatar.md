@@ -20,7 +20,7 @@ npm install @base-ui/react
 ## Canonical imports
 
 ```tsx
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 ```
 
 ## Minimal pattern
@@ -31,6 +31,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
   <AvatarFallback>JD</AvatarFallback>
 </Avatar>
 ```
+
+Use `keepMounted` on `AvatarImage` when the image relies on native lazy loading or an optimized image component. The image and fallback are layered so the fallback remains visible while the image loads or if it fails.
 
 ## Patterns from coss particles
 
@@ -49,11 +51,11 @@ Stacked avatar group:
 
 ```tsx
 <div className="flex -space-x-3">
-  <Avatar className="ring-background ring-2">
+  <Avatar className="ring-2 ring-background">
     <AvatarImage src="/user-1.png" alt="User 1" />
     <AvatarFallback>U1</AvatarFallback>
   </Avatar>
-  <Avatar className="ring-background ring-2">
+  <Avatar className="ring-2 ring-background">
     <AvatarImage src="/user-2.png" alt="User 2" />
     <AvatarFallback>U2</AvatarFallback>
   </Avatar>

@@ -10,9 +10,10 @@
       "sourceType": "github"
     },
     "coss": {
+      "commit": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
       "computedHash": "coss-ui-migration",
       "skillPath": "apps/ui/skills/coss/SKILL.md",
-      "source": "cosscom/coss",
+      "source": "cosscom/ui",
       "sourceType": "github"
     },
     "improve": {

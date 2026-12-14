@@ -7,7 +7,7 @@
 
 ## When NOT to use
 
-- If the overlay should slide from the edge -> use Sheet or Drawer instead.
+- If the overlay should slide from the edge -> use Drawer instead.
 - If the interaction is a destructive confirmation -> use AlertDialog instead.
 - If the content is non-blocking contextual info -> use Popover instead.
 
@@ -36,16 +36,14 @@ import {
   DialogPopup,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog';
+} from "@/components/ui/dialog"
 ```
 
 ## Minimal pattern
 
 ```tsx
 <Dialog>
-  <DialogTrigger render={<Button variant="outline" />}>
-    Open Dialog
-  </DialogTrigger>
+  <DialogTrigger render={<Button variant="outline" />}>Open Dialog</DialogTrigger>
   <DialogPopup>
     <DialogHeader>
       <DialogTitle>Dialog Title</DialogTitle>
@@ -92,3 +90,4 @@ import {
 - long scrollable content in panel: `p-dialog-5`
 - bare footer variant usage: `p-dialog-6`
 - responsive dialog/drawer variant: `p-drawer-12`
+
