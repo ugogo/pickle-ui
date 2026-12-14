@@ -84,7 +84,7 @@ describe('ColorPicker value', () => {
     expect(handleValueChange).toHaveBeenCalledExactlyOnceWith(expected);
   });
 
-  it('ignores a number outside the channel', () => {
+  it('clamps a number outside the channel and ignores text that is not a number', () => {
     const handleValueChange = vi.fn();
 
     render(
@@ -97,7 +97,7 @@ describe('ColorPicker value', () => {
       change(screen.getByRole('textbox', { name: /Red/ }), value);
     }
 
-    expect(handleValueChange).not.toHaveBeenCalled();
+    expect(handleValueChange.mock.calls).toEqual([['rgb(255, 0, 0)'], ['rgb(0, 0, 0)']]);
   });
 
   it('keeps the alpha and the hue that its own text cannot hold', () => {
@@ -184,6 +184,78 @@ describe('ColorPicker value', () => {
   });
 });
 
+describe('ColorPicker typing', () => {
+  it('lets a channel be cleared and typed again', () => {
+    const handleValueChange = vi.fn();
+
+    render(
+      <ColorPicker
+        defaultFormat="rgb"
+        defaultValue="#3b82f6"
+        inline
+        onValueChange={handleValueChange}
+      >
+        {controls}
+      </ColorPicker>,
+    );
+
+    const red = screen.getByRole('textbox', { name: /Red/ });
+
+    fireEvent.focus(red);
+    change(red, '');
+    expect(red).toHaveValue('');
+    expect(handleValueChange).not.toHaveBeenCalled();
+
+    change(red, 12);
+    expect(handleValueChange).toHaveBeenLastCalledWith('rgb(12, 130, 246)');
+
+    change(red, '');
+    fireEvent.blur(red);
+    expect(red).toHaveValue('12');
+  });
+
+  it('lets the hex be typed one character at a time', () => {
+    const handleValueChange = vi.fn();
+
+    render(<ControlledPicker onValueChange={handleValueChange} value="#3b82f6" />);
+
+    const hex = screen.getByRole('textbox', { name: /Hex/ });
+
+    fireEvent.focus(hex);
+    for (const text of ['#', '#1', '#16a', '#16a3', '#16a34a']) {
+      change(hex, text);
+      expect(hex).toHaveValue(text);
+    }
+
+    expect(handleValueChange).toHaveBeenLastCalledWith('#16a34a');
+
+    change(hex, '#16a3f');
+    fireEvent.blur(hex);
+    expect(hex).toHaveValue('#16a34a');
+  });
+});
+
+describe('ColorPicker names', () => {
+  it('names its sliders and format select, and lets a prop replace the names', () => {
+    render(
+      <ColorPicker inline>
+        <ColorPicker.Content>
+          <ColorPicker.Area />
+          <ColorPicker.HueSlider />
+          <ColorPicker.AlphaSlider aria-label="Opacity" />
+          <ColorPicker.FormatSelect />
+        </ColorPicker.Content>
+      </ColorPicker>,
+    );
+
+    expect(screen.getByRole('slider', { name: 'Saturation and brightness' })).toBeInTheDocument();
+    // The slider thumbs stay hidden until Base UI measures them, which jsdom can't.
+    expect(screen.getByLabelText('Hue')).toHaveAttribute('type', 'range');
+    expect(screen.getByLabelText('Opacity')).toHaveAttribute('type', 'range');
+    expect(screen.getByRole('combobox', { name: 'Color format' })).toBeInTheDocument();
+  });
+});
+
 describe('ColorPicker format', () => {
   it('follows the format prop', () => {
     const { rerender } = render(
@@ -245,6 +317,36 @@ describe('ColorPicker.Area', () => {
     fireEvent.pointerMove(area, { clientX: 50, clientY: 50 });
 
     expect(handleValueChange.mock.calls).toEqual([['hsb(0, 20%, 80%)'], ['hsb(0, 100%, 60%)']]);
+  });
+
+  it('moves with the arrow keys, ten steps with Shift', () => {
+    const handleValueChange = vi.fn();
+
+    render(
+      <ColorPicker
+        defaultFormat="hsb"
+        defaultValue="hsb(0, 50%, 50%)"
+        inline
+        onValueChange={handleValueChange}
+      >
+        {controls}
+      </ColorPicker>,
+    );
+
+    const area = screen.getByRole('slider', { name: 'Saturation and brightness' });
+
+    expect(area).toHaveAttribute('tabindex', '0');
+    expect(area).toHaveAttribute('aria-valuetext', 'Saturation 50%, brightness 50%');
+
+    fireEvent.keyDown(area, { key: 'ArrowRight' });
+    expect(handleValueChange).toHaveBeenLastCalledWith('hsb(0, 51%, 50%)');
+
+    fireEvent.keyDown(area, { key: 'ArrowUp', shiftKey: true });
+    expect(handleValueChange).toHaveBeenLastCalledWith('hsb(0, 51%, 60%)');
+
+    fireEvent.keyDown(area, { key: 'ArrowLeft' });
+    fireEvent.keyDown(area, { key: 'ArrowDown' });
+    expect(handleValueChange).toHaveBeenLastCalledWith('hsb(0, 50%, 59%)');
   });
 
   it('picks nothing from a touch the app prevented', () => {

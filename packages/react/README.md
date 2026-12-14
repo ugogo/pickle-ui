@@ -109,7 +109,7 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | `@pickle-ui/react/form`                                | `Form` with `Field`, `Label`, `Description`, `Error`, `Button` and every React Hook Form-bound control                       |
 | `@pickle-ui/react/group`                               | `Group` with `Separator`, `Text`, for attached button and input groups                                                       |
 | `@pickle-ui/react/input`                               | `Input`                                                                                                                      |
-| `@pickle-ui/react/input-group`                         | `InputGroup` with `Input`, `Addon`, `Button`, `Text`                                                                         |
+| `@pickle-ui/react/input-group`                         | `InputGroup` with `Input`, `Textarea`, `Addon`, `Button`, `Text`                                                             |
 | `@pickle-ui/react/menu`                                | `Menu` with `Trigger`, `Content`, `Item`, `CheckboxItem`, `RadioGroup`, `Sub`, `Shortcut`, …                                 |
 | `@pickle-ui/react/popover`                             | `Popover` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Anchor`                                              |
 | `@pickle-ui/react/progress`                            | `Progress` with `Label`, `Value`, `Track`, `Indicator`                                                                       |
@@ -200,6 +200,22 @@ export function SignUpForm() {
     </Form>
   );
 }
+```
+
+`Select.Value` shows the label of the selected `Select.Item`, found among the
+select's children. When the items sit in a component of your own, or the list
+is long, pass the labels in `items`. Type the value with a type argument:
+`<Select<Role>>`.
+
+```tsx
+<Form.Select items={{ designer: 'Designer', engineer: 'Engineer' }}>
+  …
+  <Form.Select.Content>
+    {roles.map((role) => (
+      <RoleItem key={role} value={role} />
+    ))}
+  </Form.Select.Content>
+</Form.Select>
 ```
 
 Checkboxes that share one value, an array, go in `Form.CheckboxGroup`. Each

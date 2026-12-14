@@ -1,3 +1,7 @@
+'use client';
+
+// Not for hooks: the thumbs' `getAriaLabel` is a function, which a Server Component can't pass on.
+
 import type { CSSProperties, Ref } from 'react';
 
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';

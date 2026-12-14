@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react';
 import {
   ColorPickerAlphaSlider,
   ColorPickerArea,
+  type ColorPickerAreaProps,
   ColorPickerContent,
   ColorPickerEyeDropper,
   ColorPickerFormatSelect,
@@ -15,7 +16,6 @@ import {
 } from './ColorPickerPrimitive';
 
 type ColorPickerAlphaSliderProps = ComponentProps<typeof ColorPickerAlphaSlider>;
-type ColorPickerAreaProps = ComponentProps<typeof ColorPickerArea>;
 type ColorPickerContentProps = ComponentProps<typeof ColorPickerContent>;
 type ColorPickerEyeDropperProps = ComponentProps<typeof ColorPickerEyeDropper>;
 type ColorPickerFormatSelectProps = ComponentProps<typeof ColorPickerFormatSelect>;

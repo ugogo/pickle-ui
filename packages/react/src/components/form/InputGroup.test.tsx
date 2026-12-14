@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { createPortal } from 'react-dom';
 import { describe, expect, it } from 'vitest';
 
 import { Checkbox } from './Checkbox';
@@ -47,5 +48,40 @@ describe('InputGroup', () => {
       fireEvent.mouseDown(control);
       expect(screen.getByRole('textbox', { name: 'Search' })).not.toHaveFocus();
     }
+  });
+
+  it('leaves the focus alone when a popup opened from an addon is pressed', () => {
+    render(
+      <InputGroup>
+        <InputGroup.Input aria-label="Search" />
+        <InputGroup.Addon>
+          {createPortal(<div>Recent searches</div>, document.body)}
+        </InputGroup.Addon>
+      </InputGroup>,
+    );
+
+    const event = fireEvent.mouseDown(screen.getByText('Recent searches'));
+
+    expect(event).toBe(true);
+    expect(screen.getByRole('textbox', { name: 'Search' })).not.toHaveFocus();
+  });
+
+  it('focuses its textarea when an addon is pressed', () => {
+    render(
+      <InputGroup>
+        <InputGroup.Textarea aria-label="Message" />
+        <InputGroup.Addon align="block-end">
+          <InputGroup.Text>Markdown</InputGroup.Text>
+        </InputGroup.Addon>
+      </InputGroup>,
+    );
+
+    fireEvent.mouseDown(screen.getByText('Markdown'));
+
+    const message = screen.getByRole('textbox', { name: 'Message' });
+
+    expect(message).toHaveFocus();
+    expect(message).toHaveAttribute('data-slot', 'textarea');
+    expect(message).not.toHaveClass('border');
   });
 });

@@ -4,5 +4,6 @@ export type {
   InputGroupButtonProps,
   InputGroupInputProps,
   InputGroupProps,
+  InputGroupTextareaProps,
   InputGroupTextProps,
 } from '../components/form/InputGroup';

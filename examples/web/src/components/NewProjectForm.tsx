@@ -51,7 +51,7 @@ export function NewProjectForm({ onCreate }: NewProjectFormProps) {
 
           <Form.Field label="Status" name="status">
             <Form.Select items={STATUS_LABELS}>
-              <Form.Select.Trigger className="w-full">
+              <Form.Select.Trigger>
                 <Form.Select.Value />
               </Form.Select.Trigger>
               <Form.Select.Content>

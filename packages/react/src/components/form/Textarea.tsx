@@ -10,13 +10,17 @@ import { field } from '../styles/field';
 const textarea = tv({
   slots: {
     base: [
-      field.frame,
       'field-sizing-content block w-full resize-none py-2',
       'contain-[inline-size]',
       'placeholder:text-muted-foreground/72',
     ],
   },
   variants: {
+    // First, so the size's padding comes after the frame's classes.
+    framed: {
+      false: { base: 'outline-none' },
+      true: { base: field.frame },
+    },
     size: {
       lg: { base: 'min-h-18.5 px-3' },
       md: { base: 'min-h-18 px-3' },
@@ -29,11 +33,13 @@ const styles = textarea();
 
 type TextareaProps = React.ComponentProps<'textarea'> & {
   size?: 'lg' | 'md' | 'sm';
+  /** Drops the frame, for a textarea inside a frame of your own. `InputGroup.Textarea` sets it. */
+  unstyled?: boolean;
 };
 
 /**
- * Grows with its content (`field-sizing: content`) from three lines. Set
- * `rows` or a height class to change the minimum.
+ * Grows with its content (`field-sizing: content`) from three lines. Set a
+ * `min-h-*` class to change the minimum: `field-sizing: content` ignores `rows`.
  * It takes the width of its container, never the width of its text.
  */
 function Textarea({
@@ -44,6 +50,7 @@ function Textarea({
   name,
   ref,
   size = 'md',
+  unstyled = false,
   value,
   ...props
 }: TextareaProps) {
@@ -58,7 +65,7 @@ function Textarea({
       render={(controlProps: React.ComponentProps<'textarea'>) => (
         <textarea
           {...mergeProps(controlProps, props)}
-          className={styles.base({ className, size })}
+          className={styles.base({ className, framed: !unstyled, size })}
           data-size={size}
           data-slot="textarea"
           // Base UI names a control after its field; one with a name of its own keeps it.

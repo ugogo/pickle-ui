@@ -100,7 +100,7 @@ function SignUpForm() {
 
       <Form.Field label="Role" name="role">
         <Form.Select>
-          <Form.Select.Trigger className="w-full">
+          <Form.Select.Trigger>
             <Form.Select.Value placeholder="Select a role" />
           </Form.Select.Trigger>
           <Form.Select.Content>

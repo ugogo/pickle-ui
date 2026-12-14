@@ -52,6 +52,22 @@ const PATTERN_ROWS = [
     key: 'checkbox',
     label: 'Checkbox',
   },
+  {
+    description: 'align="block-start"',
+    key: 'block-start',
+    label: 'Block start',
+  },
+  {
+    description: 'InputGroup.Textarea with a block-end addon',
+    key: 'textarea',
+    label: 'Textarea',
+  },
+];
+
+const SIZE_COLUMNS = [
+  { key: 'sm', label: 'sm' },
+  { key: 'md', label: 'md' },
+  { key: 'lg', label: 'lg' },
 ];
 
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -64,10 +80,10 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   if (row.key === 'search') {
     return (
       <InputGroup className="w-full max-w-64">
+        <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" {...inputProps} />
         <InputGroup.Addon>
           <IconSearch aria-hidden size={16} />
         </InputGroup.Addon>
-        <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" {...inputProps} />
       </InputGroup>
     );
   }
@@ -79,8 +95,8 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   if (row.key === 'currency') {
     return (
       <InputGroup className="w-full max-w-64">
-        <InputGroup.Addon>$</InputGroup.Addon>
         <InputGroup.Input aria-label="Amount in USD" defaultValue="1200" {...inputProps} />
+        <InputGroup.Addon>$</InputGroup.Addon>
       </InputGroup>
     );
   }
@@ -104,6 +120,31 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
         <InputGroup.Input aria-label="Pattern" placeholder="Find…" {...inputProps} />
         <InputGroup.Addon align="inline-end">
           <Checkbox disabled={inputProps.disabled} label="Regex" size="sm" />
+        </InputGroup.Addon>
+      </InputGroup>
+    );
+  }
+
+  if (row.key === 'block-start') {
+    return (
+      <InputGroup className="w-full max-w-64">
+        <InputGroup.Input aria-label="Full name" placeholder="Ada Lovelace" {...inputProps} />
+        <InputGroup.Addon align="block-start">
+          <InputGroup.Text>Full name</InputGroup.Text>
+        </InputGroup.Addon>
+      </InputGroup>
+    );
+  }
+
+  if (row.key === 'textarea') {
+    return (
+      <InputGroup className="w-full max-w-64">
+        <InputGroup.Textarea aria-label="Message" placeholder="Write a message…" {...inputProps} />
+        <InputGroup.Addon align="block-end">
+          <InputGroup.Text>Markdown</InputGroup.Text>
+          <Button className="ms-auto" disabled={inputProps.disabled} size="sm">
+            Send
+          </Button>
         </InputGroup.Addon>
       </InputGroup>
     );
@@ -139,6 +180,19 @@ function PasswordInputGroupCell(inputProps: InputGroupInputProps) {
   );
 }
 
+function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
+  const size = column.key as 'lg' | 'md' | 'sm';
+
+  return (
+    <InputGroup className="w-full max-w-64">
+      <InputGroup.Input aria-label={`Search, ${size}`} placeholder="Search…" size={size} />
+      <InputGroup.Addon>
+        <IconSearch aria-hidden size={16} />
+      </InputGroup.Addon>
+    </InputGroup>
+  );
+}
+
 export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-6xl" title="InputGroup">
@@ -148,6 +202,15 @@ export const All: StoryDefinition = {
           cellWidth="16rem"
           columns={STATE_COLUMNS}
           rows={PATTERN_ROWS}
+        />
+      </Story.Section>
+
+      <Story.Section title="Sizes">
+        <Story.Matrix
+          Cell={SizeMatrixCell}
+          cellWidth="16rem"
+          columns={SIZE_COLUMNS}
+          rows={[{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }]}
         />
       </Story.Section>
     </Story.Layout>

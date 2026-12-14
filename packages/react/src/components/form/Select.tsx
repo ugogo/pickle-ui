@@ -11,12 +11,8 @@ import { popup } from '../styles/popup';
 
 const select = tv({
   slots: {
-    content: [
-      popup.surface,
-      'relative max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto',
-      // Over the trigger, Base UI sizes the popup itself and the list scrolls.
-      'data-[side=none]:max-h-none',
-    ],
+    // The list scrolls, not the popup, as in coss: Base UI shows the scroll arrows from the list.
+    content: [popup.surface, 'relative min-w-36 overflow-hidden'],
     group: 'scroll-my-1',
     item: [
       popup.item,
@@ -24,7 +20,7 @@ const select = tv({
       'focus:bg-accent focus:text-accent-foreground',
       '*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2',
     ],
-    list: 'scroll-py-6 p-1',
+    list: 'max-h-(--available-height) scroll-py-6 overflow-y-auto p-1',
     positioner: 'z-50',
     scrollDownButton: [
       'inset-x-0 bottom-0 z-10',
@@ -38,17 +34,19 @@ const select = tv({
     ],
     trigger: [
       field.frame,
-      'flex h-8 w-fit items-center justify-between gap-1.5 px-2.5 whitespace-nowrap',
+      'relative flex h-8 w-full min-w-0 items-center justify-between gap-1.5 px-2.5',
+      'whitespace-nowrap',
+      'pointer-coarse:after:absolute pointer-coarse:after:size-full',
+      'pointer-coarse:after:min-h-11',
       'data-placeholder:text-muted-foreground',
       'data-popup-open:border-ring/50',
       'data-disabled:cursor-not-allowed',
-      '*:data-[slot=select-value]:overflow-hidden *:data-[slot=select-value]:flex',
-      '*:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
     ],
     triggerIcon: 'text-muted-foreground',
     triggerIconSvg: 'pointer-events-none size-4',
+    value: 'min-w-0 flex-1 truncate text-start',
   },
   variants: {
     position: {
@@ -70,7 +68,7 @@ const styles = select();
 
 type SelectContentProps = Pick<
   React.ComponentProps<typeof SelectPrimitive.Positioner>,
-  'align' | 'side' | 'sideOffset'
+  'align' | 'alignOffset' | 'side' | 'sideOffset'
 > &
   React.ComponentProps<typeof SelectPrimitive.Popup> & {
     position?: 'item-aligned' | 'popper';
@@ -83,7 +81,10 @@ type SelectItemData = {
 };
 type SelectItemProps = React.ComponentProps<typeof SelectPrimitive.Item>;
 type SelectLabelProps = React.ComponentProps<typeof SelectPrimitive.Label>;
-type SelectProps = React.ComponentProps<typeof SelectPrimitive.Root>;
+type SelectProps<
+  Value = unknown,
+  Multiple extends boolean | undefined = false,
+> = SelectPrimitive.Root.Props<Value, Multiple>;
 type SelectSeparatorProps = React.ComponentProps<typeof SelectPrimitive.Separator>;
 type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger>;
 
@@ -108,6 +109,7 @@ function deriveSelectItems(children: React.ReactNode): SelectItemData[] {
 
 function SelectContent({
   align = 'center',
+  alignOffset = 0,
   children,
   className,
   position = 'popper',
@@ -120,6 +122,7 @@ function SelectContent({
       <SelectPrimitive.Positioner
         align={align}
         alignItemWithTrigger={position === 'item-aligned'}
+        alignOffset={alignOffset}
         className={styles.positioner()}
         side={side}
         sideOffset={sideOffset}
@@ -189,9 +192,21 @@ function SelectLabel({ className, ...props }: SelectLabelProps) {
   );
 }
 
-function SelectRoot({ children, items, ...props }: SelectProps) {
+/**
+ * The trigger shows an item's label from `items`, which defaults to the `Select.Item`s found
+ * among the children. Pass `items` when the items sit in a component of your own, or when the
+ * list is long.
+ */
+function SelectRoot<Value, Multiple extends boolean | undefined = false>({
+  children,
+  items,
+  ...props
+}: SelectProps<Value, Multiple>) {
   return (
-    <SelectPrimitive.Root items={items ?? deriveSelectItems(children)} {...props}>
+    <SelectPrimitive.Root<Value, Multiple>
+      items={items ?? (deriveSelectItems(children) as SelectProps<Value, Multiple>['items'])}
+      {...props}
+    >
       {children}
     </SelectPrimitive.Root>
   );
@@ -252,8 +267,14 @@ function SelectTrigger({ children, className, ...props }: SelectTriggerProps) {
   );
 }
 
-function SelectValue({ ...props }: SelectValueProps) {
-  return <SelectPrimitive.Value data-slot="select-value" {...props} />;
+function SelectValue({ className, ...props }: SelectValueProps) {
+  return (
+    <SelectPrimitive.Value
+      className={cn(styles.value(), className)}
+      data-slot="select-value"
+      {...props}
+    />
+  );
 }
 
 const Select = Object.assign(SelectRoot, {
