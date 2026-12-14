@@ -6,9 +6,6 @@ import { Text, type TextProps } from './Text';
 
 const meta = {
   component: Text,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Text',
 } satisfies Meta<typeof Text>;
 
@@ -56,7 +53,60 @@ function WeightCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+export const Default: StoryDefinition = {
+  args: { children: 'Members can edit every list in this workspace.' },
+};
+
+/** Each variant renders its own element: `h1`–`h4`, `p`, `span` for `small`, `code`. */
+export const Article: StoryDefinition = {
+  render: () => (
+    <article className="flex max-w-xl flex-col gap-3">
+      <Text variant="h2">Getting started</Text>
+      <Text variant="lead">Install the package, then import the styles once in your app.</Text>
+      <Text>
+        Run <Text variant="code">pnpm add @pickle-ui/react</Text> in your project. Every component
+        is also available from its own subpath.
+      </Text>
+      <Text tone="muted" variant="small">
+        Updated on June 12
+      </Text>
+    </article>
+  ),
+};
+
+/** `truncate` needs a parent that limits the width. */
+export const Truncated: StoryDefinition = {
+  render: () => (
+    <div className="flex max-w-xs flex-col gap-1">
+      <Text truncate variant="h4">
+        Quarterly planning notes for the design team
+      </Text>
+      <Text tone="muted" truncate>
+        Shared by Ada Lovelace with everyone in the workspace on Monday morning.
+      </Text>
+    </div>
+  ),
+};
+
+/** `as` swaps the tag and keeps the variant's look. */
+export const AsElement: StoryDefinition = {
+  render: () => (
+    <div className="flex flex-col gap-3">
+      <Text as="h1" variant="h2">
+        Workspace settings
+      </Text>
+      <Text as="div" variant="body">
+        Changes apply to every member.
+      </Text>
+      <Text as="p" tone="muted" variant="small">
+        Last changed by Ada Lovelace.
+      </Text>
+    </div>
+  ),
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Text">
       <Story.Section title="Variant scale">
@@ -117,32 +167,6 @@ export const All: StoryDefinition = {
               </Text>
             </div>
           ))}
-        </div>
-      </Story.Section>
-
-      <Story.Section title="Truncation">
-        <div className="flex max-w-xs flex-col gap-4">
-          <Text className="border border-dashed" truncate variant="h3">
-            A heading that is too long for its line
-          </Text>
-          <Text className="border border-dashed" truncate variant="body">
-            This is a very long line of text that will be truncated because there is not enough
-            horizontal space to display it all.
-          </Text>
-        </div>
-      </Story.Section>
-
-      <Story.Section title="Polymorphism (as prop)">
-        <div className="flex flex-col gap-3">
-          <Text as="h1" variant="h2">
-            h2 styles on an &lt;h1&gt; element
-          </Text>
-          <Text as="div" variant="body">
-            Body copy rendered as a &lt;div&gt;
-          </Text>
-          <Text as="label" tone="muted" variant="small">
-            Small muted text rendered as a &lt;label&gt;
-          </Text>
         </div>
       </Story.Section>
     </Story.Layout>

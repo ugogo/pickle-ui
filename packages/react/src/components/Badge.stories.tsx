@@ -16,7 +16,6 @@ import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helper
 
 const meta = {
   component: Badge,
-  parameters: { layout: 'fullscreen' },
   title: 'components/Badge',
 } satisfies Meta<typeof Badge>;
 
@@ -96,7 +95,35 @@ function SizeBadgeCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+export const Default: StoryDefinition = {
+  args: { children: 'New' },
+};
+
+export const WithIcon: StoryDefinition = {
+  render: () => (
+    <Badge variant="success">
+      <IconCircleCheck aria-hidden />
+      Published
+    </Badge>
+  ),
+};
+
+/** `render` swaps the element. A link or a button gets a hover and the touch hit area. */
+export const AsLink: StoryDefinition = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Badge render={<a href="#inbox" />} variant="outline">
+        Inbox 12
+      </Badge>
+      <Badge render={<button type="button" />} variant="secondary">
+        Filter
+      </Badge>
+    </div>
+  ),
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Badge">
       <Story.Section title="Semantic badges">
@@ -134,17 +161,6 @@ export const All: StoryDefinition = {
             </button>
           ))}
         </Story.Anatomy>
-      </Story.Section>
-
-      <Story.Section title="Rendered as a link or a button">
-        <div className="flex flex-wrap items-center gap-3">
-          <Badge render={<a href="#inbox" />} variant="outline">
-            Inbox 12
-          </Badge>
-          <Badge render={<button type="button" />} variant="secondary">
-            Filter
-          </Badge>
-        </div>
       </Story.Section>
 
       <Story.Section title="Sizes">

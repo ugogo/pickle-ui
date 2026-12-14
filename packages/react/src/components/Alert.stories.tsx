@@ -11,11 +11,9 @@ import {
 import { Alert, type AlertProps } from './Alert';
 import { Button } from './Button';
 import { Story } from './helpers/Story';
-import { Text } from './Text';
 
 const meta = {
   component: Alert,
-  parameters: { layout: 'fullscreen' },
   title: 'components/Alert',
 } satisfies Meta<typeof Alert>;
 
@@ -60,7 +58,52 @@ const VARIANTS: {
   },
 ];
 
+/**
+ * `role="alert"` announces a failure that follows a user action. A notice that
+ * is on the page from the start takes no role.
+ */
+export const Default: StoryDefinition = {
+  render: () => (
+    <Alert role="alert" variant="destructive">
+      <Alert.Icon>
+        <IconAlertCircle />
+      </Alert.Icon>
+      <Alert.Title>Payment failed</Alert.Title>
+      <Alert.Description>
+        Your card was declined. Update your billing details to retry.
+      </Alert.Description>
+      <Alert.Action>
+        <Button variant="outline">Retry</Button>
+      </Alert.Action>
+    </Alert>
+  ),
+};
+
+export const WithoutIcon: StoryDefinition = {
+  render: () => (
+    <Alert variant="info">
+      <Alert.Title>Scheduled maintenance</Alert.Title>
+      <Alert.Description>The dashboard is read-only on Sunday from 2 to 4 AM.</Alert.Description>
+      <Alert.Action>
+        <Button variant="ghost">Dismiss</Button>
+      </Alert.Action>
+    </Alert>
+  ),
+};
+
+export const TitleOnly: StoryDefinition = {
+  render: () => (
+    <Alert role="status" variant="success">
+      <Alert.Icon>
+        <IconCircleCheck />
+      </Alert.Icon>
+      <Alert.Title>Invitation sent to 3 people.</Alert.Title>
+    </Alert>
+  ),
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Alert">
       <Story.Section title="Variants">
@@ -75,45 +118,6 @@ export const All: StoryDefinition = {
             </Alert>
           ))}
         </div>
-      </Story.Section>
-
-      <Story.Section title="With action">
-        <div className="space-y-4">
-          <Alert role="alert" variant="destructive">
-            <Alert.Icon>
-              <IconAlertCircle />
-            </Alert.Icon>
-            <Alert.Title>Payment failed</Alert.Title>
-            <Alert.Description>
-              Your card was declined. Update your billing details to retry.
-            </Alert.Description>
-            <Alert.Action>
-              <Button variant="outline">Retry</Button>
-            </Alert.Action>
-          </Alert>
-          <Alert variant="info">
-            <Alert.Title>Without an icon</Alert.Title>
-            <Alert.Description>
-              The icon column collapses when{' '}
-              <Text as="code" variant="code">
-                Alert.Icon
-              </Text>{' '}
-              is omitted.
-            </Alert.Description>
-            <Alert.Action>
-              <Button variant="ghost">Dismiss</Button>
-            </Alert.Action>
-          </Alert>
-        </div>
-      </Story.Section>
-
-      <Story.Section title="Title only">
-        <Alert role="status" variant="success">
-          <Alert.Icon>
-            <IconCircleCheck />
-          </Alert.Icon>
-          <Alert.Title>Invitation sent to 3 people.</Alert.Title>
-        </Alert>
       </Story.Section>
     </Story.Layout>
   ),

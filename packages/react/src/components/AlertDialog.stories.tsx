@@ -8,9 +8,6 @@ import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
   component: AlertDialog,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/AlertDialog',
 } satisfies Meta<typeof AlertDialog>;
 
@@ -142,46 +139,71 @@ function AlertDialogMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
-/** Stays open, and ignores Escape and the backdrop, until the request settles. */
-function PendingDelete() {
-  const [open, setOpen] = React.useState(false);
-  const [pending, setPending] = React.useState(false);
-
-  return (
-    <AlertDialog onOpenChange={(next) => pending || setOpen(next)} open={open}>
-      <AlertDialog.Trigger render={<Button variant="destructive" />}>Delete</AlertDialog.Trigger>
+export const Default: StoryDefinition = {
+  render: () => (
+    <AlertDialog>
+      <AlertDialog.Trigger render={<Button variant="outline" />}>Discard</AlertDialog.Trigger>
       <AlertDialog.Content>
         <AlertDialog.Header>
-          <AlertDialog.Title>Delete project?</AlertDialog.Title>
-          <AlertDialog.Description>It takes two seconds to delete.</AlertDialog.Description>
+          <AlertDialog.Title>Discard changes?</AlertDialog.Title>
+          <AlertDialog.Description>Your unsaved edits will be lost.</AlertDialog.Description>
         </AlertDialog.Header>
         <AlertDialog.Footer>
-          <AlertDialog.Close disabled={pending} render={<Button variant="outline" />}>
-            Cancel
-          </AlertDialog.Close>
-          <Button
-            disabled={pending}
-            onClick={async () => {
-              setPending(true);
-
-              try {
-                await new Promise((resolve) => setTimeout(resolve, 2000));
-                setOpen(false);
-              } finally {
-                setPending(false);
-              }
-            }}
-            variant="destructive"
-          >
-            {pending ? 'Deleting…' : 'Delete'}
-          </Button>
+          <AlertDialog.Close render={<Button variant="outline" />}>Cancel</AlertDialog.Close>
+          <AlertDialog.Close render={<Button />}>Discard</AlertDialog.Close>
         </AlertDialog.Footer>
       </AlertDialog.Content>
     </AlertDialog>
-  );
-}
+  ),
+};
+
+/** Stays open, and ignores Escape and the backdrop, until the request settles. */
+export const Pending: StoryDefinition = {
+  render: () => {
+    const [open, setOpen] = React.useState(false);
+    const [pending, setPending] = React.useState(false);
+
+    return (
+      <AlertDialog onOpenChange={(next) => pending || setOpen(next)} open={open}>
+        <AlertDialog.Trigger render={<Button variant="outline-destructive" />}>
+          Delete
+        </AlertDialog.Trigger>
+        <AlertDialog.Content>
+          <AlertDialog.Header>
+            <AlertDialog.Title>Delete this project?</AlertDialog.Title>
+            <AlertDialog.Description>
+              This permanently deletes the project and its deployments.
+            </AlertDialog.Description>
+          </AlertDialog.Header>
+          <AlertDialog.Footer>
+            <AlertDialog.Close disabled={pending} render={<Button variant="outline" />}>
+              Cancel
+            </AlertDialog.Close>
+            <Button
+              disabled={pending}
+              onClick={async () => {
+                setPending(true);
+
+                try {
+                  await new Promise((resolve) => setTimeout(resolve, 2000));
+                  setOpen(false);
+                } finally {
+                  setPending(false);
+                }
+              }}
+              variant="destructive"
+            >
+              {pending ? 'Deleting…' : 'Delete project'}
+            </Button>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog>
+    );
+  },
+};
 
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="AlertDialog">
       <Story.Section title="Sizes and content">
@@ -194,10 +216,6 @@ export const All: StoryDefinition = {
           columns={DISMISSAL_COLUMNS}
           rows={DISMISSAL_ROWS}
         />
-      </Story.Section>
-
-      <Story.Section title="Waits for a request">
-        <PendingDelete />
       </Story.Section>
     </Story.Layout>
   ),

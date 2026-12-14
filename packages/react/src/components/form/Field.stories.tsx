@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Checkbox } from './Checkbox';
@@ -8,9 +10,6 @@ import { Form, type FormFieldProps } from './Form';
 
 const meta = {
   component: Form.Field,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Form/Field',
 } satisfies Meta<typeof Form.Field>;
 
@@ -101,7 +100,77 @@ function FieldMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+export const Default: StoryDefinition = {
+  render: () => {
+    const form = useForm({ defaultValues: { username: 'ada' } });
+
+    return (
+      <Form className="max-w-xs" form={form} onSubmit={() => {}}>
+        <Form.Field description="Shown on your profile." label="Username" name="username">
+          <Form.Input autoComplete="username" />
+        </Form.Field>
+      </Form>
+    );
+  },
+};
+
+/** The resolver's message shows under the field once the form is submitted. */
+export const Validation: StoryDefinition = {
+  render: () => {
+    const form = useForm({
+      defaultValues: { bio: '' },
+      resolver: zodResolver(z.object({ bio: z.string().trim().min(1, 'Write a short bio.') })),
+    });
+
+    return (
+      <Form className="max-w-xs" form={form} onSubmit={() => {}}>
+        <Form.Field description="A sentence or two for your profile." label="Bio" name="bio">
+          <Form.Textarea placeholder="Tell us about yourself" />
+        </Form.Field>
+        <Form.Button type="submit">Save</Form.Button>
+      </Form>
+    );
+  },
+};
+
+/** `error` replaces the message React Hook Form holds, for one the server returns. */
+export const ErrorState: StoryDefinition = {
+  name: 'Error',
+  render: () => {
+    const form = useForm({ defaultValues: { username: 'ada' } });
+
+    return (
+      <Form className="max-w-xs" form={form} onSubmit={() => {}}>
+        <Form.Field
+          description="Shown on your profile."
+          error="This username is taken."
+          label="Username"
+          name="username"
+        >
+          <Form.Input autoComplete="username" />
+        </Form.Field>
+      </Form>
+    );
+  },
+};
+
+/** A control with a `label` of its own needs none on the field. */
+export const ControlLabel: StoryDefinition = {
+  render: () => {
+    const form = useForm({ defaultValues: { productUpdates: true } });
+
+    return (
+      <Form className="max-w-xs" form={form} onSubmit={() => {}}>
+        <Form.Field description="At most one email a month." name="productUpdates">
+          <Form.Switch label="Email me about new features" />
+        </Form.Field>
+      </Form>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Field">
       <Story.Section title="Cases">

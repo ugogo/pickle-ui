@@ -1,11 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
+import { IconCheck } from '@tabler/icons-react-native';
+
+import { useColorToken } from '../hooks/useColorToken';
 import { Badge, type BadgeProps } from './Badge';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
+import { Text } from './Text';
+import { XStack } from './XStack';
 
 const meta = {
+  // `children` is required, so stories written with `render` need a value.
+  args: { children: 'Badge' },
   component: Badge,
-  parameters: { layout: 'fullscreen' },
   title: 'components/Badge',
 } satisfies Meta<typeof Badge>;
 
@@ -48,8 +54,38 @@ function BadgeSizeCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+export const Default: StoryDefinition = {
+  args: { children: 'New' },
+};
+
+/** Icons don't inherit the label's color on native: pass it with `useColorToken`. */
+export const WithIcon: StoryDefinition = {
+  render: () => {
+    const color = useColorToken('success-subtle-foreground');
+
+    return (
+      <Badge variant="success">
+        <IconCheck color={color} size={12} strokeWidth={2} />
+        Shipped
+      </Badge>
+    );
+  },
+};
+
+/** A badge sets `self-start` to keep its content's width: center it in a row with `self-center`. */
+export const InRow: StoryDefinition = {
+  render: () => (
+    <XStack align="center" gap={2}>
+      <Text>Deployment #240</Text>
+      <Badge className="self-center" variant="success">
+        Live
+      </Badge>
+    </XStack>
+  ),
+};
+
 export const All: StoryDefinition = {
-  args: { children: 'Badge' },
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-4xl" title="Badge">
       <Story.Section title="Semantic badges">

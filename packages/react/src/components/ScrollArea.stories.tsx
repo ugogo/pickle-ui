@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 
+import { Button } from './Button';
 import { Story } from './helpers/Story';
 import { ScrollArea } from './ScrollArea';
 import { Text } from './Text';
 
 const meta = {
   component: ScrollArea,
-  parameters: { layout: 'fullscreen' },
   title: 'components/ScrollArea',
 } satisfies Meta<typeof ScrollArea>;
 
@@ -44,13 +44,51 @@ function Releases() {
   );
 }
 
+export const Default: StoryDefinition = {
+  render: () => {
+    const versions = ['0.9.0', '0.8.0', '0.7.0', '0.6.0', '0.5.0', '0.4.0', '0.3.0', '0.2.0'];
+
+    return (
+      <ScrollArea className="h-72 w-80 rounded-md border" contentClassName="p-4 pe-6 pb-0">
+        <Text className="mb-3" variant="h4">
+          Releases
+        </Text>
+        {versions.map((version, index) => (
+          <div className="flex justify-between border-t py-3" key={version}>
+            <Text as="span">{version}</Text>
+            <Text as="span" tone="muted">
+              Jun {20 - index}
+            </Text>
+          </div>
+        ))}
+      </ScrollArea>
+    );
+  },
+};
+
+/** `contentClassName="w-max"` lets the content grow past the viewport. */
+export const Horizontal: StoryDefinition = {
+  render: () => (
+    <ScrollArea
+      className="w-80 rounded-md border"
+      contentClassName="flex w-max gap-2 p-3"
+      orientation="horizontal"
+    >
+      {['All', 'Vegetarian', 'Under 30 minutes', 'Batch cooking', 'Gluten free', 'Dessert'].map(
+        (filter) => (
+          <Button key={filter} size="sm" variant="outline">
+            {filter}
+          </Button>
+        ),
+      )}
+    </ScrollArea>
+  ),
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="ScrollArea">
-      <Story.Section title="Vertical">
-        <Releases />
-      </Story.Section>
-
       <Story.Section title="Both axes">
         <ScrollArea
           className="border-border h-44 w-full rounded-md border"

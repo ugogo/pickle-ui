@@ -14,9 +14,6 @@ import { Text } from './Text';
 
 const meta = {
   component: Drawer,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Drawer',
 } satisfies Meta<typeof Drawer>;
 
@@ -203,7 +200,98 @@ function VariantCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+export const Default: StoryDefinition = {
+  render: () => (
+    <Drawer>
+      <Drawer.Trigger render={<Button variant="outline" />}>Share</Drawer.Trigger>
+      <Drawer.Content>
+        <Drawer.Header>
+          <Drawer.Title>Share link</Drawer.Title>
+          <Drawer.Description>Anyone with the link can view this project.</Drawer.Description>
+        </Drawer.Header>
+        <Drawer.Panel>
+          <Input aria-label="Link" readOnly value="https://pickle-ui.dev/p/8f2a" />
+        </Drawer.Panel>
+        <Drawer.Footer>
+          <Drawer.Close render={<Button />}>Done</Drawer.Close>
+        </Drawer.Footer>
+      </Drawer.Content>
+    </Drawer>
+  ),
+};
+
+/** `Drawer.Panel` scrolls between the header and the footer, which stay in view. */
+export const ScrollingPanel: StoryDefinition = {
+  render: () => (
+    <Drawer>
+      <Drawer.Trigger render={<Button variant="outline" />}>Activity</Drawer.Trigger>
+      <Drawer.Content showCloseButton>
+        <Drawer.Header>
+          <Drawer.Title>Activity</Drawer.Title>
+          <Drawer.Description>The last 24 deployments.</Drawer.Description>
+        </Drawer.Header>
+        <Drawer.Panel className="grid content-start gap-2">
+          {Array.from({ length: 24 }, (_, index) => (
+            <div className="rounded-lg border px-3 py-2" key={index}>
+              <Text>Deployment #{240 - index}</Text>
+            </div>
+          ))}
+        </Drawer.Panel>
+        <Drawer.Footer>
+          <Drawer.Close render={<Button variant="outline" />}>Close</Drawer.Close>
+        </Drawer.Footer>
+      </Drawer.Content>
+    </Drawer>
+  ),
+};
+
+/**
+ * A `Form` around the header, panel and footer, so `Form.Button` in the footer
+ * submits it. `contents` and `space-y-0` leave their layout to the drawer.
+ */
+export const WithForm: StoryDefinition = {
+  render: () => {
+    const [open, setOpen] = React.useState(false);
+    const form = useForm({
+      defaultValues: { name: 'Ada Lovelace', username: 'ada' },
+      resolver: zodResolver(
+        z.object({
+          name: z.string().trim().min(1, 'Enter your name.'),
+          username: z.string().trim().min(2, 'Use at least 2 characters.'),
+        }),
+      ),
+    });
+
+    return (
+      <Drawer onOpenChange={setOpen} open={open}>
+        <Drawer.Trigger render={<Button variant="outline" />}>Edit profile</Drawer.Trigger>
+        <Drawer.Content>
+          <Form className="contents space-y-0" form={form} onSubmit={() => setOpen(false)}>
+            <Drawer.Header>
+              <Drawer.Title>Edit profile</Drawer.Title>
+              <Drawer.Description>Make changes, then save when you are done.</Drawer.Description>
+            </Drawer.Header>
+            <Drawer.Panel className="space-y-6">
+              <Form.Field label="Name" name="name">
+                <Form.Input autoComplete="name" />
+              </Form.Field>
+              <Form.Field label="Username" name="username">
+                <Form.Input autoComplete="username" />
+              </Form.Field>
+            </Drawer.Panel>
+            <Drawer.Footer>
+              <Drawer.Close render={<Button variant="outline" />}>Cancel</Drawer.Close>
+              <Form.Button type="submit">Save changes</Form.Button>
+            </Drawer.Footer>
+          </Form>
+        </Drawer.Content>
+      </Drawer>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Drawer">
       <Story.Section title="Variants">

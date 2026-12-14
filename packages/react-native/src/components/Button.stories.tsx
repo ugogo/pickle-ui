@@ -1,15 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { IconPlus } from '@tabler/icons-react-native';
+import * as React from 'react';
 
+import { useColorToken } from '../hooks/useColorToken';
 import { Button, type ButtonProps } from './Button';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
+  // `children` is required, so stories written with `render` need a value.
+  args: { children: 'Button' },
   component: Button,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Button',
 } satisfies Meta<typeof Button>;
 
@@ -139,8 +140,58 @@ function ButtonStateCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+export const Default: StoryDefinition = {
+  args: { children: 'Save changes' },
+};
+
+/** Icons don't inherit the label's color on native: pass it with `useColorToken`. */
+export const WithIcon: StoryDefinition = {
+  render: () => {
+    const color = useColorToken('primary-foreground');
+
+    return (
+      <Button>
+        <IconPlus color={color} size={16} strokeWidth={2} />
+        Add member
+      </Button>
+    );
+  },
+};
+
+/** An icon alone takes an `icon` size and an `accessibilityLabel`. */
+export const IconOnly: StoryDefinition = {
+  render: () => {
+    const color = useColorToken('foreground');
+
+    return (
+      <Button accessibilityLabel="Add member" size="icon" variant="outline">
+        <IconPlus color={color} size={16} strokeWidth={2} />
+      </Button>
+    );
+  },
+};
+
+/** `loading` shows a spinner over the label and blocks presses. */
+export const Loading: StoryDefinition = {
+  render: () => {
+    const [saving, setSaving] = React.useState(false);
+
+    return (
+      <Button
+        loading={saving}
+        onPress={() => {
+          setSaving(true);
+          setTimeout(() => setSaving(false), 1500);
+        }}
+      >
+        Save changes
+      </Button>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
-  args: { children: 'Button' },
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Button">
       <Story.Section title="Variants and states">

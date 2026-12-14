@@ -5,34 +5,35 @@ description: Builds Expo app interfaces with @pickle-ui/react-native, Pickle UI'
 
 # Build with @pickle-ui/react-native
 
-## Read first
+The package documents its installed version. Paths below start at `node_modules/@pickle-ui/react-native`.
 
-The docs for the installed version ship in the package:
+## Steps
 
-- `node_modules/@pickle-ui/react-native/README.md` is the index: setup, every export with its props and variant values, where native differs from the web, and theming. Read it first.
-- `node_modules/@pickle-ui/react-native/src/components/<Name>.tsx` (`src/components/form/<Name>.tsx` for form controls) holds a component's parts and props.
-- `<Name>.stories.tsx` next to it shows the component composed as intended. Copy its shape.
-- Don't read the compiled JavaScript in `dist/*.js`. The sources above and the `.d.ts` types are the API.
+1. **Check the setup.** The app's global stylesheet imports `@pickle-ui/react-native/styles.css`, and `metro.config.js` wraps its config in `withUniwindConfig`. If either is missing, apply all of `README.md` § Install.
+2. **Pick the components** from the table of `README.md` § Exports. It lists every export with its subpath, parts, props and variant values. A web component missing from it (`Dialog`, `Menu`, `Select`, …) doesn't exist here: build it from the exports and token classes.
+3. **Read the list under that table** for each component you use: it says where native differs from the web.
+4. **Read each component's usage stories**: `src/components/<Name>.stories.tsx`, or `src/components/form/<Name>.stories.tsx` for a form control. Start at `export const Default`: every story from there to `All` is a composition to copy, and the code above it serves `All`. Stories import from `./<Name>`: in an app, import from the subpath.
+5. **Read the source for a prop the stories don't show**: `<Name>.tsx` beside the stories.
+6. **Write the UI** by the [rules](#rules).
+7. **Typecheck and run the project's tests.** You are done when both pass and every rule holds for the code you wrote.
 
-If the package isn't installed yet, follow the README's "Use Pickle UI" section.
+`All`, the last story of a file, is the library's review page. It draws with `helpers/Story`, which the package doesn't export: leave it.
 
 ## Rules
 
-- **Check the export exists.** This package has fewer components than `@pickle-ui/react`. A web component missing from the README's exports table (`Dialog`, `Menu`, `Select`, …) isn't available here.
-- **Import from the subpath**: `import { Card } from '@pickle-ui/react-native/card'`. Exports are named, never default.
-- **Reach parts through the component**: `<Card.Title>`, never `CardTitle`.
-- **Props are React Native's**: each component takes the props of the element it renders (`onPress`, `accessibilityLabel`, …) plus `className`, merged last. There is no `render` prop and no `data-*` attribute.
-- **Text goes in Pickle's `Text`** with a `variant`, not React Native's `Text`, so the type scale and `--font-sans` apply.
-- **Icon-only buttons** need an `icon*` size and an `accessibilityLabel`. Icons don't inherit the label's color: pass one with `useColorToken`.
-- **Checkbox and `RadioGroup.Item`** take a `label` prop instead of a separate label element.
-- **Forms**: pass `useForm()`'s return to `<Form form={form} onSubmit={…}>`, wrap each control in `Form.Field`, and use the bound controls (`Form.Input`, `Form.Checkbox`, …). `Form.Button` submits. Fields take `invalid` and `disabled` props.
+- **Import from the subpath**: `import { Card } from '@pickle-ui/react-native/card'`. Exports are named.
+- **Reach parts through the component**: `<Card.Title>`.
+- **Props are React Native's**: each component takes the props of the element it renders (`onPress`, `accessibilityLabel`, …) plus `className`, merged last. The web's `render` prop and `data-*` attributes don't exist here.
+- **Text goes in Pickle's `Text`** with a `variant`, in place of React Native's `Text`, so the type scale and `--font-sans` apply.
+- **A button holding only an icon** takes an `icon*` size and an `accessibilityLabel`. Icons don't inherit the label's color: pass one with `useColorToken`.
+- **`Checkbox` and `RadioGroup.Item`** take a `label` prop.
+- **Bind forms with `Form`**: pass `useForm()`'s return to `<Form form={form} onSubmit={…}>`, wrap each control in `Form.Field`, and use the bound controls (`Form.Input`, `Form.Checkbox`, …). `Form.Button` submits. Fields take `invalid` and `disabled` props.
 - **Style with token classes** such as `bg-primary`. Token values are `oklch()`, which a `style` prop can't read.
 - **Import only `@pickle-ui/react-native/styles.css`** in the app's global stylesheet. It already brings Tailwind and Uniwind.
 - **Brand colors** come from `createTheme` in `@pickle-ui/react-native/theme`, applied with Uniwind's `ScopedVariables`.
 
-## When you're done
+## Report
 
-1. Typecheck and run the project's tests.
-2. Report each command you ran with its result, and anything the README or types got wrong or left out.
+Report each command you ran with its result, and anything the README or the types got wrong or left out.
 
 When a component does something its README entry or types say it won't, work around it, then offer once to report it on https://github.com/ugogo/pickle-ui/issues. Show the issue to the user and file it only after a yes.

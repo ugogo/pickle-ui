@@ -6,6 +6,24 @@ React Native components for Expo.
 Browse every component in the Storybooks: [web](https://ugogo.github.io/pickle-ui/)
 and [React Native](https://ugogo.github.io/pickle-ui/react-native/).
 
+Components are compounds: parts are reached through their component, and
+`render` swaps the element a part renders.
+
+```tsx
+import { Button } from '@pickle-ui/react/button';
+import { Dialog } from '@pickle-ui/react/dialog';
+
+<Dialog>
+  <Dialog.Trigger render={<Button />}>Open</Dialog.Trigger>
+  <Dialog.Content>
+    <Dialog.Header>
+      <Dialog.Title>Welcome</Dialog.Title>
+      <Dialog.Description>Pickle UI on the web.</Dialog.Description>
+    </Dialog.Header>
+  </Dialog.Content>
+</Dialog>;
+```
+
 ## Packages
 
 | Package                                              | Description                                        |
@@ -14,7 +32,9 @@ and [React Native](https://ugogo.github.io/pickle-ui/react-native/).
 | [`@pickle-ui/react-native`](./packages/react-native) | React Native components for Expo, through Uniwind. |
 | [`@pickle-ui/tokens`](./packages/tokens)             | Design tokens as Tailwind CSS v4 theme variables.  |
 
-See each package's README for installation and usage.
+See each package's README for installation and usage. Each package also ships
+an [agent skill](./packages/react/README.md#use-with-ai-agents) for coding
+agents.
 
 ## Examples
 

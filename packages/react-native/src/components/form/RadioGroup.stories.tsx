@@ -1,11 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { Text } from '../Text';
+import { YStack } from '../YStack';
+import { Form } from './Form';
 import { RadioGroup, type RadioGroupItemProps } from './RadioGroup';
 
 const meta = {
   component: RadioGroup,
-  parameters: { layout: 'fullscreen' },
   title: 'components/Form/RadioGroup',
 } satisfies Meta<typeof RadioGroup>;
 
@@ -39,19 +44,64 @@ function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+/** Outside a `Form.Field`, an `accessibilityLabel` names the group. */
+export const Default: StoryDefinition = {
+  render: () => (
+    <RadioGroup accessibilityLabel="Notifications" defaultValue="email">
+      <RadioGroup.Item label="Email" value="email" />
+      <RadioGroup.Item label="SMS" value="sms" />
+      <RadioGroup.Item disabled label="Push" value="push" />
+    </RadioGroup>
+  ),
+};
+
+export const Controlled: StoryDefinition = {
+  render: () => {
+    const [channel, setChannel] = React.useState('email');
+
+    return (
+      <YStack gap={3}>
+        <RadioGroup accessibilityLabel="Notifications" onValueChange={setChannel} value={channel}>
+          <RadioGroup.Item label="Email" value="email" />
+          <RadioGroup.Item label="SMS" value="sms" />
+        </RadioGroup>
+        <Text tone="muted">Alerts go to your {channel === 'email' ? 'inbox' : 'phone'}.</Text>
+      </YStack>
+    );
+  },
+};
+
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({ defaultValues: { channel: 'email' } });
+    const [saved, setSaved] = React.useState('');
+
+    return (
+      <Form className="max-w-md" form={form} onSubmit={(values) => setSaved(values.channel)}>
+        <Form.Field
+          description="How should we reach you for account alerts?"
+          label="Notification channel"
+          name="channel"
+        >
+          <Form.RadioGroup>
+            <Form.RadioGroup.Item label="Email" value="email" />
+            <Form.RadioGroup.Item label="SMS" value="sms" />
+            <Form.RadioGroup.Item disabled label="Push (coming soon)" value="push" />
+          </Form.RadioGroup>
+        </Form.Field>
+        <Form.Button>Save</Form.Button>
+        {saved ? <Text tone="muted">Alerts will be sent by {saved}.</Text> : null}
+      </Form>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="RadioGroup">
       <Story.Section title="Sizes and states">
         <Story.Matrix Cell={RadioStateCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
-      </Story.Section>
-
-      <Story.Section title="Group">
-        <RadioGroup accessibilityLabel="Notifications" defaultValue="email">
-          <RadioGroup.Item label="Email" value="email" />
-          <RadioGroup.Item label="SMS" value="sms" />
-          <RadioGroup.Item disabled label="Push" value="push" />
-        </RadioGroup>
       </Story.Section>
     </Story.Layout>
   ),

@@ -6,14 +6,11 @@ import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Progress } from './Progress';
 import { Text } from './Text';
 import { XStack } from './XStack';
-import { YStack } from './YStack';
 
 const meta = {
-  args: {
-    value: 50,
-  },
+  // `value` is required, so stories written with `render` need one.
+  args: { value: 50 },
   component: Progress,
-  parameters: { layout: 'fullscreen' },
   title: 'components/Progress',
 } satisfies Meta<typeof Progress>;
 
@@ -55,10 +52,53 @@ function ProgressValueCell({ column }: ComponentMatrixCellProps) {
   return <Progress value={Number(column.key)} />;
 }
 
+export const Default: StoryDefinition = {
+  render: () => (
+    <Progress className="max-w-sm grid-cols-[1fr_auto]" value={72}>
+      <Progress.Label>Uploading photos</Progress.Label>
+      <Progress.Value />
+      <Progress.Track className="col-span-2">
+        <Progress.Indicator />
+      </Progress.Track>
+    </Progress>
+  ),
+};
+
+/** Without children, the root draws its own track, and `aria-label` names it. */
+export const WithoutLabel: StoryDefinition = {
+  render: () => <Progress aria-label="Storage used" className="max-w-sm" value={45} />,
+};
+
+/** `value={null}` sweeps a short bar while the duration is unknown. */
+export const Indeterminate: StoryDefinition = {
+  render: () => (
+    <Progress className="max-w-sm" value={null}>
+      <Progress.Label>Preparing the export</Progress.Label>
+      <Progress.Track>
+        <Progress.Indicator />
+      </Progress.Track>
+    </Progress>
+  ),
+};
+
+export const CustomIndicator: StoryDefinition = {
+  render: () => (
+    <Progress className="max-w-sm" value={63}>
+      <XStack className="mb-2" justify="between">
+        <Progress.Label>Installing updates</Progress.Label>
+        <Text tone="muted" variant="small">
+          63%
+        </Text>
+      </XStack>
+      <Progress.Track>
+        <Progress.Indicator className="bg-chart-2" />
+      </Progress.Track>
+    </Progress>
+  ),
+};
+
 export const All: StoryDefinition = {
-  args: {
-    value: 50,
-  },
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Progress">
       <Story.Section title="Values">
@@ -70,43 +110,8 @@ export const All: StoryDefinition = {
         />
       </Story.Section>
 
-      <Story.Section title="Labeled progress">
-        <YStack gap={6}>
-          <Progress className="max-w-sm grid-cols-[1fr_auto]" value={72}>
-            <Progress.Label>Uploading photos</Progress.Label>
-            <Progress.Value />
-            <Progress.Track className="col-span-2">
-              <Progress.Indicator />
-            </Progress.Track>
-          </Progress>
-        </YStack>
-      </Story.Section>
-
       <Story.Section title="Animated">
         <AnimatedProgress />
-      </Story.Section>
-
-      <Story.Section title="Unknown duration">
-        <Progress className="max-w-sm" value={null}>
-          <Progress.Label>Preparing the export</Progress.Label>
-          <Progress.Track>
-            <Progress.Indicator />
-          </Progress.Track>
-        </Progress>
-      </Story.Section>
-
-      <Story.Section title="Custom indicator">
-        <Progress className="max-w-sm" value={63}>
-          <XStack className="mb-2" justify="between">
-            <Progress.Label>Installing updates</Progress.Label>
-            <Text tone="muted" variant="small">
-              63%
-            </Text>
-          </XStack>
-          <Progress.Track>
-            <Progress.Indicator className="bg-chart-2" />
-          </Progress.Track>
-        </Progress>
       </Story.Section>
     </Story.Layout>
   ),

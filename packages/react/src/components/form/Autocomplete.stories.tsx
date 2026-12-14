@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { zodResolver } from '@hookform/resolvers/zod';
 import { IconPlus, IconX } from '@tabler/icons-react';
 import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
 
 import { badgeVariants } from '../Badge';
 import {
@@ -12,12 +15,10 @@ import {
 } from '../helpers/Story';
 import { Text } from '../Text';
 import { Autocomplete } from './Autocomplete';
+import { Form } from './Form';
 
 const meta = {
   component: Autocomplete,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Form/Autocomplete',
 } satisfies Meta<typeof Autocomplete>;
 
@@ -30,11 +31,6 @@ type FruitAutocompleteProps = {
   focus?: boolean;
   invalid?: boolean;
   size?: 'lg' | 'md';
-};
-
-type ProduceGroup = {
-  items: string[];
-  value: string;
 };
 
 type StoryDefinition = StoryObj<typeof meta>;
@@ -52,11 +48,6 @@ const FRUITS = [
   'Pear',
   'Pineapple',
   'Strawberry',
-];
-
-const PRODUCE: ProduceGroup[] = [
-  { items: ['Apple', 'Banana', 'Cherry'], value: 'Fruits' },
-  { items: ['Carrot', 'Leek', 'Spinach'], value: 'Vegetables' },
 ];
 
 const STATE_COLUMNS: (ComponentMatrixColumn & { props: FruitAutocompleteProps })[] = [
@@ -89,12 +80,9 @@ const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' })[] = [
 
 const FEATURE_COLUMNS: ComponentMatrixColumn[] = [
   { description: 'A label wired to the input', key: 'label', label: 'Label' },
-  { description: 'Autocomplete.Group and GroupLabel', key: 'groups', label: 'Groups' },
   { description: 'filter prop', key: 'filter', label: 'Custom filter' },
   { description: 'mode="both"', key: 'inline', label: 'Inline completion' },
-  { description: 'Autocomplete.Empty', key: 'empty', label: 'Empty message' },
   { description: 'Autocomplete.Status', key: 'status', label: 'Status' },
-  { description: 'The typed text as a last item', key: 'creatable', label: 'Creatable' },
   { description: 'Several values, kept by the app', key: 'tags', label: 'Creatable tags' },
 ];
 
@@ -111,28 +99,6 @@ function CountedFruit() {
         </Autocomplete.Status>
         <FruitList />
       </Autocomplete.Content>
-    </Autocomplete>
-  );
-}
-
-function CreatableFruit() {
-  const [fruits, setFruits] = React.useState(FRUITS);
-  const [text, setText] = React.useState('');
-
-  return (
-    <Autocomplete
-      items={isMissing(fruits, text) ? [...fruits, text.trim()] : fruits}
-      onValueChange={(nextText, { reason }) => {
-        setText(nextText);
-
-        if (reason === 'item-press') {
-          setFruits([...new Set([...fruits, nextText])]);
-        }
-      }}
-      value={text}
-    >
-      <Autocomplete.Input aria-label="Fruit (creatable)" placeholder="Type a new fruit…" />
-      <CreatableList known={fruits} />
     </Autocomplete>
   );
 }
@@ -201,18 +167,6 @@ function CreatableTags() {
   );
 }
 
-function EmptyMessage() {
-  return (
-    <Autocomplete items={FRUITS}>
-      <Autocomplete.Input aria-label="Fruit (with a message)" placeholder="Type “zzz”" />
-      <Autocomplete.Content>
-        <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
-        <FruitList />
-      </Autocomplete.Content>
-    </Autocomplete>
-  );
-}
-
 function FeatureCell({ column }: ComponentMatrixCellProps) {
   const Feature = FEATURES[column.key];
 
@@ -255,31 +209,6 @@ function FruitList() {
         </Autocomplete.Item>
       )}
     </Autocomplete.List>
-  );
-}
-
-function GroupedProduce() {
-  return (
-    <Autocomplete items={PRODUCE}>
-      <Autocomplete.Input aria-label="Produce" placeholder="Search produce…" />
-      <Autocomplete.Content>
-        <Autocomplete.List>
-          {(group: ProduceGroup, index: number) => (
-            <Autocomplete.Group items={group.items} key={group.value}>
-              {index > 0 ? <Autocomplete.Separator /> : null}
-              <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
-              <Autocomplete.Collection>
-                {(item: string) => (
-                  <Autocomplete.Item key={item} value={item}>
-                    {item}
-                  </Autocomplete.Item>
-                )}
-              </Autocomplete.Collection>
-            </Autocomplete.Group>
-          )}
-        </Autocomplete.List>
-      </Autocomplete.Content>
-    </Autocomplete>
   );
 }
 
@@ -347,18 +276,164 @@ function StateCell({ column, row }: ComponentMatrixCellProps) {
 }
 
 const FEATURES: Record<string, () => React.ReactNode> = {
-  creatable: CreatableFruit,
-  empty: EmptyMessage,
   filter: StartsWithFruit,
-  groups: GroupedProduce,
   inline: InlineFruit,
   label: LabelledFruit,
   status: CountedFruit,
   tags: CreatableTags,
 };
 
+export const Default: StoryDefinition = {
+  render: () => (
+    <Autocomplete items={['Apple', 'Banana', 'Cherry', 'Mango', 'Orange', 'Pear']}>
+      <Autocomplete.Input
+        aria-label="Fruit"
+        className="max-w-xs"
+        placeholder="Type a fruit"
+        showClear
+      />
+      <Autocomplete.Content>
+        <Autocomplete.List>
+          {(fruit: string) => (
+            <Autocomplete.Item key={fruit} value={fruit}>
+              {fruit}
+            </Autocomplete.Item>
+          )}
+        </Autocomplete.List>
+      </Autocomplete.Content>
+    </Autocomplete>
+  ),
+};
+
+/** Grouped `items` hold their own `items`, which `Autocomplete.Collection` draws. */
+export const Grouped: StoryDefinition = {
+  render: () => (
+    <Autocomplete
+      items={[
+        { items: ['Apple', 'Banana', 'Cherry'], value: 'Fruits' },
+        { items: ['Carrot', 'Leek', 'Spinach'], value: 'Vegetables' },
+      ]}
+    >
+      <Autocomplete.Input aria-label="Produce" className="max-w-xs" placeholder="Search produce…" />
+      <Autocomplete.Content>
+        <Autocomplete.List>
+          {(group: { items: string[]; value: string }, index: number) => (
+            <Autocomplete.Group items={group.items} key={group.value}>
+              {index > 0 ? <Autocomplete.Separator /> : null}
+              <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
+              <Autocomplete.Collection>
+                {(item: string) => (
+                  <Autocomplete.Item key={item} value={item}>
+                    {item}
+                  </Autocomplete.Item>
+                )}
+              </Autocomplete.Collection>
+            </Autocomplete.Group>
+          )}
+        </Autocomplete.List>
+      </Autocomplete.Content>
+    </Autocomplete>
+  ),
+};
+
+/** Without `Autocomplete.Empty`, text that matches nothing shows no popup. */
+export const WithEmptyMessage: StoryDefinition = {
+  render: () => (
+    <Autocomplete items={['Apple', 'Banana', 'Cherry', 'Mango', 'Orange', 'Pear']}>
+      <Autocomplete.Input aria-label="Fruit" className="max-w-xs" placeholder="Type “zzz”" />
+      <Autocomplete.Content>
+        <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
+        <Autocomplete.List>
+          {(fruit: string) => (
+            <Autocomplete.Item key={fruit} value={fruit}>
+              {fruit}
+            </Autocomplete.Item>
+          )}
+        </Autocomplete.List>
+      </Autocomplete.Content>
+    </Autocomplete>
+  ),
+};
+
+/** The app adds the typed text to `items` as a last one, and keeps it once picked. */
+export const Creatable: StoryDefinition = {
+  render: () => {
+    const [fruits, setFruits] = React.useState(['Apple', 'Banana', 'Cherry']);
+    const [text, setText] = React.useState('');
+    const name = text.trim();
+    const isNew =
+      name !== '' && !fruits.some((fruit) => fruit.toLowerCase() === name.toLowerCase());
+
+    return (
+      <Autocomplete
+        items={isNew ? [...fruits, name] : fruits}
+        onValueChange={(nextText, { reason }) => {
+          setText(nextText);
+
+          if (reason === 'item-press') {
+            setFruits([...new Set([...fruits, nextText])]);
+          }
+        }}
+        value={text}
+      >
+        <Autocomplete.Input
+          aria-label="Fruit"
+          className="max-w-xs"
+          placeholder="Type a new fruit…"
+        />
+        <Autocomplete.Content>
+          <Autocomplete.List>
+            {(fruit: string) => (
+              <Autocomplete.Item key={fruit} value={fruit}>
+                {fruits.includes(fruit) ? (
+                  fruit
+                ) : (
+                  <>
+                    <IconPlus aria-hidden="true" className="text-muted-foreground" />
+                    Create "{fruit}"
+                  </>
+                )}
+              </Autocomplete.Item>
+            )}
+          </Autocomplete.List>
+        </Autocomplete.Content>
+      </Autocomplete>
+    );
+  },
+};
+
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({
+      defaultValues: { city: '' },
+      resolver: zodResolver(z.object({ city: z.string().trim().min(1, 'Enter your city.') })),
+    });
+
+    return (
+      <Form className="max-w-xs" form={form} onSubmit={() => {}}>
+        <Form.Field description="Pick a suggestion or type any city." label="City" name="city">
+          <Form.Autocomplete items={['Amsterdam', 'Berlin', 'Lisbon', 'London', 'Paris', 'Rome']}>
+            <Form.Autocomplete.Input autoComplete="off" />
+            <Form.Autocomplete.Content>
+              <Form.Autocomplete.List>
+                {(city: string) => (
+                  <Form.Autocomplete.Item key={city} value={city}>
+                    {city}
+                  </Form.Autocomplete.Item>
+                )}
+              </Form.Autocomplete.List>
+            </Form.Autocomplete.Content>
+          </Form.Autocomplete>
+        </Form.Field>
+        <Form.Button type="submit">Save</Form.Button>
+      </Form>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
   parameters: {
+    layout: 'fullscreen',
     pseudo: { focusVisible: ['[data-pseudo-focus]'] },
   },
   render: () => (

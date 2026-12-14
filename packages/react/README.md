@@ -1,10 +1,22 @@
-# Pickle UI
+# @pickle-ui/react
 
-A React component library built with Base UI and Tailwind CSS v4.
+Pickle UI's React components for the web, built with Base UI and Tailwind CSS v4.
 
 Browse every component in the [Storybook](https://ugogo.github.io/pickle-ui/).
 
-## Use Pickle UI
+| Section                                   | Read it to                                            |
+| ----------------------------------------- | ----------------------------------------------------- |
+| [Install](#install)                       | Add the package, the stylesheet and the fonts.        |
+| [Components](#components)                 | Find a component, its parts, variants and sizes.      |
+| [Composition](#composition)               | Learn the rules every component follows.              |
+| [Dark mode](#dark-mode)                   | Switch the color scheme.                              |
+| [Forms](#forms)                           | Bind controls to React Hook Form.                     |
+| [Recipes](#recipes)                       | Copy a toast, an async confirmation, a dialog's form. |
+| [Use with AI agents](#use-with-ai-agents) | Point your agent at the skill the package ships.      |
+| [Theming](#theming)                       | Change tokens, pass `className`, target `data-slot`.  |
+| [Upgrading from 0.x](#upgrading-from-0x)  | Rename what version 1.0 changed.                      |
+
+## Install
 
 Install Pickle with its peer dependencies. React Hook Form is only used by
 the `Form` components, but it is declared as a peer so your package manager
@@ -14,34 +26,18 @@ expects it:
 pnpm add @pickle-ui/react tailwindcss react-hook-form
 ```
 
-Pickle requires Tailwind CSS v4.3 or later and React 18 or 19.
+Pickle requires Tailwind CSS v4.3 or later and React 18 or 19. Set Tailwind up
+for your bundler first, with
+[its installation guide](https://tailwindcss.com/docs/installation): Pickle
+adds no build step of its own.
 
-To match Pickle's Storybook typography, install Geist and JetBrains Mono:
+### Stylesheet
 
-```bash
-pnpm add @fontsource-variable/geist @fontsource/jetbrains-mono
-```
-
-Then load the fonts and your application stylesheet from the application entry
-point:
-
-```tsx
-import '@fontsource-variable/geist/wght.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
-import './app.css';
-```
-
-Create `app.css`:
+Import Tailwind, then Pickle, in your application stylesheet, `app.css`:
 
 ```css
 @import 'tailwindcss';
 @import '@pickle-ui/react/styles.css';
-
-@theme {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-}
 
 @layer base {
   body {
@@ -58,20 +54,48 @@ Create `app.css`:
 }
 ```
 
-`relative` on `body` anchors the dialog and drawer backdrops: on iOS 26 Safari
-they are positioned absolutely, as a fixed backdrop leaves a gap under the
-toolbar.
+- `relative` on `body` anchors the dialog and drawer backdrops. On iOS 26
+  Safari they are positioned absolutely, as a fixed backdrop leaves a gap under
+  the toolbar.
+- `isolate` on the element your app renders into (`#root` here) makes it a
+  stacking context. Popups render at the end of `body`, so they paint above a
+  `z-index` anywhere in the app.
+- Pickle needs no entry in your Tailwind `@source` list. The stylesheet declares
+  its own component sources.
 
-`isolate` on the element your app renders into (`#root` here) makes it a
-stacking context, so popups, which render at the end of `body`, paint above a
-`z-index` anywhere in the app.
+### Providers
 
-The font packages are optional. Omit their imports and the `@theme` block to
-use Tailwind's system font stacks.
+Toasts need one `Toast.Provider` near the root of the app, as in the
+[toast recipe](#toast). No other component needs a provider.
 
-You do not need to add Pickle to your Tailwind `@source` list: the stylesheet
-declares its own component sources, so every class Pickle uses is generated
-alongside yours.
+### Fonts
+
+Fonts are optional: without them, Pickle uses Tailwind's system font stacks.
+To match the Storybook typography, install Geist and JetBrains Mono:
+
+```bash
+pnpm add @fontsource-variable/geist @fontsource/jetbrains-mono
+```
+
+Load them before your stylesheet, from the application entry point:
+
+```tsx
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import './app.css';
+```
+
+Then name them in `app.css`:
+
+```css
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+```
+
+### Viewport on iOS
 
 Fields use 14px text, and iOS Safari zooms into a focused field below 16px. To
 avoid it, add `maximum-scale=1` to your viewport meta tag; pinch zoom still
@@ -81,79 +105,109 @@ works on iOS:
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 ```
 
-Import components from `@pickle-ui/react`:
+## Components
 
-```tsx
-import { Button } from '@pickle-ui/react';
-
-export function App() {
-  return <Button>Click me</Button>;
-}
-```
-
-For smaller bundles, import only the components you need via subpath exports:
+Import a component from its subpath, which keeps bundles small, or from
+`@pickle-ui/react`. Exports are named, never default.
 
 ```tsx
 import { Button } from '@pickle-ui/react/button';
-import { Form } from '@pickle-ui/react/form';
+import { Dialog } from '@pickle-ui/react/dialog';
+
+export function Welcome() {
+  return (
+    <Dialog>
+      <Dialog.Trigger render={<Button />}>Open</Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Welcome</Dialog.Title>
+          <Dialog.Description>Pickle UI on the web.</Dialog.Description>
+        </Dialog.Header>
+        <Dialog.Footer>
+          <Dialog.Close render={<Button variant="outline" />}>Close</Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog>
+  );
+}
 ```
 
-Subpaths use the same named exports as the root entry (for example `Button` from
-`@pickle-ui/react/button`, not a default export).
+A `variant`, `side`, `position` or `orientation` defaults to its first value
+below, and a `size` to `md`. `tone`, `weight` and the layout props have no
+default.
 
-| Subpath                                                | Exports                                                                                                                              |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `@pickle-ui/react/alert`                               | `Alert` with `Icon`, `Title`, `Description`, `Action`                                                                                |
-| `@pickle-ui/react/alert-dialog`                        | `AlertDialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`                                         |
-| `@pickle-ui/react/autocomplete`                        | `Autocomplete`, a text input with suggestions, with `Input`, `Content`, `List`, `Item`, `Group`, `Empty`, …                          |
-| `@pickle-ui/react/avatar`                              | `Avatar` with `Image`, `Fallback`, `Group`                                                                                           |
-| `@pickle-ui/react/badge`                               | `Badge`, `badgeVariants`                                                                                                             |
-| `@pickle-ui/react/bottom-sheet`                        | `BottomSheet`, rising from below, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`            |
-| `@pickle-ui/react/button`                              | `Button`, `buttonVariants`                                                                                                           |
-| `@pickle-ui/react/card`                                | `Card` with `Header`, `Title`, `Description`, `Action`, `Content`, `Footer`                                                          |
-| `@pickle-ui/react/checkbox`                            | `Checkbox`, with an optional `label`                                                                                                 |
-| `@pickle-ui/react/checkbox-group`                      | `CheckboxGroup`, checkboxes sharing one array value, with an optional select-all parent                                              |
-| `@pickle-ui/react/color-picker`                        | `ColorPicker` with `Trigger`, `Content`, `Area`, `HueSlider`, `AlphaSlider`, `Swatch`, `Input`, …                                    |
-| `@pickle-ui/react/dialog`                              | `Dialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`                                     |
-| `@pickle-ui/react/drawer`                              | `Drawer`, sliding in from the right or left, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close` |
-| `@pickle-ui/react/flex`, `@pickle-ui/react/grid`       | `Flex`, `Grid` layout primitives                                                                                                     |
-| `@pickle-ui/react/x-stack`, `@pickle-ui/react/y-stack` | `XStack`, `YStack` row and column shorthands                                                                                         |
-| `@pickle-ui/react/form`                                | `Form` with `Field`, `Fieldset`, `Label`, `Description`, `Error`, `Button` and every React Hook Form-bound control                   |
-| `@pickle-ui/react/group`                               | `Group` with `Separator`, `Text`, for attached button and input groups                                                               |
-| `@pickle-ui/react/input`                               | `Input`                                                                                                                              |
-| `@pickle-ui/react/input-group`                         | `InputGroup` with `Input`, `Textarea`, `Addon`, `Button`, `Text`                                                                     |
-| `@pickle-ui/react/menu`                                | `Menu` with `Trigger`, `Content`, `Item`, `CheckboxItem`, `RadioGroup`, `Sub`, `Shortcut`, …                                         |
-| `@pickle-ui/react/popover`                             | `Popover` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Close`                                                       |
-| `@pickle-ui/react/progress`                            | `Progress` with `Label`, `Value`, `Track`, `Indicator`                                                                               |
-| `@pickle-ui/react/radio-group`                         | `RadioGroup` with `Item`                                                                                                             |
-| `@pickle-ui/react/scroll-area`                         | `ScrollArea` with `Viewport`, `Scrollbar`, `Thumb`, `Corner`                                                                         |
-| `@pickle-ui/react/select`                              | `Select` with `Trigger`, `Value`, `Content`, `Item`, `Group`, …                                                                      |
-| `@pickle-ui/react/separator`                           | `Separator`                                                                                                                          |
-| `@pickle-ui/react/slider`                              | `Slider` with `Label`, `Value`, `Marks`                                                                                              |
-| `@pickle-ui/react/spinner`                             | `Spinner`                                                                                                                            |
-| `@pickle-ui/react/switch`                              | `Switch`, with an optional `label`                                                                                                   |
-| `@pickle-ui/react/table`                               | `Table` with `Header`, `Body`, `Footer`, `Row`, `Head`, `Cell`, `Caption`                                                            |
-| `@pickle-ui/react/tabs`                                | `Tabs` with `List`, `Tab`, `Panel`                                                                                                   |
-| `@pickle-ui/react/text`                                | `Text`, `textVariants` for headings and body copy                                                                                    |
-| `@pickle-ui/react/textarea`                            | `Textarea`, growing with its content                                                                                                 |
-| `@pickle-ui/react/toast`                               | `Toast` with `Provider`, `useToast` and the `manager` for toasts outside React                                                       |
-| `@pickle-ui/react/tooltip`                             | `Tooltip` with `Trigger`, `Content`, `Provider`                                                                                      |
-| `@pickle-ui/react/cn`                                  | `cn` class helper                                                                                                                    |
-| `@pickle-ui/react/theme`                               | `createTheme`, `themeToCss`                                                                                                          |
+| Subpath                                                | Exports and parts                                                                                                                                                                                                   | Variants, sizes and own props                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@pickle-ui/react/alert`                               | `Alert`, an inline notice, with `Icon`, `Title`, `Description`, `Action`                                                                                                                                            | `variant`: `default`, `destructive`, `info`, `success`, `warning`                                                                                                                                                                                                                                                            |
+| `@pickle-ui/react/alert-dialog`                        | `AlertDialog`, a confirmation the user must answer, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`                                                                                  | `Content`: `size` `sm`, `md`, `lg`                                                                                                                                                                                                                                                                                           |
+| `@pickle-ui/react/autocomplete`                        | `Autocomplete`, a text input with suggestions, with `Input`, `Content`, `List`, `Item`, `Group`, `GroupLabel`, `Collection`, `Separator`, `Empty`, `Status`                                                         | `items`, `autoHighlight`, `openOnInputClick`; `Input`: `size` `md`, `lg`, `showClear`, `clearLabel`                                                                                                                                                                                                                          |
+| `@pickle-ui/react/avatar`                              | `Avatar` with `Image`, `Fallback`, `Group`                                                                                                                                                                          | Size it with a `size-*` class                                                                                                                                                                                                                                                                                                |
+| `@pickle-ui/react/badge`                               | `Badge`, `badgeVariants`                                                                                                                                                                                            | `variant`: `default`, `secondary`, `outline`, `destructive`, `error`, `info`, `success`, `warning`; `size`: `sm`, `md`, `lg`                                                                                                                                                                                                 |
+| `@pickle-ui/react/bottom-sheet`                        | `BottomSheet`, rising from below, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`                                                                                           | `snapPoints`; `Content`: `showCloseButton`, `closeLabel`                                                                                                                                                                                                                                                                     |
+| `@pickle-ui/react/button`                              | `Button`, `buttonVariants`                                                                                                                                                                                          | `variant`: `default`, `secondary`, `secondary-destructive`, `destructive`, `outline`, `outline-destructive`, `ghost`, `ghost-destructive`, `link`; `size`: `xs`, `sm`, `md`, `lg`, `xl`, and `icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` for an icon alone; `loading`                                                 |
+| `@pickle-ui/react/card`                                | `Card` with `Header`, `Title`, `Description`, `Action`, `Content`, `Footer`                                                                                                                                         |                                                                                                                                                                                                                                                                                                                              |
+| `@pickle-ui/react/checkbox`                            | `Checkbox`                                                                                                                                                                                                          | `label`; `size`: `sm`, `md`; `parent` in a `CheckboxGroup`                                                                                                                                                                                                                                                                   |
+| `@pickle-ui/react/checkbox-group`                      | `CheckboxGroup`, checkboxes sharing one array value                                                                                                                                                                 | `allValues` for a select-all parent                                                                                                                                                                                                                                                                                          |
+| `@pickle-ui/react/color-picker`                        | `ColorPicker` with `Trigger`, `Content`, `Area`, `HueSlider`, `AlphaSlider`, `Swatch`, `Input`, `FormatSelect`, `EyeDropper`                                                                                        |                                                                                                                                                                                                                                                                                                                              |
+| `@pickle-ui/react/dialog`                              | `Dialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`                                                                                                                    | `Content`: `size` `sm`, `md`, `lg`, `showCloseButton`, `closeLabel`                                                                                                                                                                                                                                                          |
+| `@pickle-ui/react/drawer`                              | `Drawer`, sliding in from a side, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`                                                                                           | `side`: `right`, `left`; `Content`: `variant` `inset`, `attached`, `straight`, `size` `sm`, `md`, `lg`, `showCloseButton`, `closeLabel`                                                                                                                                                                                      |
+| `@pickle-ui/react/flex`, `@pickle-ui/react/grid`       | `Flex`, `Grid` layout primitives                                                                                                                                                                                    | Both: `gap`, `gapX`, `gapY` on Tailwind's spacing scale from `0` to `16`, `align` (`start`, `center`, `end`, `stretch`, `baseline`), `justify` (`start`, `center`, `end`, `between`, `around`, `evenly`), `as`; `Flex`: `direction`, `wrap`; `Grid`: `columns` and `rows` from 1 to 12, `flow`, `placeItems`, `placeContent` |
+| `@pickle-ui/react/x-stack`, `@pickle-ui/react/y-stack` | `XStack`, `YStack`, `Flex` as a row and as a column                                                                                                                                                                 | `separator`                                                                                                                                                                                                                                                                                                                  |
+| `@pickle-ui/react/form`                                | `Form` with `Field`, `Fieldset`, `Label`, `Description`, `Error`, `Button`, and the bound controls `Input`, `Textarea`, `InputGroup`, `Select`, `Autocomplete`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch` | See [Forms](#forms)                                                                                                                                                                                                                                                                                                          |
+| `@pickle-ui/react/group`                               | `Group`, attached buttons and inputs, with `Separator`, `Text`                                                                                                                                                      | `orientation`: `horizontal`, `vertical`                                                                                                                                                                                                                                                                                      |
+| `@pickle-ui/react/input`                               | `Input`                                                                                                                                                                                                             | `size`: `sm`, `md`, `lg`; `unstyled`                                                                                                                                                                                                                                                                                         |
+| `@pickle-ui/react/input-group`                         | `InputGroup` with `Input`, `Textarea`, `Addon`, `Button`, `Text`                                                                                                                                                    | `Addon`: `align` `inline-start` by default, `inline-end`, `block-start`, `block-end`                                                                                                                                                                                                                                         |
+| `@pickle-ui/react/menu`                                | `Menu` with `Trigger`, `Content`, `Item`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `GroupLabel`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`                                              | `Item`: `variant` `default`, `destructive`                                                                                                                                                                                                                                                                                   |
+| `@pickle-ui/react/popover`                             | `Popover` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Close`                                                                                                                                      |                                                                                                                                                                                                                                                                                                                              |
+| `@pickle-ui/react/progress`                            | `Progress` with `Label`, `Value`, `Track`, `Indicator`                                                                                                                                                              | `value`, or `null` while the total is unknown                                                                                                                                                                                                                                                                                |
+| `@pickle-ui/react/radio-group`                         | `RadioGroup` with `Item`                                                                                                                                                                                            | `Item`: `label`, `size` `sm`, `md`                                                                                                                                                                                                                                                                                           |
+| `@pickle-ui/react/scroll-area`                         | `ScrollArea`, which renders its own parts, also exposed as `Root`, `Viewport`, `Content`, `Scrollbar`, `Thumb`, `Corner`                                                                                            | `orientation`: `vertical`, `horizontal`, `both`                                                                                                                                                                                                                                                                              |
+| `@pickle-ui/react/select`                              | `Select` with `Label`, `Trigger`, `Value`, `Content`, `Item`, `Group`, `GroupLabel`, `Separator`                                                                                                                    | `items`; `Content`: `position` `popper`, `item-aligned`                                                                                                                                                                                                                                                                      |
+| `@pickle-ui/react/separator`                           | `Separator`                                                                                                                                                                                                         | `orientation`: `horizontal`, `vertical`                                                                                                                                                                                                                                                                                      |
+| `@pickle-ui/react/slider`                              | `Slider` with `Label`, `Value`, `Marks`                                                                                                                                                                             | `classNames`, `indicator`                                                                                                                                                                                                                                                                                                    |
+| `@pickle-ui/react/spinner`                             | `Spinner`                                                                                                                                                                                                           | Size it with a `size-*` class                                                                                                                                                                                                                                                                                                |
+| `@pickle-ui/react/switch`                              | `Switch`                                                                                                                                                                                                            | `label`                                                                                                                                                                                                                                                                                                                      |
+| `@pickle-ui/react/table`                               | `Table` with `Header`, `Body`, `Footer`, `Row`, `Head`, `Cell`, `Caption`                                                                                                                                           | `containerClassName`                                                                                                                                                                                                                                                                                                         |
+| `@pickle-ui/react/tabs`                                | `Tabs` with `List`, `Tab`, `Panel`                                                                                                                                                                                  | `orientation`: `horizontal`, `vertical`                                                                                                                                                                                                                                                                                      |
+| `@pickle-ui/react/text`                                | `Text`, `textVariants` for headings and body copy                                                                                                                                                                   | `variant`: `body`, `h1`, `h2`, `h3`, `h4`, `lead`, `small`, `code`; `tone`: `muted`, `primary`, `destructive`; `weight`: `normal`, `bold`; `truncate`; `as`                                                                                                                                                                  |
+| `@pickle-ui/react/textarea`                            | `Textarea`, growing with its content                                                                                                                                                                                | `size`: `sm`, `md`, `lg`; `unstyled`                                                                                                                                                                                                                                                                                         |
+| `@pickle-ui/react/toast`                               | `Toast`, an object holding `Provider`, `useToast` and `manager`                                                                                                                                                     | `Provider`: `position` `bottom-right`, `bottom-center`, `bottom-left`, `top-right`, `top-center`, `top-left`; a toast's `type`: `success`, `error`, `warning`, `info`, `loading`                                                                                                                                             |
+| `@pickle-ui/react/tooltip`                             | `Tooltip` with `Trigger`, `Content`, `Provider`                                                                                                                                                                     | `Provider` is optional: it shares one `delay` between the tooltips inside it                                                                                                                                                                                                                                                 |
+| `@pickle-ui/react/cn`                                  | `cn` class helper                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                              |
+| `@pickle-ui/react/theme`                               | `createTheme`, `themeToCss`                                                                                                                                                                                         | See [Theming](#1b-generate-a-theme-from-a-brand-color)                                                                                                                                                                                                                                                                       |
 
-Interactive components and their parts take Base UI's `render` prop to swap
-the element they render, for example
-`<Button render={<a href="/docs" />}>Docs</Button>` or
-`<Popover.Trigger render={<Button variant="outline" />}>Edit</Popover.Trigger>`.
-`Text` and the layout primitives take `as` to change their tag. Parts are
-reached through their component (`Popover.Title`), never imported under their
-own names.
+A component also takes the props of the element or Base UI part it renders.
+Its source, `src/components/<Name>.tsx` in the package, has every prop.
+`<Name>.stories.tsx` beside it has its usage examples, the ones the Storybook
+renders.
 
-Icons are plain SVG children: any icon library works, and buttons, badges and
-input addons size and space the SVG for you.
+## Composition
 
-Pickle supplies its component styles, light theme, and `.dark` theme. Add the
-`dark` class to an ancestor to enable dark mode:
+Every component follows these rules:
+
+- **Parts** are reached through their component (`Popover.Title`), never
+  imported under their own names. The root is the component itself
+  (`<Popover>`).
+- **`render`** swaps the element a part renders, as in Base UI:
+  `<Button render={<a href="/docs" />}>Docs</Button>` or
+  `<Popover.Trigger render={<Button variant="outline" />}>Edit</Popover.Trigger>`.
+  Every `Trigger` takes a `Button` this way, `Tooltip.Trigger` included.
+  `Text` and the layout primitives take `as` to change their tag.
+- **State props** have Base UI's names: `open` / `defaultOpen` / `onOpenChange`,
+  `value` / `defaultValue` / `onValueChange`, `checked` / `defaultChecked` /
+  `onCheckedChange`, `disabled`.
+- **Overlays** are one part. `Content` renders the portal, the backdrop or
+  positioner, and the popup. It takes `side`, `align`, `sideOffset` and
+  `alignOffset` on a popup, and `portalProps={{ container }}` to render
+  elsewhere than `body`.
+- **Icons** are plain SVG children. Any icon library works, and buttons,
+  badges and input addons size and space the SVG. A button holding only an
+  icon needs an `icon` size and an `aria-label`.
+- **`Button`** is `type="button"` unless you pass `type="submit"`.
+
+## Dark mode
+
+Add the `dark` class to an ancestor to switch to the dark theme:
 
 ```tsx
 <div className="dark">
@@ -172,9 +226,11 @@ sync();
 media.addEventListener('change', sync);
 ```
 
-Use `Form` as a React Hook Form-only compound API. Pass the return value from
-`useForm` to the `form` prop; form-aware controls read that provider and either
-inherit the nearest `Form.Field` name or accept their own `name` prop.
+## Forms
+
+`Form` binds its controls to React Hook Form. Pass the return value of
+`useForm` to the `form` prop. Each `Form.Field` names one value, and the
+`Form` control inside it reads that name.
 
 ```tsx
 import { useForm } from 'react-hook-form';
@@ -214,10 +270,51 @@ export function SignUpForm() {
 }
 ```
 
+- `Form.Field` takes `label`, `description` and `error`. It shows the value's
+  validation error under the control.
+- A `Form.Switch` or `Form.Checkbox` brings its own `label`, so its `Form.Field`
+  takes only a `name`.
+- `Slider` and `ColorPicker` have no `Form` version. Bind them with React Hook
+  Form's `Controller`.
+
+### Validation
+
+Validate with a schema, through a React Hook Form resolver. With Zod 4:
+
+```bash
+pnpm add zod @hookform/resolvers
+```
+
+```tsx
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+
+const schema = z.object({
+  email: z.email('Enter a valid email address.'),
+  role: z.string().min(1, 'Pick a role.'),
+});
+
+const form = useForm({
+  defaultValues: { email: '', role: '' },
+  resolver: zodResolver(schema),
+});
+```
+
+Leave the browser's constraints out. `required`, `type="email"`, `min` or
+`pattern` run the browser's own checks: they turn the control red with no
+message. Express them in the schema, and use `inputMode="email"` for the email
+keyboard.
+
+### Select
+
 `Select.Value` shows the label of the selected `Select.Item`, found among the
 select's children. When the items sit in a component of your own, or the list
 is long, pass the labels in `items`. Type the value with a type argument:
 `<Select<Role>>`.
+
+An empty select has the value `''` or `null`: `Select.Value` then shows its
+`placeholder`.
 
 ```tsx
 <Form.Select items={{ designer: 'Designer', engineer: 'Engineer' }}>
@@ -229,6 +326,8 @@ is long, pass the labels in `items`. Type the value with a type argument:
   </Form.Select.Content>
 </Form.Select>
 ```
+
+### Checkbox group
 
 Checkboxes that share one value, an array, go in `Form.CheckboxGroup`. Each
 checkbox's `value` joins the array when it is checked. Add `allValues` and a
@@ -244,6 +343,8 @@ checkbox's `value` joins the array when it is checked. Add `allValues` and a
 </Form.Field>
 ```
 
+### Input group
+
 An input with an addon is a `Form.InputGroup`. Its `Input` and `Textarea` are
 bound like `Form.Input`, and the group draws their frame:
 
@@ -255,6 +356,8 @@ bound like `Form.Input`, and the group draws their frame:
   </Form.InputGroup>
 </Form.Field>
 ```
+
+### Fieldset
 
 A `Form.Field` holds one value and one control. Several go in a `Form.Fieldset`,
 a group named by its `legend`:
@@ -277,14 +380,123 @@ a group named by its `legend`:
 - `disabled` disables every `Form.Field` and `Form` control in it. A plain
   `Checkbox` or `Switch` needs its own `disabled`.
 
-Set an `id` on the control, or on `Form.Autocomplete` itself: the field's label
+### Labels and ids
+
+`Form.Field` and `Form.Label` only work inside a `Form`. Set an `id` on the control, or on `Form.Autocomplete` itself: the field's label
 follows it. A control not built on Base UI, such as a plain `<input>`, needs
 `<Form.Label htmlFor="…">` instead of the field's `label`.
 
-Validate in React Hook Form, not with the browser's constraints. `required`,
-`type="email"`, `min` or `pattern` run the browser's own checks: they turn the
-control red with no message. Express them in the schema, and use
-`inputMode="email"` for the email keyboard.
+## Recipes
+
+### Toast
+
+Mount one `Toast.Provider` near the root of the app. Add a toast from a
+component with `Toast.useToast()`, or from anywhere with `Toast.manager`:
+
+```tsx
+import { Button } from '@pickle-ui/react/button';
+import { Toast } from '@pickle-ui/react/toast';
+
+export function App() {
+  return (
+    <Toast.Provider>
+      <SaveButton />
+    </Toast.Provider>
+  );
+}
+
+function SaveButton() {
+  const toast = Toast.useToast();
+
+  return (
+    <Button
+      onClick={() =>
+        toast.add({ description: 'Your changes are live.', title: 'Saved', type: 'success' })
+      }
+    >
+      Save
+    </Button>
+  );
+}
+```
+
+`add` returns the toast's id, which `close` and `update` take. `promise` shows
+a loading toast, then the result of a request.
+
+### Form in a dialog
+
+The form wraps the header, the panel and the footer, so the footer's button
+submits it. `contents` and `space-y-0` leave their layout to the dialog.
+`Drawer` and `BottomSheet` take the same shape.
+
+```tsx
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@pickle-ui/react/button';
+import { Dialog } from '@pickle-ui/react/dialog';
+import { Form } from '@pickle-ui/react/form';
+import { Toast } from '@pickle-ui/react/toast';
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+
+const schema = z.object({
+  email: z.email('Enter a valid email address.'),
+  role: z.string().min(1, 'Pick a role.'),
+});
+
+export function InviteDialog() {
+  const [open, setOpen] = React.useState(false);
+  const toast = Toast.useToast();
+  const form = useForm({
+    defaultValues: { email: '', role: '' },
+    resolver: zodResolver(schema),
+  });
+
+  return (
+    <Dialog onOpenChange={setOpen} open={open}>
+      <Dialog.Trigger render={<Button />}>Invite</Dialog.Trigger>
+      <Dialog.Content>
+        <Form
+          className="contents space-y-0"
+          form={form}
+          onSubmit={(values) => {
+            setOpen(false);
+            form.reset();
+            toast.add({ description: values.email, title: 'Invitation sent', type: 'success' });
+          }}
+        >
+          <Dialog.Header>
+            <Dialog.Title>Invite a member</Dialog.Title>
+            <Dialog.Description>They get an email with a link.</Dialog.Description>
+          </Dialog.Header>
+          <Dialog.Panel className="space-y-6">
+            <Form.Field label="Email" name="email">
+              <Form.Input autoComplete="email" inputMode="email" />
+            </Form.Field>
+            <Form.Field label="Role" name="role">
+              <Form.Select>
+                <Form.Select.Trigger>
+                  <Form.Select.Value placeholder="Select a role" />
+                </Form.Select.Trigger>
+                <Form.Select.Content>
+                  <Form.Select.Item value="viewer">Viewer</Form.Select.Item>
+                  <Form.Select.Item value="editor">Editor</Form.Select.Item>
+                </Form.Select.Content>
+              </Form.Select>
+            </Form.Field>
+          </Dialog.Panel>
+          <Dialog.Footer>
+            <Dialog.Close render={<Button variant="outline" />}>Cancel</Dialog.Close>
+            <Form.Button type="submit">Send</Form.Button>
+          </Dialog.Footer>
+        </Form>
+      </Dialog.Content>
+    </Dialog>
+  );
+}
+```
+
+### Confirmation that waits for a request
 
 An `AlertDialog` that waits for a request before it closes controls `open`. Its
 action is a plain button, not `AlertDialog.Close`, and `onOpenChange` ignores
@@ -307,7 +519,7 @@ function DeleteProject({ onDelete }: { onDelete: () => Promise<void> }) {
             Cancel
           </AlertDialog.Close>
           <Button
-            disabled={pending}
+            loading={pending}
             onClick={async () => {
               setPending(true);
 
@@ -320,7 +532,7 @@ function DeleteProject({ onDelete }: { onDelete: () => Promise<void> }) {
             }}
             variant="destructive"
           >
-            {pending ? 'Deleting…' : 'Delete'}
+            Delete
           </Button>
         </AlertDialog.Footer>
       </AlertDialog.Content>
@@ -328,6 +540,78 @@ function DeleteProject({ onDelete }: { onDelete: () => Promise<void> }) {
   );
 }
 ```
+
+### Edit in a drawer opened from a menu
+
+A menu item opens an overlay through state: the overlay is controlled and has no
+`Trigger`. Labels come from `Form.Field`, so the fields sit in a `Form` even with
+no validation. `formState.isSubmitting` is true while `onSubmit`'s promise runs.
+
+```tsx
+type Member = { name: string; role: string };
+
+function MemberActions({
+  member,
+  onSave,
+}: {
+  member: Member;
+  onSave: (member: Member) => Promise<void>;
+}) {
+  const [editing, setEditing] = React.useState(false);
+  const form = useForm({ defaultValues: member });
+
+  return (
+    <>
+      <Menu>
+        <Menu.Trigger render={<Button variant="outline" />}>Actions</Menu.Trigger>
+        <Menu.Content align="end">
+          <Menu.Item onClick={() => setEditing(true)}>Edit</Menu.Item>
+          <Menu.Item variant="destructive">Remove</Menu.Item>
+        </Menu.Content>
+      </Menu>
+
+      <Drawer onOpenChange={setEditing} open={editing}>
+        <Drawer.Content>
+          <Form
+            className="contents space-y-0"
+            form={form}
+            onSubmit={async (values) => {
+              await onSave(values);
+              setEditing(false);
+            }}
+          >
+            <Drawer.Header>
+              <Drawer.Title>Edit member</Drawer.Title>
+            </Drawer.Header>
+            <Drawer.Panel className="space-y-6">
+              <Form.Field label="Name" name="name">
+                <Form.Input autoComplete="name" />
+              </Form.Field>
+              <Form.Field label="Role" name="role">
+                <Form.RadioGroup>
+                  <Form.RadioGroup.Item label="Owner" value="owner" />
+                  <Form.RadioGroup.Item label="Member" value="member" />
+                </Form.RadioGroup>
+              </Form.Field>
+            </Drawer.Panel>
+            <Drawer.Footer>
+              <Drawer.Close render={<Button variant="outline" />}>Cancel</Drawer.Close>
+              <Form.Button loading={form.formState.isSubmitting} type="submit">
+                Save
+              </Form.Button>
+            </Drawer.Footer>
+          </Form>
+        </Drawer.Content>
+      </Drawer>
+    </>
+  );
+}
+```
+
+A control outside a `Form` has no label part: give it an `aria-label`, or a
+`<label htmlFor>` of your own.
+
+### Tooltip on a disabled button
 
 A disabled button gets no pointer events, so a tooltip on it goes on a wrapper
 that can take focus:
@@ -343,10 +627,10 @@ that can take focus:
 
 ## Use with AI agents
 
-The package ships an agent skill matching the installed version, at
-`node_modules/@pickle-ui/react/skills/pickle-ui-react/SKILL.md`. It points the agent
-at this README and the component sources, and lists the API rules to
-follow.
+The package ships an agent skill for the installed version, at
+`node_modules/@pickle-ui/react/skills/pickle-ui-react/SKILL.md`. It tells the
+agent which component to pick, the rules to follow, and where the package
+documents the rest.
 
 Point your agent at it from your project's `AGENTS.md` or `CLAUDE.md`:
 
@@ -356,7 +640,7 @@ node_modules/@pickle-ui/react/skills/pickle-ui-react/SKILL.md.
 ```
 
 Or copy the `pickle-ui-react` folder into your agent's skills directory, such as
-`.claude/skills` or `.agents/skills`.
+`.claude/skills` or `.agents/skills`, and copy it again after each upgrade.
 
 ## Theming
 
@@ -610,7 +894,9 @@ breaking change.
 ## Upgrading from 0.x
 
 Version 1.0 renames a few styling APIs. Search your code for these and update
-them:
+them: Component changes made during the 1.0 betas are in the
+[changelog](https://github.com/ugogo/pickle-ui/blob/main/packages/react/CHANGELOG.md),
+under **Breaking**.
 
 - **Package name.** `pickle-ui` is now published as `@pickle-ui/react`.
   Replace the dependency and every import, stylesheets included:
@@ -646,24 +932,9 @@ them:
 
 ## Development
 
-This package lives in the `packages/react` folder of the Pickle UI monorepo.
-Run these from the repository root:
-
-```bash
-pnpm install
-pnpm run storybook:web # Storybook on http://localhost:6006, theme toggle in the toolbar
-pnpm run build
-pnpm run typecheck
-pnpm run test
-pnpm run lint
-```
-
-## Releasing
-
-Releases use [Changesets](https://changesets.dev): every pull request that
-changes a package adds one (`pnpm changeset`), and merging the "Version
-Packages" pull request on `main` publishes. The repository's
-`.changeset/README.md` has the rules.
+This package lives in `packages/react` of the
+[Pickle UI monorepo](https://github.com/ugogo/pickle-ui). Its root README has
+the commands, and `AGENTS.md` the rules for contributing.
 
 ## License
 

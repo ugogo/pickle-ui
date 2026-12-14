@@ -1,14 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
+
 import { cn } from '../../lib/utils';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { Form } from './Form';
 import { Select } from './Select';
 
 const meta = {
   component: Select,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Form/Select',
 } satisfies Meta<typeof Select>;
 
@@ -24,12 +26,6 @@ type ThemeSelectStateProps = {
 
 // More than fits on screen, so the popup shows its scroll arrows.
 const QUANTITIES = Array.from({ length: 100 }, (_, index) => String(index + 1));
-
-const ROLES = { designer: 'Designer', engineer: 'Engineer', manager: 'Manager' };
-
-function RoleItem({ value }: { value: keyof typeof ROLES }) {
-  return <Select.Item value={value}>{ROLES[value]}</Select.Item>;
-}
 
 const STATE_COLUMNS: {
   key: string;
@@ -87,7 +83,110 @@ function ThemeSelect({ disabled, invalid, triggerClassName, value }: ThemeSelect
   );
 }
 
+export const Default: StoryDefinition = {
+  render: () => (
+    <Select defaultValue="designer">
+      <Select.Label>Role</Select.Label>
+      <Select.Trigger className="mt-2 w-56">
+        <Select.Value />
+      </Select.Trigger>
+      <Select.Content>
+        <Select.Item value="designer">Designer</Select.Item>
+        <Select.Item value="engineer">Engineer</Select.Item>
+        <Select.Item value="manager">Manager</Select.Item>
+      </Select.Content>
+    </Select>
+  ),
+};
+
+export const WithPlaceholder: StoryDefinition = {
+  render: () => (
+    <Select>
+      <Select.Trigger aria-label="Theme" className="w-56">
+        <Select.Value placeholder="Select a theme" />
+      </Select.Trigger>
+      <Select.Content>
+        <Select.Group>
+          <Select.GroupLabel>Theme</Select.GroupLabel>
+          <Select.Item value="light">Light</Select.Item>
+          <Select.Item value="dark">Dark</Select.Item>
+          <Select.Item value="system">System</Select.Item>
+        </Select.Group>
+      </Select.Content>
+    </Select>
+  ),
+};
+
+export const Multiple: StoryDefinition = {
+  render: () => (
+    <Select defaultValue={['light', 'dark']} multiple>
+      <Select.Trigger aria-label="Themes" className="w-56">
+        <Select.Value placeholder="Themes" />
+      </Select.Trigger>
+      <Select.Content>
+        <Select.Item value="light">Light</Select.Item>
+        <Select.Item value="dark">Dark</Select.Item>
+        <Select.Item value="system">System</Select.Item>
+      </Select.Content>
+    </Select>
+  ),
+};
+
+function RoleItem({ label, value }: { label: string; value: string }) {
+  return <Select.Item value={value}>{label}</Select.Item>;
+}
+
+/**
+ * `Select` reads the trigger's labels from the `Select.Item`s among its children. It can't
+ * see the ones inside a component of your own, here `RoleItem`: pass them as `items`.
+ */
+export const CustomItems: StoryDefinition = {
+  render: () => (
+    <Select
+      defaultValue="engineer"
+      items={{ designer: 'Designer', engineer: 'Engineer', manager: 'Manager' }}
+    >
+      <Select.Trigger aria-label="Role" className="w-56">
+        <Select.Value />
+      </Select.Trigger>
+      <Select.Content>
+        <RoleItem label="Designer" value="designer" />
+        <RoleItem label="Engineer" value="engineer" />
+        <RoleItem label="Manager" value="manager" />
+      </Select.Content>
+    </Select>
+  ),
+};
+
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({
+      defaultValues: { role: '' },
+      resolver: zodResolver(z.object({ role: z.string().min(1, 'Select a role.') })),
+    });
+
+    return (
+      <Form className="max-w-xs" form={form} onSubmit={() => {}}>
+        <Form.Field description="You can change it later." label="Role" name="role">
+          <Form.Select>
+            <Form.Select.Trigger>
+              <Form.Select.Value placeholder="Select a role" />
+            </Form.Select.Trigger>
+            <Form.Select.Content>
+              <Form.Select.Item value="designer">Designer</Form.Select.Item>
+              <Form.Select.Item value="engineer">Engineer</Form.Select.Item>
+              <Form.Select.Item value="manager">Manager</Form.Select.Item>
+            </Form.Select.Content>
+          </Form.Select>
+        </Form.Field>
+        <Form.Button type="submit">Save</Form.Button>
+      </Form>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Select">
       <Story.Section title="States">
@@ -96,19 +195,6 @@ export const All: StoryDefinition = {
           columns={STATE_COLUMNS}
           rows={[{ key: 'select', label: 'Select' }]}
         />
-      </Story.Section>
-
-      <Story.Section title="Label">
-        <Select defaultValue="designer">
-          <Select.Label>Role</Select.Label>
-          <Select.Trigger className="mt-2 w-56">
-            <Select.Value placeholder="Select a role" />
-          </Select.Trigger>
-          <Select.Content>
-            <Select.Item value="designer">Designer</Select.Item>
-            <Select.Item value="engineer">Engineer</Select.Item>
-          </Select.Content>
-        </Select>
       </Story.Section>
 
       <Story.Section title="Long list over the trigger">
@@ -122,32 +208,6 @@ export const All: StoryDefinition = {
                 {quantity}
               </Select.Item>
             ))}
-          </Select.Content>
-        </Select>
-      </Story.Section>
-
-      <Story.Section title="Items from your own component">
-        <Select defaultValue="engineer" items={ROLES}>
-          <Select.Trigger aria-label="Role" className="w-56">
-            <Select.Value />
-          </Select.Trigger>
-          <Select.Content>
-            <RoleItem value="designer" />
-            <RoleItem value="engineer" />
-            <RoleItem value="manager" />
-          </Select.Content>
-        </Select>
-      </Story.Section>
-
-      <Story.Section title="Multiple">
-        <Select defaultValue={['light', 'dark']} multiple>
-          <Select.Trigger aria-label="Themes" className="w-56">
-            <Select.Value placeholder="Themes" />
-          </Select.Trigger>
-          <Select.Content>
-            <Select.Item value="light">Light</Select.Item>
-            <Select.Item value="dark">Dark</Select.Item>
-            <Select.Item value="system">System</Select.Item>
           </Select.Content>
         </Select>
       </Story.Section>

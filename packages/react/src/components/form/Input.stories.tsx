@@ -1,15 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
+
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { XStack } from '../XStack';
+import { Form } from './Form';
 import { Input } from './Input';
 
 const meta = {
   component: Input,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Form/Input',
 } satisfies Meta<typeof Input>;
 
@@ -71,7 +73,46 @@ function InputSizeCell({ column }: ComponentMatrixCellProps) {
   );
 }
 
+/** Outside a `Form.Field`, name the input with `aria-label` or a `label` of your own. */
+export const Default: StoryDefinition = {
+  args: { 'aria-label': 'Full name', placeholder: 'Ada Lovelace' },
+};
+
+/** An input and a button of the same `size` have the same height. */
+export const WithButton: StoryDefinition = {
+  render: () => (
+    <XStack className="max-w-sm gap-2">
+      <Input aria-label="Email" inputMode="email" placeholder="ada@example.com" />
+      <Button variant="outline">Subscribe</Button>
+    </XStack>
+  ),
+};
+
+/** The field takes the `name` and labels the input, which shows its error. */
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({
+      defaultValues: { email: '' },
+      resolver: zodResolver(z.object({ email: z.email('Enter a valid email address.') })),
+    });
+
+    return (
+      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+        <Form.Field
+          description="We'll send a confirmation link to this address."
+          label="Email"
+          name="email"
+        >
+          <Form.Input autoComplete="email" inputMode="email" />
+        </Form.Field>
+        <Form.Button type="submit">Subscribe</Form.Button>
+      </Form>
+    );
+  },
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Input">
       <Story.Section title="Types and states">

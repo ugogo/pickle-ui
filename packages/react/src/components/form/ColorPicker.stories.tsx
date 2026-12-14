@@ -1,15 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { useState } from 'react';
+import * as React from 'react';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { ColorPicker } from './ColorPicker';
 
 const meta = {
   component: ColorPicker,
-  parameters: {
-    layout: 'fullscreen',
-  },
   title: 'components/Form/ColorPicker',
 } satisfies Meta<typeof ColorPicker>;
 
@@ -100,7 +97,7 @@ function PickerControls() {
 function PickerPreview({ format, mode }: { format: string; mode: string }) {
   const initialColor = mode === 'disabled' ? '#94a3b8' : '#3b82f6';
   const colorFormat = format as ColorFormat;
-  const [color, setColor] = useState(() => formatColor(initialColor, colorFormat));
+  const [color, setColor] = React.useState(() => formatColor(initialColor, colorFormat));
 
   if (mode === 'inline') {
     return (
@@ -138,7 +135,70 @@ function PickerPreview({ format, mode }: { format: string; mode: string }) {
   );
 }
 
+export const Default: StoryDefinition = {
+  render: () => (
+    <ColorPicker defaultValue="#3b82f6">
+      <ColorPicker.Trigger aria-label="Brand color" size="icon" variant="outline">
+        <ColorPicker.Swatch className="size-5" />
+      </ColorPicker.Trigger>
+      <ColorPicker.Content>
+        <ColorPicker.Area />
+        <div className="flex items-center gap-2">
+          <ColorPicker.EyeDropper aria-label="Pick from screen" />
+          <div className="w-full">
+            <ColorPicker.HueSlider />
+            <ColorPicker.AlphaSlider />
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <ColorPicker.FormatSelect />
+          <ColorPicker.Input />
+        </div>
+      </ColorPicker.Content>
+    </ColorPicker>
+  ),
+};
+
+/** `onValueChange` reports the color as text in the current format. */
+export const Controlled: StoryDefinition = {
+  render: () => {
+    const [color, setColor] = React.useState('#16a34a');
+
+    return (
+      <ColorPicker onValueChange={setColor} value={color}>
+        <ColorPicker.Trigger className="w-52 justify-start gap-2 font-mono" variant="outline">
+          <ColorPicker.Swatch className="size-5" />
+          {color}
+        </ColorPicker.Trigger>
+        <ColorPicker.Content>
+          <ColorPicker.Area />
+          <ColorPicker.HueSlider />
+          <div className="flex items-center gap-2">
+            <ColorPicker.FormatSelect />
+            <ColorPicker.Input withoutAlpha />
+          </div>
+        </ColorPicker.Content>
+      </ColorPicker>
+    );
+  },
+};
+
+/** `inline` draws the content in place, with no trigger and no popover. */
+export const Inline: StoryDefinition = {
+  render: () => (
+    <ColorPicker defaultValue="#3b82f6" inline>
+      <ColorPicker.Content className="border-border rounded-md border">
+        <ColorPicker.Area />
+        <ColorPicker.HueSlider />
+        <ColorPicker.AlphaSlider />
+        <ColorPicker.Input />
+      </ColorPicker.Content>
+    </ColorPicker>
+  ),
+};
+
 export const All: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="ColorPicker">
       <Story.Section title="Presentation and formats">
