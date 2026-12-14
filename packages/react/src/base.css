@@ -67,7 +67,7 @@
 @custom-variant field-disabled (&:where([data-disabled], :disabled, :has(:is(input, textarea):disabled)));
 
 /**
- * A label whose field is disabled, or that wraps a disabled toggle: Base UI renders a hidden
+ * A label whose field is disabled, or that wraps a disabled control: Base UI renders a hidden
  * `input` next to it.
  */
 @custom-variant label-disabled (&:where([data-disabled], :has(> input:disabled)));

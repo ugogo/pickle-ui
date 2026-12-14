@@ -74,7 +74,7 @@ function Checkbox({ label, ...props }: CheckboxProps) {
   }
 
   return (
-    <label className={field.toggleLabel} data-slot="checkbox-label" id={labelId}>
+    <label className={field.controlLabel} data-slot="checkbox-label" id={labelId}>
       {/* Inside a field or a group, Base UI would name the checkbox after their label. */}
       <CheckboxControl aria-labelledby={labelId} {...props} />
       <span>{label}</span>

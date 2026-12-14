@@ -46,7 +46,7 @@ function Switch({ label, ...props }: SwitchProps) {
   }
 
   return (
-    <label className={field.toggleLabel} data-slot="switch-label" id={labelId}>
+    <label className={field.controlLabel} data-slot="switch-label" id={labelId}>
       {/* Inside a field, Base UI would name the switch after the field's label. */}
       <SwitchControl aria-labelledby={labelId} {...props} />
       <span>{label}</span>
