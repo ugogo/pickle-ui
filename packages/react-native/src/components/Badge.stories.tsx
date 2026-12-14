@@ -30,11 +30,12 @@ const VARIANT_ROWS: { key: BadgeVariant; label: string }[] = [
 ];
 
 const SIZE_COLUMNS: { description: string; key: BadgeSize; label: string }[] = [
-  { description: 'h-4', key: 'sm', label: 'Small' },
-  { description: 'h-4.5', key: 'md', label: 'Medium' },
-  { description: 'h-5.5', key: 'lg', label: 'Large' },
+  { description: '20px, 10px text', key: 'sm', label: 'Small' },
+  { description: '24px, 12px text, the default', key: 'md', label: 'Medium' },
+  { description: '28px, 14px text', key: 'lg', label: 'Large' },
 ];
 
+/** No icon, unlike the web's cell: one needs a color token per variant here. `WithIcon` shows it. */
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Badge size={column.key as BadgeSize} variant={row.key as BadgeVariant}>

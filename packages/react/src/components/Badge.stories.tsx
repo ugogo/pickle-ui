@@ -22,16 +22,10 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const DISPLAY_COLUMNS = [
-  { key: 'label', label: 'Label only' },
-  { description: 'A leading svg, sized to the badge', key: 'icon', label: 'With icon' },
-  { description: 'A count, with tabular digits', key: 'count', label: 'Count' },
-];
-
-const SIZE_ROWS = [
-  { description: '16px, 10px text', key: 'sm', label: 'sm' },
-  { description: 'Default, 18px, 12px text', key: 'md', label: 'md' },
-  { description: '22px, 14px text', key: 'lg', label: 'lg' },
+const SIZE_COLUMNS = [
+  { description: '20px, 10px text', key: 'sm', label: 'Small' },
+  { description: '24px, 12px text, the default', key: 'md', label: 'Medium' },
+  { description: '28px, 14px text', key: 'lg', label: 'Large' },
 ];
 
 const ICONS: Record<string, typeof IconTag> = {
@@ -45,7 +39,7 @@ const ICONS: Record<string, typeof IconTag> = {
   warning: IconAlertTriangle,
 };
 
-const SEMANTIC_ROWS = [
+const VARIANT_ROWS = [
   { key: 'default', label: 'Default' },
   { key: 'secondary', label: 'Secondary' },
   { key: 'outline', label: 'Outline' },
@@ -56,41 +50,17 @@ const SEMANTIC_ROWS = [
   { key: 'destructive', label: 'Destructive' },
 ];
 
-function BadgeContent({
-  display,
-  label,
-  variant,
-}: {
-  display: string;
-  label: string;
-  variant: string;
-}) {
-  const Icon = ICONS[variant] ?? IconTag;
-
-  if (display === 'count') {
-    return <>12</>;
-  }
+/** A leading svg takes the badge's size. */
+function BadgeCell({ column, row }: ComponentMatrixCellProps) {
+  const Icon = ICONS[row.key] ?? IconTag;
 
   return (
-    <>
-      {display === 'icon' ? <Icon aria-hidden /> : null}
-      {label}
-    </>
-  );
-}
-
-function SemanticBadgeCell({ column, row }: ComponentMatrixCellProps) {
-  return (
-    <Badge variant={row.key as NonNullable<BadgeProps['variant']>}>
-      <BadgeContent display={column.key} label={row.label} variant={row.key} />
-    </Badge>
-  );
-}
-
-function SizeBadgeCell({ column, row }: ComponentMatrixCellProps) {
-  return (
-    <Badge size={row.key as NonNullable<BadgeProps['size']>} variant="secondary">
-      <BadgeContent display={column.key} label="Badge" variant="secondary" />
+    <Badge
+      size={column.key as NonNullable<BadgeProps['size']>}
+      variant={row.key as NonNullable<BadgeProps['variant']>}
+    >
+      <Icon aria-hidden />
+      {row.label}
     </Badge>
   );
 }
@@ -117,21 +87,12 @@ export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Badge">
-      <Story.Section title="Semantic badges">
+      <Story.Section title="Variants and sizes">
         <Story.Matrix
-          Cell={SemanticBadgeCell}
+          Cell={BadgeCell}
           cellClassName="min-h-16"
-          columns={DISPLAY_COLUMNS}
-          rows={SEMANTIC_ROWS}
-        />
-      </Story.Section>
-
-      <Story.Section title="Sizes">
-        <Story.Matrix
-          Cell={SizeBadgeCell}
-          cellClassName="min-h-16"
-          columns={DISPLAY_COLUMNS}
-          rows={SIZE_ROWS}
+          columns={SIZE_COLUMNS}
+          rows={VARIANT_ROWS}
         />
       </Story.Section>
 

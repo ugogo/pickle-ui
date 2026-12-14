@@ -19,6 +19,8 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
+// Native only: one snap point sets the sheet's height. On the web a sheet fits
+// its content, so that matrix compares contents.
 const SNAP_POINT_COLUMNS: {
   description: string;
   key: string;
