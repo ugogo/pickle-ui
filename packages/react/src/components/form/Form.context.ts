@@ -71,18 +71,18 @@ function getErrorMessage(error: unknown): React.ReactNode {
  * The `id`, `aria-invalid` and `disabled` of the element a field's label points to. React Hook
  * Form tracks field state but attaches none of them to a custom control.
  */
-function useFieldControl(options: FieldControlOptions = {}) {
+function useFieldControl(props: FieldControlOptions = {}) {
   const field = React.useContext(FormFieldContext);
   const { disabled, invalid } = useFieldState({
-    disabled: options.disabled,
-    name: options.name ?? field?.name,
+    disabled: props.disabled,
+    name: props.name ?? field?.name,
   });
 
   return {
     // Left out rather than `undefined`, which would erase the field's own `aria-invalid`.
     ...(invalid ? { 'aria-invalid': true as const } : {}),
     disabled,
-    id: field?.controlId ?? options.id,
+    id: field?.controlId ?? props.id,
   };
 }
 
