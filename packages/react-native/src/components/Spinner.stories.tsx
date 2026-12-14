@@ -51,7 +51,7 @@ export const WithLabel: StoryDefinition = {
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-3xl" title="Spinner">
+    <Story.Layout className="max-w-5xl" title="Spinner">
       <Story.Section title="Sizes and colors">
         <Story.Matrix Cell={SpinnerCell} columns={SIZE_COLUMNS} rows={COLOR_ROWS} />
       </Story.Section>

@@ -99,15 +99,6 @@ export const Default: StoryDefinition = {
   args: { children: 'New' },
 };
 
-export const WithIcon: StoryDefinition = {
-  render: () => (
-    <Badge variant="success">
-      <IconCircleCheck aria-hidden />
-      Published
-    </Badge>
-  ),
-};
-
 /** `render` swaps the element. A link or a button gets a hover and the touch hit area. */
 export const AsLink: StoryDefinition = {
   render: () => (

@@ -11,33 +11,7 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const people: {
-  fallback: string;
-  name: string;
-  src?: string;
-}[] = [
-  {
-    fallback: 'MC',
-    name: 'Maya Chen',
-    src: 'https://i.pravatar.cc/128?u=maya-chen',
-  },
-  {
-    fallback: 'AR',
-    name: 'Alex Rivera',
-    src: 'https://i.pravatar.cc/128?u=alex-rivera',
-  },
-  {
-    fallback: 'SO',
-    name: 'Sam Okonkwo',
-    src: 'https://i.pravatar.cc/128?u=sam-okonkwo',
-  },
-  {
-    fallback: 'JL',
-    name: 'Jordan Lee',
-  },
-];
-
-const AVATAR_ROWS = [
+const STATE_ROWS = [
   { key: 'image', label: 'Image' },
   { key: 'fallback', label: 'Fallback' },
   {
@@ -45,24 +19,26 @@ const AVATAR_ROWS = [
     key: 'broken',
     label: 'Broken image',
   },
+];
+
+const SHAPE_COLUMNS = [
+  { description: 'The default', key: 'round', label: 'Round' },
   { description: 'rounded-lg on the root', key: 'square', label: 'Square' },
 ];
 
-const AVATAR_COLUMNS = people.map((person) => ({
-  key: person.name,
-  label: person.name,
-}));
-
 function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const person = people.find((candidate) => candidate.name === column.key) ?? people[0];
-  const src = row.key === 'broken' ? '/missing-avatar.png' : person.src;
+  const broken = row.key === 'broken';
 
   return (
-    <Avatar className={row.key === 'square' ? 'rounded-lg' : undefined}>
-      {row.key === 'fallback' || !src ? null : (
-        <Avatar.Image alt={person.name} keepMounted={row.key === 'broken'} src={src} />
+    <Avatar className={column.key === 'square' ? 'rounded-lg' : undefined}>
+      {row.key === 'fallback' ? null : (
+        <Avatar.Image
+          alt="Maya Chen"
+          keepMounted={broken}
+          src={broken ? '/missing-avatar.png' : 'https://i.pravatar.cc/128?u=maya-chen'}
+        />
       )}
-      <Avatar.Fallback>{person.fallback}</Avatar.Fallback>
+      <Avatar.Fallback>MC</Avatar.Fallback>
     </Avatar>
   );
 }
@@ -103,8 +79,8 @@ export const All: StoryDefinition = {
         <Story.Matrix
           Cell={AvatarMatrixCell}
           cellWidth="9rem"
-          columns={AVATAR_COLUMNS}
-          rows={AVATAR_ROWS}
+          columns={SHAPE_COLUMNS}
+          rows={STATE_ROWS}
         />
       </Story.Section>
     </Story.Layout>

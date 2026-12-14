@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { IconDots, IconPlus } from '@tabler/icons-react-native';
-import * as React from 'react';
 
 import { useColorToken } from '../hooks/useColorToken';
 import { Button, type ButtonProps } from './Button';
@@ -79,42 +78,14 @@ const CONTENT_ROWS = [
   },
 ];
 
-// Icons don't inherit the label's color on native; pass it to the icon.
-const ICON_COLORS: Record<ButtonVariant, string> = {
-  default: 'text-primary-foreground',
-  destructive: 'text-destructive-foreground',
-  ghost: 'text-foreground',
-  'ghost-destructive': 'text-destructive-subtle-foreground',
-  link: 'text-foreground',
-  outline: 'text-foreground',
-  'outline-destructive': 'text-destructive-subtle-foreground',
-  secondary: 'text-secondary-foreground',
-  'secondary-destructive': 'text-destructive-subtle-foreground',
-};
-
-function ButtonContentCell({ column, row }: ComponentMatrixCellProps) {
-  const variant = column.key as ButtonVariant;
-  const icon = <Story.Icon className={ICON_COLORS[variant]} icon={IconPlus} />;
-
-  if (row.key === 'icon') {
-    return (
-      <Button accessibilityLabel="Add" size="icon" variant={variant}>
-        {icon}
-      </Button>
-    );
-  }
-
-  return (
-    <Button variant={variant}>
-      {row.key === 'with-icon' ? icon : null}
-      Add
-    </Button>
-  );
-}
-
 function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
+  // Icons don't inherit the label's color on native; pass it to the icon.
   const icon = (
-    <Story.Icon className={ICON_COLORS.default} icon={IconPlus} size={ICON_PIXELS[column.key]} />
+    <Story.Icon
+      className="text-primary-foreground"
+      icon={IconPlus}
+      size={ICON_PIXELS[column.key]}
+    />
   );
 
   if (row.key === 'icon') {
@@ -168,43 +139,12 @@ export const WithIcon: StoryDefinition = {
   },
 };
 
-/** `loading` shows a spinner over the label and blocks presses. */
-export const Loading: StoryDefinition = {
-  render: () => {
-    const [saving, setSaving] = React.useState(false);
-
-    return (
-      <Button
-        loading={saving}
-        onPress={() => {
-          setSaving(true);
-          setTimeout(() => setSaving(false), 1500);
-        }}
-      >
-        Save changes
-      </Button>
-    );
-  },
-};
-
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Button">
       <Story.Section title="Variants and states">
         <Story.Matrix Cell={ButtonStateCell} columns={STATE_COLUMNS} rows={VARIANT_ROWS} />
-      </Story.Section>
-
-      <Story.Section title="Content patterns">
-        <Story.Matrix
-          Cell={ButtonContentCell}
-          columns={[
-            { key: 'default', label: 'Default' },
-            { key: 'outline', label: 'Outline' },
-            { key: 'ghost', label: 'Ghost' },
-          ]}
-          rows={CONTENT_ROWS}
-        />
       </Story.Section>
 
       <Story.Section title="Sizes">

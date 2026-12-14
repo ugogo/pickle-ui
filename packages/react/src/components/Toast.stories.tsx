@@ -30,16 +30,6 @@ const CONTENT_COLUMNS = [
   { description: 'actionProps adds a button', key: 'action', label: 'Action' },
 ];
 
-const OUTCOME_ROWS = [
-  { description: 'Loading, then success after 2s', key: 'resolves', label: 'Resolves' },
-  { description: 'Loading, then error after 2s', key: 'rejects', label: 'Rejects' },
-];
-
-const MESSAGE_COLUMNS = [
-  { description: 'Each state is a string', key: 'string', label: 'Strings' },
-  { description: 'Each state is { title, description }', key: 'object', label: 'Objects' },
-];
-
 const VERTICAL_ROWS = [
   { description: 'Swipe up to dismiss', key: 'top', label: 'Top' },
   {
@@ -78,36 +68,6 @@ function PositionCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
-function PromiseCell({ column, row }: ComponentMatrixCellProps) {
-  const toast = Toast.useToast();
-
-  return (
-    <Button
-      onClick={() =>
-        toast
-          .promise(
-            wait(2000, row.key === 'rejects'),
-            column.key === 'string'
-              ? {
-                  error: 'Could not publish.',
-                  loading: 'Publishing your post…',
-                  success: 'Your post is live.',
-                }
-              : {
-                  error: { description: 'Try again later.', title: 'Failed' },
-                  loading: { description: 'Publishing your post…', title: 'Busy' },
-                  success: { description: 'Your post is live.', title: 'Published' },
-                },
-          )
-          .catch(() => undefined)
-      }
-      variant="outline"
-    >
-      Publish
-    </Button>
-  );
-}
-
 function TypeCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Button
@@ -126,12 +86,6 @@ function TypeCell({ column, row }: ComponentMatrixCellProps) {
     >
       Show
     </Button>
-  );
-}
-
-function wait(ms: number, fail = false) {
-  return new Promise<void>((resolve, reject) =>
-    setTimeout(() => (fail ? reject(new Error('Failed')) : resolve()), ms),
   );
 }
 
@@ -231,10 +185,6 @@ export const All: StoryDefinition = {
           <Story.Layout className="max-w-5xl" title="Toast">
             <Story.Section title="Types">
               <Story.Matrix Cell={TypeCell} columns={CONTENT_COLUMNS} rows={TYPE_ROWS} />
-            </Story.Section>
-
-            <Story.Section title="Promise states">
-              <Story.Matrix Cell={PromiseCell} columns={MESSAGE_COLUMNS} rows={OUTCOME_ROWS} />
             </Story.Section>
 
             <Story.Section title="Positions">

@@ -43,12 +43,6 @@ const SNAP_POINT_COLUMNS: {
     label: '[360]',
     snapPoints: [360],
   },
-  {
-    description: 'Rests at half; drag up to 90%',
-    key: 'two',
-    label: '[0.5, 0.9]',
-    snapPoints: [0.5, 0.9],
-  },
 ];
 
 const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
@@ -203,7 +197,7 @@ export const All: StoryDefinition = {
           columns={SNAP_POINT_COLUMNS}
           rows={[
             {
-              description: 'Drag between the snap points, down to close',
+              description: 'Drag down to close',
               key: 'default',
               label: 'Default',
             },

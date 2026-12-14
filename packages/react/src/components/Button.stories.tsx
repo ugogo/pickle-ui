@@ -87,26 +87,6 @@ const ICON_SIZES: Record<string, ButtonSize> = {
 const SHOW_HIT_AREA =
   'after:absolute after:size-full after:min-h-11 after:min-w-11 after:rounded-md after:bg-fuchsia-500/15 after:outline after:outline-dashed after:outline-fuchsia-500/50';
 
-function ButtonContentCell({ column, row }: ComponentMatrixCellProps) {
-  const variant = column.key as ButtonVariant;
-
-  if (row.key === 'icon') {
-    return (
-      <Button aria-label="Add" size="icon" variant={variant}>
-        <IconPlus aria-hidden="true" stroke={2} />
-      </Button>
-    );
-  }
-
-  return (
-    <Button variant={variant}>
-      {row.key === 'with-icon' ? <IconPlus aria-hidden="true" stroke={2} /> : null}
-      {row.key === 'trailing-icon' ? 'Next' : 'Add'}
-      {row.key === 'trailing-icon' ? <IconArrowRight aria-hidden="true" stroke={2} /> : null}
-    </Button>
-  );
-}
-
 function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
   const size = column.key as ButtonSize;
 
@@ -183,18 +163,6 @@ export const All: StoryDefinition = {
 
       <Story.Section title="Sizes">
         <Story.Matrix Cell={ButtonSizeCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
-      </Story.Section>
-
-      <Story.Section title="Content patterns">
-        <Story.Matrix
-          Cell={ButtonContentCell}
-          columns={[
-            { key: 'default', label: 'Default' },
-            { key: 'outline', label: 'Outline' },
-            { key: 'ghost', label: 'Ghost' },
-          ]}
-          rows={CONTENT_ROWS}
-        />
       </Story.Section>
 
       <Story.Section title="Anatomy">

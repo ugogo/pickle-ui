@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 
 import { cn } from '../lib/utils';
-import { Button } from './Button';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { ScrollArea, type ScrollAreaProps } from './ScrollArea';
 import { Text } from './Text';
@@ -102,25 +101,6 @@ export const Default: StoryDefinition = {
       </ScrollArea>
     );
   },
-};
-
-/** `contentClassName="w-max"` lets the content grow past the viewport. */
-export const Horizontal: StoryDefinition = {
-  render: () => (
-    <ScrollArea
-      className="w-80 rounded-md border"
-      contentClassName="flex w-max gap-2 p-3"
-      orientation="horizontal"
-    >
-      {['All', 'Vegetarian', 'Under 30 minutes', 'Batch cooking', 'Gluten free', 'Dessert'].map(
-        (filter) => (
-          <Button key={filter} size="sm" variant="outline">
-            {filter}
-          </Button>
-        ),
-      )}
-    </ScrollArea>
-  ),
 };
 
 export const All: StoryDefinition = {

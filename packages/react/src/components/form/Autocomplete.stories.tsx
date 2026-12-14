@@ -13,7 +13,6 @@ import {
   type ComponentMatrixRow,
   Story,
 } from '../helpers/Story';
-import { Text } from '../Text';
 import { Autocomplete } from './Autocomplete';
 import { Form } from './Form';
 
@@ -79,9 +78,6 @@ const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' })[] = [
 ];
 
 const FEATURE_COLUMNS: ComponentMatrixColumn[] = [
-  { description: 'A label wired to the input', key: 'label', label: 'Label' },
-  { description: 'filter prop', key: 'filter', label: 'Custom filter' },
-  { description: 'mode="both"', key: 'inline', label: 'Inline completion' },
   { description: 'Autocomplete.Status', key: 'status', label: 'Status' },
   { description: 'Several values, kept by the app', key: 'tags', label: 'Creatable tags' },
 ];
@@ -168,9 +164,7 @@ function CreatableTags() {
 }
 
 function FeatureCell({ column }: ComponentMatrixCellProps) {
-  const Feature = FEATURES[column.key];
-
-  return <Feature />;
+  return column.key === 'status' ? <CountedFruit /> : <CreatableTags />;
 }
 
 function FruitAutocomplete({
@@ -212,39 +206,10 @@ function FruitList() {
   );
 }
 
-function InlineFruit() {
-  return (
-    <Autocomplete items={FRUITS} mode="both">
-      <Autocomplete.Input aria-label="Fruit (inline)" placeholder="Type, then arrow down" />
-      <Autocomplete.Content>
-        <FruitList />
-      </Autocomplete.Content>
-    </Autocomplete>
-  );
-}
-
 function isMissing(items: string[], text: string) {
   const name = text.trim().toLowerCase();
 
   return name !== '' && !items.some((item) => item.toLowerCase() === name);
-}
-
-function LabelledFruit() {
-  return (
-    <Autocomplete defaultValue="Mango" items={FRUITS}>
-      <div className="flex w-full flex-col gap-2">
-        <label htmlFor="favorite-fruit">
-          <Text as="span" className="font-medium">
-            Favorite fruit
-          </Text>
-        </label>
-        <Autocomplete.Input id="favorite-fruit" placeholder="Any fruit…" showClear />
-      </div>
-      <Autocomplete.Content>
-        <FruitList />
-      </Autocomplete.Content>
-    </Autocomplete>
-  );
 }
 
 function SizeCell({ column, row }: ComponentMatrixCellProps) {
@@ -254,34 +219,12 @@ function SizeCell({ column, row }: ComponentMatrixCellProps) {
   return <FruitAutocomplete clearable={clearable} filled size={size} />;
 }
 
-function StartsWithFruit() {
-  return (
-    <Autocomplete
-      filter={(fruit, query) => fruit.toLowerCase().startsWith(query.toLowerCase())}
-      items={FRUITS}
-    >
-      <Autocomplete.Input aria-label="Fruit (starts with)" placeholder="Type the first letters" />
-      <Autocomplete.Content>
-        <FruitList />
-      </Autocomplete.Content>
-    </Autocomplete>
-  );
-}
-
 function StateCell({ column, row }: ComponentMatrixCellProps) {
   const { props } = STATE_COLUMNS.find((state) => state.key === column.key)!;
   const { clearable } = INPUT_ROWS.find((item) => item.key === row.key)!;
 
   return <FruitAutocomplete {...props} clearable={clearable} />;
 }
-
-const FEATURES: Record<string, () => React.ReactNode> = {
-  filter: StartsWithFruit,
-  inline: InlineFruit,
-  label: LabelledFruit,
-  status: CountedFruit,
-  tags: CreatableTags,
-};
 
 /** Without `Autocomplete.Empty`, text that matches nothing shows no popup. */
 export const Default: StoryDefinition = {

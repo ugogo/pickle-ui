@@ -36,22 +36,21 @@ const STATE_COLUMNS: {
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const SIZE_ROWS: { key: CheckboxSize; label: string }[] = [
-  { key: 'md', label: 'Medium' },
-  { key: 'sm', label: 'Small' },
+const CONTENT_ROWS = [
+  { description: 'size="sm"', key: 'sm', label: 'Small' },
+  { description: 'size="md", the default', key: 'md', label: 'Medium' },
+  { description: 'Medium, pressed by its label too', key: 'label', label: 'With a label' },
 ];
 
 const STATE_PROPS = Object.fromEntries(
   STATE_COLUMNS.map((state) => [state.key, state.props]),
 ) as Record<string, Partial<CheckboxProps>>;
 
-function CheckboxLabelCell({ column, row }: ComponentMatrixCellProps) {
-  return (
-    <Checkbox label="Accept terms" size={row.key as CheckboxSize} {...STATE_PROPS[column.key]} />
-  );
-}
+function CheckboxCell({ column, row }: ComponentMatrixCellProps) {
+  if (row.key === 'label') {
+    return <Checkbox label="Accept terms" {...STATE_PROPS[column.key]} />;
+  }
 
-function CheckboxStateCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Checkbox
       accessibilityLabel={`${row.label} ${column.label}`}
@@ -125,11 +124,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="Checkbox">
       <Story.Section title="Sizes and states">
-        <Story.Matrix Cell={CheckboxStateCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
-      </Story.Section>
-
-      <Story.Section title="With a label">
-        <Story.Matrix Cell={CheckboxLabelCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
+        <Story.Matrix Cell={CheckboxCell} columns={STATE_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

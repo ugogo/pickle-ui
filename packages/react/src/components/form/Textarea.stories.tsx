@@ -55,17 +55,6 @@ export const Default: StoryDefinition = {
   args: { 'aria-label': 'Message', placeholder: 'Write a message' },
 };
 
-/** A `min-h-*` class sets the starting height: the textarea ignores `rows`. */
-export const MinHeight: StoryDefinition = {
-  render: () => (
-    <Textarea
-      aria-label="Release notes"
-      className="min-h-40 max-w-sm"
-      placeholder="What changed in this version?"
-    />
-  ),
-};
-
 export const InForm: StoryDefinition = {
   render: () => {
     const form = useForm({

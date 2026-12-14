@@ -141,21 +141,25 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 
 ## Stories
 
-A story file has two kinds of story, for two readers. `src/stories.test.ts` checks their number, their order and the shape of `All`.
+A story file has two kinds of story, for two readers. `src/stories.test.ts` checks their number, their order, and the shape and size of `All`.
 
 - **Usage stories** come first, `Default` before the others. Each is one composition a consumer would copy.
-  - A file has three at most: `Default` and the two that show the most of the API. Merge two related compositions rather than add a fourth.
+  - `Default` is the full composition: every part most consumers use.
+  - Another story exists only when its structure or behavior differs: state the consumer holds (`Controlled`), another element (`AsLink`), a component around it (`InForm`), parts `Default` has no place for (`Menu`'s submenu).
+  - `Default` minus a part, or with one prop changed, is not a story. The matrix shows it.
+  - A file has three at most, and one is often enough.
   - They are the examples of record: `src` ships, and the agent skills send consumers to them. Cross-component recipes go in the README.
   - Write the JSX out in `render`, with the public API only and realistic content. No `Story.*`, no helper component, no module-level data: the story reads on its own.
   - The exception is a story about a component of the consumer's own (`Select`'s `CustomItems`): that component sits right above the story.
   - State lives in the render function: `render: () => { const [open, setOpen] = React.useState(false); … }`.
   - A component without parts writes `Default` with `args`, so Controls drive it.
-  - Name a story after what it shows (`WithIcon`, `Controlled`, `Vertical`), never after a variant value: the matrix shows those.
 - **`All`** comes last. It is the page for visual review, and has one shape in every file.
   - It is a `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width, and sets `parameters: { layout: 'fullscreen' }`. The meta sets no layout.
   - Its sections each hold one `Story.Matrix`: variants and states first, then sizes, then any other comparison. A matrix takes `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, and a `…Cell` component.
-  - After the matrices come two optional sections, titled `Anatomy` (parts and hit areas) and `Edge cases` (overflow, very long content, nesting), in that order.
-  - A component with nothing to compare in a matrix has no `All`.
+  - A matrix compares the values of props that change the look, in six columns and nine rows at most. A long scale (`gap`, `columns`) shows two or three values, never the scale.
+  - After the matrices come two optional sections, titled `Anatomy` (parts and hit areas) and `Edge cases` (overflow, very long content, nesting, right to left), in that order.
+  - Each case shows once. `Edge cases` never repeats a matrix cell, and two matrices never share both axes.
+  - A component with nothing to compare in a matrix has no `All`. Neither has one whose matrix another component's `All` already draws (`XStack` and `YStack` after `Flex`).
 - Stories have no `play` function: behavior is tested in `<Name>.test.tsx`.
 
 ## Adding a component

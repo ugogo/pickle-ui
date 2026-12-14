@@ -12,6 +12,7 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
+/** A caption names the table, so it takes no `aria-label`. */
 export const Default: StoryDefinition = {
   render: () => {
     const rows = [
@@ -39,7 +40,8 @@ export const Default: StoryDefinition = {
     ] as const;
 
     return (
-      <Table aria-label="Deployments">
+      <Table>
+        <Table.Caption>Deployments of the last 24 hours</Table.Caption>
         <Table.Header>
           <Table.Row>
             <Table.Head>Deployment</Table.Head>
@@ -64,61 +66,13 @@ export const Default: StoryDefinition = {
             </Table.Row>
           ))}
         </Table.Body>
+        <Table.Footer>
+          <Table.Row>
+            <Table.Cell colSpan={3}>Total</Table.Cell>
+            <Table.Cell>{rows.length} deployments</Table.Cell>
+          </Table.Row>
+        </Table.Footer>
       </Table>
     );
   },
-};
-
-/** A caption names the table, so it takes no `aria-label`. */
-export const WithCaption: StoryDefinition = {
-  render: () => (
-    <Table>
-      <Table.Caption>Members of the Brine workspace</Table.Caption>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head>Name</Table.Head>
-          <Table.Head>Role</Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        <Table.Row>
-          <Table.Cell>Maya Chen</Table.Cell>
-          <Table.Cell>Owner</Table.Cell>
-        </Table.Row>
-        <Table.Row>
-          <Table.Cell>Alex Rivera</Table.Cell>
-          <Table.Cell>Editor</Table.Cell>
-        </Table.Row>
-      </Table.Body>
-    </Table>
-  ),
-};
-
-export const WithFooter: StoryDefinition = {
-  render: () => (
-    <Table aria-label="Invoice">
-      <Table.Header>
-        <Table.Row>
-          <Table.Head>Item</Table.Head>
-          <Table.Head className="text-end">Amount</Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        <Table.Row>
-          <Table.Cell>Team plan, 8 seats</Table.Cell>
-          <Table.Cell className="text-end">$96.00</Table.Cell>
-        </Table.Row>
-        <Table.Row>
-          <Table.Cell>Extra storage</Table.Cell>
-          <Table.Cell className="text-end">$12.00</Table.Cell>
-        </Table.Row>
-      </Table.Body>
-      <Table.Footer>
-        <Table.Row>
-          <Table.Cell>Total</Table.Cell>
-          <Table.Cell className="text-end">$108.00</Table.Cell>
-        </Table.Row>
-      </Table.Footer>
-    </Table>
-  ),
 };

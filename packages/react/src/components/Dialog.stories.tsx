@@ -201,6 +201,7 @@ const CONTENTS: Record<string, React.ComponentType<ContentProps>> = {
   'no-close': NoCloseContent,
 };
 
+/** `Dialog.Panel` scrolls between the header and the footer, which stay in view. */
 export const Default: StoryDefinition = {
   render: () => (
     <Dialog>
@@ -210,32 +211,11 @@ export const Default: StoryDefinition = {
           <Dialog.Title>Release notes</Dialog.Title>
           <Dialog.Description>What changed in version 1.0.</Dialog.Description>
         </Dialog.Header>
-        <Text>Dialogs animate in and out, and keep focus inside until they close.</Text>
-        <Dialog.Footer>
-          <Dialog.Close render={<Button />}>Got it</Dialog.Close>
-        </Dialog.Footer>
-      </Dialog.Content>
-    </Dialog>
-  ),
-};
-
-/** `Dialog.Panel` scrolls between the header and the footer, which stay in view. */
-export const ScrollingPanel: StoryDefinition = {
-  render: () => (
-    <Dialog>
-      <Dialog.Trigger render={<Button variant="outline" />}>Changelog</Dialog.Trigger>
-      <Dialog.Content>
-        <Dialog.Header>
-          <Dialog.Title>Changelog</Dialog.Title>
-          <Dialog.Description>Every release since version 1.0.</Dialog.Description>
-        </Dialog.Header>
-        <Dialog.Panel className="grid gap-2">
-          {Array.from({ length: 30 }, (_, index) => (
-            <Text key={index}>Version 1.{30 - index}.0 fixes a bug.</Text>
-          ))}
+        <Dialog.Panel>
+          <Text>Dialogs animate in and out, and keep focus inside until they close.</Text>
         </Dialog.Panel>
         <Dialog.Footer>
-          <Dialog.Close render={<Button />}>Close</Dialog.Close>
+          <Dialog.Close render={<Button />}>Got it</Dialog.Close>
         </Dialog.Footer>
       </Dialog.Content>
     </Dialog>

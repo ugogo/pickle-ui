@@ -5,8 +5,6 @@ import { IconCheck } from '@tabler/icons-react-native';
 import { useColorToken } from '../hooks/useColorToken';
 import { Badge, type BadgeProps } from './Badge';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
-import { XStack } from './layout/XStack';
-import { Text } from './Text';
 
 const meta = {
   // `children` is required, so stories written with `render` need a value.
@@ -20,12 +18,7 @@ type BadgeSize = NonNullable<BadgeProps['size']>;
 type BadgeVariant = NonNullable<BadgeProps['variant']>;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const DISPLAY_COLUMNS = [
-  { key: 'label', label: 'Label only' },
-  { key: 'icon', label: 'With icon' },
-];
-
-const SEMANTIC_ROWS: { key: BadgeVariant; label: string }[] = [
+const VARIANT_ROWS: { key: BadgeVariant; label: string }[] = [
   { key: 'default', label: 'Default' },
   { key: 'secondary', label: 'Secondary' },
   { key: 'outline', label: 'Outline' },
@@ -42,11 +35,7 @@ const SIZE_COLUMNS: { description: string; key: BadgeSize; label: string }[] = [
   { description: 'h-5.5', key: 'lg', label: 'Large' },
 ];
 
-function BadgeCell({ row }: ComponentMatrixCellProps) {
-  return <Badge variant={row.key as BadgeVariant}>{row.label}</Badge>;
-}
-
-function BadgeSizeCell({ column, row }: ComponentMatrixCellProps) {
+function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Badge size={column.key as BadgeSize} variant={row.key as BadgeVariant}>
       {row.label}
@@ -72,37 +61,16 @@ export const WithIcon: StoryDefinition = {
   },
 };
 
-/** A badge sets `self-start` to keep its content's width: center it in a row with `self-center`. */
-export const InRow: StoryDefinition = {
-  render: () => (
-    <XStack align="center" gap={2}>
-      <Text>Deployment #240</Text>
-      <Badge className="self-center" variant="success">
-        Live
-      </Badge>
-    </XStack>
-  ),
-};
-
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-4xl" title="Badge">
-      <Story.Section title="Semantic badges">
+    <Story.Layout className="max-w-5xl" title="Badge">
+      <Story.Section title="Variants and sizes">
         <Story.Matrix
           Cell={BadgeCell}
           cellClassName="min-h-16"
-          columns={DISPLAY_COLUMNS}
-          rows={SEMANTIC_ROWS}
-        />
-      </Story.Section>
-
-      <Story.Section title="Sizes">
-        <Story.Matrix
-          Cell={BadgeSizeCell}
-          cellClassName="min-h-16"
           columns={SIZE_COLUMNS}
-          rows={SEMANTIC_ROWS.slice(0, 3)}
+          rows={VARIANT_ROWS}
         />
       </Story.Section>
     </Story.Layout>

@@ -25,7 +25,6 @@ const MODE_ROWS = [
 const SCALE_COLUMNS = [
   { key: 'default', label: 'Default scale' },
   { key: 'stepped', label: 'Stepped marks' },
-  { key: 'wide', label: 'Wide range' },
 ];
 
 function SliderMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -35,7 +34,7 @@ function SliderMatrixCell({ column, row }: ComponentMatrixCellProps) {
 function SliderPreview({ columnKey, rowKey }: { columnKey: string; rowKey: string }) {
   const isRange = rowKey === 'range';
   const isStepped = columnKey === 'stepped';
-  const max = columnKey === 'wide' ? 500 : isStepped ? 12 : 100;
+  const max = isStepped ? 12 : 100;
   const value = isRange ? [max * 0.25, max * 0.75] : [max * 0.45];
 
   return (

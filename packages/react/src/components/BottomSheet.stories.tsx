@@ -18,7 +18,7 @@ const meta = {
 } satisfies Meta<typeof BottomSheet>;
 
 export default meta;
-type ExampleContent = 'close-button' | 'form' | 'list' | 'snap-points';
+type ExampleContent = 'close-button' | 'form' | 'list';
 
 type StoryDefinition = StoryObj<typeof meta>;
 
@@ -40,20 +40,6 @@ const CONTENT_COLUMNS: {
   },
 ];
 
-const SNAP_POINTS = [0.5, 1];
-
-const SNAP_POINTS_COLUMNS: {
-  description: string;
-  key: ExampleContent;
-  label: string;
-}[] = [
-  {
-    description: 'No footer: at half height it would sit below the screen',
-    key: 'snap-points',
-    label: 'Long content',
-  },
-];
-
 const profileSchema = z.object({
   name: z.string().trim().min(1, 'Enter your name.'),
   username: z.string().trim().min(2, 'Use at least 2 characters.'),
@@ -64,47 +50,27 @@ const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
   label: `Deployment #${240 - index}`,
 }));
 
-function Activity({ description }: { description: string }) {
-  return (
-    <>
-      <BottomSheet.Header>
-        <BottomSheet.Title>Activity</BottomSheet.Title>
-        <BottomSheet.Description>{description}</BottomSheet.Description>
-      </BottomSheet.Header>
-      <BottomSheet.Panel className="grid content-start gap-2">
-        {ACTIVITY.map(({ id, label }) => (
-          <div className="rounded-lg border px-3 py-2" key={id}>
-            <Text variant="body">{label}</Text>
-          </div>
-        ))}
-      </BottomSheet.Panel>
-    </>
-  );
-}
-
 function BottomSheetExample({ content, trigger }: { content: ExampleContent; trigger: string }) {
   const [open, setOpen] = React.useState(false);
 
   return (
-    <BottomSheet
-      onOpenChange={setOpen}
-      open={open}
-      snapPoints={content === 'snap-points' ? SNAP_POINTS : undefined}
-    >
+    <BottomSheet onOpenChange={setOpen} open={open}>
       <BottomSheet.Trigger render={<Button variant="outline" />}>{trigger}</BottomSheet.Trigger>
       <BottomSheet.Content showCloseButton={content === 'close-button'}>
         {content === 'form' ? <ProfileForm onSaved={() => setOpen(false)} /> : null}
         {content === 'list' ? (
           <>
-            <Activity description="The last 24 deployments." />
-            <BottomSheet.Footer>
-              <BottomSheet.Close render={<Button variant="outline" />}>Close</BottomSheet.Close>
-            </BottomSheet.Footer>
-          </>
-        ) : null}
-        {content === 'snap-points' ? (
-          <>
-            <Activity description="Drag up to see all 24 deployments." />
+            <BottomSheet.Header>
+              <BottomSheet.Title>Activity</BottomSheet.Title>
+              <BottomSheet.Description>The last 24 deployments.</BottomSheet.Description>
+            </BottomSheet.Header>
+            <BottomSheet.Panel className="grid content-start gap-2">
+              {ACTIVITY.map(({ id, label }) => (
+                <div className="rounded-lg border px-3 py-2" key={id}>
+                  <Text variant="body">{label}</Text>
+                </div>
+              ))}
+            </BottomSheet.Panel>
             <BottomSheet.Footer>
               <BottomSheet.Close render={<Button variant="outline" />}>Close</BottomSheet.Close>
             </BottomSheet.Footer>
@@ -276,20 +242,6 @@ export const All: StoryDefinition = {
               description: 'Rises from the bottom edge, closes on a swipe down',
               key: 'content',
               label: 'content',
-            },
-          ]}
-        />
-      </Story.Section>
-
-      <Story.Section title="Snap points">
-        <Story.Matrix
-          Cell={ContentCell}
-          columns={SNAP_POINTS_COLUMNS}
-          rows={[
-            {
-              description: 'Opens at half height, drags up to full height',
-              key: 'snap-points',
-              label: 'snapPoints={[0.5, 1]}',
             },
           ]}
         />

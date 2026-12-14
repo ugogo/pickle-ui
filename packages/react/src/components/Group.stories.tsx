@@ -124,21 +124,6 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** A vertical group takes horizontal separators. */
-export const Vertical: StoryDefinition = {
-  render: () => (
-    <Group aria-label="Zoom controls" orientation="vertical">
-      <Button aria-label="Zoom in" size="icon" variant="outline">
-        <IconZoomIn aria-hidden="true" stroke={2} />
-      </Button>
-      <Group.Separator orientation="horizontal" />
-      <Button aria-label="Zoom out" size="icon" variant="outline">
-        <IconZoomOut aria-hidden="true" stroke={2} />
-      </Button>
-    </Group>
-  ),
-};
-
 /** `Group.Text` is a label that takes the look of a control. */
 export const WithInput: StoryDefinition = {
   render: () => (

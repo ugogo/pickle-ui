@@ -23,6 +23,7 @@ type StoryDefinition = StoryObj<typeof meta>;
 const CONTENT_COLUMNS = [
   { description: 'Icon, title and description', key: 'description', label: 'With description' },
   { description: 'Icon and title', key: 'title', label: 'Title only' },
+  { description: 'Title and description', key: 'no-icon', label: 'Without icon' },
 ];
 
 const VARIANT_ROWS = [
@@ -66,12 +67,14 @@ function AlertCell({ column, row }: ComponentMatrixCellProps) {
   const { description, icon: Icon, title } = CONTENT[row.key];
 
   return (
-    <Alert className="w-full" variant={row.key as NonNullable<AlertProps['variant']>}>
-      <Alert.Icon>
-        <Icon />
-      </Alert.Icon>
+    <Alert className="w-52" variant={row.key as NonNullable<AlertProps['variant']>}>
+      {column.key === 'no-icon' ? null : (
+        <Alert.Icon>
+          <Icon />
+        </Alert.Icon>
+      )}
       <Alert.Title>{title}</Alert.Title>
-      {column.key === 'description' ? <Alert.Description>{description}</Alert.Description> : null}
+      {column.key === 'title' ? null : <Alert.Description>{description}</Alert.Description>}
     </Alert>
   );
 }
@@ -97,40 +100,12 @@ export const Default: StoryDefinition = {
   ),
 };
 
-export const WithoutIcon: StoryDefinition = {
-  render: () => (
-    <Alert variant="info">
-      <Alert.Title>Scheduled maintenance</Alert.Title>
-      <Alert.Description>The dashboard is read-only on Sunday from 2 to 4 AM.</Alert.Description>
-      <Alert.Action>
-        <Button variant="ghost">Dismiss</Button>
-      </Alert.Action>
-    </Alert>
-  ),
-};
-
-export const TitleOnly: StoryDefinition = {
-  render: () => (
-    <Alert role="status" variant="success">
-      <Alert.Icon>
-        <IconCircleCheck />
-      </Alert.Icon>
-      <Alert.Title>Invitation sent to 3 people.</Alert.Title>
-    </Alert>
-  ),
-};
-
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Alert">
+    <Story.Layout className="max-w-6xl" title="Alert">
       <Story.Section title="Variants">
-        <Story.Matrix
-          Cell={AlertCell}
-          cellWidth="22rem"
-          columns={CONTENT_COLUMNS}
-          rows={VARIANT_ROWS}
-        />
+        <Story.Matrix Cell={AlertCell} columns={CONTENT_COLUMNS} rows={VARIANT_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

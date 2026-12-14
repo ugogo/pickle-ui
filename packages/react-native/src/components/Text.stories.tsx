@@ -45,8 +45,7 @@ const SAMPLE_COLUMNS = [
   },
 ];
 
-const TONE_COLUMNS: { key: 'default' | TextTone; label: string }[] = [
-  { key: 'default', label: 'Default' },
+const TONE_COLUMNS: { key: TextTone; label: string }[] = [
   { key: 'primary', label: 'Primary' },
   { key: 'muted', label: 'Muted' },
   { key: 'destructive', label: 'Destructive' },
@@ -91,10 +90,7 @@ function FontCell({ column }: ComponentMatrixCellProps) {
 
 function ToneCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Text
-      tone={column.key === 'default' ? undefined : (column.key as TextTone)}
-      variant={row.key as TextVariant}
-    >
+    <Text tone={column.key as TextTone} weight={row.key as TextWeight}>
       Sample text
     </Text>
   );
@@ -106,14 +102,6 @@ function VariantCell({ row }: ComponentMatrixCellProps) {
       {row.key === 'code'
         ? 'npx expo install @pickle-ui/react-native'
         : 'The quick brown fox jumps over the lazy dog.'}
-    </Text>
-  );
-}
-
-function WeightCell({ row }: ComponentMatrixCellProps) {
-  return (
-    <Text variant="body" weight={row.key as TextWeight}>
-      {row.label} weight
     </Text>
   );
 }
@@ -164,16 +152,8 @@ export const All: StoryDefinition = {
         />
       </Story.Section>
 
-      <Story.Section title="Tone (color axis)">
-        <Story.Matrix Cell={ToneCell} columns={TONE_COLUMNS} rows={VARIANT_ROWS.slice(0, 4)} />
-      </Story.Section>
-
-      <Story.Section title="Weight">
-        <Story.Matrix
-          Cell={WeightCell}
-          columns={[{ key: 'body', label: 'Body' }]}
-          rows={WEIGHT_ROWS}
-        />
+      <Story.Section title="Tones and weights">
+        <Story.Matrix Cell={ToneCell} columns={TONE_COLUMNS} rows={WEIGHT_ROWS} />
       </Story.Section>
 
       <Story.Section title="App font">

@@ -13,25 +13,17 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
+/** A vertical separator takes its row's height: give the row one. */
 export const Default: StoryDefinition = {
   render: () => (
     <YStack className="max-w-sm" gap={3}>
       <Text>Account</Text>
       <Separator />
-      <Text tone="muted">Manage your profile and preferences.</Text>
+      <XStack align="center" className="h-5" gap={3}>
+        <Text tone="muted">Profile</Text>
+        <Separator orientation="vertical" />
+        <Text tone="muted">Preferences</Text>
+      </XStack>
     </YStack>
-  ),
-};
-
-/** A vertical separator takes its row's height: give the row one. */
-export const Vertical: StoryDefinition = {
-  render: () => (
-    <XStack align="center" className="h-5" gap={3}>
-      <Text>Docs</Text>
-      <Separator orientation="vertical" />
-      <Text>Components</Text>
-      <Separator orientation="vertical" />
-      <Text>Theming</Text>
-    </XStack>
   ),
 };

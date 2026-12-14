@@ -18,6 +18,33 @@ const stories = readdirSync(components, { recursive: true })
     return { file, names, source };
   });
 
+/** Counts the items of each `<THING>_COLUMNS` and `<THING>_ROWS` array, as the source writes them. */
+function matrixAxes(source: string) {
+  return [...source.matchAll(/^const (\w+_(COLUMNS|ROWS))\b[^=]*=\s*/gm)].map((match) => {
+    const start = match.index + match[0].length;
+    let count = source[start] === '[' ? 0 : Number.NaN;
+    let depth = 0;
+    let filled = false;
+
+    for (let index = start; !Number.isNaN(count) && index < source.length; index++) {
+      const char = source[index];
+      const closes = ']})'.includes(char);
+
+      if (closes) depth--;
+      if ((closes && depth === 0) || (char === ',' && depth === 1)) {
+        if (filled) count++;
+        filled = false;
+      } else if (depth > 0 && char.trim() !== '') {
+        filled = true;
+      }
+      if (closes && depth === 0) break;
+      if ('[{('.includes(char)) depth++;
+    }
+
+    return { axis: match[2], count, name: match[1] };
+  });
+}
+
 describe('stories', () => {
   it('start with `Default` and other usage stories', () => {
     const broken = stories
@@ -81,6 +108,17 @@ describe('stories', () => {
 
       return valid ? [] : [`${file}: ${sections.join(', ') || 'no section'}`];
     });
+
+    expect(broken).toEqual([]);
+  });
+
+  it('keep each matrix within six columns and nine rows', () => {
+    const broken = stories.flatMap(({ file, source }) =>
+      matrixAxes(source)
+        // A count that isn't a number: the constant is not a literal array.
+        .filter(({ axis, count }) => !(count <= (axis === 'COLUMNS' ? 6 : 9)))
+        .map(({ count, name }) => `${file}: ${name} has ${count}`),
+    );
 
     expect(broken).toEqual([]);
   });

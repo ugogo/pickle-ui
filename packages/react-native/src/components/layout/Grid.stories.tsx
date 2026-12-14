@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { Button } from '../Button';
 import { Card } from '../Card';
-import { type LayoutAlign, type LayoutGap } from '../helpers/layout';
+import { type LayoutAlign } from '../helpers/layout';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Grid } from './Grid';
 
@@ -29,39 +29,6 @@ const PLACEMENT_COLUMNS = [
   { description: 'Down the cell; the item fills its width', key: 'align', label: 'align' },
   { description: 'Across and down the cell', key: 'placeItems', label: 'placeItems' },
 ];
-
-const FLOW_ROWS = [
-  { description: 'flow="row" with columns={3}', key: 'row', label: 'Row' },
-  { description: 'flow="column" with rows={2}', key: 'column', label: 'Column' },
-];
-
-// The keys are the `gap` values, on the 4px spacing scale.
-const GAP_COLUMNS = [
-  { description: '0px', key: '0', label: '0' },
-  { description: '8px', key: '2', label: '2' },
-  { description: '16px', key: '4', label: '4' },
-  { description: '32px', key: '8', label: '8' },
-];
-
-// Five items: the empty sixth cell keeps its size.
-function FlowCell({ column, row }: ComponentMatrixCellProps) {
-  const byColumn = row.key === 'column';
-
-  return (
-    <Grid
-      columns={byColumn ? undefined : 3}
-      flow={byColumn ? 'column' : 'row'}
-      gap={Number(column.key) as LayoutGap}
-      rows={byColumn ? 2 : undefined}
-    >
-      {['1', '2', '3', '4', '5'].map((label) => (
-        <Story.Item className="px-0 py-1" key={label}>
-          {label}
-        </Story.Item>
-      ))}
-    </Grid>
-  );
-}
 
 function PlacementCell({ column, row }: ComponentMatrixCellProps) {
   const placement = row.key as LayoutAlign;
@@ -124,15 +91,6 @@ export const All: StoryDefinition = {
           cellClassName="items-stretch"
           columns={PLACEMENT_COLUMNS}
           rows={PLACEMENT_ROWS}
-        />
-      </Story.Section>
-
-      <Story.Section title="Flow and gap">
-        <Story.Matrix
-          Cell={FlowCell}
-          cellClassName="items-stretch"
-          columns={GAP_COLUMNS}
-          rows={FLOW_ROWS}
         />
       </Story.Section>
     </Story.Layout>

@@ -47,8 +47,6 @@ const TONE_COLUMNS: { description: string; key: TextTone; label: string }[] = [
   { description: 'text-destructive', key: 'destructive', label: 'Destructive' },
 ];
 
-const WEIGHT_COLUMNS = [{ description: 'Running text', key: 'body', label: 'Body' }];
-
 const WEIGHT_ROWS: {
   description: string;
   key: NonNullable<TextProps['weight']>;
@@ -70,16 +68,8 @@ function ScaleCell({ column, row }: ComponentMatrixCellProps) {
 
 function ToneCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Text tone={column.key as TextTone} variant={row.key as TextVariant}>
+    <Text tone={column.key as TextTone} weight={row.key as NonNullable<TextProps['weight']>}>
       Sample text
-    </Text>
-  );
-}
-
-function WeightCell({ column, row }: ComponentMatrixCellProps) {
-  return (
-    <Text variant="body" weight={row.key as NonNullable<TextProps['weight']>}>
-      {column.label} weight
     </Text>
   );
 }
@@ -90,11 +80,12 @@ export const Default: StoryDefinition = {
 
 /**
  * Each variant renders its own element: `h1`–`h4`, `p`, `span` for `small`, `code`.
- * `as` swaps the tag and keeps the variant's look.
+ * `as` swaps the tag and keeps the variant's look. `truncate` needs a parent that
+ * limits the width.
  */
 export const Article: StoryDefinition = {
   render: () => (
-    <article className="flex max-w-xl flex-col gap-3">
+    <article className="flex max-w-md flex-col gap-3">
       <Text as="h1" variant="h2">
         Getting started
       </Text>
@@ -103,24 +94,10 @@ export const Article: StoryDefinition = {
         Run <Text variant="code">pnpm add @pickle-ui/react</Text> in your project. Every component
         is also available from its own subpath.
       </Text>
-      <Text tone="muted" variant="small">
-        Updated on June 12
+      <Text tone="muted" truncate variant="small">
+        Updated on June 12 by Ada Lovelace, reviewed by the design and platform teams for 1.0.
       </Text>
     </article>
-  ),
-};
-
-/** `truncate` needs a parent that limits the width. */
-export const Truncated: StoryDefinition = {
-  render: () => (
-    <div className="flex max-w-xs flex-col gap-1">
-      <Text truncate variant="h4">
-        Quarterly planning notes for the design team
-      </Text>
-      <Text tone="muted" truncate>
-        Shared by Ada Lovelace with everyone in the workspace on Monday morning.
-      </Text>
-    </div>
   ),
 };
 
@@ -138,22 +115,8 @@ export const All: StoryDefinition = {
         />
       </Story.Section>
 
-      <Story.Section title="Tones">
-        <Story.Matrix
-          Cell={ToneCell}
-          cellWidth="14rem"
-          columns={TONE_COLUMNS}
-          rows={VARIANT_ROWS.slice(0, 4)}
-        />
-      </Story.Section>
-
-      <Story.Section title="Weights">
-        <Story.Matrix
-          Cell={WeightCell}
-          cellWidth="14rem"
-          columns={WEIGHT_COLUMNS}
-          rows={WEIGHT_ROWS}
-        />
+      <Story.Section title="Tones and weights">
+        <Story.Matrix Cell={ToneCell} cellWidth="14rem" columns={TONE_COLUMNS} rows={WEIGHT_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

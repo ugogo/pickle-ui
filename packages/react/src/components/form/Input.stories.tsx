@@ -78,16 +78,6 @@ export const Default: StoryDefinition = {
   args: { 'aria-label': 'Full name', placeholder: 'Ada Lovelace' },
 };
 
-/** An input and a button of the same `size` have the same height. */
-export const WithButton: StoryDefinition = {
-  render: () => (
-    <XStack className="max-w-sm gap-2">
-      <Input aria-label="Email" inputMode="email" placeholder="ada@example.com" />
-      <Button variant="outline">Subscribe</Button>
-    </XStack>
-  ),
-};
-
 /** The field takes the `name` and labels the input, which shows its error. */
 export const InForm: StoryDefinition = {
   render: () => {
