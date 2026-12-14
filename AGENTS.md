@@ -143,29 +143,46 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 
 A story file has two kinds of story, for two readers. `src/stories.test.ts` checks their number, their order, and the shape and size of `All`.
 
+These rules win over `/write-stories`, which asks for one story per state. Here each thing worth showing has one place:
+
+| It is                                                            | It goes in                       |
+| ---------------------------------------------------------------- | -------------------------------- |
+| A part most consumers use                                        | `Default`                        |
+| A prop value or state that changes the look                      | A cell of a matrix in `All`      |
+| A composition whose structure or behavior differs                | A usage story of its own         |
+| Overflow, very long content, nesting, right to left              | `Edge cases` in `All`            |
+| A part's geometry: hit areas, padding                            | `Anatomy` in `All`               |
+| Behavior with nothing to look at: a callback, keyboard, a submit | `<Name>.test.tsx`                |
+| Several components working together                              | A recipe in the package's README |
+
+Models to copy: `Alert` (one story, one matrix), `Dialog` (an overlay, with `Edge cases`), `form/Checkbox` (a form control: `Default`, `Controlled`, `InForm`), `layout/Flex` (a layout component).
+
 - **Usage stories** come first, `Default` before the others. Each is one composition a consumer would copy.
   - `Default` is the full composition: every part most consumers use.
   - Another story exists only when its structure or behavior differs: state the consumer holds (`Controlled`), another element (`AsLink`), a component around it (`InForm`), parts `Default` has no place for (`Menu`'s submenu).
   - `Default` minus a part, or with one prop changed, is not a story. The matrix shows it.
+  - A part a second story would add goes into `Default` when it fits there (`Card.Action`, `Dialog.Panel`, `Table.Caption`).
+  - `Controlled` exists only when something outside the component reads or writes the state. A form control with a `Form` binding has `InForm`.
   - A file has three at most, and one is often enough.
-  - They are the examples of record: `src` ships, and the agent skills send consumers to them. Cross-component recipes go in the README.
+  - They are the examples of record: `src` ships, and the agent skills send consumers to them.
   - Write the JSX out in `render`, with the public API only and realistic content. No `Story.*`, no helper component, no module-level data: the story reads on its own.
   - The exception is a story about a component of the consumer's own (`Select`'s `CustomItems`): that component sits right above the story.
   - State lives in the render function: `render: () => { const [open, setOpen] = React.useState(false); … }`.
   - A component without parts writes `Default` with `args`, so Controls drive it.
 - **`All`** comes last. It is the page for visual review, and has one shape in every file.
   - It is a `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width, and sets `parameters: { layout: 'fullscreen' }`. The meta sets no layout.
-  - Its sections each hold one `Story.Matrix`: variants and states first, then sizes, then any other comparison. A matrix takes `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, and a `…Cell` component.
+  - Its sections each hold one `Story.Matrix`: variants and states first, then sizes, then any other comparison. A matrix takes `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, and a `…Cell` component. Write the constants as literal arrays: the test counts their items.
   - A matrix compares the values of props that change the look, in six columns and nine rows at most. A long scale (`gap`, `columns`) shows two or three values, never the scale.
-  - After the matrices come two optional sections, titled `Anatomy` (parts and hit areas) and `Edge cases` (overflow, very long content, nesting, right to left), in that order.
-  - Each case shows once. `Edge cases` never repeats a matrix cell, and two matrices never share both axes.
+  - After the matrices come two optional sections, titled `Anatomy` and `Edge cases`, in that order.
+  - Each case shows once. `Edge cases` never repeats a matrix cell, and two matrices never share both axes: merge them, with the second comparison as extra rows (`Checkbox`'s `With a label`).
+  - A cell differs from its neighbors in the one value its row and column name. Rows or columns that draw the same thing merge into one.
   - A component with nothing to compare in a matrix has no `All`. Neither has one whose matrix another component's `All` already draws (`XStack` and `YStack` after `Flex`).
-- Stories have no `play` function: behavior is tested in `<Name>.test.tsx`.
+- Stories have no `play` function.
 
 ## Adding a component
 
 1. `src/components/<Name>.tsx` (`src/components/form/<Name>.tsx` for a form control, `src/components/layout/<Name>.tsx` for a layout component) following the Component API above.
-2. `<Name>.stories.tsx` following [Stories](#stories), copied from its closest sibling's story (`Drawer` for a sheet, `Popover` for a popup); and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
+2. `<Name>.stories.tsx` following [Stories](#stories), copied from the closest model named there or from a sibling (`Drawer` for a sheet, `Popover` for a popup). Start with `Default` and one matrix, and add a story or a section only for what the table there sends to one; and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
 3. Export the compound and its prop types from `src/entries/<kebab-name>.ts`, and add `export * from './entries/<kebab-name>'` to `src/index.ts`.
 4. A form control that React Hook Form should drive also gets a `Form<Name>.tsx` binding attached to `Form`.
 5. Add its row to the README table: subpath, parts, variants and sizes. `src/agent-skill.test.ts` checks the parts.
@@ -229,7 +246,7 @@ build: bump React, Vite, and TypeScript to latest
 For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
 
 1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
-2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project. [Stories](#stories) decides which stories the file has and wins where the two disagree.
 3. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
 
 <!-- END:storybook-skills -->
