@@ -53,12 +53,11 @@ function FormSelectRoot<Value, Multiple extends boolean | undefined = false>({
 }
 
 function FormSelectTrigger({
-  id,
   onBlur,
   ...props
 }: WithoutAriaInvalid<React.ComponentProps<typeof Select.Trigger>>) {
   const control = React.useContext(FormControlContext);
-  const controlProps = useFieldControl({ id, name: control?.name });
+  const controlProps = useFieldControl({ name: control?.name });
 
   return (
     <Select.Trigger

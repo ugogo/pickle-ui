@@ -1,5 +1,6 @@
 'use client';
 
+import { Field } from '@base-ui/react/field';
 import { Radio as RadioPrimitive } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import * as React from 'react';
@@ -47,19 +48,18 @@ type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
 
 type RadioGroupProps = React.ComponentProps<typeof RadioGroupPrimitive>;
 
+// Base UI gives every radio in a field the field's id. Each item is a field of its own, so it keeps
+// its own. `Field.Item` does the same, but throws when the group stands outside a field.
 function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
-  const labelId = React.useId();
-
   if (!label) {
-    return <RadioGroupItemControl {...props} />;
+    return <Field.Root render={<RadioGroupItemControl {...props} />} />;
   }
 
   return (
-    <label className={field.controlLabel} data-slot="radio-label" id={labelId}>
-      {/* Inside a field, Base UI would name the radio after the field's label. */}
-      <RadioGroupItemControl aria-labelledby={labelId} {...props} />
+    <Field.Root render={<Field.Label className={field.controlLabel} data-slot="radio-label" />}>
+      <RadioGroupItemControl {...props} />
       <span>{label}</span>
-    </label>
+    </Field.Root>
   );
 }
 
@@ -85,6 +85,8 @@ function RadioGroupRoot({ className, ...props }: RadioGroupProps) {
     <RadioGroupPrimitive
       className={cn(styles.base(), className)}
       data-slot="radio-group"
+      // Base UI names the group after the fieldset's legend, which would win over `aria-label`.
+      {...(props['aria-label'] && { 'aria-labelledby': undefined })}
       {...props}
     />
   );

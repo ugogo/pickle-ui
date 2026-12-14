@@ -5,13 +5,13 @@ import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.
 
 type FormCheckboxProps = WithoutAriaInvalid<CheckboxProps>;
 
-function FormCheckbox({ id, name, ...props }: FormCheckboxProps) {
+function FormCheckbox({ name, ...props }: FormCheckboxProps) {
   const field = useFieldValue({
     defaultValue: props.defaultChecked ?? false,
     name,
   });
 
-  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, name: field.name });
 
   return (
     <Checkbox

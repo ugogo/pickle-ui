@@ -398,23 +398,24 @@ describe('Form', () => {
             </Form.InputGroup>
           </Form.Field>
 
-          <Form.Field label="Full name">
+          <Form.Fieldset legend="Full name">
             <Form.InputGroup>
-              <Form.Input name="firstName" />
+              <Form.Input aria-label="First name" name="firstName" />
               <Form.Input aria-label="Last name" name="lastName" />
             </Form.InputGroup>
-          </Form.Field>
+          </Form.Fieldset>
 
           <Form.Button type="submit">Submit</Form.Button>
         </Form>
       );
     }
 
-    it('gives the field label to the first input and leaves the others their own', () => {
+    it('names one input after its field and several by their own label', () => {
       render(<NameForm />);
 
       expect(screen.getByRole('textbox', { name: 'Website' })).toHaveAttribute('name', 'website');
-      expect(screen.getByRole('textbox', { name: 'Full name' })).toHaveAttribute(
+      expect(screen.getByRole('group', { name: 'Full name' })).toBeInTheDocument();
+      expect(screen.getByRole('textbox', { name: 'First name' })).toHaveAttribute(
         'name',
         'firstName',
       );
@@ -428,7 +429,7 @@ describe('Form', () => {
       const handleSubmit = vi.fn();
       render(<NameForm onSubmit={handleSubmit} />);
 
-      fireEvent.change(screen.getByRole('textbox', { name: 'Full name' }), {
+      fireEvent.change(screen.getByRole('textbox', { name: 'First name' }), {
         target: { value: 'Ada' },
       });
       fireEvent.change(screen.getByRole('textbox', { name: 'Last name' }), {
@@ -464,13 +465,13 @@ describe('Form', () => {
           'true',
         );
       });
-      expect(screen.getByRole('textbox', { name: 'Full name' })).not.toHaveAttribute(
+      expect(screen.getByRole('textbox', { name: 'First name' })).not.toHaveAttribute(
         'aria-invalid',
       );
     });
   });
 
-  describe('group fields', () => {
+  describe('Form.Fieldset', () => {
     type ListFormValues = {
       choices: string;
       list: string[];
@@ -478,7 +479,7 @@ describe('Form', () => {
       sugar: boolean;
     };
 
-    function ListForm({ withErrors }: { withErrors?: boolean }) {
+    function ListForm({ disabled, withErrors }: { disabled?: boolean; withErrors?: boolean }) {
       const form = useForm<ListFormValues>({
         defaultValues: { choices: '', list: [], salt: false, sugar: false },
       });
@@ -486,51 +487,48 @@ describe('Form', () => {
       React.useEffect(() => {
         if (withErrors) {
           form.setError('list', { message: 'Pick one.', type: 'manual' });
-          form.setError('choices', { message: 'Choose.', type: 'manual' });
         }
       }, [form, withErrors]);
 
       return (
         <Form form={form} onSubmit={vi.fn()}>
-          <Form.GroupField label="Grocery list" name="list">
+          <Form.Fieldset
+            description="For the week."
+            disabled={disabled}
+            legend="Grocery list"
+            name="list"
+          >
             <div>
               {['Flour', 'Eggs'].map((name) => (
-                <Form.GroupField.Item key={name}>
-                  <Checkbox label={name} />
-                </Form.GroupField.Item>
+                <Checkbox key={name} label={name} />
               ))}
               {(['salt', 'sugar'] as const).map((name) => (
-                <Form.GroupField.Item key={name}>
-                  <Form.Checkbox label={name} name={name} />
-                </Form.GroupField.Item>
+                <Form.Checkbox key={name} label={name} name={name} />
               ))}
             </div>
-          </Form.GroupField>
+          </Form.Fieldset>
 
-          <Form.GroupField label="Choices" name="choices">
+          <Form.Fieldset disabled={disabled} legend="Choices" name="choices">
             {['Butter or margarine', 'Milk or cream'].map((name) => (
-              <Form.GroupField.Item key={name}>
-                <RadioGroup aria-label={name}>
-                  <RadioGroup.Item label="First" value="first" />
-                  <RadioGroup.Item label="Second" value="second" />
-                </RadioGroup>
-              </Form.GroupField.Item>
+              <RadioGroup aria-label={name} key={name}>
+                <RadioGroup.Item label="First" value="first" />
+                <RadioGroup.Item label="Second" value="second" />
+              </RadioGroup>
             ))}
-          </Form.GroupField>
+          </Form.Fieldset>
         </Form>
       );
     }
 
-    it('names the list as a group and each row by its own label', () => {
+    it('names the group by its legend and each row by its own label', () => {
       render(<ListForm />);
 
       const group = screen.getByRole('group', { name: 'Grocery list' });
 
-      expect(group).toHaveAttribute('data-slot', 'group-field');
-      const checkboxes = ['Flour', 'Eggs', 'salt', 'sugar'].map((name) =>
-        within(group).getByRole('checkbox', { name }),
+      expect(group).toHaveAttribute('data-slot', 'fieldset');
+      const ids = ['Flour', 'Eggs', 'salt', 'sugar'].map(
+        (name) => within(group).getByRole('checkbox', { name }).id,
       );
-      const ids = checkboxes.map((checkbox) => checkbox.id);
 
       expect(ids.every(Boolean)).toBe(true);
       expect(new Set(ids).size).toBe(ids.length);
@@ -546,16 +544,60 @@ describe('Form', () => {
       }
     });
 
-    it('describes the rows with the field error', async () => {
+    it('describes the group with its description and the error of its name', async () => {
       render(<ListForm withErrors />);
 
       expect(await screen.findByText('Pick one.')).toBeInTheDocument();
-      expect(screen.getByRole('checkbox', { name: 'Flour' })).toHaveAccessibleDescription(
-        'Pick one.',
+      expect(screen.getByRole('group', { name: 'Grocery list' })).toHaveAccessibleDescription(
+        'For the week. Pick one.',
       );
-      expect(screen.getByRole('radiogroup', { name: 'Milk or cream' })).toHaveAccessibleDescription(
-        'Choose.',
-      );
+      expect(screen.getByRole('group', { name: 'Choices' })).not.toHaveAccessibleDescription();
+    });
+
+    it('disables the form controls and the radios in it', () => {
+      render(<ListForm disabled />);
+
+      expect(screen.getByRole('checkbox', { name: 'salt' })).toHaveAttribute('data-disabled');
+
+      for (const radio of screen.getAllByRole('radio')) {
+        expect(radio).toHaveAttribute('data-disabled');
+      }
+    });
+
+    it('submits the text of its inputs under their own names', async () => {
+      const handleSubmit = vi.fn();
+
+      function ContactForm() {
+        const form = useForm({ defaultValues: { email: '', phone: '' } });
+
+        return (
+          <Form form={form} onSubmit={handleSubmit}>
+            <Form.Fieldset legend="Contact">
+              <Form.Field label="Email" name="email">
+                <Form.Input />
+              </Form.Field>
+              <Form.Input aria-label="Phone" name="phone" />
+            </Form.Fieldset>
+            <Form.Button type="submit">Submit</Form.Button>
+          </Form>
+        );
+      }
+
+      render(<ContactForm />);
+      fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
+        target: { value: 'ada@example.com' },
+      });
+      fireEvent.change(screen.getByRole('textbox', { name: 'Phone' }), {
+        target: { value: '555' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+
+      await waitFor(() => {
+        expect(handleSubmit).toHaveBeenCalledWith(
+          { email: 'ada@example.com', phone: '555' },
+          expect.anything(),
+        );
+      });
     });
   });
 
@@ -685,31 +727,94 @@ describe('Form', () => {
       expect(customRef.current).toHaveValue('ada@example.com');
     });
 
-    it('points the label to a control that Base UI does not register', () => {
-      function CustomForm() {
-        const form = useForm({ defaultValues: { code: '', note: '' } });
+    it('gives each radio in a field an id of its own, so a label can point to it', () => {
+      function ChannelForm() {
+        const form = useForm({ defaultValues: { channel: '' } });
 
         return (
           <Form form={form}>
-            <Form.Field controlId="invite-code" label="Code" name="code">
-              <input id="invite-code" {...form.register('code')} />
-            </Form.Field>
-            <Form.Field label="Note" name="note">
-              <Form.Input nativeInput />
+            <Form.Field description="Pick one." label="Channel" name="channel">
+              <Form.RadioGroup>
+                <Form.RadioGroup.Item id="channel-email" value="email" />
+                <label htmlFor="channel-email">Email</label>
+                <Form.RadioGroup.Item id="channel-sms" value="sms" />
+                <label htmlFor="channel-sms">SMS</label>
+                <Form.RadioGroup.Item label="Push" value="push" />
+              </Form.RadioGroup>
             </Form.Field>
           </Form>
         );
       }
 
-      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+      render(<ChannelForm />);
+
+      fireEvent.click(screen.getByText('SMS'));
+      expect(screen.getByRole('radio', { name: 'SMS' })).toBeChecked();
+      expect(screen.getByRole('radio', { name: 'Email' })).not.toBeChecked();
+
+      fireEvent.click(screen.getByText('Push'));
+      expect(screen.getByRole('radio', { name: 'Push' })).toBeChecked();
+      expect(screen.getByRole('radio', { name: 'Push' })).toHaveAccessibleDescription('Pick one.');
+    });
+
+    it('keeps the id set on the control and points the label to it', () => {
+      function IdForm() {
+        const form = useForm({ defaultValues: { bio: '', city: '', email: '', role: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="Email" name="email">
+              <Form.Input id="signup-email" />
+            </Form.Field>
+            <Form.Field label="Bio" name="bio">
+              <Form.Textarea id="signup-bio" />
+            </Form.Field>
+            <Form.Field label="Role" name="role">
+              <Form.Select>
+                <Form.Select.Trigger id="signup-role">
+                  <Form.Select.Value />
+                </Form.Select.Trigger>
+              </Form.Select>
+            </Form.Field>
+            <Form.Field label="City" name="city">
+              <Form.Autocomplete id="signup-city" items={['Lisbon']}>
+                <Form.Autocomplete.Input />
+              </Form.Autocomplete>
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<IdForm />);
+
+      for (const [label, id] of [
+        ['Email', 'signup-email'],
+        ['Bio', 'signup-bio'],
+        ['Role', 'signup-role'],
+        ['City', 'signup-city'],
+      ]) {
+        expect(screen.getByText(label)).toHaveAttribute('for', id);
+        expect(screen.getByLabelText(label)).toHaveAttribute('id', id);
+      }
+    });
+
+    it('lets Form.Label point to a control that Base UI does not know', () => {
+      function CustomForm() {
+        const form = useForm({ defaultValues: { code: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field name="code">
+              <Form.Label htmlFor="invite-code">Code</Form.Label>
+              <input id="invite-code" {...form.register('code')} />
+            </Form.Field>
+          </Form>
+        );
+      }
 
       render(<CustomForm />);
 
-      expect(consoleError).not.toHaveBeenCalled();
-      consoleError.mockRestore();
-
       expect(screen.getByRole('textbox', { name: 'Code' })).toHaveAttribute('id', 'invite-code');
-      expect(screen.getByRole('textbox', { name: 'Note' })).toBeInTheDocument();
     });
 
     it('disables every control of a disabled form', () => {
@@ -784,17 +889,17 @@ describe('Form', () => {
       });
     });
 
-    it('disables the fields nested in a disabled group field', () => {
+    it('disables the fields in a disabled fieldset', () => {
       function NestedForm() {
-        const form = useForm({ defaultValues: { address: '', city: '' } });
+        const form = useForm({ defaultValues: { city: '' } });
 
         return (
           <Form form={form}>
-            <Form.GroupField disabled label="Address" name="address">
+            <Form.Fieldset disabled legend="Address">
               <Form.Field label="City" name="city">
                 <Form.Input />
               </Form.Field>
-            </Form.GroupField>
+            </Form.Fieldset>
           </Form>
         );
       }

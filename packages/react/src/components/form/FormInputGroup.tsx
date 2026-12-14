@@ -3,35 +3,20 @@
 import * as React from 'react';
 
 import { FormInputGroupContext } from './Form.context';
-import { FormInput, type FormInputProps } from './FormInput';
 import { InputGroup } from './InputGroup';
 
 type FormInputGroupProps = React.ComponentProps<typeof InputGroup>;
 
-function FormInputGroup({ children, ...props }: FormInputGroupProps) {
-  const childArray = React.Children.toArray(children);
-  const controlIndex = childArray.findIndex(isFormInputElement);
-
-  // The field's label, id and messages go to the first input.
-  const groupChildren = childArray.map((child, index) =>
-    index === controlIndex && isFormInputElement(child) ? (
-      <FormInputGroupContext.Provider key={child.key} value="field-control">
-        {child}
-      </FormInputGroupContext.Provider>
-    ) : (
-      child
-    ),
-  );
-
+/**
+ * An `InputGroup` whose `Form.Input` renders `InputGroup.Input`. With several inputs, put it in a
+ * `Form.Fieldset`: a `Form.Field` holds one control.
+ */
+function FormInputGroup(props: FormInputGroupProps) {
   return (
-    <FormInputGroupContext.Provider value="own-field">
-      <InputGroup {...props}>{groupChildren}</InputGroup>
+    <FormInputGroupContext.Provider value>
+      <InputGroup {...props} />
     </FormInputGroupContext.Provider>
   );
-}
-
-function isFormInputElement(child: React.ReactNode): child is React.ReactElement<FormInputProps> {
-  return React.isValidElement(child) && child.type === FormInput;
 }
 
 export { FormInputGroup };

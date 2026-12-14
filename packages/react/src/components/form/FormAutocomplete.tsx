@@ -11,15 +11,17 @@ import {
   type WithoutAriaInvalid,
 } from './Form.context';
 
+// Without `id`: the field's label only follows the one on `Form.Autocomplete`.
+type FormAutocompleteInputProps = Omit<
+  WithoutAriaInvalid<React.ComponentProps<typeof Autocomplete.Input>>,
+  'id'
+>;
+
 type FormAutocompleteProps<Item> = WithoutAriaInvalid<AutocompleteProps<Item>>;
 
-function FormAutocompleteInput({
-  id,
-  onBlur,
-  ...props
-}: WithoutAriaInvalid<React.ComponentProps<typeof Autocomplete.Input>>) {
+function FormAutocompleteInput({ onBlur, ...props }: FormAutocompleteInputProps) {
   const control = React.useContext(FormControlContext);
-  const controlProps = useFieldControl({ id, name: control?.name });
+  const controlProps = useFieldControl({ name: control?.name });
 
   return (
     <Autocomplete.Input

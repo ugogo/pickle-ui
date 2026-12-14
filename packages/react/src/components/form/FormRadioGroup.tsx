@@ -5,13 +5,13 @@ import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 
 type FormRadioGroupProps = WithoutAriaInvalid<RadioGroupProps>;
 
-function FormRadioGroupRoot({ id, name, ...props }: FormRadioGroupProps) {
+function FormRadioGroupRoot({ name, ...props }: FormRadioGroupProps) {
   const field = useFieldValue({
     defaultValue: props.defaultValue,
     name,
   });
 
-  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, name: field.name });
 
   return (
     <RadioGroup

@@ -10,4 +10,4 @@ Align the form components with coss ui.
 - **Breaking:** `Textarea` renders through Base UI's `Field.Control`: in a field, it is described by the field's messages and disabled with it.
 - `Form.Field` marks its control invalid from the `error` prop, and the radios of a `Form.RadioGroup` from the field's error.
 - A labelled `Checkbox` or `Switch` in a labelled `Form.Field` is named by its own label.
-- `useForm({ disabled: true })` disables `Form.Checkbox`, `Form.Switch`, `Form.RadioGroup`, `Form.Select` and `Form.Autocomplete`, and a disabled `Form.GroupField` disables the fields nested in it.
+- `useForm({ disabled: true })` disables `Form.Checkbox`, `Form.Switch`, `Form.RadioGroup`, `Form.Select` and `Form.Autocomplete`, and a disabled `Form.Fieldset` disables the fields in it.

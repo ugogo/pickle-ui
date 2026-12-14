@@ -9,13 +9,13 @@ type FormCheckboxGroupProps = WithoutAriaInvalid<CheckboxGroupProps> & {
   name?: string;
 };
 
-function FormCheckboxGroup({ id, name, ref, ...props }: FormCheckboxGroupProps) {
+function FormCheckboxGroup({ name, ref, ...props }: FormCheckboxGroupProps) {
   const field = useFieldValue({
     defaultValue: props.defaultValue ?? [],
     name,
   });
 
-  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, name: field.name });
 
   return (
     <CheckboxGroup

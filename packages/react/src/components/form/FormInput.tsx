@@ -1,6 +1,5 @@
 'use client';
 
-import { Field } from '@base-ui/react/field';
 import * as React from 'react';
 
 import {
@@ -12,29 +11,17 @@ import {
 import { Input } from './Input';
 import { InputGroupInput } from './InputGroup';
 
-type FormInputProps = WithoutAriaInvalid<React.ComponentProps<typeof Input>>;
+// Without `nativeInput`: the field labels its control through Base UI.
+type FormInputProps = Omit<WithoutAriaInvalid<React.ComponentProps<typeof Input>>, 'nativeInput'>;
 
-function FormInput({ id, name, ...props }: FormInputProps) {
-  const groupRole = React.useContext(FormInputGroupContext);
+function FormInput({ name, ...props }: FormInputProps) {
+  const isInsideInputGroup = React.useContext(FormInputGroupContext);
   const registration = useFieldRegistration(name);
-  const controlProps = useFieldControl({ disabled: props.disabled, id, name: registration.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, name: registration.name });
 
-  if (!groupRole) {
-    return <Input {...props} {...registration} {...controlProps} />;
-  }
+  const InputComponent = isInsideInputGroup ? InputGroupInput : Input;
 
-  if (groupRole === 'field-control') {
-    return <InputGroupInput {...props} {...registration} {...controlProps} />;
-  }
-
-  // A Base UI field gives every control in it one name and one id, so an
-  // input after the first gets a field of its own, with no element, and
-  // keeps its own id.
-  return (
-    <Field.Root render={({ children }) => <>{children}</>}>
-      <InputGroupInput {...props} {...registration} {...controlProps} id={id} />
-    </Field.Root>
-  );
+  return <InputComponent {...props} {...registration} {...controlProps} />;
 }
 
 export { FormInput };
