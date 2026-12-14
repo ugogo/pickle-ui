@@ -37,15 +37,15 @@ function parseHsv(text: string, fallbackHue?: number) {
 }
 
 /** The color as HSV, which every other notation is computed from, and the ways to edit it. */
-function useColorPickerState(props: ColorPickerStateProps): ColorPickerState {
-  const {
-    defaultFormat = 'hex',
-    defaultValue = '#000000',
-    onFormatChange,
-    onValueChange,
-    readOnly,
-    value,
-  } = props;
+function useColorPickerState({
+  defaultFormat = 'hex',
+  defaultValue = '#000000',
+  onFormatChange,
+  onValueChange,
+  readOnly,
+  value,
+  ...props
+}: ColorPickerStateProps): ColorPickerState {
   const [pickedFormat, setPickedFormat] = React.useState(defaultFormat);
   const [picked, setPicked] = React.useState(() => {
     const text = value ?? defaultValue;

@@ -45,10 +45,10 @@ const FormInputGroupContext = React.createContext<'field-control' | 'own-field' 
  * The `id` and `aria-invalid` of the element a field's label points to. React
  * Hook Form tracks field state but attaches neither to a custom control.
  */
-function useFieldControl(options: FieldControlOptions = {}) {
+function useFieldControl(props: FieldControlOptions = {}) {
   const field = React.useContext(FormFieldContext);
   const { control } = useFormMethods();
-  const name = options.name ?? field?.name;
+  const name = props.name ?? field?.name;
 
   const { errors } = useFormState({
     control,
@@ -58,7 +58,7 @@ function useFieldControl(options: FieldControlOptions = {}) {
 
   return {
     'aria-invalid': name && get(errors, name) ? true : undefined,
-    id: field?.controlId ?? options.id,
+    id: field?.controlId ?? props.id,
   };
 }
 
@@ -68,13 +68,13 @@ function useFieldRegistration(name?: string) {
 }
 
 /** The form value behind a controlled control, under the field's name. */
-function useFieldValue(options: { defaultValue?: unknown; name?: string }) {
+function useFieldValue(props: { defaultValue?: unknown; name?: string }) {
   const { control } = useFormMethods();
-  const name = useRequiredFieldName(options.name);
+  const name = useRequiredFieldName(props.name);
 
   const { field } = useController({
     control,
-    defaultValue: options.defaultValue,
+    defaultValue: props.defaultValue,
     name,
   });
 
