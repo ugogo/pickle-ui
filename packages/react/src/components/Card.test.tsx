@@ -23,7 +23,7 @@ describe('Card', () => {
     render(
       <Card render={<a href="/projects/brine" />}>
         <Card.Header>
-          <Card.Title render={<h2 />}>Brine dashboard</Card.Title>
+          <Card.Title render={(props) => <h2 {...props} />}>Brine dashboard</Card.Title>
           <Card.Description render={<div />}>Shipped</Card.Description>
         </Card.Header>
       </Card>,
