@@ -71,12 +71,12 @@ export const WithoutContent: StoryDefinition = {
   ),
 };
 
-/** `render` swaps the element: the root becomes a link, the title an `h2` (`h3` by default). */
+/** `render` swaps the element: the root becomes a link. */
 export const AsLink: StoryDefinition = {
   render: () => (
     <Card className="max-w-lg" render={<a href="#brine" />}>
       <Card.Header>
-        <Card.Title render={<h2 />}>Brine dashboard</Card.Title>
+        <Card.Title>Brine dashboard</Card.Title>
         <Card.Description>Shipped 2 days ago</Card.Description>
       </Card.Header>
     </Card>
