@@ -93,8 +93,8 @@ function SignUpForm() {
 
       <Form.Fieldset legend="Full name">
         <Form.InputGroup>
-          <Form.Input aria-label="First name" name="firstName" placeholder="First" />
-          <Form.Input aria-label="Last name" name="lastName" placeholder="Last" />
+          <Form.InputGroup.Input aria-label="First name" name="firstName" placeholder="First" />
+          <Form.InputGroup.Input aria-label="Last name" name="lastName" placeholder="Last" />
         </Form.InputGroup>
       </Form.Fieldset>
 

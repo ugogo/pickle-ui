@@ -43,9 +43,6 @@ const FormFieldContext = React.createContext<FormFieldContextValue | null>(null)
 /** What a `Form.Fieldset` publishes for the fields and controls inside it. */
 const FormFieldsetContext = React.createContext<null | { disabled: boolean }>(null);
 
-/** True inside `Form.InputGroup`, where `Form.Input` renders `InputGroup.Input`. */
-const FormInputGroupContext = React.createContext(false);
-
 function getErrorMessage(error: unknown): React.ReactNode {
   if (!error || typeof error !== 'object') {
     return undefined;
@@ -149,7 +146,6 @@ export {
   FormControlContext,
   FormFieldContext,
   FormFieldsetContext,
-  FormInputGroupContext,
   useFieldControl,
   useFieldRegistration,
   useFieldState,

@@ -1,16 +1,22 @@
-import { FormInputGroupContext } from './Form.context';
+import { type FormInputProps, useFormInput } from './FormInput';
 import { InputGroup } from './InputGroup';
 
 export type FormInputGroupProps = React.ComponentProps<typeof InputGroup>;
 
-/**
- * An `InputGroup` whose `Form.Input` renders `InputGroup.Input`, which frames
- * the group as invalid while its own value has an error.
- */
-export function FormInputGroup(props: FormInputGroupProps) {
-  return (
-    <FormInputGroupContext value>
-      <InputGroup {...props} />
-    </FormInputGroupContext>
-  );
+/** An `InputGroup.Input` bound like `Form.Input`: the group is framed as invalid with it. */
+function FormInputGroupInput(props: Omit<FormInputProps, 'unstyled'>) {
+  return <InputGroup.Input {...useFormInput(props)} />;
 }
+
+function FormInputGroupRoot(props: FormInputGroupProps) {
+  return <InputGroup {...props} />;
+}
+
+const FormInputGroup = Object.assign(FormInputGroupRoot, {
+  Addon: InputGroup.Addon,
+  Button: InputGroup.Button,
+  Input: FormInputGroupInput,
+  Text: InputGroup.Text,
+});
+
+export { FormInputGroup };

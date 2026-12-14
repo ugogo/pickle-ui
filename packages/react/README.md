@@ -244,6 +244,18 @@ checkbox's `value` joins the array when it is checked. Add `allValues` and a
 </Form.Field>
 ```
 
+An input with an addon is a `Form.InputGroup`. Its `Input` and `Textarea` are
+bound like `Form.Input`, and the group draws their frame:
+
+```tsx
+<Form.Field label="Website" name="website">
+  <Form.InputGroup>
+    <Form.InputGroup.Addon>https://</Form.InputGroup.Addon>
+    <Form.InputGroup.Input />
+  </Form.InputGroup>
+</Form.Field>
+```
+
 A `Form.Field` holds one value and one control. Several go in a `Form.Fieldset`,
 a group named by its `legend`:
 

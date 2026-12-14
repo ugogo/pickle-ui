@@ -7,7 +7,6 @@ import { z } from 'zod/v4';
 
 import { Checkbox } from './Checkbox';
 import { Form } from './Form';
-import { InputGroup } from './InputGroup';
 import { RadioGroup } from './RadioGroup';
 
 type TestFormValues = {
@@ -393,15 +392,15 @@ describe('Form', () => {
         <Form form={form} onSubmit={onSubmit}>
           <Form.Field label="Website" name="website">
             <Form.InputGroup>
-              <InputGroup.Addon>https://</InputGroup.Addon>
-              <Form.Input />
+              <Form.InputGroup.Addon>https://</Form.InputGroup.Addon>
+              <Form.InputGroup.Input />
             </Form.InputGroup>
           </Form.Field>
 
           <Form.Fieldset legend="Full name">
             <Form.InputGroup>
-              <Form.Input aria-label="First name" name="firstName" />
-              <Form.Input aria-label="Last name" name="lastName" />
+              <Form.InputGroup.Input aria-label="First name" name="firstName" />
+              <Form.InputGroup.Input aria-label="Last name" name="lastName" />
             </Form.InputGroup>
           </Form.Fieldset>
 
@@ -423,6 +422,26 @@ describe('Form', () => {
         'name',
         'lastName',
       );
+    });
+
+    it('binds the textarea of a group to the field', () => {
+      function NoteForm() {
+        const form = useForm({ defaultValues: { note: 'Hello' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="Note" name="note">
+              <Form.InputGroup>
+                <Form.InputGroup.Textarea />
+              </Form.InputGroup>
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<NoteForm />);
+
+      expect(screen.getByRole('textbox', { name: 'Note' })).toHaveValue('Hello');
     });
 
     it('submits each input under its own name', async () => {

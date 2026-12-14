@@ -7,7 +7,6 @@ import { z } from 'zod/v4';
 
 import { Button } from '../Button';
 import { Form, type FormInputProps, type FormProps } from './Form';
-import { InputGroup } from './InputGroup';
 
 type TestFormValues = {
   channel: string;
@@ -51,8 +50,8 @@ function TestForm({
 
       <Form.Field label="Username" name="username">
         <Form.InputGroup testID="username-group">
-          <InputGroup.Addon>@</InputGroup.Addon>
-          <Form.Input />
+          <Form.InputGroup.Addon>@</Form.InputGroup.Addon>
+          <Form.InputGroup.Input />
         </Form.InputGroup>
       </Form.Field>
 
@@ -98,7 +97,7 @@ function HandleForm() {
     <Form form={form}>
       <Form.Field label="Handle" name="handle">
         <Form.InputGroup testID="handle-group">
-          <InputGroup.Addon>@</InputGroup.Addon>
+          <Form.InputGroup.Addon>@</Form.InputGroup.Addon>
           <HandleInput disabled />
         </Form.InputGroup>
       </Form.Field>
@@ -106,9 +105,9 @@ function HandleForm() {
   );
 }
 
-/** An app's own input, built on `Form.Input`. */
+/** An app's own input, built on `Form.InputGroup.Input`. */
 function HandleInput(props: FormInputProps) {
-  return <Form.Input {...props} />;
+  return <Form.InputGroup.Input {...props} />;
 }
 
 /** A field without a name, around two inputs with their own. */
@@ -134,8 +133,8 @@ function NameForm({
     <Form form={form} onSubmit={jest.fn()}>
       <Form.Field label="Full name">
         <Form.InputGroup testID="name-group">
-          <Form.Input name="firstName" placeholder="First" ref={firstRef} />
-          <Form.Input
+          <Form.InputGroup.Input name="firstName" placeholder="First" ref={firstRef} />
+          <Form.InputGroup.Input
             accessibilityLabel="Last name"
             name="lastName"
             placeholder="Last"
