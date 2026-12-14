@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 @import '../src/styles.css';
 
+/* `base.css` leaves the stories out of an app's CSS; Storybook needs their classes. */
+@source '../src/components/**/*.stories.tsx';
+@source '../src/components/helpers/Story*.tsx';
+
 @theme {
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);

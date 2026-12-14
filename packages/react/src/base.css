@@ -14,6 +14,9 @@
 @import '@pickle-ui/tokens/typography.css';
 
 @source './components/**/*.{ts,tsx}';
+/* Stories and tests ship in `src` but are no part of an app's CSS. */
+@source not './components/**/*.{stories,test}.tsx';
+@source not './components/helpers/Story*.tsx';
 
 /**
  * Data-attribute variants, vendored from shadcn/ui's `shadcn/tailwind.css`
