@@ -109,6 +109,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - `Text`, `Flex`, `Grid`, `XStack` and `YStack` keep their `as` prop, which only swaps the tag name.
   - Parts built on Base UI get `render` for free. Plain parts that need it use `useRender` with `mergeProps` from `@base-ui/react`.
 - **Props**: each part takes the props of the element or Base UI part it renders (`React.ComponentProps<'div'>`, `React.ComponentProps<typeof PopoverPrimitive.Trigger>`) plus its own, and spreads the rest onto it. `ref` is a regular prop; never use `forwardRef`. State props follow Base UI's names: `open` / `defaultOpen` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `disabled`.
+- **Prop names**: never rename a prop to `<name>Prop`. Read it as `props.<name>` (`options.<name>` in a hook). A prop that must stay out of the spread keeps its name, and the value derived from it gets another (`isChecked`).
 - **Styling**:
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
   - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native, with a slot per part, even for a single one. The outer one is `base`, the name `tv` gives it. Only one or two classes on an unnamed element stay inline.

@@ -244,14 +244,9 @@ function BottomSheetPanel({
   );
 }
 
-function BottomSheetRoot({
-  children,
-  defaultOpen = false,
-  onOpenChange,
-  open: openProp,
-  snapPoints,
-}: BottomSheetProps) {
-  const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange);
+function BottomSheetRoot(props: BottomSheetProps) {
+  const { children, defaultOpen = false, onOpenChange, snapPoints } = props;
+  const [open, setOpen] = useControllableState(props.open, defaultOpen, onOpenChange);
   const value = useMemo(
     // An empty list is no snap points, as Expo UI reads it.
     () => ({

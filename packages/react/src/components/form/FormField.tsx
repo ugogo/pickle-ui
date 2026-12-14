@@ -35,7 +35,7 @@ function FormField(props: FormFieldProps) {
 function FormFieldRoot({
   children,
   className,
-  controlId: controlIdProp,
+  controlId,
   description,
   error,
   group = false,
@@ -57,13 +57,12 @@ function FormFieldRoot({
   // The label focuses the control by this id; `useId` keeps it unique across
   // forms and rows.
   const generatedControlId = React.useId();
-  const controlId = controlIdProp ?? generatedControlId;
   const labelId = React.useId();
 
   const contextValue = React.useMemo(
     // A group's rows each keep their own id.
-    () => ({ controlId: group ? undefined : controlId, name }),
-    [controlId, group, name],
+    () => ({ controlId: group ? undefined : (controlId ?? generatedControlId), name }),
+    [controlId, generatedControlId, group, name],
   );
 
   return (
@@ -83,7 +82,7 @@ function FormFieldRoot({
             {label}
           </FormLabel>
         ) : (
-          <FormLabel htmlFor={controlId}>{label}</FormLabel>
+          <FormLabel htmlFor={contextValue.controlId}>{label}</FormLabel>
         )
       ) : null}
       <FormFieldContext.Provider value={contextValue}>{children}</FormFieldContext.Provider>
