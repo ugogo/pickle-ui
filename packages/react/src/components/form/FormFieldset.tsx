@@ -7,7 +7,7 @@ import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 import { Text } from '../Text';
-import { FormFieldsetDisabledContext, useFieldState } from './Form.context';
+import { FormFieldsetContext, useFieldState } from './Form.context';
 
 const formFieldset = tv({
   slots: {
@@ -51,8 +51,8 @@ function FormFieldset({
 
   const describedBy = [
     props['aria-describedby'],
-    description ? descriptionId : undefined,
-    state.errorMessage ? errorId : undefined,
+    description && descriptionId,
+    state.errorMessage && errorId,
   ];
 
   return (
@@ -68,9 +68,7 @@ function FormFieldset({
           {legend}
         </Fieldset.Legend>
       ) : null}
-      <FormFieldsetDisabledContext.Provider value={state.disabled}>
-        {children}
-      </FormFieldsetDisabledContext.Provider>
+      <FormFieldsetContext.Provider value={state}>{children}</FormFieldsetContext.Provider>
       {description ? (
         <Text className={styles.description()} data-slot="fieldset-description" id={descriptionId}>
           {description}

@@ -40,8 +40,8 @@ const FormControlContext = React.createContext<null | { name: string; onBlur: ()
 
 const FormFieldContext = React.createContext<FormFieldContextValue | null>(null);
 
-/** True inside a disabled `Form.Fieldset`. */
-const FormFieldsetDisabledContext = React.createContext(false);
+/** What a `Form.Fieldset` publishes for the fields and controls inside it. */
+const FormFieldsetContext = React.createContext<null | { disabled: boolean }>(null);
 
 /** True inside `Form.InputGroup`, where `Form.Input` renders `InputGroup.Input`. */
 const FormInputGroupContext = React.createContext(false);
@@ -89,23 +89,24 @@ function useFieldRegistration(name?: string) {
  */
 function useFieldState({ disabled, error, name }: FieldStateOptions) {
   const field = React.useContext(FormFieldContext);
-  const fieldsetDisabled = React.useContext(FormFieldsetDisabledContext);
+  const fieldset = React.useContext(FormFieldsetContext);
   const { control } = useFormMethods();
 
   // `getFieldState` would also subscribe to the dirty, touched and validating
   // states, and React Hook Form sends the last one to every field.
-  const { disabled: formDisabled, errors } = useFormState({
+  const formState = useFormState({
     control,
     disabled: !name,
     name,
   });
 
-  const fieldError: unknown = name ? get(errors, name) : undefined;
+  const fieldError: unknown = name ? get(formState.errors, name) : undefined;
 
   return {
-    disabled: Boolean(disabled || field?.disabled || fieldsetDisabled || formDisabled),
+    disabled: Boolean(disabled || field?.disabled || fieldset?.disabled || formState.disabled),
     errorMessage: error ?? getErrorMessage(fieldError),
     invalid: Boolean(error ?? fieldError),
+    name,
   };
 }
 
@@ -147,7 +148,7 @@ function useRequiredFieldName(name?: string) {
 export {
   FormControlContext,
   FormFieldContext,
-  FormFieldsetDisabledContext,
+  FormFieldsetContext,
   FormInputGroupContext,
   useFieldControl,
   useFieldRegistration,

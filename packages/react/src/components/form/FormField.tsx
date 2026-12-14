@@ -35,13 +35,7 @@ function FormField({
   label,
   ...props
 }: FormFieldProps) {
-  const name = props.name;
-  const state = useFieldState({ disabled, error, name });
-
-  const contextValue = React.useMemo(
-    () => ({ disabled: state.disabled, name }),
-    [name, state.disabled],
-  );
+  const state = useFieldState({ disabled, error, name: props.name });
 
   return (
     <Field.Root
@@ -52,7 +46,7 @@ function FormField({
       {...props}
     >
       {label ? <FormLabel>{label}</FormLabel> : null}
-      <FormFieldContext.Provider value={contextValue}>{children}</FormFieldContext.Provider>
+      <FormFieldContext.Provider value={state}>{children}</FormFieldContext.Provider>
       {description ? <FormDescription>{description}</FormDescription> : null}
       {state.errorMessage ? <FormError match>{state.errorMessage}</FormError> : null}
     </Field.Root>
