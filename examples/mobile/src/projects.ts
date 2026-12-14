@@ -1,3 +1,5 @@
+import type { BadgeProps } from '@pickle-ui/react-native';
+
 export type Project = {
   id: string;
   name: string;
@@ -11,6 +13,12 @@ export const STATUS_LABELS: Record<ProjectStatus, string> = {
   inProgress: 'In progress',
   inReview: 'In review',
   success: 'Shipped',
+};
+
+export const STATUS_VARIANTS: Record<ProjectStatus, BadgeProps['variant']> = {
+  inProgress: 'info',
+  inReview: 'warning',
+  success: 'success',
 };
 
 export const INITIAL_PROJECTS: Project[] = [

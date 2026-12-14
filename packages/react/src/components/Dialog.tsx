@@ -12,6 +12,8 @@ type DialogCloseProps = React.ComponentProps<typeof DialogPrimitive.Close>;
 type DialogContentProps = React.ComponentProps<typeof DialogPrimitive.Popup> & {
   /** Accessible name of the close icon button. Defaults to `"Close"`. */
   closeLabel?: string;
+  /** Props for Base UI's `Dialog.Portal`, such as `container` or `keepMounted`. */
+  portalProps?: DialogPrimitive.Portal.Props;
   /** Renders a close icon button in the top-right corner. Defaults to `true`. */
   showCloseButton?: boolean;
   /** Maximum width of the dialog. Defaults to `md`. */
@@ -20,6 +22,7 @@ type DialogContentProps = React.ComponentProps<typeof DialogPrimitive.Popup> & {
 type DialogDescriptionProps = React.ComponentProps<typeof DialogPrimitive.Description>;
 type DialogFooterProps = React.ComponentProps<'div'>;
 type DialogHeaderProps = React.ComponentProps<'div'>;
+type DialogPanelProps = React.ComponentProps<'div'>;
 type DialogProps = React.ComponentProps<typeof DialogPrimitive.Root>;
 type DialogTitleProps = React.ComponentProps<typeof DialogPrimitive.Title>;
 type DialogTriggerProps = React.ComponentProps<typeof DialogPrimitive.Trigger>;
@@ -32,16 +35,17 @@ function DialogContent({
   children,
   className,
   closeLabel = 'Close',
+  portalProps,
   showCloseButton = true,
   size = 'md',
   ...props
 }: DialogContentProps) {
   return (
-    <DialogPrimitive.Portal>
+    <DialogPrimitive.Portal {...portalProps}>
       <DialogPrimitive.Backdrop className={styles.backdrop()} data-slot="dialog-backdrop" />
       <DialogPrimitive.Viewport className={styles.viewport()}>
         <DialogPrimitive.Popup
-          className={cn(styles.popup({ size }), className)}
+          className={cn(styles.popup({ showCloseButton, size }), className)}
           data-size={size}
           data-slot="dialog-content"
           {...props}
@@ -81,6 +85,14 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
   return <div className={styles.header({ className })} data-slot="dialog-header" {...props} />;
 }
 
+/**
+ * Optional: the body between the header and the footer. With it, a tall dialog keeps its header
+ * and footer in view and scrolls the panel.
+ */
+function DialogPanel({ className, ...props }: DialogPanelProps) {
+  return <div className={styles.panel({ className })} data-slot="dialog-panel" {...props} />;
+}
+
 function DialogRoot({ ...props }: DialogProps) {
   return <DialogPrimitive.Root {...props} />;
 }
@@ -105,6 +117,7 @@ const Dialog = Object.assign(DialogRoot, {
   Description: DialogDescription,
   Footer: DialogFooter,
   Header: DialogHeader,
+  Panel: DialogPanel,
   Title: DialogTitle,
   Trigger: DialogTrigger,
 });
@@ -116,6 +129,7 @@ export type {
   DialogDescriptionProps,
   DialogFooterProps,
   DialogHeaderProps,
+  DialogPanelProps,
   DialogProps,
   DialogTitleProps,
   DialogTriggerProps,

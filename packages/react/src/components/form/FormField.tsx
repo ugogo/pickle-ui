@@ -2,11 +2,10 @@
 
 import { Field } from '@base-ui/react/field';
 import * as React from 'react';
-import { get, useFormState } from 'react-hook-form';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
-import { FormFieldContext, useFormMethods } from './Form.context';
+import { FormFieldContext, useFieldState } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
@@ -37,23 +36,15 @@ function FormFieldRoot({
   className,
   controlId: controlIdProp,
   description,
+  disabled,
   error,
   group = false,
   label,
   ...props
 }: FormFieldProps & { group?: boolean }) {
-  const { control } = useFormMethods();
   const name = props.name;
+  const state = useFieldState({ disabled, error, name });
 
-  // `getFieldState` would also subscribe to the dirty, touched and validating
-  // states, and React Hook Form sends the last one to every field.
-  const { errors } = useFormState({
-    control,
-    disabled: !name,
-    name,
-  });
-
-  const errorMessage = error ?? getErrorMessage(name && get(errors, name));
   // The label focuses the control by this id; `useId` keeps it unique across
   // forms and rows.
   const generatedControlId = React.useId();
@@ -62,14 +53,18 @@ function FormFieldRoot({
 
   const contextValue = React.useMemo(
     // A group's rows each keep their own id.
-    () => ({ controlId: group ? undefined : controlId, name }),
-    [controlId, group, name],
+    () => ({ controlId: group ? undefined : controlId, disabled: state.disabled, name }),
+    [controlId, group, name, state.disabled],
   );
 
   return (
     <Field.Root
       className={cn(styles.base(), className)}
       data-slot="field"
+      disabled={state.disabled}
+      // React Hook Form files a group's row errors under the group's name, so a group is invalid
+      // only when it has a message of its own.
+      invalid={group ? Boolean(state.errorMessage) : state.invalid}
       {...(group && {
         'aria-labelledby': label ? labelId : undefined,
         role: 'group',
@@ -87,27 +82,10 @@ function FormFieldRoot({
         )
       ) : null}
       <FormFieldContext.Provider value={contextValue}>{children}</FormFieldContext.Provider>
-      {errorMessage ? (
-        <FormError match>{errorMessage}</FormError>
-      ) : description ? (
-        <FormDescription>{description}</FormDescription>
-      ) : null}
+      {description ? <FormDescription>{description}</FormDescription> : null}
+      {state.errorMessage ? <FormError match>{state.errorMessage}</FormError> : null}
     </Field.Root>
   );
-}
-
-function getErrorMessage(error: unknown): React.ReactNode {
-  if (!error || typeof error !== 'object') {
-    return undefined;
-  }
-
-  const message = (error as { message?: unknown }).message;
-
-  if (React.isValidElement(message) || typeof message === 'string' || typeof message === 'number') {
-    return message;
-  }
-
-  return undefined;
 }
 
 export { FormField, FormFieldRoot };

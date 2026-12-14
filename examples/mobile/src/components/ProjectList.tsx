@@ -2,7 +2,7 @@ import { Badge, BottomSheet, Card, cn, Text, XStack } from '@pickle-ui/react-nat
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { type Project, STATUS_LABELS } from '../projects';
+import { type Project, STATUS_LABELS, STATUS_VARIANTS } from '../projects';
 
 type ProjectListProps = {
   onShip: (id: string) => void;
@@ -44,7 +44,7 @@ export function ProjectList({ onShip, projects }: ProjectListProps) {
                 {project.owner}
               </Text>
             </View>
-            <Badge variant={project.status}>{STATUS_LABELS[project.status]}</Badge>
+            <Badge variant={STATUS_VARIANTS[project.status]}>{STATUS_LABELS[project.status]}</Badge>
           </Pressable>
         ))}
       </Card.Content>
@@ -61,7 +61,9 @@ export function ProjectList({ onShip, projects }: ProjectListProps) {
               <BottomSheet.Panel>
                 <XStack align="center" justify="between">
                   <Text tone="muted">Status</Text>
-                  <Badge variant={selected.status}>{STATUS_LABELS[selected.status]}</Badge>
+                  <Badge variant={STATUS_VARIANTS[selected.status]}>
+                    {STATUS_LABELS[selected.status]}
+                  </Badge>
                 </XStack>
               </BottomSheet.Panel>
               <BottomSheet.Footer>

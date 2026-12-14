@@ -25,6 +25,12 @@ type ThemeSelectStateProps = {
 // More than fits on screen, so the popup shows its scroll arrows.
 const QUANTITIES = Array.from({ length: 100 }, (_, index) => String(index + 1));
 
+const ROLES = { designer: 'Designer', engineer: 'Engineer', manager: 'Manager' };
+
+function RoleItem({ value }: { value: keyof typeof ROLES }) {
+  return <Select.Item value={value}>{ROLES[value]}</Select.Item>;
+}
+
 const STATE_COLUMNS: {
   key: string;
   label: string;
@@ -116,6 +122,32 @@ export const All: StoryDefinition = {
                 {quantity}
               </Select.Item>
             ))}
+          </Select.Content>
+        </Select>
+      </Story.Section>
+
+      <Story.Section title="Items from your own component">
+        <Select defaultValue="engineer" items={ROLES}>
+          <Select.Trigger aria-label="Role" className="w-56">
+            <Select.Value />
+          </Select.Trigger>
+          <Select.Content>
+            <RoleItem value="designer" />
+            <RoleItem value="engineer" />
+            <RoleItem value="manager" />
+          </Select.Content>
+        </Select>
+      </Story.Section>
+
+      <Story.Section title="Multiple">
+        <Select defaultValue={['light', 'dark']} multiple>
+          <Select.Trigger aria-label="Themes" className="w-56">
+            <Select.Value placeholder="Themes" />
+          </Select.Trigger>
+          <Select.Content>
+            <Select.Item value="light">Light</Select.Item>
+            <Select.Item value="dark">Dark</Select.Item>
+            <Select.Item value="system">System</Select.Item>
           </Select.Content>
         </Select>
       </Story.Section>

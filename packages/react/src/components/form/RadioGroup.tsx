@@ -55,7 +55,7 @@ function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
   }
 
   return (
-    <label className={field.toggleLabel} data-slot="radio-label" id={labelId}>
+    <label className={field.controlLabel} data-slot="radio-label" id={labelId}>
       {/* Inside a field, Base UI would name the radio after the field's label. */}
       <RadioGroupItemControl aria-labelledby={labelId} {...props} />
       <span>{label}</span>

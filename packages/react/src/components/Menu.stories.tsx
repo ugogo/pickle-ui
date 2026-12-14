@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { DirectionProvider } from '@base-ui/react/direction-provider';
 import {
   IconCreditCard,
   IconLogout,
@@ -26,14 +27,14 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-function AccountMenu() {
+function AccountMenu({ label = 'My account' }: { label?: string }) {
   const [showStatusBar, setShowStatusBar] = useState(true);
   const [showActivity, setShowActivity] = useState(false);
   const [theme, setTheme] = useState('system');
 
   return (
     <Menu>
-      <Menu.Trigger render={<Button variant="outline" />}>My account</Menu.Trigger>
+      <Menu.Trigger render={<Button variant="outline" />}>{label}</Menu.Trigger>
       <Menu.Content className="w-56">
         <Menu.Group>
           <Menu.GroupLabel>Account</Menu.GroupLabel>
@@ -120,6 +121,13 @@ export const All: StoryDefinition = {
             </Menu>
           ))}
         </div>
+      </Story.Section>
+      <Story.Section title="Right to left">
+        <DirectionProvider direction="rtl">
+          <div dir="rtl">
+            <AccountMenu label="Account (RTL)" />
+          </div>
+        </DirectionProvider>
       </Story.Section>
     </Story.Layout>
   ),

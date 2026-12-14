@@ -8,9 +8,19 @@ import {
 } from 'react-hook-form';
 
 type FieldControlOptions = {
+  /** The control's own `disabled`. */
+  disabled?: boolean;
   /** Used when the field has no id to give. */
   id?: string;
   /** The form value whose errors mark the control invalid. Defaults to the field's. */
+  name?: string;
+};
+
+type FieldStateOptions = {
+  /** The field's or control's own `disabled`. */
+  disabled?: boolean;
+  /** A message that replaces React Hook Form's. */
+  error?: React.ReactNode;
   name?: string;
 };
 
@@ -18,6 +28,8 @@ type FieldControlOptions = {
 type FormFieldContextValue = {
   /** The id the field's label points to. A group field has none: its rows keep their own. */
   controlId?: string;
+  /** A disabled field disables the fields nested in it. */
+  disabled?: boolean;
   name?: string;
 };
 
@@ -41,24 +53,36 @@ const FormInputGroupContext = React.createContext<'field-control' | 'own-field' 
   undefined,
 );
 
-/**
- * The `id` and `aria-invalid` of the element a field's label points to. React
- * Hook Form tracks field state but attaches neither to a custom control.
- */
-function useFieldControl({ id, name: nameProp }: FieldControlOptions = {}) {
-  const field = React.useContext(FormFieldContext);
-  const { control } = useFormMethods();
-  const name = nameProp ?? field?.name;
+function getErrorMessage(error: unknown): React.ReactNode {
+  if (!error || typeof error !== 'object') {
+    return undefined;
+  }
 
-  const { errors } = useFormState({
-    control,
-    disabled: !name,
-    name,
+  const message = (error as { message?: unknown }).message;
+
+  if (React.isValidElement(message) || typeof message === 'string' || typeof message === 'number') {
+    return message;
+  }
+
+  return undefined;
+}
+
+/**
+ * The `id`, `aria-invalid` and `disabled` of the element a field's label points to. React Hook
+ * Form tracks field state but attaches none of them to a custom control.
+ */
+function useFieldControl(props: FieldControlOptions = {}) {
+  const field = React.useContext(FormFieldContext);
+  const { disabled, invalid } = useFieldState({
+    disabled: props.disabled,
+    name: props.name ?? field?.name,
   });
 
   return {
-    'aria-invalid': name && get(errors, name) ? true : undefined,
-    id: field?.controlId ?? id,
+    // Left out rather than `undefined`, which would erase the field's own `aria-invalid`.
+    ...(invalid ? { 'aria-invalid': true as const } : {}),
+    disabled,
+    id: field?.controlId ?? props.id,
   };
 }
 
@@ -67,6 +91,31 @@ function useFieldRegistration(nameProp?: string) {
   const name = useRequiredFieldName(nameProp);
 
   return useFormMethods().register(name);
+}
+
+/**
+ * Whether a field or a control is disabled or invalid, and its error message. The one place that
+ * merges its own props with the enclosing `Form.Field` and the form.
+ */
+function useFieldState({ disabled, error, name }: FieldStateOptions) {
+  const field = React.useContext(FormFieldContext);
+  const { control } = useFormMethods();
+
+  // `getFieldState` would also subscribe to the dirty, touched and validating
+  // states, and React Hook Form sends the last one to every field.
+  const { disabled: formDisabled, errors } = useFormState({
+    control,
+    disabled: !name,
+    name,
+  });
+
+  const fieldError: unknown = name ? get(errors, name) : undefined;
+
+  return {
+    disabled: Boolean(disabled || field?.disabled || formDisabled),
+    errorMessage: error ?? getErrorMessage(fieldError),
+    invalid: Boolean(error ?? fieldError),
+  };
 }
 
 /** The form value behind a controlled control, under the field's name. */
@@ -116,6 +165,7 @@ export {
   FormInputGroupContext,
   useFieldControl,
   useFieldRegistration,
+  useFieldState,
   useFieldValue,
   useFormMethods,
 };

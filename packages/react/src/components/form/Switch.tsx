@@ -1,3 +1,5 @@
+'use client';
+
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 import * as React from 'react';
 
@@ -23,25 +25,40 @@ const toggle = tv({
       'in-[label:active]:not-data-disabled:scale-x-110',
       'data-checked:origin-[var(--thumb-size)_50%]',
       'data-checked:translate-x-[calc(var(--thumb-size)-4px)]',
+      'rtl:origin-right rtl:data-checked:origin-left',
+      'rtl:data-checked:-translate-x-[calc(var(--thumb-size)-4px)]',
     ],
   },
 });
 
 const styles = toggle();
 
-type SwitchLabelContent = Exclude<React.ReactNode, boolean | null | undefined>;
 type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
-  label: SwitchLabelContent;
+  /** Without one, name the switch with `aria-label`, as in a table row. */
+  label?: React.ReactNode;
 };
 
-function Switch({ className, label, ...props }: SwitchProps) {
+function Switch({ label, ...props }: SwitchProps) {
+  const labelId = React.useId();
+
+  if (!label) {
+    return <SwitchControl {...props} />;
+  }
+
   return (
-    <label className={field.toggleLabel} data-slot="switch-label">
-      <SwitchPrimitive.Root className={cn(styles.base(), className)} data-slot="switch" {...props}>
-        <SwitchPrimitive.Thumb className={styles.thumb()} data-slot="switch-thumb" />
-      </SwitchPrimitive.Root>
+    <label className={field.controlLabel} data-slot="switch-label" id={labelId}>
+      {/* Inside a field, Base UI would name the switch after the field's label. */}
+      <SwitchControl aria-labelledby={labelId} {...props} />
       <span>{label}</span>
     </label>
+  );
+}
+
+function SwitchControl({ className, ...props }: Omit<SwitchProps, 'label'>) {
+  return (
+    <SwitchPrimitive.Root className={cn(styles.base(), className)} data-slot="switch" {...props}>
+      <SwitchPrimitive.Thumb className={styles.thumb()} data-slot="switch-thumb" />
+    </SwitchPrimitive.Root>
   );
 }
 

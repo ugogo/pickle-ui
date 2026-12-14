@@ -27,14 +27,14 @@ const deployments = [
     environment: 'Staging',
     id: 'dep-1041',
     status: 'Running',
-    statusVariant: 'inProgress' as const,
+    statusVariant: 'info' as const,
   },
   {
     branch: 'feat/billing',
     environment: 'Preview',
     id: 'dep-1040',
     status: 'Failed',
-    statusVariant: 'failed' as const,
+    statusVariant: 'error' as const,
   },
 ];
 
@@ -68,6 +68,31 @@ export const All: StoryDefinition = {
             ))}
           </Table.Body>
         </Table>
+      </Story.Section>
+
+      <Story.Section title="Narrower than its columns">
+        <div className="max-w-sm">
+          <Table aria-label="Deployments with notes">
+            <Table.Header>
+              <Table.Row>
+                <Table.Head>Deployment</Table.Head>
+                <Table.Head>Branch</Table.Head>
+                <Table.Head>Notes</Table.Head>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body>
+              {deployments.map((deployment) => (
+                <Table.Row key={deployment.id}>
+                  <Table.Cell>{deployment.id}</Table.Cell>
+                  <Table.Cell>{deployment.branch}</Table.Cell>
+                  <Table.Cell className="min-w-64 whitespace-normal">
+                    Long text opts in to wrapping with whitespace-normal.
+                  </Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+          </Table>
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

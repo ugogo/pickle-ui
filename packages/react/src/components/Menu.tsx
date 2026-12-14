@@ -11,9 +11,12 @@ import { Text, type TextProps } from './Text';
 type MenuCheckboxItemProps = React.ComponentProps<typeof MenuPrimitive.CheckboxItem>;
 type MenuContentProps = Pick<
   React.ComponentProps<typeof MenuPrimitive.Positioner>,
-  'align' | 'alignOffset' | 'side' | 'sideOffset'
+  'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
 > &
-  React.ComponentProps<typeof MenuPrimitive.Popup>;
+  React.ComponentProps<typeof MenuPrimitive.Popup> & {
+    /** Props for Base UI's `Menu.Portal`, such as `container` or `keepMounted`. */
+    portalProps?: MenuPrimitive.Portal.Props;
+  };
 type MenuGroupLabelProps = React.ComponentProps<typeof MenuPrimitive.GroupLabel>;
 type MenuGroupProps = React.ComponentProps<typeof MenuPrimitive.Group>;
 type MenuItemProps = React.ComponentProps<typeof MenuPrimitive.Item> & VariantProps<typeof menu>;
@@ -30,7 +33,7 @@ type MenuTriggerProps = React.ComponentProps<typeof MenuPrimitive.Trigger>;
 const menu = tv({
   defaultVariants: { variant: 'default' },
   slots: {
-    checkableItem: [popup.item, 'pr-8'],
+    checkableItem: [popup.item, 'pe-8'],
     content: [
       popup.surface,
       'max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto',
@@ -39,13 +42,13 @@ const menu = tv({
     item: popup.item,
     positioner: 'z-50 outline-none',
     radioDot: 'size-2',
-    shortcut: 'ml-auto text-xs tracking-widest',
+    shortcut: 'ms-auto text-xs tracking-widest',
     subTrigger: [
       popup.item,
       'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
       "[&_svg:not([class*='text-'])]:text-muted-foreground",
     ],
-    subTriggerIcon: 'ml-auto',
+    subTriggerIcon: 'ms-auto rtl:rotate-180',
   },
   variants: {
     variant: {
@@ -84,16 +87,19 @@ function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemPro
 function MenuContent({
   align = 'start',
   alignOffset = 0,
+  anchor,
   className,
+  portalProps,
   side = 'bottom',
   sideOffset = 4,
   ...props
 }: MenuContentProps) {
   return (
-    <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal {...portalProps}>
       <MenuPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
+        anchor={anchor}
         className={styles.positioner()}
         side={side}
         sideOffset={sideOffset}
@@ -187,16 +193,19 @@ function MenuSub({ ...props }: MenuSubProps) {
 function MenuSubContent({
   align = 'start',
   alignOffset = -5,
+  anchor,
   className,
-  side = 'right',
+  portalProps,
+  side = 'inline-end',
   sideOffset = 0,
   ...props
 }: MenuSubContentProps) {
   return (
-    <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal {...portalProps}>
       <MenuPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
+        anchor={anchor}
         className={styles.positioner()}
         side={side}
         sideOffset={sideOffset}

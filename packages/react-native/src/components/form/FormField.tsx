@@ -28,7 +28,7 @@ export type FormFieldProps = Omit<React.ComponentProps<typeof View>, 'children'>
 
 /**
  * A labelled field bound to `name`, like `Form.Field` in @pickle-ui/react:
- * the label, the control, then the field's error or its description.
+ * the label, the control, its description, then its error.
  */
 export function FormField({
   children,
@@ -65,11 +65,8 @@ export function FormField({
         </FormLabel>
       ) : null}
       <FormFieldContext value={{ inputs, labelProps, name }}>{children}</FormFieldContext>
-      {errorMessage ? (
-        <FormError>{errorMessage}</FormError>
-      ) : description ? (
-        <FormDescription>{description}</FormDescription>
-      ) : null}
+      {description ? <FormDescription>{description}</FormDescription> : null}
+      {errorMessage ? <FormError>{errorMessage}</FormError> : null}
     </View>
   );
 }

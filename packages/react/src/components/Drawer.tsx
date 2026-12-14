@@ -15,6 +15,8 @@ const dialogStyles = dialog();
 const edgeFill = cn(
   'after:bg-popover after:pointer-events-none after:absolute after:inset-y-0',
   'after:left-full after:w-12',
+  'data-[swipe-direction=left]:after:right-full',
+  'data-[swipe-direction=left]:after:left-auto',
 );
 
 const drawerVariants = tv({
@@ -23,6 +25,8 @@ const drawerVariants = tv({
     backdrop: [
       'fixed inset-0 z-50 bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress,0))]',
       'backdrop-blur-sm transition-opacity',
+      // iOS 26 Safari leaves a gap under a fixed backdrop; coss positions it on the `relative` body.
+      'supports-[-webkit-touch-callout:none]:absolute',
       'data-ending-style:opacity-0',
       'data-starting-style:opacity-0',
       'data-swiping:duration-0',
@@ -38,15 +42,21 @@ const drawerVariants = tv({
       'first:mt-0 first:pt-6',
     ],
     popup: [
-      'bg-popover text-popover-foreground relative ml-auto flex w-[calc(100%-3rem)]',
+      'bg-popover text-popover-foreground relative flex w-[calc(100%-3rem)]',
       'min-w-0 flex-col shadow-lg/5 outline-none',
       'not-dark:bg-clip-padding',
       drawer.swipe,
       '[transform:translateX(var(--drawer-swipe-movement-x,0px))]',
-      'data-ending-style:[transform:translateX(calc(100%+var(--inset,0px)))]',
-      'data-starting-style:[transform:translateX(calc(100%+var(--inset,0px)))]',
+      // Where it slides to when closed: past the right edge, or the left one.
+      '[--drawer-out:calc(100%+var(--inset,0px))]',
+      'data-[swipe-direction=left]:[--drawer-out:calc(-100%-var(--inset,0px))]',
+      'data-ending-style:[transform:translateX(var(--drawer-out))]',
+      'data-starting-style:[transform:translateX(var(--drawer-out))]',
     ],
-    viewport: 'fixed inset-0 z-50 flex',
+    viewport: [
+      'fixed inset-0 z-50 flex justify-end',
+      'has-data-[swipe-direction=left]:justify-start',
+    ],
   },
   variants: {
     showCloseButton: {
@@ -59,13 +69,17 @@ const drawerVariants = tv({
       sm: { popup: 'max-w-sm' },
     },
     variant: {
-      // Physical sides throughout: the drawer slides in from the right
-      // whatever the text direction.
+      // Physical sides throughout: `side` picks the edge whatever the text direction.
       attached: {
         popup: [
           edgeFill,
-          'rounded-l-2xl border-l',
-          '**:data-[slot=drawer-footer]:rounded-bl-[calc(var(--radius-2xl)-1px)]',
+          'rounded-l-2xl border-l [--corner:calc(var(--radius-2xl)-1px)]',
+          'data-[swipe-direction=left]:rounded-l-none',
+          'data-[swipe-direction=left]:rounded-r-2xl',
+          'data-[swipe-direction=left]:border-l-0 data-[swipe-direction=left]:border-r',
+          '**:data-[slot=drawer-footer]:rounded-bl-(--corner)',
+          'data-[swipe-direction=left]:**:data-[slot=drawer-footer]:rounded-bl-none',
+          'data-[swipe-direction=left]:**:data-[slot=drawer-footer]:rounded-br-(--corner)',
         ],
       },
       // Floats inside the viewport, `--inset` away from its edges.
@@ -73,10 +87,17 @@ const drawerVariants = tv({
         popup: [
           drawer.inset,
           'my-(--inset) mr-(--inset) rounded-2xl border',
+          'data-[swipe-direction=left]:mr-0 data-[swipe-direction=left]:ml-(--inset)',
           '**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]',
         ],
       },
-      straight: { popup: [edgeFill, 'border-l'] },
+      straight: {
+        popup: [
+          edgeFill,
+          'border-l',
+          'data-[swipe-direction=left]:border-l-0 data-[swipe-direction=left]:border-r',
+        ],
+      },
     },
   },
 });
@@ -92,6 +113,8 @@ type DrawerCloseProps = React.ComponentProps<typeof DrawerPrimitive.Close>;
 type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
   /** Accessible name of the close icon button. Defaults to `"Close"`. */
   closeLabel?: string;
+  /** Props for Base UI's `Drawer.Portal`, such as `container` or `keepMounted`. */
+  portalProps?: DrawerPrimitive.Portal.Props;
   /**
    * Renders a close icon button in the top-right corner. Defaults to `false`.
    */
@@ -100,7 +123,7 @@ type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
   size?: DrawerSize;
   /**
    * `inset` floats the drawer away from the viewport's edges, `attached`
-   * docks it to the right edge with rounded inner corners, and `straight`
+   * docks it to its edge with rounded inner corners, and `straight`
    * docks it without rounding. Defaults to `inset`.
    */
   variant?: DrawerVariant;
@@ -109,8 +132,8 @@ type DrawerDescriptionProps = React.ComponentProps<typeof DrawerPrimitive.Descri
 type DrawerFooterProps = React.ComponentProps<'div'>;
 type DrawerHeaderProps = React.ComponentProps<'div'>;
 type DrawerPanelProps = React.ComponentProps<typeof DrawerPrimitive.Content>;
-// The drawer always slides in from the right, so the swipe direction is fixed
-// and the snap points, which only apply to vertical drawers, are left out.
+// `side` sets the swipe direction, and the snap points, which only apply to
+// vertical drawers, are left out.
 type DrawerProps = Omit<
   React.ComponentProps<typeof DrawerPrimitive.Root>,
   | 'defaultSnapPoint'
@@ -119,7 +142,10 @@ type DrawerProps = Omit<
   | 'snapPoints'
   | 'snapToSequentialPoints'
   | 'swipeDirection'
->;
+> & {
+  /** The screen edge it slides in from, whatever the text direction. Defaults to `right`. */
+  side?: 'left' | 'right';
+};
 type DrawerSize = NonNullable<VariantProps<typeof drawerVariants>['size']>;
 type DrawerTitleProps = React.ComponentProps<typeof DrawerPrimitive.Title>;
 type DrawerTriggerProps = React.ComponentProps<typeof DrawerPrimitive.Trigger>;
@@ -158,13 +184,14 @@ function DrawerContent({
   children,
   className,
   closeLabel = 'Close',
+  portalProps,
   showCloseButton = false,
   size = 'md',
   variant = 'inset',
   ...props
 }: DrawerContentProps) {
   return (
-    <DrawerPrimitive.Portal>
+    <DrawerPrimitive.Portal {...portalProps}>
       <DrawerBackdrop />
       <DrawerPrimitive.Viewport className={styles.viewport()}>
         <DrawerPrimitive.Popup
@@ -214,8 +241,8 @@ function DrawerPanel({ className, ...props }: DrawerPanelProps) {
   );
 }
 
-function DrawerRoot(props: DrawerProps) {
-  return <DrawerPrimitive.Root swipeDirection="right" {...props} />;
+function DrawerRoot({ side = 'right', ...props }: DrawerProps) {
+  return <DrawerPrimitive.Root swipeDirection={side} {...props} />;
 }
 
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {

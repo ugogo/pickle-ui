@@ -5,6 +5,7 @@ export type {
   DialogDescriptionProps,
   DialogFooterProps,
   DialogHeaderProps,
+  DialogPanelProps,
   DialogProps,
   DialogTitleProps,
   DialogTriggerProps,

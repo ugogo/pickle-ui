@@ -35,6 +35,8 @@ type ToastProviderProps = React.ComponentProps<typeof ToastPrimitive.Provider> &
    * @default 'Close'
    */
   closeLabel?: string;
+  /** Props for Base UI's `Toast.Portal`, such as `container`. */
+  portalProps?: ToastPrimitive.Portal.Props;
   /**
    * Where the toast stack is anchored in the window.
    * @default 'bottom-right'
@@ -85,6 +87,9 @@ const toast = tv({
       'data-ending-style:opacity-0',
       'data-limited:opacity-0',
       'data-starting-style:translate-y-[calc(var(--toast-dir)*-150%)]',
+      // Reduced motion: no travel, a fade in place, as in coss.
+      'motion-reduce:transition-[opacity,height]',
+      'motion-reduce:data-starting-style:opacity-0',
       '[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:translate-y-[calc(var(--toast-dir)*-150%)]',
       'data-ending-style:data-[swipe-direction=down]:translate-y-[calc(var(--toast-swipe-movement-y)+150%)]',
       'data-ending-style:data-[swipe-direction=left]:translate-x-[calc(var(--toast-swipe-movement-x)-150%)]',
@@ -114,7 +119,8 @@ const toast = tv({
     description: 'text-sm leading-5',
     icon: 'flex h-5 shrink-0 items-center [&_svg]:size-4',
     title: 'text-sm leading-5 font-medium',
-    viewport: 'fixed z-50 flex w-[calc(100%-var(--spacing)*8)] max-w-90 outline-none',
+    // Above the dialogs' `z-50`, so a dialog opened after a toast doesn't cover it.
+    viewport: 'fixed z-60 flex w-[calc(100%-var(--spacing)*8)] max-w-90 outline-none',
   },
   variants: {
     position: {
@@ -199,6 +205,7 @@ function ToastList({ closeLabel, position }: { closeLabel: string; position: Toa
 function ToastProvider({
   children,
   closeLabel = 'Close',
+  portalProps,
   position = 'bottom-right',
   toastManager: manager = toastManager,
   ...props
@@ -206,7 +213,7 @@ function ToastProvider({
   return (
     <ToastPrimitive.Provider toastManager={manager} {...props}>
       {children}
-      <ToastPrimitive.Portal>
+      <ToastPrimitive.Portal {...portalProps}>
         <ToastPrimitive.Viewport
           className={styles.viewport({ position })}
           data-position={position}

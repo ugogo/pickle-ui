@@ -11,7 +11,7 @@ function FormRadioGroupRoot({ id, name, ...props }: FormRadioGroupProps) {
     name,
   });
 
-  const controlProps = useFieldControl({ id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
 
   return (
     <RadioGroup

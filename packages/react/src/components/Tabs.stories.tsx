@@ -14,6 +14,7 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const SECTIONS = ['Overview', 'Activity', 'Members', 'Settings'];
+const DISABLED_SECTION = 'Settings';
 const LISTS = [
   'Weeknights',
   'Batch cooking',
@@ -31,7 +32,7 @@ export const All: StoryDefinition = {
         <Tabs className="flex flex-col gap-4" defaultValue="Overview">
           <Tabs.List aria-label="Project">
             {SECTIONS.map((section) => (
-              <Tabs.Tab key={section} value={section}>
+              <Tabs.Tab disabled={section === DISABLED_SECTION} key={section} value={section}>
                 {section}
               </Tabs.Tab>
             ))}
@@ -73,6 +74,11 @@ export const All: StoryDefinition = {
                 </Tabs.Tab>
               ))}
             </Tabs.List>
+            {SECTIONS.map((section) => (
+              <Tabs.Panel key={section} value={section}>
+                <Text tone="muted">The {section.toLowerCase()} panel.</Text>
+              </Tabs.Panel>
+            ))}
           </Tabs>
         </div>
       </Story.Section>

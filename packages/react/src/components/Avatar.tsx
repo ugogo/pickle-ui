@@ -1,5 +1,6 @@
+import type * as React from 'react';
+
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
-import * as React from 'react';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
@@ -7,27 +8,26 @@ import { cn } from '../lib/utils';
 const avatar = tv({
   slots: {
     base: [
-      'bg-background inline-flex size-8 shrink-0 items-center justify-center',
-      'overflow-hidden rounded-full align-middle text-xs font-medium select-none',
+      'bg-background relative isolate inline-flex size-8 shrink-0 items-center',
+      'justify-center overflow-hidden rounded-full align-middle text-xs font-medium',
+      'select-none',
     ],
     fallback: [
-      'bg-muted text-muted-foreground flex size-full items-center justify-center',
-      'rounded-full',
+      'bg-muted text-muted-foreground absolute inset-0 flex size-full items-center',
+      'justify-center rounded-[inherit]',
     ],
-    group: 'flex -space-x-3',
-    groupItem: 'ring-background relative ring-2',
-    image: 'size-full object-cover',
+    // Later avatars paint over earlier ones in DOM order; `isolate` keeps them below the page.
+    group: ['isolate flex', '*:ring-background *:ring-2 *:not-first:-ms-3'],
+    image: [
+      'absolute inset-0 z-10 size-full rounded-[inherit] object-cover',
+      'data-error:invisible data-loading:invisible',
+    ],
   },
 });
 
 const styles = avatar();
 
 type AvatarFallbackProps = React.ComponentProps<typeof AvatarPrimitive.Fallback>;
-
-type AvatarGroupChildProps = {
-  className?: string;
-  style?: React.CSSProperties;
-};
 
 type AvatarGroupProps = React.ComponentProps<'div'>;
 
@@ -45,24 +45,8 @@ function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
   );
 }
 
-function AvatarGroup({ children, className, ...props }: AvatarGroupProps) {
-  return (
-    <div className={styles.group({ className })} data-slot="avatar-group" {...props}>
-      {React.Children.map(children, (child, index) => {
-        if (!React.isValidElement<AvatarGroupChildProps>(child)) {
-          return child;
-        }
-
-        return React.cloneElement(child, {
-          className: styles.groupItem({ className: child.props.className }),
-          style: {
-            ...child.props.style,
-            zIndex: index + 1,
-          },
-        });
-      })}
-    </div>
-  );
+function AvatarGroup({ className, ...props }: AvatarGroupProps) {
+  return <div className={styles.group({ className })} data-slot="avatar-group" {...props} />;
 }
 
 function AvatarImage({ className, ...props }: AvatarImageProps) {

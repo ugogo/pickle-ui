@@ -7,6 +7,7 @@ import * as React from 'react';
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { popup } from '../styles/popup';
+import { touch } from '../styles/touch';
 import { Input } from './Input';
 
 const autocomplete = tv({
@@ -14,6 +15,7 @@ const autocomplete = tv({
     clear: [
       'text-muted-foreground hover:text-foreground absolute inset-y-0 inset-e-1 my-auto',
       'inline-flex size-6 cursor-default items-center justify-center rounded-md',
+      touch.target,
       'focus-visible:ring-ring/50 outline-none focus-visible:ring-2',
       'disabled:pointer-events-none',
       "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
@@ -53,7 +55,10 @@ type AutocompleteContentProps = Pick<
   React.ComponentProps<typeof AutocompletePrimitive.Positioner>,
   'align' | 'alignOffset' | 'side' | 'sideOffset'
 > &
-  React.ComponentProps<typeof AutocompletePrimitive.Popup>;
+  React.ComponentProps<typeof AutocompletePrimitive.Popup> & {
+    /** Props for Base UI's `Autocomplete.Portal`, such as `container`. */
+    portalProps?: AutocompletePrimitive.Portal.Props;
+  };
 type AutocompleteEmptyProps = React.ComponentProps<typeof AutocompletePrimitive.Empty>;
 type AutocompleteGroupLabelProps = React.ComponentProps<typeof AutocompletePrimitive.GroupLabel>;
 type AutocompleteGroupProps = React.ComponentProps<typeof AutocompletePrimitive.Group>;
@@ -91,12 +96,13 @@ function AutocompleteContent({
   align = 'start',
   alignOffset,
   className,
+  portalProps,
   side = 'bottom',
   sideOffset = 4,
   ...props
 }: AutocompleteContentProps) {
   return (
-    <AutocompletePrimitive.Portal>
+    <AutocompletePrimitive.Portal {...portalProps}>
       <AutocompletePrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
@@ -209,9 +215,10 @@ function AutocompleteList({ className, ...props }: AutocompleteListProps) {
 
 function AutocompleteRoot<Item>({
   mode = 'list',
-  // The inline modes write the highlighted suggestion over the text being typed.
+  // Unlike coss, Enter picks the first match. The inline modes write it over the typed text.
   autoHighlight = mode === 'list' || mode === 'none',
   items,
+  // Unlike coss, a click or Tab shows the suggestions, so they are found without typing.
   openOnInputClick = true,
   ...props
 }: AutocompleteProps<Item>) {

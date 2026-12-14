@@ -27,4 +27,34 @@ describe('ScrollArea', () => {
       expect(screen.getByTestId('custom-viewport')).toHaveTextContent('Custom content'),
     );
   });
+
+  it('keeps the content as wide as the viewport, so long text wraps', async () => {
+    const { container } = render(<ScrollArea>Long text</ScrollArea>);
+
+    await waitFor(() =>
+      expect(container.querySelector('[data-slot="scroll-area-content"]')).toHaveStyle({
+        minWidth: '0',
+      }),
+    );
+  });
+
+  it('lets the content of a horizontal area grow past the viewport', async () => {
+    const { container } = render(<ScrollArea orientation="horizontal">Wide row</ScrollArea>);
+
+    await waitFor(() =>
+      expect(container.querySelector('[data-slot="scroll-area-content"]')).toHaveStyle({
+        minWidth: 'fit-content',
+      }),
+    );
+  });
+
+  it('shows a focus ring on the viewport', async () => {
+    const { container } = render(<ScrollArea>Content</ScrollArea>);
+
+    await waitFor(() =>
+      expect(container.querySelector('[data-slot="scroll-area-viewport"]')).toHaveClass(
+        'focus-visible:ring-2',
+      ),
+    );
+  });
 });

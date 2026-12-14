@@ -1,10 +1,13 @@
 'use client';
 
+import { mergeProps } from '@base-ui/react/merge-props';
+import { NumberField } from '@base-ui/react/number-field';
 import { useRender } from '@base-ui/react/use-render';
 import { IconColorPicker } from '@tabler/icons-react';
 import * as React from 'react';
 
 import {
+  clamp,
   type ColorFormat,
   colorFormats,
   colorToString,
@@ -16,8 +19,10 @@ import {
   rgbToHsl,
 } from '../../lib/color';
 import { tv } from '../../lib/tv';
+import { cn } from '../../lib/utils';
 import { Button } from '../Button';
 import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
+import { focus } from '../styles/focus';
 import {
   type ColorPickerState,
   type ColorPickerStateProps,
@@ -36,6 +41,7 @@ const colorPicker = tv({
     areaThumb: [
       'absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2',
       'border-white shadow-sm',
+      focus.ring,
     ],
     content: 'flex w-[340px] flex-col gap-4 p-4',
     hexInput: 'font-mono',
@@ -80,6 +86,11 @@ interface ColorPickerContextValue extends ColorPickerState {
 
 const ColorPickerContext = React.createContext<ColorPickerContextValue | null>(null);
 
+type ColorPickerAreaProps = DivProps & {
+  /** The thumb's value text. Defaults to "Saturation 50%, brightness 80%". */
+  getAriaValueText?: (saturation: number, brightness: number) => string;
+};
+
 type ColorPickerContentProps = Omit<
   React.ComponentProps<typeof PopoverContent>,
   'className' | 'style'
@@ -91,7 +102,7 @@ type ColorPickerContentProps = Omit<
 interface ColorPickerFormatSelectProps
   extends
     Omit<React.ComponentProps<typeof Select>, 'onValueChange' | 'value'>,
-    Pick<React.ComponentProps<typeof SelectTrigger>, 'className'> {}
+    Pick<React.ComponentProps<typeof SelectTrigger>, 'aria-label' | 'className'> {}
 
 interface ColorPickerInputProps extends Omit<
   React.ComponentProps<typeof Input>,
@@ -116,7 +127,7 @@ type ColorPickerTriggerProps = React.ComponentProps<typeof Button>;
 
 interface NumberInputProps extends Omit<
   React.ComponentProps<typeof Input>,
-  'onChange' | 'onValueChange' | 'value'
+  'defaultValue' | 'onChange' | 'onValueChange' | 'size' | 'value'
 > {
   max: number;
   onValueChange: (value: number) => void;
@@ -187,6 +198,7 @@ function ColorPickerAlphaSlider(props: React.ComponentProps<typeof Slider>) {
 
   return (
     <Slider
+      aria-label="Alpha"
       data-slot="color-picker-alpha-slider"
       {...sliderProps}
       className={className}
@@ -205,15 +217,47 @@ function ColorPickerAlphaSlider(props: React.ComponentProps<typeof Slider>) {
   );
 }
 
-function ColorPickerArea(props: DivProps) {
-  const { className, onPointerDown, onPointerMove, render, ...areaProps } = props;
+function ColorPickerArea(props: ColorPickerAreaProps) {
+  const {
+    'aria-label': ariaLabel = 'Saturation and brightness',
+    className,
+    getAriaValueText = (saturation, brightness) =>
+      `Saturation ${saturation}%, brightness ${brightness}%`,
+    onPointerDown,
+    onPointerMove,
+    render,
+    ...areaProps
+  } = props;
 
-  const { disabled, hsv, setHsv } = useColorPickerContext();
+  const { disabled, hsv, readOnly, setHsv } = useColorPickerContext();
+  const saturation = Math.round(hsv.s);
+  const brightness = Math.round(hsv.v);
+
+  function moveBy(event: React.KeyboardEvent<HTMLDivElement>) {
+    const step = event.shiftKey ? 10 : 1;
+    const moves: Record<string, [number, number]> = {
+      ArrowDown: [0, -step],
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, step],
+    };
+    const move = moves[event.key];
+
+    if (!move) return;
+
+    event.preventDefault();
+
+    setHsv({
+      ...hsv,
+      s: clamp(saturation + move[0], 0, 100),
+      v: clamp(brightness + move[1], 0, 100),
+    });
+  }
 
   function pickAt(event: React.PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-    const y = Math.max(0, Math.min(1, 1 - (event.clientY - rect.top) / rect.height));
+    const x = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+    const y = clamp(1 - (event.clientY - rect.top) / rect.height, 0, 1);
 
     setHsv({ ...hsv, s: Math.round(x * 100), v: Math.round(y * 100) });
   }
@@ -247,12 +291,24 @@ function ColorPickerArea(props: DivProps) {
               }}
             />
           </div>
+          {/* One thumb for two values: the arrows move the saturation across and the brightness up. */}
           <div
+            aria-disabled={disabled || undefined}
+            aria-label={ariaLabel}
+            aria-readonly={readOnly || undefined}
+            aria-valuemax={100}
+            aria-valuemin={0}
+            aria-valuenow={saturation}
+            aria-valuetext={getAriaValueText(saturation, brightness)}
             className={styles.areaThumb()}
+            data-slot="color-picker-area-thumb"
+            onKeyDown={disabled ? undefined : moveBy}
+            role="slider"
             style={{
               left: `${hsv.s}%`,
               top: `${100 - hsv.v}%`,
             }}
+            tabIndex={disabled ? undefined : 0}
           />
         </>
       ),
@@ -355,7 +411,7 @@ function ColorPickerEyeDropper(props: React.ComponentProps<typeof Button>) {
 }
 
 function ColorPickerFormatSelect(props: ColorPickerFormatSelectProps) {
-  const { className, disabled, ...selectProps } = props;
+  const { 'aria-label': ariaLabel = 'Color format', className, disabled, ...selectProps } = props;
 
   const context = useColorPickerContext();
 
@@ -368,7 +424,12 @@ function ColorPickerFormatSelect(props: ColorPickerFormatSelectProps) {
       readOnly={selectProps.readOnly || context.readOnly}
       value={context.format}
     >
-      <SelectTrigger className={className} data-slot="color-picker-format-select-trigger">
+      <SelectTrigger
+        aria-label={ariaLabel}
+        // A select trigger fills its row; this one leaves the row to the channels.
+        className={cn('w-fit shrink-0', className)}
+        data-slot="color-picker-format-select-trigger"
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -389,6 +450,7 @@ function ColorPickerHueSlider(props: React.ComponentProps<typeof Slider>) {
 
   return (
     <Slider
+      aria-label="Hue"
       data-slot="color-picker-hue-slider"
       {...sliderProps}
       className={className}
@@ -411,6 +473,15 @@ function ColorPickerInput(props: ColorPickerInputProps) {
 
   const context = useColorPickerContext();
   const { color, format, hsv, setColor, setHsv } = context;
+  // The text typed in the hex field, kept until it leaves: "#16a" is not a color yet.
+  const [hexDraft, setHexDraft] = React.useState<null | string>(null);
+
+  const hex = rgbToHex(color);
+  const draftColor = hexDraft === null ? null : parseColorString(hexDraft);
+  // A draft that is a color shows only while it is the picker's color: an edit the app ignored
+  // shows the app's value.
+  const hexText =
+    hexDraft !== null && (!draftColor || rgbToHex(draftColor) === hex) ? hexDraft : hex;
 
   const hsl = rgbToHsl(color);
   const fieldProps = {
@@ -426,15 +497,21 @@ function ColorPickerInput(props: ColorPickerInputProps) {
           aria-label="Hex color value"
           {...fieldProps}
           className={styles.hexInput()}
+          onBlur={(event) => {
+            setHexDraft(null);
+            fieldProps.onBlur?.(event);
+          }}
           onChange={(event) => {
             const parsedColor = parseColorString(event.target.value);
+
+            setHexDraft(event.target.value);
 
             if (parsedColor) {
               setColor({ ...parsedColor, a: color.a });
             }
           }}
           placeholder="#000000"
-          value={rgbToHex(color)}
+          value={hexText}
         />
       )}
       {format === 'rgb' && (
@@ -571,25 +648,51 @@ function ColorPickerTrigger(props: ColorPickerTriggerProps) {
   );
 }
 
-/** One channel of a color. It shows a whole number and ignores text outside 0 to `max`. */
-function NumberInput({ max, onValueChange, value, ...props }: NumberInputProps) {
-  return (
-    <InputGroupInput
-      placeholder="0"
-      {...props}
-      inputMode="numeric"
-      max={max}
-      min="0"
-      onChange={(event) => {
-        const number = Number.parseInt(event.target.value, 10);
+/**
+ * One channel of a color, a whole number from 0 to `max`. It can be emptied while typing:
+ * the channel keeps its value and shows it again when the field loses focus.
+ */
+function NumberInput({
+  disabled,
+  max,
+  onValueChange,
+  readOnly,
+  value,
+  ...props
+}: NumberInputProps) {
+  const [cleared, setCleared] = React.useState(false);
 
-        if (number >= 0 && number <= max) {
+  return (
+    <NumberField.Root
+      disabled={disabled}
+      max={max}
+      min={0}
+      onValueChange={(number) => {
+        setCleared(number === null);
+
+        if (number !== null) {
           onValueChange(number);
         }
       }}
-      pattern="[0-9]*"
-      value={Math.round(value)}
-    />
+      onValueCommitted={() => setCleared(false)}
+      readOnly={readOnly}
+      render={<React.Fragment />}
+      step={1}
+      value={cleared ? null : Math.round(value)}
+    >
+      <NumberField.Input
+        render={({ onChange, ...inputProps }: React.ComponentProps<'input'>) => (
+          <InputGroupInput
+            placeholder="0"
+            // Merged, so a consumer's handlers run along with NumberField's.
+            {...mergeProps(inputProps, props)}
+            nativeInput
+            // A read-only field takes no text, even from an `input` event a script sends.
+            onChange={readOnly ? undefined : onChange}
+          />
+        )}
+      />
+    </NumberField.Root>
   );
 }
 
@@ -605,6 +708,7 @@ export {
   ColorPicker,
   ColorPickerAlphaSlider,
   ColorPickerArea,
+  type ColorPickerAreaProps,
   ColorPickerContent,
   ColorPickerEyeDropper,
   ColorPickerFormatSelect,

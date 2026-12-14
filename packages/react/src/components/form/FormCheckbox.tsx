@@ -11,7 +11,7 @@ function FormCheckbox({ id, name, ...props }: FormCheckboxProps) {
     name,
   });
 
-  const controlProps = useFieldControl({ id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
 
   return (
     <Checkbox

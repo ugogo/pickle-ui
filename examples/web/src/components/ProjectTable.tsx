@@ -8,7 +8,7 @@ import { Toast } from '@pickle-ui/react/toast';
 import { IconTrash } from '@tabler/icons-react';
 import { useRef, useState } from 'react';
 
-import { type Project, STATUS_LABELS } from '../projects';
+import { type Project, STATUS_LABELS, STATUS_VARIANTS } from '../projects';
 
 type ProjectTableProps = {
   onRemove: (id: string) => void;
@@ -50,7 +50,9 @@ export function ProjectTable({ onRemove, projects }: ProjectTableProps) {
                   <Table.Cell className="font-medium">{project.name}</Table.Cell>
                   <Table.Cell>{project.owner}</Table.Cell>
                   <Table.Cell>
-                    <Badge variant={project.status}>{STATUS_LABELS[project.status]}</Badge>
+                    <Badge variant={STATUS_VARIANTS[project.status]}>
+                      {STATUS_LABELS[project.status]}
+                    </Badge>
                   </Table.Cell>
                   <Table.Cell>
                     <Button

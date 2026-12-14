@@ -8,43 +8,56 @@ import { Text } from './Text';
 
 const popover = tv({
   slots: {
-    content: [popup.surface, 'flex w-72 flex-col gap-4 p-4 text-sm outline-none'],
+    content: [
+      popup.surface,
+      'flex w-72 flex-col gap-4 p-4 text-sm outline-none',
+      // Tall content scrolls inside the room the viewport leaves, as in coss.
+      'max-h-(--available-height) overflow-y-auto',
+    ],
     description: 'text-muted-foreground',
     header: 'flex flex-col gap-1 text-sm',
-    positioner: 'z-50',
+    positioner: 'z-50 max-w-(--available-width)',
     title: 'font-heading text-base',
   },
 });
 
 const styles = popover();
 
-type PopoverAnchorProps = React.ComponentProps<'div'>;
+type PopoverCloseProps = React.ComponentProps<typeof PopoverPrimitive.Close>;
 type PopoverContentProps = Pick<
   React.ComponentProps<typeof PopoverPrimitive.Positioner>,
-  'align' | 'side' | 'sideOffset'
+  'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
 > &
-  React.ComponentProps<typeof PopoverPrimitive.Popup>;
-type PopoverDescriptionProps = React.ComponentProps<'p'>;
+  React.ComponentProps<typeof PopoverPrimitive.Popup> & {
+    /** Props for Base UI's `Popover.Portal`, such as `container` or `keepMounted`. */
+    portalProps?: PopoverPrimitive.Portal.Props;
+  };
+type PopoverDescriptionProps = React.ComponentProps<typeof PopoverPrimitive.Description>;
 type PopoverHeaderProps = React.ComponentProps<'div'>;
 type PopoverProps = React.ComponentProps<typeof PopoverPrimitive.Root>;
-type PopoverTitleProps = React.ComponentProps<'h2'>;
+type PopoverTitleProps = React.ComponentProps<typeof PopoverPrimitive.Title>;
 type PopoverTriggerProps = React.ComponentProps<typeof PopoverPrimitive.Trigger>;
 
-function PopoverAnchor({ ...props }: PopoverAnchorProps) {
-  return <div data-slot="popover-anchor" {...props} />;
+function PopoverClose(props: PopoverCloseProps) {
+  return <PopoverPrimitive.Close data-slot="popover-close" {...props} />;
 }
 
 function PopoverContent({
   align = 'center',
+  alignOffset = 0,
+  anchor,
   className,
+  portalProps,
   side = 'bottom',
   sideOffset = 4,
   ...props
 }: PopoverContentProps) {
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal {...portalProps}>
       <PopoverPrimitive.Positioner
         align={align}
+        alignOffset={alignOffset}
+        anchor={anchor}
         className={styles.positioner()}
         side={side}
         sideOffset={sideOffset}
@@ -61,7 +74,11 @@ function PopoverContent({
 
 function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
   return (
-    <p className={styles.description({ className })} data-slot="popover-description" {...props} />
+    <PopoverPrimitive.Description
+      className={cn(styles.description(), className)}
+      data-slot="popover-description"
+      {...props}
+    />
   );
 }
 
@@ -73,17 +90,14 @@ function PopoverRoot({ ...props }: PopoverProps) {
   return <PopoverPrimitive.Root {...props} />;
 }
 
-function PopoverTitle({ children, className, ...props }: PopoverTitleProps) {
+function PopoverTitle({ className, ...props }: PopoverTitleProps) {
   return (
-    <Text
-      as="h2"
-      className={styles.title({ className })}
+    <PopoverPrimitive.Title
+      className={cn(styles.title(), className)}
       data-slot="popover-title"
-      variant="h4"
+      render={<Text as="h2" variant="h4" />}
       {...props}
-    >
-      {children}
-    </Text>
+    />
   );
 }
 
@@ -92,7 +106,7 @@ function PopoverTrigger(props: PopoverTriggerProps) {
 }
 
 const Popover = Object.assign(PopoverRoot, {
-  Anchor: PopoverAnchor,
+  Close: PopoverClose,
   Content: PopoverContent,
   Description: PopoverDescription,
   Header: PopoverHeader,
@@ -102,7 +116,7 @@ const Popover = Object.assign(PopoverRoot, {
 
 export {
   Popover,
-  PopoverAnchor,
+  PopoverClose,
   PopoverContent,
   PopoverDescription,
   PopoverHeader,
@@ -110,7 +124,7 @@ export {
   PopoverTrigger,
 };
 export type {
-  PopoverAnchorProps,
+  PopoverCloseProps,
   PopoverContentProps,
   PopoverDescriptionProps,
   PopoverHeaderProps,

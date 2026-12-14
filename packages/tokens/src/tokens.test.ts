@@ -75,4 +75,11 @@ describe('tokens', () => {
       writtenVariables.filter((name) => !new RegExp(`var\\(${name}[,)]`).test(utilityRules)),
     ).toEqual([]);
   });
+
+  it('falls back to the default font stacks until the app declares a font', async () => {
+    const css = await compiledUtilities();
+
+    expect(css).toMatch(/\.font-sans \{\s*font-family: var\(\s*--font-sans,\s*ui-sans-serif/);
+    expect(css).toMatch(/\.font-mono \{\s*font-family: var\(\s*--font-mono,\s*ui-monospace/);
+  });
 });
