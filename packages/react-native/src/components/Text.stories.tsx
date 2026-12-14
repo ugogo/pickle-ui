@@ -22,19 +22,30 @@ type TextTone = NonNullable<TextProps['tone']>;
 type TextVariant = NonNullable<TextProps['variant']>;
 type TextWeight = NonNullable<TextProps['weight']>;
 
-const VARIANT_ROWS: { key: TextVariant; label: string }[] = [
-  { key: 'h1', label: 'H1' },
-  { key: 'h2', label: 'H2' },
-  { key: 'h3', label: 'H3' },
-  { key: 'h4', label: 'H4' },
-  { key: 'lead', label: 'Lead' },
-  { key: 'body', label: 'Body' },
-  { key: 'small', label: 'Small' },
-  { key: 'code', label: 'Code' },
+const VARIANT_ROWS: {
+  description: string;
+  key: TextVariant;
+  label: string;
+}[] = [
+  { description: '30px, semibold', key: 'h1', label: 'H1' },
+  { description: '24px, semibold', key: 'h2', label: 'H2' },
+  { description: '20px, semibold', key: 'h3', label: 'H3' },
+  { description: '18px, semibold', key: 'h4', label: 'H4' },
+  { description: '16px', key: 'lead', label: 'Lead' },
+  { description: '14px, the default', key: 'body', label: 'Body' },
+  { description: '12px', key: 'small', label: 'Small' },
+  { description: '12px, monospace', key: 'code', label: 'Code' },
 ];
 
-const TONE_COLUMNS: { key: 'default' | TextTone; label: string }[] = [
-  { key: 'default', label: 'Default' },
+const SAMPLE_COLUMNS = [
+  {
+    description: 'Each variant at its own size and weight',
+    key: 'sample',
+    label: 'Sample',
+  },
+];
+
+const TONE_COLUMNS: { key: TextTone; label: string }[] = [
   { key: 'primary', label: 'Primary' },
   { key: 'muted', label: 'Muted' },
   { key: 'destructive', label: 'Destructive' },
@@ -56,6 +67,8 @@ const WEIGHT_ROWS: { key: TextWeight; label: string }[] = [
   { key: 'normal', label: 'Normal' },
   { key: 'bold', label: 'Bold' },
 ];
+
+const FONT_ROWS = [{ key: 'card', label: 'Components' }];
 
 function FontCell({ column }: ComponentMatrixCellProps) {
   return (
@@ -79,19 +92,18 @@ function FontCell({ column }: ComponentMatrixCellProps) {
 
 function ToneCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Text
-      tone={column.key === 'default' ? undefined : (column.key as TextTone)}
-      variant={row.key as TextVariant}
-    >
+    <Text tone={column.key as TextTone} weight={row.key as TextWeight}>
       Sample text
     </Text>
   );
 }
 
-function WeightCell({ row }: ComponentMatrixCellProps) {
+function VariantCell({ row }: ComponentMatrixCellProps) {
   return (
-    <Text variant="body" weight={row.key as TextWeight}>
-      {row.label} weight
+    <Text variant={row.key as TextVariant}>
+      {row.key === 'code'
+        ? 'npx expo install @pickle-ui/react-native'
+        : 'The quick brown fox jumps over the lazy dog.'}
     </Text>
   );
 }
@@ -100,10 +112,13 @@ export const Default: StoryDefinition = {
   args: { children: 'Deploys run every Monday from main.' },
 };
 
-export const HeadingAndBody: StoryDefinition = {
+/** `truncate` cuts the heading to one line, at the width its container gives it. */
+export const Article: StoryDefinition = {
   render: () => (
-    <View className="gap-2">
-      <Text variant="h2">Weekly report</Text>
+    <View className="w-64 gap-2">
+      <Text truncate variant="h2">
+        Weekly report for the platform team
+      </Text>
       <Text tone="muted" variant="lead">
         Every project, every Monday.
       </Text>
@@ -126,54 +141,25 @@ export const Nested: StoryDefinition = {
   ),
 };
 
-/** `truncate` cuts the text to one line, at the width its container gives it. */
-export const Truncated: StoryDefinition = {
-  render: () => (
-    <View className="border-border w-64 rounded-md border p-3">
-      <Text truncate>A project name long enough to run past the edge of its container</Text>
-    </View>
-  ),
-};
-
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Text">
-      <Story.Section title="Variant scale">
-        <View className="gap-4">
-          {VARIANT_ROWS.map(({ key, label }) => (
-            <View className="flex-row items-baseline gap-4" key={key}>
-              <Text className="w-12" tone="muted" variant="small">
-                {label}
-              </Text>
-              <Text className="flex-1" variant={key}>
-                {key === 'code'
-                  ? 'npx expo install @pickle-ui/react-native'
-                  : 'The quick brown fox jumps over the lazy dog.'}
-              </Text>
-            </View>
-          ))}
-        </View>
-      </Story.Section>
-
-      <Story.Section title="Tone (color axis)">
-        <Story.Matrix Cell={ToneCell} columns={TONE_COLUMNS} rows={VARIANT_ROWS.slice(0, 4)} />
-      </Story.Section>
-
-      <Story.Section title="Weight">
+      <Story.Section title="Variants">
         <Story.Matrix
-          Cell={WeightCell}
-          columns={[{ key: 'body', label: 'Body' }]}
-          rows={WEIGHT_ROWS}
+          Cell={VariantCell}
+          cellClassName="items-start"
+          columns={SAMPLE_COLUMNS}
+          rows={VARIANT_ROWS}
         />
+      </Story.Section>
+
+      <Story.Section title="Tones and weights">
+        <Story.Matrix Cell={ToneCell} columns={TONE_COLUMNS} rows={WEIGHT_ROWS} />
       </Story.Section>
 
       <Story.Section title="App font">
-        <Story.Matrix
-          Cell={FontCell}
-          columns={FONT_COLUMNS}
-          rows={[{ key: 'card', label: 'Components' }]}
-        />
+        <Story.Matrix Cell={FontCell} columns={FONT_COLUMNS} rows={FONT_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

@@ -6,8 +6,8 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
-import { YStack } from '../YStack';
 import { Checkbox, type CheckboxProps } from './Checkbox';
 import { Form } from './Form';
 
@@ -36,16 +36,21 @@ const STATE_COLUMNS: {
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const SIZE_ROWS: { key: CheckboxSize; label: string }[] = [
-  { key: 'md', label: 'Medium' },
-  { key: 'sm', label: 'Small' },
+const CONTENT_ROWS = [
+  { description: 'size="sm"', key: 'sm', label: 'Small' },
+  { description: 'size="md", the default', key: 'md', label: 'Medium' },
+  { description: 'Medium, pressed by its label too', key: 'label', label: 'With a label' },
 ];
 
 const STATE_PROPS = Object.fromEntries(
   STATE_COLUMNS.map((state) => [state.key, state.props]),
 ) as Record<string, Partial<CheckboxProps>>;
 
-function CheckboxStateCell({ column, row }: ComponentMatrixCellProps) {
+function CheckboxCell({ column, row }: ComponentMatrixCellProps) {
+  if (row.key === 'label') {
+    return <Checkbox label="Accept terms" {...STATE_PROPS[column.key]} />;
+  }
+
   return (
     <Checkbox
       accessibilityLabel={`${row.label} ${column.label}`}
@@ -59,25 +64,11 @@ export const Default: StoryDefinition = {
   args: { label: 'Accept terms' },
 };
 
+/**
+ * A parent checkbox holds the state of its group: native has no `CheckboxGroup`.
+ * `indeterminate` shows a minus while only some of the group is checked.
+ */
 export const Controlled: StoryDefinition = {
-  render: () => {
-    const [subscribed, setSubscribed] = React.useState(false);
-
-    return (
-      <YStack gap={3}>
-        <Checkbox
-          checked={subscribed}
-          label="Email me product updates"
-          onCheckedChange={setSubscribed}
-        />
-        <Text tone="muted">{subscribed ? 'Subscribed' : 'Not subscribed'}</Text>
-      </YStack>
-    );
-  },
-};
-
-/** `indeterminate` shows a minus while only some of the group is checked. */
-export const Indeterminate: StoryDefinition = {
   render: () => {
     const lists = ['Groceries', 'Chores', 'Calendar'];
     const [shared, setShared] = React.useState(['Groceries']);
@@ -136,14 +127,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="Checkbox">
       <Story.Section title="Sizes and states">
-        <Story.Matrix Cell={CheckboxStateCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
-      </Story.Section>
-
-      <Story.Section title="Label">
-        <YStack gap={3}>
-          <Checkbox label="Accept terms" />
-          <Checkbox disabled label="Disabled" />
-        </YStack>
+        <Story.Matrix Cell={CheckboxCell} columns={STATE_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

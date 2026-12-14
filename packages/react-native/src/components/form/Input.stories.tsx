@@ -7,9 +7,8 @@ import { z } from 'zod/v4';
 
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { XStack } from '../layout/XStack';
 import { Text } from '../Text';
-import { XStack } from '../XStack';
-import { YStack } from '../YStack';
 import { Form } from './Form';
 import { Input } from './Input';
 
@@ -33,6 +32,14 @@ const TYPE_ROWS = [
   { description: 'General text input', key: 'text', label: 'Text' },
   { description: 'Keyboard for email', key: 'email', label: 'Email' },
   { description: 'Masked text entry', key: 'password', label: 'Password' },
+];
+
+const SIZE_ROWS = [
+  {
+    description: 'Matches the Button of the same size',
+    key: 'with-button',
+    label: 'With button',
+  },
 ];
 
 function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -90,29 +97,6 @@ export const Default: StoryDefinition = {
   },
 };
 
-export const Controlled: StoryDefinition = {
-  render: () => {
-    const [name, setName] = React.useState('Weekend groceries');
-
-    return (
-      <YStack className="max-w-sm" gap={2}>
-        <Input accessibilityLabel="List name" onChangeText={setName} value={name} />
-        <Text tone="muted">Saved as: {name.trim() || 'Untitled list'}</Text>
-      </YStack>
-    );
-  },
-};
-
-/** An `Input` and a `Button` of the same `size` share a height. */
-export const WithButton: StoryDefinition = {
-  render: () => (
-    <XStack className="max-w-sm" gap={2}>
-      <Input accessibilityLabel="Email" className="flex-1" inputMode="email" placeholder="Email" />
-      <Button variant="outline">Subscribe</Button>
-    </XStack>
-  ),
-};
-
 export const InForm: StoryDefinition = {
   render: () => {
     const form = useForm({
@@ -155,13 +139,7 @@ export const All: StoryDefinition = {
           Cell={InputSizeCell}
           cellClassName="items-stretch"
           columns={SIZE_COLUMNS}
-          rows={[
-            {
-              description: 'Matches the Button of the same size',
-              key: 'with-button',
-              label: 'With button',
-            },
-          ]}
+          rows={SIZE_ROWS}
         />
       </Story.Section>
     </Story.Layout>

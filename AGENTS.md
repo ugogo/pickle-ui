@@ -30,7 +30,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
   - List its props that take names in `test/web-parity.ts`, in `packages/react-native`: the typecheck then fails when a name exists on one platform only.
 - **Touch targets:** a control smaller than 44pt reaches 44pt with `hitSlop`, as the web does with its `pointer-coarse` hit area.
 - **Tests:** Jest with `jest-expo` and React Native Testing Library.
-- **Stories:** each component ships a `*.stories.tsx` following [Stories](#stories), titled `components/<Name>` like the web story. Its `All` draws with the package's own `src/components/helpers/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives). Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
+- **Stories:** each component ships a `*.stories.tsx` following [Stories](#stories), titled `components/<Name>` like the web story. It has the web file's usage story names and `All` sections, minus what React Native lacks: a prop, a part, hover and focus states, `render`. A story, a section or a matrix only native has says why in a comment (`Grid`'s `EqualHeight`, `BottomSheet`'s `Snap points`). Its `All` draws with the package's own `src/components/helpers/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives). Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
 - **Styles:** apps import only `src/styles.css`. It imports `tailwindcss`, `uniwind`, `@pickle-ui/tokens/native.css` and `./base.css` (the components' `@source`, the type scale and the native font defaults), in that order, then replaces the tokens' `--font-*` variables: they refer to themselves, which the web resolves but Uniwind can't.
 - **Import order:** keep Tailwind and Uniwind in that file. Uniwind compiles each imported stylesheet on its own to find themes, so a stylesheet that imports the tokens must import both before them, or the `@variant light` / `@variant dark` blocks and Uniwind's `--spacing` utilities fail to compile.
 - **`base.css`:** only imports `@pickle-ui/tokens/typography.css` and declares the font defaults in `@theme default` (theme variables, no themes), so it also works after an app's own token set.
@@ -73,6 +73,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 
 - **Exported components**: one top-level file per component in `src/components` (e.g. `Button.tsx`, `Card.tsx`), each with a co-located `*.stories.tsx` for Storybook and a `*.test.tsx`.
 - **Form components**: form controls (e.g. `Input.tsx`, `Select.tsx`, `Checkbox.tsx`) and the React Hook Form bindings (`Form.tsx`, `FormInput.tsx`, …) live in `src/components/form`, with stories titled `components/Form/<Name>`.
+- **Layout components**: `Flex`, `Grid`, `XStack` and `YStack` live in `src/components/layout`, with stories titled `components/Layout/<Name>`. Their subpaths don't change (`@pickle-ui/react/flex`).
 - **Subpath entries**: each exported component gets a `src/entries/<kebab-name>.ts` exporting it and its types, so consumers can import `@pickle-ui/react/<kebab-name>`. `src/index.ts` only re-exports every entry (`export * from './entries/<kebab-name>'`).
 - **Helpers**: private components, functions and Storybook-only utilities belong in `src/components/helpers` (e.g. `separate.tsx`, `layout.ts`). Name a Storybook-only file `Story*.tsx`: the build leaves those out. oxlint stops `src/index.ts` and the entries from importing `helpers` or `styles`.
 - **Implementation modules**: a large component may keep its implementation in a separate file next to its facade (e.g. `form/ColorPickerPrimitive.tsx` behind `form/ColorPicker.tsx`). Only the facade is public; the implementation module is never exported from `src/index.ts` or an entry.
@@ -82,7 +83,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props pick classes is a `tv` itself (`dialog`, React Native's `field`).
   - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant. One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
   - Keep a look with one user in its component, and repeat one or two classes rather than share them.
-- Stories and components import helpers from `./helpers/…` (`../helpers/…` from `src/components/form`).
+- Stories and components import helpers from `./helpers/…` (`../helpers/…` from `src/components/form` and `src/components/layout`).
 - Imports inside `src` are relative, never the `@/` alias: the examples compile `src` directly, where the alias doesn't resolve. oxlint rejects `@/` imports there; convert the ones the `shadcn` CLI writes (its `components.json` aliases still read `paths` in `tsconfig.json`).
 
 ## Public API
@@ -140,26 +141,48 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 
 ## Stories
 
-A story file has two kinds of story, for two readers. `src/stories.test.ts` checks their order and that only `All` draws with `Story.*`.
+A story file has two kinds of story, for two readers. `src/stories.test.ts` checks their number, their order, and the shape and size of `All`.
+
+These rules win over `/write-stories`, which asks for one story per state. Here each thing worth showing has one place:
+
+| It is                                                            | It goes in                       |
+| ---------------------------------------------------------------- | -------------------------------- |
+| A part most consumers use                                        | `Default`                        |
+| A prop value, a state or an optional part that changes the look  | A cell of a matrix in `All`      |
+| A composition whose structure or behavior differs                | A usage story of its own         |
+| Overflow, very long content, nesting, right to left              | `Edge cases` in `All`            |
+| A part's geometry: hit areas, padding                            | `Anatomy` in `All`               |
+| Behavior with nothing to look at: a callback, keyboard, a submit | `<Name>.test.tsx`                |
+| Several components working together                              | A recipe in the package's README |
+
+Models to copy: `Alert` (one story, one matrix), `Dialog` (an overlay, with `Edge cases`), `form/Checkbox` (a form control: `Default`, `Controlled`, `InForm`), `layout/Flex` (a layout component).
 
 - **Usage stories** come first, `Default` before the others. Each is one composition a consumer would copy.
-  - They are the examples of record: `src` ships, and the agent skills send consumers to them. Cross-component recipes go in the README.
+  - `Default` is the full composition: every part most consumers use.
+  - Another story exists only when its structure or behavior differs: state the consumer holds (`Controlled`), another element (`AsLink`), a component around it (`InForm`), parts `Default` has no place for (`Menu`'s submenu).
+  - `Default` minus a part, or with one prop changed, is not a story. The matrix shows it.
+  - A part a second story would add goes into `Default` when it fits there (`Card.Action`, `Dialog.Panel`, `Table.Caption`).
+  - `Controlled` exists only when something outside the component reads or writes the state. A form control with a `Form` binding has `InForm`.
+  - A file has three at most, and one is often enough.
+  - They are the examples of record: `src` ships, and the agent skills send consumers to them.
   - Write the JSX out in `render`, with the public API only and realistic content. No `Story.*`, no helper component, no module-level data: the story reads on its own.
   - The exception is a story about a component of the consumer's own (`Select`'s `CustomItems`): that component sits right above the story.
   - State lives in the render function: `render: () => { const [open, setOpen] = React.useState(false); … }`.
   - A component without parts writes `Default` with `args`, so Controls drive it.
-  - Name a story after what it shows (`WithIcon`, `Controlled`, `Vertical`). One per composition, never one per variant value: the matrix shows those.
-- **`All`** comes last and is optional. It is the page for visual review.
-  - It holds what nobody copies: the variants and states side by side, the anatomy, and the stress cases (overflow, very long content, nesting).
-  - It is a `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width. Variants go in a `Story.Matrix` of `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, drawn by a `…Cell` component.
-  - It sets `parameters: { layout: 'fullscreen' }`. The meta sets no layout.
-- A section is a usage story when a consumer would build a feature from it, and belongs in `All` when it only checks rendering.
-- Stories have no `play` function: behavior is tested in `<Name>.test.tsx`.
+- **`All`** comes last. It is the page for visual review, and has one shape in every file.
+  - It is a `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width, and sets `parameters: { layout: 'fullscreen' }`. The meta sets no layout.
+  - Its sections each hold one `Story.Matrix`: variants and states first, then sizes, then any other comparison. A matrix takes `<THING>_COLUMNS` and `<THING>_ROWS` constants and a `…Cell` component. Write the constants as literal arrays, never in the JSX: the test counts their items. An item gets a `description` when its label doesn't name the prop value it draws.
+  - A matrix compares what changes the look (the values of a prop, states, optional parts) in six columns and nine rows at most. A long scale (`gap`, `columns`) shows two or three values, never the scale.
+  - After the matrices come two optional sections, titled `Anatomy` and `Edge cases`, in that order.
+  - Each case shows once. `Edge cases` never repeats a matrix cell, and two matrices never share both axes: merge them, with the second comparison as extra rows (`Checkbox`'s `With a label`).
+  - A cell differs from its neighbors in the one value its row and column name. Rows or columns that draw the same thing merge into one.
+  - A component with nothing to compare in a matrix has no `All`, and draws no edge case (`Tabs`, `Table`). Neither has one whose matrix another component's `All` already draws (`XStack` and `YStack` after `Flex`).
+- Stories have no `play` function.
 
 ## Adding a component
 
-1. `src/components/<Name>.tsx` (or `src/components/form/<Name>.tsx` for a form control) following the Component API above.
-2. `<Name>.stories.tsx` following [Stories](#stories), copied from its closest sibling's story (`Drawer` for a sheet, `Popover` for a popup); and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
+1. `src/components/<Name>.tsx` (`src/components/form/<Name>.tsx` for a form control, `src/components/layout/<Name>.tsx` for a layout component) following the Component API above.
+2. `<Name>.stories.tsx` following [Stories](#stories), copied from the closest model named there or from a sibling (`Drawer` for a sheet, `Popover` for a popup). Start with `Default` and one matrix, and add a story or a section only for what the table there sends to one; and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
 3. Export the compound and its prop types from `src/entries/<kebab-name>.ts`, and add `export * from './entries/<kebab-name>'` to `src/index.ts`.
 4. A form control that React Hook Form should drive also gets a `Form<Name>.tsx` binding attached to `Form`.
 5. Add its row to the README table: subpath, parts, variants and sizes. `src/agent-skill.test.ts` checks the parts.
@@ -223,7 +246,7 @@ build: bump React, Vite, and TypeScript to latest
 For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
 
 1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
-2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project. [Stories](#stories) decides which stories the file has and wins where the two disagree.
 3. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
 
 <!-- END:storybook-skills -->

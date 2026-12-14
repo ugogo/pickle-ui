@@ -6,7 +6,7 @@ import { z } from 'zod/v4';
 
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
-import { XStack } from '../XStack';
+import { XStack } from '../layout/XStack';
 import { Form } from './Form';
 import { Input } from './Input';
 
@@ -30,6 +30,14 @@ const TYPE_ROWS = [
   { description: 'General text input', key: 'text', label: 'Text' },
   { description: 'Keyboard hint for email', key: 'email', label: 'Email' },
   { description: 'Masked text entry', key: 'password', label: 'Password' },
+];
+
+const SIZE_ROWS = [
+  {
+    description: 'Matches the Button of the same size',
+    key: 'with-button',
+    label: 'With button',
+  },
 ];
 
 function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -78,16 +86,6 @@ export const Default: StoryDefinition = {
   args: { 'aria-label': 'Full name', placeholder: 'Ada Lovelace' },
 };
 
-/** An input and a button of the same `size` have the same height. */
-export const WithButton: StoryDefinition = {
-  render: () => (
-    <XStack className="max-w-sm gap-2">
-      <Input aria-label="Email" inputMode="email" placeholder="ada@example.com" />
-      <Button variant="outline">Subscribe</Button>
-    </XStack>
-  ),
-};
-
 /** The field takes the `name` and labels the input, which shows its error. */
 export const InForm: StoryDefinition = {
   render: () => {
@@ -129,13 +127,7 @@ export const All: StoryDefinition = {
           Cell={InputSizeCell}
           cellWidth="20rem"
           columns={SIZE_COLUMNS}
-          rows={[
-            {
-              description: 'Matches the Button of the same size',
-              key: 'with-button',
-              label: 'With button',
-            },
-          ]}
+          rows={SIZE_ROWS}
         />
       </Story.Section>
     </Story.Layout>

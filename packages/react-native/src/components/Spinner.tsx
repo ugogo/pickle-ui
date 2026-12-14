@@ -20,8 +20,8 @@ export type SpinnerProps = Omit<React.ComponentProps<typeof View>, 'children'> &
 };
 
 /**
- * The web `Spinner`'s look on native: a three-quarter ring turning once a
- * second, drawn inside a `size-6` box like the web icon. Size it with
+ * The web `Spinner`'s look on native: a three-quarter ring turning in
+ * 0.6s, drawn inside a `size-6` box like the web icon. Size it with
  * `size-*` and color it with `text-*`, as on the web. Announced as "Loading"
  * by default; `accessibilityLabel` replaces the name and `aria-hidden` makes
  * it decorative.
@@ -43,7 +43,8 @@ export function Spinner({
   useEffect(() => {
     const loop = Animated.loop(
       Animated.timing(turn, {
-        duration: 1000,
+        // A turn in 0.6s, as on the web.
+        duration: 600,
         easing: Easing.linear,
         toValue: 1,
         // react-native-web has no native driver and warns when asked for it.

@@ -93,30 +93,21 @@ export const Default: StoryDefinition = {
 
 /** A `Checkbox` with `parent` checks or clears every value in `allValues`. */
 export const WithParent: StoryDefinition = {
-  render: () => (
-    <CheckboxGroup
-      allValues={['next', 'vite', 'astro']}
-      aria-label="Frameworks"
-      defaultValue={['next']}
-    >
-      <Checkbox label="All frameworks" parent />
-      <Checkbox className="ms-6" label="Next.js" value="next" />
-      <Checkbox className="ms-6" label="Vite" value="vite" />
-      <Checkbox className="ms-6" label="Astro" value="astro" />
-    </CheckboxGroup>
-  ),
-};
-
-export const Controlled: StoryDefinition = {
   render: () => {
-    const [value, setValue] = React.useState(['email']);
+    const [value, setValue] = React.useState(['next']);
 
     return (
       <div className="grid gap-3">
-        <CheckboxGroup aria-label="Notify me by" onValueChange={setValue} value={value}>
-          <Checkbox label="Email" value="email" />
-          <Checkbox label="SMS" value="sms" />
-          <Checkbox label="Push" value="push" />
+        <CheckboxGroup
+          allValues={['next', 'vite', 'astro']}
+          aria-label="Frameworks"
+          onValueChange={setValue}
+          value={value}
+        >
+          <Checkbox label="All frameworks" parent />
+          <Checkbox className="ms-6" label="Next.js" value="next" />
+          <Checkbox className="ms-6" label="Vite" value="vite" />
+          <Checkbox className="ms-6" label="Astro" value="astro" />
         </CheckboxGroup>
         <Text variant="small">Selected: {value.join(', ') || 'none'}</Text>
       </div>

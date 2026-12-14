@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { IconArrowRight, IconPlus } from '@tabler/icons-react';
-import * as React from 'react';
 
 import { Button, type ButtonProps } from './Button';
 import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helpers/Story';
@@ -88,26 +87,6 @@ const ICON_SIZES: Record<string, ButtonSize> = {
 const SHOW_HIT_AREA =
   'after:absolute after:size-full after:min-h-11 after:min-w-11 after:rounded-md after:bg-fuchsia-500/15 after:outline after:outline-dashed after:outline-fuchsia-500/50';
 
-function ButtonContentCell({ column, row }: ComponentMatrixCellProps) {
-  const variant = column.key as ButtonVariant;
-
-  if (row.key === 'icon') {
-    return (
-      <Button aria-label="Add" size="icon" variant={variant}>
-        <IconPlus aria-hidden="true" stroke={2} />
-      </Button>
-    );
-  }
-
-  return (
-    <Button variant={variant}>
-      {row.key === 'with-icon' ? <IconPlus aria-hidden="true" stroke={2} /> : null}
-      {row.key === 'trailing-icon' ? 'Next' : 'Add'}
-      {row.key === 'trailing-icon' ? <IconArrowRight aria-hidden="true" stroke={2} /> : null}
-    </Button>
-  );
-}
-
 function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
   const size = column.key as ButtonSize;
 
@@ -140,6 +119,7 @@ export const Default: StoryDefinition = {
   args: { children: 'Save changes' },
 };
 
+/** An icon alone takes an `icon` size and an `aria-label`. */
 export const WithIcon: StoryDefinition = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
@@ -151,36 +131,11 @@ export const WithIcon: StoryDefinition = {
         Next
         <IconArrowRight aria-hidden="true" stroke={2} />
       </Button>
+      <Button aria-label="Add member" size="icon" variant="outline">
+        <IconPlus aria-hidden="true" stroke={2} />
+      </Button>
     </div>
   ),
-};
-
-/** An icon alone takes an `icon` size and an `aria-label`. */
-export const IconOnly: StoryDefinition = {
-  render: () => (
-    <Button aria-label="Add member" size="icon" variant="outline">
-      <IconPlus aria-hidden="true" stroke={2} />
-    </Button>
-  ),
-};
-
-/** `loading` shows a spinner over the label and blocks clicks. */
-export const Loading: StoryDefinition = {
-  render: () => {
-    const [saving, setSaving] = React.useState(false);
-
-    return (
-      <Button
-        loading={saving}
-        onClick={() => {
-          setSaving(true);
-          setTimeout(() => setSaving(false), 1500);
-        }}
-      >
-        Save changes
-      </Button>
-    );
-  },
 };
 
 /** `render` swaps the element and keeps the button's look. */
@@ -204,18 +159,6 @@ export const All: StoryDefinition = {
     <Story.Layout className="max-w-6xl" title="Button">
       <Story.Section title="Variants and states">
         <Story.Matrix Cell={ButtonStateCell} columns={STATE_COLUMNS} rows={VARIANT_ROWS} />
-      </Story.Section>
-
-      <Story.Section title="Content patterns">
-        <Story.Matrix
-          Cell={ButtonContentCell}
-          columns={[
-            { key: 'default', label: 'Default' },
-            { key: 'outline', label: 'Outline' },
-            { key: 'ghost', label: 'Ghost' },
-          ]}
-          rows={CONTENT_ROWS}
-        />
       </Story.Section>
 
       <Story.Section title="Sizes">

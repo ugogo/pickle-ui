@@ -15,12 +15,12 @@ The package documents its installed version. Paths below start at `node_modules/
    - § Forms for any form.
    - § Recipes for a toast, a form in a dialog, a confirmation that waits for a request, an overlay opened from a menu item, a labelled field, a tooltip on a disabled button.
    - § Theming for tokens, brand colors, `data-slot` and the variant attributes.
-4. **Read each component's usage stories**: `src/components/<Name>.stories.tsx`, or `src/components/form/<Name>.stories.tsx` for a form control. Start at `export const Default`: every story from there to `All` is a composition to copy, and the code above it serves `All`. Stories import from `./<Name>`: in an app, import from the subpath.
+4. **Read each component's usage stories**: `src/components/<Name>.stories.tsx` (`form/<Name>` for a form control, `layout/<Name>` for `Flex`, `Grid` and the stacks). Start at `export const Default`: every story from there to `All` is a composition to copy, and the code above it serves `All`. Stories import from `./<Name>`: in an app, import from the subpath.
 5. **Read the source for a prop the stories don't show**: `<Name>.tsx` beside the stories. The `tv` block at the top holds the variant values (`helpers/layout.ts` for `Flex`, `Grid` and the stacks), each `<Name><Part>Props` type holds a part's own props, and the comments above the parts hold their constraints. A part typed `React.ComponentProps<typeof …Primitive.X>` takes the props of that Base UI part, documented at `https://base-ui.com/react/components/<name>`.
 6. **Write the UI** by the [rules](#rules).
 7. **Typecheck and run the project's tests.** You are done when both pass and every rule holds for the code you wrote.
 
-`All`, the last story of a file, is the library's review page. It draws with `helpers/Story`, which the package doesn't export: leave it.
+`All`, the last story of most files, is the library's review page. It draws with `helpers/Story`, which the package doesn't export: leave it.
 
 ## Choose a component
 

@@ -107,7 +107,7 @@ function FormContent({ onDone }: ContentProps) {
           Make changes to your profile, then save when you are done.
         </Dialog.Description>
       </Dialog.Header>
-      <Dialog.Panel className="space-y-6">
+      <Dialog.Panel className="space-y-4">
         <Form.Field label="Name" name="name">
           <Form.Input autoComplete="name" />
         </Form.Field>
@@ -201,6 +201,7 @@ const CONTENTS: Record<string, React.ComponentType<ContentProps>> = {
   'no-close': NoCloseContent,
 };
 
+/** `Dialog.Panel` scrolls between the header and the footer, which stay in view. */
 export const Default: StoryDefinition = {
   render: () => (
     <Dialog>
@@ -210,55 +211,11 @@ export const Default: StoryDefinition = {
           <Dialog.Title>Release notes</Dialog.Title>
           <Dialog.Description>What changed in version 1.0.</Dialog.Description>
         </Dialog.Header>
-        <Text>Dialogs animate in and out, and keep focus inside until they close.</Text>
-        <Dialog.Footer>
-          <Dialog.Close render={<Button />}>Got it</Dialog.Close>
-        </Dialog.Footer>
-      </Dialog.Content>
-    </Dialog>
-  ),
-};
-
-/** `open` and `onOpenChange` control the dialog, here to close it once an action is done. */
-export const Controlled: StoryDefinition = {
-  render: () => {
-    const [open, setOpen] = React.useState(false);
-
-    return (
-      <Dialog onOpenChange={setOpen} open={open}>
-        <Dialog.Trigger render={<Button variant="outline" />}>Sign out</Dialog.Trigger>
-        <Dialog.Content showCloseButton={false} size="sm">
-          <Dialog.Header>
-            <Dialog.Title>Session expiring</Dialog.Title>
-            <Dialog.Description>You will be signed out in two minutes.</Dialog.Description>
-          </Dialog.Header>
-          <Dialog.Footer>
-            <Dialog.Close render={<Button variant="outline" />}>Sign out</Dialog.Close>
-            <Button onClick={() => setOpen(false)}>Stay signed in</Button>
-          </Dialog.Footer>
-        </Dialog.Content>
-      </Dialog>
-    );
-  },
-};
-
-/** `Dialog.Panel` scrolls between the header and the footer, which stay in view. */
-export const ScrollingPanel: StoryDefinition = {
-  render: () => (
-    <Dialog>
-      <Dialog.Trigger render={<Button variant="outline" />}>Changelog</Dialog.Trigger>
-      <Dialog.Content>
-        <Dialog.Header>
-          <Dialog.Title>Changelog</Dialog.Title>
-          <Dialog.Description>Every release since version 1.0.</Dialog.Description>
-        </Dialog.Header>
-        <Dialog.Panel className="grid gap-2">
-          {Array.from({ length: 30 }, (_, index) => (
-            <Text key={index}>Version 1.{30 - index}.0 fixes a bug.</Text>
-          ))}
+        <Dialog.Panel>
+          <Text>Dialogs animate in and out, and keep focus inside until they close.</Text>
         </Dialog.Panel>
         <Dialog.Footer>
-          <Dialog.Close render={<Button />}>Close</Dialog.Close>
+          <Dialog.Close render={<Button />}>Got it</Dialog.Close>
         </Dialog.Footer>
       </Dialog.Content>
     </Dialog>
@@ -291,7 +248,7 @@ export const WithForm: StoryDefinition = {
               <Dialog.Title>Edit profile</Dialog.Title>
               <Dialog.Description>Make changes, then save when you are done.</Dialog.Description>
             </Dialog.Header>
-            <Dialog.Panel className="space-y-6">
+            <Dialog.Panel className="space-y-4">
               <Form.Field label="Name" name="name">
                 <Form.Input autoComplete="name" />
               </Form.Field>
@@ -317,8 +274,13 @@ export const All: StoryDefinition = {
       <Story.Section title="Sizes and content">
         <Story.Matrix Cell={DialogMatrixCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
-      <Story.Section title="Nested">
-        <NestedDialog />
+      <Story.Section title="Edge cases">
+        <div className="grid justify-items-start gap-3">
+          <Text tone="muted" variant="small">
+            Nested: the first dialog fades and shrinks behind the next one
+          </Text>
+          <NestedDialog />
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

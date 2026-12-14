@@ -30,7 +30,7 @@ const CASE_COLUMNS: {
     props: { description: 'Shown on your profile.' },
   },
   {
-    description: 'Under the description, which stays',
+    description: 'error, under the description, which stays',
     key: 'error',
     label: 'Error',
     props: { description: 'Shown on your profile.', error: 'Fix this before you save.' },
@@ -128,42 +128,6 @@ export const Validation: StoryDefinition = {
           <Form.Textarea placeholder="Tell us about yourself" />
         </Form.Field>
         <Form.Button type="submit">Save</Form.Button>
-      </Form>
-    );
-  },
-};
-
-/** `error` replaces the message React Hook Form holds, for one the server returns. */
-export const ErrorState: StoryDefinition = {
-  name: 'Error',
-  render: () => {
-    const form = useForm({ defaultValues: { username: 'ada' } });
-
-    return (
-      <Form className="max-w-xs" form={form} onSubmit={() => {}}>
-        <Form.Field
-          description="Shown on your profile."
-          error="This username is taken."
-          label="Username"
-          name="username"
-        >
-          <Form.Input autoComplete="username" />
-        </Form.Field>
-      </Form>
-    );
-  },
-};
-
-/** A control with a `label` of its own needs none on the field. */
-export const ControlLabel: StoryDefinition = {
-  render: () => {
-    const form = useForm({ defaultValues: { productUpdates: true } });
-
-    return (
-      <Form className="max-w-xs" form={form} onSubmit={() => {}}>
-        <Form.Field description="At most one email a month." name="productUpdates">
-          <Form.Switch label="Email me about new features" />
-        </Form.Field>
       </Form>
     );
   },

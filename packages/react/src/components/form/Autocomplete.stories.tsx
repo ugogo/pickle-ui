@@ -13,7 +13,6 @@ import {
   type ComponentMatrixRow,
   Story,
 } from '../helpers/Story';
-import { Text } from '../Text';
 import { Autocomplete } from './Autocomplete';
 import { Form } from './Form';
 
@@ -79,12 +78,11 @@ const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' })[] = [
 ];
 
 const FEATURE_COLUMNS: ComponentMatrixColumn[] = [
-  { description: 'A label wired to the input', key: 'label', label: 'Label' },
-  { description: 'filter prop', key: 'filter', label: 'Custom filter' },
-  { description: 'mode="both"', key: 'inline', label: 'Inline completion' },
   { description: 'Autocomplete.Status', key: 'status', label: 'Status' },
   { description: 'Several values, kept by the app', key: 'tags', label: 'Creatable tags' },
 ];
+
+const FEATURE_ROWS = [{ description: 'Type to try it', key: 'example', label: 'Example' }];
 
 function CountedFruit() {
   const [text, setText] = React.useState('');
@@ -168,9 +166,7 @@ function CreatableTags() {
 }
 
 function FeatureCell({ column }: ComponentMatrixCellProps) {
-  const Feature = FEATURES[column.key];
-
-  return <Feature />;
+  return column.key === 'status' ? <CountedFruit /> : <CreatableTags />;
 }
 
 function FruitAutocomplete({
@@ -212,39 +208,10 @@ function FruitList() {
   );
 }
 
-function InlineFruit() {
-  return (
-    <Autocomplete items={FRUITS} mode="both">
-      <Autocomplete.Input aria-label="Fruit (inline)" placeholder="Type, then arrow down" />
-      <Autocomplete.Content>
-        <FruitList />
-      </Autocomplete.Content>
-    </Autocomplete>
-  );
-}
-
 function isMissing(items: string[], text: string) {
   const name = text.trim().toLowerCase();
 
   return name !== '' && !items.some((item) => item.toLowerCase() === name);
-}
-
-function LabelledFruit() {
-  return (
-    <Autocomplete defaultValue="Mango" items={FRUITS}>
-      <div className="flex w-full flex-col gap-2">
-        <label htmlFor="favorite-fruit">
-          <Text as="span" className="font-medium">
-            Favorite fruit
-          </Text>
-        </label>
-        <Autocomplete.Input id="favorite-fruit" placeholder="Any fruit…" showClear />
-      </div>
-      <Autocomplete.Content>
-        <FruitList />
-      </Autocomplete.Content>
-    </Autocomplete>
-  );
 }
 
 function SizeCell({ column, row }: ComponentMatrixCellProps) {
@@ -254,20 +221,6 @@ function SizeCell({ column, row }: ComponentMatrixCellProps) {
   return <FruitAutocomplete clearable={clearable} filled size={size} />;
 }
 
-function StartsWithFruit() {
-  return (
-    <Autocomplete
-      filter={(fruit, query) => fruit.toLowerCase().startsWith(query.toLowerCase())}
-      items={FRUITS}
-    >
-      <Autocomplete.Input aria-label="Fruit (starts with)" placeholder="Type the first letters" />
-      <Autocomplete.Content>
-        <FruitList />
-      </Autocomplete.Content>
-    </Autocomplete>
-  );
-}
-
 function StateCell({ column, row }: ComponentMatrixCellProps) {
   const { props } = STATE_COLUMNS.find((state) => state.key === column.key)!;
   const { clearable } = INPUT_ROWS.find((item) => item.key === row.key)!;
@@ -275,14 +228,7 @@ function StateCell({ column, row }: ComponentMatrixCellProps) {
   return <FruitAutocomplete {...props} clearable={clearable} />;
 }
 
-const FEATURES: Record<string, () => React.ReactNode> = {
-  filter: StartsWithFruit,
-  inline: InlineFruit,
-  label: LabelledFruit,
-  status: CountedFruit,
-  tags: CreatableTags,
-};
-
+/** Without `Autocomplete.Empty`, text that matches nothing shows no popup. */
 export const Default: StoryDefinition = {
   render: () => (
     <Autocomplete items={['Apple', 'Banana', 'Cherry', 'Mango', 'Orange', 'Pear']}>
@@ -293,6 +239,7 @@ export const Default: StoryDefinition = {
         showClear
       />
       <Autocomplete.Content>
+        <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
         <Autocomplete.List>
           {(fruit: string) => (
             <Autocomplete.Item key={fruit} value={fruit}>
@@ -334,72 +281,6 @@ export const Grouped: StoryDefinition = {
       </Autocomplete.Content>
     </Autocomplete>
   ),
-};
-
-/** Without `Autocomplete.Empty`, text that matches nothing shows no popup. */
-export const WithEmptyMessage: StoryDefinition = {
-  render: () => (
-    <Autocomplete items={['Apple', 'Banana', 'Cherry', 'Mango', 'Orange', 'Pear']}>
-      <Autocomplete.Input aria-label="Fruit" className="max-w-xs" placeholder="Type “zzz”" />
-      <Autocomplete.Content>
-        <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
-        <Autocomplete.List>
-          {(fruit: string) => (
-            <Autocomplete.Item key={fruit} value={fruit}>
-              {fruit}
-            </Autocomplete.Item>
-          )}
-        </Autocomplete.List>
-      </Autocomplete.Content>
-    </Autocomplete>
-  ),
-};
-
-/** The app adds the typed text to `items` as a last one, and keeps it once picked. */
-export const Creatable: StoryDefinition = {
-  render: () => {
-    const [fruits, setFruits] = React.useState(['Apple', 'Banana', 'Cherry']);
-    const [text, setText] = React.useState('');
-    const name = text.trim();
-    const isNew =
-      name !== '' && !fruits.some((fruit) => fruit.toLowerCase() === name.toLowerCase());
-
-    return (
-      <Autocomplete
-        items={isNew ? [...fruits, name] : fruits}
-        onValueChange={(nextText, { reason }) => {
-          setText(nextText);
-
-          if (reason === 'item-press') {
-            setFruits([...new Set([...fruits, nextText])]);
-          }
-        }}
-        value={text}
-      >
-        <Autocomplete.Input
-          aria-label="Fruit"
-          className="max-w-xs"
-          placeholder="Type a new fruit…"
-        />
-        <Autocomplete.Content>
-          <Autocomplete.List>
-            {(fruit: string) => (
-              <Autocomplete.Item key={fruit} value={fruit}>
-                {fruits.includes(fruit) ? (
-                  fruit
-                ) : (
-                  <>
-                    <IconPlus aria-hidden="true" className="text-muted-foreground" />
-                    Create "{fruit}"
-                  </>
-                )}
-              </Autocomplete.Item>
-            )}
-          </Autocomplete.List>
-        </Autocomplete.Content>
-      </Autocomplete>
-    );
-  },
 };
 
 export const InForm: StoryDefinition = {
@@ -464,7 +345,7 @@ export const All: StoryDefinition = {
           cellClassName="*:w-full"
           cellWidth="14rem"
           columns={FEATURE_COLUMNS}
-          rows={[{ description: 'Type to try it', key: 'example', label: 'Example' }]}
+          rows={FEATURE_ROWS}
         />
       </Story.Section>
     </Story.Layout>

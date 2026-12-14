@@ -10,7 +10,7 @@ import {
 
 import { Alert, type AlertProps } from './Alert';
 import { Button } from './Button';
-import { Story } from './helpers/Story';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
   component: Alert,
@@ -20,43 +20,64 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const VARIANTS: {
-  description: string;
-  icon: typeof IconInfoCircle;
-  title: string;
-  variant: NonNullable<AlertProps['variant']>;
-}[] = [
-  {
-    description: 'You can add components to your app using the CLI.',
-    icon: IconTerminal2,
-    title: 'Heads up!',
-    variant: 'default',
-  },
-  {
-    description: 'A new version is available. Reload to get the latest.',
-    icon: IconInfoCircle,
-    title: 'Update available',
-    variant: 'info',
-  },
-  {
-    description: 'Your changes have been saved and published.',
-    icon: IconCircleCheck,
-    title: 'Saved',
-    variant: 'success',
-  },
-  {
-    description: 'Your trial ends in 3 days. Add a payment method to continue.',
-    icon: IconAlertTriangle,
-    title: 'Trial ending soon',
-    variant: 'warning',
-  },
-  {
-    description: 'We could not reach the server. Check your connection.',
-    icon: IconAlertCircle,
-    title: 'Something went wrong',
-    variant: 'destructive',
-  },
+const CONTENT_COLUMNS = [
+  { description: 'Icon, title and description', key: 'description', label: 'With description' },
+  { description: 'Icon and title', key: 'title', label: 'Title only' },
+  { description: 'Title and description', key: 'no-icon', label: 'Without icon' },
 ];
+
+const VARIANT_ROWS = [
+  { description: 'A neutral notice', key: 'default', label: 'Default' },
+  { description: 'Something worth knowing', key: 'info', label: 'Info' },
+  { description: 'An action that worked', key: 'success', label: 'Success' },
+  { description: 'Something to act on soon', key: 'warning', label: 'Warning' },
+  { description: 'A failure', key: 'destructive', label: 'Destructive' },
+];
+
+const CONTENT: Record<string, { description: string; icon: typeof IconInfoCircle; title: string }> =
+  {
+    default: {
+      description: 'You can add components to your app using the CLI.',
+      icon: IconTerminal2,
+      title: 'Heads up!',
+    },
+    destructive: {
+      description: 'We could not reach the server. Check your connection.',
+      icon: IconAlertCircle,
+      title: 'Something went wrong',
+    },
+    info: {
+      description: 'A new version is available. Reload to get the latest.',
+      icon: IconInfoCircle,
+      title: 'Update available',
+    },
+    success: {
+      description: 'Your changes have been saved and published.',
+      icon: IconCircleCheck,
+      title: 'Saved',
+    },
+    warning: {
+      description: 'Your trial ends in 3 days. Add a payment method to continue.',
+      icon: IconAlertTriangle,
+      title: 'Trial ending soon',
+    },
+  };
+
+function AlertCell({ column, row }: ComponentMatrixCellProps) {
+  const { description, icon: Icon, title } = CONTENT[row.key];
+
+  return (
+    <Alert className="w-52" variant={row.key as NonNullable<AlertProps['variant']>}>
+      {column.key === 'no-icon' ? null : (
+        <Alert.Icon>
+          <Icon />
+        </Alert.Icon>
+      )}
+      <Alert.Title>{title}</Alert.Title>
+      {column.key === 'title' ? null : <Alert.Description>{description}</Alert.Description>}
+    </Alert>
+  );
+}
 
 /**
  * `role="alert"` announces a failure that follows a user action. A notice that
@@ -79,45 +100,12 @@ export const Default: StoryDefinition = {
   ),
 };
 
-export const WithoutIcon: StoryDefinition = {
-  render: () => (
-    <Alert variant="info">
-      <Alert.Title>Scheduled maintenance</Alert.Title>
-      <Alert.Description>The dashboard is read-only on Sunday from 2 to 4 AM.</Alert.Description>
-      <Alert.Action>
-        <Button variant="ghost">Dismiss</Button>
-      </Alert.Action>
-    </Alert>
-  ),
-};
-
-export const TitleOnly: StoryDefinition = {
-  render: () => (
-    <Alert role="status" variant="success">
-      <Alert.Icon>
-        <IconCircleCheck />
-      </Alert.Icon>
-      <Alert.Title>Invitation sent to 3 people.</Alert.Title>
-    </Alert>
-  ),
-};
-
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Alert">
+    <Story.Layout className="max-w-6xl" title="Alert">
       <Story.Section title="Variants">
-        <div className="space-y-4">
-          {VARIANTS.map(({ description, icon: Icon, title, variant }) => (
-            <Alert key={variant} variant={variant}>
-              <Alert.Icon>
-                <Icon />
-              </Alert.Icon>
-              <Alert.Title>{title}</Alert.Title>
-              <Alert.Description>{description}</Alert.Description>
-            </Alert>
-          ))}
-        </div>
+        <Story.Matrix Cell={AlertCell} columns={CONTENT_COLUMNS} rows={VARIANT_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

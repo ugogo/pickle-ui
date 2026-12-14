@@ -20,32 +20,43 @@ type CheckboxSize = NonNullable<CheckboxProps['size']>;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const STATE_COLUMNS: {
+  description: string;
   key: string;
   label: string;
   props: Partial<CheckboxProps>;
 }[] = [
-  { key: 'unchecked', label: 'Unchecked', props: {} },
-  { key: 'checked', label: 'Checked', props: { defaultChecked: true } },
-  { key: 'indeterminate', label: 'Mixed', props: { indeterminate: true } },
+  { description: 'The default', key: 'unchecked', label: 'Unchecked', props: {} },
   {
+    description: 'defaultChecked',
+    key: 'checked',
+    label: 'Checked',
+    props: { defaultChecked: true },
+  },
+  {
+    description: 'indeterminate',
+    key: 'indeterminate',
+    label: 'Mixed',
+    props: { indeterminate: true },
+  },
+  {
+    description: 'Keyboard focus',
     key: 'focus',
     label: 'Focus',
     props: { className: 'pseudo-focus-visible', defaultChecked: true },
   },
   {
+    description: 'aria-invalid',
     key: 'invalid',
     label: 'Invalid',
     props: { 'aria-invalid': true, defaultChecked: true },
   },
-  { key: 'disabled', label: 'Disabled', props: { disabled: true } },
+  { description: 'disabled', key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const SIZE_ROWS: {
-  key: CheckboxSize;
-  label: string;
-}[] = [
-  { key: 'md', label: 'Medium' },
-  { key: 'sm', label: 'Small' },
+const SIZE_ROWS = [
+  { description: 'size="sm"', key: 'sm', label: 'Small' },
+  { description: 'size="md", the default', key: 'md', label: 'Medium' },
+  { description: 'label, at the default size', key: 'label', label: 'With a label' },
 ];
 
 const STATE_PROPS = Object.fromEntries(
@@ -53,6 +64,10 @@ const STATE_PROPS = Object.fromEntries(
 ) as Record<string, Partial<CheckboxProps>>;
 
 function CheckboxStateCell({ column, row }: ComponentMatrixCellProps) {
+  if (row.key === 'label') {
+    return <Checkbox label={column.label} {...STATE_PROPS[column.key]} />;
+  }
+
   return (
     <Checkbox
       aria-label={`${row.label} ${column.label}`}
@@ -64,27 +79,6 @@ function CheckboxStateCell({ column, row }: ComponentMatrixCellProps) {
 
 export const Default: StoryDefinition = {
   args: { label: 'Accept terms' },
-};
-
-export const LabelWithLink: StoryDefinition = {
-  render: () => (
-    <Checkbox
-      label={
-        <>
-          I accept the{' '}
-          <a className="underline" href="#terms">
-            terms of service
-          </a>
-          , including the billing terms.
-        </>
-      }
-    />
-  ),
-};
-
-/** Without a `label`, name the checkbox with `aria-label`, as in a table row. */
-export const WithoutLabel: StoryDefinition = {
-  render: () => <Checkbox aria-label="Select Ada Lovelace" />,
 };
 
 export const Controlled: StoryDefinition = {
@@ -115,7 +109,17 @@ export const InForm: StoryDefinition = {
     return (
       <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
         <Form.Field name="terms">
-          <Form.Checkbox label="I agree to the terms of service" />
+          <Form.Checkbox
+            label={
+              <>
+                I agree to the{' '}
+                <a className="underline" href="#terms">
+                  terms of service
+                </a>
+                , including the billing terms.
+              </>
+            }
+          />
         </Form.Field>
         <Form.Button type="submit">Create account</Form.Button>
       </Form>
@@ -134,10 +138,6 @@ export const All: StoryDefinition = {
           columns={STATE_COLUMNS}
           rows={SIZE_ROWS}
         />
-      </Story.Section>
-
-      <Story.Section title="Label">
-        <Checkbox disabled label="Disabled" />
       </Story.Section>
     </Story.Layout>
   ),

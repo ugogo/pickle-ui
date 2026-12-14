@@ -4,8 +4,8 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
-import { YStack } from '../YStack';
 import { Form } from './Form';
 import { RadioGroup, type RadioGroupItemProps } from './RadioGroup';
 

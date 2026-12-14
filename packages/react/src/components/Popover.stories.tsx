@@ -119,19 +119,24 @@ export const All: StoryDefinition = {
       <Story.Section title="Alignment and trigger styles">
         <Story.Matrix Cell={PopoverMatrixCell} columns={TRIGGER_COLUMNS} rows={ALIGN_ROWS} />
       </Story.Section>
-      <Story.Section title="Taller than the screen">
-        <Popover>
-          <Popover.Trigger render={<Button variant="outline" />}>Changelog</Popover.Trigger>
-          <Popover.Content>
-            <Popover.Header>
-              <Popover.Title>Changelog</Popover.Title>
-              <Popover.Description>The content scrolls inside the popover.</Popover.Description>
-            </Popover.Header>
-            {Array.from({ length: 30 }, (_, index) => (
-              <Text key={index}>Version 1.{30 - index}.0 fixes a bug.</Text>
-            ))}
-          </Popover.Content>
-        </Popover>
+      <Story.Section title="Edge cases">
+        <div className="grid justify-items-start gap-3">
+          <Text tone="muted" variant="small">
+            Taller than the screen
+          </Text>
+          <Popover>
+            <Popover.Trigger render={<Button variant="outline" />}>Changelog</Popover.Trigger>
+            <Popover.Content>
+              <Popover.Header>
+                <Popover.Title>Changelog</Popover.Title>
+                <Popover.Description>The content scrolls inside the popover.</Popover.Description>
+              </Popover.Header>
+              {Array.from({ length: 30 }, (_, index) => (
+                <Text key={index}>Version 1.{30 - index}.0 fixes a bug.</Text>
+              ))}
+            </Popover.Content>
+          </Popover>
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

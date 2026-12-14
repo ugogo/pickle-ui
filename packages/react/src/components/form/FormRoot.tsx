@@ -13,7 +13,7 @@ import { tv } from '../../lib/tv';
 const formRoot = tv({
   slots: {
     // Unlike coss, fields get their spacing: most forms want it, and `className` replaces it.
-    base: 'space-y-6',
+    base: 'space-y-4',
   },
 });
 

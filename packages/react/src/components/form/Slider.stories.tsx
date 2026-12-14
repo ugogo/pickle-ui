@@ -25,7 +25,6 @@ const MODE_ROWS = [
 const SCALE_COLUMNS = [
   { key: 'default', label: 'Default scale' },
   { key: 'stepped', label: 'Stepped marks' },
-  { key: 'wide', label: 'Wide range' },
 ];
 
 function SliderMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -35,7 +34,7 @@ function SliderMatrixCell({ column, row }: ComponentMatrixCellProps) {
 function SliderPreview({ columnKey, rowKey }: { columnKey: string; rowKey: string }) {
   const isRange = rowKey === 'range';
   const isStepped = columnKey === 'stepped';
-  const max = columnKey === 'wide' ? 500 : isStepped ? 12 : 100;
+  const max = isStepped ? 12 : 100;
   const value = isRange ? [max * 0.25, max * 0.75] : [max * 0.45];
 
   return (
@@ -63,27 +62,14 @@ export const Default: StoryDefinition = {
   args: { 'aria-label': 'Volume', className: 'max-w-sm', defaultValue: 40 },
 };
 
-export const WithLabel: StoryDefinition = {
-  render: () => (
-    <Slider className="max-w-sm" defaultValue={45}>
-      <div className="mb-3 flex items-center justify-between">
-        <Slider.Label>Intensity</Slider.Label>
-        <Slider.Value />
-      </div>
-    </Slider>
-  ),
-};
-
-/** An array value draws a thumb per number, named "Price minimum" and "Price maximum". */
-export const Range: StoryDefinition = {
-  render: () => <Slider aria-label="Price" className="max-w-sm" defaultValue={[20, 80]} />,
-};
-
-/** `Slider.Marks` sits after the slider and takes the same `max` and `step`. */
-export const WithMarks: StoryDefinition = {
+/**
+ * An array value draws a thumb per number, named "Months minimum" and "Months maximum".
+ * `Slider.Marks` sits after the slider and takes the same `max` and `step`.
+ */
+export const RangeWithMarks: StoryDefinition = {
   render: () => (
     <div className="max-w-sm">
-      <Slider aria-label="Months" defaultValue={6} max={12} step={1} />
+      <Slider aria-label="Months" defaultValue={[3, 9]} max={12} step={1} />
       <Slider.Marks labelInterval={2} max={12} step={1} />
     </div>
   ),

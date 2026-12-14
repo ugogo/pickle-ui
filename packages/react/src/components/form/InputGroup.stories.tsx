@@ -8,7 +8,6 @@ import { z } from 'zod/v4';
 
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
-import { Checkbox } from './Checkbox';
 import { Form } from './Form';
 import { InputGroup, type InputGroupInputProps } from './InputGroup';
 
@@ -39,19 +38,9 @@ const PATTERN_ROWS = [
     label: 'Password',
   },
   {
-    description: 'Leading text addon',
-    key: 'currency',
-    label: 'Currency',
-  },
-  {
     description: 'Trailing text addon',
     key: 'domain',
     label: 'Domain',
-  },
-  {
-    description: 'Trailing checkbox',
-    key: 'checkbox',
-    label: 'Checkbox',
   },
   {
     description: 'align="block-start"',
@@ -70,6 +59,8 @@ const SIZE_COLUMNS = [
   { key: 'md', label: 'md' },
   { key: 'lg', label: 'lg' },
 ];
+
+const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];
 
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const inputProps = {
@@ -93,15 +84,6 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     return <PasswordInputGroupCell {...inputProps} />;
   }
 
-  if (row.key === 'currency') {
-    return (
-      <InputGroup className="w-full max-w-64">
-        <InputGroup.Input aria-label="Amount in USD" defaultValue="1200" {...inputProps} />
-        <InputGroup.Addon>$</InputGroup.Addon>
-      </InputGroup>
-    );
-  }
-
   if (row.key === 'domain') {
     return (
       <InputGroup className="w-full max-w-64">
@@ -111,17 +93,6 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
           {...inputProps}
         />
         <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
-      </InputGroup>
-    );
-  }
-
-  if (row.key === 'checkbox') {
-    return (
-      <InputGroup className="w-full max-w-64">
-        <InputGroup.Input aria-label="Pattern" placeholder="Find…" {...inputProps} />
-        <InputGroup.Addon align="inline-end">
-          <Checkbox disabled={inputProps.disabled} label="Regex" size="sm" />
-        </InputGroup.Addon>
       </InputGroup>
     );
   }
@@ -205,46 +176,6 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** An addon goes before the input, or after it with `align="inline-end"`. */
-export const WithText: StoryDefinition = {
-  render: () => (
-    <div className="grid max-w-sm gap-3">
-      <InputGroup>
-        <InputGroup.Input aria-label="Amount in USD" defaultValue="1200" inputMode="decimal" />
-        <InputGroup.Addon>$</InputGroup.Addon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroup.Input aria-label="Pickle subdomain ending in .dev" defaultValue="pickle" />
-        <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
-      </InputGroup>
-    </div>
-  ),
-};
-
-/** `InputGroup.Button` is a ghost icon button in a trailing addon. */
-export const WithButton: StoryDefinition = {
-  render: () => {
-    const [visible, setVisible] = React.useState(false);
-
-    return (
-      <InputGroup className="max-w-sm">
-        <InputGroup.Input
-          aria-label="Password"
-          autoComplete="current-password"
-          placeholder="Enter your password"
-          type={visible ? 'text' : 'password'}
-        />
-        <InputGroup.Button
-          aria-label={visible ? 'Hide password' : 'Show password'}
-          onClick={() => setVisible(!visible)}
-        >
-          {visible ? <IconEyeOff aria-hidden size={16} /> : <IconEye aria-hidden size={16} />}
-        </InputGroup.Button>
-      </InputGroup>
-    );
-  },
-};
-
 /** `align="block-end"` puts the addon under the control, as a toolbar. */
 export const WithTextarea: StoryDefinition = {
   render: () => (
@@ -260,23 +191,37 @@ export const WithTextarea: StoryDefinition = {
   ),
 };
 
-/** `Form.InputGroup.Input` is the bound part: the field names it and shows its error. */
+/**
+ * `Form.InputGroup.Input` is the bound part: the field names it and shows its error.
+ * `Button` is a ghost icon button in a trailing addon.
+ */
 export const InForm: StoryDefinition = {
   render: () => {
+    const [visible, setVisible] = React.useState(false);
     const form = useForm({
-      defaultValues: { website: '' },
-      resolver: zodResolver(z.object({ website: z.string().trim().min(1, 'Enter a domain.') })),
+      defaultValues: { password: '' },
+      resolver: zodResolver(
+        z.object({ password: z.string().min(8, 'Use at least 8 characters.') }),
+      ),
     });
 
     return (
       <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
-        <Form.Field label="Website" name="website">
+        <Form.Field label="Password" name="password">
           <Form.InputGroup>
-            <Form.InputGroup.Addon>https://</Form.InputGroup.Addon>
-            <Form.InputGroup.Input inputMode="url" placeholder="pickle.dev" />
+            <Form.InputGroup.Input
+              autoComplete="new-password"
+              type={visible ? 'text' : 'password'}
+            />
+            <Form.InputGroup.Button
+              aria-label={visible ? 'Hide password' : 'Show password'}
+              onClick={() => setVisible(!visible)}
+            >
+              {visible ? <IconEyeOff aria-hidden size={16} /> : <IconEye aria-hidden size={16} />}
+            </Form.InputGroup.Button>
           </Form.InputGroup>
         </Form.Field>
-        <Form.Button type="submit">Save website</Form.Button>
+        <Form.Button type="submit">Create account</Form.Button>
       </Form>
     );
   },
@@ -300,7 +245,7 @@ export const All: StoryDefinition = {
           Cell={SizeMatrixCell}
           cellWidth="16rem"
           columns={SIZE_COLUMNS}
-          rows={[{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }]}
+          rows={SIZE_ROWS}
         />
       </Story.Section>
     </Story.Layout>

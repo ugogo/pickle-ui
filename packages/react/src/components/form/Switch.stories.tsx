@@ -42,17 +42,14 @@ const STATE_PROPS = Object.fromEntries(
   STATE_COLUMNS.map((state) => [state.key, state.props]),
 ) as Record<string, Partial<SwitchProps>>;
 
+const SWITCH_ROWS = [{ key: 'switch', label: 'Switch' }];
+
 function SwitchStateCell({ column }: ComponentMatrixCellProps) {
   return <Switch label={column.label} {...STATE_PROPS[column.key]} />;
 }
 
 export const Default: StoryDefinition = {
   args: { defaultChecked: true, label: 'Notifications' },
-};
-
-/** Without a `label`, name the switch with `aria-label`, as in a table row. */
-export const WithoutLabel: StoryDefinition = {
-  render: () => <Switch aria-label="Enable Ada Lovelace" defaultChecked />,
 };
 
 export const Controlled: StoryDefinition = {
@@ -96,14 +93,19 @@ export const All: StoryDefinition = {
           Cell={SwitchStateCell}
           cellWidth="9rem"
           columns={STATE_COLUMNS}
-          rows={[{ key: 'switch', label: 'Switch' }]}
+          rows={SWITCH_ROWS}
         />
       </Story.Section>
 
-      <Story.Section title="Right to left">
-        <div className="flex gap-6" dir="rtl">
-          <Switch label="مطفأ" />
-          <Switch defaultChecked label="مفعّل" />
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Right to left
+          </Text>
+          <div className="flex gap-6" dir="rtl">
+            <Switch label="مطفأ" />
+            <Switch defaultChecked label="مفعّل" />
+          </div>
         </div>
       </Story.Section>
     </Story.Layout>

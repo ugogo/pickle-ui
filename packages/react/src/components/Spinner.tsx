@@ -5,7 +5,8 @@ import { tv } from '../lib/tv';
 
 const spinner = tv({
   slots: {
-    base: 'animate-spin',
+    // A turn in 0.6s: Tailwind's default second reads as slow on a small ring.
+    base: 'animate-spin [animation-duration:0.6s]',
   },
 });
 

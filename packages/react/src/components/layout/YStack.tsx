@@ -1,5 +1,5 @@
+import { type RenderSeparator, separate } from '../helpers/separate';
 import { Flex, type FlexProps } from './Flex';
-import { type RenderSeparator, separate } from './helpers/separate';
 
 type YStackProps = Omit<FlexProps, 'direction'> & {
   /**
