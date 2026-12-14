@@ -1,8 +1,10 @@
-import { type useRender } from '@base-ui/react/use-render';
+'use client';
+
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
-import { RenderElement } from './helpers/render-element';
 import { focus } from './styles/focus';
 
 const badgeVariants = tv({
@@ -48,17 +50,20 @@ const badgeVariants = tv({
 interface BadgeProps extends useRender.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
 
 /** Use `render` for a badge that is a link or a button: `<Badge render={<a href="/inbox" />}>`. */
-function Badge({ className, size = 'md', variant = 'default', ...props }: BadgeProps) {
-  return (
-    <RenderElement
-      className={badgeVariants({ className, size, variant })}
-      data-size={size}
-      data-slot="badge"
-      data-variant={variant}
-      defaultTagName="span"
-      {...props}
-    />
-  );
+function Badge({ className, ref, render, size = 'md', variant = 'default', ...props }: BadgeProps) {
+  const defaultProps = {
+    className: badgeVariants({ className, size, variant }),
+    'data-size': size,
+    'data-slot': 'badge',
+    'data-variant': variant,
+  };
+
+  return useRender({
+    defaultTagName: 'span',
+    props: mergeProps<'span'>(defaultProps, props),
+    ref,
+    render,
+  });
 }
 
 export { Badge, badgeVariants };

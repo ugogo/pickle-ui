@@ -1,9 +1,11 @@
+'use client';
+
 import type * as React from 'react';
 
-import { type useRender } from '@base-ui/react/use-render';
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 
 import { tv } from '../lib/tv';
-import { RenderElement } from './helpers/render-element';
 import { type TextProps, textVariants } from './Text';
 
 const card = tv({
@@ -52,21 +54,31 @@ function CardContent({ className, ...props }: CardContentProps) {
   return <div className={styles.content({ className })} data-slot="card-content" {...props} />;
 }
 
-function CardDescription({ className, truncate, weight, ...props }: CardDescriptionProps) {
-  return (
-    <RenderElement
-      {...textProps({
-        className: styles.description({ className }),
-        tone: 'muted',
-        truncate,
-        variant: 'body',
-        weight,
-      })}
-      data-slot="card-description"
-      defaultTagName="p"
-      {...props}
-    />
-  );
+function CardDescription({
+  className,
+  ref,
+  render,
+  truncate,
+  weight,
+  ...props
+}: CardDescriptionProps) {
+  const defaultProps = {
+    ...textProps({
+      className: styles.description({ className }),
+      tone: 'muted',
+      truncate,
+      variant: 'body',
+      weight,
+    }),
+    'data-slot': 'card-description',
+  };
+
+  return useRender({
+    defaultTagName: 'p',
+    props: mergeProps<'p'>(defaultProps, props),
+    ref,
+    render,
+  });
 }
 
 function CardFooter({ className, ...props }: CardFooterProps) {
@@ -77,26 +89,29 @@ function CardHeader({ className, ...props }: CardHeaderProps) {
   return <div className={styles.header({ className })} data-slot="card-header" {...props} />;
 }
 
-function CardRoot({ className, ...props }: CardProps) {
-  return (
-    <RenderElement
-      className={styles.base({ className })}
-      data-slot="card"
-      defaultTagName="div"
-      {...props}
-    />
-  );
+function CardRoot({ className, ref, render, ...props }: CardProps) {
+  const defaultProps = { className: styles.base({ className }), 'data-slot': 'card' };
+
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(defaultProps, props),
+    ref,
+    render,
+  });
 }
 
-function CardTitle({ className, truncate, weight, ...props }: CardTitleProps) {
-  return (
-    <RenderElement
-      {...textProps({ className: styles.title({ className }), truncate, variant: 'h3', weight })}
-      data-slot="card-title"
-      defaultTagName="h3"
-      {...props}
-    />
-  );
+function CardTitle({ className, ref, render, truncate, weight, ...props }: CardTitleProps) {
+  const defaultProps = {
+    ...textProps({ className: styles.title({ className }), truncate, variant: 'h3', weight }),
+    'data-slot': 'card-title',
+  };
+
+  return useRender({
+    defaultTagName: 'h3',
+    props: mergeProps<'h3'>(defaultProps, props),
+    ref,
+    render,
+  });
 }
 
 // What `Text` renders on its element, for the parts that render their own.

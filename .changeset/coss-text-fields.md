@@ -13,4 +13,3 @@ Align the text fields with coss ui.
 - `ColorPicker.Input`'s channels are Base UI number fields: one can be emptied while typing, and a number past the channel's range becomes its limit. The hex field keeps the text being typed.
 - `ColorPicker.Area` moves with the arrow keys, ten steps with Shift. `Area`, `HueSlider`, `AlphaSlider` and `FormatSelect` have English names that `aria-label` replaces.
 - A file `Input` centers its text. Select's trigger and Autocomplete's clear button reach 44px on touch screens.
-- `Slider` is a client module, so a Server Component can render it with an `aria-label`.
