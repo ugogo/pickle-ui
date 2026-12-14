@@ -119,7 +119,7 @@ describe('Button', () => {
     expect(link.className).toContain('border');
   });
 
-  it('marks a rendered element as disabled without the disabled attribute', () => {
+  it('marks a rendered element as disabled through aria-disabled', () => {
     render(
       <Button disabled render={<a href="/docs" />}>
         Documentation
@@ -128,7 +128,6 @@ describe('Button', () => {
 
     const link = screen.getByRole('link', { name: 'Documentation' });
     expect(link).toHaveAttribute('aria-disabled', 'true');
-    expect(link).not.toHaveAttribute('disabled');
   });
 
   it('keeps a disabled link out of reach', () => {
