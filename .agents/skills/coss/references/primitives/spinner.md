@@ -20,7 +20,7 @@ Manual deps from docs:
 ## Canonical imports
 
 ```tsx
-import { Spinner } from '@/components/ui/spinner';
+import { Spinner } from "@/components/ui/spinner"
 ```
 
 ## Minimal pattern
@@ -28,7 +28,7 @@ import { Spinner } from '@/components/ui/spinner';
 ```tsx
 <div className="flex items-center gap-2">
   <Spinner aria-label="Loading" />
-  <span className="text-muted-foreground text-sm">Loading data…</span>
+  <span className="text-sm text-muted-foreground">Loading data…</span>
 </div>
 ```
 
