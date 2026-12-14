@@ -29,8 +29,9 @@
 }
 
 @layer base {
+  /* `relative` anchors the dialog backdrops, which iOS 26 Safari positions absolutely. */
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground relative;
   }
 
   html {

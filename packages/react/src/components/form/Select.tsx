@@ -16,7 +16,7 @@ const select = tv({
     group: 'scroll-my-1',
     item: [
       popup.item,
-      'pr-8',
+      'pe-8',
       'focus:bg-accent focus:text-accent-foreground',
       '*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2',
     ],
@@ -71,6 +71,8 @@ type SelectContentProps = Pick<
   'align' | 'alignOffset' | 'side' | 'sideOffset'
 > &
   React.ComponentProps<typeof SelectPrimitive.Popup> & {
+    /** Props for Base UI's `Select.Portal`, such as `container`. */
+    portalProps?: SelectPrimitive.Portal.Props;
     position?: 'item-aligned' | 'popper';
   };
 type SelectGroupLabelProps = React.ComponentProps<typeof SelectPrimitive.GroupLabel>;
@@ -112,13 +114,14 @@ function SelectContent({
   alignOffset = 0,
   children,
   className,
+  portalProps,
   position = 'popper',
   side = 'bottom',
   sideOffset = 4,
   ...props
 }: SelectContentProps) {
   return (
-    <SelectPrimitive.Portal>
+    <SelectPrimitive.Portal {...portalProps}>
       <SelectPrimitive.Positioner
         align={align}
         alignItemWithTrigger={position === 'item-aligned'}

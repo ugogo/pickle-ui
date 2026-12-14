@@ -1,16 +1,16 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Drawer, type DrawerContentProps } from './Drawer';
+import { Drawer, type DrawerContentProps, type DrawerProps } from './Drawer';
 
 async function openDrawer() {
   fireEvent.click(screen.getByRole('button', { name: 'Open cart' }));
   return screen.findByRole('dialog', { name: 'Cart' });
 }
 
-function renderDrawer(contentProps?: DrawerContentProps) {
+function renderDrawer(contentProps?: DrawerContentProps, rootProps?: DrawerProps) {
   return render(
-    <Drawer>
+    <Drawer {...rootProps}>
       <Drawer.Trigger>Open cart</Drawer.Trigger>
       <Drawer.Content {...contentProps}>
         <Drawer.Header>
@@ -49,6 +49,22 @@ describe('Drawer', () => {
     renderDrawer();
 
     expect(await openDrawer()).toHaveAttribute('data-swipe-direction', 'right');
+  });
+
+  it('slides in from the left with side="left"', async () => {
+    renderDrawer(undefined, { side: 'left' });
+
+    expect(await openDrawer()).toHaveAttribute('data-swipe-direction', 'left');
+  });
+
+  it('renders in the portal container', async () => {
+    const container = document.createElement('div');
+
+    document.body.append(container);
+    renderDrawer({ portalProps: { container } });
+
+    expect(container).toContainElement(await openDrawer());
+    container.remove();
   });
 
   it('renders the variant it is given', async () => {

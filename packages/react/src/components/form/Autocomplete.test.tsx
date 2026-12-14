@@ -254,4 +254,23 @@ describe('Autocomplete', () => {
     expect(handlePick).toHaveBeenCalledExactlyOnceWith('Papaya');
     expect(getInput()).toHaveValue('Papaya');
   });
+
+  it('renders its popup in the portal container', () => {
+    const container = document.createElement('div');
+
+    document.body.append(container);
+    render(
+      <Autocomplete items={FRUITS}>
+        <Autocomplete.Input aria-label="Fruit" />
+        <Autocomplete.Content portalProps={{ container }}>
+          <Autocomplete.List>{renderItem}</Autocomplete.List>
+        </Autocomplete.Content>
+      </Autocomplete>,
+    );
+
+    type('a');
+
+    expect(container).toContainElement(screen.getByRole('option', { name: 'Apple' }));
+    container.remove();
+  });
 });

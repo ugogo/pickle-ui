@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
 import { Button } from './Button';
-import { Drawer, type DrawerContentProps } from './Drawer';
+import { Drawer, type DrawerContentProps, type DrawerProps } from './Drawer';
 import { Form } from './form/Form';
 import { Input } from './form/Input';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
@@ -87,11 +87,13 @@ const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
 
 function DrawerExample({
   content,
+  side,
   size,
   trigger,
   variant,
 }: {
   content: ExampleContent;
+  side?: DrawerProps['side'];
   size?: DrawerContentProps['size'];
   trigger: string;
   variant?: DrawerContentProps['variant'];
@@ -99,7 +101,7 @@ function DrawerExample({
   const [open, setOpen] = React.useState(false);
 
   return (
-    <Drawer onOpenChange={setOpen} open={open}>
+    <Drawer onOpenChange={setOpen} open={open} side={side}>
       <Drawer.Trigger render={<Button variant="outline" />}>{trigger}</Drawer.Trigger>
       <Drawer.Content showCloseButton={content === 'close-button'} size={size} variant={variant}>
         {content === 'form' ? <ProfileForm onSaved={() => setOpen(false)} /> : null}
@@ -174,6 +176,17 @@ function ProfileForm({ onSaved }: { onSaved: () => void }) {
   );
 }
 
+function SideCell({ column }: ComponentMatrixCellProps) {
+  return (
+    <DrawerExample
+      content="list"
+      side="left"
+      trigger="Open"
+      variant={column.key as DrawerContentProps['variant']}
+    />
+  );
+}
+
 function SizeCell({ column }: ComponentMatrixCellProps) {
   return (
     <DrawerExample content="form" size={column.key as DrawerContentProps['size']} trigger="Open" />
@@ -195,6 +208,14 @@ export const All: StoryDefinition = {
     <Story.Layout className="max-w-5xl" title="Drawer">
       <Story.Section title="Variants">
         <Story.Matrix Cell={VariantCell} columns={CONTENT_COLUMNS} rows={VARIANT_ROWS} />
+      </Story.Section>
+
+      <Story.Section title="From the left">
+        <Story.Matrix
+          Cell={SideCell}
+          columns={VARIANT_ROWS}
+          rows={[{ description: 'side="left" on the root', key: 'left', label: 'Left' }]}
+        />
       </Story.Section>
 
       <Story.Section title="Sizes">

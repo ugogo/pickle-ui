@@ -1,6 +1,6 @@
 export { Popover } from '../components/Popover';
 export type {
-  PopoverAnchorProps,
+  PopoverCloseProps,
   PopoverContentProps,
   PopoverDescriptionProps,
   PopoverHeaderProps,

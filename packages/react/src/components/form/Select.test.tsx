@@ -204,4 +204,23 @@ describe('Select', () => {
     expect(screen.getByRole('listbox')).toHaveClass('overflow-y-auto');
     expect(document.querySelector('[data-slot=select-content]')).not.toHaveClass('overflow-y-auto');
   });
+
+  it('renders its popup in the portal container', () => {
+    const container = document.createElement('div');
+
+    document.body.append(container);
+    render(
+      <Select defaultOpen>
+        <Select.Trigger aria-label="Theme">
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content portalProps={{ container }}>
+          <Select.Item value="light">Light</Select.Item>
+        </Select.Content>
+      </Select>,
+    );
+
+    expect(container).toContainElement(screen.getByRole('option', { name: 'Light' }));
+    container.remove();
+  });
 });

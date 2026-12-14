@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import * as React from 'react';
+
 import { AlertDialog, type AlertDialogContentProps, type AlertDialogProps } from './AlertDialog';
 import { Button } from './Button';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
@@ -140,6 +142,45 @@ function AlertDialogMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+/** Stays open, and ignores Escape and the backdrop, until the request settles. */
+function PendingDelete() {
+  const [open, setOpen] = React.useState(false);
+  const [pending, setPending] = React.useState(false);
+
+  return (
+    <AlertDialog onOpenChange={(next) => pending || setOpen(next)} open={open}>
+      <AlertDialog.Trigger render={<Button variant="destructive" />}>Delete</AlertDialog.Trigger>
+      <AlertDialog.Content>
+        <AlertDialog.Header>
+          <AlertDialog.Title>Delete project?</AlertDialog.Title>
+          <AlertDialog.Description>It takes two seconds to delete.</AlertDialog.Description>
+        </AlertDialog.Header>
+        <AlertDialog.Footer>
+          <AlertDialog.Close disabled={pending} render={<Button variant="outline" />}>
+            Cancel
+          </AlertDialog.Close>
+          <Button
+            disabled={pending}
+            onClick={async () => {
+              setPending(true);
+
+              try {
+                await new Promise((resolve) => setTimeout(resolve, 2000));
+                setOpen(false);
+              } finally {
+                setPending(false);
+              }
+            }}
+            variant="destructive"
+          >
+            {pending ? 'Deleting…' : 'Delete'}
+          </Button>
+        </AlertDialog.Footer>
+      </AlertDialog.Content>
+    </AlertDialog>
+  );
+}
+
 export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="AlertDialog">
@@ -153,6 +194,10 @@ export const All: StoryDefinition = {
           columns={DISMISSAL_COLUMNS}
           rows={DISMISSAL_ROWS}
         />
+      </Story.Section>
+
+      <Story.Section title="Waits for a request">
+        <PendingDelete />
       </Story.Section>
     </Story.Layout>
   ),

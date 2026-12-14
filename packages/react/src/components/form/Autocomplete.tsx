@@ -55,7 +55,10 @@ type AutocompleteContentProps = Pick<
   React.ComponentProps<typeof AutocompletePrimitive.Positioner>,
   'align' | 'alignOffset' | 'side' | 'sideOffset'
 > &
-  React.ComponentProps<typeof AutocompletePrimitive.Popup>;
+  React.ComponentProps<typeof AutocompletePrimitive.Popup> & {
+    /** Props for Base UI's `Autocomplete.Portal`, such as `container`. */
+    portalProps?: AutocompletePrimitive.Portal.Props;
+  };
 type AutocompleteEmptyProps = React.ComponentProps<typeof AutocompletePrimitive.Empty>;
 type AutocompleteGroupLabelProps = React.ComponentProps<typeof AutocompletePrimitive.GroupLabel>;
 type AutocompleteGroupProps = React.ComponentProps<typeof AutocompletePrimitive.Group>;
@@ -93,12 +96,13 @@ function AutocompleteContent({
   align = 'start',
   alignOffset,
   className,
+  portalProps,
   side = 'bottom',
   sideOffset = 4,
   ...props
 }: AutocompleteContentProps) {
   return (
-    <AutocompletePrimitive.Portal>
+    <AutocompletePrimitive.Portal {...portalProps}>
       <AutocompletePrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

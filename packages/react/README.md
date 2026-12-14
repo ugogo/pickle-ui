@@ -45,7 +45,7 @@ Create `app.css`:
 
 @layer base {
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground relative;
   }
 
   html {
@@ -53,6 +53,10 @@ Create `app.css`:
   }
 }
 ```
+
+`relative` on `body` anchors the dialog and drawer backdrops: on iOS 26 Safari
+they are positioned absolutely, as a fixed backdrop leaves a gap under the
+toolbar.
 
 The font packages are optional. Omit their imports and the `@theme` block to
 use Tailwind's system font stacks.
@@ -89,45 +93,45 @@ import { Form } from '@pickle-ui/react/form';
 Subpaths use the same named exports as the root entry (for example `Button` from
 `@pickle-ui/react/button`, not a default export).
 
-| Subpath                                                | Exports                                                                                                                      |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `@pickle-ui/react/alert`                               | `Alert` with `Icon`, `Title`, `Description`, `Action`                                                                        |
-| `@pickle-ui/react/alert-dialog`                        | `AlertDialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`                                 |
-| `@pickle-ui/react/autocomplete`                        | `Autocomplete`, a text input with suggestions, with `Input`, `Content`, `List`, `Item`, `Group`, `Empty`, …                  |
-| `@pickle-ui/react/avatar`                              | `Avatar` with `Image`, `Fallback`, `Group`                                                                                   |
-| `@pickle-ui/react/badge`                               | `Badge`, `badgeVariants`                                                                                                     |
-| `@pickle-ui/react/bottom-sheet`                        | `BottomSheet`, rising from below, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`    |
-| `@pickle-ui/react/button`                              | `Button`, `buttonVariants`                                                                                                   |
-| `@pickle-ui/react/card`                                | `Card` with `Header`, `Title`, `Description`, `Action`, `Content`, `Footer`                                                  |
-| `@pickle-ui/react/checkbox`                            | `Checkbox` with `Label`                                                                                                      |
-| `@pickle-ui/react/checkbox-group`                      | `CheckboxGroup`, checkboxes sharing one array value, with an optional select-all parent                                      |
-| `@pickle-ui/react/color-picker`                        | `ColorPicker` with `Trigger`, `Content`, `Area`, `HueSlider`, `AlphaSlider`, `Swatch`, `Input`, …                            |
-| `@pickle-ui/react/dialog`                              | `Dialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`                                      |
-| `@pickle-ui/react/drawer`                              | `Drawer`, sliding in from the right, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close` |
-| `@pickle-ui/react/flex`, `@pickle-ui/react/grid`       | `Flex`, `Grid` layout primitives                                                                                             |
-| `@pickle-ui/react/x-stack`, `@pickle-ui/react/y-stack` | `XStack`, `YStack` row and column shorthands                                                                                 |
-| `@pickle-ui/react/form`                                | `Form` with `Field`, `Label`, `Description`, `Error`, `Button` and every React Hook Form-bound control                       |
-| `@pickle-ui/react/group`                               | `Group` with `Separator`, `Text`, for attached button and input groups                                                       |
-| `@pickle-ui/react/input`                               | `Input`                                                                                                                      |
-| `@pickle-ui/react/input-group`                         | `InputGroup` with `Input`, `Textarea`, `Addon`, `Button`, `Text`                                                             |
-| `@pickle-ui/react/menu`                                | `Menu` with `Trigger`, `Content`, `Item`, `CheckboxItem`, `RadioGroup`, `Sub`, `Shortcut`, …                                 |
-| `@pickle-ui/react/popover`                             | `Popover` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Anchor`                                              |
-| `@pickle-ui/react/progress`                            | `Progress` with `Label`, `Value`, `Track`, `Indicator`                                                                       |
-| `@pickle-ui/react/radio-group`                         | `RadioGroup` with `Item`                                                                                                     |
-| `@pickle-ui/react/scroll-area`                         | `ScrollArea` with `Viewport`, `Scrollbar`, `Thumb`, `Corner`                                                                 |
-| `@pickle-ui/react/select`                              | `Select` with `Trigger`, `Value`, `Content`, `Item`, `Group`, …                                                              |
-| `@pickle-ui/react/separator`                           | `Separator`                                                                                                                  |
-| `@pickle-ui/react/slider`                              | `Slider` with `Label`, `Value`, `Marks`                                                                                      |
-| `@pickle-ui/react/spinner`                             | `Spinner`                                                                                                                    |
-| `@pickle-ui/react/switch`                              | `Switch` with `Label`                                                                                                        |
-| `@pickle-ui/react/table`                               | `Table` with `Header`, `Body`, `Footer`, `Row`, `Head`, `Cell`, `Caption`                                                    |
-| `@pickle-ui/react/tabs`                                | `Tabs` with `List`, `Tab`, `Panel`                                                                                           |
-| `@pickle-ui/react/text`                                | `Text`, `textVariants` for headings and body copy                                                                            |
-| `@pickle-ui/react/textarea`                            | `Textarea`, growing with its content                                                                                         |
-| `@pickle-ui/react/toast`                               | `Toast` with `Provider`, `useToast` and the `manager` for toasts outside React                                               |
-| `@pickle-ui/react/tooltip`                             | `Tooltip` with `Trigger`, `Content`, `Provider`                                                                              |
-| `@pickle-ui/react/cn`                                  | `cn` class helper                                                                                                            |
-| `@pickle-ui/react/theme`                               | `createTheme`, `themeToCss`                                                                                                  |
+| Subpath                                                | Exports                                                                                                                              |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `@pickle-ui/react/alert`                               | `Alert` with `Icon`, `Title`, `Description`, `Action`                                                                                |
+| `@pickle-ui/react/alert-dialog`                        | `AlertDialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`                                         |
+| `@pickle-ui/react/autocomplete`                        | `Autocomplete`, a text input with suggestions, with `Input`, `Content`, `List`, `Item`, `Group`, `Empty`, …                          |
+| `@pickle-ui/react/avatar`                              | `Avatar` with `Image`, `Fallback`, `Group`                                                                                           |
+| `@pickle-ui/react/badge`                               | `Badge`, `badgeVariants`                                                                                                             |
+| `@pickle-ui/react/bottom-sheet`                        | `BottomSheet`, rising from below, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`            |
+| `@pickle-ui/react/button`                              | `Button`, `buttonVariants`                                                                                                           |
+| `@pickle-ui/react/card`                                | `Card` with `Header`, `Title`, `Description`, `Action`, `Content`, `Footer`                                                          |
+| `@pickle-ui/react/checkbox`                            | `Checkbox` with `Label`                                                                                                              |
+| `@pickle-ui/react/checkbox-group`                      | `CheckboxGroup`, checkboxes sharing one array value, with an optional select-all parent                                              |
+| `@pickle-ui/react/color-picker`                        | `ColorPicker` with `Trigger`, `Content`, `Area`, `HueSlider`, `AlphaSlider`, `Swatch`, `Input`, …                                    |
+| `@pickle-ui/react/dialog`                              | `Dialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close`                                     |
+| `@pickle-ui/react/drawer`                              | `Drawer`, sliding in from the right or left, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close` |
+| `@pickle-ui/react/flex`, `@pickle-ui/react/grid`       | `Flex`, `Grid` layout primitives                                                                                                     |
+| `@pickle-ui/react/x-stack`, `@pickle-ui/react/y-stack` | `XStack`, `YStack` row and column shorthands                                                                                         |
+| `@pickle-ui/react/form`                                | `Form` with `Field`, `Label`, `Description`, `Error`, `Button` and every React Hook Form-bound control                               |
+| `@pickle-ui/react/group`                               | `Group` with `Separator`, `Text`, for attached button and input groups                                                               |
+| `@pickle-ui/react/input`                               | `Input`                                                                                                                              |
+| `@pickle-ui/react/input-group`                         | `InputGroup` with `Input`, `Textarea`, `Addon`, `Button`, `Text`                                                                     |
+| `@pickle-ui/react/menu`                                | `Menu` with `Trigger`, `Content`, `Item`, `CheckboxItem`, `RadioGroup`, `Sub`, `Shortcut`, …                                         |
+| `@pickle-ui/react/popover`                             | `Popover` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Close`                                                       |
+| `@pickle-ui/react/progress`                            | `Progress` with `Label`, `Value`, `Track`, `Indicator`                                                                               |
+| `@pickle-ui/react/radio-group`                         | `RadioGroup` with `Item`                                                                                                             |
+| `@pickle-ui/react/scroll-area`                         | `ScrollArea` with `Viewport`, `Scrollbar`, `Thumb`, `Corner`                                                                         |
+| `@pickle-ui/react/select`                              | `Select` with `Trigger`, `Value`, `Content`, `Item`, `Group`, …                                                                      |
+| `@pickle-ui/react/separator`                           | `Separator`                                                                                                                          |
+| `@pickle-ui/react/slider`                              | `Slider` with `Label`, `Value`, `Marks`                                                                                              |
+| `@pickle-ui/react/spinner`                             | `Spinner`                                                                                                                            |
+| `@pickle-ui/react/switch`                              | `Switch` with `Label`                                                                                                                |
+| `@pickle-ui/react/table`                               | `Table` with `Header`, `Body`, `Footer`, `Row`, `Head`, `Cell`, `Caption`                                                            |
+| `@pickle-ui/react/tabs`                                | `Tabs` with `List`, `Tab`, `Panel`                                                                                                   |
+| `@pickle-ui/react/text`                                | `Text`, `textVariants` for headings and body copy                                                                                    |
+| `@pickle-ui/react/textarea`                            | `Textarea`, growing with its content                                                                                                 |
+| `@pickle-ui/react/toast`                               | `Toast` with `Provider`, `useToast` and the `manager` for toasts outside React                                                       |
+| `@pickle-ui/react/tooltip`                             | `Tooltip` with `Trigger`, `Content`, `Provider`                                                                                      |
+| `@pickle-ui/react/cn`                                  | `cn` class helper                                                                                                                    |
+| `@pickle-ui/react/theme`                               | `createTheme`, `themeToCss`                                                                                                          |
 
 Interactive components and their parts take Base UI's `render` prop to swap
 the element they render, for example
@@ -251,6 +255,61 @@ Validate in React Hook Form, not with the browser's constraints. `required`,
 `type="email"`, `min` or `pattern` run the browser's own checks: they turn the
 control red with no message. Express them in the schema, and use
 `inputMode="email"` for the email keyboard.
+
+An `AlertDialog` that waits for a request before it closes controls `open`. Its
+action is a plain button, not `AlertDialog.Close`, and `onOpenChange` ignores
+Escape and the backdrop while the request runs:
+
+```tsx
+function DeleteProject({ onDelete }: { onDelete: () => Promise<void> }) {
+  const [open, setOpen] = React.useState(false);
+  const [pending, setPending] = React.useState(false);
+
+  return (
+    <AlertDialog onOpenChange={(next) => pending || setOpen(next)} open={open}>
+      <AlertDialog.Trigger render={<Button variant="destructive" />}>Delete</AlertDialog.Trigger>
+      <AlertDialog.Content>
+        <AlertDialog.Header>
+          <AlertDialog.Title>Delete project?</AlertDialog.Title>
+        </AlertDialog.Header>
+        <AlertDialog.Footer>
+          <AlertDialog.Close disabled={pending} render={<Button variant="outline" />}>
+            Cancel
+          </AlertDialog.Close>
+          <Button
+            disabled={pending}
+            onClick={async () => {
+              setPending(true);
+
+              try {
+                await onDelete();
+                setOpen(false);
+              } finally {
+                setPending(false);
+              }
+            }}
+            variant="destructive"
+          >
+            {pending ? 'Deleting…' : 'Delete'}
+          </Button>
+        </AlertDialog.Footer>
+      </AlertDialog.Content>
+    </AlertDialog>
+  );
+}
+```
+
+A disabled button gets no pointer events, so a tooltip on it goes on a wrapper
+that can take focus:
+
+```tsx
+<Tooltip>
+  <Tooltip.Trigger render={<span className="inline-flex" tabIndex={0} />}>
+    <Button disabled>Publish</Button>
+  </Tooltip.Trigger>
+  <Tooltip.Content>Add a title first</Tooltip.Content>
+</Tooltip>
+```
 
 ## Use with AI agents
 

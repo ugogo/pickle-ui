@@ -75,4 +75,26 @@ describe('Dialog', () => {
 
     expect(within(dialog).queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
   });
+
+  it('renders in the portal container, with a panel for its body', async () => {
+    const container = document.createElement('div');
+
+    document.body.append(container);
+    render(
+      <Dialog defaultOpen>
+        <Dialog.Content portalProps={{ container }}>
+          <Dialog.Header>
+            <Dialog.Title>Terms</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.Panel>Long text</Dialog.Panel>
+        </Dialog.Content>
+      </Dialog>,
+    );
+
+    const dialog = await screen.findByRole('dialog', { name: 'Terms' });
+
+    expect(container).toContainElement(dialog);
+    expect(within(dialog).getByText('Long text')).toHaveAttribute('data-slot', 'dialog-panel');
+    container.remove();
+  });
 });

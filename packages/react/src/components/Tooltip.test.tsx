@@ -42,4 +42,23 @@ describe('Tooltip', () => {
 
     expect(screen.getByText('Save changes')).toHaveAttribute('data-side', 'bottom');
   });
+
+  it('renders in the portal container, at the anchor it is given', () => {
+    const container = document.createElement('div');
+
+    document.body.append(container);
+    render(
+      <Tooltip.Provider>
+        <Tooltip defaultOpen>
+          <Tooltip.Trigger>Save</Tooltip.Trigger>
+          <Tooltip.Content anchor={container} portalProps={{ container }}>
+            Save changes
+          </Tooltip.Content>
+        </Tooltip>
+      </Tooltip.Provider>,
+    );
+
+    expect(container).toContainElement(screen.getByText('Save changes'));
+    container.remove();
+  });
 });

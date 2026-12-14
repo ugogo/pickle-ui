@@ -11,10 +11,13 @@ const dialog = tv({
       'fixed inset-0 z-50 bg-black/32 backdrop-blur-sm duration-200',
       'data-open:animate-in data-open:fade-in-0',
       'data-closed:animate-out data-closed:fade-out-0',
+      // iOS 26 Safari leaves a gap under a fixed backdrop; coss positions it on the `relative` body.
+      'supports-[-webkit-touch-callout:none]:absolute',
     ],
     description: textVariants({ tone: 'muted', variant: 'body' }),
     footer: 'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
     header: 'flex flex-col gap-1.5 text-center sm:text-start',
+    panel: '-mx-6 -my-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-1',
     popup: [
       'bg-popover text-popover-foreground relative my-auto flex w-full min-w-0 flex-col',
       'gap-4 rounded-2xl border p-6 shadow-lg/5 duration-200 outline-none',
@@ -22,14 +25,25 @@ const dialog = tv({
       'before:pointer-events-none before:absolute before:inset-0',
       'before:rounded-[calc(var(--radius-2xl)-1px)]',
       'before:shadow-[0_1px_--theme(--color-black/4%)]',
-      'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
-      'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+      'data-open:animate-in data-open:fade-in-0',
+      'data-closed:animate-out data-closed:fade-out-0',
+      // With reduced motion, a fade only.
+      'motion-safe:data-open:zoom-in-95 motion-safe:data-closed:zoom-out-95',
+      // A dialog opened on top of this one takes its place, as in coss.
+      'transition-[opacity,scale] opacity-[calc(1-var(--nested-dialogs,0))]',
+      'sm:scale-[calc(1-0.1*var(--nested-dialogs,0))]',
       'dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
+      // With a `Panel`, the popup fits the viewport and the panel scrolls.
+      'has-data-[slot=dialog-panel]:max-h-full',
     ],
     title: [textVariants({ variant: 'h4' }), 'font-heading leading-snug'],
     viewport: 'fixed inset-0 z-50 flex flex-col items-center overflow-y-auto p-4 sm:p-6',
   },
   variants: {
+    // Keeps the title clear of the close button.
+    showCloseButton: {
+      true: { popup: '*:data-[slot=dialog-header]:pe-6' },
+    },
     size: {
       lg: { popup: 'max-w-2xl' },
       md: { popup: 'max-w-lg' },
