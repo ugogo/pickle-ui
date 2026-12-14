@@ -256,13 +256,13 @@ describe('Form', () => {
     });
   });
 
-  it('shows the description until the field has an error', async () => {
+  it('keeps the description above the error', async () => {
     await render(
       <TestForm fieldErrors={{ email: 'Enter a valid email address.' }} onSubmit={jest.fn()} />,
     );
 
     expect(await screen.findByText('Enter a valid email address.')).toBeOnTheScreen();
-    expect(screen.queryByText("We'll send a confirmation link.")).toBeNull();
+    expect(screen.getByText("We'll send a confirmation link.")).toBeOnTheScreen();
     expect(screen.getByLabelText('Email')).toHaveProp(
       'className',
       expect.stringContaining('border-destructive/36'),

@@ -100,6 +100,7 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | `@pickle-ui/react/button`                              | `Button`, `buttonVariants`                                                                                                   |
 | `@pickle-ui/react/card`                                | `Card` with `Header`, `Title`, `Description`, `Action`, `Content`, `Footer`                                                  |
 | `@pickle-ui/react/checkbox`                            | `Checkbox` with `Label`                                                                                                      |
+| `@pickle-ui/react/checkbox-group`                      | `CheckboxGroup`, checkboxes sharing one array value, with an optional select-all parent                                      |
 | `@pickle-ui/react/color-picker`                        | `ColorPicker` with `Trigger`, `Content`, `Area`, `HueSlider`, `AlphaSlider`, `Swatch`, `Input`, …                            |
 | `@pickle-ui/react/dialog`                              | `Dialog` with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`                                      |
 | `@pickle-ui/react/drawer`                              | `Drawer`, sliding in from the right, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close` |
@@ -201,19 +202,39 @@ export function SignUpForm() {
 }
 ```
 
-A field whose content is not one control (a list of rows, a stepper, buttons)
-goes in `Form.GroupField`: a group named by its label. Wrap each row's control in
-`Form.GroupField.Item` so it keeps its own label and id.
+Checkboxes that share one value, an array, go in `Form.CheckboxGroup`. Each
+checkbox's `value` joins the array when it is checked. Add `allValues` and a
+`Checkbox` with `parent` for a select-all checkbox.
 
 ```tsx
-<Form.GroupField label="Grocery list" name="list">
-  {ingredients.map((ingredient) => (
-    <Form.GroupField.Item key={ingredient.id}>
-      <Checkbox label={ingredient.name} />
-    </Form.GroupField.Item>
-  ))}
+<Form.Field label="Grocery list" name="list">
+  <Form.CheckboxGroup>
+    {ingredients.map((ingredient) => (
+      <Checkbox key={ingredient.id} label={ingredient.name} value={ingredient.id} />
+    ))}
+  </Form.CheckboxGroup>
+</Form.Field>
+```
+
+A field whose content is not one control (rows with their own names, a stepper,
+buttons) goes in `Form.GroupField`: a group named by its label. Wrap each row's
+control in `Form.GroupField.Item` so it keeps its own label, id and name.
+
+```tsx
+<Form.GroupField label="Contact" name="contact">
+  <Form.GroupField.Item>
+    <Form.Input aria-label="Email" name="email" />
+  </Form.GroupField.Item>
+  <Form.GroupField.Item>
+    <Form.Input aria-label="Phone" name="phone" />
+  </Form.GroupField.Item>
 </Form.GroupField>
 ```
+
+Validate in React Hook Form, not with the browser's constraints. `required`,
+`type="email"`, `min` or `pattern` run the browser's own checks: they turn the
+control red with no message. Express them in the schema, and use
+`inputMode="email"` for the email keyboard.
 
 ## Use with AI agents
 

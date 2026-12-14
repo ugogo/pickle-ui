@@ -1,3 +1,7 @@
+'use client';
+
+import { Field } from '@base-ui/react/field';
+import { mergeProps } from '@base-ui/react/merge-props';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
@@ -32,13 +36,36 @@ type TextareaProps = React.ComponentProps<'textarea'> & {
  * `rows` or a height class to change the minimum.
  * It takes the width of its container, never the width of its text.
  */
-function Textarea({ className, size = 'md', ...props }: TextareaProps) {
+function Textarea({
+  className,
+  defaultValue,
+  disabled,
+  id,
+  name,
+  ref,
+  size = 'md',
+  value,
+  ...props
+}: TextareaProps) {
   return (
-    <textarea
-      className={styles.base({ className, size })}
-      data-size={size}
-      data-slot="textarea"
-      {...props}
+    // Through `Field.Control`, the field describes it and disables it.
+    <Field.Control
+      defaultValue={defaultValue}
+      disabled={disabled}
+      id={id}
+      name={name}
+      ref={ref}
+      render={(controlProps: React.ComponentProps<'textarea'>) => (
+        <textarea
+          {...mergeProps(controlProps, props)}
+          className={styles.base({ className, size })}
+          data-size={size}
+          data-slot="textarea"
+          // Base UI names a control after its field; one with a name of its own keeps it.
+          name={name ?? controlProps.name}
+        />
+      )}
+      value={value}
     />
   );
 }

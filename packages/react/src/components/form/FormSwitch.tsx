@@ -18,6 +18,8 @@ function FormSwitch({ id, name, ...props }: FormSwitchProps) {
       {...props}
       {...controlProps}
       checked={Boolean(field.value)}
+      // React Hook Form's `disabled`, on the form or the control.
+      disabled={props.disabled || field.disabled}
       inputRef={field.ref}
       name={field.name}
       onBlur={(event) => {

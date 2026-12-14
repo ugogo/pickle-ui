@@ -8,17 +8,23 @@ import {
 } from 'react-hook-form';
 
 type FieldControlOptions = {
-  /** Used when the field has no id to give. */
+  /** The control's own id, which wins over the field's: the field's label follows it. */
   id?: string;
   /** The form value whose errors mark the control invalid. Defaults to the field's. */
   name?: string;
+  /** A control that stands in a field of its own and leaves the field's label to another. */
+  ownField?: boolean;
 };
 
 /** What a `Form.Field` publishes for the control inside it. */
 type FormFieldContextValue = {
   /** The id the field's label points to. A group field has none: its rows keep their own. */
   controlId?: string;
+  /** A disabled field disables the fields nested in it. */
+  disabled?: boolean;
   name?: string;
+  /** Points the field's label to the control's own id. */
+  setOwnControlId?: (id: string | undefined) => void;
 };
 
 type WithoutAriaInvalid<Props> = Omit<Props, 'aria-invalid'> & {
@@ -45,10 +51,11 @@ const FormInputGroupContext = React.createContext<'field-control' | 'own-field' 
  * The `id` and `aria-invalid` of the element a field's label points to. React
  * Hook Form tracks field state but attaches neither to a custom control.
  */
-function useFieldControl({ id, name: nameProp }: FieldControlOptions = {}) {
+function useFieldControl({ id, name: nameProp, ownField = false }: FieldControlOptions = {}) {
   const field = React.useContext(FormFieldContext);
   const { control } = useFormMethods();
   const name = nameProp ?? field?.name;
+  const setOwnControlId = ownField ? undefined : field?.setOwnControlId;
 
   const { errors } = useFormState({
     control,
@@ -56,9 +63,20 @@ function useFieldControl({ id, name: nameProp }: FieldControlOptions = {}) {
     name,
   });
 
+  React.useLayoutEffect(() => {
+    if (!id || !setOwnControlId) {
+      return undefined;
+    }
+
+    setOwnControlId(id);
+
+    return () => setOwnControlId(undefined);
+  }, [id, setOwnControlId]);
+
   return {
-    'aria-invalid': name && get(errors, name) ? true : undefined,
-    id: field?.controlId ?? id,
+    // Left out rather than `undefined`, which would erase the field's own `aria-invalid`.
+    ...(name && get(errors, name) ? { 'aria-invalid': true as const } : {}),
+    id: id ?? (ownField ? undefined : field?.controlId),
   };
 }
 

@@ -6,6 +6,7 @@ import { get, useFormState } from 'react-hook-form';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
+import { InsideFieldContext } from '../helpers/field';
 import { FormFieldContext, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
@@ -37,39 +38,55 @@ function FormFieldRoot({
   className,
   controlId: controlIdProp,
   description,
+  disabled: disabledProp,
   error,
   group = false,
   label,
   ...props
 }: FormFieldProps & { group?: boolean }) {
+  const parent = React.useContext(FormFieldContext);
   const { control } = useFormMethods();
   const name = props.name;
 
   // `getFieldState` would also subscribe to the dirty, touched and validating
   // states, and React Hook Form sends the last one to every field.
-  const { errors } = useFormState({
+  const { disabled: formDisabled, errors } = useFormState({
     control,
     disabled: !name,
     name,
   });
 
-  const errorMessage = error ?? getErrorMessage(name && get(errors, name));
+  const fieldError = name ? get(errors, name) : undefined;
+  const errorMessage = error ?? getErrorMessage(fieldError);
+  // React Hook Form files a group's row errors under the group's name, so a group is invalid
+  // only when it has a message of its own.
+  const invalid = Boolean(group ? errorMessage : (error ?? fieldError));
+  const disabled = Boolean(disabledProp || parent?.disabled || formDisabled);
+
   // The label focuses the control by this id; `useId` keeps it unique across
   // forms and rows.
   const generatedControlId = React.useId();
-  const controlId = controlIdProp ?? generatedControlId;
+  const [ownControlId, setOwnControlId] = React.useState<string>();
+  const controlId = ownControlId ?? controlIdProp ?? generatedControlId;
   const labelId = React.useId();
 
   const contextValue = React.useMemo(
     // A group's rows each keep their own id.
-    () => ({ controlId: group ? undefined : controlId, name }),
-    [controlId, group, name],
+    () => ({
+      controlId: group ? undefined : (controlIdProp ?? generatedControlId),
+      disabled,
+      name,
+      setOwnControlId: group ? undefined : setOwnControlId,
+    }),
+    [controlIdProp, disabled, generatedControlId, group, name],
   );
 
   return (
     <Field.Root
       className={cn(styles.base(), className)}
       data-slot="field"
+      disabled={disabled}
+      invalid={invalid}
       {...(group && {
         'aria-labelledby': label ? labelId : undefined,
         role: 'group',
@@ -86,12 +103,11 @@ function FormFieldRoot({
           <FormLabel htmlFor={controlId}>{label}</FormLabel>
         )
       ) : null}
-      <FormFieldContext.Provider value={contextValue}>{children}</FormFieldContext.Provider>
-      {errorMessage ? (
-        <FormError match>{errorMessage}</FormError>
-      ) : description ? (
-        <FormDescription>{description}</FormDescription>
-      ) : null}
+      <InsideFieldContext.Provider value>
+        <FormFieldContext.Provider value={contextValue}>{children}</FormFieldContext.Provider>
+      </InsideFieldContext.Provider>
+      {description ? <FormDescription>{description}</FormDescription> : null}
+      {errorMessage ? <FormError match>{errorMessage}</FormError> : null}
     </Field.Root>
   );
 }

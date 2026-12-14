@@ -17,6 +17,8 @@ function FormRadioGroupRoot({ id, name, ...props }: FormRadioGroupProps) {
     <RadioGroup
       {...props}
       {...controlProps}
+      // React Hook Form's `disabled`, on the form or the control.
+      disabled={props.disabled || field.disabled}
       inputRef={field.ref}
       name={field.name}
       onBlur={(event) => {

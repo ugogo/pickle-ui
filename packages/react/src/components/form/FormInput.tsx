@@ -4,6 +4,7 @@ import { Field } from '@base-ui/react/field';
 import * as React from 'react';
 
 import {
+  FormFieldContext,
   FormInputGroupContext,
   useFieldControl,
   useFieldRegistration,
@@ -16,23 +17,39 @@ type FormInputProps = WithoutAriaInvalid<React.ComponentProps<typeof Input>>;
 
 function FormInput({ id, name, ...props }: FormInputProps) {
   const groupRole = React.useContext(FormInputGroupContext);
+  const field = React.useContext(FormFieldContext);
   const registration = useFieldRegistration(name);
-  const controlProps = useFieldControl({ id, name: registration.name });
+
+  const controlProps = useFieldControl({
+    id,
+    name: registration.name,
+    ownField: groupRole === 'own-field',
+  });
+
+  const inputProps = {
+    ...props,
+    ...registration,
+    ...controlProps,
+    // Base UI names an input after its field, a group's included, and React Hook Form files
+    // the text under the name of the input that changed.
+    render: (renderProps: React.ComponentProps<'input'>) => (
+      <input {...renderProps} name={registration.name} />
+    ),
+  };
 
   if (!groupRole) {
-    return <Input {...props} {...registration} {...controlProps} />;
+    return <Input {...inputProps} />;
   }
 
   if (groupRole === 'field-control') {
-    return <InputGroupInput {...props} {...registration} {...controlProps} />;
+    return <InputGroupInput {...inputProps} />;
   }
 
-  // A Base UI field gives every control in it one name and one id, so an
-  // input after the first gets a field of its own, with no element, and
-  // keeps its own id.
+  // A Base UI field gives every control in it one id, so an input after the first gets a field
+  // of its own, with no element.
   return (
-    <Field.Root render={({ children }) => <>{children}</>}>
-      <InputGroupInput {...props} {...registration} {...controlProps} id={id} />
+    <Field.Root disabled={field?.disabled} render={({ children }) => <>{children}</>}>
+      <InputGroupInput {...inputProps} />
     </Field.Root>
   );
 }

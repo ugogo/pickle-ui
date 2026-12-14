@@ -546,6 +546,44 @@ describe('Form', () => {
       }
     });
 
+    it('submits the text of inputs in its items under their own names', async () => {
+      const handleSubmit = vi.fn();
+
+      function ContactForm() {
+        const form = useForm({ defaultValues: { contact: '', email: '', phone: '' } });
+
+        return (
+          <Form form={form} onSubmit={handleSubmit}>
+            <Form.GroupField label="Contact" name="contact">
+              <Form.GroupField.Item>
+                <Form.Input aria-label="Email" name="email" />
+              </Form.GroupField.Item>
+              <Form.GroupField.Item>
+                <Form.Input aria-label="Phone" name="phone" />
+              </Form.GroupField.Item>
+            </Form.GroupField>
+            <Form.Button type="submit">Submit</Form.Button>
+          </Form>
+        );
+      }
+
+      render(<ContactForm />);
+      fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
+        target: { value: 'ada@example.com' },
+      });
+      fireEvent.change(screen.getByRole('textbox', { name: 'Phone' }), {
+        target: { value: '555' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+
+      await waitFor(() => {
+        expect(handleSubmit).toHaveBeenCalledWith(
+          { contact: '', email: 'ada@example.com', phone: '555' },
+          expect.anything(),
+        );
+      });
+    });
+
     it('describes the rows with the field error', async () => {
       render(<ListForm withErrors />);
 
@@ -556,6 +594,281 @@ describe('Form', () => {
       expect(screen.getByRole('radiogroup', { name: 'Milk or cream' })).toHaveAccessibleDescription(
         'Choose.',
       );
+    });
+  });
+
+  describe('field state', () => {
+    it('describes the control with the description and the error together', () => {
+      function DescribedForm() {
+        const form = useForm({ defaultValues: { username: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field
+              description="Shown in your profile URL."
+              error="This username is taken."
+              label="Username"
+              name="username"
+            >
+              <Form.Input />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<DescribedForm />);
+
+      const input = screen.getByRole('textbox', { name: 'Username' });
+
+      expect(input).toHaveAttribute('aria-invalid', 'true');
+      expect(input).toHaveAccessibleDescription(
+        'Shown in your profile URL. This username is taken.',
+      );
+    });
+
+    it('marks the radios invalid from the field error', async () => {
+      render(<TestForm fieldErrors={{ channel: 'Choose a channel.' }} onSubmit={vi.fn()} />);
+
+      expect(await screen.findByText('Choose a channel.')).toBeInTheDocument();
+
+      for (const radio of screen.getAllByRole('radio')) {
+        expect(radio).toHaveAttribute('aria-invalid', 'true');
+      }
+    });
+
+    it('marks a textarea invalid from the error prop', () => {
+      function MessageForm() {
+        const form = useForm({ defaultValues: { message: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field error="Too short." label="Message" name="message">
+              <Form.Textarea />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<MessageForm />);
+
+      expect(screen.getByRole('textbox', { name: 'Message' })).toHaveAttribute(
+        'aria-invalid',
+        'true',
+      );
+    });
+
+    it('describes a textarea with the field and disables it with the field', () => {
+      function MessageForm() {
+        const form = useForm({ defaultValues: { message: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field description="Plain text only." disabled label="Message" name="message">
+              <Form.Textarea />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<MessageForm />);
+
+      const textarea = screen.getByRole('textbox', { name: 'Message' });
+
+      expect(textarea).toHaveAccessibleDescription('Plain text only.');
+      expect(textarea).toBeDisabled();
+    });
+
+    it('names a checkbox and a switch in a labelled field after their own label', () => {
+      function ToggleForm() {
+        const form = useForm({ defaultValues: { emails: false, terms: false } });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="Terms" name="terms">
+              <Form.Checkbox label="I accept" />
+            </Form.Field>
+            <Form.Field label="Notifications" name="emails">
+              <Form.Switch label="Email me" />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<ToggleForm />);
+
+      expect(screen.getByRole('checkbox', { name: 'I accept' })).toBeInTheDocument();
+      expect(screen.getByRole('switch', { name: 'Email me' })).toBeInTheDocument();
+    });
+
+    it('gives each radio in a field an id of its own, so a label can point to it', () => {
+      function ChannelForm() {
+        const form = useForm({ defaultValues: { channel: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="Channel" name="channel">
+              <Form.RadioGroup>
+                <Form.RadioGroup.Item id="channel-email" value="email" />
+                <label htmlFor="channel-email">Email</label>
+                <Form.RadioGroup.Item id="channel-sms" value="sms" />
+                <label htmlFor="channel-sms">SMS</label>
+              </Form.RadioGroup>
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<ChannelForm />);
+      fireEvent.click(screen.getByText('SMS'));
+
+      expect(screen.getByRole('radio', { name: 'SMS' })).toBeChecked();
+      expect(screen.getByRole('radio', { name: 'Email' })).not.toBeChecked();
+    });
+
+    it('keeps the id set on the control and points the label to it', () => {
+      function IdForm() {
+        const form = useForm({ defaultValues: { email: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="Email" name="email">
+              <Form.Input id="signup-email" />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<IdForm />);
+
+      expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('id', 'signup-email');
+    });
+
+    it('disables every control of a disabled form', () => {
+      function DisabledForm() {
+        const form = useForm({ defaultValues, disabled: true });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="Notification channel" name="channel">
+              <Form.RadioGroup>
+                <Form.RadioGroup.Item label="Email" value="email" />
+              </Form.RadioGroup>
+            </Form.Field>
+            <Form.Field label="Role" name="role">
+              <Form.Select>
+                <Form.Select.Trigger>
+                  <Form.Select.Value />
+                </Form.Select.Trigger>
+              </Form.Select>
+            </Form.Field>
+            <Form.Field label="City" name="email">
+              <Form.Autocomplete items={['Lisbon']}>
+                <Form.Autocomplete.Input />
+              </Form.Autocomplete>
+            </Form.Field>
+            <Form.Checkbox label="Accept terms" name="terms" />
+            <Form.Switch label="Product updates" name="productUpdates" />
+          </Form>
+        );
+      }
+
+      render(<DisabledForm />);
+
+      for (const [role, name] of [
+        ['radio', 'Email'],
+        ['combobox', 'Role'],
+        ['combobox', 'City'],
+        ['checkbox', 'Accept terms'],
+        ['switch', 'Product updates'],
+      ] as const) {
+        expect(screen.getByRole(role, { name })).toHaveAttribute('data-disabled');
+      }
+    });
+
+    it('disables the fields nested in a disabled group field', () => {
+      function NestedForm() {
+        const form = useForm({ defaultValues: { address: '', city: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.GroupField disabled label="Address" name="address">
+              <Form.Field label="City" name="city">
+                <Form.Input />
+              </Form.Field>
+            </Form.GroupField>
+          </Form>
+        );
+      }
+
+      render(<NestedForm />);
+
+      expect(screen.getByRole('textbox', { name: 'City' })).toBeDisabled();
+    });
+  });
+
+  describe('Form.CheckboxGroup', () => {
+    function FrameworkForm({ onSubmit }: { onSubmit: (values: { frameworks: string[] }) => void }) {
+      const form = useForm<{ frameworks: string[] }>({ defaultValues: { frameworks: ['next'] } });
+
+      return (
+        <Form form={form} onSubmit={onSubmit}>
+          <Form.Field description="Pick any." label="Frameworks" name="frameworks">
+            <Form.CheckboxGroup>
+              <Checkbox label="Next.js" value="next" />
+              <Checkbox label="Vite" value="vite" />
+            </Form.CheckboxGroup>
+          </Form.Field>
+          <button
+            onClick={() => form.setError('frameworks', { message: 'Pick two.' })}
+            type="button"
+          >
+            Fail
+          </button>
+          <button onClick={() => form.setFocus('frameworks')} type="button">
+            Focus
+          </button>
+          <Form.Button type="submit">Submit</Form.Button>
+        </Form>
+      );
+    }
+
+    it('names the group with the field label and each checkbox with its own', () => {
+      render(<FrameworkForm onSubmit={vi.fn()} />);
+
+      const group = screen.getByRole('group', { name: 'Frameworks' });
+
+      expect(group).toHaveAccessibleDescription('Pick any.');
+      expect(within(group).getByRole('checkbox', { name: 'Next.js' })).toBeChecked();
+      expect(within(group).getByRole('checkbox', { name: 'Vite' })).not.toBeChecked();
+    });
+
+    it('submits the checked values as an array', async () => {
+      const handleSubmit = vi.fn();
+      render(<FrameworkForm onSubmit={handleSubmit} />);
+
+      fireEvent.click(screen.getByRole('checkbox', { name: 'Vite' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+
+      await waitFor(() => {
+        expect(handleSubmit).toHaveBeenCalledWith(
+          { frameworks: ['next', 'vite'] },
+          expect.anything(),
+        );
+      });
+    });
+
+    it('takes the error and the focus from React Hook Form', async () => {
+      render(<FrameworkForm onSubmit={vi.fn()} />);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Fail' }));
+      expect(await screen.findByText('Pick two.')).toBeInTheDocument();
+      expect(screen.getByRole('checkbox', { name: 'Vite' })).toHaveAttribute(
+        'aria-invalid',
+        'true',
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Focus' }));
+      await waitFor(() => expect(screen.getByRole('checkbox', { name: 'Next.js' })).toHaveFocus());
     });
   });
 

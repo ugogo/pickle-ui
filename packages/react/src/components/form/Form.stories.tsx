@@ -172,19 +172,41 @@ export const SignUp: StoryDefinition = {
   ),
 };
 
-const groceries = ['Flour', 'Eggs', 'Butter'];
+const groceries = [
+  { label: 'Flour', value: 'flour' },
+  { label: 'Eggs', value: 'eggs' },
+  { label: 'Butter', value: 'butter' },
+];
+
+type GroupFieldValues = { contact: string; email: string; list: string[]; phone: string };
 
 function GroupFieldForm() {
-  const form = useForm<{ list: string[] }>({ defaultValues: { list: [] } });
+  const form = useForm<GroupFieldValues>({
+    defaultValues: { contact: '', email: '', list: ['eggs'], phone: '' },
+  });
 
   return (
     <Form form={form} onSubmit={() => {}}>
-      <Form.GroupField description="Each row keeps its own label." label="Grocery list" name="list">
-        {groceries.map((name) => (
-          <Form.GroupField.Item key={name}>
-            <Checkbox label={name} />
-          </Form.GroupField.Item>
-        ))}
+      <Form.Field description="The value is an array." label="Grocery list" name="list">
+        <Form.CheckboxGroup allValues={groceries.map((item) => item.value)}>
+          <Checkbox label="Everything" parent />
+          {groceries.map((item) => (
+            <Checkbox className="ms-6" key={item.value} label={item.label} value={item.value} />
+          ))}
+        </Form.CheckboxGroup>
+      </Form.Field>
+
+      <Form.GroupField
+        description="Each row keeps its own label and name."
+        label="Contact"
+        name="contact"
+      >
+        <Form.GroupField.Item>
+          <Form.Input aria-label="Email" inputMode="email" name="email" placeholder="Email" />
+        </Form.GroupField.Item>
+        <Form.GroupField.Item>
+          <Form.Input aria-label="Phone" inputMode="tel" name="phone" placeholder="Phone" />
+        </Form.GroupField.Item>
       </Form.GroupField>
     </Form>
   );
@@ -193,7 +215,7 @@ function GroupFieldForm() {
 export const GroupField: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-lg" title="Form">
-      <Story.Section title="List of rows">
+      <Story.Section title="Groups">
         <GroupFieldForm />
       </Story.Section>
     </Story.Layout>

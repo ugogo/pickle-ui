@@ -22,6 +22,8 @@ function FormSelectRoot({ name, ...props }: FormSelectProps) {
     <FormControlContext.Provider value={field}>
       <Select
         {...props}
+        // React Hook Form's `disabled`, on the form or the control.
+        disabled={props.disabled || field.disabled}
         inputRef={field.ref}
         name={field.name}
         onOpenChange={(open, eventDetails) => {
