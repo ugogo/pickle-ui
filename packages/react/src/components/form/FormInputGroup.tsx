@@ -1,38 +1,31 @@
-'use client';
-
 import * as React from 'react';
 
-import { FormInputGroupContext } from './Form.context';
 import { FormInput, type FormInputProps } from './FormInput';
+import { FormTextarea, type FormTextareaProps } from './FormTextarea';
 import { InputGroup } from './InputGroup';
 
 type FormInputGroupProps = React.ComponentProps<typeof InputGroup>;
 
-function FormInputGroup({ children, ...props }: FormInputGroupProps) {
-  const childArray = React.Children.toArray(children);
-  const controlIndex = childArray.findIndex(isFormInputElement);
-
-  // The field's label, id and messages go to the first input.
-  const groupChildren = childArray.map((child, index) =>
-    index === controlIndex && isFormInputElement(child) ? (
-      <FormInputGroupContext.Provider key={child.key} value="field-control">
-        {child}
-      </FormInputGroupContext.Provider>
-    ) : (
-      child
-    ),
-  );
-
-  return (
-    <FormInputGroupContext.Provider value="own-field">
-      <InputGroup {...props}>{groupChildren}</InputGroup>
-    </FormInputGroupContext.Provider>
-  );
+function FormInputGroupInput(props: FormInputProps) {
+  return <FormInput unstyled {...props} />;
 }
 
-function isFormInputElement(child: React.ReactNode): child is React.ReactElement<FormInputProps> {
-  return React.isValidElement(child) && child.type === FormInput;
+/** With several inputs, put it in a `Form.Fieldset`: a `Form.Field` holds one control. */
+function FormInputGroupRoot(props: FormInputGroupProps) {
+  return <InputGroup {...props} />;
 }
+
+function FormInputGroupTextarea(props: FormTextareaProps) {
+  return <FormTextarea unstyled {...props} />;
+}
+
+const FormInputGroup = Object.assign(FormInputGroupRoot, {
+  Addon: InputGroup.Addon,
+  Button: InputGroup.Button,
+  Input: FormInputGroupInput,
+  Text: InputGroup.Text,
+  Textarea: FormInputGroupTextarea,
+});
 
 export { FormInputGroup };
 export type { FormInputGroupProps };

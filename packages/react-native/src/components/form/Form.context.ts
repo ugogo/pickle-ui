@@ -19,9 +19,6 @@ type TextInputProps = React.ComponentProps<typeof TextInput>;
 
 export const FormFieldContext = createContext<FormFieldContextValue | null>(null);
 
-/** True inside `Form.InputGroup`, where `Form.Input` renders `InputGroup.Input`. */
-export const FormInputGroupContext = createContext(false);
-
 /** Submits the form, like pressing a submit button or Enter on the web. */
 export const FormSubmitContext = createContext<() => void>(() => {});
 

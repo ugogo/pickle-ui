@@ -118,7 +118,7 @@ Subpaths use the same named exports as the root entry (for example `Button` from
 | `@pickle-ui/react/drawer`                              | `Drawer`, sliding in from the right or left, with `Trigger`, `Content`, `Header`, `Title`, `Description`, `Panel`, `Footer`, `Close` |
 | `@pickle-ui/react/flex`, `@pickle-ui/react/grid`       | `Flex`, `Grid` layout primitives                                                                                                     |
 | `@pickle-ui/react/x-stack`, `@pickle-ui/react/y-stack` | `XStack`, `YStack` row and column shorthands                                                                                         |
-| `@pickle-ui/react/form`                                | `Form` with `Field`, `Label`, `Description`, `Error`, `Button` and every React Hook Form-bound control                               |
+| `@pickle-ui/react/form`                                | `Form` with `Field`, `Fieldset`, `Label`, `Description`, `Error`, `Button` and every React Hook Form-bound control                   |
 | `@pickle-ui/react/group`                               | `Group` with `Separator`, `Text`, for attached button and input groups                                                               |
 | `@pickle-ui/react/input`                               | `Input`                                                                                                                              |
 | `@pickle-ui/react/input-group`                         | `InputGroup` with `Input`, `Textarea`, `Addon`, `Button`, `Text`                                                                     |
@@ -244,19 +244,42 @@ checkbox's `value` joins the array when it is checked. Add `allValues` and a
 </Form.Field>
 ```
 
-A field whose content is not one control (a list of rows, a stepper, buttons)
-goes in `Form.GroupField`: a group named by its label. Wrap each row's control in
-`Form.GroupField.Item` so it keeps its own label and id.
+An input with an addon is a `Form.InputGroup`. Its `Input` and `Textarea` are
+bound like `Form.Input`, and the group draws their frame:
 
 ```tsx
-<Form.GroupField label="Grocery list" name="list">
-  {ingredients.map((ingredient) => (
-    <Form.GroupField.Item key={ingredient.id}>
-      <Checkbox label={ingredient.name} />
-    </Form.GroupField.Item>
-  ))}
-</Form.GroupField>
+<Form.Field label="Website" name="website">
+  <Form.InputGroup>
+    <Form.InputGroup.Addon>https://</Form.InputGroup.Addon>
+    <Form.InputGroup.Input />
+  </Form.InputGroup>
+</Form.Field>
 ```
+
+A `Form.Field` holds one value and one control. Several go in a `Form.Fieldset`,
+a group named by its `legend`:
+
+```tsx
+<Form.Fieldset legend="Contact">
+  <Form.Field label="Email" name="email">
+    <Form.Input />
+  </Form.Field>
+  <Form.Field label="Phone" name="phone">
+    <Form.Input />
+  </Form.Field>
+</Form.Fieldset>
+```
+
+- A control with its own `label` or `aria-label` (a row of checkboxes, the inputs
+  of one `Form.InputGroup`, a stepper) goes in the fieldset without a `Form.Field`.
+- `name` shows the error of a value the whole group edits, such as an array.
+  `description` and `error` work as on `Form.Field`.
+- `disabled` disables every `Form.Field` and `Form` control in it. A plain
+  `Checkbox` or `Switch` needs its own `disabled`.
+
+Set an `id` on the control, or on `Form.Autocomplete` itself: the field's label
+follows it. A control not built on Base UI, such as a plain `<input>`, needs
+`<Form.Label htmlFor="…">` instead of the field's `label`.
 
 Validate in React Hook Form, not with the browser's constraints. `required`,
 `type="email"`, `min` or `pattern` run the browser's own checks: they turn the

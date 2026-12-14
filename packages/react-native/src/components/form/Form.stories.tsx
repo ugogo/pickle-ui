@@ -8,7 +8,6 @@ import { z } from 'zod/v4';
 import { Story } from '../helpers/Story';
 import { Text } from '../Text';
 import { Form } from './Form';
-import { InputGroup } from './InputGroup';
 
 const meta = {
   component: Form,
@@ -71,8 +70,8 @@ function SignUpForm() {
 
       <Form.Field label="Username" name="username">
         <Form.InputGroup>
-          <InputGroup.Addon>@</InputGroup.Addon>
-          <Form.Input autoCapitalize="none" autoComplete="username" />
+          <Form.InputGroup.Addon>@</Form.InputGroup.Addon>
+          <Form.InputGroup.Input autoCapitalize="none" autoComplete="username" />
         </Form.InputGroup>
       </Form.Field>
 
@@ -82,8 +81,16 @@ function SignUpForm() {
 
       <Form.Field label="Full name">
         <Form.InputGroup>
-          <Form.Input accessibilityLabel="First name" name="firstName" placeholder="First" />
-          <Form.Input accessibilityLabel="Last name" name="lastName" placeholder="Last" />
+          <Form.InputGroup.Input
+            accessibilityLabel="First name"
+            name="firstName"
+            placeholder="First"
+          />
+          <Form.InputGroup.Input
+            accessibilityLabel="Last name"
+            name="lastName"
+            placeholder="Last"
+          />
         </Form.InputGroup>
       </Form.Field>
 

@@ -5,13 +5,13 @@ import { Switch, type SwitchProps } from './Switch';
 
 type FormSwitchProps = WithoutAriaInvalid<SwitchProps>;
 
-function FormSwitch({ id, name, ...props }: FormSwitchProps) {
+function FormSwitch({ name, ...props }: FormSwitchProps) {
   const field = useFieldValue({
     defaultValue: props.defaultChecked ?? false,
     name,
   });
 
-  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, name: field.name });
 
   return (
     <Switch

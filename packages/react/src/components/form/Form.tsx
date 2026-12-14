@@ -7,11 +7,7 @@ import { FormCheckboxGroup, type FormCheckboxGroupProps } from './FormCheckboxGr
 import { FormDescription, type FormDescriptionProps } from './FormDescription';
 import { FormError, type FormErrorProps } from './FormError';
 import { FormField, type FormFieldProps } from './FormField';
-import {
-  FormGroupField,
-  type FormGroupFieldItemProps,
-  type FormGroupFieldProps,
-} from './FormGroupField';
+import { FormFieldset, type FormFieldsetProps } from './FormFieldset';
 import { FormInput, type FormInputProps } from './FormInput';
 import { FormInputGroup, type FormInputGroupProps } from './FormInputGroup';
 import { FormLabel, type FormLabelProps } from './FormLabel';
@@ -29,7 +25,7 @@ const Form = Object.assign(FormRoot, {
   Description: FormDescription,
   Error: FormError,
   Field: FormField,
-  GroupField: FormGroupField,
+  Fieldset: FormFieldset,
   Input: FormInput,
   InputGroup: FormInputGroup,
   Label: FormLabel,
@@ -47,8 +43,7 @@ export type {
   FormDescriptionProps,
   FormErrorProps,
   FormFieldProps,
-  FormGroupFieldItemProps,
-  FormGroupFieldProps,
+  FormFieldsetProps,
   FormInputGroupProps,
   FormInputProps,
   FormLabelProps,

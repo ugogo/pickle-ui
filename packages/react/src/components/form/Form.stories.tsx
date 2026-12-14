@@ -91,12 +91,12 @@ function SignUpForm() {
         <Form.Input autoComplete="new-password" type="password" />
       </Form.Field>
 
-      <Form.Field controlId="full-name" label="Full name">
+      <Form.Fieldset legend="Full name">
         <Form.InputGroup>
-          <Form.Input aria-label="First name" name="firstName" placeholder="First" />
-          <Form.Input aria-label="Last name" name="lastName" placeholder="Last" />
+          <Form.InputGroup.Input aria-label="First name" name="firstName" placeholder="First" />
+          <Form.InputGroup.Input aria-label="Last name" name="lastName" placeholder="Last" />
         </Form.InputGroup>
-      </Form.Field>
+      </Form.Fieldset>
 
       <Form.Field label="Role" name="role">
         <Form.Select>
@@ -178,16 +178,16 @@ const groceries = [
   { label: 'Butter', value: 'butter' },
 ];
 
-type GroupFieldValues = { list: string[]; pantry: string[] };
+type GroupValues = { email: string; list: string[]; pantry: string[]; phone: string };
 
-function GroupFieldForm() {
-  const form = useForm<GroupFieldValues>({
-    defaultValues: { list: ['eggs'], pantry: [] },
+function GroupsForm() {
+  const form = useForm<GroupValues>({
+    defaultValues: { email: '', list: ['eggs'], pantry: [], phone: '' },
   });
 
   return (
     <Form form={form} onSubmit={() => {}}>
-      <Form.Field description="The value is an array." label="Grocery list" name="list">
+      <Form.Field description="One value, an array." label="Grocery list" name="list">
         <Form.CheckboxGroup allValues={groceries.map((item) => item.value)}>
           <Checkbox label="Everything" parent />
           {groceries.map((item) => (
@@ -196,22 +196,40 @@ function GroupFieldForm() {
         </Form.CheckboxGroup>
       </Form.Field>
 
-      <Form.GroupField description="Each row keeps its own label." label="Pantry" name="pantry">
+      <Form.Fieldset description="One field per value." legend="Contact">
+        <Form.Field label="Email" name="email">
+          <Form.Input inputMode="email" />
+        </Form.Field>
+        <Form.Field label="Phone" name="phone">
+          <Form.Input inputMode="tel" />
+        </Form.Field>
+      </Form.Fieldset>
+
+      <Form.Fieldset
+        description="Controls with their own label need no field."
+        error="Pick at least one."
+        legend="Pantry"
+        name="pantry"
+      >
         {groceries.map((item) => (
-          <Form.GroupField.Item key={item.value}>
-            <Checkbox label={item.label} />
-          </Form.GroupField.Item>
+          <Checkbox key={item.value} label={item.label} />
         ))}
-      </Form.GroupField>
+      </Form.Fieldset>
+
+      <Form.Fieldset disabled legend="Disabled">
+        <Form.Field label="Email" name="email">
+          <Form.Input inputMode="email" />
+        </Form.Field>
+      </Form.Fieldset>
     </Form>
   );
 }
 
-export const GroupField: StoryDefinition = {
+export const Groups: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-lg" title="Form">
       <Story.Section title="Groups">
-        <GroupFieldForm />
+        <GroupsForm />
       </Story.Section>
     </Story.Layout>
   ),

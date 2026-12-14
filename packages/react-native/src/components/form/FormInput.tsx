@@ -1,13 +1,7 @@
 import { use } from 'react';
 
-import {
-  FormInputGroupContext,
-  FormSubmitContext,
-  useFieldLabel,
-  useFieldRegistration,
-} from './Form.context';
+import { FormSubmitContext, useFieldLabel, useFieldRegistration } from './Form.context';
 import { Input, type InputProps } from './Input';
-import { InputGroup } from './InputGroup';
 
 export type FormInputProps = Omit<InputProps, 'defaultValue' | 'invalid' | 'value'> & {
   name?: string;
@@ -17,20 +11,20 @@ export type FormInputProps = Omit<InputProps, 'defaultValue' | 'invalid' | 'valu
  * An `Input` bound to the field's value. The return key submits the form,
  * like Enter on the web, unless `onSubmitEditing` is set.
  */
-export function FormInput({ name, onSubmitEditing, ...props }: FormInputProps) {
+export function FormInput(props: FormInputProps) {
+  return <Input {...useFormInput(props)} />;
+}
+
+/** The props of the input behind `Form.Input` and `Form.InputGroup.Input`. */
+export function useFormInput({ name, ...props }: FormInputProps): InputProps {
   const registration = useFieldRegistration(name, props);
   const labelProps = useFieldLabel(props);
-  const isInsideInputGroup = use(FormInputGroupContext);
   const submit = use(FormSubmitContext);
 
-  const InputComponent = isInsideInputGroup ? InputGroup.Input : Input;
-
-  return (
-    <InputComponent
-      {...labelProps}
-      {...props}
-      {...registration}
-      onSubmitEditing={onSubmitEditing ?? submit}
-    />
-  );
+  return {
+    ...labelProps,
+    ...props,
+    ...registration,
+    onSubmitEditing: props.onSubmitEditing ?? submit,
+  };
 }
