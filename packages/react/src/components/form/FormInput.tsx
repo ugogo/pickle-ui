@@ -5,6 +5,7 @@ import { type Input as InputPrimitive } from '@base-ui/react/input';
 import { mergeProps } from '@base-ui/react/merge-props';
 import * as React from 'react';
 
+import { composeRefs } from '../../lib/compose-refs';
 import {
   FormFieldContext,
   FormInputGroupContext,
@@ -43,11 +44,17 @@ function FormInput({ id, name, render, ...props }: FormInputProps) {
             return render(namedProps, state);
           }
 
-          return render ? (
-            React.cloneElement(render, mergeProps(namedProps, render.props as typeof renderProps))
-          ) : (
-            <input {...namedProps} />
-          );
+          if (!render) {
+            return <input {...namedProps} />;
+          }
+
+          const element = render as React.ReactElement<typeof renderProps>;
+
+          return React.cloneElement(element, {
+            ...mergeProps(namedProps, element.props),
+            // React Hook Form reads and focuses the input through Base UI's ref.
+            ref: composeRefs(namedProps.ref, element.props.ref),
+          });
         },
   };
 

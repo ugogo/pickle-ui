@@ -744,13 +744,15 @@ describe('Form', () => {
     });
 
     it('renders Form.Input on the element passed to render, under its own name', () => {
+      const customRef = React.createRef<HTMLInputElement>();
+
       function RenderForm() {
-        const form = useForm({ defaultValues: { email: '' } });
+        const form = useForm({ defaultValues: { email: 'ada@example.com' } });
 
         return (
           <Form form={form}>
             <Form.Field label="Email" name="email">
-              <Form.Input render={<input data-testid="custom" />} />
+              <Form.Input render={<input data-testid="custom" ref={customRef} />} />
             </Form.Field>
           </Form>
         );
@@ -760,6 +762,8 @@ describe('Form', () => {
 
       expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('name', 'email');
       expect(screen.getByTestId('custom')).toHaveAttribute('data-slot', 'input');
+      // React Hook Form's ref still reached the input: it filled in the default value.
+      expect(customRef.current).toHaveValue('ada@example.com');
     });
 
     it('points the label to a control that Base UI does not register', () => {

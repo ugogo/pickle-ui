@@ -110,7 +110,8 @@ function useFieldValue({
     name,
   });
 
-  return { ...field, disabled: disabled || field.disabled };
+  // A new object only when the control's `disabled` changes it, so the context keeps its identity.
+  return disabled && !field.disabled ? { ...field, disabled } : field;
 }
 
 function useFormMethods() {
