@@ -61,6 +61,8 @@ const STATE_PROPS = Object.fromEntries(
   STATE_COLUMNS.map((state) => [state.key, state.props]),
 ) as Record<string, ThemeSelectStateProps>;
 
+const SELECT_ROWS = [{ key: 'select', label: 'Select' }];
+
 function SelectMatrixCell({ column }: ComponentMatrixCellProps) {
   return <ThemeSelect {...STATE_PROPS[column.key]} />;
 }
@@ -184,11 +186,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="Select">
       <Story.Section title="States">
-        <Story.Matrix
-          Cell={SelectMatrixCell}
-          columns={STATE_COLUMNS}
-          rows={[{ key: 'select', label: 'Select' }]}
-        />
+        <Story.Matrix Cell={SelectMatrixCell} columns={STATE_COLUMNS} rows={SELECT_ROWS} />
       </Story.Section>
 
       <Story.Section title="Edge cases">

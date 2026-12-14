@@ -61,6 +61,16 @@ export const Default: StoryDefinition = {
   },
 };
 
+/** A breakpoint class overrides the direction: the buttons stack below `sm`. */
+export const Responsive: StoryDefinition = {
+  render: () => (
+    <Flex className="max-sm:flex-col" gap={3}>
+      <Button variant="outline">Cancel</Button>
+      <Button>Save changes</Button>
+    </Flex>
+  ),
+};
+
 export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (

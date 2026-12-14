@@ -48,7 +48,7 @@ export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Spinner">
-      <Story.Section title="Sizes">
+      <Story.Section title="Sizes and colors">
         <Story.Matrix Cell={SizeCell} columns={SIZE_COLUMNS} rows={COLOR_ROWS} />
       </Story.Section>
     </Story.Layout>

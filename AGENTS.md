@@ -30,7 +30,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
   - List its props that take names in `test/web-parity.ts`, in `packages/react-native`: the typecheck then fails when a name exists on one platform only.
 - **Touch targets:** a control smaller than 44pt reaches 44pt with `hitSlop`, as the web does with its `pointer-coarse` hit area.
 - **Tests:** Jest with `jest-expo` and React Native Testing Library.
-- **Stories:** each component ships a `*.stories.tsx` following [Stories](#stories), titled `components/<Name>` like the web story. Its `All` draws with the package's own `src/components/helpers/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives). Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
+- **Stories:** each component ships a `*.stories.tsx` following [Stories](#stories), titled `components/<Name>` like the web story. It has the web file's usage story names and `All` sections, minus what React Native lacks: a prop, a part, hover and focus states, `render`. Its `All` draws with the package's own `src/components/helpers/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives). Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
 - **Styles:** apps import only `src/styles.css`. It imports `tailwindcss`, `uniwind`, `@pickle-ui/tokens/native.css` and `./base.css` (the components' `@source`, the type scale and the native font defaults), in that order, then replaces the tokens' `--font-*` variables: they refer to themselves, which the web resolves but Uniwind can't.
 - **Import order:** keep Tailwind and Uniwind in that file. Uniwind compiles each imported stylesheet on its own to find themes, so a stylesheet that imports the tokens must import both before them, or the `@variant light` / `@variant dark` blocks and Uniwind's `--spacing` utilities fail to compile.
 - **`base.css`:** only imports `@pickle-ui/tokens/typography.css` and declares the font defaults in `@theme default` (theme variables, no themes), so it also works after an app's own token set.
@@ -148,7 +148,7 @@ These rules win over `/write-stories`, which asks for one story per state. Here 
 | It is                                                            | It goes in                       |
 | ---------------------------------------------------------------- | -------------------------------- |
 | A part most consumers use                                        | `Default`                        |
-| A prop value or state that changes the look                      | A cell of a matrix in `All`      |
+| A prop value, a state or an optional part that changes the look  | A cell of a matrix in `All`      |
 | A composition whose structure or behavior differs                | A usage story of its own         |
 | Overflow, very long content, nesting, right to left              | `Edge cases` in `All`            |
 | A part's geometry: hit areas, padding                            | `Anatomy` in `All`               |
@@ -171,8 +171,8 @@ Models to copy: `Alert` (one story, one matrix), `Dialog` (an overlay, with `Edg
   - A component without parts writes `Default` with `args`, so Controls drive it.
 - **`All`** comes last. It is the page for visual review, and has one shape in every file.
   - It is a `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width, and sets `parameters: { layout: 'fullscreen' }`. The meta sets no layout.
-  - Its sections each hold one `Story.Matrix`: variants and states first, then sizes, then any other comparison. A matrix takes `<THING>_COLUMNS` and `<THING>_ROWS` constants, each with a `description`, and a `…Cell` component. Write the constants as literal arrays: the test counts their items.
-  - A matrix compares the values of props that change the look, in six columns and nine rows at most. A long scale (`gap`, `columns`) shows two or three values, never the scale.
+  - Its sections each hold one `Story.Matrix`: variants and states first, then sizes, then any other comparison. A matrix takes `<THING>_COLUMNS` and `<THING>_ROWS` constants and a `…Cell` component. Write the constants as literal arrays, never in the JSX: the test counts their items. An item gets a `description` when its label doesn't name the prop value it draws.
+  - A matrix compares what changes the look (the values of a prop, states, optional parts) in six columns and nine rows at most. A long scale (`gap`, `columns`) shows two or three values, never the scale.
   - After the matrices come two optional sections, titled `Anatomy` and `Edge cases`, in that order.
   - Each case shows once. `Edge cases` never repeats a matrix cell, and two matrices never share both axes: merge them, with the second comparison as extra rows (`Checkbox`'s `With a label`).
   - A cell differs from its neighbors in the one value its row and column name. Rows or columns that draw the same thing merge into one.

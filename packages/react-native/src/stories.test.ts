@@ -111,6 +111,15 @@ describe('stories', () => {
     expect(broken).toEqual([]);
   });
 
+  it('pass each matrix its rows and columns as constants', () => {
+    // An array written in the JSX escapes the size check below.
+    const broken = stories
+      .filter(({ source }) => /\b(rows|columns)=\{\[/.test(source))
+      .map(({ file }) => file);
+
+    expect(broken).toEqual([]);
+  });
+
   it('keep each matrix within six columns and nine rows', () => {
     const broken = stories.flatMap(({ file, source }) =>
       matrixAxes(source)

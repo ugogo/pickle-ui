@@ -31,8 +31,7 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** `separator` also takes a function that returns the node to put between two children. */
-export const WithSeparators: StoryDefinition = {
+export const WithSeparator: StoryDefinition = {
   render: () => (
     <XStack gap={3} separator>
       <Text>Groceries</Text>

@@ -68,6 +68,8 @@ const WEIGHT_ROWS: { key: TextWeight; label: string }[] = [
   { key: 'bold', label: 'Bold' },
 ];
 
+const FONT_ROWS = [{ key: 'card', label: 'Components' }];
+
 function FontCell({ column }: ComponentMatrixCellProps) {
   return (
     <ScopedVariables
@@ -111,7 +113,7 @@ export const Default: StoryDefinition = {
 };
 
 /** `truncate` cuts the heading to one line, at the width its container gives it. */
-export const HeadingAndBody: StoryDefinition = {
+export const Article: StoryDefinition = {
   render: () => (
     <View className="w-64 gap-2">
       <Text truncate variant="h2">
@@ -143,7 +145,7 @@ export const All: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Text">
-      <Story.Section title="Variant scale">
+      <Story.Section title="Variants">
         <Story.Matrix
           Cell={VariantCell}
           cellClassName="items-start"
@@ -157,11 +159,7 @@ export const All: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="App font">
-        <Story.Matrix
-          Cell={FontCell}
-          columns={FONT_COLUMNS}
-          rows={[{ key: 'card', label: 'Components' }]}
-        />
+        <Story.Matrix Cell={FontCell} columns={FONT_COLUMNS} rows={FONT_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

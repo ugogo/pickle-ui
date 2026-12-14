@@ -42,6 +42,8 @@ const STATE_PROPS = Object.fromEntries(
   STATE_COLUMNS.map((state) => [state.key, state.props]),
 ) as Record<string, Partial<SwitchProps>>;
 
+const SWITCH_ROWS = [{ key: 'switch', label: 'Switch' }];
+
 function SwitchStateCell({ column }: ComponentMatrixCellProps) {
   return <Switch label={column.label} {...STATE_PROPS[column.key]} />;
 }
@@ -91,7 +93,7 @@ export const All: StoryDefinition = {
           Cell={SwitchStateCell}
           cellWidth="9rem"
           columns={STATE_COLUMNS}
-          rows={[{ key: 'switch', label: 'Switch' }]}
+          rows={SWITCH_ROWS}
         />
       </Story.Section>
 

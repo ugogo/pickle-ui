@@ -6,7 +6,6 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
-import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
 import { Form } from './Form';
 import { Textarea, type TextareaProps } from './Textarea';
@@ -57,24 +56,6 @@ export const Default: StoryDefinition = {
   args: {
     accessibilityLabel: 'Message',
     placeholder: 'Write a message',
-  },
-};
-
-export const Controlled: StoryDefinition = {
-  render: () => {
-    const [bio, setBio] = React.useState('');
-
-    return (
-      <YStack className="max-w-sm" gap={2}>
-        <Textarea
-          accessibilityLabel="Bio"
-          onChangeText={setBio}
-          placeholder="Tell us about yourself"
-          value={bio}
-        />
-        <Text tone="muted">{bio.length} of 160 characters</Text>
-      </YStack>
-    );
   },
 };
 

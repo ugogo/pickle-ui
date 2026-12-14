@@ -34,8 +34,8 @@ const PATTERN_ROWS = [
     key: 'password',
     label: 'Password',
   },
-  { description: 'Leading text addon', key: 'currency', label: 'Currency' },
   { description: 'Trailing text addon', key: 'domain', label: 'Domain' },
+  { description: 'align="block-start"', key: 'block-start', label: 'Block start' },
 ];
 
 /** Icons don't inherit a color on native: pass it with `useColorToken`. */
@@ -65,16 +65,11 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     return <PasswordInputGroupCell {...inputProps} />;
   }
 
-  if (row.key === 'currency') {
+  if (row.key === 'block-start') {
     return (
       <InputGroup>
-        <InputGroup.Addon>$</InputGroup.Addon>
-        <InputGroup.Input
-          accessibilityLabel="Amount in USD"
-          defaultValue="1200"
-          inputMode="decimal"
-          {...inputProps}
-        />
+        <InputGroup.Addon align="block-start">Website</InputGroup.Addon>
+        <InputGroup.Input accessibilityLabel="Website" defaultValue="pickle.dev" {...inputProps} />
       </InputGroup>
     );
   }

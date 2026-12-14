@@ -8,7 +8,6 @@ import { z } from 'zod/v4';
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { XStack } from '../layout/XStack';
-import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
 import { Form } from './Form';
 import { Input } from './Input';
@@ -33,6 +32,14 @@ const TYPE_ROWS = [
   { description: 'General text input', key: 'text', label: 'Text' },
   { description: 'Keyboard for email', key: 'email', label: 'Email' },
   { description: 'Masked text entry', key: 'password', label: 'Password' },
+];
+
+const SIZE_ROWS = [
+  {
+    description: 'Matches the Button of the same size',
+    key: 'with-button',
+    label: 'With button',
+  },
 ];
 
 function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -90,30 +97,6 @@ export const Default: StoryDefinition = {
   },
 };
 
-/** An `Input` and a `Button` of the same `size` share a height. */
-export const Controlled: StoryDefinition = {
-  render: () => {
-    const [name, setName] = React.useState('Weekend groceries');
-
-    return (
-      <YStack className="max-w-sm" gap={2}>
-        <XStack gap={2}>
-          <Input
-            accessibilityLabel="List name"
-            className="flex-1"
-            onChangeText={setName}
-            value={name}
-          />
-          <Button onPress={() => setName('')} variant="outline">
-            Clear
-          </Button>
-        </XStack>
-        <Text tone="muted">Saved as: {name.trim() || 'Untitled list'}</Text>
-      </YStack>
-    );
-  },
-};
-
 export const InForm: StoryDefinition = {
   render: () => {
     const form = useForm({
@@ -156,13 +139,7 @@ export const All: StoryDefinition = {
           Cell={InputSizeCell}
           cellClassName="items-stretch"
           columns={SIZE_COLUMNS}
-          rows={[
-            {
-              description: 'Matches the Button of the same size',
-              key: 'with-button',
-              label: 'With button',
-            },
-          ]}
+          rows={SIZE_ROWS}
         />
       </Story.Section>
     </Story.Layout>

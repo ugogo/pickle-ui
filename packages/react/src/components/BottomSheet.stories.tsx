@@ -50,6 +50,14 @@ const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
   label: `Deployment #${240 - index}`,
 }));
 
+const SHEET_ROWS = [
+  {
+    description: 'Rises from the bottom edge, closes on a swipe down',
+    key: 'content',
+    label: 'content',
+  },
+];
+
 function BottomSheetExample({ content, trigger }: { content: ExampleContent; trigger: string }) {
   const [open, setOpen] = React.useState(false);
 
@@ -234,17 +242,7 @@ export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="BottomSheet">
       <Story.Section title="Content">
-        <Story.Matrix
-          Cell={ContentCell}
-          columns={CONTENT_COLUMNS}
-          rows={[
-            {
-              description: 'Rises from the bottom edge, closes on a swipe down',
-              key: 'content',
-              label: 'content',
-            },
-          ]}
-        />
+        <Story.Matrix Cell={ContentCell} columns={CONTENT_COLUMNS} rows={SHEET_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

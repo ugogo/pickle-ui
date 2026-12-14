@@ -82,6 +82,8 @@ const FEATURE_COLUMNS: ComponentMatrixColumn[] = [
   { description: 'Several values, kept by the app', key: 'tags', label: 'Creatable tags' },
 ];
 
+const FEATURE_ROWS = [{ description: 'Type to try it', key: 'example', label: 'Example' }];
+
 function CountedFruit() {
   const [text, setText] = React.useState('');
   const matches = FRUITS.filter((fruit) => fruit.toLowerCase().includes(text.trim().toLowerCase()));
@@ -343,7 +345,7 @@ export const All: StoryDefinition = {
           cellClassName="*:w-full"
           cellWidth="14rem"
           columns={FEATURE_COLUMNS}
-          rows={[{ description: 'Type to try it', key: 'example', label: 'Example' }]}
+          rows={FEATURE_ROWS}
         />
       </Story.Section>
     </Story.Layout>

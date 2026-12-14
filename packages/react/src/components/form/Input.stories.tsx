@@ -32,6 +32,14 @@ const TYPE_ROWS = [
   { description: 'Masked text entry', key: 'password', label: 'Password' },
 ];
 
+const SIZE_ROWS = [
+  {
+    description: 'Matches the Button of the same size',
+    key: 'with-button',
+    label: 'With button',
+  },
+];
+
 function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const isInvalid = column.key === 'invalid';
 
@@ -119,13 +127,7 @@ export const All: StoryDefinition = {
           Cell={InputSizeCell}
           cellWidth="20rem"
           columns={SIZE_COLUMNS}
-          rows={[
-            {
-              description: 'Matches the Button of the same size',
-              key: 'with-button',
-              label: 'With button',
-            },
-          ]}
+          rows={SIZE_ROWS}
         />
       </Story.Section>
     </Story.Layout>

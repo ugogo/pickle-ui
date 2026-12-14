@@ -50,6 +50,14 @@ const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
   label: `Deployment #${240 - index}`,
 }));
 
+const SHEET_ROWS = [
+  {
+    description: 'Drag down to close',
+    key: 'default',
+    label: 'Default',
+  },
+];
+
 /** A header, a long scrolling panel and a footer. */
 function ActivityContent() {
   return (
@@ -192,17 +200,7 @@ export const All: StoryDefinition = {
           points. Android&apos;s sheet is as tall as the largest and can also rest at half the
           screen.
         </Text>
-        <Story.Matrix
-          Cell={SnapPointsCell}
-          columns={SNAP_POINT_COLUMNS}
-          rows={[
-            {
-              description: 'Drag down to close',
-              key: 'default',
-              label: 'Default',
-            },
-          ]}
-        />
+        <Story.Matrix Cell={SnapPointsCell} columns={SNAP_POINT_COLUMNS} rows={SHEET_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

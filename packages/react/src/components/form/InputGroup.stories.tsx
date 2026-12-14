@@ -60,6 +60,8 @@ const SIZE_COLUMNS = [
   { key: 'lg', label: 'lg' },
 ];
 
+const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];
+
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const inputProps = {
     'aria-invalid': column.key === 'invalid' || undefined,
@@ -243,7 +245,7 @@ export const All: StoryDefinition = {
           Cell={SizeMatrixCell}
           cellWidth="16rem"
           columns={SIZE_COLUMNS}
-          rows={[{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }]}
+          rows={SIZE_ROWS}
         />
       </Story.Section>
     </Story.Layout>
