@@ -99,6 +99,9 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 ## Component API
 
 - Use [Base UI](https://base-ui.com) for headless component primitives. Do not introduce new `radix-ui` imports or dependencies; if generated code uses Radix primitives, convert it to Base UI before committing.
+- **coss ui is the reference** for behavior, structure and accessibility on the web. Read the `coss` skill's guide for a component before you build or change it.
+  - The API style stays ours: compounds, `tv` and the part vocabulary below.
+  - A deviation has its reason in a one-line comment next to the code.
 - **Compound components**:
   - Build each part as a plain function (`PopoverTrigger`), then attach them with `const Popover = Object.assign(PopoverRoot, { Trigger: PopoverTrigger, … })`, parts sorted alphabetically.
   - The root is callable (`<Popover>`), never `Popover.Root`. The exception is a facade that renders several parts itself (`ScrollArea`), where `.Root` exposes the bare root.
