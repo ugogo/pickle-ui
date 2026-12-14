@@ -71,26 +71,24 @@ function getErrorMessage(error: unknown): React.ReactNode {
  * The `id`, `aria-invalid` and `disabled` of the element a field's label points to. React Hook
  * Form tracks field state but attaches none of them to a custom control.
  */
-function useFieldControl({ disabled: disabledProp, id, name: nameProp }: FieldControlOptions = {}) {
+function useFieldControl(options: FieldControlOptions = {}) {
   const field = React.useContext(FormFieldContext);
   const { disabled, invalid } = useFieldState({
-    disabled: disabledProp,
-    name: nameProp ?? field?.name,
+    disabled: options.disabled,
+    name: options.name ?? field?.name,
   });
 
   return {
     // Left out rather than `undefined`, which would erase the field's own `aria-invalid`.
     ...(invalid ? { 'aria-invalid': true as const } : {}),
     disabled,
-    id: field?.controlId ?? id,
+    id: field?.controlId ?? options.id,
   };
 }
 
 /** Registers an uncontrolled control, such as a native input, under the field's name. */
-function useFieldRegistration(nameProp?: string) {
-  const name = useRequiredFieldName(nameProp);
-
-  return useFormMethods().register(name);
+function useFieldRegistration(name?: string) {
+  return useFormMethods().register(useRequiredFieldName(name));
 }
 
 /**
@@ -119,19 +117,13 @@ function useFieldState({ disabled, error, name }: FieldStateOptions) {
 }
 
 /** The form value behind a controlled control, under the field's name. */
-function useFieldValue({
-  defaultValue,
-  name: nameProp,
-}: {
-  defaultValue?: unknown;
-  name?: string;
-}) {
+function useFieldValue(options: { defaultValue?: unknown; name?: string }) {
   const { control } = useFormMethods();
-  const name = useRequiredFieldName(nameProp);
+  const name = useRequiredFieldName(options.name);
 
   const { field } = useController({
     control,
-    defaultValue,
+    defaultValue: options.defaultValue,
     name,
   });
 

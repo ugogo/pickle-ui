@@ -373,7 +373,7 @@ function ColorPickerContent(props: ColorPickerContentProps) {
 }
 
 function ColorPickerEyeDropper(props: React.ComponentProps<typeof Button>) {
-  const { children, disabled, size: sizeProp, ...buttonProps } = props;
+  const { children, ...buttonProps } = props;
 
   const context = useColorPickerContext();
 
@@ -400,9 +400,8 @@ function ColorPickerEyeDropper(props: React.ComponentProps<typeof Button>) {
     <Button
       data-slot="color-picker-eye-dropper"
       {...buttonProps}
-      disabled={disabled || context.disabled || context.readOnly}
+      disabled={props.disabled || context.disabled || context.readOnly}
       onClick={onEyeDropper}
-      size={sizeProp}
       variant="outline"
     >
       {children ?? <IconColorPicker />}

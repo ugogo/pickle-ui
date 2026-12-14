@@ -69,22 +69,16 @@ export function useFieldRegistration(
 }
 
 /** The form value behind a control and its state, under its own name or its field's. */
-export function useFieldValue({
-  defaultValue,
-  name: nameProp,
-}: {
-  defaultValue?: unknown;
-  name?: string;
-}) {
+export function useFieldValue(options: { defaultValue?: unknown; name?: string }) {
   const { control } = useFormMethods();
   const field = use(FormFieldContext);
-  const name = nameProp ?? field?.name;
+  const name = options.name ?? field?.name;
 
   if (!name) {
     throw new Error('A form control requires a name prop or a parent <Form.Field name="...">.');
   }
 
-  return useController({ control, defaultValue, name });
+  return useController({ control, defaultValue: options.defaultValue, name });
 }
 
 export function useFormMethods() {
