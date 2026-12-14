@@ -136,6 +136,17 @@ export const All: StoryDefinition = {
         </Story.Anatomy>
       </Story.Section>
 
+      <Story.Section title="Rendered as a link or a button">
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge render={<a href="#inbox" />} variant="outline">
+            Inbox 12
+          </Badge>
+          <Badge render={<button type="button" />} variant="secondary">
+            Filter
+          </Badge>
+        </div>
+      </Story.Section>
+
       <Story.Section title="Sizes">
         <Story.Matrix
           Cell={SizeBadgeCell}

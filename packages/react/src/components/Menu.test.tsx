@@ -1,3 +1,4 @@
+import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -93,5 +94,49 @@ describe('Menu', () => {
     fireEvent.click(subTrigger);
 
     expect(await screen.findByRole('menuitem', { name: 'Email' })).toBeInTheDocument();
+  });
+
+  it('opens a submenu on the inline end, so on the left in right-to-left text', async () => {
+    render(
+      <DirectionProvider direction="rtl">
+        <Menu defaultOpen>
+          <Menu.Trigger>Share</Menu.Trigger>
+          <Menu.Content>
+            <Menu.Sub>
+              <Menu.SubTrigger>Invite users</Menu.SubTrigger>
+              <Menu.SubContent>
+                <Menu.Item>Email</Menu.Item>
+              </Menu.SubContent>
+            </Menu.Sub>
+          </Menu.Content>
+        </Menu>
+      </DirectionProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Invite users' }));
+
+    const email = await screen.findByRole('menuitem', { name: 'Email' });
+
+    expect(email.closest('[data-slot=menu-sub-content]')).toHaveAttribute(
+      'data-side',
+      'inline-end',
+    );
+  });
+
+  it('renders in the portal container with an anchor', async () => {
+    const container = document.createElement('div');
+
+    document.body.append(container);
+    render(
+      <Menu defaultOpen>
+        <Menu.Trigger>Share</Menu.Trigger>
+        <Menu.Content anchor={container} portalProps={{ container }}>
+          <Menu.Item>Copy link</Menu.Item>
+        </Menu.Content>
+      </Menu>,
+    );
+
+    expect(container).toContainElement(await screen.findByRole('menuitem', { name: 'Copy link' }));
+    container.remove();
   });
 });

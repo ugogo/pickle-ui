@@ -16,12 +16,16 @@ const field = {
     'inline-flex shrink-0 items-center',
     focus.ring,
     'data-disabled:cursor-not-allowed',
-    // A label around the toggle already fades both.
+    // A label around the control already fades both.
     'not-in-[label[data-slot]:has(>input:disabled)]:data-disabled:opacity-64',
   ),
+  /** The label around a `control` and its text, which sits in a `span` so a link in it gets no gap. */
+  // Unlike coss, the label wraps the control, so the control, the gap and the text all toggle it.
+  controlLabel: cn(label, 'flex w-fit cursor-pointer items-center gap-2'),
   /** The frame of the text fields. */
   frame: cn(
     'border-input bg-background text-foreground ring-ring/24 rounded-lg border',
+    // Unlike coss, 14px at every width, as on phones: no `sm:` step.
     'text-sm outline-none transition-shadow',
     'not-dark:bg-clip-padding dark:bg-input/32',
     'shadow-xs/5 inset-shadow-[0_-1px_--theme(--color-black/4%)]',
@@ -34,8 +38,6 @@ const field = {
   ),
   /** The label of a field. */
   label,
-  /** The label around a toggle and its text, which sits in a `span` so a link in it gets no gap. */
-  toggleLabel: cn(label, 'flex w-fit cursor-pointer items-center gap-2'),
 };
 
 export { field };

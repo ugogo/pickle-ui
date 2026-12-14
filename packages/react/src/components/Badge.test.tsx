@@ -29,4 +29,16 @@ describe('Badge', () => {
     expect(screen.getByText('Pending')).toHaveAttribute('data-variant', 'warning');
     expect(screen.getByText('Pending')).toHaveAttribute('data-size', 'sm');
   });
+
+  it('renders on the element passed to render', () => {
+    render(
+      <Badge render={<a href="/inbox" />} variant="outline">
+        Inbox
+      </Badge>,
+    );
+
+    const link = screen.getByRole('link', { name: 'Inbox' });
+    expect(link).toHaveAttribute('data-slot', 'badge');
+    expect(link).toHaveAttribute('data-variant', 'outline');
+  });
 });

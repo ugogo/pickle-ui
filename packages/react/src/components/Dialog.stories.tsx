@@ -39,6 +39,11 @@ const CONTENT_ROWS: ComponentMatrixRow[] = [
     label: 'Without close button',
   },
   { description: 'Fields between header and footer', key: 'form', label: 'Form' },
+  {
+    description: 'A wrapping title and a Dialog.Panel that scrolls',
+    key: 'long',
+    label: 'Long content',
+  },
 ];
 
 function BasicContent() {
@@ -115,9 +120,66 @@ function NoCloseContent() {
   );
 }
 
+const CHANGES = Array.from({ length: 30 }, (_, index) => `Version 1.${30 - index}.0 fixes a bug.`);
+
+function LongContent() {
+  return (
+    <>
+      <Dialog.Header>
+        <Dialog.Title>
+          A title long enough to wrap onto a second line beside the button
+        </Dialog.Title>
+        <Dialog.Description>
+          Dialog.Panel scrolls between the header and the footer.
+        </Dialog.Description>
+      </Dialog.Header>
+      <Dialog.Panel className="grid gap-2">
+        {CHANGES.map((change) => (
+          <Text key={change}>{change}</Text>
+        ))}
+      </Dialog.Panel>
+      <Dialog.Footer>
+        <Dialog.Close render={<Button />}>Close</Dialog.Close>
+      </Dialog.Footer>
+    </>
+  );
+}
+
+function NestedDialog() {
+  return (
+    <Dialog>
+      <Dialog.Trigger render={<Button variant="outline" />}>Open</Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Team members</Dialog.Title>
+          <Dialog.Description>
+            This dialog fades and shrinks behind the next one.
+          </Dialog.Description>
+        </Dialog.Header>
+        <Dialog.Footer>
+          <Dialog>
+            <Dialog.Trigger render={<Button />}>Invite</Dialog.Trigger>
+            <Dialog.Content size="sm">
+              <Dialog.Header>
+                <Dialog.Title>Invite a member</Dialog.Title>
+                <Dialog.Description>They get an email with a link.</Dialog.Description>
+              </Dialog.Header>
+              <Input aria-label="Email" placeholder="ada@example.com" type="email" />
+              <Dialog.Footer>
+                <Dialog.Close render={<Button />}>Send</Dialog.Close>
+              </Dialog.Footer>
+            </Dialog.Content>
+          </Dialog>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog>
+  );
+}
+
 const CONTENTS: Record<string, () => ReactNode> = {
   basic: BasicContent,
   form: FormContent,
+  long: LongContent,
   'no-close': NoCloseContent,
 };
 
@@ -126,6 +188,9 @@ export const All: StoryDefinition = {
     <Story.Layout className="max-w-5xl" title="Dialog">
       <Story.Section title="Sizes and content">
         <Story.Matrix Cell={DialogMatrixCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
+      </Story.Section>
+      <Story.Section title="Nested">
+        <NestedDialog />
       </Story.Section>
     </Story.Layout>
   ),

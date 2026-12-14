@@ -559,6 +559,318 @@ describe('Form', () => {
     });
   });
 
+  describe('field state', () => {
+    it('describes the control with the description and the error together', () => {
+      function DescribedForm() {
+        const form = useForm({ defaultValues: { username: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field
+              description="Shown in your profile URL."
+              error="This username is taken."
+              label="Username"
+              name="username"
+            >
+              <Form.Input />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<DescribedForm />);
+
+      const input = screen.getByRole('textbox', { name: 'Username' });
+
+      expect(input).toHaveAttribute('aria-invalid', 'true');
+      expect(input).toHaveAccessibleDescription(
+        'Shown in your profile URL. This username is taken.',
+      );
+    });
+
+    it('marks the radios invalid from the field error', async () => {
+      render(<TestForm fieldErrors={{ channel: 'Choose a channel.' }} onSubmit={vi.fn()} />);
+
+      expect(await screen.findByText('Choose a channel.')).toBeInTheDocument();
+
+      for (const radio of screen.getAllByRole('radio')) {
+        expect(radio).toHaveAttribute('aria-invalid', 'true');
+      }
+    });
+
+    it('marks a textarea invalid from the error prop', () => {
+      function MessageForm() {
+        const form = useForm({ defaultValues: { message: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field error="Too short." label="Message" name="message">
+              <Form.Textarea />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<MessageForm />);
+
+      expect(screen.getByRole('textbox', { name: 'Message' })).toHaveAttribute(
+        'aria-invalid',
+        'true',
+      );
+    });
+
+    it('describes a textarea with the field and disables it with the field', () => {
+      function MessageForm() {
+        const form = useForm({ defaultValues: { message: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field description="Plain text only." disabled label="Message" name="message">
+              <Form.Textarea />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<MessageForm />);
+
+      const textarea = screen.getByRole('textbox', { name: 'Message' });
+
+      expect(textarea).toHaveAccessibleDescription('Plain text only.');
+      expect(textarea).toBeDisabled();
+    });
+
+    it('names a checkbox and a switch in a labelled field after their own label', () => {
+      function ToggleForm() {
+        const form = useForm({ defaultValues: { emails: false, terms: false } });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="Terms" name="terms">
+              <Form.Checkbox label="I accept" />
+            </Form.Field>
+            <Form.Field label="Notifications" name="emails">
+              <Form.Switch label="Email me" />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<ToggleForm />);
+
+      expect(screen.getByRole('checkbox', { name: 'I accept' })).toBeInTheDocument();
+      expect(screen.getByRole('switch', { name: 'Email me' })).toBeInTheDocument();
+    });
+
+    it('renders Form.Input on the element passed to render, under its own name', () => {
+      const customRef = React.createRef<HTMLInputElement>();
+
+      function RenderForm() {
+        const form = useForm({ defaultValues: { email: 'ada@example.com' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="Email" name="email">
+              <Form.Input render={<input data-testid="custom" ref={customRef} />} />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<RenderForm />);
+
+      expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('name', 'email');
+      expect(screen.getByTestId('custom')).toHaveAttribute('data-slot', 'input');
+      // React Hook Form's ref still reached the input: it filled in the default value.
+      expect(customRef.current).toHaveValue('ada@example.com');
+    });
+
+    it('points the label to a control that Base UI does not register', () => {
+      function CustomForm() {
+        const form = useForm({ defaultValues: { code: '', note: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field controlId="invite-code" label="Code" name="code">
+              <input id="invite-code" {...form.register('code')} />
+            </Form.Field>
+            <Form.Field label="Note" name="note">
+              <Form.Input nativeInput />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      render(<CustomForm />);
+
+      expect(consoleError).not.toHaveBeenCalled();
+      consoleError.mockRestore();
+
+      expect(screen.getByRole('textbox', { name: 'Code' })).toHaveAttribute('id', 'invite-code');
+      expect(screen.getByRole('textbox', { name: 'Note' })).toBeInTheDocument();
+    });
+
+    it('disables every control of a disabled form', () => {
+      function DisabledForm() {
+        const form = useForm({ defaultValues, disabled: true });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="Notification channel" name="channel">
+              <Form.RadioGroup>
+                <Form.RadioGroup.Item label="Email" value="email" />
+              </Form.RadioGroup>
+            </Form.Field>
+            <Form.Field label="Role" name="role">
+              <Form.Select>
+                <Form.Select.Trigger>
+                  <Form.Select.Value />
+                </Form.Select.Trigger>
+              </Form.Select>
+            </Form.Field>
+            <Form.Field label="City" name="email">
+              <Form.Autocomplete items={['Lisbon']}>
+                <Form.Autocomplete.Input />
+              </Form.Autocomplete>
+            </Form.Field>
+            <Form.Checkbox label="Accept terms" name="terms" />
+            <Form.Switch label="Product updates" name="productUpdates" />
+          </Form>
+        );
+      }
+
+      render(<DisabledForm />);
+
+      for (const [role, name] of [
+        ['radio', 'Email'],
+        ['combobox', 'Role'],
+        ['combobox', 'City'],
+        ['checkbox', 'Accept terms'],
+        ['switch', 'Product updates'],
+      ] as const) {
+        expect(screen.getByRole(role, { name })).toHaveAttribute('data-disabled');
+      }
+    });
+
+    it('disables a control by its own prop and still submits its value', async () => {
+      function SwitchForm({
+        onSubmit,
+      }: {
+        onSubmit: (values: { productUpdates: boolean }) => void;
+      }) {
+        const form = useForm({ defaultValues: { productUpdates: true } });
+
+        return (
+          <Form form={form} onSubmit={onSubmit}>
+            <Form.Switch disabled label="Product updates" name="productUpdates" />
+            <button type="submit">Save</button>
+          </Form>
+        );
+      }
+
+      const handleSubmit = vi.fn();
+      render(<SwitchForm onSubmit={handleSubmit} />);
+
+      expect(screen.getByRole('switch', { name: 'Product updates' })).toHaveAttribute(
+        'data-disabled',
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      await waitFor(() => {
+        expect(handleSubmit).toHaveBeenCalledWith({ productUpdates: true }, expect.anything());
+      });
+    });
+
+    it('disables the fields nested in a disabled group field', () => {
+      function NestedForm() {
+        const form = useForm({ defaultValues: { address: '', city: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.GroupField disabled label="Address" name="address">
+              <Form.Field label="City" name="city">
+                <Form.Input />
+              </Form.Field>
+            </Form.GroupField>
+          </Form>
+        );
+      }
+
+      render(<NestedForm />);
+
+      expect(screen.getByRole('textbox', { name: 'City' })).toBeDisabled();
+    });
+  });
+
+  describe('Form.CheckboxGroup', () => {
+    function FrameworkForm({ onSubmit }: { onSubmit: (values: { frameworks: string[] }) => void }) {
+      const form = useForm<{ frameworks: string[] }>({ defaultValues: { frameworks: ['next'] } });
+
+      return (
+        <Form form={form} onSubmit={onSubmit}>
+          <Form.Field description="Pick any." label="Frameworks" name="frameworks">
+            <Form.CheckboxGroup>
+              <Checkbox label="Next.js" value="next" />
+              <Checkbox label="Vite" value="vite" />
+            </Form.CheckboxGroup>
+          </Form.Field>
+          <button
+            onClick={() => form.setError('frameworks', { message: 'Pick two.' })}
+            type="button"
+          >
+            Fail
+          </button>
+          <button onClick={() => form.setFocus('frameworks')} type="button">
+            Focus
+          </button>
+          <Form.Button type="submit">Submit</Form.Button>
+        </Form>
+      );
+    }
+
+    it('names the group with the field label and each checkbox with its own', () => {
+      render(<FrameworkForm onSubmit={vi.fn()} />);
+
+      const group = screen.getByRole('group', { name: 'Frameworks' });
+
+      expect(group).toHaveAccessibleDescription('Pick any.');
+      expect(within(group).getByRole('checkbox', { name: 'Next.js' })).toBeChecked();
+      expect(within(group).getByRole('checkbox', { name: 'Vite' })).not.toBeChecked();
+    });
+
+    it('submits the checked values as an array', async () => {
+      const handleSubmit = vi.fn();
+      render(<FrameworkForm onSubmit={handleSubmit} />);
+
+      fireEvent.click(screen.getByRole('checkbox', { name: 'Vite' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+
+      await waitFor(() => {
+        expect(handleSubmit).toHaveBeenCalledWith(
+          { frameworks: ['next', 'vite'] },
+          expect.anything(),
+        );
+      });
+    });
+
+    it('takes the error and the focus from React Hook Form', async () => {
+      render(<FrameworkForm onSubmit={vi.fn()} />);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Fail' }));
+      expect(await screen.findByText('Pick two.')).toBeInTheDocument();
+      expect(screen.getByRole('checkbox', { name: 'Vite' })).toHaveAttribute(
+        'aria-invalid',
+        'true',
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Focus' }));
+      await waitFor(() => expect(screen.getByRole('checkbox', { name: 'Next.js' })).toHaveFocus());
+    });
+  });
+
   describe('Form.Autocomplete', () => {
     function CityForm({ onSubmit }: { onSubmit: (values: { city: string }) => void }) {
       const form = useForm<{ city: string }>({ defaultValues: { city: '' } });

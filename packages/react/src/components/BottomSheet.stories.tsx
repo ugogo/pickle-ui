@@ -106,7 +106,12 @@ function BottomSheetExample({ content, trigger }: { content: ExampleContent; tri
           </>
         ) : null}
         {content === 'snap-points' ? (
-          <Activity description="Drag up to see all 24 deployments." />
+          <>
+            <Activity description="Drag up to see all 24 deployments." />
+            <BottomSheet.Footer>
+              <BottomSheet.Close render={<Button variant="outline" />}>Close</BottomSheet.Close>
+            </BottomSheet.Footer>
+          </>
         ) : null}
         {content === 'close-button' ? (
           <>

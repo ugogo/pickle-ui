@@ -8,6 +8,7 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { tv } from '../lib/tv';
 import { Spinner } from './Spinner';
 import { focus } from './styles/focus';
+import { touch } from './styles/touch';
 
 const buttonVariants = tv({
   base: [
@@ -15,9 +16,9 @@ const buttonVariants = tv({
     'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2',
     'whitespace-nowrap rounded-lg border font-medium text-sm',
     'transition-[box-shadow,scale] motion-safe:active:scale-[0.96]',
-    'pointer-coarse:after:absolute pointer-coarse:after:size-full',
-    'pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11',
+    touch.target,
     'disabled:pointer-events-none disabled:opacity-64',
+    'aria-disabled:pointer-events-none aria-disabled:opacity-64',
     'data-loading:select-none data-loading:text-transparent',
     "[&_svg:not([class*='opacity-'])]:opacity-80",
     "[&_svg:not([class*='size-'])]:size-4",
@@ -149,10 +150,12 @@ function Button({
   variant = 'default',
   ...props
 }: ButtonProps) {
-  // A rendered element such as a link has no `disabled` or `type`: it only
-  // reports the state through `aria-disabled`.
+  // A rendered element reports the state through `aria-disabled`, leaves the
+  // tab order and ignores clicks. It also gets `disabled`, which a component
+  // such as `Dialog.Trigger` reads and a link ignores.
   const isNativeButton = render === undefined;
   const isDisabled = Boolean(loading || disabled);
+  const isBlocked = isDisabled && !isNativeButton;
   const iconSides = getIconSides(children);
   const defaultProps = {
     'aria-disabled': (isNativeButton ? loading : isDisabled) || undefined,
@@ -184,7 +187,9 @@ function Button({
     'data-size': size,
     'data-slot': 'button',
     'data-variant': variant,
-    disabled: isNativeButton ? isDisabled : undefined,
+    disabled: isDisabled,
+    onClick: isBlocked ? (event: React.MouseEvent) => event.preventDefault() : undefined,
+    tabIndex: isBlocked ? -1 : undefined,
     type: isNativeButton ? (type ?? 'button') : type,
   };
 

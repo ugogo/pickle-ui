@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, type ButtonProps } from './Button';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Popover } from './Popover';
+import { Text } from './Text';
 
 const meta = {
   component: Popover,
@@ -47,8 +48,8 @@ function PopoverMatrixCell({ column, row }: ComponentMatrixCellProps) {
           </Popover.Description>
         </Popover.Header>
         <div className="flex justify-end gap-2">
-          <Button variant="ghost">Cancel</Button>
-          <Button>Apply</Button>
+          <Popover.Close render={<Button variant="ghost" />}>Cancel</Popover.Close>
+          <Popover.Close render={<Button />}>Apply</Popover.Close>
         </div>
       </Popover.Content>
     </Popover>
@@ -60,6 +61,20 @@ export const All: StoryDefinition = {
     <Story.Layout className="max-w-6xl" title="Popover">
       <Story.Section title="Alignment and trigger styles">
         <Story.Matrix Cell={PopoverMatrixCell} columns={TRIGGER_COLUMNS} rows={ALIGN_ROWS} />
+      </Story.Section>
+      <Story.Section title="Taller than the screen">
+        <Popover>
+          <Popover.Trigger render={<Button variant="outline" />}>Changelog</Popover.Trigger>
+          <Popover.Content>
+            <Popover.Header>
+              <Popover.Title>Changelog</Popover.Title>
+              <Popover.Description>The content scrolls inside the popover.</Popover.Description>
+            </Popover.Header>
+            {Array.from({ length: 30 }, (_, index) => (
+              <Text key={index}>Version 1.{30 - index}.0 fixes a bug.</Text>
+            ))}
+          </Popover.Content>
+        </Popover>
       </Story.Section>
     </Story.Layout>
   ),

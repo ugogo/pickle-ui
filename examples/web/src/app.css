@@ -29,12 +29,18 @@
 }
 
 @layer base {
+  /* `relative` anchors the dialog backdrops, which iOS 26 Safari positions absolutely. */
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground relative;
   }
 
   html {
     @apply font-sans antialiased;
+  }
+
+  /* A stacking context for the app, so popups portaled into `body` paint above all of it. */
+  #root {
+    @apply isolate;
   }
 }
 

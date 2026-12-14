@@ -27,9 +27,12 @@ const styles = tooltip();
 
 type TooltipContentProps = Pick<
   React.ComponentProps<typeof TooltipPrimitive.Positioner>,
-  'align' | 'alignOffset' | 'side' | 'sideOffset'
+  'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
 > &
-  React.ComponentProps<typeof TooltipPrimitive.Popup>;
+  React.ComponentProps<typeof TooltipPrimitive.Popup> & {
+    /** Props for Base UI's `Tooltip.Portal`, such as `container` or `keepMounted`. */
+    portalProps?: TooltipPrimitive.Portal.Props;
+  };
 type TooltipProps = React.ComponentProps<typeof TooltipPrimitive.Root>;
 type TooltipProviderProps = React.ComponentProps<typeof TooltipPrimitive.Provider>;
 type TooltipTriggerProps = React.ComponentProps<typeof TooltipPrimitive.Trigger>;
@@ -37,17 +40,20 @@ type TooltipTriggerProps = React.ComponentProps<typeof TooltipPrimitive.Trigger>
 function TooltipContent({
   align = 'center',
   alignOffset = 0,
+  anchor,
   children,
   className,
+  portalProps,
   side = 'top',
   sideOffset = 6,
   ...props
 }: TooltipContentProps) {
   return (
-    <TooltipPrimitive.Portal>
+    <TooltipPrimitive.Portal {...portalProps}>
       <TooltipPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
+        anchor={anchor}
         className={styles.positioner()}
         side={side}
         sideOffset={sideOffset}

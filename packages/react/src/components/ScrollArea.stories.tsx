@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { DirectionProvider } from '@base-ui/react/direction-provider';
+
 import { Story } from './helpers/Story';
 import { ScrollArea } from './ScrollArea';
 import { Text } from './Text';
@@ -18,31 +20,40 @@ const releases = Array.from({ length: 18 }, (_, index) => ({
   version: `0.${18 - index}.0`,
 }));
 
+function Releases() {
+  return (
+    <ScrollArea
+      className="border-border h-72 w-80 rounded-md border"
+      contentClassName="p-4 pe-6 pb-0"
+    >
+      <Text as="h3" className="mb-3" variant="h4">
+        Releases
+      </Text>
+      <Text className="mb-3 truncate" tone="muted">
+        A truncated line ends with an ellipsis instead of widening the area that scrolls.
+      </Text>
+      {releases.map((release) => (
+        <div className="border-border flex justify-between border-t py-3" key={release.version}>
+          <Text as="span">{release.version}</Text>
+          <Text as="span" tone="muted">
+            {release.date}
+          </Text>
+        </div>
+      ))}
+    </ScrollArea>
+  );
+}
+
 export const All: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="ScrollArea">
       <Story.Section title="Vertical">
-        <ScrollArea
-          className="border-border h-72 w-80 overflow-hidden rounded-md border"
-          contentClassName="p-4 pr-6 pb-0"
-        >
-          <Text as="h3" className="mb-3" variant="h4">
-            Releases
-          </Text>
-          {releases.map((release) => (
-            <div className="border-border flex justify-between border-t py-3" key={release.version}>
-              <Text as="span">{release.version}</Text>
-              <Text as="span" tone="muted">
-                {release.date}
-              </Text>
-            </div>
-          ))}
-        </ScrollArea>
+        <Releases />
       </Story.Section>
 
       <Story.Section title="Both axes">
         <ScrollArea
-          className="border-border h-44 w-full overflow-hidden rounded-md border"
+          className="border-border h-44 w-full rounded-md border"
           contentClassName="w-max p-4"
           orientation="both"
         >
@@ -57,6 +68,14 @@ export const All: StoryDefinition = {
             ))}
           </div>
         </ScrollArea>
+      </Story.Section>
+
+      <Story.Section title="Right to left">
+        <DirectionProvider direction="rtl">
+          <div dir="rtl">
+            <Releases />
+          </div>
+        </DirectionProvider>
       </Story.Section>
     </Story.Layout>
   ),

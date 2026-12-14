@@ -1,7 +1,15 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
 import { Select } from './Select';
+
+/** A mouse press on an option: Base UI ignores a click that didn't start on it. */
+function pick(name: string) {
+  const option = screen.getByRole('option', { name });
+
+  fireEvent.pointerDown(option, { pointerType: 'mouse' });
+  fireEvent.click(option);
+}
 
 describe('Select', () => {
   it('renders item labels in the trigger instead of raw values', () => {
@@ -106,5 +114,113 @@ describe('Select', () => {
     expect(
       document.querySelector('[data-slot=select-item] > [data-slot=select-item-indicator]'),
     ).not.toBeNull();
+  });
+
+  it('types the value from its type argument', () => {
+    type Role = 'designer' | 'engineer';
+    const onValueChange = vi.fn((value: null | Role) => value);
+
+    render(
+      <Select<Role> defaultOpen onValueChange={onValueChange}>
+        <Select.Trigger>
+          <Select.Value placeholder="Role" />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="engineer">Engineer</Select.Item>
+        </Select.Content>
+      </Select>,
+    );
+    pick('Engineer');
+
+    expect(onValueChange).toHaveBeenCalledWith('engineer', expect.anything());
+  });
+
+  it('opens with an alignOffset', () => {
+    render(
+      <Select defaultOpen>
+        <Select.Trigger>
+          <Select.Value placeholder="Theme" />
+        </Select.Trigger>
+        <Select.Content align="start" alignOffset={8}>
+          <Select.Item value="light">Light</Select.Item>
+        </Select.Content>
+      </Select>,
+    );
+
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+  });
+
+  it('shows the label of an item that sits in a component of its own, from items', () => {
+    function RoleItem({ label, value }: { label: string; value: string }) {
+      return <Select.Item value={value}>{label}</Select.Item>;
+    }
+
+    render(
+      <Select defaultValue="engineer" items={{ designer: 'Designer', engineer: 'Engineer' }}>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content>
+          <RoleItem label="Designer" value="designer" />
+          <RoleItem label="Engineer" value="engineer" />
+        </Select.Content>
+      </Select>,
+    );
+
+    expect(screen.getByRole('combobox')).toHaveTextContent('Engineer');
+  });
+
+  it('selects several values with multiple', () => {
+    const onValueChange = vi.fn();
+
+    render(
+      <Select defaultOpen defaultValue={['light']} multiple onValueChange={onValueChange}>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="light">Light</Select.Item>
+          <Select.Item value="dark">Dark</Select.Item>
+        </Select.Content>
+      </Select>,
+    );
+    pick('Dark');
+
+    expect(onValueChange).toHaveBeenCalledWith(['light', 'dark'], expect.anything());
+  });
+
+  it('scrolls the list, where Base UI looks for the scroll arrows', () => {
+    render(
+      <Select defaultOpen>
+        <Select.Trigger>
+          <Select.Value placeholder="Theme" />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="light">Light</Select.Item>
+        </Select.Content>
+      </Select>,
+    );
+
+    expect(screen.getByRole('listbox')).toHaveClass('overflow-y-auto');
+    expect(document.querySelector('[data-slot=select-content]')).not.toHaveClass('overflow-y-auto');
+  });
+
+  it('renders its popup in the portal container', () => {
+    const container = document.createElement('div');
+
+    document.body.append(container);
+    render(
+      <Select defaultOpen>
+        <Select.Trigger aria-label="Theme">
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content portalProps={{ container }}>
+          <Select.Item value="light">Light</Select.Item>
+        </Select.Content>
+      </Select>,
+    );
+
+    expect(container).toContainElement(screen.getByRole('option', { name: 'Light' }));
+    container.remove();
   });
 });

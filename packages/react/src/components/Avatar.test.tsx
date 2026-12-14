@@ -23,4 +23,24 @@ describe('Avatar', () => {
 
     expect(screen.getByTestId('avatar')).toHaveClass('size-8');
   });
+
+  it('stacks a group with CSS, inside its own stacking context', () => {
+    render(
+      <Avatar.Group data-testid="group">
+        <Avatar>
+          <Avatar.Fallback>MC</Avatar.Fallback>
+        </Avatar>
+        <Avatar>
+          <Avatar.Fallback>AR</Avatar.Fallback>
+        </Avatar>
+      </Avatar.Group>,
+    );
+
+    const group = screen.getByTestId('group');
+    expect(group).toHaveClass('isolate');
+
+    for (const avatar of group.children) {
+      expect(avatar).not.toHaveAttribute('style');
+    }
+  });
 });

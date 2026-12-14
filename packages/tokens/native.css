@@ -16,10 +16,15 @@
  * ignores that selector.
  */
 
+/*
+ * The fonts read the app's `--font-*` wherever it sets them. Their own
+ * declaration refers to itself, which leaves the variable unset, so the
+ * fallback stacks apply until the app declares one.
+ */
 @theme inline {
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
   --font-heading: var(--font-heading, var(--font-sans));
-  --font-mono: var(--font-mono);
+  --font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -63,12 +68,6 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --animate-skeleton: skeleton 2s -1s infinite linear;
-  @keyframes skeleton {
-    to {
-      background-position: -200% 0;
-    }
-  }
 }
 
 @layer theme {

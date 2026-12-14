@@ -83,4 +83,18 @@ describe('Toast', () => {
     await screen.findByText('Enregistré');
     expect(screen.getByLabelText('Fermer')).toBeInTheDocument();
   });
+
+  it('renders its viewport in the portal container', async () => {
+    const container = document.createElement('div');
+
+    document.body.append(container);
+    render(<Toast.Provider portalProps={{ container }} />);
+
+    act(() => {
+      Toast.manager.add({ title: 'Saved' });
+    });
+
+    expect(container).toContainElement(await screen.findByText('Saved'));
+    container.remove();
+  });
 });

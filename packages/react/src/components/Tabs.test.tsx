@@ -146,4 +146,21 @@ describe('Tabs', () => {
     expect(observe.mock.calls.filter(([node]) => node === list)).toHaveLength(count);
     expect(ref).toHaveBeenLastCalledWith(list);
   });
+
+  it('dims a disabled tab, which Base UI keeps focusable without the disabled attribute', () => {
+    render(
+      <Tabs defaultValue="overview">
+        <Tabs.List aria-label="Project">
+          <Tabs.Tab value="overview">Overview</Tabs.Tab>
+          <Tabs.Tab disabled value="settings">
+            Settings
+          </Tabs.Tab>
+        </Tabs.List>
+      </Tabs>,
+    );
+
+    const tab = screen.getByRole('tab', { name: 'Settings' });
+    expect(tab).toHaveAttribute('data-disabled');
+    expect(tab).toHaveClass('data-disabled:opacity-64');
+  });
 });

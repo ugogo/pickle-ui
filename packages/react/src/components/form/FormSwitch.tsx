@@ -11,7 +11,7 @@ function FormSwitch({ id, name, ...props }: FormSwitchProps) {
     name,
   });
 
-  const controlProps = useFieldControl({ id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
 
   return (
     <Switch

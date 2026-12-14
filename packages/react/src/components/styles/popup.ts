@@ -3,6 +3,8 @@ import { cn } from '../../lib/utils';
 const motion = cn(
   'origin-(--transform-origin) duration-100',
   'data-[side=bottom]:slide-in-from-top-2',
+  'data-[side=inline-end]:slide-in-from-start-2',
+  'data-[side=inline-start]:slide-in-from-end-2',
   'data-[side=left]:slide-in-from-right-2',
   'data-[side=right]:slide-in-from-left-2',
   'data-[side=top]:slide-in-from-bottom-2',
@@ -18,8 +20,8 @@ const motion = cn(
 const popup = {
   groupLabel: cn('text-muted-foreground px-2 py-1.5 text-xs font-medium'),
   /** The slot at the end of a row that holds its check or dot. */
-  indicator: cn('pointer-events-none absolute right-2 flex size-4 items-center justify-center'),
-  /** A row of a list. One with an indicator adds `pr-8` to make room for it. */
+  indicator: cn('pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center'),
+  /** A row of a list. One with an indicator adds `pe-8` to make room for it. */
   item: cn(
     'relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5',
     'text-sm font-medium outline-none select-none',

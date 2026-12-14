@@ -8,15 +8,17 @@ const alert = tv({
   defaultVariants: { variant: 'default' },
   slots: {
     action: [
-      'col-start-2 row-span-2 row-start-1 flex items-center gap-1.5 self-start',
-      '[[data-slot=alert-icon]~&]:col-start-3',
+      'col-start-1 mt-2 flex items-center gap-1.5 self-start',
+      '[[data-slot=alert-icon]~&]:col-start-2',
+      'sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mt-0',
+      'sm:[[data-slot=alert-icon]~&]:col-start-3',
     ],
     base: [
       'relative grid w-full grid-cols-[1fr] items-start gap-x-3 gap-y-0.5 rounded-xl',
       'border px-3.5 py-3 text-sm',
-      'has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
       'has-[>[data-slot=alert-icon]]:grid-cols-[auto_1fr]',
-      'has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
+      'sm:has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
+      'sm:has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
     ],
     description: 'col-start-1 flex flex-col gap-2 text-sm [[data-slot=alert-icon]~&]:col-start-2',
     icon: [

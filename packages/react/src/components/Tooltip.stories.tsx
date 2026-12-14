@@ -89,6 +89,17 @@ export const All: StoryDefinition = {
           </div>
         </Tooltip.Provider>
       </Story.Section>
+      <Story.Section title="On a disabled button">
+        <Text className="mb-4" tone="muted">
+          A disabled button gets no pointer events, so the trigger is a focusable wrapper.
+        </Text>
+        <Tooltip>
+          <Tooltip.Trigger render={<span className="inline-flex" tabIndex={0} />}>
+            <Button disabled>Publish</Button>
+          </Tooltip.Trigger>
+          <Tooltip.Content>Add a title first</Tooltip.Content>
+        </Tooltip>
+      </Story.Section>
     </Story.Layout>
   ),
 };

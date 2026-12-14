@@ -9,6 +9,8 @@ const styles = dialog();
 
 type AlertDialogCloseProps = React.ComponentProps<typeof AlertDialogPrimitive.Close>;
 type AlertDialogContentProps = React.ComponentProps<typeof AlertDialogPrimitive.Popup> & {
+  /** Props for Base UI's `AlertDialog.Portal`, such as `container` or `keepMounted`. */
+  portalProps?: AlertDialogPrimitive.Portal.Props;
   /** Maximum width of the dialog. Defaults to `md`. */
   size?: DialogSize;
 };
@@ -30,9 +32,14 @@ function AlertDialogClose({ ...props }: AlertDialogCloseProps) {
   return <AlertDialogPrimitive.Close data-slot="alert-dialog-close" {...props} />;
 }
 
-function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogContentProps) {
+function AlertDialogContent({
+  className,
+  portalProps,
+  size = 'md',
+  ...props
+}: AlertDialogContentProps) {
   return (
-    <AlertDialogPrimitive.Portal>
+    <AlertDialogPrimitive.Portal {...portalProps}>
       <AlertDialogPrimitive.Backdrop
         className={styles.backdrop()}
         data-slot="alert-dialog-backdrop"
@@ -42,7 +49,7 @@ function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogCon
           className={cn(styles.popup({ size }), className)}
           data-size={size}
           data-slot="alert-dialog-content"
-          // The Dialog root used for pointer dismissal would render `dialog`.
+          // The Dialog root renders `dialog`.
           role="alertdialog"
           {...props}
         />
@@ -73,14 +80,13 @@ function AlertDialogHeader({ className, ...props }: AlertDialogHeaderProps) {
   );
 }
 
+// Unlike coss, a backdrop click closes it like Escape does; `disablePointerDismissal` forces a choice.
 function AlertDialogRoot({ disablePointerDismissal = false, ...props }: AlertDialogProps) {
-  if (disablePointerDismissal) {
-    return <AlertDialogPrimitive.Root {...props} />;
-  }
-
-  // Base UI's alert dialog always ignores outside presses. A modal Dialog root
-  // shares every part and closes on them with the `outside-press` reason.
-  return <DialogPrimitive.Root {...props} disablePointerDismissal={false} modal />;
+  // Base UI's alert dialog always ignores outside presses. A modal Dialog root shares every part
+  // and closes on them; one root for both keeps the content when the prop changes while open.
+  return (
+    <DialogPrimitive.Root {...props} disablePointerDismissal={disablePointerDismissal} modal />
+  );
 }
 
 function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps) {

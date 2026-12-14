@@ -122,4 +122,42 @@ describe('AlertDialog', () => {
 
     expect(onOpenChange).not.toHaveBeenCalled();
   });
+
+  it('keeps its content when disablePointerDismissal changes while open', async () => {
+    function Confirm({ pending }: { pending: boolean }) {
+      return (
+        <AlertDialog defaultOpen disablePointerDismissal={pending}>
+          <AlertDialog.Content>
+            <AlertDialog.Title>Delete project?</AlertDialog.Title>
+            <input aria-label="Project name" />
+          </AlertDialog.Content>
+        </AlertDialog>
+      );
+    }
+
+    const { rerender } = render(<Confirm pending={false} />);
+    const input = await screen.findByRole('textbox', { name: 'Project name' });
+
+    fireEvent.change(input, { target: { value: 'pickle' } });
+    rerender(<Confirm pending />);
+
+    expect(screen.getByRole('textbox', { name: 'Project name' })).toBe(input);
+    expect(input).toHaveValue('pickle');
+  });
+
+  it('renders in the portal container', async () => {
+    const container = document.createElement('div');
+
+    document.body.append(container);
+    render(
+      <AlertDialog defaultOpen>
+        <AlertDialog.Content portalProps={{ container }}>
+          <AlertDialog.Title>Delete project?</AlertDialog.Title>
+        </AlertDialog.Content>
+      </AlertDialog>,
+    );
+
+    expect(container).toContainElement(await screen.findByRole('alertdialog'));
+    container.remove();
+  });
 });

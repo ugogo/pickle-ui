@@ -58,16 +58,16 @@
 }
 
 /**
- * States of a text field's frame: the field itself, or the `input` in it, so
+ * States of a text field's frame: the field itself, or the `input` or `textarea` in it, so
  * a focused button next to that input changes nothing. `:where()` lets an
  * app's own `focus-visible:` or `aria-invalid:` class win.
  */
-@custom-variant field-focus (&:where(:focus-visible, :has(input:focus-visible)));
-@custom-variant field-invalid (&:where([aria-invalid='true'], :has(input[aria-invalid='true'])));
-@custom-variant field-disabled (&:where([data-disabled], :disabled, :has(input:disabled)));
+@custom-variant field-focus (&:where(:focus-visible, :has(:is(input, textarea):focus-visible)));
+@custom-variant field-invalid (&:where([aria-invalid='true'], :has(:is(input, textarea)[aria-invalid='true'])));
+@custom-variant field-disabled (&:where([data-disabled], :disabled, :has(:is(input, textarea):disabled)));
 
 /**
- * A label whose field is disabled, or that wraps a disabled toggle: Base UI renders a hidden
+ * A label whose field is disabled, or that wraps a disabled control: Base UI renders a hidden
  * `input` next to it.
  */
 @custom-variant label-disabled (&:where([data-disabled], :has(> input:disabled)));
@@ -106,6 +106,21 @@
         transparent
       );
     }
+  }
+}
+
+@theme {
+  --animate-progress-indeterminate: progress-indeterminate 1.5s ease-in-out infinite;
+}
+
+/* A third of the track sweeping across it from the start side; `--progress-dir` flips it in RTL. */
+@keyframes progress-indeterminate {
+  from {
+    translate: calc(var(--progress-dir, 1) * -100%);
+  }
+
+  to {
+    translate: calc(var(--progress-dir, 1) * 300%);
   }
 }
 

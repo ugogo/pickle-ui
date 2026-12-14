@@ -57,6 +57,18 @@ export const All: StoryDefinition = {
       <Story.Section title="Label">
         <Switch defaultChecked label="Notifications" />
       </Story.Section>
+
+      <Story.Section title="Without a label">
+        {/* A table row names its switch with aria-label. */}
+        <Switch aria-label="Enable Ada Lovelace" defaultChecked />
+      </Story.Section>
+
+      <Story.Section title="Right to left">
+        <div className="flex gap-6" dir="rtl">
+          <Switch label="مطفأ" />
+          <Switch defaultChecked label="مفعّل" />
+        </div>
+      </Story.Section>
     </Story.Layout>
   ),
 };

@@ -17,7 +17,7 @@ type FormInputProps = WithoutAriaInvalid<React.ComponentProps<typeof Input>>;
 function FormInput({ id, name, ...props }: FormInputProps) {
   const groupRole = React.useContext(FormInputGroupContext);
   const registration = useFieldRegistration(name);
-  const controlProps = useFieldControl({ id, name: registration.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, id, name: registration.name });
 
   if (!groupRole) {
     return <Input {...props} {...registration} {...controlProps} />;

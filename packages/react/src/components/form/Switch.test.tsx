@@ -9,6 +9,13 @@ describe('Switch', () => {
     expect(screen.getByRole('switch', { name: 'Notifications' })).toBeInTheDocument();
   });
 
+  it('renders a bare switch named by aria-label, as in a table row', () => {
+    const { container } = render(<Switch aria-label="Enable Ada" />);
+
+    expect(screen.getByRole('switch', { name: 'Enable Ada' })).toBeInTheDocument();
+    expect(container.querySelector('label')).toBeNull();
+  });
+
   it.each(['switch', 'text', 'row'])('toggles once when its %s is clicked', (target) => {
     const onCheckedChange = vi.fn();
     render(<Switch label="Notifications" onCheckedChange={onCheckedChange} />);

@@ -7,12 +7,12 @@ const table = tv({
     base: 'w-full caption-bottom border-separate border-spacing-0 text-sm',
     body: '[&_tr:last-child]:border-0',
     caption: 'text-muted-foreground mt-4 text-sm',
-    cell: 'p-4 align-middle text-sm',
+    cell: 'p-4 align-middle text-sm whitespace-nowrap',
     container: 'relative w-full overflow-auto',
     footer: 'bg-muted/50 [&>tr]:last:border-b-0 [&>tr:first-child>*]:border-t',
     head: [
-      'text-muted-foreground h-10 px-4 text-left align-middle text-xs font-medium',
-      'tracking-wide uppercase',
+      'text-muted-foreground h-10 px-4 text-start align-middle text-xs font-medium',
+      'tracking-wide whitespace-nowrap uppercase',
     ],
     header: '[&_tr]:border-b',
     row: [

@@ -140,4 +140,14 @@ describe('BottomSheet', () => {
 
     expect(await openSheet()).toBeInTheDocument();
   });
+
+  it('renders in the portal container', async () => {
+    const container = document.createElement('div');
+
+    document.body.append(container);
+    renderSheet({ portalProps: { container } });
+
+    expect(container).toContainElement(await openSheet());
+    container.remove();
+  });
 });

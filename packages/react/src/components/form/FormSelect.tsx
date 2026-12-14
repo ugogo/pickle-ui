@@ -5,23 +5,33 @@ import * as React from 'react';
 import {
   FormControlContext,
   useFieldControl,
+  useFieldState,
   useFieldValue,
   type WithoutAriaInvalid,
 } from './Form.context';
 import { Select, type SelectProps } from './Select';
 
-type FormSelectProps = WithoutAriaInvalid<SelectProps>;
+type FormSelectProps<
+  Value = unknown,
+  Multiple extends boolean | undefined = false,
+> = WithoutAriaInvalid<SelectProps<Value, Multiple>>;
 
-function FormSelectRoot({ name, ...props }: FormSelectProps) {
+function FormSelectRoot<Value, Multiple extends boolean | undefined = false>({
+  name,
+  ...props
+}: FormSelectProps<Value, Multiple>) {
   const field = useFieldValue({
     defaultValue: props.defaultValue,
     name,
   });
 
+  const { disabled } = useFieldState({ disabled: props.disabled, name: field.name });
+
   return (
     <FormControlContext.Provider value={field}>
-      <Select
+      <Select<Value, Multiple>
         {...props}
+        disabled={disabled}
         inputRef={field.ref}
         name={field.name}
         onOpenChange={(open, eventDetails) => {

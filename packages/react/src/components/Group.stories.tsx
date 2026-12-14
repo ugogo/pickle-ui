@@ -98,7 +98,9 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     return (
       <Group aria-label="Website" className="w-full max-w-xs">
         <Group.Text>https://</Group.Text>
+        <Group.Separator />
         <Input aria-label="Domain" disabled={disabled} placeholder="example.com" />
+        <Group.Separator />
         <Button disabled={disabled} variant="outline">
           Visit
         </Button>

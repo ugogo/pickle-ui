@@ -7,6 +7,7 @@ import { tv } from '../../lib/tv';
 import { Button, type ButtonProps } from '../Button';
 import { field } from '../styles/field';
 import { Input, type InputProps } from './Input';
+import { Textarea, type TextareaProps } from './Textarea';
 
 const inputGroup = tv({
   defaultVariants: { align: 'inline-start' },
@@ -23,11 +24,17 @@ const inputGroup = tv({
       '[&>[data-slot=input]~[data-slot=input]]:border-input',
       '[&>[data-slot=input]~[data-slot=input]]:border-s',
       field.frame,
-      'inline-flex h-8 w-full min-w-0 items-center',
+      // The control sets the height, so its `size` sizes the group.
+      'inline-flex w-full min-w-0 items-center',
+      'has-data-[align=block-end]:flex-col has-data-[align=block-start]:flex-col',
       'has-data-[align=inline-end]:**:[input[data-size=sm]]:pe-1.5',
       'has-data-[align=inline-end]:**:[input]:pe-2',
       'has-data-[align=inline-start]:**:[input[data-size=sm]]:ps-1.5',
       'has-data-[align=inline-start]:**:[input]:ps-2',
+      // 2px shorter than a framed `Input`: the group's border adds them back.
+      '**:[input[data-size=sm]]:h-6.5',
+      '**:[input[data-size=md]]:h-7.5',
+      '**:[input[data-size=lg]]:h-8.5',
     ],
     text: [
       'text-muted-foreground overflow-hidden flex items-center gap-2 leading-none',
@@ -76,13 +83,16 @@ const inputGroup = tv({
 
 const styles = inputGroup();
 
-type InputGroupAddonProps = React.ComponentProps<'div'> & VariantProps<typeof inputGroup>;
+type InputGroupAddonProps = Pick<VariantProps<typeof inputGroup>, 'align'> &
+  React.ComponentProps<'div'>;
 
-type InputGroupButtonProps = ButtonProps & VariantProps<typeof inputGroup>;
+type InputGroupButtonProps = ButtonProps & Pick<VariantProps<typeof inputGroup>, 'align'>;
 
 type InputGroupInputProps = InputProps;
 
 type InputGroupProps = React.ComponentProps<'div'>;
+
+type InputGroupTextareaProps = TextareaProps;
 
 type InputGroupTextProps = React.ComponentProps<'span'>;
 
@@ -95,6 +105,12 @@ function InputGroupAddon({ align = 'inline-start', className, ...props }: InputG
       data-slot="input-group-addon"
       onMouseDown={(event) => {
         const target = event.target as HTMLElement;
+
+        // A press in a menu or popover opened from the addon reaches it through the portal.
+        if (!event.currentTarget.contains(target)) {
+          return;
+        }
+
         const isInteractive = target.closest(
           "button, a, input, label, select, textarea, [role='button'], [role='checkbox'], [role='combobox'], [role='listbox'], [role='radio'], [role='switch'], [data-slot='select-trigger']",
         );
@@ -147,18 +163,31 @@ function InputGroupText({ className, ...props }: InputGroupTextProps) {
   return <span className={styles.text({ className })} {...props} />;
 }
 
+function InputGroupTextarea(props: InputGroupTextareaProps) {
+  return <Textarea unstyled {...props} />;
+}
+
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,
   Input: InputGroupInput,
   Text: InputGroupText,
+  Textarea: InputGroupTextarea,
 });
 
-export { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText };
+export {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+};
 export type {
   InputGroupAddonProps,
   InputGroupButtonProps,
   InputGroupInputProps,
   InputGroupProps,
+  InputGroupTextareaProps,
   InputGroupTextProps,
 };
