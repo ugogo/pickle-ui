@@ -1,5 +1,6 @@
 'use client';
 
+import { composeRefs } from '../../lib/compose-refs';
 import { CheckboxGroup, type CheckboxGroupProps } from './CheckboxGroup';
 import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
 
@@ -8,7 +9,7 @@ type FormCheckboxGroupProps = WithoutAriaInvalid<CheckboxGroupProps> & {
   name?: string;
 };
 
-function FormCheckboxGroup({ id, name, ...props }: FormCheckboxGroupProps) {
+function FormCheckboxGroup({ id, name, ref, ...props }: FormCheckboxGroupProps) {
   const field = useFieldValue({
     defaultValue: props.defaultValue ?? [],
     disabled: props.disabled,
@@ -35,11 +36,11 @@ function FormCheckboxGroup({ id, name, ...props }: FormCheckboxGroupProps) {
         props.onValueChange?.(value, eventDetails);
       }}
       // `setFocus` and a failed submit focus the first checkbox, found when they call.
-      ref={(group) =>
+      ref={composeRefs(ref, (group: HTMLDivElement | null) =>
         field.ref(
           group && { focus: () => group.querySelector<HTMLElement>('[role="checkbox"]')?.focus() },
-        )
-      }
+        ),
+      )}
       value={field.value}
     />
   );

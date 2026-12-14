@@ -1,6 +1,8 @@
 'use client';
 
 import { Field } from '@base-ui/react/field';
+import { type Input as InputPrimitive } from '@base-ui/react/input';
+import { mergeProps } from '@base-ui/react/merge-props';
 import * as React from 'react';
 
 import {
@@ -15,7 +17,7 @@ import { InputGroupInput } from './InputGroup';
 
 type FormInputProps = WithoutAriaInvalid<React.ComponentProps<typeof Input>>;
 
-function FormInput({ id, name, ...props }: FormInputProps) {
+function FormInput({ id, name, render, ...props }: FormInputProps) {
   const groupRole = React.useContext(FormInputGroupContext);
   const field = React.useContext(FormFieldContext);
   const registration = useFieldRegistration(name);
@@ -31,10 +33,22 @@ function FormInput({ id, name, ...props }: FormInputProps) {
     ...registration,
     ...controlProps,
     // Base UI names an input after its field, a group's included, and React Hook Form files
-    // the text under the name of the input that changed.
-    render: (renderProps: React.ComponentProps<'input'>) => (
-      <input {...renderProps} name={registration.name} />
-    ),
+    // the text under the name of the input that changed. A native input has no field to name it.
+    render: props.nativeInput
+      ? undefined
+      : (renderProps: React.ComponentProps<'input'>, state: InputPrimitive.State) => {
+          const namedProps = { ...renderProps, name: registration.name };
+
+          if (typeof render === 'function') {
+            return render(namedProps, state);
+          }
+
+          return render ? (
+            React.cloneElement(render, mergeProps(namedProps, render.props as typeof renderProps))
+          ) : (
+            <input {...namedProps} />
+          );
+        },
   };
 
   if (!groupRole) {

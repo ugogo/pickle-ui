@@ -47,18 +47,8 @@ type ScrollAreaScrollbarProps = React.ComponentProps<typeof ScrollAreaPrimitive.
 type ScrollAreaThumbProps = React.ComponentProps<typeof ScrollAreaPrimitive.Thumb>;
 type ScrollAreaViewportProps = React.ComponentProps<typeof ScrollAreaPrimitive.Viewport>;
 
-function ScrollAreaContent({ style, ...props }: ScrollAreaContentProps) {
-  return (
-    <ScrollAreaPrimitive.Content
-      data-slot="scroll-area-content"
-      // Base UI's inline `min-width: fit-content` lets long text widen a vertical area.
-      style={(state) => ({
-        minWidth: 0,
-        ...(typeof style === 'function' ? style(state) : style),
-      })}
-      {...props}
-    />
-  );
+function ScrollAreaContent(props: ScrollAreaContentProps) {
+  return <ScrollAreaPrimitive.Content data-slot="scroll-area-content" {...props} />;
 }
 
 function ScrollAreaCorner({ className, ...props }: ScrollAreaCornerProps) {
@@ -84,7 +74,13 @@ function ScrollAreaFacade({
   return (
     <ScrollAreaRoot {...props}>
       <ScrollAreaViewport className={viewportClassName}>
-        <ScrollAreaContent className={contentClassName}>{children}</ScrollAreaContent>
+        <ScrollAreaContent
+          className={contentClassName}
+          // Base UI's inline `min-width: fit-content` lets long text widen a vertical area.
+          style={orientation === 'vertical' ? { minWidth: 0 } : undefined}
+        >
+          {children}
+        </ScrollAreaContent>
       </ScrollAreaViewport>
       {hasVerticalScrollbar ? <ScrollAreaScrollbar /> : null}
       {hasHorizontalScrollbar ? <ScrollAreaScrollbar orientation="horizontal" /> : null}

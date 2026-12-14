@@ -144,6 +144,23 @@ describe('Button', () => {
     expect(fireEvent.click(link)).toBe(false);
   });
 
+  it('keeps a disabled link component out of reach', () => {
+    function Link(props: React.ComponentProps<'a'>) {
+      return <a {...props} />;
+    }
+
+    render(
+      <Button disabled render={<Link href="/docs" />}>
+        Docs
+      </Button>,
+    );
+
+    const link = screen.getByRole('link', { name: 'Docs' });
+
+    expect(link).toHaveAttribute('tabindex', '-1');
+    expect(fireEvent.click(link)).toBe(false);
+  });
+
   it('passes disabled to a component it renders', () => {
     render(
       <Dialog>

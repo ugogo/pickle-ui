@@ -214,6 +214,25 @@ describe('ColorPicker typing', () => {
     expect(red).toHaveValue('12');
   });
 
+  it('runs its own blur along with a handler passed to ColorPicker.Input', () => {
+    const handleBlur = vi.fn();
+
+    render(
+      <ColorPicker defaultFormat="rgb" defaultValue="#3b82f6" inline>
+        <ColorPicker.Input onBlur={handleBlur} withoutAlpha />
+      </ColorPicker>,
+    );
+
+    const red = screen.getByRole('textbox', { name: /Red/ });
+
+    fireEvent.focus(red);
+    change(red, '');
+    fireEvent.blur(red);
+
+    expect(red).toHaveValue('59');
+    expect(handleBlur).toHaveBeenCalled();
+  });
+
   it('lets the hex be typed one character at a time', () => {
     const handleValueChange = vi.fn();
 

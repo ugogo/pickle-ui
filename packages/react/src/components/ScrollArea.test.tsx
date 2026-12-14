@@ -38,6 +38,16 @@ describe('ScrollArea', () => {
     );
   });
 
+  it('lets the content of a horizontal area grow past the viewport', async () => {
+    const { container } = render(<ScrollArea orientation="horizontal">Wide row</ScrollArea>);
+
+    await waitFor(() =>
+      expect(container.querySelector('[data-slot="scroll-area-content"]')).toHaveStyle({
+        minWidth: 'fit-content',
+      }),
+    );
+  });
+
   it('shows a focus ring on the viewport', async () => {
     const { container } = render(<ScrollArea>Content</ScrollArea>);
 

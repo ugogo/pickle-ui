@@ -743,6 +743,52 @@ describe('Form', () => {
       expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('id', 'signup-email');
     });
 
+    it('renders Form.Input on the element passed to render, under its own name', () => {
+      function RenderForm() {
+        const form = useForm({ defaultValues: { email: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="Email" name="email">
+              <Form.Input render={<input data-testid="custom" />} />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<RenderForm />);
+
+      expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('name', 'email');
+      expect(screen.getByTestId('custom')).toHaveAttribute('data-slot', 'input');
+    });
+
+    it('points the label to a control that Base UI does not register', () => {
+      function CustomForm() {
+        const form = useForm({ defaultValues: { code: '', note: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field controlId="invite-code" label="Code" name="code">
+              <input id="invite-code" {...form.register('code')} />
+            </Form.Field>
+            <Form.Field label="Note" name="note">
+              <Form.Input nativeInput />
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      render(<CustomForm />);
+
+      expect(consoleError).not.toHaveBeenCalled();
+      consoleError.mockRestore();
+
+      expect(screen.getByRole('textbox', { name: 'Code' })).toHaveAttribute('id', 'invite-code');
+      expect(screen.getByRole('textbox', { name: 'Note' })).toBeInTheDocument();
+    });
+
     it('disables every control of a disabled form', () => {
       function DisabledForm() {
         const form = useForm({ defaultValues, disabled: true });

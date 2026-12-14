@@ -8,11 +8,11 @@ import {
 } from 'react-hook-form';
 
 type FieldControlOptions = {
-  /** The control's own id, which wins over the field's: Base UI points the label to it. */
+  /** The control's own id, which wins over the field's: the field's label follows it. */
   id?: string;
   /** The form value whose errors mark the control invalid. Defaults to the field's. */
   name?: string;
-  /** A control that stands in a field of its own and leaves the field's id to another. */
+  /** A control that stands in a field of its own and leaves the field's label to another. */
   ownField?: boolean;
 };
 
@@ -23,6 +23,8 @@ type FormFieldContextValue = {
   /** A disabled field disables the fields nested in it. */
   disabled?: boolean;
   name?: string;
+  /** Points the field's label to the control's own id. */
+  setOwnControlId?: (id: string | undefined) => void;
 };
 
 type WithoutAriaInvalid<Props> = Omit<Props, 'aria-invalid'> & {
@@ -53,12 +55,23 @@ function useFieldControl({ id, name: nameProp, ownField = false }: FieldControlO
   const field = React.useContext(FormFieldContext);
   const { control } = useFormMethods();
   const name = nameProp ?? field?.name;
+  const setOwnControlId = ownField ? undefined : field?.setOwnControlId;
 
   const { errors } = useFormState({
     control,
     disabled: !name,
     name,
   });
+
+  React.useLayoutEffect(() => {
+    if (!id || !setOwnControlId) {
+      return undefined;
+    }
+
+    setOwnControlId(id);
+
+    return () => setOwnControlId(undefined);
+  }, [id, setOwnControlId]);
 
   return {
     // Left out rather than `undefined`, which would erase the field's own `aria-invalid`.

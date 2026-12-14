@@ -1,5 +1,6 @@
 'use client';
 
+import { mergeProps } from '@base-ui/react/merge-props';
 import { NumberField } from '@base-ui/react/number-field';
 import { useRender } from '@base-ui/react/use-render';
 import { IconColorPicker } from '@tabler/icons-react';
@@ -683,11 +684,11 @@ function NumberInput({
         render={({ onChange, ...inputProps }: React.ComponentProps<'input'>) => (
           <InputGroupInput
             placeholder="0"
-            {...inputProps}
+            // Merged, so a consumer's handlers run along with NumberField's.
+            {...mergeProps(inputProps, props)}
             nativeInput
             // A read-only field takes no text, even from an `input` event a script sends.
             onChange={readOnly ? undefined : onChange}
-            {...props}
           />
         )}
       />

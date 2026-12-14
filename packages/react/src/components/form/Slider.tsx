@@ -1,13 +1,10 @@
-'use client';
-
-// Not for hooks: the thumbs' `getAriaLabel` is a function, which a Server Component can't pass on.
-
 import type { CSSProperties, Ref } from 'react';
 
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
+import { SliderThumb } from '../helpers/slider-thumb';
 
 const slider = tv({
   slots: {
@@ -144,14 +141,6 @@ function SliderRoot({
 }: SliderProps) {
   const resolved = value ?? defaultValue;
   const thumbCount = Array.isArray(resolved) ? resolved.length : 1;
-  const getThumbAriaLabel =
-    getAriaLabel ??
-    (typeof ariaLabel === 'string'
-      ? (index: number) =>
-          thumbCount > 1
-            ? `${ariaLabel} ${index === 0 ? 'minimum' : index === thumbCount - 1 ? 'maximum' : index + 1}`
-            : ariaLabel
-      : undefined);
 
   return (
     <SliderPrimitive.Root
@@ -183,13 +172,14 @@ function SliderRoot({
             />
           ) : null}
           {Array.from({ length: thumbCount }, (_, index) => (
-            <SliderPrimitive.Thumb
+            <SliderThumb
               aria-describedby={ariaDescribedBy}
-              aria-label={getThumbAriaLabel ? undefined : ariaLabel}
+              aria-label={ariaLabel}
               aria-labelledby={ariaLabelledBy}
               className={styles.thumb({ className: classNames?.thumb })}
+              count={thumbCount}
               data-slot="slider-thumb"
-              getAriaLabel={getThumbAriaLabel}
+              getAriaLabel={getAriaLabel}
               getAriaValueText={getAriaValueText}
               index={index}
               key={String(index)}

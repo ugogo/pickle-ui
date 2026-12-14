@@ -152,12 +152,13 @@ function Button({
 }: ButtonProps) {
   // A rendered element such as a link has no `disabled` or `type`: it only
   // reports the state through `aria-disabled`. A component, such as
-  // `Dialog.Trigger`, takes `disabled` itself.
+  // `Dialog.Trigger`, takes `disabled` itself, but one may render a link, so
+  // anything but a button also leaves the tab order and ignores clicks.
   const isNativeButton = render === undefined;
   const isDisabled = Boolean(loading || disabled);
   const renderType = React.isValidElement(render) ? render.type : undefined;
   const takesDisabled = typeof renderType !== 'string' || renderType === 'button';
-  const isDisabledElement = isDisabled && !takesDisabled;
+  const isDisabledElement = isDisabled && !isNativeButton && renderType !== 'button';
   const iconSides = getIconSides(children);
   const defaultProps = {
     'aria-disabled': (isNativeButton ? loading : isDisabled) || undefined,
