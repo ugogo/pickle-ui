@@ -32,6 +32,8 @@ const CONTENT_CLASS_NAMES: Record<string, string> = {
   vertical: 'grid gap-2 p-3',
 };
 
+const ITEMS = Array.from({ length: 12 }, (_, index) => `Item ${index + 1}`);
+
 const releases = Array.from({ length: 18 }, (_, index) => ({
   date: `Jun ${20 - index}`,
   version: `0.${18 - index}.0`,
@@ -48,9 +50,9 @@ function OrientationCell({ column, row }: ComponentMatrixCellProps) {
       contentClassName={row.key === 'fits' ? 'p-3' : CONTENT_CLASS_NAMES[column.key]}
       orientation={column.key as ScrollAreaProps['orientation']}
     >
-      {Array.from({ length: row.key === 'fits' ? 1 : 12 }, (_, index) => (
-        <div className="bg-muted flex h-10 w-24 items-center justify-center rounded-md" key={index}>
-          <Text as="span">Item {index + 1}</Text>
+      {(row.key === 'fits' ? ITEMS.slice(0, 1) : ITEMS).map((item) => (
+        <div className="bg-muted flex h-10 w-24 items-center justify-center rounded-md" key={item}>
+          <Text as="span">{item}</Text>
         </div>
       ))}
     </ScrollArea>
