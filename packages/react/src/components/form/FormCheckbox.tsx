@@ -8,18 +8,16 @@ type FormCheckboxProps = WithoutAriaInvalid<CheckboxProps>;
 function FormCheckbox({ id, name, ...props }: FormCheckboxProps) {
   const field = useFieldValue({
     defaultValue: props.defaultChecked ?? false,
-    disabled: props.disabled,
     name,
   });
 
-  const controlProps = useFieldControl({ id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
 
   return (
     <Checkbox
       {...props}
       {...controlProps}
       checked={Boolean(field.value)}
-      disabled={field.disabled}
       inputRef={field.ref}
       name={field.name}
       onBlur={(event) => {

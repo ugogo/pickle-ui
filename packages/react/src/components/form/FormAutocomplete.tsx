@@ -6,6 +6,7 @@ import { Autocomplete, type AutocompleteProps } from './Autocomplete';
 import {
   FormControlContext,
   useFieldControl,
+  useFieldState,
   useFieldValue,
   type WithoutAriaInvalid,
 } from './Form.context';
@@ -35,15 +36,16 @@ function FormAutocompleteInput({
 function FormAutocompleteRoot<Item>({ name, ...props }: FormAutocompleteProps<Item>) {
   const field = useFieldValue({
     defaultValue: props.defaultValue,
-    disabled: props.disabled,
     name,
   });
+
+  const { disabled } = useFieldState({ disabled: props.disabled, name: field.name });
 
   return (
     <FormControlContext.Provider value={field}>
       <Autocomplete<Item>
         {...props}
-        disabled={field.disabled}
+        disabled={disabled}
         inputRef={field.ref}
         name={field.name}
         onValueChange={(value, eventDetails) => {

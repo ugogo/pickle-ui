@@ -8,17 +8,15 @@ type FormRadioGroupProps = WithoutAriaInvalid<RadioGroupProps>;
 function FormRadioGroupRoot({ id, name, ...props }: FormRadioGroupProps) {
   const field = useFieldValue({
     defaultValue: props.defaultValue,
-    disabled: props.disabled,
     name,
   });
 
-  const controlProps = useFieldControl({ id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
 
   return (
     <RadioGroup
       {...props}
       {...controlProps}
-      disabled={field.disabled}
       inputRef={field.ref}
       name={field.name}
       onBlur={(event) => {

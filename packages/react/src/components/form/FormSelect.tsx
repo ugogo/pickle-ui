@@ -5,6 +5,7 @@ import * as React from 'react';
 import {
   FormControlContext,
   useFieldControl,
+  useFieldState,
   useFieldValue,
   type WithoutAriaInvalid,
 } from './Form.context';
@@ -21,15 +22,16 @@ function FormSelectRoot<Value, Multiple extends boolean | undefined = false>({
 }: FormSelectProps<Value, Multiple>) {
   const field = useFieldValue({
     defaultValue: props.defaultValue,
-    disabled: props.disabled,
     name,
   });
+
+  const { disabled } = useFieldState({ disabled: props.disabled, name: field.name });
 
   return (
     <FormControlContext.Provider value={field}>
       <Select<Value, Multiple>
         {...props}
-        disabled={field.disabled}
+        disabled={disabled}
         inputRef={field.ref}
         name={field.name}
         onOpenChange={(open, eventDetails) => {

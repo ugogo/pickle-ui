@@ -4,7 +4,6 @@ import { Field } from '@base-ui/react/field';
 import * as React from 'react';
 
 import {
-  FormFieldContext,
   FormInputGroupContext,
   useFieldControl,
   useFieldRegistration,
@@ -17,9 +16,8 @@ type FormInputProps = WithoutAriaInvalid<React.ComponentProps<typeof Input>>;
 
 function FormInput({ id, name, ...props }: FormInputProps) {
   const groupRole = React.useContext(FormInputGroupContext);
-  const field = React.useContext(FormFieldContext);
   const registration = useFieldRegistration(name);
-  const controlProps = useFieldControl({ id, name: registration.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, id, name: registration.name });
 
   if (!groupRole) {
     return <Input {...props} {...registration} {...controlProps} />;
@@ -33,7 +31,7 @@ function FormInput({ id, name, ...props }: FormInputProps) {
   // input after the first gets a field of its own, with no element, and
   // keeps its own id.
   return (
-    <Field.Root disabled={field?.disabled} render={({ children }) => <>{children}</>}>
+    <Field.Root render={({ children }) => <>{children}</>}>
       <InputGroupInput {...props} {...registration} {...controlProps} id={id} />
     </Field.Root>
   );

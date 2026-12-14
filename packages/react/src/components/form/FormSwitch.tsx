@@ -8,18 +8,16 @@ type FormSwitchProps = WithoutAriaInvalid<SwitchProps>;
 function FormSwitch({ id, name, ...props }: FormSwitchProps) {
   const field = useFieldValue({
     defaultValue: props.defaultChecked ?? false,
-    disabled: props.disabled,
     name,
   });
 
-  const controlProps = useFieldControl({ id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
 
   return (
     <Switch
       {...props}
       {...controlProps}
       checked={Boolean(field.value)}
-      disabled={field.disabled}
       inputRef={field.ref}
       name={field.name}
       onBlur={(event) => {

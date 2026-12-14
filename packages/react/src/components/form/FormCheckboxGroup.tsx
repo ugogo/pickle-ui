@@ -12,17 +12,15 @@ type FormCheckboxGroupProps = WithoutAriaInvalid<CheckboxGroupProps> & {
 function FormCheckboxGroup({ id, name, ref, ...props }: FormCheckboxGroupProps) {
   const field = useFieldValue({
     defaultValue: props.defaultValue ?? [],
-    disabled: props.disabled,
     name,
   });
 
-  const controlProps = useFieldControl({ id, name: field.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, id, name: field.name });
 
   return (
     <CheckboxGroup
       {...props}
       {...controlProps}
-      disabled={field.disabled}
       onBlur={(event) => {
         // Moving between the checkboxes stays in the field.
         if (!event.currentTarget.contains(event.relatedTarget)) {

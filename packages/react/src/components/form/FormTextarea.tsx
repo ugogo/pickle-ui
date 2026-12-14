@@ -9,7 +9,7 @@ type FormTextareaProps = WithoutAriaInvalid<React.ComponentProps<typeof Textarea
 
 function FormTextarea({ id, name, ...props }: FormTextareaProps) {
   const registration = useFieldRegistration(name);
-  const controlProps = useFieldControl({ id, name: registration.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, id, name: registration.name });
 
   return <Textarea {...props} {...registration} {...controlProps} />;
 }

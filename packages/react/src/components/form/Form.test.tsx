@@ -754,6 +754,36 @@ describe('Form', () => {
       }
     });
 
+    it('disables a control by its own prop and still submits its value', async () => {
+      function SwitchForm({
+        onSubmit,
+      }: {
+        onSubmit: (values: { productUpdates: boolean }) => void;
+      }) {
+        const form = useForm({ defaultValues: { productUpdates: true } });
+
+        return (
+          <Form form={form} onSubmit={onSubmit}>
+            <Form.Switch disabled label="Product updates" name="productUpdates" />
+            <button type="submit">Save</button>
+          </Form>
+        );
+      }
+
+      const handleSubmit = vi.fn();
+      render(<SwitchForm onSubmit={handleSubmit} />);
+
+      expect(screen.getByRole('switch', { name: 'Product updates' })).toHaveAttribute(
+        'data-disabled',
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      await waitFor(() => {
+        expect(handleSubmit).toHaveBeenCalledWith({ productUpdates: true }, expect.anything());
+      });
+    });
+
     it('disables the fields nested in a disabled group field', () => {
       function NestedForm() {
         const form = useForm({ defaultValues: { address: '', city: '' } });
