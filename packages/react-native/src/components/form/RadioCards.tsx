@@ -5,25 +5,30 @@ import { tv } from '../../lib/tv';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
 
-// Same box, padding and text size as `RadioCards` in @pickle-ui/react. React Native has no CSS
-// grid: lay the cards out with `flex-row flex-wrap` on the group and a `basis-*` on each card.
+// Same slots, classes and order as `RadioCards` in @pickle-ui/react. Native has no hover, focus
+// ring, `::after` or descendant selectors: `checked` and `invalid` stand in for `data-checked` and
+// `aria-invalid`, `active:` for `hover:`, and two slots draw what the web does without an element.
+// React Native has no CSS grid: lay the cards out with `flex-row flex-wrap` and a `basis-*`.
 const radioCards = tv({
   slots: {
     base: 'gap-2',
-    dot: 'bg-primary size-2 rounded-full',
     indicator: [
-      'border-input bg-background size-4 rounded-full border',
+      'border-input bg-background size-4 shrink-0 rounded-full border',
       'items-center justify-center',
     ],
+    /** The web's `after:` dot on `indicator`. */
+    indicatorDot: 'bg-primary size-2 rounded-full',
     item: [
-      'border-input bg-background flex-row items-center gap-2 rounded-lg border p-3',
-      'active:bg-accent dark:bg-input/32 dark:active:bg-input/64 disabled:opacity-64',
+      'flex-row items-center gap-2',
+      'border-input bg-background rounded-lg border p-3',
+      'active:bg-accent dark:bg-input/32 dark:active:bg-input/64',
+      'disabled:opacity-64',
     ],
-    label: 'text-foreground flex-1 font-sans text-sm',
+    /** The text of `item`, which native can't style from the card: `text-sm` and the color. */
+    itemLabel: 'text-foreground flex-1 font-sans text-sm',
   },
   variants: {
     checked: {
-      // Same dark fill as an unchecked `RadioGroup.Item`.
       false: { indicator: 'dark:bg-input/32' },
       true: { indicator: 'border-primary', item: 'border-primary bg-accent dark:bg-accent' },
     },
@@ -73,7 +78,7 @@ function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) 
   return (
     <View className={styles.indicator({ checked, className })} {...props}>
       <Pop visible={checked}>
-        <View className={styles.dot()} />
+        <View className={styles.indicatorDot()} />
       </Pop>
     </View>
   );
@@ -110,7 +115,7 @@ function RadioCardsItem({
       >
         {Children.map(children, (child) =>
           typeof child === 'string' || typeof child === 'number' ? (
-            <Text className={styles.label()}>{child}</Text>
+            <Text className={styles.itemLabel()}>{child}</Text>
           ) : (
             child
           ),
