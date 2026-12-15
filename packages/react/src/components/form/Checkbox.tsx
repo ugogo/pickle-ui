@@ -66,6 +66,7 @@ type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & {
   size?: 'md' | 'sm';
 };
 
+/** Turns an option on or off, applied when the form is sent. Use `Switch` for an immediate change. */
 function Checkbox({ label, ...props }: CheckboxProps) {
   const labelId = React.useId();
 

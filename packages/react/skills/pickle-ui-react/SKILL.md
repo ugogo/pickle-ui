@@ -11,16 +11,16 @@ The package documents its installed version. Paths below start at `node_modules/
 
 1. **Check the setup.** The app's stylesheet imports `@pickle-ui/react/styles.css` after `tailwindcss`, and one `Toast.Provider` wraps the app if it shows toasts. If either is missing, apply all of `README.md` § Install.
 2. **Pick the components** with [Choose a component](#choose-a-component).
-3. **Look each one up** in the table of `README.md` § Components: its subpath, parts, variants and sizes. Then read the section your task needs:
-   - § Forms for any form.
-   - § Recipes for a toast, a form in a dialog, a confirmation that waits for a request, an overlay opened from a menu item, a labelled field, a tooltip on a disabled button.
-   - § Theming for tokens, brand colors, `data-slot` and the variant attributes.
-4. **Read each component's usage stories**: `src/components/<Name>.stories.tsx` (`form/<Name>` for a form control, `layout/<Name>` for `Flex`, `Grid` and the stacks). Start at `export const Default`: every story from there to `All` is a composition to copy, and the code above it serves `All`. Stories import from `./<Name>`: in an app, import from the subpath.
+3. **Look each one up** in the table of `skills/pickle-ui-react/references/components.md`: its subpath, parts, variants and sizes. Then read the reference your task needs, beside it:
+   - `composition.md` always: the rules every component follows.
+   - `forms.md` for any form.
+   - `theming.md` for dark mode, tokens, brand colors, `data-slot` and the variant attributes.
+4. **Read each component's examples**: `src/components/<Name>.stories.tsx` (`form/<Name>` for a form control, `layout/<Name>` for `Flex`, `Grid` and the stacks). Start at `export const Default`: every story from there to `Review` is a composition to copy, and the code above it serves `Review`. `src/recipes/Recipes.stories.tsx` holds compositions of several components: a form in a dialog, a confirmation that waits for a request, an overlay opened from a menu item. Stories import from `./<Name>`: in an app, import from the subpath.
 5. **Read the source for a prop the stories don't show**: `<Name>.tsx` beside the stories. The `tv` block at the top holds the variant values (`helpers/layout.ts` for `Flex`, `Grid` and the stacks), each `<Name><Part>Props` type holds a part's own props, and the comments above the parts hold their constraints. A part typed `React.ComponentProps<typeof …Primitive.X>` takes the props of that Base UI part, documented at `https://base-ui.com/react/components/<name>`.
 6. **Write the UI** by the [rules](#rules).
 7. **Typecheck and run the project's tests.** You are done when both pass and every rule holds for the code you wrote.
 
-`All`, the last story of most files, is the library's review page. It draws with `helpers/Story`, which the package doesn't export: leave it.
+`Review`, the last story of most files, is the library's review page. It draws with `helpers/Story`, which the package doesn't export: leave it.
 
 ## Choose a component
 
@@ -45,7 +45,7 @@ The package documents its installed version. Paths below start at `node_modules/
 | Waiting                                             | `Button` with `loading`, `Spinner`, or `Progress`    |
 | Any text                                            | `Text` with a `variant`                              |
 
-The table covers the choices that are easy to get wrong. `README.md` § Components lists every component; a need none of them covers is built from `Text`, the layout components and token classes.
+The table covers the choices that are easy to get wrong. `references/components.md` lists every component; a need none of them covers is built from `Text`, the layout components and token classes.
 
 ## Rules
 
@@ -83,6 +83,6 @@ The table covers the choices that are easy to get wrong. `README.md` § Componen
 
 ## Report
 
-Report each command you ran with its result, and anything the README or the types got wrong or left out.
+Report each command you ran with its result, and anything the references or the types got wrong or left out.
 
-When a component does something its README entry or types say it won't, work around it, then offer once to report it on https://github.com/ugogo/pickle-ui/issues. Show the issue to the user and file it only after a yes.
+When a component does something its reference entry or types say it won't, work around it, then offer once to report it on https://github.com/ugogo/pickle-ui/issues. Show the issue to the user and file it only after a yes.

@@ -8,7 +8,15 @@ import { Text } from './Text';
 
 const meta = {
   component: Card,
-  title: 'components/Card',
+  subcomponents: {
+    'Card.Action': Card.Action,
+    'Card.Content': Card.Content,
+    'Card.Description': Card.Description,
+    'Card.Footer': Card.Footer,
+    'Card.Header': Card.Header,
+    'Card.Title': Card.Title,
+  },
+  title: 'Content/Card',
 } satisfies Meta<typeof Card>;
 
 export default meta;

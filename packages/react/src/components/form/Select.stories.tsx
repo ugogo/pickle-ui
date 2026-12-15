@@ -12,7 +12,17 @@ import { Select } from './Select';
 
 const meta = {
   component: Select,
-  title: 'components/Form/Select',
+  subcomponents: {
+    'Select.Content': Select.Content,
+    'Select.Group': Select.Group,
+    'Select.GroupLabel': Select.GroupLabel,
+    'Select.Item': Select.Item,
+    'Select.Label': Select.Label,
+    'Select.Separator': Select.Separator,
+    'Select.Trigger': Select.Trigger,
+    'Select.Value': Select.Value,
+  },
+  title: 'Forms/Select',
 } satisfies Meta<typeof Select>;
 
 export default meta;
@@ -25,7 +35,7 @@ type ThemeSelectStateProps = {
   value?: string;
 };
 
-// More than fits on screen, so the popup shows its scroll arrows.
+// More than fits in the frame, so the popup scrolls.
 const QUANTITIES = Array.from({ length: 100 }, (_, index) => String(index + 1));
 
 const STATE_COLUMNS: {
@@ -63,6 +73,75 @@ const STATE_PROPS = Object.fromEntries(
 
 const SELECT_ROWS = [{ key: 'select', label: 'Select' }];
 
+// `item-aligned` places the popup from the window, so a frame can't hold it open.
+const POPUP_COLUMNS = [
+  { description: 'Every state of an item', key: 'items', label: 'Items' },
+  { description: 'Select.GroupLabel and Select.Separator', key: 'groups', label: 'Groups' },
+];
+
+const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
+
+function LongSelect() {
+  return (
+    <Story.Frame className="h-80 max-w-md">
+      {(container) => (
+        <Select defaultValue="50" modal={false} open>
+          <Select.Trigger aria-label="Quantity" className="w-44">
+            <Select.Value />
+          </Select.Trigger>
+          <Select.Content portalProps={{ container }}>
+            {QUANTITIES.map((quantity) => (
+              <Select.Item key={quantity} value={quantity}>
+                {quantity}
+              </Select.Item>
+            ))}
+          </Select.Content>
+        </Select>
+      )}
+    </Story.Frame>
+  );
+}
+
+function PopupCell({ column }: ComponentMatrixCellProps) {
+  return (
+    <Story.Frame className="flex h-64 justify-center pt-4">
+      {(container) => (
+        <Select defaultValue="light" modal={false} open>
+          <Select.Trigger aria-label="Theme" className="w-52">
+            <Select.Value />
+          </Select.Trigger>
+          <Select.Content portalProps={{ container }}>
+            {column.key === 'items' ? (
+              <>
+                <Select.Item value="light">Light, selected</Select.Item>
+                <Select.Item data-highlighted="" value="dark">
+                  Dark, highlighted
+                </Select.Item>
+                <Select.Item disabled value="system">
+                  System, disabled
+                </Select.Item>
+              </>
+            ) : (
+              <>
+                <Select.Group>
+                  <Select.GroupLabel>Theme</Select.GroupLabel>
+                  <Select.Item value="light">Light</Select.Item>
+                  <Select.Item value="dark">Dark</Select.Item>
+                </Select.Group>
+                <Select.Separator />
+                <Select.Group>
+                  <Select.GroupLabel>Automatic</Select.GroupLabel>
+                  <Select.Item value="system">System</Select.Item>
+                </Select.Group>
+              </>
+            )}
+          </Select.Content>
+        </Select>
+      )}
+    </Story.Frame>
+  );
+}
+
 function SelectMatrixCell({ column }: ComponentMatrixCellProps) {
   return <ThemeSelect {...STATE_PROPS[column.key]} />;
 }
@@ -71,7 +150,10 @@ function ThemeSelect({ disabled, invalid, triggerClassName, value }: ThemeSelect
   return (
     <Select defaultValue={value} disabled={disabled}>
       <Select.Label className="sr-only">Theme</Select.Label>
-      <Select.Trigger aria-invalid={invalid || undefined} className={cn('w-44', triggerClassName)}>
+      <Select.Trigger
+        aria-invalid={invalid || undefined}
+        className={cn('w-full', triggerClassName)}
+      >
         <Select.Value placeholder="Theme" />
       </Select.Trigger>
       <Select.Content>
@@ -181,33 +263,36 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Select">
-      <Story.Section title="States">
-        <Story.Matrix Cell={SelectMatrixCell} columns={STATE_COLUMNS} rows={SELECT_ROWS} />
+    <Story.Layout className="max-w-6xl" title="Select">
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={SelectMatrixCell}
+          cellClassName="*:w-full"
+          columns={STATE_COLUMNS}
+          rows={SELECT_ROWS}
+          title="Trigger"
+        />
+        <Story.Matrix
+          Cell={PopupCell}
+          cellClassName="p-0"
+          columns={POPUP_COLUMNS}
+          rows={POPUP_ROWS}
+          title="Popup"
+        />
       </Story.Section>
 
       <Story.Section title="Edge cases">
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            A list taller than the screen, opened over the trigger
+            A list taller than the room it has
           </Text>
-          <Select defaultValue="50">
-            <Select.Trigger aria-label="Quantity" className="w-44">
-              <Select.Value />
-            </Select.Trigger>
-            <Select.Content position="item-aligned">
-              {QUANTITIES.map((quantity) => (
-                <Select.Item key={quantity} value={quantity}>
-                  {quantity}
-                </Select.Item>
-              ))}
-            </Select.Content>
-          </Select>
+          <LongSelect />
         </div>
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

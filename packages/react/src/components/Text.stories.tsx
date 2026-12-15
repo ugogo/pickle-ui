@@ -6,7 +6,7 @@ import { Text, type TextProps } from './Text';
 
 const meta = {
   component: Text,
-  title: 'components/Text',
+  title: 'Content/Text',
 } satisfies Meta<typeof Text>;
 
 export default meta;
@@ -101,23 +101,28 @@ export const Article: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Text">
-      <Story.Section title="Variants">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={ScaleCell}
           cellClassName="justify-start"
           cellWidth="20rem"
           columns={SCALE_COLUMNS}
           rows={VARIANT_ROWS}
+          title="Variants"
         />
-      </Story.Section>
-
-      <Story.Section title="Tones and weights">
-        <Story.Matrix Cell={ToneCell} cellWidth="14rem" columns={TONE_COLUMNS} rows={WEIGHT_ROWS} />
+        <Story.Matrix
+          Cell={ToneCell}
+          cellWidth="14rem"
+          columns={TONE_COLUMNS}
+          rows={WEIGHT_ROWS}
+          title="Tones and weights"
+        />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

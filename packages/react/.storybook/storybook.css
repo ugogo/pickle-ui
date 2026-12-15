@@ -4,6 +4,7 @@
 /* `base.css` leaves the stories out of an app's CSS; Storybook needs their classes. */
 @source '../src/components/**/*.stories.tsx';
 @source '../src/components/helpers/Story*.tsx';
+@source '../src/recipes/*.stories.tsx';
 
 @theme {
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
@@ -19,4 +20,17 @@
   html {
     @apply font-sans antialiased;
   }
+}
+
+/* A `Review` draws the same picture every time, so nothing in it moves. */
+[data-story-review] *,
+[data-story-review] *::before,
+[data-story-review] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* A docs page stays light, and the theme reaches its examples only. */
+#storybook-docs .docs-story {
+  @apply bg-background text-foreground;
 }

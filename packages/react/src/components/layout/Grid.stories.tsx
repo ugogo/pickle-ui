@@ -7,7 +7,7 @@ import { Grid, type GridProps } from './Grid';
 
 const meta = {
   component: Grid,
-  title: 'components/Layout/Grid',
+  title: 'Layout/Grid',
 } satisfies Meta<typeof Grid>;
 
 export default meta;
@@ -74,13 +74,14 @@ export const Default: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Grid">
-      <Story.Section title="Placement">
+      <Story.Section title="Variants and states">
         <Story.Matrix Cell={PlacementCell} columns={PLACEMENT_COLUMNS} rows={PLACEMENT_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

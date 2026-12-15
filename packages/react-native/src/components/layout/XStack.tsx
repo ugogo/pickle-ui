@@ -10,6 +10,7 @@ export type XStackProps = Omit<FlexProps, 'direction'> & {
   separator?: boolean | RenderSeparator;
 };
 
+/** A row of items with a gap, and optionally a separator, between them. */
 export function XStack({ children, separator, ...props }: XStackProps) {
   return (
     <Flex direction="row" {...props}>

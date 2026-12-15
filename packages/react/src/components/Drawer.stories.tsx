@@ -14,7 +14,17 @@ import { Text } from './Text';
 
 const meta = {
   component: Drawer,
-  title: 'components/Drawer',
+  subcomponents: {
+    'Drawer.Close': Drawer.Close,
+    'Drawer.Content': Drawer.Content,
+    'Drawer.Description': Drawer.Description,
+    'Drawer.Footer': Drawer.Footer,
+    'Drawer.Header': Drawer.Header,
+    'Drawer.Panel': Drawer.Panel,
+    'Drawer.Title': Drawer.Title,
+    'Drawer.Trigger': Drawer.Trigger,
+  },
+  title: 'Overlays/Drawer',
 } satisfies Meta<typeof Drawer>;
 
 export default meta;
@@ -51,7 +61,7 @@ const VARIANT_ROWS: {
   },
 ];
 
-const SIZE_COLUMNS: {
+const SIZE_ROWS: {
   description: string;
   key: NonNullable<DrawerContentProps['size']>;
   label: string;
@@ -61,50 +71,63 @@ const SIZE_COLUMNS: {
   { description: 'max-w-xl', key: 'lg', label: 'Large' },
 ];
 
-const SIZE_ROWS = [
-  { description: 'showCloseButton, no footer', key: 'size', label: 'With close button' },
+const SIZE_COLUMNS = [
+  { description: 'showCloseButton, no footer', key: 'open', label: 'With close button' },
 ];
 
-function SizeCell({ column }: ComponentMatrixCellProps) {
+function SizeCell({ row }: ComponentMatrixCellProps) {
   return (
-    <Drawer>
-      <Drawer.Trigger render={<Button variant="outline" />}>Open</Drawer.Trigger>
-      <Drawer.Content showCloseButton size={column.key as DrawerContentProps['size']}>
-        <Drawer.Header>
-          <Drawer.Title>Share link</Drawer.Title>
-          <Drawer.Description>
-            Anyone with the link can view this project. Press Escape or click outside to close.
-          </Drawer.Description>
-        </Drawer.Header>
-        <Drawer.Panel>
-          <Input aria-label="Link" readOnly value="https://pickle-ui.dev/p/8f2a" />
-        </Drawer.Panel>
-      </Drawer.Content>
-    </Drawer>
+    <Story.Frame className="h-64">
+      {(container) => (
+        <Drawer modal={false} open>
+          <Drawer.Content
+            initialFocus={false}
+            portalProps={{ container }}
+            showCloseButton
+            size={row.key as DrawerContentProps['size']}
+          >
+            <Drawer.Header>
+              <Drawer.Title>Share link</Drawer.Title>
+              <Drawer.Description>Anyone with the link can view this project.</Drawer.Description>
+            </Drawer.Header>
+            <Drawer.Panel>
+              <Input aria-label="Link" readOnly value="https://pickle-ui.dev/p/8f2a" />
+            </Drawer.Panel>
+          </Drawer.Content>
+        </Drawer>
+      )}
+    </Story.Frame>
   );
 }
 
 function VariantCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Drawer side={column.key as DrawerProps['side']}>
-      <Drawer.Trigger render={<Button variant="outline" />}>Open</Drawer.Trigger>
-      <Drawer.Content variant={row.key as DrawerContentProps['variant']}>
-        <Drawer.Header>
-          <Drawer.Title>Activity</Drawer.Title>
-          <Drawer.Description>The last 24 deployments.</Drawer.Description>
-        </Drawer.Header>
-        <Drawer.Panel className="grid content-start gap-2">
-          {Array.from({ length: 24 }, (_, index) => (
-            <div className="rounded-lg border px-3 py-2" key={index}>
-              <Text>Deployment #{240 - index}</Text>
-            </div>
-          ))}
-        </Drawer.Panel>
-        <Drawer.Footer>
-          <Drawer.Close render={<Button variant="outline" />}>Close</Drawer.Close>
-        </Drawer.Footer>
-      </Drawer.Content>
-    </Drawer>
+    <Story.Frame className="h-96">
+      {(container) => (
+        <Drawer modal={false} open side={column.key as DrawerProps['side']}>
+          <Drawer.Content
+            initialFocus={false}
+            portalProps={{ container }}
+            variant={row.key as DrawerContentProps['variant']}
+          >
+            <Drawer.Header>
+              <Drawer.Title>Activity</Drawer.Title>
+              <Drawer.Description>The last 24 deployments.</Drawer.Description>
+            </Drawer.Header>
+            <Drawer.Panel className="grid content-start gap-2">
+              {Array.from({ length: 24 }, (_, index) => (
+                <div className="rounded-lg border px-3 py-2" key={index}>
+                  <Text>Deployment #{240 - index}</Text>
+                </div>
+              ))}
+            </Drawer.Panel>
+            <Drawer.Footer>
+              <Drawer.Close render={<Button variant="outline" />}>Close</Drawer.Close>
+            </Drawer.Footer>
+          </Drawer.Content>
+        </Drawer>
+      )}
+    </Story.Frame>
   );
 }
 
@@ -173,17 +196,23 @@ export const WithForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Drawer">
-      <Story.Section title="Variants and sides">
-        <Story.Matrix Cell={VariantCell} columns={SIDE_COLUMNS} rows={VARIANT_ROWS} />
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={VariantCell}
+          cellClassName="p-0"
+          columns={SIDE_COLUMNS}
+          rows={VARIANT_ROWS}
+        />
       </Story.Section>
 
       <Story.Section title="Sizes">
-        <Story.Matrix Cell={SizeCell} columns={SIZE_COLUMNS} rows={SIZE_ROWS} />
+        <Story.Matrix Cell={SizeCell} cellClassName="p-0" columns={SIZE_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

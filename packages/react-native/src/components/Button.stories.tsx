@@ -11,7 +11,7 @@ const meta = {
   // `children` is required, so stories written with `render` need a value.
   args: { children: 'Button' },
   component: Button,
-  title: 'components/Button',
+  title: 'Actions/Button',
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -25,6 +25,12 @@ const STATE_COLUMNS: {
   props: Partial<ButtonProps>;
 }[] = [
   { key: 'default', label: 'Default', props: {} },
+  // The class draws the `active:` styles in the browser, the prop the ones set from JavaScript.
+  {
+    key: 'pressed',
+    label: 'Pressed',
+    props: { className: 'pseudo-active', testOnly_pressed: true },
+  },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
   { key: 'loading', label: 'Loading', props: { loading: true } },
 ];
@@ -139,7 +145,7 @@ export const WithIcon: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Button">
@@ -152,4 +158,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

@@ -12,7 +12,11 @@ import { Popover } from './Popover';
 
 const meta = {
   component: Group,
-  title: 'components/Group',
+  subcomponents: {
+    'Group.Separator': Group.Separator,
+    'Group.Text': Group.Text,
+  },
+  title: 'Actions/Group',
 } satisfies Meta<typeof Group>;
 
 export default meta;
@@ -137,11 +141,11 @@ export const WithInput: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Group">
-      <Story.Section title="Patterns and states">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={GroupMatrixCell}
           cellClassName="justify-start"
@@ -151,7 +155,7 @@ export const All: StoryDefinition = {
         />
       </Story.Section>
 
-      <Story.Section title="Anatomy">
+      <Story.Section title="Edge cases">
         <Story.Anatomy
           legend={[
             {
@@ -197,4 +201,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

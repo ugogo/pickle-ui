@@ -10,7 +10,7 @@ const meta = {
   // `children` is required, so stories written with `render` need a value.
   args: { children: 'Badge' },
   component: Badge,
-  title: 'components/Badge',
+  title: 'Content/Badge',
 } satisfies Meta<typeof Badge>;
 
 export default meta;
@@ -62,11 +62,11 @@ export const WithIcon: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Badge">
-      <Story.Section title="Variants and sizes">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={BadgeCell}
           cellClassName="min-h-16"
@@ -76,4 +76,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

@@ -17,6 +17,7 @@ import { FormSelect, type FormSelectProps } from './FormSelect';
 import { FormSwitch, type FormSwitchProps } from './FormSwitch';
 import { FormTextarea, type FormTextareaProps } from './FormTextarea';
 
+/** Binds the controls to React Hook Form: their values, labels and error messages. */
 const Form = Object.assign(FormRoot, {
   Autocomplete: FormAutocomplete,
   Button,

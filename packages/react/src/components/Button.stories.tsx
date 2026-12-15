@@ -7,7 +7,7 @@ import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helper
 
 const meta = {
   component: Button,
-  title: 'components/Button',
+  title: 'Actions/Button',
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -26,7 +26,7 @@ const STATE_COLUMNS: {
     label: 'Focus',
     props: { className: 'pseudo-focus-visible' },
   },
-  { key: 'active', label: 'Active', props: { className: 'pseudo-active' } },
+  { key: 'pressed', label: 'Pressed', props: { className: 'pseudo-active' } },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
   { key: 'loading', label: 'Loading', props: { loading: true } },
 ];
@@ -153,7 +153,7 @@ export const AsLink: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Button">
@@ -165,7 +165,7 @@ export const All: StoryDefinition = {
         <Story.Matrix Cell={ButtonSizeCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
 
-      <Story.Section title="Anatomy">
+      <Story.Section title="Edge cases">
         <Story.Anatomy
           legend={[
             {
@@ -192,4 +192,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

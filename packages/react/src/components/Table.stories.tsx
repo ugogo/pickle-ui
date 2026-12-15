@@ -6,7 +6,16 @@ import { Text } from './Text';
 
 const meta = {
   component: Table,
-  title: 'components/Table',
+  subcomponents: {
+    'Table.Body': Table.Body,
+    'Table.Caption': Table.Caption,
+    'Table.Cell': Table.Cell,
+    'Table.Footer': Table.Footer,
+    'Table.Head': Table.Head,
+    'Table.Header': Table.Header,
+    'Table.Row': Table.Row,
+  },
+  title: 'Content/Table',
 } satisfies Meta<typeof Table>;
 
 export default meta;

@@ -137,6 +137,7 @@ function ScrollAreaViewport({ className, ...props }: ScrollAreaViewportProps) {
   );
 }
 
+/** A scrolling area that draws the same scrollbars in every browser. */
 const ScrollArea = Object.assign(ScrollAreaFacade, {
   Content: ScrollAreaContent,
   Corner: ScrollAreaCorner,

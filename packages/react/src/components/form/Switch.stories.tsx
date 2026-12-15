@@ -12,13 +12,14 @@ import { Switch, type SwitchProps } from './Switch';
 
 const meta = {
   component: Switch,
-  title: 'components/Form/Switch',
+  title: 'Forms/Switch',
 } satisfies Meta<typeof Switch>;
 
 export default meta;
 type StoryDefinition = StoryObj;
 
 const STATE_COLUMNS: {
+  description?: string;
   key: string;
   label: string;
   props: Partial<SwitchProps>;
@@ -29,6 +30,12 @@ const STATE_COLUMNS: {
     key: 'focus',
     label: 'Focus',
     props: { className: 'pseudo-focus-visible', defaultChecked: true },
+  },
+  {
+    description: 'The thumb stretches',
+    key: 'pressed',
+    label: 'Pressed',
+    props: { defaultChecked: true },
   },
   {
     key: 'invalid',
@@ -45,7 +52,12 @@ const STATE_PROPS = Object.fromEntries(
 const SWITCH_ROWS = [{ key: 'switch', label: 'Switch' }];
 
 function SwitchStateCell({ column }: ComponentMatrixCellProps) {
-  return <Switch label={column.label} {...STATE_PROPS[column.key]} />;
+  return (
+    // The label holds the pressed state, and `Switch` renders it.
+    <div className={column.key === 'pressed' ? 'pseudo-active-all' : undefined}>
+      <Switch label={column.label} {...STATE_PROPS[column.key]} />
+    </div>
+  );
 }
 
 export const Default: StoryDefinition = {
@@ -84,14 +96,14 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Switch">
-      <Story.Section title="States">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={SwitchStateCell}
-          cellWidth="9rem"
+          cellWidth="8rem"
           columns={STATE_COLUMNS}
           rows={SWITCH_ROWS}
         />
@@ -110,4 +122,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

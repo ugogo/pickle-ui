@@ -94,12 +94,6 @@ function AlertIcon({ className, ...props }: AlertIconProps) {
   );
 }
 
-/**
- * No live-region role by default, so static notices are not announced on page
- * load. When the alert appears in response to a user action, pass
- * `role="alert"` for urgent messages (failures) or `role="status"` for polite
- * ones (confirmations, info).
- */
 function AlertRoot({ className, variant = 'default', ...props }: AlertProps) {
   return (
     <div
@@ -123,6 +117,12 @@ function AlertTitle({ className, ...props }: AlertTitleProps) {
   );
 }
 
+/**
+ * No live-region role by default, so static notices are not announced on page
+ * load. When the alert appears in response to a user action, pass
+ * `role="alert"` for urgent messages (failures) or `role="status"` for polite
+ * ones (confirmations, info).
+ */
 const Alert = Object.assign(AlertRoot, {
   Action: AlertAction,
   Description: AlertDescription,

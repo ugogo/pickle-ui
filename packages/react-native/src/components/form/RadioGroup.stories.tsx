@@ -11,7 +11,10 @@ import { RadioGroup, type RadioGroupItemProps } from './RadioGroup';
 
 const meta = {
   component: RadioGroup,
-  title: 'components/Form/RadioGroup',
+  subcomponents: {
+    'RadioGroup.Item': RadioGroup.Item,
+  },
+  title: 'Forms/RadioGroup',
 } satisfies Meta<typeof RadioGroup>;
 
 export default meta;
@@ -26,16 +29,18 @@ const SIZE_ROWS: { key: RadioSize; label: string }[] = [
 const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
+  { key: 'invalid', label: 'Invalid' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
 function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
-  const value = column.key === 'checked' ? 'option' : undefined;
+  const value = ['checked', 'invalid'].includes(column.key) ? 'option' : undefined;
 
   return (
     <RadioGroup defaultValue={value}>
       <RadioGroup.Item
         disabled={column.key === 'disabled'}
+        invalid={column.key === 'invalid'}
         label={column.label}
         size={row.key as RadioSize}
         value="option"
@@ -96,13 +101,14 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="RadioGroup">
-      <Story.Section title="Sizes and states">
+      <Story.Section title="Variants and states">
         <Story.Matrix Cell={RadioStateCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

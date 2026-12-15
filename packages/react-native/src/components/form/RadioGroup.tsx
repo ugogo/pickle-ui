@@ -16,6 +16,8 @@ const radioGroup = tv({
   },
   variants: {
     checked: {
+      // Same dark fill as an unchecked `Checkbox`.
+      false: { control: 'dark:bg-input/32' },
       true: { control: 'border-primary' },
     },
     invalid: {
@@ -146,6 +148,7 @@ function RadioGroupRoot({
   );
 }
 
+/** Picks one option among a few that stay visible. */
 const RadioGroup = Object.assign(RadioGroupRoot, {
   Item: RadioGroupItem,
 });

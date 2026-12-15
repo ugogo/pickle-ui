@@ -83,6 +83,7 @@ function TooltipTrigger({ ...props }: TooltipTriggerProps) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
+/** A short hint on hover and focus. Touch screens don't show it, so nothing can depend on it. */
 const Tooltip = Object.assign(TooltipRoot, {
   Content: TooltipContent,
   Provider: TooltipProvider,

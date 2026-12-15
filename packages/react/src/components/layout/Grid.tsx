@@ -70,6 +70,7 @@ type GridProps = Omit<React.ComponentProps<'div'>, keyof VariantProps<typeof gri
     as?: React.ElementType;
   };
 
+/** A grid container whose columns and gaps come from props. */
 function Grid({
   align,
   as,

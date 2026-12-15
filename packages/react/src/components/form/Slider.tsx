@@ -208,6 +208,7 @@ function SliderValue({ className, ref, ...props }: SliderValueProps) {
   );
 }
 
+/** Picks a number, or a range, along a track. */
 const Slider = Object.assign(SliderRoot, {
   Label: SliderLabel,
   Marks: SliderMarks,

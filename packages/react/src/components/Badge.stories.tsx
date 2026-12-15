@@ -16,7 +16,7 @@ import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helper
 
 const meta = {
   component: Badge,
-  title: 'components/Badge',
+  title: 'Content/Badge',
 } satisfies Meta<typeof Badge>;
 
 export default meta;
@@ -65,6 +65,37 @@ function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+const LINK_COLUMNS = [
+  { key: 'default', label: 'Default' },
+  { key: 'hover', label: 'Hover' },
+  { key: 'focus', label: 'Focus' },
+];
+
+const LINK_ROWS = [
+  { key: 'default', label: 'Default' },
+  { key: 'secondary', label: 'Secondary' },
+  { key: 'outline', label: 'Outline' },
+  { key: 'destructive', label: 'Destructive' },
+];
+
+const LINK_CLASS_NAMES: Record<string, string> = {
+  focus: 'pseudo-focus-visible',
+  hover: 'pseudo-hover',
+};
+
+/** The variants with a hover, on a badge that is a link. */
+function BadgeLinkCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <Badge
+      className={LINK_CLASS_NAMES[column.key]}
+      render={<a href="#inbox" />}
+      variant={row.key as NonNullable<BadgeProps['variant']>}
+    >
+      Inbox 12
+    </Badge>
+  );
+}
+
 export const Default: StoryDefinition = {
   args: { children: 'New' },
 };
@@ -83,20 +114,28 @@ export const AsLink: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Badge">
-      <Story.Section title="Variants and sizes">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={BadgeCell}
           cellClassName="min-h-16"
           columns={SIZE_COLUMNS}
           rows={VARIANT_ROWS}
+          title="Variants and sizes"
+        />
+        <Story.Matrix
+          Cell={BadgeLinkCell}
+          cellClassName="min-h-16"
+          columns={LINK_COLUMNS}
+          rows={LINK_ROWS}
+          title="As a link or a button"
         />
       </Story.Section>
 
-      <Story.Section title="Anatomy">
+      <Story.Section title="Edge cases">
         <Story.Anatomy
           legend={[
             {
@@ -125,4 +164,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

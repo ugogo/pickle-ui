@@ -131,6 +131,7 @@ function textProps({
   };
 }
 
+/** A framed surface for one subject: a title, its content and its actions. */
 const Card = Object.assign(CardRoot, {
   Action: CardAction,
   Content: CardContent,

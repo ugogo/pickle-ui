@@ -65,6 +65,7 @@ function AvatarRoot({ className, ...props }: AvatarProps) {
   );
 }
 
+/** A picture of a person or a team, with initials in its place until it loads. */
 const Avatar = Object.assign(AvatarRoot, {
   Fallback: AvatarFallback,
   Group: AvatarGroup,

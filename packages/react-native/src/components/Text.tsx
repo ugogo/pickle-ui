@@ -54,6 +54,7 @@ export type TextProps = Omit<VariantProps<typeof textVariants>, 'nested'> &
     truncate?: boolean;
   };
 
+/** Every text of an app: headings, body, small print and inline code. */
 export function Text({ className, style, tone, truncate, variant, weight, ...props }: TextProps) {
   const nested = use(TextNestingContext);
   // Only a top-level Text defaults to `body`; a nested one keeps its parent's.

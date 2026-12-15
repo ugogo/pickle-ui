@@ -38,6 +38,7 @@ type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
   label?: React.ReactNode;
 };
 
+/** Turns a setting on or off at once. Use `Checkbox` for an option sent with a form. */
 function Switch({ label, ...props }: SwitchProps) {
   const labelId = React.useId();
 

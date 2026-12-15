@@ -183,7 +183,6 @@ function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
   );
 }
 
-/** List `snapPoints` from the lowest to the highest: the Panel scrolls at the last one. */
 function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
   const { defaultSnapPoint, snapPoint, snapPoints = [] } = props;
   const firstSnapPoint = defaultSnapPoint ?? snapPoints[0] ?? null;
@@ -225,6 +224,7 @@ function BottomSheetTrigger(props: BottomSheetTriggerProps) {
   return <Drawer.Trigger data-slot="bottom-sheet-trigger" {...props} />;
 }
 
+/** List `snapPoints` from the lowest to the highest: the Panel scrolls at the last one. */
 const BottomSheet = Object.assign(BottomSheetRoot, {
   Close: BottomSheetClose,
   Content: BottomSheetContent,

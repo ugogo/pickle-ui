@@ -8,7 +8,7 @@ import { Flex, type FlexProps } from './Flex';
 
 const meta = {
   component: Flex,
-  title: 'components/Layout/Flex',
+  title: 'Layout/Flex',
 } satisfies Meta<typeof Flex>;
 
 export default meta;
@@ -88,11 +88,11 @@ export const Responsive: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Flex">
-      <Story.Section title="Alignment, distribution and direction">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={AlignCell}
           cellWidth="11rem"
@@ -102,4 +102,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

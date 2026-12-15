@@ -23,6 +23,7 @@ const radioGroup = tv({
     item: [
       field.control,
       'peer group/radio border-input bg-background',
+      'dark:not-data-checked:bg-input/32',
       'cursor-pointer justify-center rounded-full border',
       'transition-[border-color,box-shadow]',
       'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
@@ -92,6 +93,7 @@ function RadioGroupRoot({ className, ...props }: RadioGroupProps) {
   );
 }
 
+/** Picks one option among a few that stay visible. Use `Select` for a longer list. */
 const RadioGroup = Object.assign(RadioGroupRoot, {
   Item: RadioGroupItem,
 });

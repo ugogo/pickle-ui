@@ -5,7 +5,12 @@ import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
   component: Avatar,
-  title: 'components/Avatar',
+  subcomponents: {
+    'Avatar.Fallback': Avatar.Fallback,
+    'Avatar.Group': Avatar.Group,
+    'Avatar.Image': Avatar.Image,
+  },
+  title: 'Content/Avatar',
 } satisfies Meta<typeof Avatar>;
 
 export default meta;
@@ -35,7 +40,7 @@ function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
         <Avatar.Image
           alt="Maya Chen"
           keepMounted={broken}
-          src={broken ? '/missing-avatar.png' : 'https://i.pravatar.cc/128?u=maya-chen'}
+          src={broken ? '/missing-avatar.png' : 'maya-chen.svg'}
         />
       )}
       <Avatar.Fallback>MC</Avatar.Fallback>
@@ -47,7 +52,7 @@ function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
 export const Default: StoryDefinition = {
   render: () => (
     <Avatar>
-      <Avatar.Image alt="Maya Chen" src="https://i.pravatar.cc/128?u=maya-chen" />
+      <Avatar.Image alt="Maya Chen" src="maya-chen.svg" />
       <Avatar.Fallback>MC</Avatar.Fallback>
     </Avatar>
   ),
@@ -57,11 +62,11 @@ export const Group: StoryDefinition = {
   render: () => (
     <Avatar.Group>
       <Avatar>
-        <Avatar.Image alt="Maya Chen" src="https://i.pravatar.cc/128?u=maya-chen" />
+        <Avatar.Image alt="Maya Chen" src="maya-chen.svg" />
         <Avatar.Fallback>MC</Avatar.Fallback>
       </Avatar>
       <Avatar>
-        <Avatar.Image alt="Alex Rivera" src="https://i.pravatar.cc/128?u=alex-rivera" />
+        <Avatar.Image alt="Alex Rivera" src="alex-rivera.svg" />
         <Avatar.Fallback>AR</Avatar.Fallback>
       </Avatar>
       <Avatar>
@@ -71,11 +76,11 @@ export const Group: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Avatar">
-      <Story.Section title="States and shape">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={AvatarMatrixCell}
           cellWidth="9rem"
@@ -85,4 +90,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

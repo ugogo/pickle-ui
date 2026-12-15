@@ -5,19 +5,102 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
+import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Text } from '../Text';
-import { Form } from './Form';
+import { Form, type FormFieldProps } from './Form';
 
 const meta = {
   component: Form,
-  title: 'components/Form/examples',
+  subcomponents: {
+    'Form.Button': Form.Button,
+    'Form.Checkbox': Form.Checkbox,
+    'Form.Description': Form.Description,
+    'Form.Error': Form.Error,
+    'Form.Field': Form.Field,
+    'Form.Input': Form.Input,
+    'Form.InputGroup': Form.InputGroup,
+    'Form.Label': Form.Label,
+    'Form.RadioGroup': Form.RadioGroup,
+    'Form.Textarea': Form.Textarea,
+  },
+  title: 'Forms/Form',
 } satisfies Meta<typeof Form>;
 
 export default meta;
 
 type StoryDefinition = StoryObj;
 
-export const SignUp: StoryDefinition = {
+const CASE_COLUMNS: {
+  description: string;
+  key: string;
+  label: string;
+  props: Partial<FormFieldProps>;
+}[] = [
+  { description: 'Label and control', key: 'default', label: 'Default', props: {} },
+  {
+    description: 'Help text under the control',
+    key: 'description',
+    label: 'Description',
+    props: { description: 'Shown on your profile.' },
+  },
+  {
+    description: 'error, under the description, which stays',
+    key: 'error',
+    label: 'Error',
+    props: { description: 'Shown on your profile.', error: 'Fix this before you save.' },
+  },
+];
+
+const CONTROL_ROWS = [
+  { description: 'Form.Input', key: 'input', label: 'Input' },
+  { description: 'Form.Textarea', key: 'textarea', label: 'Textarea' },
+  { description: 'Form.RadioGroup', key: 'radio-group', label: 'Radio group' },
+];
+
+const FIELDS: Record<string, { label: string; value: string }> = {
+  input: { label: 'Username', value: 'ada' },
+  'radio-group': { label: 'Visibility', value: 'public' },
+  textarea: { label: 'Bio', value: 'Mathematician.' },
+};
+
+const CASE_PROPS = Object.fromEntries(CASE_COLUMNS.map(({ key, props }) => [key, props]));
+
+function FieldControl({ control }: { control: string }) {
+  if (control === 'textarea') {
+    return <Form.Textarea />;
+  }
+
+  if (control === 'radio-group') {
+    return (
+      <Form.RadioGroup>
+        <Form.RadioGroup.Item label="Public" value="public" />
+        <Form.RadioGroup.Item label="Private" value="private" />
+      </Form.RadioGroup>
+    );
+  }
+
+  return <Form.Input />;
+}
+
+function FieldMatrixCell({ column, row }: ComponentMatrixCellProps) {
+  const field = FIELDS[row.key];
+  const form = useForm({ defaultValues: { value: field.value } });
+
+  return (
+    <Form form={form}>
+      <Form.Field label={field.label} name="value" {...CASE_PROPS[column.key]}>
+        <FieldControl control={row.key} />
+      </Form.Field>
+    </Form>
+  );
+}
+
+/**
+ * `Form` takes what `useForm` returns, and its `resolver` holds the rules. Each `Form.Field`
+ * takes the `name` of a value: it labels the control, then shows the rule's message under
+ * it once the form is submitted. Submit it empty to see every message.
+ */
+export const Default: StoryDefinition = {
   render: () => {
     const schema = z.object({
       bio: z.string().max(160, 'Keep it under 160 characters.'),
@@ -135,4 +218,21 @@ export const SlowSubmit: StoryDefinition = {
       </Form>
     );
   },
+};
+
+export const Review: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Story.Layout className="max-w-5xl" title="Form">
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={FieldMatrixCell}
+          cellClassName="items-stretch"
+          columns={CASE_COLUMNS}
+          rows={CONTROL_ROWS}
+        />
+      </Story.Section>
+    </Story.Layout>
+  ),
+  tags: ['!autodocs'],
 };

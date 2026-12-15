@@ -7,7 +7,7 @@ import { Text } from './Text';
 
 const meta = {
   component: Separator,
-  title: 'components/Separator',
+  title: 'Layout/Separator',
 } satisfies Meta<typeof Separator>;
 
 export default meta;

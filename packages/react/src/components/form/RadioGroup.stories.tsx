@@ -12,7 +12,10 @@ import { RadioGroup, type RadioGroupItemProps } from './RadioGroup';
 
 const meta = {
   component: RadioGroup,
-  title: 'components/Form/RadioGroup',
+  subcomponents: {
+    'RadioGroup.Item': RadioGroup.Item,
+  },
+  title: 'Forms/RadioGroup',
 } satisfies Meta<typeof RadioGroup>;
 
 export default meta;
@@ -27,22 +30,28 @@ const SIZE_ROWS: {
   { key: 'sm', label: 'Small' },
 ];
 
-const STATE_COLUMNS = [
-  { key: 'unchecked', label: 'Unchecked' },
-  { key: 'checked', label: 'Checked' },
-  { key: 'disabled', label: 'Disabled' },
+const STATE_COLUMNS: {
+  key: string;
+  label: string;
+  props: Omit<RadioGroupItemProps, 'value'>;
+}[] = [
+  { key: 'unchecked', label: 'Unchecked', props: {} },
+  { key: 'checked', label: 'Checked', props: {} },
+  { key: 'focus', label: 'Focus', props: { className: 'pseudo-focus-visible' } },
+  { key: 'invalid', label: 'Invalid', props: { 'aria-invalid': true } },
+  { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
-  const value = column.key === 'checked' ? 'option' : undefined;
+const STATE_PROPS = Object.fromEntries(STATE_COLUMNS.map(({ key, props }) => [key, props]));
 
+function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <RadioGroup defaultValue={value}>
+    <RadioGroup defaultValue={column.key === 'unchecked' ? undefined : 'option'}>
       <RadioGroup.Item
-        disabled={column.key === 'disabled'}
         label={column.label}
         size={row.key as RadioSize}
         value="option"
+        {...STATE_PROPS[column.key]}
       />
     </RadioGroup>
   );
@@ -105,11 +114,11 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="RadioGroup">
-      <Story.Section title="Sizes and states">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={RadioStateCell}
           cellWidth="9rem"
@@ -119,4 +128,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

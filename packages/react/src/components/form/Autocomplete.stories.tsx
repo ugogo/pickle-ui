@@ -1,12 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { IconPlus, IconX } from '@tabler/icons-react';
-import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { badgeVariants } from '../Badge';
 import {
   type ComponentMatrixCellProps,
   type ComponentMatrixColumn,
@@ -18,7 +15,19 @@ import { Form } from './Form';
 
 const meta = {
   component: Autocomplete,
-  title: 'components/Form/Autocomplete',
+  subcomponents: {
+    'Autocomplete.Collection': Autocomplete.Collection,
+    'Autocomplete.Content': Autocomplete.Content,
+    'Autocomplete.Empty': Autocomplete.Empty,
+    'Autocomplete.Group': Autocomplete.Group,
+    'Autocomplete.GroupLabel': Autocomplete.GroupLabel,
+    'Autocomplete.Input': Autocomplete.Input,
+    'Autocomplete.Item': Autocomplete.Item,
+    'Autocomplete.List': Autocomplete.List,
+    'Autocomplete.Separator': Autocomplete.Separator,
+    'Autocomplete.Status': Autocomplete.Status,
+  },
+  title: 'Forms/Autocomplete',
 } satisfies Meta<typeof Autocomplete>;
 
 export default meta;
@@ -28,6 +37,7 @@ type FruitAutocompleteProps = {
   disabled?: boolean;
   filled?: boolean;
   focus?: boolean;
+  hover?: boolean;
   invalid?: boolean;
   size?: 'lg' | 'md';
 };
@@ -52,6 +62,7 @@ const FRUITS = [
 const STATE_COLUMNS: (ComponentMatrixColumn & { props: FruitAutocompleteProps })[] = [
   { description: 'Nothing typed yet', key: 'placeholder', label: 'Placeholder', props: {} },
   { key: 'filled', label: 'Filled', props: { filled: true } },
+  { key: 'hover', label: 'Hover', props: { filled: true, hover: true } },
   {
     description: 'Keyboard focus on the input',
     key: 'focus',
@@ -77,103 +88,20 @@ const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' })[] = [
   { description: '36px', key: 'lg', label: 'lg', size: 'lg' },
 ];
 
-const FEATURE_COLUMNS: ComponentMatrixColumn[] = [
-  { description: 'Autocomplete.Status', key: 'status', label: 'Status' },
-  { description: 'Several values, kept by the app', key: 'tags', label: 'Creatable tags' },
+const POPUP_COLUMNS: (ComponentMatrixColumn & { text: string })[] = [
+  { description: 'Autocomplete.List', key: 'list', label: 'Suggestions', text: 'p' },
+  { description: 'Autocomplete.Status', key: 'status', label: 'Status', text: 'an' },
+  { description: 'Autocomplete.Empty', key: 'empty', label: 'No match', text: 'Walnut' },
 ];
 
-const FEATURE_ROWS = [{ description: 'Type to try it', key: 'example', label: 'Example' }];
-
-function CountedFruit() {
-  const [text, setText] = React.useState('');
-  const matches = FRUITS.filter((fruit) => fruit.toLowerCase().includes(text.trim().toLowerCase()));
-
-  return (
-    <Autocomplete filteredItems={matches} items={FRUITS} onValueChange={setText} value={text}>
-      <Autocomplete.Input aria-label="Fruit (counted)" placeholder="Type to count…" />
-      <Autocomplete.Content>
-        <Autocomplete.Status>
-          {matches.length} {matches.length === 1 ? 'suggestion' : 'suggestions'}
-        </Autocomplete.Status>
-        <FruitList />
-      </Autocomplete.Content>
-    </Autocomplete>
-  );
-}
-
-function CreatableList({ known }: { known: string[] }) {
-  return (
-    <Autocomplete.Content>
-      <Autocomplete.List>
-        {(item: string) => (
-          <Autocomplete.Item key={item} value={item}>
-            {known.includes(item) ? (
-              item
-            ) : (
-              <>
-                <IconPlus className="text-muted-foreground" />
-                Create "{item}"
-              </>
-            )}
-          </Autocomplete.Item>
-        )}
-      </Autocomplete.List>
-    </Autocomplete.Content>
-  );
-}
-
-function CreatableTags() {
-  const [known, setKnown] = React.useState(['Design', 'Engineering', 'Marketing']);
-  const [tags, setTags] = React.useState(['Design']);
-  const [text, setText] = React.useState('');
-  const suggestions = known.filter((tag) => !tags.includes(tag));
-
-  return (
-    <div className="flex flex-col gap-2">
-      <Autocomplete
-        items={isMissing(known, text) ? [...suggestions, text.trim()] : suggestions}
-        onValueChange={(nextText, { reason }) => {
-          if (reason !== 'item-press') {
-            setText(nextText);
-            return;
-          }
-
-          setKnown([...new Set([...known, nextText])]);
-          setTags([...tags, nextText]);
-          setText('');
-        }}
-        value={text}
-      >
-        <Autocomplete.Input aria-label="Tags" placeholder="Add tags…" />
-        <CreatableList known={known} />
-      </Autocomplete>
-      <div className="flex min-h-6 flex-wrap gap-1">
-        {tags.map((tag) => (
-          <button
-            aria-label={`Remove ${tag}`}
-            className={badgeVariants({ variant: 'secondary' })}
-            key={tag}
-            onClick={() => setTags(tags.filter((item) => item !== tag))}
-            type="button"
-          >
-            {tag}
-            <IconX />
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function FeatureCell({ column }: ComponentMatrixCellProps) {
-  return column.key === 'status' ? <CountedFruit /> : <CreatableTags />;
-}
+const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
 
 function FruitAutocomplete({
   clearable,
   disabled,
   filled,
   focus,
+  hover,
   invalid,
   size,
 }: FruitAutocompleteProps) {
@@ -182,9 +110,10 @@ function FruitAutocomplete({
       <Autocomplete.Input
         aria-invalid={invalid || undefined}
         aria-label="Fruit"
-        // Targeted by the pseudo-states parameter below: only the input gets
-        // :focus-visible, not the clear button.
+        // Targeted by the pseudo-states parameter of `Review`: only the input gets the
+        // state, not the clear button.
         data-pseudo-focus={focus || undefined}
+        data-pseudo-hover={hover || undefined}
         placeholder="Type a fruit"
         showClear={clearable}
         size={size}
@@ -208,10 +137,26 @@ function FruitList() {
   );
 }
 
-function isMissing(items: string[], text: string) {
-  const name = text.trim().toLowerCase();
+function PopupCell({ column }: ComponentMatrixCellProps) {
+  const { key, text } = POPUP_COLUMNS.find((item) => item.key === column.key)!;
+  const matches = FRUITS.filter((fruit) => fruit.toLowerCase().includes(text.toLowerCase()));
 
-  return name !== '' && !items.some((item) => item.toLowerCase() === name);
+  return (
+    <Story.Frame className="h-72 p-4">
+      {(container) => (
+        <Autocomplete filteredItems={matches} items={FRUITS} open value={text}>
+          <Autocomplete.Input aria-label="Fruit" />
+          <Autocomplete.Content portalProps={{ container }}>
+            {key === 'status' ? (
+              <Autocomplete.Status>{matches.length} suggestions</Autocomplete.Status>
+            ) : null}
+            <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
+            <FruitList />
+          </Autocomplete.Content>
+        </Autocomplete>
+      )}
+    </Story.Frame>
+  );
 }
 
 function SizeCell({ column, row }: ComponentMatrixCellProps) {
@@ -312,20 +257,28 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: {
     layout: 'fullscreen',
-    pseudo: { focusVisible: ['[data-pseudo-focus]'] },
+    pseudo: { focusVisible: ['[data-pseudo-focus]'], hover: ['[data-pseudo-hover]'] },
   },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Autocomplete">
-      <Story.Section title="States">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={StateCell}
           cellClassName="*:w-full"
-          cellWidth="14rem"
+          cellWidth="9rem"
           columns={STATE_COLUMNS}
           rows={INPUT_ROWS}
+          title="Input"
+        />
+        <Story.Matrix
+          Cell={PopupCell}
+          cellClassName="p-0"
+          columns={POPUP_COLUMNS}
+          rows={POPUP_ROWS}
+          title="Popup"
         />
       </Story.Section>
 
@@ -338,16 +291,7 @@ export const All: StoryDefinition = {
           rows={INPUT_ROWS}
         />
       </Story.Section>
-
-      <Story.Section title="Features">
-        <Story.Matrix
-          Cell={FeatureCell}
-          cellClassName="*:w-full"
-          cellWidth="14rem"
-          columns={FEATURE_COLUMNS}
-          rows={FEATURE_ROWS}
-        />
-      </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

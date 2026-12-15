@@ -167,10 +167,6 @@ function InputGroupInput({ className, disabled, invalid, ref, ...props }: InputG
   );
 }
 
-/**
- * Places addons around the input and frames the group like an `Input`. The
- * frame hears its inputs' focus, since React Native's focus events bubble.
- */
 function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: InputGroupProps) {
   const [focused, setFocused] = useState(false);
   const [inputStates, setInputStates] = useState<InputState[]>([]);
@@ -260,6 +256,10 @@ function useInputGroup(part: string) {
   return group;
 }
 
+/**
+ * Places addons around the input and frames the group like an `Input`. The
+ * frame hears its inputs' focus, since React Native's focus events bubble.
+ */
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,

@@ -259,6 +259,7 @@ function DrawerTrigger({ ...props }: DrawerTriggerProps) {
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
 }
 
+/** A panel that slides in from a side of the window, for a longer task than a `Dialog`'s. */
 const Drawer = Object.assign(DrawerRoot, {
   Close: DrawerClose,
   Content: DrawerContent,

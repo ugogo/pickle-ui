@@ -14,7 +14,17 @@ import { Text } from './Text';
 
 const meta = {
   component: BottomSheet,
-  title: 'components/BottomSheet',
+  subcomponents: {
+    'BottomSheet.Close': BottomSheet.Close,
+    'BottomSheet.Content': BottomSheet.Content,
+    'BottomSheet.Description': BottomSheet.Description,
+    'BottomSheet.Footer': BottomSheet.Footer,
+    'BottomSheet.Header': BottomSheet.Header,
+    'BottomSheet.Panel': BottomSheet.Panel,
+    'BottomSheet.Title': BottomSheet.Title,
+    'BottomSheet.Trigger': BottomSheet.Trigger,
+  },
+  title: 'Overlays/BottomSheet',
 } satisfies Meta<typeof BottomSheet>;
 
 export default meta;
@@ -51,59 +61,25 @@ const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
 }));
 
 const SHEET_ROWS = [
-  {
-    description: 'Rises from the bottom edge, closes on a swipe down',
-    key: 'content',
-    label: 'content',
-  },
+  { description: 'In a frame that stands for the screen', key: 'open', label: 'Open' },
 ];
 
-function BottomSheetExample({ content, trigger }: { content: ExampleContent; trigger: string }) {
-  const [open, setOpen] = React.useState(false);
-
-  return (
-    <BottomSheet onOpenChange={setOpen} open={open}>
-      <BottomSheet.Trigger render={<Button variant="outline" />}>{trigger}</BottomSheet.Trigger>
-      <BottomSheet.Content showCloseButton={content === 'close-button'}>
-        {content === 'form' ? <ProfileForm onSaved={() => setOpen(false)} /> : null}
-        {content === 'list' ? (
-          <>
-            <BottomSheet.Header>
-              <BottomSheet.Title>Activity</BottomSheet.Title>
-              <BottomSheet.Description>The last 24 deployments.</BottomSheet.Description>
-            </BottomSheet.Header>
-            <BottomSheet.Panel className="grid content-start gap-2">
-              {ACTIVITY.map(({ id, label }) => (
-                <div className="rounded-lg border px-3 py-2" key={id}>
-                  <Text variant="body">{label}</Text>
-                </div>
-              ))}
-            </BottomSheet.Panel>
-            <BottomSheet.Footer>
-              <BottomSheet.Close render={<Button variant="outline" />}>Close</BottomSheet.Close>
-            </BottomSheet.Footer>
-          </>
-        ) : null}
-        {content === 'close-button' ? (
-          <>
-            <BottomSheet.Header>
-              <BottomSheet.Title>Share link</BottomSheet.Title>
-              <BottomSheet.Description>
-                Anyone with the link can view this project. Swipe down to close.
-              </BottomSheet.Description>
-            </BottomSheet.Header>
-            <BottomSheet.Panel>
-              <Input readOnly value="https://pickle-ui.dev/p/8f2a" />
-            </BottomSheet.Panel>
-          </>
-        ) : null}
-      </BottomSheet.Content>
-    </BottomSheet>
-  );
-}
-
 function ContentCell({ column }: ComponentMatrixCellProps) {
-  return <BottomSheetExample content={column.key as ExampleContent} trigger="Open" />;
+  return (
+    <Story.Frame className="h-112">
+      {(container) => (
+        <BottomSheet modal={false} open>
+          <BottomSheet.Content
+            initialFocus={false}
+            portalProps={{ container }}
+            showCloseButton={column.key === 'close-button'}
+          >
+            <SheetContent content={column.key as ExampleContent} />
+          </BottomSheet.Content>
+        </BottomSheet>
+      )}
+    </Story.Frame>
+  );
 }
 
 /**
@@ -111,14 +87,14 @@ function ContentCell({ column }: ComponentMatrixCellProps) {
  * submits it. `contents` (and no `space-y`) keeps the three parts laid out
  * by the sheet.
  */
-function ProfileForm({ onSaved }: { onSaved: () => void }) {
+function ProfileForm() {
   const form = useForm<z.infer<typeof profileSchema>>({
     defaultValues: { name: 'Ada Lovelace', username: 'ada' },
     resolver: zodResolver(profileSchema),
   });
 
   return (
-    <Form className="contents space-y-0" form={form} onSubmit={onSaved}>
+    <Form className="contents space-y-0" form={form} onSubmit={() => {}}>
       <BottomSheet.Header>
         <BottomSheet.Title>Edit profile</BottomSheet.Title>
         <BottomSheet.Description>
@@ -138,6 +114,47 @@ function ProfileForm({ onSaved }: { onSaved: () => void }) {
         <Form.Button type="submit">Save changes</Form.Button>
       </BottomSheet.Footer>
     </Form>
+  );
+}
+
+function SheetContent({ content }: { content: ExampleContent }) {
+  if (content === 'form') {
+    return <ProfileForm />;
+  }
+
+  if (content === 'list') {
+    return (
+      <>
+        <BottomSheet.Header>
+          <BottomSheet.Title>Activity</BottomSheet.Title>
+          <BottomSheet.Description>The last 24 deployments.</BottomSheet.Description>
+        </BottomSheet.Header>
+        <BottomSheet.Panel className="grid content-start gap-2">
+          {ACTIVITY.map(({ id, label }) => (
+            <div className="rounded-lg border px-3 py-2" key={id}>
+              <Text>{label}</Text>
+            </div>
+          ))}
+        </BottomSheet.Panel>
+        <BottomSheet.Footer>
+          <BottomSheet.Close render={<Button variant="outline" />}>Close</BottomSheet.Close>
+        </BottomSheet.Footer>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <BottomSheet.Header>
+        <BottomSheet.Title>Share link</BottomSheet.Title>
+        <BottomSheet.Description>
+          Anyone with the link can view this project.
+        </BottomSheet.Description>
+      </BottomSheet.Header>
+      <BottomSheet.Panel>
+        <Input aria-label="Link" readOnly value="https://pickle-ui.dev/p/8f2a" />
+      </BottomSheet.Panel>
+    </>
   );
 }
 
@@ -237,13 +254,20 @@ export const WithForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="BottomSheet">
-      <Story.Section title="Content">
-        <Story.Matrix Cell={ContentCell} columns={CONTENT_COLUMNS} rows={SHEET_ROWS} />
+    <Story.Layout className="max-w-6xl" title="BottomSheet">
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={ContentCell}
+          cellClassName="p-0"
+          cellWidth="18rem"
+          columns={CONTENT_COLUMNS}
+          rows={SHEET_ROWS}
+        />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

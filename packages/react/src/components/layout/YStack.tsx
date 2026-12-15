@@ -10,6 +10,7 @@ type YStackProps = Omit<FlexProps, 'direction'> & {
   separator?: boolean | RenderSeparator;
 };
 
+/** A column of items with a gap, and optionally a separator, between them. */
 function YStack({ children, separator, ...props }: YStackProps) {
   return (
     <Flex data-slot="y-stack" direction="column" {...props}>

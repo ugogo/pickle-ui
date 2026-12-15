@@ -5,7 +5,6 @@ export type FormRadioGroupProps = Omit<RadioGroupProps, 'value'> & {
   name?: string;
 };
 
-/** A `RadioGroup` bound to the field's value. */
 function FormRadioGroupRoot({ name, onValueChange, ...props }: FormRadioGroupProps) {
   const { field } = useFieldValue({ defaultValue: props.defaultValue, name });
   const labelProps = useFieldLabel(props);
@@ -23,6 +22,7 @@ function FormRadioGroupRoot({ name, onValueChange, ...props }: FormRadioGroupPro
   );
 }
 
+/** A `RadioGroup` bound to the field's value. */
 const FormRadioGroup = Object.assign(FormRadioGroupRoot, {
   Item: RadioGroup.Item,
 });

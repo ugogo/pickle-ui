@@ -7,7 +7,7 @@ import { Text } from './Text';
 
 const meta = {
   component: Spinner,
-  title: 'components/Spinner',
+  title: 'Feedback/Spinner',
 } satisfies Meta<typeof Spinner>;
 
 export default meta;
@@ -48,13 +48,14 @@ export const WithLabel: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Spinner">
-      <Story.Section title="Sizes and colors">
+      <Story.Section title="Sizes">
         <Story.Matrix Cell={SpinnerCell} columns={SIZE_COLUMNS} rows={COLOR_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

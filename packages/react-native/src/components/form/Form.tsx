@@ -23,6 +23,7 @@ function FormButton({ onPress, ...props }: ButtonProps) {
   return <Button onPress={onPress ?? submit} {...props} />;
 }
 
+/** Binds the controls to React Hook Form: their values, labels and error messages. */
 const Form = Object.assign(FormRoot, {
   Button: FormButton,
   Checkbox: FormCheckbox,

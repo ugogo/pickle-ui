@@ -64,6 +64,7 @@ type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputEleme
   unstyled?: boolean;
 };
 
+/** A single-line text field. */
 function Input({
   className,
   nativeInput = false,

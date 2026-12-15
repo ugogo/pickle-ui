@@ -89,6 +89,7 @@ function ProgressValue({ className, ...props }: ProgressValueProps) {
   );
 }
 
+/** How much of a task is done. Use `Spinner` when only the wait can be shown. */
 const Progress = Object.assign(ProgressRoot, {
   Indicator: ProgressIndicator,
   Label: ProgressLabel,

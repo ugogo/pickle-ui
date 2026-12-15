@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { Uniwind } from 'uniwind';
 
 import './storybook.css';
+import { DocsPage } from './DocsPage';
 
 const STORY_MAX_WIDTH = 672;
 
@@ -23,7 +24,7 @@ const withTheme: Decorator = (Story, context) => (
   </>
 );
 
-// Usage stories stay at a reading width. `All` is fullscreen and sets its own.
+// Usage stories stay at a reading width. `Review` is fullscreen and sets its own.
 const withMaxWidth: Decorator = (Story, context) =>
   context.parameters.layout === 'fullscreen' ? (
     <Story />
@@ -58,7 +59,10 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
+    docs: { page: DocsPage },
   },
+  // A docs page per component, generated from its comments, examples and types.
+  tags: ['autodocs'],
 };
 
 export default preview;

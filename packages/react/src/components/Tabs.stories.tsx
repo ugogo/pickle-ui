@@ -2,16 +2,51 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import * as React from 'react';
 
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Tabs } from './Tabs';
 import { Text } from './Text';
 
 const meta = {
   component: Tabs,
-  title: 'components/Tabs',
+  subcomponents: {
+    'Tabs.List': Tabs.List,
+    'Tabs.Panel': Tabs.Panel,
+    'Tabs.Tab': Tabs.Tab,
+  },
+  title: 'Actions/Tabs',
 } satisfies Meta<typeof Tabs>;
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
+
+const STATE_COLUMNS: {
+  key: string;
+  label: string;
+  props: { className?: string; disabled?: boolean };
+}[] = [
+  { key: 'default', label: 'Default', props: {} },
+  { key: 'selected', label: 'Selected', props: {} },
+  { key: 'hover', label: 'Hover', props: { className: 'pseudo-hover' } },
+  { key: 'focus', label: 'Focus', props: { className: 'pseudo-focus-visible' } },
+  { key: 'pressed', label: 'Pressed', props: { className: 'pseudo-active' } },
+  { key: 'disabled', label: 'Disabled', props: { disabled: true } },
+];
+
+const STATE_PROPS = Object.fromEntries(STATE_COLUMNS.map(({ key, props }) => [key, props]));
+
+const TAB_ROWS = [{ key: 'tab', label: 'Tab' }];
+
+function TabCell({ column }: ComponentMatrixCellProps) {
+  return (
+    <Tabs value={column.key === 'selected' ? 'overview' : null}>
+      <Tabs.List aria-label={column.label}>
+        <Tabs.Tab value="overview" {...STATE_PROPS[column.key]}>
+          Overview
+        </Tabs.Tab>
+      </Tabs.List>
+    </Tabs>
+  );
+}
 
 export const Default: StoryDefinition = {
   render: () => (
@@ -88,4 +123,16 @@ export const Vertical: StoryDefinition = {
       </Tabs.Panel>
     </Tabs>
   ),
+};
+
+export const Review: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Story.Layout className="max-w-6xl" title="Tabs">
+      <Story.Section title="Variants and states">
+        <Story.Matrix Cell={TabCell} cellWidth="8rem" columns={STATE_COLUMNS} rows={TAB_ROWS} />
+      </Story.Section>
+    </Story.Layout>
+  ),
+  tags: ['!autodocs'],
 };

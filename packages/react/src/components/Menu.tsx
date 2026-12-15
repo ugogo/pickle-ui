@@ -237,6 +237,7 @@ function MenuTrigger({ ...props }: MenuTriggerProps) {
   return <MenuPrimitive.Trigger data-slot="menu-trigger" {...props} />;
 }
 
+/** A list of actions that opens from a button. Use `Select` to pick a value. */
 const Menu = Object.assign(MenuRoot, {
   CheckboxItem: MenuCheckboxItem,
   Content: MenuContent,

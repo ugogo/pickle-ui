@@ -6,6 +6,7 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
+import { cn } from '../../lib/utils';
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Form } from './Form';
@@ -13,7 +14,14 @@ import { InputGroup, type InputGroupInputProps } from './InputGroup';
 
 const meta = {
   component: InputGroup,
-  title: 'components/Form/InputGroup',
+  subcomponents: {
+    'InputGroup.Addon': InputGroup.Addon,
+    'InputGroup.Button': InputGroup.Button,
+    'InputGroup.Input': InputGroup.Input,
+    'InputGroup.Text': InputGroup.Text,
+    'InputGroup.Textarea': InputGroup.Textarea,
+  },
+  title: 'Forms/InputGroup',
 } satisfies Meta<typeof InputGroup>;
 
 export default meta;
@@ -21,6 +29,7 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 const STATE_COLUMNS = [
   { key: 'default', label: 'Default' },
+  { key: 'hover', label: 'Hover' },
   { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
   { key: 'invalid', label: 'Invalid' },
@@ -63,6 +72,7 @@ const SIZE_COLUMNS = [
 const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];
 
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
+  const className = cn('w-full', column.key === 'hover' && 'pseudo-hover');
   const inputProps = {
     'aria-invalid': column.key === 'invalid' || undefined,
     className: column.key === 'focus' ? 'pseudo-focus-visible' : undefined,
@@ -71,7 +81,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
 
   if (row.key === 'search') {
     return (
-      <InputGroup className="w-full max-w-64">
+      <InputGroup className={className}>
         <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" {...inputProps} />
         <InputGroup.Addon>
           <IconSearch aria-hidden size={16} />
@@ -81,12 +91,12 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   }
 
   if (row.key === 'password') {
-    return <PasswordInputGroupCell {...inputProps} />;
+    return <PasswordInputGroupCell groupClassName={className} {...inputProps} />;
   }
 
   if (row.key === 'domain') {
     return (
-      <InputGroup className="w-full max-w-64">
+      <InputGroup className={className}>
         <InputGroup.Input
           aria-label="Pickle subdomain ending in .dev"
           defaultValue="pickle"
@@ -99,7 +109,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
 
   if (row.key === 'block-start') {
     return (
-      <InputGroup className="w-full max-w-64">
+      <InputGroup className={className}>
         <InputGroup.Input aria-label="Full name" placeholder="Ada Lovelace" {...inputProps} />
         <InputGroup.Addon align="block-start">
           <InputGroup.Text>Full name</InputGroup.Text>
@@ -110,10 +120,10 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
 
   if (row.key === 'textarea') {
     return (
-      <InputGroup className="w-full max-w-64">
+      <InputGroup className={className}>
         <InputGroup.Textarea aria-label="Message" placeholder="Write a message…" {...inputProps} />
         <InputGroup.Addon align="block-end">
-          <InputGroup.Text>Markdown</InputGroup.Text>
+          <InputGroup.Text>Draft</InputGroup.Text>
           <Button className="ms-auto" disabled={inputProps.disabled} size="sm">
             Send
           </Button>
@@ -125,11 +135,14 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   return null;
 }
 
-function PasswordInputGroupCell(inputProps: InputGroupInputProps) {
+function PasswordInputGroupCell({
+  groupClassName,
+  ...inputProps
+}: InputGroupInputProps & { groupClassName: string }) {
   const [showPassword, setShowPassword] = React.useState(false);
 
   return (
-    <InputGroup className="w-full max-w-64">
+    <InputGroup className={groupClassName}>
       <InputGroup.Input
         aria-label="Password with toggle visibility"
         placeholder="Enter your password"
@@ -156,7 +169,7 @@ function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
   const size = column.key as 'lg' | 'md' | 'sm';
 
   return (
-    <InputGroup className="w-full max-w-64">
+    <InputGroup className="w-full">
       <InputGroup.Input aria-label={`Search, ${size}`} placeholder="Search…" size={size} />
       <InputGroup.Addon>
         <IconSearch aria-hidden size={16} />
@@ -227,14 +240,14 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="InputGroup">
-      <Story.Section title="Patterns and states">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={InputGroupMatrixCell}
-          cellWidth="16rem"
+          cellWidth="11rem"
           columns={STATE_COLUMNS}
           rows={PATTERN_ROWS}
         />
@@ -250,4 +263,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

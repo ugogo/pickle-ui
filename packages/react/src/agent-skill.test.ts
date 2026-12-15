@@ -5,17 +5,19 @@ import { describe, expect, it } from 'vitest';
 
 import * as publicApi from './index';
 
-// The skill sends agents to the README for each component's subpath, parts and
-// variants, so the README must list them all and the skill must ship.
+// The skill sends agents to its references for each component's subpath, parts and
+// variants, so they must list them all and the skill must ship.
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
+const references = 'skills/pickle-ui-react/references';
+const components = () => read(`${references}/components.md`);
 
 const api = publicApi as unknown as Record<string, Record<string, unknown> | undefined>;
 
 const partsOf = (value: object = {}) => Object.keys(value).filter((key) => /^[A-Z]/.test(key));
 
-/** The README's table row for an entry: `alert-dialog` documents `AlertDialog`. */
+/** The components table row for an entry: `alert-dialog` documents `AlertDialog`. */
 const rowOf = (readme: string, entry: string) =>
   readme.split('\n').find((line) => line.includes(`@pickle-ui/react/${entry}\``)) ?? '';
 
@@ -35,14 +37,14 @@ describe('agent skill', () => {
     expect(files).toContain('skills');
   });
 
-  it('can rely on the README to list every subpath', () => {
-    const readme = read('README.md');
+  it('can rely on the references to list every subpath', () => {
+    const readme = components();
 
     expect(entryNames.filter((name) => !readme.includes(`@pickle-ui/react/${name}\``))).toEqual([]);
   });
 
-  it('lists every part of every component in the README', () => {
-    const readme = read('README.md');
+  it('lists every part of every component in the references', () => {
+    const readme = components();
 
     const missing = entryNames.flatMap((entry) =>
       partsOf(api[exportOf(entry)])
@@ -53,8 +55,8 @@ describe('agent skill', () => {
     expect(missing).toEqual([]);
   });
 
-  it('lists every value of the public variants in the README', () => {
-    const readme = read('README.md');
+  it('lists every value of the public variants in the references', () => {
+    const readme = components();
     const { badgeVariants, buttonVariants, textVariants } = publicApi;
 
     const missing = Object.entries({
@@ -74,7 +76,11 @@ describe('agent skill', () => {
   it('only names parts that exist', () => {
     // The upgrade guide names the parts that are gone.
     const [guide] = read('README.md').split('## Upgrading');
-    const docs = guide + read('skills/pickle-ui-react/SKILL.md');
+    const docs = [
+      guide,
+      read('skills/pickle-ui-react/SKILL.md'),
+      ...readdirSync(join(root, references)).map((file) => read(`${references}/${file}`)),
+    ].join('\n');
 
     const unknown = [...docs.matchAll(/\b([A-Z]\w*)((?:\.[A-Z]\w*)+)/g)]
       .filter(([, name]) => name in api)

@@ -103,6 +103,7 @@ function AlertDialogTrigger({ ...props }: AlertDialogTriggerProps) {
   return <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />;
 }
 
+/** Asks to confirm an action before it runs. */
 const AlertDialog = Object.assign(AlertDialogRoot, {
   Close: AlertDialogClose,
   Content: AlertDialogContent,

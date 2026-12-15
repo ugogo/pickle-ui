@@ -6,9 +6,28 @@ const config: StorybookConfig = {
     name: '@storybook/react-vite',
     options: {},
   },
-  stories: ['../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
-  // Alphabetical, with each folder's `examples` first.
-  storySorts: [{ method: 'alphabetical', order: ['components', ['*', ['examples']]] }],
+  // The pictures the stories show, so none comes from the network.
+  staticDirs: ['./public'],
+  stories: ['./*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  // Guides first, then the component groups. Stories keep their file's order.
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: [
+        'Getting started',
+        'Theming',
+        'Recipes',
+        'Actions',
+        'Forms',
+        'Layout',
+        'Content',
+        'Overlays',
+        'Feedback',
+      ],
+    },
+  ],
+  // Docgen needs a TypeScript JS API, which 7.0 lacks: drop this on TypeScript 7.1.
+  typescript: { docgenSpecifier: '@typescript/typescript6' },
 };
 
 export default config;
