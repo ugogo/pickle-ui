@@ -17,7 +17,7 @@ const radioCards = tv({
     ],
     item: [
       'border-input bg-background flex-row items-center gap-2 rounded-lg border p-3',
-      'dark:bg-input/32 active:bg-accent disabled:opacity-64',
+      'active:bg-accent dark:bg-input/32 dark:active:bg-input/64 disabled:opacity-64',
     ],
     label: 'text-foreground flex-1 font-sans text-sm',
   },
