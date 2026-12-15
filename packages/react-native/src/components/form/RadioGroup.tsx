@@ -16,6 +16,8 @@ const radioGroup = tv({
   },
   variants: {
     checked: {
+      // Same dark fill as an unchecked `Checkbox`.
+      false: { control: 'dark:bg-input/32' },
       true: { control: 'border-primary' },
     },
     invalid: {
