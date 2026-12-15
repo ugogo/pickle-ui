@@ -1,5 +1,11 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.22
+
+### Patch Changes
+
+- cad2775: Keep `cn` and `tv` merging as before with tailwind-merge 3.7.3: `truncate` still drops `text-pretty` and `text-balance`, and a font size keeps an earlier `leading-*`.
+
 ## 1.0.0-beta.21
 
 ### Minor Changes
