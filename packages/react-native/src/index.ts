@@ -11,6 +11,7 @@ export * from './entries/form';
 export * from './entries/grid';
 export * from './entries/input';
 export * from './entries/input-group';
+export * from './entries/radio-cards';
 export * from './entries/radio-group';
 export * from './entries/separator';
 export * from './entries/spinner';

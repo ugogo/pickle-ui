@@ -8,6 +8,7 @@ export type {
   FormInputProps,
   FormLabelProps,
   FormProps,
+  FormRadioCardsProps,
   FormRadioGroupProps,
   FormTextareaProps,
 } from '../components/form/Form';
