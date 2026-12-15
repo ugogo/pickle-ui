@@ -37,7 +37,8 @@
   "files": [
     "dist",
     "skills",
-    "src"
+    "src",
+    "!src/**/*.test.*"
   ],
   "scripts": {
     "dev": "storybook dev -p 6006",

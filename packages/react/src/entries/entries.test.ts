@@ -24,12 +24,17 @@ function readDistEntryNames() {
 }
 
 describe('component entry points', () => {
-  it.each(entryNames)('imports %s without throwing', async (name) => {
-    const moduleUrl = pathToFileURL(join(entriesDir, `${name}.ts`)).href;
-    const module = await import(moduleUrl);
+  // The first import transforms the shared modules, which takes over 5s when every package tests at once.
+  it.each(entryNames)(
+    'imports %s without throwing',
+    async (name) => {
+      const moduleUrl = pathToFileURL(join(entriesDir, `${name}.ts`)).href;
+      const module = await import(moduleUrl);
 
-    expect(Object.keys(module).length).toBeGreaterThan(0);
-  });
+      expect(Object.keys(module).length).toBeGreaterThan(0);
+    },
+    30_000,
+  );
 
   it('ships a compiled file for each entry after build', () => {
     const distEntries = readDistEntryNames();

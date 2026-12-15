@@ -136,8 +136,8 @@ Or copy the `pickle-ui-react` folder into your agent's skills directory, such as
 
 ## Upgrading from 0.x
 
-Version 1.0 renames a few styling APIs. Search your code for these and update
-them: Component changes made during the 1.0 betas are in the
+Version 1.0 renames a few styling APIs: search your code for those below and
+update them. Component changes made during the 1.0 betas are in the
 [changelog](https://github.com/ugogo/pickle-ui/blob/main/packages/react/CHANGELOG.md),
 under **Breaking**.
 
