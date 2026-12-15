@@ -1,5 +1,61 @@
 # @pickle-ui/react-native
 
+## 1.0.0-beta.14
+
+### Minor Changes
+
+- 85ff172: **Breaking:** remove the `expired`, `failed`, `inProgress`, `inReview`, `pending` and `submitted` Badge variants, as on the web. Use `secondary`, `error`, `info`, `warning`, `warning` and `info`.
+- 85ff172: **Breaking:** `Form.Field` shows its description and its error together, the error last, as on the web. The error used to replace the description.
+- 1bd38c2: **Breaking:** `Form.Input` in a `Form.InputGroup` becomes `Form.InputGroup.Input`. Left as is, it draws a second frame and the group doesn't show its state. `Form.InputGroup` also has the other `InputGroup` parts: `Addon`, `Button` and `Text`.
+
+### Patch Changes
+
+- 1ef0a32: The README and the agent skill are reorganized around what a new user, or their agent, needs first.
+  
+  - A components table lists each component's parts, variants and sizes.
+  - The forms guide gains the Zod setup and the empty value of a `Select`.
+  - Every component's stories, which ship in `src`, now start with usage examples to copy. The grid of variants is the last story, `Review`.
+  - Each skill is a list of steps, with a table to choose a component on the web, and sends agents to those usage stories.
+- 72dced9: An unchecked `RadioGroup.Item` gets the dark fill of an unchecked `Checkbox`, so it shows in dark mode.
+- 4751a97: Every form label has one look. A disabled `Checkbox`, `Switch` or `RadioGroup.Item` fades to 64% with its label, like a disabled `Input`; on the web `Form.Label` and `Select.Label` fade to 64% instead of 50%. Toggle labels keep the normal line height, so one that wraps no longer has its lines touching and their rows are slightly taller.
+- 9d0a1ac: Remove the `--sidebar-*` tokens and their `*-sidebar-*` color utilities, which no component reads since `Sidebar` was removed; `createTheme` no longer writes them. Form fields put 8px instead of 10px between the label, the control and the description or error.
+  
+  Font weights follow one rule: 400 for text you read, 500 for text you act on or that names something, 600 for headings. Form errors and table footers drop to 400 on the web (errors on native too); `Menu`, `Select` and `Combobox` group labels rise to 500.
+- 2b182e3: Paddings are whole even pixel values: buttons, inputs, textareas, input groups, groups and combobox chips drop the 1px border offset, and the switch track insets its thumb by 2px (now 32×20). Badges get 4px of vertical padding: `sm` 20px, `md` 24px, `lg` 28px, and `h1` / `h2` track at `-0.025em` like the smaller headings. Table rows are whole pixels: the table separates its borders and draws them on the cells.
+- 12a0040: A `Form.Field` and its control now re-render only when their own error changes, not each time another field validates.
+- 87b39ce: The sources of `Flex`, `Grid`, `XStack` and `YStack` move to `src/components/layout`. Their subpaths don't change. Each story file now holds three usage stories at most.
+- 4af06f9: Ship the MIT license text, and leave test files out of the published package.
+- 9d0a1ac: `Drawer` is now `BottomSheet` (`@pickle-ui/react-native/bottom-sheet`), matching the web's `BottomSheet`; its parts and props are unchanged.
+- 61a6fe1: An `InputGroup.Input` wrapped in another component now gives its group the disabled and invalid frame. The group's focus ring also shows while a button in it has focus, as with a hardware keyboard. `Form.InputGroup` takes its invalid frame only from its inputs: a plain `InputGroup.Input` in it needs its own `invalid`, where the field's error used to mark the frame.
+- 9849dca: **Breaking:** `Input` and `Textarea` render one `TextInput`, without a wrapper, and draw their focus ring with `outline`. `classNames.input` and `classNames.textarea` are gone: use `className`, which now styles the field itself.
+  
+  - A disabled, focused or invalid field keeps its shadow, and an invalid field's ring in dark mode is as light as on the web.
+  - The text of a disabled `InputGroup` is no longer dimmed twice. An `Input` with `unstyled` no longer dims when disabled.
+- 2246cc3: A `Form.Input`, `Form.Textarea` or `Form.Checkbox` with its own `name` is marked invalid from that name's errors, with or without a `Form.Field`. An input or radio group with its own `accessibilityLabel` or `aria-label` is no longer also named by the field's label. A `Form.Checkbox` without a label of its own is now also linked to the field's label with `aria-labelledby`. Pressing a field's label, or an addon of an `InputGroup`, focuses the first input in it, where it used to focus the last. The error thrown for a control without a name now reads like the web's.
+- 480a0ac: The first checkbox or radio animation after launch follows the system's Reduce Motion setting. Tailwind CSS 4.2 is now the minimum version.
+- 4fb2c15: Leave a Storybook-only helper out of the published package.
+- 726b097: Internal: components read their props without renaming them. No behavior change.
+- 2b182e3: Apply design review feedback. Removed: the `Sidebar` component and the `sm` size of `Combobox.Input`. Menu, Select and Combobox items are medium weight like buttons; inputs, textareas, input groups and combobox chips darken their border on hover like the select trigger; `Select` lists keep their inner padding without a group; buttons trim 2px of padding on the side holding an icon next to a label (`data-icon-start` / `data-icon-end`) on web and native, unless `className` sets its own padding; badges get more horizontal padding; the slider thumb shows its ring on keyboard focus; alert actions sit top-right; tabs are 32px tall like `md` buttons, with a 44px touch area; headings are tracked tighter on web and native.
+- 9d0a1ac: `BottomSheet` keeps 8px (16px from `sm`) off the screen's sides. `Tabs.Tab` shrinks while pressed like a button. A checkbox's fill fades and its check draws itself from the left, and a radio's dot scales and fades, on web and native. Values already set when a field mounts don't animate, and native follows the system's Reduce Motion setting like the web.
+- 72dced9: Storybook is now the documentation, and the README holds the install steps and links.
+  
+  - The sidebar groups components by purpose (Actions, Forms, Layout, Content, Overlays, Feedback), under the Getting started, Theming and Recipes guides.
+  - Each docs page opens with what the component is for, then its examples, then its props. Every component gains that one-line JSDoc.
+  - The review grid, `All`, is renamed `Review`. It draws overlays open and forces hover, focus and pressed states.
+  - The components table, composition rules, forms and theming guides move from the README to `skills/<skill>/references`, shipped with the agent skill.
+  - The recipes are stories in `src/recipes/Recipes.stories.tsx`.
+- b4a6999: Components build their classes with `tailwind-variants` instead of `class-variance-authority`. They look the same.
+  
+  - **Breaking:** variant props no longer accept `null`. Leave the prop out, or pass `undefined`, to get the default.
+  - `buttonVariants`, `badgeVariants` and `textVariants` (web) take the same arguments. They now drop a class that a later one overrides, and their `className` wins without `cn`.
+- 87b39ce: `Form` leaves 16px between its fields instead of 24px, and `Spinner` turns in 0.6s instead of 1s.
+- 2b182e3: Even out type and spacing: `text-small` gets a 16px line height so wrapped lines no longer touch, `h4` is semibold like the other headings, and on the web `Popover.Title` matches the dialog title's font and weight, popups take the `rounded-lg` radius that nests around their items, and `Select` group labels and the `Select` and `Progress` labels line up with their siblings.
+- Updated dependencies [9d0a1ac]
+- Updated dependencies [4af06f9]
+- Updated dependencies [85ff172]
+- Updated dependencies [2b182e3]
+  - @pickle-ui/tokens@1.0.0-beta.9
+
 ## 1.0.0-beta.13
 
 ### Minor Changes
