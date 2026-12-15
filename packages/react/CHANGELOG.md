@@ -1,5 +1,183 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.21
+
+### Minor Changes
+
+- 85ff172: Align the display components with coss ui.
+  
+  - **Breaking:** remove the `expired`, `failed`, `inProgress`, `inReview`, `pending` and `submitted` Badge variants. Use `secondary`, `error`, `info`, `warning`, `warning` and `info`.
+  - **Breaking:** remove `indicatorClassName` from `Progress.Indicator`. Use `className`.
+  - **Breaking:** `Table.Cell` and `Table.Head` keep their text on one line, and the table scrolls. Add `whitespace-normal` to a cell whose text should wrap.
+  - `Badge`, `Card`, `Card.Title` and `Card.Description` take `render`.
+  - A disabled `Button` passes `disabled` to the component it renders, such as `Dialog.Trigger`. A disabled `Button` rendered as a link is dimmed and leaves the tab order.
+  - A disabled tab is dimmed.
+  - `ScrollArea` keeps long text inside a vertical area, shows a focus ring on its viewport and puts its bar on the left in RTL.
+  - `Avatar.Fallback` takes the avatar's shape, and an `Avatar.Image` with `keepMounted` covers the fallback. `Avatar.Group` stacks its avatars with CSS, inside its own stacking context.
+  - `Alert.Action` sits below the text on phones.
+  - `Progress` with `value={null}` sweeps a short bar instead of filling the track.
+  - `Progress.Value` and `Table.Head` align to the start side in RTL.
+- 85ff172: Align the form components with coss ui.
+  
+  - Add `CheckboxGroup` and `Form.CheckboxGroup`: checkboxes that share one array value, with an optional select-all `Checkbox parent` and `allValues`.
+  - `Switch` takes no `label` when `aria-label` names it, as in a table row. Its thumb moves the right way in right-to-left layouts.
+  - **Breaking:** `Form.Field` shows its description and its error together, the error last. The error used to replace the description.
+  - **Breaking:** `Textarea` renders through Base UI's `Field.Control`: in a field, it is described by the field's messages and disabled with it.
+  - `Form.Field` marks its control invalid from the `error` prop, and the radios of a `Form.RadioGroup` from the field's error.
+  - A labelled `Checkbox` or `Switch` in a labelled `Form.Field` is named by its own label.
+  - `useForm({ disabled: true })` disables `Form.Checkbox`, `Form.Switch`, `Form.RadioGroup`, `Form.Select` and `Form.Autocomplete`, and a disabled `Form.Fieldset` disables the fields in it.
+- 85ff172: Align the overlays with coss ui.
+  
+  - **Breaking:** remove `Popover.Anchor` and `PopoverAnchorProps`, which did nothing. Pass `anchor` to `Popover.Content` instead.
+  - **Breaking:** `Menu.SubContent` opens on the `inline-end` side, so submenus open to the left in RTL. Pass `side="right"` for the old placement.
+  - `Popover.Title` and `Popover.Description` name and describe the popover. Add `Popover.Close`. Tall popover content scrolls, and `Popover.Content` takes `alignOffset`.
+  - Every overlay's `Content`, and Toast's provider, take `portalProps`. `Popover`, `Menu` and `Tooltip` `Content` take `anchor`.
+  - Add `Dialog.Panel`, which scrolls between the header and the footer. A long dialog title wraps before the close button. A dialog fades back while another one is open on top of it.
+  - `Drawer` takes `side="left"`.
+  - `BottomSheet.Footer` stays at the bottom of the screen at a lower snap point.
+  - Toasts sit above dialogs. Dialogs and toasts only fade when the system asks for reduced motion.
+  - Changing `AlertDialog`'s `disablePointerDismissal` while it is open keeps its content.
+  - Backdrops cover the screen in iOS 26 Safari once `body` is `relative`, as the README shows.
+  - Menu and Select items, shortcuts and submenu chevrons use logical sides, so they mirror in RTL.
+- 85ff172: Align the text fields with coss ui.
+  
+  - **Breaking:** `Select.Trigger` fills its container, like `Input`, and a long value ends with an ellipsis. Add a width class (`w-fit`, `w-44`) for the old size.
+  - `Select` takes a type argument for its value (`<Select<Role>>`) and passes it to `onValueChange`, as does `Form.Select`. `Select.Content` takes `alignOffset`.
+  - `Select`'s scroll arrows show in the default position too: the list scrolls, not the popup.
+  - `InputGroup` takes its height from its control, so `size` on `InputGroup.Input` sizes the group. `InputGroup.Addon` with `align="block-start"` or `"block-end"` sits above or below the control.
+  - Add `InputGroup.Textarea`, and `unstyled` on `Textarea`, for a message box with buttons below the text.
+  - A press in a menu or popover opened from an `InputGroup.Addon` no longer moves the focus to the input.
+  - `ColorPicker.Input`'s channels are Base UI number fields: one can be emptied while typing, and a number past the channel's range becomes its limit. The hex field keeps the text being typed.
+  - `ColorPicker.Area` moves with the arrow keys, ten steps with Shift. `Area`, `HueSlider`, `AlphaSlider` and `FormatSelect` have English names that `aria-label` replaces.
+  - A file `Input` centers its text. Select's trigger and Autocomplete's clear button reach 44px on touch screens.
+- 1bd38c2: Add `Form.Fieldset`: several fields or controls under one `legend`, with an optional `description`, `disabled`, and the error of a `name`. A `Form.Field` now holds one value and one control, as in Base UI.
+  
+  - Each `RadioGroup.Item` in a field gets an id of its own, so a `<label htmlFor>` can point to it.
+  - An `id` set on a field's control is kept, and the field's label follows it. Set it on `Form.Autocomplete`, not on its `Input`.
+  - A `RadioGroup` with an `aria-label` keeps that name inside a labelled field or a fieldset.
+  
+  **Breaking:**
+  
+  - `Form.GroupField` is gone, with the `FormGroupFieldProps` and `FormGroupFieldItemProps` types. Use `Form.Fieldset`, with `legend` instead of `label`, and drop the `Form.GroupField.Item` around each row. Target the `fieldset` slot instead of `group-field`. When it is disabled, a plain `Checkbox` or `Switch` in it needs its own `disabled`.
+  - A `Form.InputGroup` with several inputs goes in a `Form.Fieldset`, and each input needs an `aria-label`. In a `Form.Field`, the inputs would share one name and submit the wrong values.
+  - `Form.Input` in a `Form.InputGroup` becomes `Form.InputGroup.Input`: left as is, it draws a second frame. The group also has the other `InputGroup` parts, and its `Textarea` is bound.
+  - `Form.Field` no longer takes `controlId`. Set `id` on the control, or pass `htmlFor` to a `Form.Label` for a control not built on Base UI.
+  - `Form.Input` no longer takes `nativeInput`. Use `render` to change its element.
+
+### Patch Changes
+
+- 1ef0a32: The README and the agent skill are reorganized around what a new user, or their agent, needs first.
+  
+  - A components table lists each component's parts, variants and sizes.
+  - The forms guide gains the Zod setup and the empty value of a `Select`.
+  - Every component's stories, which ship in `src`, now start with usage examples to copy. The grid of variants is the last story, `Review`.
+  - Each skill is a list of steps, with a table to choose a component on the web, and sends agents to those usage stories.
+- c05bc0d: **Breaking:** `Autocomplete` replaces `Combobox`, and `Form.Autocomplete` replaces `Form.Combobox`. It is a text input with suggestions, and its value is the text, listed or not:
+  
+  ```tsx
+  <Autocomplete items={['Apple', 'Banana']} onValueChange={(text) => setFruit(text)}>
+    <Autocomplete.Input aria-label="Fruit" />
+    <Autocomplete.Content>
+      <Autocomplete.List>
+        {(fruit) => (
+          <Autocomplete.Item key={fruit} value={fruit}>
+            {fruit}
+          </Autocomplete.Item>
+        )}
+      </Autocomplete.List>
+    </Autocomplete.Content>
+  </Autocomplete>
+  ```
+  
+  - `onCreate` and `createLabel` are gone: any text is a value. To offer a create option, add the typed text to `items`, and keep it when `onValueChange` reports the reason `item-press`.
+  - `multiple`, `Chips`, `Chip`, `ChipsInput`, `Value`, `Trigger` and `Clear` are gone. For tags, keep the picked texts in your own state and clear the input. `Autocomplete.Input` keeps `showClear`, with a `clearLabel`.
+  - The suggestions open when the user clicks the input or tabs to it, not when code focuses it. Set `openOnInputClick={false}` to wait for typing.
+  - The first suggestion is highlighted as the user types, so Enter picks it. Set `autoHighlight={false}` to let Enter keep the typed text.
+  - To pick one item from a fixed list, use `Select`. To pick several, use a group of `Checkbox`.
+- f56a18e: `ColorPicker` with a `name` submits its color from the start. Until the first edit, a form received an empty value.
+  
+  - **Breaking:** the `required` prop is gone. It did nothing: a color picker always has a color.
+  - **Breaking:** an edit no longer fires an `input` event from the hidden input. Use `onValueChange`.
+  - `dir` now reaches the root element. It was ignored.
+  - A drag in `ColorPicker.Area` stops when the browser cancels the touch. The color kept following the pointer.
+- eb29447: `ColorPicker` follows its props, and `readOnly` blocks every edit.
+  
+  - **Breaking:** `value` and `format` are fully controlled. Without an `onValueChange` or `onFormatChange` that updates them, the picker keeps showing the prop.
+  - `readOnly` blocks the area, the sliders, the fields, the eye dropper and the format select. The popover still opens.
+  - A controlled hex `value` no longer resets the alpha on the next edit, and the hue of a grey can be typed in the HSB field.
+  - `onOpenChange` no longer fires when the `open` prop changes.
+  - `ColorPicker.Input` follows its own `disabled` and `readOnly`. With `withoutAlpha`, its hex field sits in an `InputGroup` like the other formats, so `className` goes to the group.
+  - The HSB text matches the HSB fields. It could differ by 1. `onValueChange` also fires when only that text changes, as with the hue of a grey.
+- 72dced9: An unchecked `RadioGroup.Item` gets the dark fill of an unchecked `Checkbox`, so it shows in dark mode.
+- 1ef0a32: A `Dialog.Header` inside a `Form` that wraps the dialog's parts keeps its space for the close button, as in `Drawer` and `BottomSheet`.
+- 4751a97: Every form label has one look. A disabled `Checkbox`, `Switch` or `RadioGroup.Item` fades to 64% with its label, like a disabled `Input`; on the web `Form.Label` and `Select.Label` fade to 64% instead of 50%. Toggle labels keep the normal line height, so one that wraps no longer has its lines touching and their rows are slightly taller.
+- 484c78b: Remove classes that lost to another class on the same element. `InputGroup.Text` and `Select.Trigger` swap a `line-clamp-1` that `flex` overrode for the `overflow-hidden` it still applied. `RadioGroup.Item` writes its focus ring classes itself instead of `focus-ring`, whose transition its own replaced. Nothing changes on screen.
+- 9d0a1ac: Remove the `--sidebar-*` tokens and their `*-sidebar-*` color utilities, which no component reads since `Sidebar` was removed; `createTheme` no longer writes them. Form fields put 8px instead of 10px between the label, the control and the description or error.
+  
+  Font weights follow one rule: 400 for text you read, 500 for text you act on or that names something, 600 for headings. Form errors and table footers drop to 400 on the web (errors on native too); `Menu`, `Select` and `Combobox` group labels rise to 500.
+- 2b182e3: Paddings are whole even pixel values: buttons, inputs, textareas, input groups, groups and combobox chips drop the 1px border offset, and the switch track insets its thumb by 2px (now 32×20). Badges get 4px of vertical padding: `sm` 20px, `md` 24px, `lg` 28px, and `h1` / `h2` track at `-0.025em` like the smaller headings. Table rows are whole pixels: the table separates its borders and draws them on the cells.
+- 09b26e7: Fix the inputs of a `Form.InputGroup`. An input now reports `aria-invalid` from the errors of its own `name`. Several inputs in one group each keep their own `name` and `id`: they all rendered the last input's, so only that one submitted. `Form.Field` renders a native `<label>` for every control: the label of a `Form.Select` or `Form.RadioGroup` is no longer a `span`, and clicking a select's label opens it. `Form` takes the resolver's output type as a second type argument, as on React Native.
+- 12a0040: A `Form.Field` and its control now re-render only when their own error changes, not each time another field validates.
+- 50f908c: The thin highlight of outline buttons, `Checkbox` and `Group.Text` sits just inside the border instead of on it, like the text fields. It is an inset shadow, no longer a `::before`, so their `::before` is free for your own styles. To remove the highlight, use `inset-shadow-transparent`.
+  
+  - In a vertical `Group`, every outline button shows its highlight, not only the one at the edge, so the dividers look slightly heavier.
+  - A pressed outline button has no highlight in dark mode. It kept a fainter one.
+  - `Checkbox` keeps its shadow with `aria-invalid="false"`.
+  - `Group.Text` is no longer `position: relative`.
+- 87b39ce: The sources of `Flex`, `Grid`, `XStack` and `YStack` move to `src/components/layout`. Their subpaths don't change. Each story file now holds three usage stories at most.
+- 4af06f9: Ship the MIT license text, and leave test files out of the published package.
+- 8c70831: **Breaking:** `Input` and `Textarea` render one element, without a wrapper. `data-slot="input-control"` and `data-slot="textarea-control"` are gone: `className` and `data-size` now sit on the `input` (`data-slot="input"`) and the `textarea` (`data-slot="textarea"`). A `className` on `InputGroup.Input`, or on a `Form.Input` in a group, now styles its input. The `classNames` prop of `Input` and `Textarea` is gone: use `className`.
+  
+  `Input`, `Textarea`, `InputGroup`, `Select.Trigger` and `Combobox.Chips` draw the same frame:
+  
+  - `Select.Trigger` takes the softer 3px focus ring with a ring-colored border, the softer invalid border, the 64% disabled opacity, the dark fill and the shadow of the other fields.
+  - The inner highlight sits inside the border instead of on it, and `Combobox.Chips` gains it. The highlight and the shadow stay when a field is focused, invalid or disabled.
+  - A focused chip in `Combobox.Chips` shows its own ring, instead of the ring of the whole box.
+  - The text of `Combobox.Input` stops before the clear and trigger buttons.
+  - An autofilled `Input` has a transparent fill instead of a tint, and its text is readable in dark mode.
+  - An `InputGroup` with `aria-invalid="false"` on an input no longer looks invalid.
+  - Icons in `InputGroup.Addon` and `InputGroup.Text` are 16px whatever the group holds.
+  - `Input`, `InputGroup` and `Combobox.Chips` are no longer `position: relative`. In a flex row that mixes `Input` and `InputGroup`, widths can shift by a few pixels.
+- 2b182e3: Polish details: buttons scale to 0.96 on press (not the link variant, and not with reduced motion), headings balance their lines and body text avoids orphans, badges and the color picker's channel inputs use tabular numbers, and combobox chips and `xs` buttons inside an input group take a radius that nests in their container.
+- 73fc87b: `Popover`, `ColorPicker` and `Select` now open above a `Dialog`, `AlertDialog`, `Drawer` or `BottomSheet` instead of behind it.
+- 726b097: Internal: components read their props without renaming them. No behavior change.
+- 2b182e3: Apply design review feedback. Removed: the `Sidebar` component and the `sm` size of `Combobox.Input`. Menu, Select and Combobox items are medium weight like buttons; inputs, textareas, input groups and combobox chips darken their border on hover like the select trigger; `Select` lists keep their inner padding without a group; buttons trim 2px of padding on the side holding an icon next to a label (`data-icon-start` / `data-icon-end`) on web and native, unless `className` sets its own padding; badges get more horizontal padding; the slider thumb shows its ring on keyboard focus; alert actions sit top-right; tabs are 32px tall like `md` buttons, with a 44px touch area; headings are tracked tighter on web and native.
+- 480a0ac: Fix forms that validate on blur: `Form.Select`, `Form.Checkbox`, `Form.Switch` and `Form.RadioGroup` now tell React Hook Form when the user leaves them. A `Form.Select` with its own `name` and no `Form.Field` shows its error. Pressing a `Checkbox`, `Switch` or `RadioGroup.Item` in an `InputGroup.Addon` no longer moves the focus to the text input. Tailwind CSS 4.3 is now the minimum version.
+- e144ba5: `Select.Content` with `position="item-aligned"`: a long list opens over its trigger, with a scroll arrow across its top and bottom edges. The popup stopped short of the trigger, and the bottom arrow was clipped.
+- 4fb2c15: A size class on `Checkbox` or `RadioGroup.Item` (`className="size-5"`) now replaces the component's own size. Remove the `focus-ring` utility from `base.css`, which no component used.
+- 9d0a1ac: `BottomSheet` keeps 8px (16px from `sm`) off the screen's sides. `Tabs.Tab` shrinks while pressed like a button. A checkbox's fill fades and its check draws itself from the left, and a radio's dot scales and fades, on web and native. Values already set when a field mounts don't animate, and native follows the system's Reduce Motion setting like the web.
+- 69a0a53: **Breaking:** `classNames` is gone from `Button`, `Checkbox`, `RadioGroup.Item`, `Select.Item`, `Select.Trigger` and `Switch`, with the `SlotClassNames` type. `Slider` keeps it. Target the part's `data-slot` from `className` instead:
+  
+  - `classNames={{ thumb: 'bg-info' }}` on a `Switch` becomes `className="*:data-[slot=switch-thumb]:bg-info"`.
+  - The other slots are `button-loading-indicator`, `checkbox-indicator`, `radio-indicator`, `select-item-indicator` and `select-trigger-icon`.
+  - `classNames.label` becomes a class on an element around the control, such as `**:data-[slot=switch-label]:gap-4`.
+- 72dced9: Storybook is now the documentation, and the README holds the install steps and links.
+  
+  - The sidebar groups components by purpose (Actions, Forms, Layout, Content, Overlays, Feedback), under the Getting started, Theming and Recipes guides.
+  - Each docs page opens with what the component is for, then its examples, then its props. Every component gains that one-line JSDoc.
+  - The review grid, `All`, is renamed `Review`. It draws overlays open and forces hover, focus and pressed states.
+  - The components table, composition rules, forms and theming guides move from the README to `skills/<skill>/references`, shipped with the agent skill.
+  - The recipes are stories in `src/recipes/Recipes.stories.tsx`.
+- 1ef0a32: The classes of Pickle's own stories and tests no longer end up in an app's CSS. They ship in `src`, which the stylesheet scans, and added about 7% to the example app's CSS.
+- b4a6999: Components build their classes with `tailwind-variants` instead of `class-variance-authority`. They look the same.
+  
+  - **Breaking:** variant props no longer accept `null`. Leave the prop out, or pass `undefined`, to get the default.
+  - `buttonVariants`, `badgeVariants` and `textVariants` (web) take the same arguments. They now drop a class that a later one overrides, and their `className` wins without `cn`.
+- 87b39ce: `Form` leaves 16px between its fields instead of 24px, and `Spinner` turns in 0.6s instead of 1s.
+- 6e5c4e0: `Checkbox` and `Switch` render their `label` around the control, like `RadioGroup.Item`. The gap between the control and the text now toggles too, and the label shows a pointer cursor. The label of a `RadioGroup.Item` is as wide as its content, so the empty space after its text no longer selects it. Pressing the label of a `Switch` also stretches its thumb. Links inside the label of a `RadioGroup.Item` or a `Switch` no longer get extra space around them. A `Form.Label` around a disabled toggle no longer fades that toggle twice, and one placed right after a disabled toggle without a `label` no longer fades.
+  
+  **Breaking:**
+  
+  - `Checkbox.Label`, `Switch.Label`, `RadioGroup.Item.Label` and their `Form` versions are gone, with the `CheckboxLabelProps` and `SwitchLabelProps` types. Use the `label` prop, which takes any content.
+  - `classNames.field` and the `checkbox-field` and `switch-field` slots are gone. The `checkbox-label` and `switch-label` slots now style the whole row.
+  - `Checkbox` renders a `span` with `role="checkbox"` instead of a `<button>`, like `Switch` and `RadioGroup.Item`. Target `data-disabled` or `aria-disabled` instead of `:disabled`.
+- 2b182e3: Even out type and spacing: `text-small` gets a 16px line height so wrapped lines no longer touch, `h4` is semibold like the other headings, and on the web `Popover.Title` matches the dialog title's font and weight, popups take the `rounded-lg` radius that nests around their items, and `Select` group labels and the `Select` and `Progress` labels line up with their siblings.
+- Updated dependencies [9d0a1ac]
+- Updated dependencies [4af06f9]
+- Updated dependencies [85ff172]
+- Updated dependencies [2b182e3]
+  - @pickle-ui/tokens@1.0.0-beta.9
+
 ## 1.0.0-beta.20
 
 ### Patch Changes
