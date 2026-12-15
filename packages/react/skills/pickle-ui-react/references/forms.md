@@ -115,6 +115,26 @@ checkbox's `value` joins the array when it is checked. Add `allValues` and a
 </Form.Field>
 ```
 
+## Radio cards
+
+`Form.RadioCards` binds like `Form.RadioGroup`. Each card is the radio: its
+children are free, and `className` lays the cards out.
+
+```tsx
+<Form.Field label="Species" name="species">
+  <Form.RadioCards className="grid-cols-2">
+    <Form.RadioCards.Item value="cat">
+      <IconCat />
+      Cat
+    </Form.RadioCards.Item>
+    <Form.RadioCards.Item value="dog">
+      <IconDog />
+      Dog
+    </Form.RadioCards.Item>
+  </Form.RadioCards>
+</Form.Field>
+```
+
 ## Input group
 
 An input with an addon is a `Form.InputGroup`. Its `Input` and `Textarea` are

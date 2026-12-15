@@ -158,6 +158,7 @@ To style a part a component renders itself, target its `data-slot` from
 | ----------------- | -------------------------- |
 | `Button`          | `button-loading-indicator` |
 | `Checkbox`        | `checkbox-indicator`       |
+| `RadioCards.Item` | `radio-card-indicator`     |
 | `RadioGroup.Item` | `radio-indicator`          |
 | `Select.Item`     | `select-item-indicator`    |
 | `Select.Trigger`  | `select-trigger-icon`      |

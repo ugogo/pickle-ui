@@ -11,6 +11,7 @@ import { FormFieldset, type FormFieldsetProps } from './FormFieldset';
 import { FormInput, type FormInputProps } from './FormInput';
 import { FormInputGroup, type FormInputGroupProps } from './FormInputGroup';
 import { FormLabel, type FormLabelProps } from './FormLabel';
+import { FormRadioCards, type FormRadioCardsProps } from './FormRadioCards';
 import { FormRadioGroup, type FormRadioGroupProps } from './FormRadioGroup';
 import { type FormProps, FormRoot } from './FormRoot';
 import { FormSelect, type FormSelectProps } from './FormSelect';
@@ -30,6 +31,7 @@ const Form = Object.assign(FormRoot, {
   Input: FormInput,
   InputGroup: FormInputGroup,
   Label: FormLabel,
+  RadioCards: FormRadioCards,
   RadioGroup: FormRadioGroup,
   Select: FormSelect,
   Switch: FormSwitch,
@@ -49,6 +51,7 @@ export type {
   FormInputProps,
   FormLabelProps,
   FormProps,
+  FormRadioCardsProps,
   FormRadioGroupProps,
   FormSelectProps,
   FormSwitchProps,

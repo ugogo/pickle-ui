@@ -35,6 +35,7 @@ The package documents its installed version. Paths below start at `node_modules/
 | Feedback after an action                            | `Toast`                                              |
 | A notice inside the page                            | `Alert`                                              |
 | One value from a fixed list                         | `Select`, or `RadioGroup` to show every option       |
+| One value from a few options drawn as cards         | `RadioCards`                                         |
 | Free text with suggestions                          | `Autocomplete`                                       |
 | Several values from a list                          | `CheckboxGroup`                                      |
 | A boolean                                           | `Switch` or `Checkbox`, each with its `label` prop   |

@@ -50,6 +50,7 @@ describe('public API', () => {
         "Menu",
         "Popover",
         "Progress",
+        "RadioCards",
         "RadioGroup",
         "ScrollArea",
         "Select",

@@ -11,6 +11,7 @@ export type {
   FormInputProps,
   FormLabelProps,
   FormProps,
+  FormRadioCardsProps,
   FormRadioGroupProps,
   FormSelectProps,
   FormSwitchProps,
