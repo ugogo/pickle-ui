@@ -154,15 +154,16 @@ To style a part a component renders itself, target its `data-slot` from
 <Checkbox className="*:data-[slot=checkbox-indicator]:bg-success" label="Remember me" />
 ```
 
-| `className` on    | Slots                      |
-| ----------------- | -------------------------- |
-| `Button`          | `button-loading-indicator` |
-| `Checkbox`        | `checkbox-indicator`       |
-| `RadioCards.Item` | `radio-card-indicator`     |
-| `RadioGroup.Item` | `radio-indicator`          |
-| `Select.Item`     | `select-item-indicator`    |
-| `Select.Trigger`  | `select-trigger-icon`      |
-| `Switch`          | `switch-thumb`             |
+| `className` on       | Slots                      |
+| -------------------- | -------------------------- |
+| `Button`             | `button-loading-indicator` |
+| `Checkbox`           | `checkbox-indicator`       |
+| `CheckboxCards.Item` | `checkbox-card-indicator`  |
+| `RadioCards.Item`    | `radio-card-indicator`     |
+| `RadioGroup.Item`    | `radio-indicator`          |
+| `Select.Item`        | `select-item-indicator`    |
+| `Select.Trigger`     | `select-trigger-icon`      |
+| `Switch`             | `switch-thumb`             |
 
 The label of a `Checkbox`, `RadioGroup.Item` or `Switch` wraps the control, so
 target `checkbox-label`, `radio-label` or `switch-label` from an element around

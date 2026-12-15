@@ -9,6 +9,7 @@ export * from './entries/bottom-sheet';
 export * from './entries/button';
 export * from './entries/card';
 export * from './entries/checkbox';
+export * from './entries/checkbox-cards';
 export * from './entries/checkbox-group';
 export * from './entries/cn';
 export * from './entries/color-picker';

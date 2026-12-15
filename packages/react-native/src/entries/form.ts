@@ -1,5 +1,6 @@
 export { Form } from '../components/form/Form';
 export type {
+  FormCheckboxCardsProps,
   FormCheckboxProps,
   FormDescriptionProps,
   FormErrorProps,

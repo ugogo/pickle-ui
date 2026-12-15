@@ -115,10 +115,11 @@ checkbox's `value` joins the array when it is checked. Add `allValues` and a
 </Form.Field>
 ```
 
-## Radio cards
+## Radio and checkbox cards
 
-`Form.RadioCards` binds like `Form.RadioGroup`. Each card is the radio: its
-children are free, and `className` lays the cards out.
+`Form.RadioCards` binds like `Form.RadioGroup`, and `Form.CheckboxCards`, whose
+value is an array, like `Form.CheckboxGroup`. Each card is the radio or the
+checkbox: its children are free, and `className` lays the cards out.
 
 ```tsx
 <Form.Field label="Species" name="species">

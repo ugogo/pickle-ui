@@ -37,6 +37,7 @@ describe('public API', () => {
         "Button",
         "Card",
         "Checkbox",
+        "CheckboxCards",
         "CheckboxGroup",
         "ColorPicker",
         "Dialog",

@@ -3,6 +3,7 @@ import { use } from 'react';
 import { Button, type ButtonProps } from '../Button';
 import { FormSubmitContext } from './Form.context';
 import { FormCheckbox, type FormCheckboxProps } from './FormCheckbox';
+import { FormCheckboxCards, type FormCheckboxCardsProps } from './FormCheckboxCards';
 import { FormDescription, type FormDescriptionProps } from './FormDescription';
 import { FormError, type FormErrorProps } from './FormError';
 import { FormField, type FormFieldProps } from './FormField';
@@ -28,6 +29,7 @@ function FormButton({ onPress, ...props }: ButtonProps) {
 const Form = Object.assign(FormRoot, {
   Button: FormButton,
   Checkbox: FormCheckbox,
+  CheckboxCards: FormCheckboxCards,
   Description: FormDescription,
   Error: FormError,
   Field: FormField,
@@ -41,6 +43,7 @@ const Form = Object.assign(FormRoot, {
 
 export { Form };
 export type {
+  FormCheckboxCardsProps,
   FormCheckboxProps,
   FormDescriptionProps,
   FormErrorProps,

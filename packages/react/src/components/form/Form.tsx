@@ -3,6 +3,7 @@
 import { Button } from '../Button';
 import { FormAutocomplete, type FormAutocompleteProps } from './FormAutocomplete';
 import { FormCheckbox, type FormCheckboxProps } from './FormCheckbox';
+import { FormCheckboxCards, type FormCheckboxCardsProps } from './FormCheckboxCards';
 import { FormCheckboxGroup, type FormCheckboxGroupProps } from './FormCheckboxGroup';
 import { FormDescription, type FormDescriptionProps } from './FormDescription';
 import { FormError, type FormErrorProps } from './FormError';
@@ -23,6 +24,7 @@ const Form = Object.assign(FormRoot, {
   Autocomplete: FormAutocomplete,
   Button,
   Checkbox: FormCheckbox,
+  CheckboxCards: FormCheckboxCards,
   CheckboxGroup: FormCheckboxGroup,
   Description: FormDescription,
   Error: FormError,
@@ -41,6 +43,7 @@ const Form = Object.assign(FormRoot, {
 export { Form };
 export type {
   FormAutocompleteProps,
+  FormCheckboxCardsProps,
   FormCheckboxGroupProps,
   FormCheckboxProps,
   FormDescriptionProps,

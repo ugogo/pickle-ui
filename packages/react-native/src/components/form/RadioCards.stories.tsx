@@ -67,7 +67,7 @@ function RadioCardsStateCell({ column, row }: ComponentMatrixCellProps) {
         {row.key === 'icon' && 'Cat'}
         {row.key === 'indicator' && <RadioCards.Indicator />}
         {row.key === 'indicator' && (
-          <View>
+          <View className="shrink">
             <Text weight="bold">Pro</Text>
             <Text tone="muted" variant="small">
               For families

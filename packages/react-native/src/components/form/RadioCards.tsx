@@ -2,46 +2,32 @@ import { Children, createContext, use, useMemo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { tv } from '../../lib/tv';
+import { choice, choiceHitSlop } from '../helpers/choice';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
 
-// Same slots, classes and order as `RadioCards` in @pickle-ui/react. Native has no hover, focus
-// ring, `::after` or descendant selectors: `checked` and `invalid` stand in for `data-checked` and
-// `aria-invalid`, `active:` for `hover:`, and two slots draw what the web does without an element.
-// React Native has no CSS grid: lay the cards out with `flex-row flex-wrap` and a `basis-*`.
+// Same slots, classes and order as `RadioCards` in @pickle-ui/react, with the cards' look from
+// `choice`. Native has no `::after`, so `indicatorDot` draws the web's `after:` dot. React Native
+// has no CSS grid: lay the cards out with `flex-row flex-wrap` and a `basis-*` on each card.
 const radioCards = tv({
+  extend: choice,
   slots: {
     base: 'gap-2',
     indicator: [
       'border-input bg-background size-4 shrink-0 rounded-full border',
       'items-center justify-center',
     ],
-    /** The web's `after:` dot on `indicator`. */
     indicatorDot: 'bg-primary size-2 rounded-full',
-    item: [
-      'flex-row items-center gap-2',
-      'border-input bg-background rounded-lg border p-3',
-      'active:bg-accent dark:bg-input/32 dark:active:bg-input/64',
-      'disabled:opacity-64',
-    ],
-    /** The text of `item`, which native can't style from the card: `text-sm` and the color. */
-    itemLabel: 'text-foreground flex-1 font-sans text-sm',
   },
   variants: {
     checked: {
       false: { indicator: 'dark:bg-input/32' },
-      true: { indicator: 'border-primary', item: 'border-primary bg-accent dark:bg-accent' },
-    },
-    invalid: {
-      true: { item: 'border-destructive dark:border-destructive/50' },
+      true: { indicator: 'border-primary' },
     },
   },
 });
 
 const styles = radioCards();
-
-// Stretches a card under 44pt, such as one line of text in `p-3`, to a 44pt touch target.
-const itemHitSlop = { bottom: 2, top: 2 };
 
 type RadioCardsContextValue = {
   disabled: boolean;
@@ -106,7 +92,7 @@ function RadioCardsItem({
         aria-checked={checked}
         aria-disabled={disabled}
         className={styles.item({ checked, className, invalid: invalid || group.invalid })}
-        hitSlop={itemHitSlop}
+        hitSlop={choiceHitSlop}
         onPress={() => group.onSelect(value)}
         role="radio"
         {...props}
