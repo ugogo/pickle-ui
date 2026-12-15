@@ -1,0 +1,162 @@
+# Forms
+
+`Form` binds its controls to React Hook Form. Pass the return value of
+`useForm` to the `form` prop. Each `Form.Field` names one value, and the
+`Form` control inside it reads that name.
+
+```tsx
+import { useForm } from 'react-hook-form';
+import { Form } from '@pickle-ui/react/form';
+
+type SignUpValues = {
+  email: string;
+  role: string;
+};
+
+export function SignUpForm() {
+  const form = useForm<SignUpValues>({
+    defaultValues: { email: '', role: 'designer' },
+  });
+
+  return (
+    <Form form={form} onSubmit={(values) => console.log(values)}>
+      <Form.Field label="Email" name="email">
+        <Form.Input autoComplete="email" />
+      </Form.Field>
+
+      <Form.Field label="Role" name="role">
+        <Form.Select>
+          <Form.Select.Trigger>
+            <Form.Select.Value placeholder="Select a role" />
+          </Form.Select.Trigger>
+          <Form.Select.Content>
+            <Form.Select.Item value="designer">Designer</Form.Select.Item>
+            <Form.Select.Item value="engineer">Engineer</Form.Select.Item>
+          </Form.Select.Content>
+        </Form.Select>
+      </Form.Field>
+
+      <Form.Button type="submit">Save</Form.Button>
+    </Form>
+  );
+}
+```
+
+- `Form.Field` takes `label`, `description` and `error`. It shows the value's
+  validation error under the control.
+- A `Form.Switch` or `Form.Checkbox` brings its own `label`, so its `Form.Field`
+  takes only a `name`.
+- `Slider` and `ColorPicker` have no `Form` version. Bind them with React Hook
+  Form's `Controller`.
+
+## Validation
+
+Validate with a schema, through a React Hook Form resolver. With Zod 4:
+
+```bash
+pnpm add zod @hookform/resolvers
+```
+
+```tsx
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+
+const schema = z.object({
+  email: z.email('Enter a valid email address.'),
+  role: z.string().min(1, 'Pick a role.'),
+});
+
+const form = useForm({
+  defaultValues: { email: '', role: '' },
+  resolver: zodResolver(schema),
+});
+```
+
+Leave the browser's constraints out. `required`, `type="email"`, `min` or
+`pattern` run the browser's own checks: they turn the control red with no
+message. Express them in the schema, and use `inputMode="email"` for the email
+keyboard.
+
+## Select
+
+`Select.Value` shows the label of the selected `Select.Item`, found among the
+select's children. When the items sit in a component of your own, or the list
+is long, pass the labels in `items`. Type the value with a type argument:
+`<Select<Role>>`.
+
+An empty select has the value `''` or `null`: `Select.Value` then shows its
+`placeholder`.
+
+```tsx
+<Form.Select items={{ designer: 'Designer', engineer: 'Engineer' }}>
+  …
+  <Form.Select.Content>
+    {roles.map((role) => (
+      <RoleItem key={role} value={role} />
+    ))}
+  </Form.Select.Content>
+</Form.Select>
+```
+
+## Checkbox group
+
+Checkboxes that share one value, an array, go in `Form.CheckboxGroup`. Each
+checkbox's `value` joins the array when it is checked. Add `allValues` and a
+`Checkbox` with `parent` for a select-all checkbox.
+
+```tsx
+<Form.Field label="Grocery list" name="list">
+  <Form.CheckboxGroup>
+    {ingredients.map((ingredient) => (
+      <Checkbox key={ingredient.id} label={ingredient.name} value={ingredient.id} />
+    ))}
+  </Form.CheckboxGroup>
+</Form.Field>
+```
+
+## Input group
+
+An input with an addon is a `Form.InputGroup`. Its `Input` and `Textarea` are
+bound like `Form.Input`, and the group draws their frame:
+
+```tsx
+<Form.Field label="Website" name="website">
+  <Form.InputGroup>
+    <Form.InputGroup.Addon>https://</Form.InputGroup.Addon>
+    <Form.InputGroup.Input />
+  </Form.InputGroup>
+</Form.Field>
+```
+
+## Fieldset
+
+A `Form.Field` holds one value and one control. Several go in a `Form.Fieldset`,
+a group named by its `legend`:
+
+```tsx
+<Form.Fieldset legend="Contact">
+  <Form.Field label="Email" name="email">
+    <Form.Input />
+  </Form.Field>
+  <Form.Field label="Phone" name="phone">
+    <Form.Input />
+  </Form.Field>
+</Form.Fieldset>
+```
+
+- A control with its own `label` or `aria-label` (a row of checkboxes, the inputs
+  of one `Form.InputGroup`, a stepper) goes in the fieldset without a `Form.Field`.
+- `name` shows the error of a value the whole group edits, such as an array.
+  `description` and `error` work as on `Form.Field`.
+- `disabled` disables every `Form.Field` and `Form` control in it. A plain
+  `Checkbox` or `Switch` needs its own `disabled`.
+
+## Labels and ids
+
+`Form.Field` and `Form.Label` only work inside a `Form`. Set an `id` on the control, or on `Form.Autocomplete` itself: the field's label
+follows it. A control not built on Base UI, such as a plain `<input>`, needs
+`<Form.Label htmlFor="…">` instead of the field's `label`.
+
+A control outside a `Form` has no label part: give it an `aria-label`, or a
+`<label htmlFor>` of your own.

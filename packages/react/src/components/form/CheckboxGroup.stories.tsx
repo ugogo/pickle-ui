@@ -13,7 +13,7 @@ import { Form } from './Form';
 
 const meta = {
   component: CheckboxGroup,
-  title: 'components/Form/CheckboxGroup',
+  title: 'Forms/CheckboxGroup',
 } satisfies Meta<typeof CheckboxGroup>;
 
 export default meta;
@@ -142,11 +142,11 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="CheckboxGroup">
-      <Story.Section title="States">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={CheckboxGroupCell}
           cellWidth="12rem"
@@ -156,4 +156,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

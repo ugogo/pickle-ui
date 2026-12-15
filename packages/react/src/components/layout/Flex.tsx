@@ -27,6 +27,7 @@ type FlexProps = Omit<React.ComponentProps<'div'>, keyof VariantProps<typeof fle
     as?: React.ElementType;
   };
 
+/** A flexbox container whose layout comes from props. */
 function Flex({
   align,
   as,

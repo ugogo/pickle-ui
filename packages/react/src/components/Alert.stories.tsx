@@ -14,7 +14,13 @@ import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
   component: Alert,
-  title: 'components/Alert',
+  subcomponents: {
+    'Alert.Action': Alert.Action,
+    'Alert.Description': Alert.Description,
+    'Alert.Icon': Alert.Icon,
+    'Alert.Title': Alert.Title,
+  },
+  title: 'Feedback/Alert',
 } satisfies Meta<typeof Alert>;
 
 export default meta;
@@ -100,13 +106,14 @@ export const Default: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Alert">
-      <Story.Section title="Variants">
+      <Story.Section title="Variants and states">
         <Story.Matrix Cell={AlertCell} columns={CONTENT_COLUMNS} rows={VARIANT_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

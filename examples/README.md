@@ -37,7 +37,7 @@ section with the commands for a standalone app.
 ## Customizations
 
 Each technique is marked with a `Customization N` comment in the code. The
-numbers follow the [theming guide](../packages/react/README.md#theming).
+numbers follow the [theming guide](../packages/react/skills/pickle-ui-react/references/theming.md).
 
 | N   | Technique                   | Web                                                    | Mobile                                                    |
 | --- | --------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
@@ -67,6 +67,6 @@ Three more patterns have no number:
 scale (`--text-h1` … `--text-code`), so `bg-primary`, `text-muted-foreground`,
 `border-border`, `rounded-xl` and `text-h1` mean the same on both platforms.
 `@pickle-ui/react-native` ships the components in
-[its README](../packages/react-native/README.md#exports), with the web's
+[its components reference](../packages/react-native/skills/pickle-ui-react-native/references/components.md), with the web's
 variants, sizes, tones, parts and dimensions, and `createTheme` derives the
 same runtime brand on both. Every other component is web-only for now.

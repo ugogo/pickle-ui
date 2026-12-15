@@ -111,6 +111,7 @@ function DialogTrigger({ ...props }: DialogTriggerProps) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 }
 
+/** A window over the page for a short task. Use `AlertDialog` to confirm an action. */
 const Dialog = Object.assign(DialogRoot, {
   Close: DialogClose,
   Content: DialogContent,

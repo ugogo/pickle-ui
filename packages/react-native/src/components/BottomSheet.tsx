@@ -330,6 +330,7 @@ function useBottomSheet(part: string) {
   return context;
 }
 
+/** A sheet that slides up from the bottom of the screen, for a short task. */
 const BottomSheet = Object.assign(BottomSheetRoot, {
   Close: BottomSheetClose,
   Content: BottomSheetContent,

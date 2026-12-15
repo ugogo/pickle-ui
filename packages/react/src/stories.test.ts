@@ -1,10 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-// Guards "Stories" in AGENTS.md: at most three usage stories, first, without the
-// `Story` helper; then `All`, made of matrices, `Anatomy` and `Edge cases`.
+// Guards "Stories" in AGENTS.md: at most three examples, `Default` first, without the `Story`
+// helper; then `Review`, left out of the docs page, with its sections in order.
+
+const GROUPS = ['Actions', 'Content', 'Feedback', 'Forms', 'Layout', 'Overlays'];
+const SECTIONS = ['Variants and states', 'Sizes', 'Edge cases'];
 
 const components = join(dirname(fileURLToPath(import.meta.url)), 'components');
 
@@ -13,9 +16,14 @@ const stories = readdirSync(components, { recursive: true })
   .filter((file) => file.endsWith('.stories.tsx'))
   .map((file) => {
     const source = readFileSync(join(components, file), 'utf8');
-    const names = [...source.matchAll(/^export const (\w+)/gm)].map(([, name]) => name);
 
-    return { file, names, source };
+    return {
+      component: basename(file, '.stories.tsx'),
+      file,
+      names: storyNames(source),
+      source,
+      title: storyTitle(source),
+    };
   });
 
 /** Counts the items of each `<THING>_COLUMNS` and `<THING>_ROWS` array, as the source writes them. */
@@ -45,66 +53,71 @@ function matrixAxes(source: string) {
   });
 }
 
+function storyNames(source: string) {
+  return [...source.matchAll(/^export const (\w+)/gm)].map(([, name]) => name);
+}
+
+function storyTitle(source: string) {
+  return source.match(/^ {2}title: '([^']+)'/m)?.[1];
+}
+
 describe('stories', () => {
-  it('start with `Default` and other usage stories', () => {
+  it('sit in a sidebar group, under the name of their component', () => {
     const broken = stories
-      // An `examples` file names its stories after what they build.
-      .filter(({ source }) => !source.includes("/examples'"))
-      .filter(({ names }) => names[0] !== 'Default')
+      .filter(({ component, title }) => !GROUPS.some((group) => title === `${group}/${component}`))
+      .map(({ file, title }) => `${file}: ${title}`);
+
+    expect(broken).toEqual([]);
+  });
+
+  it('start with `Default`, and end with `Review` when they have one', () => {
+    const broken = stories
+      .filter(({ names }) => names[0] !== 'Default' || names.slice(0, -1).includes('Review'))
       .map(({ file }) => file);
 
     expect(broken).toEqual([]);
   });
 
-  it('end with `All`, when they have one', () => {
+  it('have three examples at most', () => {
     const broken = stories
-      .filter(({ names }) => names.includes('All') && names[names.length - 1] !== 'All')
+      .filter(({ names }) => names.filter((name) => name !== 'Review').length > 3)
       .map(({ file }) => file);
 
     expect(broken).toEqual([]);
   });
 
-  it('draw with `Story.*` in `All` only', () => {
+  it('draw with `Story.*` in `Review` only', () => {
     const broken = stories
       .filter(({ names, source }) => {
-        // From the first story to `All`: the cells above them may draw with `Story.*`.
-        const [usage] = source
+        // From the first story to `Review`: the cells above them may draw with `Story.*`.
+        const [examples] = source
           .slice(source.search(/^export const /m))
-          .split(/^export const All\b/m);
+          .split(/^export const Review\b/m);
 
-        return usage.includes('<Story.') || (!names.includes('All') && source.includes('/Story'));
+        return (
+          examples.includes('<Story.') || (!names.includes('Review') && source.includes('/Story'))
+        );
       })
       .map(({ file }) => file);
 
     expect(broken).toEqual([]);
   });
 
-  it('have three usage stories at most', () => {
-    const broken = stories
-      .filter(({ source }) => !source.includes("/examples'"))
-      .filter(({ names }) => names.filter((name) => name !== 'All').length > 3)
-      .map(({ file, names }) => `${file}: ${names.length - Number(names.includes('All'))}`);
-
-    expect(broken).toEqual([]);
-  });
-
-  it('build `All` from matrices, then `Anatomy`, then `Edge cases`', () => {
+  it('keep `Review` out of the docs page, with its sections in order', () => {
     const broken = stories.flatMap(({ file, names, source }) => {
-      if (!names.includes('All')) {
+      if (!names.includes('Review')) {
         return [];
       }
 
-      const all = source.slice(source.search(/^export const All\b/m));
-      const sections = [
-        ...all.matchAll(/<Story\.Section[^>]*title="([^"]+)"[^>]*>([\s\S]*?)<\/Story\.Section>/g),
-      ].map(([, title, body]) => (body.includes('<Story.Matrix') ? 'matrix' : title));
-      const order = sections.map((kind) => ['matrix', 'Anatomy', 'Edge cases'].indexOf(kind));
-      const sorted = order.every((rank, index) => rank >= (order[index - 1] ?? 0));
+      const review = source.slice(source.search(/^export const Review\b/m));
+      const sections = [...review.matchAll(/<Story\.Section[^>]*title="([^"]+)"/g)].map(
+        ([, title]) => title,
+      );
       const valid =
-        sections.includes('matrix') &&
-        !order.includes(-1) &&
-        sorted &&
-        order.filter((rank) => rank > 0).length === new Set(order.filter((rank) => rank > 0)).size;
+        review.includes("tags: ['!autodocs']") &&
+        review.includes('<Story.Matrix') &&
+        // Each title once, in the order of `SECTIONS`.
+        sections.join() === SECTIONS.filter((title) => sections.includes(title)).join();
 
       return valid ? [] : [`${file}: ${sections.join(', ') || 'no section'}`];
     });

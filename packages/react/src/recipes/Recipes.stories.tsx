@@ -1,0 +1,203 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
+
+import { AlertDialog } from '../components/AlertDialog';
+import { Button } from '../components/Button';
+import { Dialog } from '../components/Dialog';
+import { Drawer } from '../components/Drawer';
+import { Form } from '../components/form/Form';
+import { Menu } from '../components/Menu';
+import { Toast } from '../components/Toast';
+
+/** Several components working together. Each example is one component of your app. */
+const meta: Meta = {
+  // Each recipe adds its toast through the app's one provider.
+  decorators: [
+    (Story) => (
+      <Toast.Provider>
+        <Story />
+      </Toast.Provider>
+    ),
+  ],
+  title: 'Recipes',
+};
+
+export default meta;
+type StoryDefinition = StoryObj<typeof meta>;
+
+/** Stands in for your API. */
+const request = () => new Promise((resolve) => setTimeout(resolve, 1000));
+
+/**
+ * The form wraps the header, the panel and the footer, so the footer's button submits it.
+ * `contents` and `space-y-0` leave their layout to the dialog. `Drawer` and `BottomSheet`
+ * take the same shape.
+ */
+export const FormInDialog: StoryDefinition = {
+  render: function InviteDialog() {
+    const [open, setOpen] = React.useState(false);
+    const toast = Toast.useToast();
+    const form = useForm({
+      defaultValues: { email: '', role: '' },
+      resolver: zodResolver(
+        z.object({
+          email: z.email('Enter a valid email address.'),
+          role: z.string().min(1, 'Pick a role.'),
+        }),
+      ),
+    });
+
+    return (
+      <Dialog onOpenChange={setOpen} open={open}>
+        <Dialog.Trigger render={<Button />}>Invite</Dialog.Trigger>
+        <Dialog.Content>
+          <Form
+            className="contents space-y-0"
+            form={form}
+            onSubmit={(values) => {
+              setOpen(false);
+              form.reset();
+              toast.add({ description: values.email, title: 'Invitation sent', type: 'success' });
+            }}
+          >
+            <Dialog.Header>
+              <Dialog.Title>Invite a member</Dialog.Title>
+              <Dialog.Description>They get an email with a link.</Dialog.Description>
+            </Dialog.Header>
+            <Dialog.Panel className="space-y-4">
+              <Form.Field label="Email" name="email">
+                <Form.Input autoComplete="email" inputMode="email" />
+              </Form.Field>
+              <Form.Field label="Role" name="role">
+                <Form.Select>
+                  <Form.Select.Trigger>
+                    <Form.Select.Value placeholder="Select a role" />
+                  </Form.Select.Trigger>
+                  <Form.Select.Content>
+                    <Form.Select.Item value="viewer">Viewer</Form.Select.Item>
+                    <Form.Select.Item value="editor">Editor</Form.Select.Item>
+                  </Form.Select.Content>
+                </Form.Select>
+              </Form.Field>
+            </Dialog.Panel>
+            <Dialog.Footer>
+              <Dialog.Close render={<Button variant="outline" />}>Cancel</Dialog.Close>
+              <Form.Button type="submit">Send</Form.Button>
+            </Dialog.Footer>
+          </Form>
+        </Dialog.Content>
+      </Dialog>
+    );
+  },
+};
+
+/**
+ * An `AlertDialog` that waits for a request controls `open`. Its action is a plain button, not
+ * `AlertDialog.Close`, and `onOpenChange` ignores Escape and the backdrop while the request
+ * runs. A toast reports the result.
+ */
+export const ConfirmThenWait: StoryDefinition = {
+  render: function DeleteProject() {
+    const [open, setOpen] = React.useState(false);
+    const [pending, setPending] = React.useState(false);
+    const toast = Toast.useToast();
+
+    return (
+      <AlertDialog onOpenChange={(next) => pending || setOpen(next)} open={open}>
+        <AlertDialog.Trigger render={<Button variant="destructive" />}>Delete</AlertDialog.Trigger>
+        <AlertDialog.Content>
+          <AlertDialog.Header>
+            <AlertDialog.Title>Delete project?</AlertDialog.Title>
+            <AlertDialog.Description>Its pages and files go with it.</AlertDialog.Description>
+          </AlertDialog.Header>
+          <AlertDialog.Footer>
+            <AlertDialog.Close disabled={pending} render={<Button variant="outline" />}>
+              Cancel
+            </AlertDialog.Close>
+            <Button
+              loading={pending}
+              onClick={async () => {
+                setPending(true);
+
+                try {
+                  await request();
+                  setOpen(false);
+                  toast.add({ title: 'Project deleted', type: 'success' });
+                } finally {
+                  setPending(false);
+                }
+              }}
+              variant="destructive"
+            >
+              Delete
+            </Button>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog>
+    );
+  },
+};
+
+/**
+ * A menu item opens an overlay through state: the overlay is controlled and has no `Trigger`.
+ * The fields sit in a `Form` for their labels, even with no validation.
+ * `formState.isSubmitting` is true while `onSubmit`'s promise runs.
+ */
+export const EditFromMenu: StoryDefinition = {
+  render: function MemberActions() {
+    const [editing, setEditing] = React.useState(false);
+    const toast = Toast.useToast();
+    const form = useForm({ defaultValues: { name: 'Ada Lovelace', role: 'owner' } });
+
+    return (
+      <>
+        <Menu>
+          <Menu.Trigger render={<Button variant="outline" />}>Actions</Menu.Trigger>
+          <Menu.Content align="start">
+            <Menu.Item onClick={() => setEditing(true)}>Edit</Menu.Item>
+            <Menu.Item variant="destructive">Remove</Menu.Item>
+          </Menu.Content>
+        </Menu>
+
+        <Drawer onOpenChange={setEditing} open={editing}>
+          <Drawer.Content>
+            <Form
+              className="contents space-y-0"
+              form={form}
+              onSubmit={async (values) => {
+                await request();
+                setEditing(false);
+                toast.add({ title: `${values.name} saved`, type: 'success' });
+              }}
+            >
+              <Drawer.Header>
+                <Drawer.Title>Edit member</Drawer.Title>
+              </Drawer.Header>
+              <Drawer.Panel className="space-y-4">
+                <Form.Field label="Name" name="name">
+                  <Form.Input autoComplete="name" />
+                </Form.Field>
+                <Form.Field label="Role" name="role">
+                  <Form.RadioGroup>
+                    <Form.RadioGroup.Item label="Owner" value="owner" />
+                    <Form.RadioGroup.Item label="Member" value="member" />
+                  </Form.RadioGroup>
+                </Form.Field>
+              </Drawer.Panel>
+              <Drawer.Footer>
+                <Drawer.Close render={<Button variant="outline" />}>Cancel</Drawer.Close>
+                <Form.Button loading={form.formState.isSubmitting} type="submit">
+                  Save
+                </Form.Button>
+              </Drawer.Footer>
+            </Form>
+          </Drawer.Content>
+        </Drawer>
+      </>
+    );
+  },
+};

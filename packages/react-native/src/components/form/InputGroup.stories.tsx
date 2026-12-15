@@ -11,11 +11,17 @@ import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
 import { Form } from './Form';
-import { InputGroup } from './InputGroup';
+import { InputGroup, type InputGroupInputProps } from './InputGroup';
 
 const meta = {
   component: InputGroup,
-  title: 'components/Form/InputGroup',
+  subcomponents: {
+    'InputGroup.Addon': InputGroup.Addon,
+    'InputGroup.Button': InputGroup.Button,
+    'InputGroup.Input': InputGroup.Input,
+    'InputGroup.Text': InputGroup.Text,
+  },
+  title: 'Forms/InputGroup',
 } satisfies Meta<typeof InputGroup>;
 
 export default meta;
@@ -23,6 +29,7 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 const STATE_COLUMNS = [
   { key: 'default', label: 'Default' },
+  { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
   { key: 'invalid', label: 'Invalid' },
 ];
@@ -43,6 +50,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const inputProps = {
     disabled: column.key === 'disabled',
     invalid: column.key === 'invalid',
+    ref: column.key === 'focus' ? sendFocus : undefined,
   };
 
   if (row.key === 'search') {
@@ -86,27 +94,33 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
-function PasswordInputGroupCell({ disabled, invalid }: { disabled: boolean; invalid: boolean }) {
+function PasswordInputGroupCell(inputProps: InputGroupInputProps) {
   const [showPassword, setShowPassword] = React.useState(false);
 
   return (
     <InputGroup>
       <InputGroup.Input
         accessibilityLabel="Password with toggle visibility"
-        disabled={disabled}
-        invalid={invalid}
         placeholder="Enter your password"
         secureTextEntry={!showPassword}
+        {...inputProps}
       />
       <InputGroup.Button
         accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
-        disabled={disabled}
+        disabled={inputProps.disabled}
         onPress={() => setShowPassword((visible) => !visible)}
       >
         <Story.Icon icon={showPassword ? IconEyeOff : IconEye} />
       </InputGroup.Button>
     </InputGroup>
   );
+}
+
+/** The group hears its input's focus event, so the story sends it one without moving the focus. */
+function sendFocus(input: unknown) {
+  const node = input as null | { dispatchEvent: (event: Event) => void };
+
+  node?.dispatchEvent(new Event('focusin', { bubbles: true }));
 }
 
 export const Default: StoryDefinition = {
@@ -185,11 +199,11 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="InputGroup">
-      <Story.Section title="Patterns and states">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={InputGroupMatrixCell}
           cellClassName="items-stretch"
@@ -199,4 +213,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

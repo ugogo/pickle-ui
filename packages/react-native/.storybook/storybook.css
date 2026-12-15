@@ -1,8 +1,22 @@
 @import '../src/styles.css';
 
+/* `base.css` leaves the recipes out of an app's CSS; Storybook needs their classes. */
+@source '../src/recipes/*.stories.tsx';
+
 /* Usage stories have no `Story.Layout` to paint the theme's background. */
 @layer base {
   body {
     @apply bg-background;
   }
+}
+
+/* A `Review` draws the same picture every time, so nothing in it moves. */
+#story-review * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* A docs page stays light, and the theme reaches its examples only. */
+#storybook-docs .docs-story {
+  @apply bg-background text-foreground;
 }

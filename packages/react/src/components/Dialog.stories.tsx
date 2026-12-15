@@ -19,7 +19,17 @@ import { Text } from './Text';
 
 const meta = {
   component: Dialog,
-  title: 'components/Dialog',
+  subcomponents: {
+    'Dialog.Close': Dialog.Close,
+    'Dialog.Content': Dialog.Content,
+    'Dialog.Description': Dialog.Description,
+    'Dialog.Footer': Dialog.Footer,
+    'Dialog.Header': Dialog.Header,
+    'Dialog.Panel': Dialog.Panel,
+    'Dialog.Title': Dialog.Title,
+    'Dialog.Trigger': Dialog.Trigger,
+  },
+  title: 'Overlays/Dialog',
 } satisfies Meta<typeof Dialog>;
 
 export default meta;
@@ -27,18 +37,20 @@ type DialogSize = NonNullable<DialogContentProps['size']>;
 
 type StoryDefinition = StoryObj<typeof meta>;
 
-const SIZE_COLUMNS: (ComponentMatrixColumn & { size: DialogSize })[] = [
-  { description: 'max-w-sm', key: 'sm', label: 'Small', size: 'sm' },
-  { description: 'max-w-lg, the default', key: 'md', label: 'Medium', size: 'md' },
-  { description: 'max-w-2xl', key: 'lg', label: 'Large', size: 'lg' },
+const OPEN_COLUMNS: ComponentMatrixColumn[] = [
+  { description: 'In a frame that stands for the screen', key: 'open', label: 'Open' },
+];
+
+const SIZE_ROWS: (ComponentMatrixRow & { key: DialogSize })[] = [
+  { description: 'max-w-sm', key: 'sm', label: 'Small' },
+  { description: 'max-w-lg, the default', key: 'md', label: 'Medium' },
+  { description: 'max-w-2xl', key: 'lg', label: 'Large' },
 ];
 
 const profileSchema = z.object({
   name: z.string().trim().min(1, 'Enter your name.'),
   username: z.string().trim().min(2, 'Use at least 2 characters.'),
 });
-
-type ContentProps = { onDone: () => void };
 
 const CONTENT_ROWS: ComponentMatrixRow[] = [
   { description: 'Header, body text and one action', key: 'basic', label: 'Basic' },
@@ -73,18 +85,13 @@ function BasicContent() {
   );
 }
 
-function DialogMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const [open, setOpen] = React.useState(false);
-  const { size } = SIZE_COLUMNS.find((item) => item.key === column.key)!;
+function ContentCell({ row }: ComponentMatrixCellProps) {
   const Content = CONTENTS[row.key];
 
   return (
-    <Dialog onOpenChange={setOpen} open={open}>
-      <Dialog.Trigger render={<Button variant="outline" />}>Open</Dialog.Trigger>
-      <Dialog.Content showCloseButton={row.key !== 'no-close'} size={size}>
-        <Content onDone={() => setOpen(false)} />
-      </Dialog.Content>
-    </Dialog>
+    <OpenDialog className="h-96" showCloseButton={row.key !== 'no-close'}>
+      <Content />
+    </OpenDialog>
   );
 }
 
@@ -93,14 +100,14 @@ function DialogMatrixCell({ column, row }: ComponentMatrixCellProps) {
  * submits it. `contents` (and no `space-y`) keeps the three parts laid out
  * by the dialog.
  */
-function FormContent({ onDone }: ContentProps) {
+function FormContent() {
   const form = useForm<z.infer<typeof profileSchema>>({
     defaultValues: { name: 'Ada Lovelace', username: 'ada' },
     resolver: zodResolver(profileSchema),
   });
 
   return (
-    <Form className="contents space-y-0" form={form} onSubmit={onDone}>
+    <Form className="contents space-y-0" form={form} onSubmit={() => {}}>
       <Dialog.Header>
         <Dialog.Title>Edit profile</Dialog.Title>
         <Dialog.Description>
@@ -165,36 +172,57 @@ function LongContent() {
 
 function NestedDialog() {
   return (
-    <Dialog>
-      <Dialog.Trigger render={<Button variant="outline" />}>Open</Dialog.Trigger>
-      <Dialog.Content>
-        <Dialog.Header>
-          <Dialog.Title>Team members</Dialog.Title>
-          <Dialog.Description>
-            This dialog fades and shrinks behind the next one.
-          </Dialog.Description>
-        </Dialog.Header>
-        <Dialog.Footer>
-          <Dialog>
-            <Dialog.Trigger render={<Button />}>Invite</Dialog.Trigger>
-            <Dialog.Content size="sm">
-              <Dialog.Header>
-                <Dialog.Title>Invite a member</Dialog.Title>
-                <Dialog.Description>They get an email with a link.</Dialog.Description>
-              </Dialog.Header>
-              <Input aria-label="Email" inputMode="email" placeholder="ada@example.com" />
-              <Dialog.Footer>
-                <Dialog.Close render={<Button />}>Send</Dialog.Close>
-              </Dialog.Footer>
-            </Dialog.Content>
-          </Dialog>
-        </Dialog.Footer>
-      </Dialog.Content>
-    </Dialog>
+    <Story.Frame className="max-w-3xl">
+      {(container) => (
+        <Dialog modal={false} open>
+          <Dialog.Content initialFocus={false} portalProps={{ container }}>
+            <Dialog.Header>
+              <Dialog.Title>Team members</Dialog.Title>
+              <Dialog.Description>
+                This dialog fades and shrinks behind the next one.
+              </Dialog.Description>
+            </Dialog.Header>
+            <Dialog modal={false} open>
+              <Dialog.Content initialFocus={false} portalProps={{ container }} size="sm">
+                <Dialog.Header>
+                  <Dialog.Title>Invite a member</Dialog.Title>
+                  <Dialog.Description>They get an email with a link.</Dialog.Description>
+                </Dialog.Header>
+                <Input aria-label="Email" inputMode="email" placeholder="ada@example.com" />
+                <Dialog.Footer>
+                  <Dialog.Close render={<Button />}>Send</Dialog.Close>
+                </Dialog.Footer>
+              </Dialog.Content>
+            </Dialog>
+          </Dialog.Content>
+        </Dialog>
+      )}
+    </Story.Frame>
   );
 }
 
-const CONTENTS: Record<string, React.ComponentType<ContentProps>> = {
+/** Not modal, so the page still scrolls and no dialog takes the focus. */
+function OpenDialog({ className, ...props }: DialogContentProps & { className?: string }) {
+  return (
+    <Story.Frame className={className}>
+      {(container) => (
+        <Dialog modal={false} open>
+          <Dialog.Content initialFocus={false} portalProps={{ container }} {...props} />
+        </Dialog>
+      )}
+    </Story.Frame>
+  );
+}
+
+function SizeCell({ row }: ComponentMatrixCellProps) {
+  return (
+    <OpenDialog className="h-72" size={row.key as DialogSize}>
+      <BasicContent />
+    </OpenDialog>
+  );
+}
+
+const CONTENTS: Record<string, React.ComponentType> = {
   basic: BasicContent,
   form: FormContent,
   long: LongContent,
@@ -267,13 +295,23 @@ export const WithForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Dialog">
-      <Story.Section title="Sizes and content">
-        <Story.Matrix Cell={DialogMatrixCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={ContentCell}
+          cellClassName="p-0"
+          columns={OPEN_COLUMNS}
+          rows={CONTENT_ROWS}
+        />
       </Story.Section>
+
+      <Story.Section title="Sizes">
+        <Story.Matrix Cell={SizeCell} cellClassName="p-0" columns={OPEN_COLUMNS} rows={SIZE_ROWS} />
+      </Story.Section>
+
       <Story.Section title="Edge cases">
         <div className="grid justify-items-start gap-3">
           <Text tone="muted" variant="small">
@@ -284,4 +322,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

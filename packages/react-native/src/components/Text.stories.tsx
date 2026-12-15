@@ -12,7 +12,7 @@ import { Text, type TextProps } from './Text';
 
 const meta = {
   component: Text,
-  title: 'components/Text',
+  title: 'Content/Text',
 } satisfies Meta<typeof Text>;
 
 export default meta;
@@ -141,26 +141,27 @@ export const Nested: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Text">
-      <Story.Section title="Variants">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={VariantCell}
           cellClassName="items-start"
           columns={SAMPLE_COLUMNS}
           rows={VARIANT_ROWS}
+          title="Variants"
         />
-      </Story.Section>
-
-      <Story.Section title="Tones and weights">
-        <Story.Matrix Cell={ToneCell} columns={TONE_COLUMNS} rows={WEIGHT_ROWS} />
-      </Story.Section>
-
-      <Story.Section title="App font">
-        <Story.Matrix Cell={FontCell} columns={FONT_COLUMNS} rows={FONT_ROWS} />
+        <Story.Matrix
+          Cell={ToneCell}
+          columns={TONE_COLUMNS}
+          rows={WEIGHT_ROWS}
+          title="Tones and weights"
+        />
+        <Story.Matrix Cell={FontCell} columns={FONT_COLUMNS} rows={FONT_ROWS} title="Fonts" />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

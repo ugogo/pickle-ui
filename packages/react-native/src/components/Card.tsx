@@ -87,6 +87,7 @@ function CardTitle({ className, ...props }: CardTitleProps) {
   return <Text className={styles.title({ className })} variant="h3" {...props} />;
 }
 
+/** A framed surface for one subject: a title, its content and its actions. */
 const Card = Object.assign(CardRoot, {
   Action: CardAction,
   Content: CardContent,

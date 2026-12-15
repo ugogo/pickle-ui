@@ -167,6 +167,7 @@ function InputGroupTextarea(props: InputGroupTextareaProps) {
   return <Textarea unstyled {...props} />;
 }
 
+/** Frames a text field with icons, text or buttons around it. */
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,

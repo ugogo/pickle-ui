@@ -7,30 +7,46 @@ import { ColorPicker } from './ColorPicker';
 
 const meta = {
   component: ColorPicker,
-  title: 'components/Form/ColorPicker',
+  subcomponents: {
+    'ColorPicker.AlphaSlider': ColorPicker.AlphaSlider,
+    'ColorPicker.Area': ColorPicker.Area,
+    'ColorPicker.Content': ColorPicker.Content,
+    'ColorPicker.EyeDropper': ColorPicker.EyeDropper,
+    'ColorPicker.FormatSelect': ColorPicker.FormatSelect,
+    'ColorPicker.HueSlider': ColorPicker.HueSlider,
+    'ColorPicker.Input': ColorPicker.Input,
+    'ColorPicker.Swatch': ColorPicker.Swatch,
+    'ColorPicker.Trigger': ColorPicker.Trigger,
+  },
+  title: 'Forms/ColorPicker',
 } satisfies Meta<typeof ColorPicker>;
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const FORMAT_COLUMNS = [
+const FORMAT_ROWS = [
   { key: 'hex', label: 'HEX' },
   { key: 'rgb', label: 'RGB' },
   { key: 'hsl', label: 'HSL' },
   { key: 'hsb', label: 'HSB' },
 ];
 
-const MODE_ROWS = [
+const PICKER_COLUMNS = [
   { description: 'Controlled by value', key: 'popover', label: 'Popover' },
-  { key: 'inline', label: 'Inline' },
+  { description: 'inline', key: 'inline', label: 'Inline' },
+];
+
+const TRIGGER_COLUMNS = [
   { description: 'Opens, but edits nothing', key: 'readOnly', label: 'Read-only' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
+const TRIGGER_ROWS = [{ key: 'hex', label: 'Trigger' }];
+
 type ColorFormat = 'hex' | 'hsb' | 'hsl' | 'rgb';
 
 function ColorPickerMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  return <PickerPreview format={column.key} mode={row.key} />;
+  return <PickerPreview format={row.key} mode={column.key} />;
 }
 
 function formatColor(hex: string, format: ColorFormat) {
@@ -116,6 +132,30 @@ function PickerPreview({ format, mode }: { format: string; mode: string }) {
     );
   }
 
+  if (mode === 'popover') {
+    return (
+      <Story.Frame className="flex h-96 items-start justify-center pt-4">
+        {(container) => (
+          <ColorPicker
+            defaultFormat={colorFormat}
+            modal={false}
+            onValueChange={setColor}
+            open
+            value={color}
+          >
+            <ColorPicker.Trigger className="w-52 justify-start gap-2" variant="outline">
+              <ColorPicker.Swatch className="size-5" />
+              <span className="font-mono">{color}</span>
+            </ColorPicker.Trigger>
+            <ColorPicker.Content initialFocus={false} portalProps={{ container }}>
+              <PickerControls />
+            </ColorPicker.Content>
+          </ColorPicker>
+        )}
+      </Story.Frame>
+    );
+  }
+
   return (
     <ColorPicker
       defaultFormat={colorFormat}
@@ -197,19 +237,25 @@ export const Inline: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="ColorPicker">
-      <Story.Section title="Presentation and formats">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={ColorPickerMatrixCell}
-          cellClassName="min-h-32"
-          cellWidth="minmax(14rem, 1fr)"
-          columns={FORMAT_COLUMNS}
-          rows={MODE_ROWS}
+          columns={PICKER_COLUMNS}
+          rows={FORMAT_ROWS}
+          title="Picker"
+        />
+        <Story.Matrix
+          Cell={ColorPickerMatrixCell}
+          columns={TRIGGER_COLUMNS}
+          rows={TRIGGER_ROWS}
+          title="Trigger"
         />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

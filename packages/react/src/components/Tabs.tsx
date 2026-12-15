@@ -134,6 +134,7 @@ function TabsTab({ className, ...props }: TabsTabProps) {
   );
 }
 
+/** Switches between panels that share one place. */
 const Tabs = Object.assign(TabsRoot, {
   List: TabsList,
   Panel: TabsPanel,

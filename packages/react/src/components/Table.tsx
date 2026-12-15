@@ -87,6 +87,7 @@ function TableRow({ className, ...props }: TableRowProps) {
   return <tr className={styles.row({ className })} data-slot="table-row" {...props} />;
 }
 
+/** Rows of data to compare, in an area that scrolls sideways when it is narrow. */
 const Table = Object.assign(TableRoot, {
   Body: TableBody,
   Caption: TableCaption,

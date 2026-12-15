@@ -6,7 +6,7 @@ import { YStack } from './YStack';
 
 const meta = {
   component: YStack,
-  title: 'components/Layout/YStack',
+  title: 'Layout/YStack',
 } satisfies Meta<typeof YStack>;
 
 export default meta;

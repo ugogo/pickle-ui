@@ -4,20 +4,127 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
+import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Checkbox } from './Checkbox';
-import { Form } from './Form';
+import { Form, type FormFieldProps } from './Form';
 
 const meta = {
   args: {},
   component: Form,
-  title: 'components/Form/examples',
+  subcomponents: {
+    'Form.Autocomplete': Form.Autocomplete,
+    'Form.Button': Form.Button,
+    'Form.Checkbox': Form.Checkbox,
+    'Form.CheckboxGroup': Form.CheckboxGroup,
+    'Form.Description': Form.Description,
+    'Form.Error': Form.Error,
+    'Form.Field': Form.Field,
+    'Form.Fieldset': Form.Fieldset,
+    'Form.Input': Form.Input,
+    'Form.InputGroup': Form.InputGroup,
+    'Form.Label': Form.Label,
+    'Form.RadioGroup': Form.RadioGroup,
+    'Form.Select': Form.Select,
+    'Form.Switch': Form.Switch,
+    'Form.Textarea': Form.Textarea,
+  },
+  title: 'Forms/Form',
 } satisfies Meta<typeof Form>;
 
 export default meta;
 
 type StoryDefinition = StoryObj;
 
-export const SignUp: StoryDefinition = {
+const CASE_COLUMNS: {
+  description: string;
+  key: string;
+  label: string;
+  props: Partial<FormFieldProps>;
+}[] = [
+  { description: 'Label and control', key: 'default', label: 'Default', props: {} },
+  {
+    description: 'Help text under the control',
+    key: 'description',
+    label: 'Description',
+    props: { description: 'Shown on your profile.' },
+  },
+  {
+    description: 'error, under the description, which stays',
+    key: 'error',
+    label: 'Error',
+    props: { description: 'Shown on your profile.', error: 'Fix this before you save.' },
+  },
+  {
+    description: 'Fades the label and the control',
+    key: 'disabled',
+    label: 'Disabled',
+    props: { description: 'Shown on your profile.', disabled: true },
+  },
+];
+
+const CONTROL_ROWS = [
+  { description: 'Form.Input', key: 'input', label: 'Input' },
+  { description: 'Form.Textarea', key: 'textarea', label: 'Textarea' },
+  { description: 'Form.RadioGroup', key: 'radio-group', label: 'Radio group' },
+  { description: 'Form.CheckboxGroup', key: 'checkbox-group', label: 'Checkbox group' },
+];
+
+const FIELDS: Record<string, { label: string; value: string | string[] }> = {
+  'checkbox-group': { label: 'Sections', value: ['profile'] },
+  input: { label: 'Username', value: 'ada' },
+  'radio-group': { label: 'Visibility', value: 'public' },
+  textarea: { label: 'Bio', value: 'Mathematician.' },
+};
+
+const CASE_PROPS = Object.fromEntries(
+  CASE_COLUMNS.map((column) => [column.key, column.props]),
+) as Record<string, Partial<FormFieldProps>>;
+
+function FieldControl({ control }: { control: string }) {
+  if (control === 'textarea') {
+    return <Form.Textarea />;
+  }
+
+  if (control === 'radio-group') {
+    return (
+      <Form.RadioGroup>
+        <Form.RadioGroup.Item label="Public" value="public" />
+        <Form.RadioGroup.Item label="Private" value="private" />
+      </Form.RadioGroup>
+    );
+  }
+
+  if (control === 'checkbox-group') {
+    return (
+      <Form.CheckboxGroup>
+        <Checkbox label="Profile" value="profile" />
+        <Checkbox label="Posts" value="posts" />
+      </Form.CheckboxGroup>
+    );
+  }
+
+  return <Form.Input />;
+}
+
+function FieldMatrixCell({ column, row }: ComponentMatrixCellProps) {
+  const field = FIELDS[row.key];
+  const form = useForm({ defaultValues: { value: field.value } });
+
+  return (
+    <Form className="w-full" form={form}>
+      <Form.Field label={field.label} name="value" {...CASE_PROPS[column.key]}>
+        <FieldControl control={row.key} />
+      </Form.Field>
+    </Form>
+  );
+}
+
+/**
+ * `Form` takes what `useForm` returns, and its `resolver` holds the rules. Each `Form.Field`
+ * takes the `name` of a value: it labels the control, then shows the rule's message under
+ * it once the form is submitted. Submit it empty to see every message.
+ */
+export const Default: StoryDefinition = {
   render: () => {
     const schema = z.object({
       bio: z.string().max(160, 'Keep it under 160 characters.'),
@@ -133,7 +240,8 @@ export const SignUp: StoryDefinition = {
   },
 };
 
-export const Groups: StoryDefinition = {
+/** `Form.CheckboxGroup` holds one array. `Form.Fieldset` groups several fields under a legend. */
+export const Fieldsets: StoryDefinition = {
   render: () => {
     const form = useForm<{ email: string; list: string[]; pantry: string[]; phone: string }>({
       defaultValues: { email: '', list: ['eggs'], pantry: [], phone: '' },
@@ -184,4 +292,21 @@ export const Groups: StoryDefinition = {
       </Form>
     );
   },
+};
+
+export const Review: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Story.Layout className="max-w-5xl" title="Form">
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={FieldMatrixCell}
+          cellWidth="11rem"
+          columns={CASE_COLUMNS}
+          rows={CONTROL_ROWS}
+        />
+      </Story.Section>
+    </Story.Layout>
+  ),
+  tags: ['!autodocs'],
 };

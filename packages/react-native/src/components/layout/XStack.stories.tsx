@@ -6,7 +6,7 @@ import { XStack } from './XStack';
 
 const meta = {
   component: XStack,
-  title: 'components/Layout/XStack',
+  title: 'Layout/XStack',
 } satisfies Meta<typeof XStack>;
 
 export default meta;

@@ -105,6 +105,7 @@ function PopoverTrigger(props: PopoverTriggerProps) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
 }
 
+/** Content that opens next to its trigger and leaves the page usable. */
 const Popover = Object.assign(PopoverRoot, {
   Close: PopoverClose,
   Content: PopoverContent,

@@ -8,7 +8,12 @@ import { Tooltip, type TooltipContentProps } from './Tooltip';
 
 const meta = {
   component: Tooltip,
-  title: 'components/Tooltip',
+  subcomponents: {
+    'Tooltip.Content': Tooltip.Content,
+    'Tooltip.Provider': Tooltip.Provider,
+    'Tooltip.Trigger': Tooltip.Trigger,
+  },
+  title: 'Overlays/Tooltip',
 } satisfies Meta<typeof Tooltip>;
 
 export default meta;
@@ -30,21 +35,28 @@ const TRIGGER_ROWS = [
 ];
 
 function TooltipMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const side = column.key as NonNullable<TooltipContentProps['side']>;
-
   return (
-    <Tooltip>
-      {row.key === 'icon' ? (
-        <Tooltip.Trigger render={<Button aria-label="Copy link" size="icon" variant="outline" />}>
-          <IconCopy />
-        </Tooltip.Trigger>
-      ) : (
-        <Tooltip.Trigger render={<Button variant="outline" />}>Hover me</Tooltip.Trigger>
+    <Story.Frame className="flex h-32 items-center justify-center">
+      {(container) => (
+        <Tooltip open>
+          {row.key === 'icon' ? (
+            <Tooltip.Trigger
+              render={<Button aria-label="Copy link" size="icon" variant="outline" />}
+            >
+              <IconCopy />
+            </Tooltip.Trigger>
+          ) : (
+            <Tooltip.Trigger render={<Button variant="outline" />}>Copy</Tooltip.Trigger>
+          )}
+          <Tooltip.Content
+            portalProps={{ container }}
+            side={column.key as TooltipContentProps['side']}
+          >
+            Copy link
+          </Tooltip.Content>
+        </Tooltip>
       )}
-      <Tooltip.Content side={side}>
-        {row.key === 'icon' ? 'Copy link' : `Shown on the ${column.label}`}
-      </Tooltip.Content>
-    </Tooltip>
+    </Story.Frame>
   );
 }
 
@@ -102,13 +114,19 @@ export const OnDisabledButton: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Tooltip">
-      <Story.Section title="Sides and triggers">
-        <Story.Matrix Cell={TooltipMatrixCell} columns={SIDE_COLUMNS} rows={TRIGGER_ROWS} />
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={TooltipMatrixCell}
+          cellClassName="p-0"
+          columns={SIDE_COLUMNS}
+          rows={TRIGGER_ROWS}
+        />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

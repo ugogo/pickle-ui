@@ -1,4 +1,4 @@
-import { type ComponentType, Fragment, type ReactNode } from 'react';
+import { type ComponentType, Fragment, type ReactNode, useState } from 'react';
 
 import { cn } from '../../lib/utils';
 import { Text } from '../Text';
@@ -28,6 +28,8 @@ type ComponentMatrixProps = {
   className?: string;
   columns: ComponentMatrixColumn[];
   rows: ComponentMatrixRow[];
+  /** Names the matrix when its section holds several. */
+  title?: string;
 };
 
 type ComponentMatrixRow = {
@@ -35,6 +37,9 @@ type ComponentMatrixRow = {
   key: string;
   label: string;
 };
+
+/** The sections of a `Review`, in the order they come in. */
+type SectionTitle = 'Edge cases' | 'Sizes' | 'Variants and states';
 
 /** Dashed fill for an enlarged hit area, on the component and in its legend swatch. */
 const hitAreaClassName = 'bg-fuchsia-500/15 outline outline-dashed outline-fuchsia-500/50';
@@ -63,6 +68,30 @@ function Anatomy({ children, legend }: { children: ReactNode; legend: AnatomyLeg
   );
 }
 
+/**
+ * A stand-in for the screen, so a `Review` draws its overlays open and in place.
+ * `children` gets the element to pass as the overlay's `portalProps.container`.
+ */
+function Frame({
+  children,
+  className,
+}: {
+  children: (container: HTMLElement) => ReactNode;
+  className?: string;
+}) {
+  const [container, setContainer] = useState<HTMLElement | null>(null);
+
+  return (
+    // `transform-gpu` makes the overlays' `fixed` parts fill the frame, not the window.
+    <div
+      className={cn('relative h-80 w-full transform-gpu overflow-hidden', className)}
+      ref={setContainer}
+    >
+      {container ? children(container) : null}
+    </div>
+  );
+}
+
 function Layout({
   children,
   className,
@@ -73,7 +102,7 @@ function Layout({
   title: string;
 }) {
   return (
-    <div className="bg-background text-foreground min-h-screen font-sans">
+    <div className="bg-background text-foreground min-h-screen font-sans" data-story-review="">
       <div className={cn('mx-auto px-8 py-12', className)}>
         <header className="mb-12">
           <Text as="h1" variant="h1">
@@ -89,10 +118,11 @@ function Layout({
 function Matrix({
   Cell,
   cellClassName,
-  cellWidth = 'minmax(12rem, 1fr)',
+  cellWidth = 'minmax(8rem, 1fr)',
   className,
   columns,
   rows,
+  title,
 }: ComponentMatrixProps) {
   const resolvedCellWidth =
     cellWidth.includes('fr') || cellWidth.includes('minmax(')
@@ -100,83 +130,92 @@ function Matrix({
       : `minmax(${cellWidth}, 1fr)`;
 
   return (
-    <div className={cn('border-border overflow-x-auto rounded-lg border', className)}>
-      <div
-        className="grid min-w-max"
-        style={{
-          gridTemplateColumns: `12rem repeat(${columns.length}, ${resolvedCellWidth})`,
-        }}
-      >
-        <div className="border-border bg-muted/30 border-r border-b p-4" />
-        {columns.map((column, columnIndex) => (
-          <div
-            className={cn(
-              'border-border bg-muted/30 border-b p-4',
-              columnIndex < columns.length - 1 && 'border-r',
-            )}
-            key={column.key}
-          >
-            <Text as="div" className="font-medium">
-              {column.label}
-            </Text>
-            {column.description ? (
-              <Text as="div" className="mt-1" tone="muted" variant="small">
-                {column.description}
-              </Text>
-            ) : null}
-          </div>
-        ))}
-
-        {rows.map((row, rowIndex) => (
-          <Fragment key={row.key}>
+    <div>
+      {title ? (
+        <Text as="h3" className="mb-3" variant="h4">
+          {title}
+        </Text>
+      ) : null}
+      <div className={cn('border-border overflow-x-auto rounded-lg border', className)}>
+        <div
+          className="grid"
+          style={{
+            gridTemplateColumns: `10rem repeat(${columns.length}, ${resolvedCellWidth})`,
+          }}
+        >
+          <div className="border-border bg-muted/30 border-r border-b p-4" />
+          {columns.map((column, columnIndex) => (
             <div
               className={cn(
-                'border-border bg-muted/30 border-r p-4',
-                rowIndex < rows.length - 1 && 'border-b',
+                'border-border bg-muted/30 border-b p-4',
+                columnIndex < columns.length - 1 && 'border-r',
               )}
+              key={column.key}
             >
               <Text as="div" className="font-medium">
-                {row.label}
+                {column.label}
               </Text>
-              {row.description ? (
-                <Text as="div" className="mt-1 max-w-40" tone="muted" variant="small">
-                  {row.description}
+              {column.description ? (
+                <Text as="div" className="mt-1" tone="muted" variant="small">
+                  {column.description}
                 </Text>
               ) : null}
             </div>
-            {columns.map((column, columnIndex) => (
+          ))}
+
+          {rows.map((row, rowIndex) => (
+            <Fragment key={row.key}>
               <div
                 className={cn(
-                  'border-border bg-background flex min-h-24 items-center justify-center p-4',
+                  'border-border bg-muted/30 border-r p-4',
                   rowIndex < rows.length - 1 && 'border-b',
-                  columnIndex < columns.length - 1 && 'border-r',
-                  cellClassName,
                 )}
-                key={`${row.key}-${column.key}`}
               >
-                <Cell column={column} row={row} />
+                <Text as="div" className="font-medium">
+                  {row.label}
+                </Text>
+                {row.description ? (
+                  <Text as="div" className="mt-1 max-w-40" tone="muted" variant="small">
+                    {row.description}
+                  </Text>
+                ) : null}
               </div>
-            ))}
-          </Fragment>
-        ))}
+              {columns.map((column, columnIndex) => (
+                <div
+                  className={cn(
+                    'border-border bg-background flex min-h-24 min-w-0 items-center',
+                    'justify-center p-4',
+                    rowIndex < rows.length - 1 && 'border-b',
+                    columnIndex < columns.length - 1 && 'border-r',
+                    cellClassName,
+                  )}
+                  key={`${row.key}-${column.key}`}
+                >
+                  <Cell column={column} row={row} />
+                </div>
+              ))}
+            </Fragment>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
 
-function Section({ children, title }: { children: ReactNode; title: string }) {
+function Section({ children, title }: { children: ReactNode; title: SectionTitle }) {
   return (
     <section>
       <Text as="h2" className="mb-6" variant="h3">
         {title}
       </Text>
-      {children}
+      <div className="space-y-10">{children}</div>
     </section>
   );
 }
 
 const Story = Object.assign(Layout, {
   Anatomy,
+  Frame,
   Layout,
   Matrix,
   Section,

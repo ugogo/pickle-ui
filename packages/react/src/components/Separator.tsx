@@ -19,6 +19,7 @@ const styles = separator();
 
 type SeparatorProps = React.ComponentProps<typeof SeparatorPrimitive>;
 
+/** A line between two groups of content. */
 function Separator({ className, orientation = 'horizontal', ...props }: SeparatorProps) {
   return (
     <SeparatorPrimitive

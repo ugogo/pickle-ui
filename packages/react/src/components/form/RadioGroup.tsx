@@ -92,6 +92,7 @@ function RadioGroupRoot({ className, ...props }: RadioGroupProps) {
   );
 }
 
+/** Picks one option among a few that stay visible. Use `Select` for a longer list. */
 const RadioGroup = Object.assign(RadioGroupRoot, {
   Item: RadioGroupItem,
 });

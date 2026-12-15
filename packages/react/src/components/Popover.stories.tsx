@@ -2,57 +2,83 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import * as React from 'react';
 
-import { Button, type ButtonProps } from './Button';
+import { Button } from './Button';
 import { Input } from './form/Input';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
-import { Popover } from './Popover';
+import { Popover, type PopoverContentProps } from './Popover';
 import { Text } from './Text';
 
 const meta = {
   component: Popover,
-  title: 'components/Popover',
+  subcomponents: {
+    'Popover.Close': Popover.Close,
+    'Popover.Content': Popover.Content,
+    'Popover.Description': Popover.Description,
+    'Popover.Header': Popover.Header,
+    'Popover.Title': Popover.Title,
+    'Popover.Trigger': Popover.Trigger,
+  },
+  title: 'Overlays/Popover',
 } satisfies Meta<typeof Popover>;
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const ALIGN_ROWS = [
-  { key: 'start', label: 'Start align' },
-  { key: 'center', label: 'Center align' },
-  { key: 'end', label: 'End align' },
+const ALIGN_COLUMNS = [
+  { key: 'start', label: 'Start' },
+  { description: 'The default', key: 'center', label: 'Center' },
+  { key: 'end', label: 'End' },
 ];
 
-const TRIGGER_COLUMNS: {
-  key: NonNullable<ButtonProps['variant']>;
-  label: string;
-}[] = [
-  { key: 'default', label: 'Default trigger' },
-  { key: 'outline', label: 'Outline trigger' },
-  { key: 'ghost', label: 'Ghost trigger' },
+const SIDE_ROWS = [
+  { description: 'The default', key: 'bottom', label: 'Bottom' },
+  { key: 'top', label: 'Top' },
+  { key: 'right', label: 'Right' },
+  { key: 'left', label: 'Left' },
 ];
 
-function PopoverMatrixCell({ column, row }: ComponentMatrixCellProps) {
+function LongPopover() {
   return (
-    <Popover>
-      <Popover.Trigger
-        render={<Button variant={column.key as NonNullable<ButtonProps['variant']>} />}
-      >
-        Open
-      </Popover.Trigger>
-      <Popover.Content align={row.key as 'center' | 'end' | 'start'}>
-        <Popover.Header>
-          <Popover.Title>{row.label}</Popover.Title>
-          <Popover.Description>
-            Contextual content keeps the same spacing, radius, and border treatment across trigger
-            styles.
-          </Popover.Description>
-        </Popover.Header>
-        <div className="flex justify-end gap-2">
-          <Popover.Close render={<Button variant="ghost" />}>Cancel</Popover.Close>
-          <Popover.Close render={<Button />}>Apply</Popover.Close>
-        </div>
-      </Popover.Content>
-    </Popover>
+    <Story.Frame className="h-72 max-w-md">
+      {(container) => (
+        <Popover open>
+          <Popover.Trigger render={<Button variant="outline" />}>Changelog</Popover.Trigger>
+          <Popover.Content align="start" initialFocus={false} portalProps={{ container }}>
+            <Popover.Header>
+              <Popover.Title>Changelog</Popover.Title>
+              <Popover.Description>The content scrolls inside the popover.</Popover.Description>
+            </Popover.Header>
+            {Array.from({ length: 30 }, (_, index) => (
+              <Text key={index}>Version 1.{30 - index}.0 fixes a bug.</Text>
+            ))}
+          </Popover.Content>
+        </Popover>
+      )}
+    </Story.Frame>
+  );
+}
+
+function PopoverPositionCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <Story.Frame className="flex h-72 items-center justify-center">
+      {(container) => (
+        <Popover open>
+          <Popover.Trigger render={<Button variant="outline" />}>Open</Popover.Trigger>
+          <Popover.Content
+            align={column.key as PopoverContentProps['align']}
+            className="w-24 p-3"
+            initialFocus={false}
+            portalProps={{ container }}
+            side={row.key as PopoverContentProps['side']}
+          >
+            <Popover.Header>
+              <Popover.Title>Share</Popover.Title>
+              <Popover.Description>By link.</Popover.Description>
+            </Popover.Header>
+          </Popover.Content>
+        </Popover>
+      )}
+    </Story.Frame>
   );
 }
 
@@ -112,32 +138,29 @@ export const Controlled: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Popover">
-      <Story.Section title="Alignment and trigger styles">
-        <Story.Matrix Cell={PopoverMatrixCell} columns={TRIGGER_COLUMNS} rows={ALIGN_ROWS} />
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={PopoverPositionCell}
+          cellClassName="p-0"
+          cellWidth="18rem"
+          columns={ALIGN_COLUMNS}
+          rows={SIDE_ROWS}
+        />
       </Story.Section>
+
       <Story.Section title="Edge cases">
-        <div className="grid justify-items-start gap-3">
+        <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            Taller than the screen
+            Taller than the room it has
           </Text>
-          <Popover>
-            <Popover.Trigger render={<Button variant="outline" />}>Changelog</Popover.Trigger>
-            <Popover.Content>
-              <Popover.Header>
-                <Popover.Title>Changelog</Popover.Title>
-                <Popover.Description>The content scrolls inside the popover.</Popover.Description>
-              </Popover.Header>
-              {Array.from({ length: 30 }, (_, index) => (
-                <Text key={index}>Version 1.{30 - index}.0 fixes a bug.</Text>
-              ))}
-            </Popover.Content>
-          </Popover>
+          <LongPopover />
         </div>
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

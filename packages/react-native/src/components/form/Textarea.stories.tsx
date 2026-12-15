@@ -12,16 +12,16 @@ import { Textarea, type TextareaProps } from './Textarea';
 
 const meta = {
   component: Textarea,
-  title: 'components/Form/Textarea',
+  title: 'Forms/Textarea',
 } satisfies Meta<typeof Textarea>;
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-// No focus column: React Native can't force a focus state. Tap a field.
 const STATE_COLUMNS = [
   { key: 'empty', label: 'Empty' },
   { key: 'filled', label: 'Filled' },
+  { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
   { key: 'invalid', label: 'Invalid' },
 ];
@@ -38,8 +38,9 @@ function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Textarea
       accessibilityLabel={`${row.label} ${column.label}`}
+      className={column.key === 'focus' ? 'pseudo-focus' : undefined}
       defaultValue={
-        column.key === 'filled'
+        ['filled', 'focus'].includes(column.key)
           ? 'Pickle UI grows this field with its content, line after line.'
           : undefined
       }
@@ -87,11 +88,11 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Textarea">
-      <Story.Section title="Sizes and states">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={TextareaMatrixCell}
           cellClassName="items-stretch"
@@ -101,4 +102,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

@@ -19,14 +19,29 @@ const stubSvgSoundModule: Plugin = {
 // Renders the components in the browser through react-native-web, with
 // Uniwind's Vite plugin turning their `className`s into styles.
 const config: StorybookConfig = {
-  addons: ['@storybook/addon-docs'],
+  addons: ['@storybook/addon-docs', 'storybook-addon-pseudo-states'],
   framework: {
     name: '@storybook/react-native-web-vite',
     options: {},
   },
-  stories: ['../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
-  // Alphabetical, with each folder's `examples` first.
-  storySorts: [{ method: 'alphabetical', order: ['components', ['*', ['examples']]] }],
+  stories: ['./*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  // Guides first, then the component groups. Stories keep their file's order.
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: [
+        'Getting started',
+        'Theming',
+        'Recipes',
+        'Actions',
+        'Forms',
+        'Layout',
+        'Content',
+        'Overlays',
+        'Feedback',
+      ],
+    },
+  ],
   viteFinal: (viteConfig) => ({
     ...viteConfig,
     optimizeDeps: {

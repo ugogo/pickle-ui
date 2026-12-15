@@ -52,6 +52,7 @@ export type TextProps = React.ComponentProps<'p'> &
     as?: React.ElementType;
   };
 
+/** Every text of an app: headings, body, small print and inline code. */
 function Text({
   as,
   className,

@@ -14,16 +14,16 @@ import { Input } from './Input';
 
 const meta = {
   component: Input,
-  title: 'components/Form/Input',
+  title: 'Forms/Input',
 } satisfies Meta<typeof Input>;
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-// No focus column: React Native can't force a focus state. Tap a field.
 const STATE_COLUMNS = [
   { key: 'empty', label: 'Empty' },
   { key: 'filled', label: 'Filled' },
+  { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
   { key: 'invalid', label: 'Invalid' },
 ];
@@ -48,8 +48,9 @@ function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Input
       accessibilityLabel={`${row.label} ${column.label}`}
+      className={column.key === 'focus' ? 'pseudo-focus' : undefined}
       defaultValue={
-        column.key === 'filled'
+        ['filled', 'focus'].includes(column.key)
           ? row.key === 'email'
             ? 'hello@pickle.dev'
             : 'Pickle UI'
@@ -121,11 +122,11 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Input">
-      <Story.Section title="Types and states">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={InputMatrixCell}
           cellClassName="items-stretch"
@@ -144,4 +145,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

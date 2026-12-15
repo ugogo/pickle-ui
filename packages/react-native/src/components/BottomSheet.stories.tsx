@@ -13,7 +13,17 @@ import { Text } from './Text';
 
 const meta = {
   component: BottomSheet,
-  title: 'components/BottomSheet',
+  subcomponents: {
+    'BottomSheet.Close': BottomSheet.Close,
+    'BottomSheet.Content': BottomSheet.Content,
+    'BottomSheet.Description': BottomSheet.Description,
+    'BottomSheet.Footer': BottomSheet.Footer,
+    'BottomSheet.Header': BottomSheet.Header,
+    'BottomSheet.Panel': BottomSheet.Panel,
+    'BottomSheet.Title': BottomSheet.Title,
+    'BottomSheet.Trigger': BottomSheet.Trigger,
+  },
+  title: 'Overlays/BottomSheet',
 } satisfies Meta<typeof BottomSheet>;
 
 export default meta;
@@ -192,11 +202,12 @@ export const WithForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+// The sheets stay closed: Expo UI's web sheet is a top-layer `<dialog>`, which no frame holds.
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="BottomSheet">
-      <Story.Section title="Snap points">
+      <Story.Section title="Variants and states">
         <Text className="mb-4" tone="muted">
           A number up to 1 is a fraction of the screen&apos;s height, a larger one a height in
           points. Android&apos;s sheet is as tall as the largest and can also rest at half the
@@ -206,4 +217,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

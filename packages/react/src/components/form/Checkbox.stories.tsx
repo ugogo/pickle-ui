@@ -12,7 +12,7 @@ import { Form } from './Form';
 
 const meta = {
   component: Checkbox,
-  title: 'components/Form/Checkbox',
+  title: 'Forms/Checkbox',
 } satisfies Meta<typeof Checkbox>;
 
 export default meta;
@@ -127,11 +127,11 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Checkbox">
-      <Story.Section title="Sizes and states">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={CheckboxStateCell}
           cellWidth="8rem"
@@ -141,4 +141,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

@@ -1,0 +1,17 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+
+import readme from '../README.md?raw';
+import composition from '../skills/pickle-ui-react/references/composition.md?raw';
+
+<Meta title="Getting started" />
+
+{/* The README's install section, so both say the same. */}
+export const install = readme.slice(readme.indexOf('## Install'), readme.indexOf('\n## Documentation'));
+
+# Getting started
+
+<Markdown>{install}</Markdown>
+
+{/* The reference opens with an h1; this page has one already. */}
+
+<Markdown>{composition.replace(/^# /, '## ')}</Markdown>

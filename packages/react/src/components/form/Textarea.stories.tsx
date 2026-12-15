@@ -10,7 +10,7 @@ import { Textarea, type TextareaProps } from './Textarea';
 
 const meta = {
   component: Textarea,
-  title: 'components/Form/Textarea',
+  title: 'Forms/Textarea',
 } satisfies Meta<typeof Textarea>;
 
 export default meta;
@@ -19,10 +19,16 @@ type StoryDefinition = StoryObj<typeof meta>;
 const STATE_COLUMNS = [
   { key: 'empty', label: 'Empty' },
   { key: 'filled', label: 'Filled' },
+  { key: 'hover', label: 'Hover' },
   { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
   { key: 'invalid', label: 'Invalid' },
 ];
+
+const STATE_CLASS_NAMES: Record<string, string> = {
+  focus: 'pseudo-focus-visible',
+  hover: 'pseudo-hover',
+};
 
 const SIZE_ROWS = [
   { key: 'sm', label: 'Small' },
@@ -37,9 +43,9 @@ function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
     <Textarea
       aria-invalid={isInvalid || undefined}
       aria-label={`${row.label} ${column.label}`}
-      className={column.key === 'focus' ? 'pseudo-focus-visible' : undefined}
+      className={STATE_CLASS_NAMES[column.key]}
       defaultValue={
-        column.key === 'filled' || column.key === 'focus'
+        ['filled', 'focus', 'hover'].includes(column.key)
           ? 'Pickle UI grows this field with its content, line after line.'
           : undefined
       }
@@ -77,18 +83,19 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Textarea">
-      <Story.Section title="Sizes and states">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={TextareaMatrixCell}
-          cellWidth="16rem"
+          cellWidth="9rem"
           columns={STATE_COLUMNS}
           rows={SIZE_ROWS}
         />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

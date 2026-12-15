@@ -7,7 +7,13 @@ const meta = {
   // `value` is required, so stories written with `render` need one.
   args: { value: 50 },
   component: Progress,
-  title: 'components/Progress',
+  subcomponents: {
+    'Progress.Indicator': Progress.Indicator,
+    'Progress.Label': Progress.Label,
+    'Progress.Track': Progress.Track,
+    'Progress.Value': Progress.Value,
+  },
+  title: 'Feedback/Progress',
 } satisfies Meta<typeof Progress>;
 
 export default meta;
@@ -47,11 +53,11 @@ export const Default: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="Progress">
-      <Story.Section title="Values">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={ProgressValueCell}
           cellWidth="10rem"
@@ -61,4 +67,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

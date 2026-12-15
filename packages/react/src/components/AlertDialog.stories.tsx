@@ -2,25 +2,40 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import * as React from 'react';
 
-import { AlertDialog, type AlertDialogContentProps, type AlertDialogProps } from './AlertDialog';
+import { AlertDialog, type AlertDialogContentProps } from './AlertDialog';
 import { Button } from './Button';
+import { Dialog } from './Dialog';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
   component: AlertDialog,
-  title: 'components/AlertDialog',
+  subcomponents: {
+    'AlertDialog.Close': AlertDialog.Close,
+    'AlertDialog.Content': AlertDialog.Content,
+    'AlertDialog.Description': AlertDialog.Description,
+    'AlertDialog.Footer': AlertDialog.Footer,
+    'AlertDialog.Header': AlertDialog.Header,
+    'AlertDialog.Title': AlertDialog.Title,
+    'AlertDialog.Trigger': AlertDialog.Trigger,
+  },
+  title: 'Overlays/AlertDialog',
 } satisfies Meta<typeof AlertDialog>;
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const SIZE_COLUMNS: {
+const OPEN_COLUMNS = [
+  { description: 'In a frame that stands for the screen', key: 'open', label: 'Open' },
+];
+
+const SIZE_ROWS: {
+  description: string;
   key: NonNullable<AlertDialogContentProps['size']>;
   label: string;
 }[] = [
-  { key: 'sm', label: 'Small' },
-  { key: 'md', label: 'Medium (default)' },
-  { key: 'lg', label: 'Large' },
+  { description: 'max-w-sm', key: 'sm', label: 'Small' },
+  { description: 'max-w-lg, the default', key: 'md', label: 'Medium' },
+  { description: 'max-w-2xl', key: 'lg', label: 'Large' },
 ];
 
 const CONTENT_ROWS = [
@@ -37,106 +52,68 @@ const CONTENT_ROWS = [
   },
 ];
 
-const CONTENT: Record<
-  string,
-  { action: string; description: string; title: string; trigger: string }
-> = {
+const CONTENT: Record<string, { action: string; description: string; title: string }> = {
   destructive: {
     action: 'Delete project',
     description:
       'This permanently deletes the project and its deployments. This action cannot be undone.',
     title: 'Delete this project?',
-    trigger: 'Delete',
   },
   long: {
     action: 'Archive',
     description: 'Members keep their exported data. You can restore the workspace within 30 days.',
     title: 'Archive this workspace and remove access for every member?',
-    trigger: 'Archive',
   },
   short: {
     action: 'Discard',
     description: 'Your unsaved edits will be lost.',
     title: 'Discard changes?',
-    trigger: 'Discard',
   },
 };
 
-const DISMISSAL_COLUMNS: {
-  description: string;
-  key: 'false' | 'true';
-  label: string;
-}[] = [
-  {
-    description: 'Default',
-    key: 'false',
-    label: 'Backdrop click closes',
-  },
-  {
-    description: 'disablePointerDismissal',
-    key: 'true',
-    label: 'Backdrop click ignored',
-  },
-];
+function ContentCell({ row }: ComponentMatrixCellProps) {
+  return <OpenAlertDialog content={row.key} />;
+}
 
-const DISMISSAL_ROWS = [
-  {
-    description: 'Click outside the dialog once it is open',
-    key: 'backdrop',
-    label: 'Backdrop click',
-  },
-];
-
-function AlertDialogDismissalCell({ column }: ComponentMatrixCellProps) {
-  const disablePointerDismissal: AlertDialogProps['disablePointerDismissal'] =
-    column.key === 'true';
+/**
+ * An alert dialog is always modal: several open at once would lock the page.
+ * `Dialog` shares its context and can be non-modal, so it stands in for the root.
+ */
+function OpenAlertDialog({
+  content,
+  size,
+}: {
+  content: string;
+  size?: AlertDialogContentProps['size'];
+}) {
+  const { action, description, title } = CONTENT[content];
 
   return (
-    <AlertDialog disablePointerDismissal={disablePointerDismissal}>
-      <AlertDialog.Trigger render={<Button variant="outline" />}>Leave page</AlertDialog.Trigger>
-      <AlertDialog.Content>
-        <AlertDialog.Header>
-          <AlertDialog.Title>Leave this page?</AlertDialog.Title>
-          <AlertDialog.Description>
-            {disablePointerDismissal
-              ? 'Clicking outside does nothing. Pick an action.'
-              : 'Clicking outside closes this dialog and keeps you on the page.'}
-          </AlertDialog.Description>
-        </AlertDialog.Header>
-        <AlertDialog.Footer>
-          <AlertDialog.Close render={<Button variant="outline" />}>Stay</AlertDialog.Close>
-          <AlertDialog.Close render={<Button />}>Leave</AlertDialog.Close>
-        </AlertDialog.Footer>
-      </AlertDialog.Content>
-    </AlertDialog>
+    <Story.Frame className="h-64">
+      {(container) => (
+        <Dialog modal={false} open>
+          <AlertDialog.Content initialFocus={false} portalProps={{ container }} size={size}>
+            <AlertDialog.Header>
+              <AlertDialog.Title>{title}</AlertDialog.Title>
+              <AlertDialog.Description>{description}</AlertDialog.Description>
+            </AlertDialog.Header>
+            <AlertDialog.Footer>
+              <AlertDialog.Close render={<Button variant="outline" />}>Cancel</AlertDialog.Close>
+              <AlertDialog.Close
+                render={<Button variant={content === 'destructive' ? 'destructive' : 'default'} />}
+              >
+                {action}
+              </AlertDialog.Close>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </Dialog>
+      )}
+    </Story.Frame>
   );
 }
 
-function AlertDialogMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const content = CONTENT[row.key];
-  const destructive = row.key === 'destructive';
-
-  return (
-    <AlertDialog>
-      <AlertDialog.Trigger
-        render={<Button variant={destructive ? 'outline-destructive' : 'outline'} />}
-      >
-        {content.trigger}
-      </AlertDialog.Trigger>
-      <AlertDialog.Content size={column.key as NonNullable<AlertDialogContentProps['size']>}>
-        <AlertDialog.Header>
-          <AlertDialog.Title>{content.title}</AlertDialog.Title>
-          <AlertDialog.Description>{content.description}</AlertDialog.Description>
-        </AlertDialog.Header>
-        <AlertDialog.Footer>
-          <AlertDialog.Close render={<Button variant="outline" />}>Cancel</AlertDialog.Close>
-          <AlertDialog.Close render={<Button variant={destructive ? 'destructive' : 'default'} />}>
-            {content.action}
-          </AlertDialog.Close>
-        </AlertDialog.Footer>
-      </AlertDialog.Content>
-    </AlertDialog>
-  );
+function SizeCell({ row }: ComponentMatrixCellProps) {
+  return <OpenAlertDialog content="short" size={row.key as AlertDialogContentProps['size']} />;
 }
 
 export const Default: StoryDefinition = {
@@ -202,21 +179,23 @@ export const Pending: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="AlertDialog">
-      <Story.Section title="Sizes and content">
-        <Story.Matrix Cell={AlertDialogMatrixCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={ContentCell}
+          cellClassName="p-0"
+          columns={OPEN_COLUMNS}
+          rows={CONTENT_ROWS}
+        />
       </Story.Section>
 
-      <Story.Section title="Backdrop dismissal">
-        <Story.Matrix
-          Cell={AlertDialogDismissalCell}
-          columns={DISMISSAL_COLUMNS}
-          rows={DISMISSAL_ROWS}
-        />
+      <Story.Section title="Sizes">
+        <Story.Matrix Cell={SizeCell} cellClassName="p-0" columns={OPEN_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

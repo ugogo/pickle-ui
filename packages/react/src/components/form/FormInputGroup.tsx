@@ -10,7 +10,6 @@ function FormInputGroupInput(props: FormInputProps) {
   return <FormInput unstyled {...props} />;
 }
 
-/** With several inputs, put it in a `Form.Fieldset`: a `Form.Field` holds one control. */
 function FormInputGroupRoot(props: FormInputGroupProps) {
   return <InputGroup {...props} />;
 }
@@ -19,6 +18,7 @@ function FormInputGroupTextarea(props: FormTextareaProps) {
   return <FormTextarea unstyled {...props} />;
 }
 
+/** With several inputs, put it in a `Form.Fieldset`: a `Form.Field` holds one control. */
 const FormInputGroup = Object.assign(FormInputGroupRoot, {
   Addon: InputGroup.Addon,
   Button: InputGroup.Button,

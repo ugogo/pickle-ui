@@ -9,7 +9,15 @@ import { Text } from './Text';
 
 const meta = {
   component: ScrollArea,
-  title: 'components/ScrollArea',
+  subcomponents: {
+    'ScrollArea.Content': ScrollArea.Content,
+    'ScrollArea.Corner': ScrollArea.Corner,
+    'ScrollArea.Root': ScrollArea.Root,
+    'ScrollArea.Scrollbar': ScrollArea.Scrollbar,
+    'ScrollArea.Thumb': ScrollArea.Thumb,
+    'ScrollArea.Viewport': ScrollArea.Viewport,
+  },
+  title: 'Layout/ScrollArea',
 } satisfies Meta<typeof ScrollArea>;
 
 export default meta;
@@ -105,11 +113,11 @@ export const Default: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-5xl" title="ScrollArea">
-      <Story.Section title="Orientations">
+      <Story.Section title="Variants and states">
         <Story.Matrix Cell={OrientationCell} columns={ORIENTATION_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
 
@@ -129,4 +137,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

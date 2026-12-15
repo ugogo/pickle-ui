@@ -40,6 +40,7 @@ export type BadgeProps = React.ComponentProps<typeof View> &
     labelClassName?: string;
   };
 
+/** A short label that tells a status, a count or a category. */
 export function Badge({
   children,
   className,

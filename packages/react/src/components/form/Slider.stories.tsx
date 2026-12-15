@@ -9,7 +9,12 @@ import { Slider } from './Slider';
 
 const meta = {
   component: Slider,
-  title: 'components/Form/Slider',
+  subcomponents: {
+    'Slider.Label': Slider.Label,
+    'Slider.Marks': Slider.Marks,
+    'Slider.Value': Slider.Value,
+  },
+  title: 'Forms/Slider',
 } satisfies Meta<typeof Slider>;
 
 export default meta;
@@ -19,6 +24,7 @@ const MODE_ROWS = [
   { key: 'single', label: 'Single value' },
   { key: 'range', label: 'Range' },
   { key: 'labeled', label: 'With label' },
+  { description: 'The same ring on hover and while dragging', key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
@@ -41,6 +47,7 @@ function SliderPreview({ columnKey, rowKey }: { columnKey: string; rowKey: strin
     <div className="w-full min-w-48">
       <Slider
         aria-label={`${rowKey} ${columnKey}`}
+        classNames={{ thumb: rowKey === 'focus' ? 'pseudo-hover' : undefined }}
         defaultValue={value}
         disabled={rowKey === 'disabled'}
         max={max}
@@ -96,14 +103,14 @@ export const Controlled: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Slider">
-      <Story.Section title="Modes and scales">
+      <Story.Section title="Variants and states">
         <Story.Matrix Cell={SliderMatrixCell} columns={SCALE_COLUMNS} rows={MODE_ROWS} />
       </Story.Section>
-      <Story.Section title="Anatomy">
+      <Story.Section title="Edge cases">
         <Story.Anatomy
           legend={[
             {
@@ -149,4 +156,5 @@ export const All: StoryDefinition = {
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };

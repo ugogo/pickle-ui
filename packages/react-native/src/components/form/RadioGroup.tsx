@@ -146,6 +146,7 @@ function RadioGroupRoot({
   );
 }
 
+/** Picks one option among a few that stay visible. */
 const RadioGroup = Object.assign(RadioGroupRoot, {
   Item: RadioGroupItem,
 });

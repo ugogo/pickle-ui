@@ -101,6 +101,7 @@ function GroupText({ className, render, ...props }: GroupTextProps) {
   });
 }
 
+/** Joins buttons and fields that belong together into one control. */
 const Group = Object.assign(GroupRoot, {
   Separator: GroupSeparator,
   Text: GroupText,

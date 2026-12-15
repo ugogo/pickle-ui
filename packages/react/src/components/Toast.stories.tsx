@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { Toast as ToastPrimitive } from '@base-ui/react/toast';
 import * as React from 'react';
 
 import { Button } from './Button';
@@ -8,7 +9,7 @@ import { Toast, type ToastProviderProps } from './Toast';
 
 const meta = {
   component: Toast.Provider,
-  title: 'components/Toast',
+  title: 'Feedback/Toast',
 } satisfies Meta<typeof Toast.Provider>;
 
 export default meta;
@@ -45,53 +46,68 @@ const HORIZONTAL_COLUMNS = [
   { description: 'Also swipes right', key: 'right', label: 'Right' },
 ];
 
-/** The position of `All`'s one provider, and its setter. */
-const PositionContext = React.createContext<[Position, (position: Position) => void]>([
-  'bottom-right',
-  () => undefined,
-]);
+type ToastOptions = Parameters<typeof Toast.manager.add>[0];
 
-function PositionCell({ column, row }: ComponentMatrixCellProps) {
-  const [position, setPosition] = React.useContext(PositionContext);
-  const value = `${row.key}-${column.key}` as Position;
+/** Adds its toast once, and keeps it open. */
+function AddToast(options: ToastOptions) {
+  const { add } = Toast.useToast();
+  const added = React.useRef(false);
+
+  React.useEffect(() => {
+    if (added.current) return;
+
+    added.current = true;
+    add({ ...options, timeout: 0 });
+  }, [add, options]);
+
+  return null;
+}
+
+/** A provider of its own per cell, as each shows one toast. */
+function OpenToast({
+  className,
+  position,
+  ...options
+}: ToastOptions & { className: string; position?: Position }) {
+  const [manager] = React.useState(() => ToastPrimitive.createToastManager());
 
   return (
-    <Button
-      onClick={() => {
-        setPosition(value);
-        Toast.manager.add({ title: `Toasts now appear ${value}` });
-      }}
-      variant={value === position ? 'default' : 'outline'}
-    >
-      {value}
-    </Button>
+    <Story.Frame className={className}>
+      {(container) => (
+        <Toast.Provider portalProps={{ container }} position={position} toastManager={manager}>
+          <AddToast {...options} />
+        </Toast.Provider>
+      )}
+    </Story.Frame>
+  );
+}
+
+function PositionCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <OpenToast
+      className="h-40"
+      position={`${row.key}-${column.key}` as Position}
+      title="Changes saved"
+    />
   );
 }
 
 function TypeCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Button
-      onClick={() => {
-        const id = Toast.manager.add({
-          actionProps:
-            column.key === 'action'
-              ? { children: 'Undo', onClick: () => Toast.manager.close(id) }
-              : undefined,
-          description: column.key === 'title' ? undefined : 'Your changes have been saved.',
-          title: `${row.label} toast`,
-          type: row.key === 'default' ? undefined : row.key,
-        });
-      }}
-      variant="outline"
-    >
-      Show
-    </Button>
+    <OpenToast
+      actionProps={column.key === 'action' ? { children: 'Undo' } : undefined}
+      className="h-28"
+      description={column.key === 'title' ? undefined : 'Your changes have been saved.'}
+      title={`${row.label} toast`}
+      type={row.key === 'default' ? undefined : row.key}
+    />
   );
 }
 
 /**
  * Mount one `Toast.Provider` near the root of the app: the decorator stands for
- * it here. A component under it adds toasts with `Toast.useToast()`.
+ * it here. A component under it adds toasts with `Toast.useToast()`, or anywhere with
+ * `Toast.manager`. `add` returns the toast's id, which `close` and `update` take.
  */
 export const Default: StoryDefinition = {
   decorators: [
@@ -174,25 +190,29 @@ export const WithManager: StoryDefinition = {
   ),
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
-  render: () => {
-    const state = React.useState<Position>('bottom-right');
-
-    return (
-      <PositionContext.Provider value={state}>
-        <Toast.Provider position={state[0]}>
-          <Story.Layout className="max-w-5xl" title="Toast">
-            <Story.Section title="Types">
-              <Story.Matrix Cell={TypeCell} columns={CONTENT_COLUMNS} rows={TYPE_ROWS} />
-            </Story.Section>
-
-            <Story.Section title="Positions">
-              <Story.Matrix Cell={PositionCell} columns={HORIZONTAL_COLUMNS} rows={VERTICAL_ROWS} />
-            </Story.Section>
-          </Story.Layout>
-        </Toast.Provider>
-      </PositionContext.Provider>
-    );
-  },
+  render: () => (
+    <Story.Layout className="max-w-6xl" title="Toast">
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={TypeCell}
+          cellClassName="p-0"
+          cellWidth="18rem"
+          columns={CONTENT_COLUMNS}
+          rows={TYPE_ROWS}
+          title="Types"
+        />
+        <Story.Matrix
+          Cell={PositionCell}
+          cellClassName="p-0"
+          cellWidth="18rem"
+          columns={HORIZONTAL_COLUMNS}
+          rows={VERTICAL_ROWS}
+          title="Positions"
+        />
+      </Story.Section>
+    </Story.Layout>
+  ),
+  tags: ['!autodocs'],
 };

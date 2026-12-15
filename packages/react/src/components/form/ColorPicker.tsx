@@ -24,6 +24,7 @@ type ColorPickerInputProps = ComponentProps<typeof ColorPickerInput>;
 type ColorPickerSwatchProps = ComponentProps<typeof ColorPickerSwatch>;
 type ColorPickerTriggerProps = ComponentProps<typeof ColorPickerTrigger>;
 
+/** Picks a color in HEX, RGB, HSL or HSB, in a popover or `inline`. */
 const ColorPicker = Object.assign(ColorPickerRoot, {
   AlphaSlider: ColorPickerAlphaSlider,
   Area: ColorPickerArea,

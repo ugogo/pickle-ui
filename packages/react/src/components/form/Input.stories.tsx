@@ -12,7 +12,7 @@ import { Input } from './Input';
 
 const meta = {
   component: Input,
-  title: 'components/Form/Input',
+  title: 'Forms/Input',
 } satisfies Meta<typeof Input>;
 
 export default meta;
@@ -21,10 +21,16 @@ type StoryDefinition = StoryObj<typeof meta>;
 const STATE_COLUMNS = [
   { key: 'empty', label: 'Empty' },
   { key: 'filled', label: 'Filled' },
+  { key: 'hover', label: 'Hover' },
   { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
   { key: 'invalid', label: 'Invalid' },
 ];
+
+const STATE_CLASS_NAMES: Record<string, string> = {
+  focus: 'pseudo-focus-visible',
+  hover: 'pseudo-hover',
+};
 
 const TYPE_ROWS = [
   { description: 'General text input', key: 'text', label: 'Text' },
@@ -47,9 +53,9 @@ function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
     <Input
       aria-invalid={isInvalid || undefined}
       aria-label={`${row.label} ${column.label}`}
-      className={column.key === 'focus' ? 'pseudo-focus-visible' : undefined}
+      className={STATE_CLASS_NAMES[column.key]}
       defaultValue={
-        column.key === 'filled' || column.key === 'focus'
+        ['filled', 'focus', 'hover'].includes(column.key)
           ? row.key === 'email'
             ? 'hello@pickle.dev'
             : 'Pickle UI'
@@ -109,14 +115,14 @@ export const InForm: StoryDefinition = {
   },
 };
 
-export const All: StoryDefinition = {
+export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Input">
-      <Story.Section title="Types and states">
+      <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={InputMatrixCell}
-          cellWidth="16rem"
+          cellWidth="9rem"
           columns={STATE_COLUMNS}
           rows={TYPE_ROWS}
         />
@@ -125,11 +131,12 @@ export const All: StoryDefinition = {
       <Story.Section title="Sizes">
         <Story.Matrix
           Cell={InputSizeCell}
-          cellWidth="20rem"
+          cellWidth="18rem"
           columns={SIZE_COLUMNS}
           rows={SIZE_ROWS}
         />
       </Story.Section>
     </Story.Layout>
   ),
+  tags: ['!autodocs'],
 };
