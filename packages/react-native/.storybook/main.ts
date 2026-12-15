@@ -42,6 +42,8 @@ const config: StorybookConfig = {
       ],
     },
   ],
+  // Docgen needs a TypeScript JS API, which 7.0 lacks: drop this on TypeScript 7.1.
+  typescript: { docgenSpecifier: '@typescript/typescript6' },
   viteFinal: (viteConfig) => ({
     ...viteConfig,
     optimizeDeps: {
