@@ -18,4 +18,9 @@ describe('cn', () => {
       expect(cn(size, 'text-foreground')).toBe(`${size} text-foreground`);
     }
   });
+
+  it('keeps an earlier line height next to a font size, as Tailwind CSS v4 does', () => {
+    expect(cn('leading-3', 'text-sm')).toBe('leading-3 text-sm');
+    expect(cn('leading-3', 'text-sm/6')).toBe('text-sm/6');
+  });
 });
