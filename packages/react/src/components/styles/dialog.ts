@@ -36,7 +36,7 @@ const dialog = tv({
       // With a `Panel`, the popup fits the viewport and the panel scrolls.
       'has-data-[slot=dialog-panel]:max-h-full',
     ],
-    title: [textVariants({ variant: 'h4' }), 'font-heading leading-snug'],
+    title: [textVariants({ variant: 'h4' }), 'font-heading leading-snug font-medium'],
     viewport: 'fixed inset-0 z-50 flex flex-col items-center overflow-y-auto p-4 sm:p-6',
   },
   variants: {

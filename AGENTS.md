@@ -130,8 +130,8 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - `data-size` only holds a name from the size scale (`xs`, `sm`, `md`, `lg`, `xl`; default `md`), never a number. A prop that also accepts a number (`Input`'s native `size`) writes the scale size it renders.
   - Font weight follows what the text does, on web and native:
     - **400** (the default, no class): text you read: body, descriptions, values, table cells, error messages, tooltips.
-    - **500** (`font-medium`): text you act on or that names something: buttons, tabs, items, chips, badges, labels, group labels, table headers, a compact part's title (`Alert.Title`, `Toast.Title`).
-    - **600** (`font-semibold`): headings, through `Text`'s `h1`–`h4` or a title that is one (`Card.Title`, `Dialog.Title`).
+    - **500** (`font-medium`): text you act on or that names something: buttons, tabs, items, chips, badges, labels, group labels, table headers, a compact part's or an overlay's title (`Alert.Title`, `Toast.Title`, `Dialog.Title`, `Drawer.Title`).
+    - **600** (`font-semibold`): headings, through `Text`'s `h1`–`h4` or a title that is one (`Card.Title`).
     - Never set 500 on running text: a font without that weight falls back to 400 or 700 on Android.
   - `classNames` is only for a facade that renders several nested parts from one set of props (`Slider`). Elsewhere consumers reach a part from `className`, through its `data-slot` (`*:data-[slot=switch-thumb]:bg-info`). React Native has no such selector, so its components keep `classNames`.
 - **Overlays** (Popover, Dialog, Menu, Tooltip…): `Content` owns the portal, the positioner or backdrop, and the popup, so consumers write `<X.Content>` and nothing else. It accepts the positioner's `side`, `align`, `sideOffset` and `alignOffset` with the library's defaults.
