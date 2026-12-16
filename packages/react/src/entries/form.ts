@@ -1,6 +1,7 @@
 export { Form } from '../components/form/Form';
 export type {
   FormAutocompleteProps,
+  FormCheckboxCardsProps,
   FormCheckboxGroupProps,
   FormCheckboxProps,
   FormDescriptionProps,
@@ -11,6 +12,7 @@ export type {
   FormInputProps,
   FormLabelProps,
   FormProps,
+  FormRadioCardsProps,
   FormRadioGroupProps,
   FormSelectProps,
   FormSwitchProps,
