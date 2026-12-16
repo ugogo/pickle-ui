@@ -2,16 +2,16 @@ import { createContext, use, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { tv } from '../../lib/tv';
-import { choice, choiceHitSlop } from '../helpers/choice';
-import { ChoiceItemContent } from '../helpers/ChoiceItemContent';
+import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
+import { OptionCardContent } from '../helpers/OptionCardContent';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
 
 // Same slots, classes and order as `RadioCards` in @pickle-ui/react, with the cards' look from
-// `choice`. Native has no `::after`, so `indicatorDot` draws the web's `after:` dot. React Native
-// has no CSS grid: lay the cards out with `flex-row flex-wrap` and a `basis-*` on each card.
+// `optionCard`. Native has no `::after`, so `indicatorDot` draws the web's `after:` dot. React
+// Native has no CSS grid: lay the cards out with `flex-row flex-wrap` and a `basis-*` on each card.
 const radioCards = tv({
-  extend: choice,
+  extend: optionCard,
   slots: {
     base: 'gap-2',
     indicator: [
@@ -45,7 +45,7 @@ export type RadioCardsIndicatorProps = React.ComponentProps<typeof View>;
 export type RadioCardsItemProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
   /** Free content. Text is wrapped in the card's label; other children sit on its first line. */
   children?: React.ReactNode;
-  /** Marks the choice as invalid, like the web's `aria-invalid`. */
+  /** Marks the card as invalid, like the web's `aria-invalid`. */
   invalid?: boolean;
   value: string;
 };
@@ -93,16 +93,16 @@ function RadioCardsItem({
         aria-checked={checked}
         aria-disabled={disabled}
         className={styles.item({ checked, className, invalid: invalid || group.invalid })}
-        hitSlop={choiceHitSlop}
+        hitSlop={optionCardHitSlop}
         onPress={() => group.onSelect(value)}
         role="radio"
         {...props}
         // After the spread, so the group's `disabled` reaches the item.
         disabled={disabled}
       >
-        <ChoiceItemContent checked={checked} invalid={invalid || group.invalid}>
+        <OptionCardContent checked={checked} invalid={invalid || group.invalid}>
           {children}
-        </ChoiceItemContent>
+        </OptionCardContent>
       </Pressable>
     </RadioCardsItemContext>
   );

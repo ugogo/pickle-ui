@@ -102,7 +102,7 @@ describe('CheckboxCards', () => {
       'className',
       expect.stringContaining('basis-1/2'),
     );
-    expect(opacities('choice-checked')).toEqual([1, 0]);
+    expect(opacities('option-card-checked')).toEqual([1, 0]);
     expect(opacities('checkbox-fill')).toEqual([1, 0]);
   });
 

@@ -78,7 +78,7 @@ describe('RadioCards', () => {
       </RadioCards>,
     );
     const opacities = screen
-      .getAllByTestId('choice-checked')
+      .getAllByTestId('option-card-checked')
       .map((view) => StyleSheet.flatten(view.props.style).opacity);
 
     expect(screen.getByRole('radio', { name: 'Pro' })).toHaveProp(

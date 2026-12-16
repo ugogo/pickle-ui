@@ -1,14 +1,14 @@
 import { Children } from 'react';
 import { Animated, Text, View } from 'react-native';
 
-import { choice } from './choice';
 import { useAnimatedTo } from './motion';
+import { optionCard } from './optionCard';
 
 /**
  * A card's content: the checked layer, then its children, with text in the card's label and each
  * element on the first line.
  */
-export function ChoiceItemContent({
+export function OptionCardContent({
   checked,
   children,
   invalid,
@@ -17,7 +17,7 @@ export function ChoiceItemContent({
   children?: React.ReactNode;
   invalid: boolean;
 }) {
-  const styles = choice({ invalid });
+  const styles = optionCard({ invalid });
   const opacity = useAnimatedTo({ duration: 150, toValue: checked ? 1 : 0 });
 
   return (
@@ -26,7 +26,7 @@ export function ChoiceItemContent({
         className={styles.itemChecked()}
         pointerEvents="none"
         style={{ opacity }}
-        testID="choice-checked"
+        testID="option-card-checked"
       />
       {Children.map(children, (child) =>
         typeof child === 'string' || typeof child === 'number' ? (

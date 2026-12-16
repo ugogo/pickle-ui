@@ -2,16 +2,16 @@ import { createContext, use, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { tv } from '../../lib/tv';
-import { choice, choiceHitSlop } from '../helpers/choice';
-import { ChoiceItemContent } from '../helpers/ChoiceItemContent';
+import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
+import { OptionCardContent } from '../helpers/OptionCardContent';
 import { useControllableState } from '../helpers/useControllableState';
 import { CheckboxBox } from './Checkbox';
 
-// Same slots as `CheckboxCards` in @pickle-ui/react, with the cards' look from `choice`. The
-// indicator is `Checkbox`'s own animated box: it fills, then its check wipes in. React Native has no
-// CSS grid: lay the cards out with `flex-row flex-wrap` and a `basis-*` on each card.
+// Same slots as `CheckboxCards` in @pickle-ui/react, with the cards' look from `optionCard`. The
+// indicator is `Checkbox`'s own animated box: it fills, then its check wipes in. React Native has
+// no CSS grid: lay the cards out with `flex-row flex-wrap` and a `basis-*` on each card.
 const checkboxCards = tv({
-  extend: choice,
+  extend: optionCard,
   slots: {
     base: 'gap-2',
   },
@@ -34,7 +34,7 @@ export type CheckboxCardsIndicatorProps = Omit<React.ComponentProps<typeof View>
 export type CheckboxCardsItemProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
   /** Free content. Text is wrapped in the card's label; other children sit on its first line. */
   children?: React.ReactNode;
-  /** Marks the choice as invalid, like the web's `aria-invalid`. */
+  /** Marks the card as invalid, like the web's `aria-invalid`. */
   invalid?: boolean;
   value: string;
 };
@@ -87,16 +87,16 @@ function CheckboxCardsItem({
         aria-checked={checked}
         aria-disabled={disabled}
         className={styles.item({ checked, className, invalid: invalid || group.invalid })}
-        hitSlop={choiceHitSlop}
+        hitSlop={optionCardHitSlop}
         onPress={() => group.onToggle(value)}
         role="checkbox"
         {...props}
         // After the spread, so the group's `disabled` reaches the item.
         disabled={disabled}
       >
-        <ChoiceItemContent checked={checked} invalid={invalid || group.invalid}>
+        <OptionCardContent checked={checked} invalid={invalid || group.invalid}>
           {children}
-        </ChoiceItemContent>
+        </OptionCardContent>
       </Pressable>
     </CheckboxCardsItemContext>
   );

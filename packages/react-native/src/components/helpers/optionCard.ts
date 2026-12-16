@@ -1,10 +1,11 @@
 import { tv } from '../../lib/tv';
 
 /**
- * Shared look for the cards of `RadioCards` and `CheckboxCards`, like the web's `choice`. `checked`
- * and `invalid` stand in for `data-checked` and `aria-invalid`, and `active:` for `hover:`.
+ * Shared look for the cards of `RadioCards` and `CheckboxCards`, like the web's `optionCard`.
+ * `checked` and `invalid` stand in for `data-checked` and `aria-invalid`, and `active:` for
+ * `hover:`.
  */
-export const choice = tv({
+export const optionCard = tv({
   slots: {
     item: [
       'flex-row items-start gap-2',
@@ -40,4 +41,4 @@ export const choice = tv({
 });
 
 /** Stretches a card under 44pt, such as one line of text in `p-3`, to a 44pt touch target. */
-export const choiceHitSlop = { bottom: 2, top: 2 };
+export const optionCardHitSlop = { bottom: 2, top: 2 };

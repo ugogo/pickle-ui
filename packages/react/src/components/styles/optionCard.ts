@@ -3,7 +3,7 @@ import { focus } from './focus';
 import { touch } from './touch';
 
 /** Shared look for the cards of `RadioCards` and `CheckboxCards`; not part of the public API. */
-const choice = {
+const optionCard = {
   /** The card, which is the radio or the checkbox itself. */
   item: cn(
     focus.ring,
@@ -29,4 +29,4 @@ const choice = {
   ),
 };
 
-export { choice };
+export { optionCard };

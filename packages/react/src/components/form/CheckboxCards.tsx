@@ -8,7 +8,7 @@ import * as React from 'react';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
-import { choice } from '../styles/choice';
+import { optionCard } from '../styles/optionCard';
 
 const checkboxCards = tv({
   slots: {
@@ -32,7 +32,7 @@ const checkboxCards = tv({
       'in-data-unchecked:delay-100 in-data-unchecked:duration-0',
       'motion-reduce:transition-none',
     ],
-    item: choice.item,
+    item: optionCard.item,
   },
 });
 

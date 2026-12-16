@@ -7,7 +7,7 @@ import * as React from 'react';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
-import { choice } from '../styles/choice';
+import { optionCard } from '../styles/optionCard';
 
 const radioCards = tv({
   slots: {
@@ -25,7 +25,7 @@ const radioCards = tv({
       'motion-reduce:transition-none motion-reduce:after:transition-none',
       'data-unchecked:after:scale-50 data-unchecked:after:opacity-0',
     ],
-    item: choice.item,
+    item: optionCard.item,
   },
 });
 
