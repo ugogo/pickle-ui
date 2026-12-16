@@ -23,4 +23,9 @@ describe('cn', () => {
     expect(cn('leading-3', 'text-sm')).toBe('leading-3 text-sm');
     expect(cn('leading-3', 'text-sm/6')).toBe('text-sm/6');
   });
+
+  it('drops a wrapping style before a later truncate', () => {
+    expect(cn('text-balance', 'truncate')).toBe('truncate');
+    expect(cn('truncate', 'text-pretty')).toBe('truncate text-pretty');
+  });
 });
