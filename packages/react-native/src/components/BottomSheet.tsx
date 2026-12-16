@@ -24,7 +24,7 @@ const bottomSheet = tv({
     // focus ring at the top isn't clipped by the scroll view.
     panel: '-mt-1 shrink',
     panelContent: 'px-6 pt-1 pb-6',
-    title: 'font-heading leading-snug',
+    title: 'font-heading leading-snug font-medium',
   },
   variants: {
     hasCloseButton: {
