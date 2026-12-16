@@ -1,8 +1,9 @@
-import { Children, createContext, use, useMemo } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { createContext, use, useMemo } from 'react';
+import { Pressable, View } from 'react-native';
 
 import { tv } from '../../lib/tv';
 import { choice, choiceHitSlop } from '../helpers/choice';
+import { ChoiceItemContent } from '../helpers/ChoiceItemContent';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
 
@@ -42,7 +43,7 @@ const RadioCardsItemContext = createContext(false);
 export type RadioCardsIndicatorProps = React.ComponentProps<typeof View>;
 
 export type RadioCardsItemProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
-  /** Free content. Text is wrapped in the card's label; other children render as they are. */
+  /** Free content. Text is wrapped in the card's label; other children sit on its first line. */
   children?: React.ReactNode;
   /** Marks the choice as invalid, like the web's `aria-invalid`. */
   invalid?: boolean;
@@ -99,13 +100,9 @@ function RadioCardsItem({
         // After the spread, so the group's `disabled` reaches the item.
         disabled={disabled}
       >
-        {Children.map(children, (child) =>
-          typeof child === 'string' || typeof child === 'number' ? (
-            <Text className={styles.itemLabel()}>{child}</Text>
-          ) : (
-            child
-          ),
-        )}
+        <ChoiceItemContent checked={checked} invalid={invalid || group.invalid}>
+          {children}
+        </ChoiceItemContent>
       </Pressable>
     </RadioCardsItemContext>
   );

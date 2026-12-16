@@ -130,8 +130,8 @@ export const InForm: StoryDefinition = {
       >
         <Form.Field label="Alerts" name="alerts">
           <Form.CheckboxCards>
-            <Form.CheckboxCards.Item className="items-start" value="meals">
-              <Form.CheckboxCards.Indicator className="mt-0.5" />
+            <Form.CheckboxCards.Item value="meals">
+              <Form.CheckboxCards.Indicator />
               <View className="shrink">
                 <Text weight="bold">Meals</Text>
                 <Text tone="muted" variant="small">
@@ -139,8 +139,8 @@ export const InForm: StoryDefinition = {
                 </Text>
               </View>
             </Form.CheckboxCards.Item>
-            <Form.CheckboxCards.Item className="items-start" value="vet">
-              <Form.CheckboxCards.Indicator className="mt-0.5" />
+            <Form.CheckboxCards.Item value="vet">
+              <Form.CheckboxCards.Indicator />
               <View className="shrink">
                 <Text weight="bold">Vet visits</Text>
                 <Text tone="muted" variant="small">

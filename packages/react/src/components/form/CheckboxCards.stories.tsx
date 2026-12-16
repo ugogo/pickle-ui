@@ -117,8 +117,8 @@ export const InForm: StoryDefinition = {
       <Form className="max-w-md" form={form} onSubmit={() => form.reset()}>
         <Form.Field label="Alerts" name="alerts">
           <Form.CheckboxCards className="sm:grid-cols-2">
-            <Form.CheckboxCards.Item className="items-start" value="meals">
-              <Form.CheckboxCards.Indicator className="mt-0.5" />
+            <Form.CheckboxCards.Item value="meals">
+              <Form.CheckboxCards.Indicator />
               <div>
                 <Text weight="bold">Meals</Text>
                 <Text tone="muted" variant="small">
@@ -126,8 +126,8 @@ export const InForm: StoryDefinition = {
                 </Text>
               </div>
             </Form.CheckboxCards.Item>
-            <Form.CheckboxCards.Item className="items-start" value="vet">
-              <Form.CheckboxCards.Indicator className="mt-0.5" />
+            <Form.CheckboxCards.Item value="vet">
+              <Form.CheckboxCards.Indicator />
               <div>
                 <Text weight="bold">Vet visits</Text>
                 <Text tone="muted" variant="small">

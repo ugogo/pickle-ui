@@ -1,33 +1,19 @@
-import { Children, createContext, use, useMemo } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { createContext, use, useMemo } from 'react';
+import { Pressable, View } from 'react-native';
 
 import { tv } from '../../lib/tv';
 import { choice, choiceHitSlop } from '../helpers/choice';
-import { Pop } from '../helpers/Pop';
+import { ChoiceItemContent } from '../helpers/ChoiceItemContent';
 import { useControllableState } from '../helpers/useControllableState';
+import { CheckboxBox } from './Checkbox';
 
-// Same slots, classes and order as `CheckboxCards` in @pickle-ui/react, with the cards' look from
-// `choice`. Without SVG, `indicatorCheck` is the bottom and right borders of a rotated box, as in
-// `Checkbox`. React Native has no CSS grid: lay the cards out with `flex-row flex-wrap` and a
-// `basis-*` on each card.
+// Same slots as `CheckboxCards` in @pickle-ui/react, with the cards' look from `choice`. The
+// indicator is `Checkbox`'s own animated box: it fills, then its check wipes in. React Native has no
+// CSS grid: lay the cards out with `flex-row flex-wrap` and a `basis-*` on each card.
 const checkboxCards = tv({
   extend: choice,
   slots: {
     base: 'gap-2',
-    indicator: [
-      'border-input bg-background size-4.5 shrink-0 rounded-[4px] border',
-      'items-center justify-center',
-    ],
-    indicatorCheck: [
-      'border-primary-foreground -mt-px rotate-45',
-      'h-[9px] w-[5px] border-b-[1.5px] border-r-[1.5px]',
-    ],
-  },
-  variants: {
-    checked: {
-      false: { indicator: 'dark:bg-input/32' },
-      true: { indicator: 'border-primary bg-primary' },
-    },
   },
 });
 
@@ -43,10 +29,10 @@ type CheckboxCardsContextValue = {
 const CheckboxCardsContext = createContext<CheckboxCardsContextValue | null>(null);
 const CheckboxCardsItemContext = createContext(false);
 
-export type CheckboxCardsIndicatorProps = React.ComponentProps<typeof View>;
+export type CheckboxCardsIndicatorProps = Omit<React.ComponentProps<typeof View>, 'children'>;
 
 export type CheckboxCardsItemProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
-  /** Free content. Text is wrapped in the card's label; other children render as they are. */
+  /** Free content. Text is wrapped in the card's label; other children sit on its first line. */
   children?: React.ReactNode;
   /** Marks the choice as invalid, like the web's `aria-invalid`. */
   invalid?: boolean;
@@ -63,15 +49,19 @@ export type CheckboxCardsProps = React.ComponentProps<typeof View> & {
   value?: string[];
 };
 
-function CheckboxCardsIndicator({ className, ...props }: CheckboxCardsIndicatorProps) {
+function CheckboxCardsIndicator(props: CheckboxCardsIndicatorProps) {
   const checked = use(CheckboxCardsItemContext);
 
+  // The card fades when disabled and shows the error, so the box stays plain.
   return (
-    <View className={styles.indicator({ checked, className })} {...props}>
-      <Pop visible={checked}>
-        <View className={styles.indicatorCheck()} />
-      </Pop>
-    </View>
+    <CheckboxBox
+      checked={checked}
+      disabled={false}
+      indeterminate={false}
+      invalid={false}
+      size="md"
+      {...props}
+    />
   );
 }
 
@@ -104,13 +94,9 @@ function CheckboxCardsItem({
         // After the spread, so the group's `disabled` reaches the item.
         disabled={disabled}
       >
-        {Children.map(children, (child) =>
-          typeof child === 'string' || typeof child === 'number' ? (
-            <Text className={styles.itemLabel()}>{child}</Text>
-          ) : (
-            child
-          ),
-        )}
+        <ChoiceItemContent checked={checked} invalid={invalid || group.invalid}>
+          {children}
+        </ChoiceItemContent>
       </Pressable>
     </CheckboxCardsItemContext>
   );

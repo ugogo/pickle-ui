@@ -8,10 +8,13 @@ const choice = {
   item: cn(
     focus.ring,
     touch.target,
-    'relative flex cursor-pointer items-center gap-2 text-start text-sm',
+    // Content starts at the top: the indicators and direct icons center on the first line.
+    'relative flex cursor-pointer items-start gap-2 text-start text-sm',
     'border-input bg-background rounded-lg border p-3',
     'transition-[background-color,border-color,box-shadow,scale]',
-    'motion-safe:active:scale-[0.96]',
+    'duration-150 ease-out motion-reduce:transition-none',
+    // Less than a button's 0.96: a card is wider, so the same scale moves its edges further.
+    'motion-safe:active:scale-[0.98]',
     'hover:bg-accent dark:bg-input/32 dark:hover:bg-input/64',
     'data-checked:border-primary data-checked:bg-accent',
     'data-disabled:cursor-not-allowed data-disabled:opacity-64',
@@ -22,7 +25,7 @@ const choice = {
     'aria-invalid:ring-[3px]',
     'dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
     "[&_svg:not([class*='size-'])]:size-4",
-    '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+    '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&>svg]:my-0.5',
   ),
 };
 

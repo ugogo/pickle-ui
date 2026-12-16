@@ -124,8 +124,8 @@ export const InForm: StoryDefinition = {
       <Form className="max-w-md" form={form} onSubmit={(values) => setSaved(values.plan)}>
         <Form.Field label="Plan" name="plan">
           <Form.RadioCards>
-            <Form.RadioCards.Item className="items-start" value="solo">
-              <Form.RadioCards.Indicator className="mt-0.5" />
+            <Form.RadioCards.Item value="solo">
+              <Form.RadioCards.Indicator />
               <View className="shrink">
                 <Text weight="bold">Solo</Text>
                 <Text tone="muted" variant="small">
@@ -133,8 +133,8 @@ export const InForm: StoryDefinition = {
                 </Text>
               </View>
             </Form.RadioCards.Item>
-            <Form.RadioCards.Item className="items-start" value="family">
-              <Form.RadioCards.Indicator className="mt-0.5" />
+            <Form.RadioCards.Item value="family">
+              <Form.RadioCards.Indicator />
               <View className="shrink">
                 <Text weight="bold">Family</Text>
                 <Text tone="muted" variant="small">

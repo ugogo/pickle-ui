@@ -133,7 +133,8 @@ export function Checkbox({
   );
 }
 
-function CheckboxBox({
+/** The animated box of a `Checkbox`, which `CheckboxCards.Indicator` draws too. */
+export function CheckboxBox({
   checked,
   className,
   disabled,
@@ -141,7 +142,8 @@ function CheckboxBox({
   indicatorClassName,
   invalid,
   size,
-}: {
+  ...props
+}: Omit<React.ComponentProps<typeof View>, 'children'> & {
   checked: boolean;
   className?: string;
   disabled: boolean;
@@ -172,6 +174,7 @@ function CheckboxBox({
         invalid,
         size,
       })}
+      {...props}
     >
       <Animated.View
         className={styles.fill()}

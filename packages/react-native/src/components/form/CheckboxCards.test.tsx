@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { useForm } from 'react-hook-form';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { z } from 'zod/v4';
 
 import { CheckboxCards } from './CheckboxCards';
@@ -82,31 +82,28 @@ describe('CheckboxCards', () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
-  it('draws the card and its indicator checked, and merges className last', async () => {
+  it('shows the checked layer and fills the indicator of a checked card only', async () => {
     await render(
       <CheckboxCards defaultValue={['pro']}>
-        <CheckboxCards.Item className="items-start" value="pro">
-          <CheckboxCards.Indicator testID="pro" />
+        <CheckboxCards.Item className="basis-1/2" value="pro">
+          <CheckboxCards.Indicator />
           Pro
         </CheckboxCards.Item>
         <CheckboxCards.Item value="free">
-          <CheckboxCards.Indicator testID="free" />
+          <CheckboxCards.Indicator />
           Free
         </CheckboxCards.Item>
       </CheckboxCards>,
     );
-    const pro = screen.getByRole('checkbox', { name: 'Pro' });
+    const opacities = (testID: string) =>
+      screen.getAllByTestId(testID).map((view) => StyleSheet.flatten(view.props.style).opacity);
 
-    expect(pro).toHaveProp('className', expect.stringContaining('items-start'));
-    expect(pro).toHaveProp('className', expect.stringContaining('border-primary'));
-    expect(screen.getByTestId('pro')).toHaveProp(
+    expect(screen.getByRole('checkbox', { name: 'Pro' })).toHaveProp(
       'className',
-      expect.stringContaining('bg-primary'),
+      expect.stringContaining('basis-1/2'),
     );
-    expect(screen.getByTestId('free')).not.toHaveProp(
-      'className',
-      expect.stringContaining('bg-primary'),
-    );
+    expect(opacities('choice-checked')).toEqual([1, 0]);
+    expect(opacities('checkbox-fill')).toEqual([1, 0]);
   });
 
   it('reaches 44pt with hitSlop', async () => {

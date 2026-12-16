@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { useForm } from 'react-hook-form';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { z } from 'zod/v4';
 
 import { Form } from './Form';
@@ -64,10 +64,10 @@ describe('RadioCards', () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
-  it('draws the indicator from its card, and merges className last', async () => {
+  it('shows the checked layer and the dot of the checked card only', async () => {
     await render(
       <RadioCards defaultValue="pro">
-        <RadioCards.Item className="items-start" value="pro">
+        <RadioCards.Item className="basis-1/2" value="pro">
           <RadioCards.Indicator testID="pro" />
           Pro
         </RadioCards.Item>
@@ -77,11 +77,15 @@ describe('RadioCards', () => {
         </RadioCards.Item>
       </RadioCards>,
     );
+    const opacities = screen
+      .getAllByTestId('choice-checked')
+      .map((view) => StyleSheet.flatten(view.props.style).opacity);
 
     expect(screen.getByRole('radio', { name: 'Pro' })).toHaveProp(
       'className',
-      expect.stringContaining('items-start'),
+      expect.stringContaining('basis-1/2'),
     );
+    expect(opacities).toEqual([1, 0]);
     expect(screen.getByTestId('pro')).toHaveProp(
       'className',
       expect.stringContaining('border-primary'),
@@ -90,6 +94,23 @@ describe('RadioCards', () => {
       'className',
       expect.stringContaining('border-primary'),
     );
+  });
+
+  it('holds element children on the first line, and wraps text in the label', async () => {
+    await render(
+      <RadioCards>
+        <RadioCards.Item value="cat">
+          <View testID="icon" />
+          Cat
+        </RadioCards.Item>
+      </RadioCards>,
+    );
+
+    expect(screen.getByTestId('icon').parent).toHaveProp(
+      'className',
+      expect.stringContaining('min-h-5'),
+    );
+    expect(screen.getByText('Cat')).toHaveProp('className', expect.stringContaining('text-sm'));
   });
 
   it('reaches 44pt with hitSlop', async () => {

@@ -12,15 +12,18 @@ import { choice } from '../styles/choice';
 const radioCards = tv({
   slots: {
     base: 'grid gap-2',
+    // Centered on the card's first line of `text-sm`, with the card's timing. The dot grows from
+    // half its size, as native's `Pop` does.
     indicator: [
       'border-input bg-background inline-flex size-4 shrink-0 rounded-full border',
-      'items-center justify-center transition-[border-color]',
+      'mt-0.5 items-center justify-center',
+      'transition-[border-color] duration-150 ease-out',
       'dark:not-data-checked:bg-input/32',
       'data-checked:border-primary',
       'after:bg-primary after:size-2 after:rounded-full after:content-[""]',
-      'after:transition-[scale,opacity] after:duration-100 after:ease-out',
-      'motion-reduce:after:transition-none',
-      'data-unchecked:after:scale-0 data-unchecked:after:opacity-0',
+      'after:transition-[scale,opacity] after:duration-150 after:ease-out',
+      'motion-reduce:transition-none motion-reduce:after:transition-none',
+      'data-unchecked:after:scale-50 data-unchecked:after:opacity-0',
     ],
     item: choice.item,
   },

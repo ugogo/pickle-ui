@@ -13,19 +13,24 @@ import { choice } from '../styles/choice';
 const checkboxCards = tv({
   slots: {
     base: 'grid gap-2',
-    // The box of a `Checkbox`, without its shadows.
+    // The box of a `Checkbox`, centered on the card's first line of `text-sm`. It fills as
+    // `Checkbox` does, then its check draws from its start.
     indicator: [
       'border-input bg-background inline-flex size-4.5 shrink-0 rounded-[.25rem] border',
-      'text-primary-foreground items-center justify-center',
-      'transition-[background-color,border-color] duration-100 ease-out',
+      'text-primary-foreground mt-px items-center justify-center',
+      'shadow-xs/5 transition-[background-color,border-color] duration-100 ease-out',
       'motion-reduce:transition-none',
       'dark:not-data-checked:bg-input/32',
-      'data-checked:border-primary data-checked:bg-primary',
+      'data-checked:border-primary data-checked:bg-primary data-checked:shadow-none',
     ],
+    // Tabler's check path is 21.2 units long: a 24-unit dash offset by 25 hides it. Unchecking
+    // hides it once the fill has faded, so it draws again on the next check.
     indicatorCheck: [
-      'size-3 transition-opacity duration-100 ease-out',
+      'size-3 [stroke-dasharray:24]',
+      'transition-[stroke-dashoffset] delay-50 duration-150 ease-out',
+      'in-data-unchecked:[stroke-dashoffset:25]',
+      'in-data-unchecked:delay-100 in-data-unchecked:duration-0',
       'motion-reduce:transition-none',
-      'in-data-unchecked:opacity-0',
     ],
     item: choice.item,
   },
