@@ -54,6 +54,8 @@ function RadioCardsStateCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <RadioCards
       aria-label={column.label}
+      // A fixed width, so the cards wrap alike on web and native.
+      className="w-30"
       defaultValue={column.key === 'checked' ? 'option' : undefined}
     >
       <RadioCards.Item value="option" {...STATE_PROPS[column.key]}>
@@ -148,7 +150,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={RadioCardsStateCell}
-          cellWidth="9rem"
+          cellWidth="9.5rem"
           columns={STATE_COLUMNS}
           rows={CONTENT_ROWS}
         />

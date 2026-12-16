@@ -41,7 +41,7 @@ const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
   { description: 'testOnly_pressed', key: 'pressed', label: 'Pressed' },
-  { key: 'invalid', label: 'Invalid' },
+  { description: 'invalid', key: 'invalid', label: 'Invalid' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
@@ -59,6 +59,8 @@ function RadioCardsStateCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <RadioCards
       accessibilityLabel={column.label}
+      // A fixed width, so the cards wrap alike on web and native.
+      className="w-30"
       defaultValue={column.key === 'checked' ? 'option' : undefined}
     >
       <RadioCards.Item value="option" {...STATE_PROPS[column.key]}>
@@ -158,7 +160,7 @@ export const Review: StoryDefinition = {
     const color = useColorToken('foreground');
 
     return (
-      <Story.Layout className="max-w-5xl" title="RadioCards">
+      <Story.Layout className="max-w-6xl" title="RadioCards">
         <Story.Section title="Variants and states">
           <Story.Matrix Cell={RadioCardsStateCell} columns={STATE_COLUMNS} rows={CONTENT_ROWS} />
         </Story.Section>

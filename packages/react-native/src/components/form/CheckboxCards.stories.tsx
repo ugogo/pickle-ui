@@ -41,7 +41,7 @@ const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
   { description: 'testOnly_pressed', key: 'pressed', label: 'Pressed' },
-  { key: 'invalid', label: 'Invalid' },
+  { description: 'invalid', key: 'invalid', label: 'Invalid' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
@@ -59,18 +59,20 @@ function CheckboxCardsStateCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <CheckboxCards
       accessibilityLabel={column.label}
+      // A fixed width, so the cards wrap alike on web and native.
+      className="w-30"
       defaultValue={column.key === 'checked' ? ['option'] : undefined}
     >
       <CheckboxCards.Item value="option" {...STATE_PROPS[column.key]}>
-        {row.key === 'text' && 'Weekends'}
-        {row.key === 'icon' && <IconCheese color={color} size={16} />}
-        {row.key === 'icon' && 'Cheese'}
+        {row.key === 'text' && 'Monthly'}
+        {row.key === 'icon' && <IconCat color={color} size={16} />}
+        {row.key === 'icon' && 'Cat'}
         {row.key === 'indicator' && <CheckboxCards.Indicator />}
         {row.key === 'indicator' && (
           <View className="shrink">
-            <Text weight="bold">Reminders</Text>
+            <Text weight="bold">Pro</Text>
             <Text tone="muted" variant="small">
-              Before each meal
+              For families
             </Text>
           </View>
         )}
@@ -164,7 +166,7 @@ export const Review: StoryDefinition = {
     const color = useColorToken('foreground');
 
     return (
-      <Story.Layout className="max-w-5xl" title="CheckboxCards">
+      <Story.Layout className="max-w-6xl" title="CheckboxCards">
         <Story.Section title="Variants and states">
           <Story.Matrix Cell={CheckboxCardsStateCell} columns={STATE_COLUMNS} rows={CONTENT_ROWS} />
         </Story.Section>

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { IconCat, IconCheese, IconEgg, IconFish, IconMeat } from '@tabler/icons-react';
+import { IconCat, IconCheese, IconDog, IconEgg, IconFish, IconMeat } from '@tabler/icons-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
@@ -54,23 +54,25 @@ function CheckboxCardsStateCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <CheckboxCards
       aria-label={column.label}
+      // A fixed width, so the cards wrap alike on web and native.
+      className="w-30"
       defaultValue={column.key === 'checked' ? ['option'] : undefined}
     >
       <CheckboxCards.Item value="option" {...STATE_PROPS[column.key]}>
-        {row.key === 'text' && 'Weekends'}
+        {row.key === 'text' && 'Monthly'}
         {row.key === 'icon' && (
           <>
-            <IconCheese />
-            Cheese
+            <IconCat />
+            Cat
           </>
         )}
         {row.key === 'indicator' && (
           <>
             <CheckboxCards.Indicator />
             <div>
-              <Text weight="bold">Reminders</Text>
+              <Text weight="bold">Pro</Text>
               <Text tone="muted" variant="small">
-                Before each meal
+                For families
               </Text>
             </div>
           </>
@@ -150,7 +152,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={CheckboxCardsStateCell}
-          cellWidth="9rem"
+          cellWidth="9.5rem"
           columns={STATE_COLUMNS}
           rows={CONTENT_ROWS}
         />
@@ -178,18 +180,18 @@ export const Review: StoryDefinition = {
               Right to left
             </Text>
             <CheckboxCards
-              aria-label="النظام الغذائي"
+              aria-label="النوع"
               className="grid-cols-2"
-              defaultValue={['cheese']}
+              defaultValue={['cat']}
               dir="rtl"
             >
-              <CheckboxCards.Item value="cheese">
-                <IconCheese />
-                جبن
+              <CheckboxCards.Item value="cat">
+                <IconCat />
+                قطة
               </CheckboxCards.Item>
-              <CheckboxCards.Item value="fish">
-                <IconFish />
-                سمك
+              <CheckboxCards.Item value="dog">
+                <IconDog />
+                كلب
               </CheckboxCards.Item>
             </CheckboxCards>
           </div>
