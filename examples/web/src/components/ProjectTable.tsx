@@ -29,7 +29,7 @@ export function ProjectTable({ onRemove, projects }: ProjectTableProps) {
         <Card.Title className="outline-none" ref={titleRef} tabIndex={-1}>
           Projects
         </Card.Title>
-        <Card.Description>{projects.length} in the pipeline</Card.Description>
+        <Card.Description>{projects.length.toLocaleString()} in the pipeline</Card.Description>
       </Card.Header>
       <Card.Content>
         {projects.length === 0 ? (

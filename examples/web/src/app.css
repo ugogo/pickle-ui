@@ -34,8 +34,10 @@
     @apply bg-background text-foreground relative;
   }
 
+  /* Keeps the scrollbar's space, so the page doesn't move when it starts to scroll. */
   html {
     @apply font-sans antialiased;
+    scrollbar-gutter: stable;
   }
 
   /* A stacking context for the app, so popups portaled into `body` paint above all of it. */

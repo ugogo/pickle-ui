@@ -8,8 +8,8 @@ import { z } from 'zod';
 import { type Project, STATUS_LABELS } from '../projects';
 
 const schema = z.object({
-  name: z.string().trim().min(1, 'Name the project.'),
-  owner: z.string().trim().min(1, 'Who owns it?'),
+  name: z.string().trim().min(1, 'Name the project.').max(80, 'Keep it under 80 characters.'),
+  owner: z.string().trim().min(1, 'Who owns it?').max(80, 'Keep it under 80 characters.'),
   status: z.enum(['inProgress', 'inReview', 'success']),
 });
 
