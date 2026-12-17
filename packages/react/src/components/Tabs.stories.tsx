@@ -9,6 +9,7 @@ import { Text } from './Text';
 const meta = {
   component: Tabs,
   subcomponents: {
+    'Tabs.Count': Tabs.Count,
     'Tabs.List': Tabs.List,
     'Tabs.Panel': Tabs.Panel,
     'Tabs.Tab': Tabs.Tab,
@@ -34,14 +35,18 @@ const STATE_COLUMNS: {
 
 const STATE_PROPS = Object.fromEntries(STATE_COLUMNS.map(({ key, props }) => [key, props]));
 
-const TAB_ROWS = [{ key: 'tab', label: 'Tab' }];
+const TAB_ROWS = [
+  { key: 'tab', label: 'Tab' },
+  { key: 'count', label: 'With a count' },
+];
 
-function TabCell({ column }: ComponentMatrixCellProps) {
+function TabCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Tabs value={column.key === 'selected' ? 'overview' : null}>
       <Tabs.List aria-label={column.label}>
         <Tabs.Tab value="overview" {...STATE_PROPS[column.key]}>
           Overview
+          {row.key === 'count' && <Tabs.Count>12</Tabs.Count>}
         </Tabs.Tab>
       </Tabs.List>
     </Tabs>
@@ -53,8 +58,14 @@ export const Default: StoryDefinition = {
     <Tabs className="flex flex-col gap-4" defaultValue="overview">
       <Tabs.List aria-label="Project">
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
-        <Tabs.Tab value="activity">Activity</Tabs.Tab>
-        <Tabs.Tab value="members">Members</Tabs.Tab>
+        <Tabs.Tab value="activity">
+          Activity
+          <Tabs.Count>12</Tabs.Count>
+        </Tabs.Tab>
+        <Tabs.Tab value="members">
+          Members
+          <Tabs.Count>4</Tabs.Count>
+        </Tabs.Tab>
         <Tabs.Tab disabled value="settings">
           Settings
         </Tabs.Tab>

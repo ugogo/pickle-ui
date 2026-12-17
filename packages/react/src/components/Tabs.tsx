@@ -11,6 +11,12 @@ import { touch } from './styles/touch';
 
 const tabs = tv({
   slots: {
+    // Inverted on the active tab, whose primary fill would hide a muted pill.
+    count: [
+      'bg-background/70 text-muted-foreground grid h-5 min-w-5 place-items-center',
+      'rounded-sm px-1.5 text-caption font-medium tabular-nums',
+      'in-aria-selected:bg-primary-foreground in-aria-selected:text-primary',
+    ],
     list: [
       // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
       'scroll-fade-x -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain',
@@ -30,6 +36,8 @@ const tabs = tv({
       // Unlike coss, the active tab fills itself: a sliding indicator puts a label on the wrong fill.
       'data-active:bg-primary data-active:text-primary-foreground',
       touch.target,
+      // The count sits as far from the end as from the top and bottom.
+      'has-data-[slot=tabs-count]:pe-1.5',
       'data-disabled:pointer-events-none data-disabled:opacity-64',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
@@ -39,6 +47,7 @@ const tabs = tv({
 
 const styles = tabs();
 
+type TabsCountProps = React.ComponentProps<'span'>;
 type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
 type TabsPanelProps = React.ComponentProps<typeof TabsPrimitive.Panel>;
 type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>;
@@ -65,6 +74,11 @@ function revealActiveTab(list: HTMLElement) {
   const pastEnd = Math.max(0, right - visible.right + padding);
 
   list.scrollLeft += Math.min(left - visible.left - padding, pastEnd);
+}
+
+/** A number beside a tab's label, such as the items its panel lists. */
+function TabsCount({ className, ...props }: TabsCountProps) {
+  return <span className={styles.count({ className })} data-slot="tabs-count" {...props} />;
 }
 
 /**
@@ -134,10 +148,11 @@ function TabsTab({ className, ...props }: TabsTabProps) {
 
 /** Switches between panels that share one place. */
 const Tabs = Object.assign(TabsRoot, {
+  Count: TabsCount,
   List: TabsList,
   Panel: TabsPanel,
   Tab: TabsTab,
 });
 
-export { Tabs, TabsList, TabsPanel, TabsRoot, TabsTab };
-export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps };
+export { Tabs, TabsCount, TabsList, TabsPanel, TabsRoot, TabsTab };
+export type { TabsCountProps, TabsListProps, TabsPanelProps, TabsProps, TabsTabProps };

@@ -1,0 +1,86 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import { Tabs } from './Tabs';
+import { Text } from './Text';
+
+function ProjectTabs(props: React.ComponentProps<typeof Tabs>) {
+  return (
+    <Tabs {...props}>
+      <Tabs.List accessibilityLabel="Project">
+        <Tabs.Tab value="overview">Overview</Tabs.Tab>
+        <Tabs.Tab value="activity">
+          Activity
+          <Tabs.Count>12</Tabs.Count>
+        </Tabs.Tab>
+        <Tabs.Tab disabled value="settings">
+          Settings
+        </Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel value="overview">
+        <Text>Overview panel</Text>
+      </Tabs.Panel>
+      <Tabs.Panel value="activity">
+        <Text>Activity panel</Text>
+      </Tabs.Panel>
+      <Tabs.Panel value="settings">
+        <Text>Settings panel</Text>
+      </Tabs.Panel>
+    </Tabs>
+  );
+}
+
+describe('Tabs', () => {
+  it('renders a tab list whose active tab shows its panel', async () => {
+    await render(<ProjectTabs defaultValue="overview" />);
+
+    expect(screen.getByLabelText('Project')).toHaveProp('role', 'tablist');
+    expect(screen.getByRole('tab', { name: 'Overview' })).toBeSelected();
+    expect(screen.getByText('Overview panel')).toBeOnTheScreen();
+    expect(screen.queryByText('Activity panel')).toBeNull();
+
+    await fireEvent.press(screen.getByRole('tab', { name: /^Activity/ }));
+
+    expect(screen.getByRole('tab', { name: /^Activity/ })).toBeSelected();
+    expect(screen.getByText('Activity panel')).toBeOnTheScreen();
+    expect(screen.queryByText('Overview panel')).toBeNull();
+  });
+
+  it('names a tab with its count', async () => {
+    await render(<ProjectTabs defaultValue="overview" />);
+
+    expect(screen.getByRole('tab', { name: 'Activity 12' })).toBeOnTheScreen();
+  });
+
+  it('inverts the count on the active tab', async () => {
+    await render(<ProjectTabs defaultValue="overview" />);
+
+    expect(screen.getByText('12')).not.toHaveProp(
+      'className',
+      expect.stringContaining('text-primary'),
+    );
+
+    await fireEvent.press(screen.getByRole('tab', { name: /^Activity/ }));
+
+    expect(screen.getByText('12')).toHaveProp('className', expect.stringContaining('text-primary'));
+  });
+
+  it('follows the value prop when controlled', async () => {
+    const onValueChange = jest.fn();
+    await render(<ProjectTabs onValueChange={onValueChange} value="overview" />);
+
+    await fireEvent.press(screen.getByRole('tab', { name: /^Activity/ }));
+
+    expect(onValueChange).toHaveBeenCalledWith('activity');
+    expect(screen.getByRole('tab', { name: 'Overview' })).toBeSelected();
+  });
+
+  it('ignores a press on a disabled tab', async () => {
+    const onValueChange = jest.fn();
+    await render(<ProjectTabs defaultValue="overview" onValueChange={onValueChange} />);
+
+    await fireEvent.press(screen.getByRole('tab', { name: 'Settings' }));
+
+    expect(screen.getByRole('tab', { name: 'Settings' })).toBeDisabled();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+});

@@ -16,6 +16,7 @@ export * from './entries/radio-cards';
 export * from './entries/radio-group';
 export * from './entries/separator';
 export * from './entries/spinner';
+export * from './entries/tabs';
 export * from './entries/text';
 export * from './entries/textarea';
 export * from './entries/theme';

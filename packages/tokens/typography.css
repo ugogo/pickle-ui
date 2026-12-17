@@ -27,4 +27,7 @@
   --text-small--line-height: calc(1 / 0.75);
   --text-code: 0.75rem;
   --text-code--line-height: calc(1 / 0.75);
+  /* Counts and the smallest badges; no `Text` variant. */
+  --text-caption: 0.625rem;
+  --text-caption--line-height: calc(0.75 / 0.625);
 }
