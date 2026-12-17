@@ -79,7 +79,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Implementation modules**: a large component may keep its implementation in a separate file next to its facade (e.g. `form/ColorPickerPrimitive.tsx` behind `form/ColorPicker.tsx`). Only the facade is public; the implementation module is never exported from `src/index.ts` or an entry.
 - **Shared parts**: a part one component owns and another builds on stays in the owner's module as a named export, never in its entry (`Drawer` → `BottomSheet`, `Popover` → `ColorPicker`). Share components within a family built on one Base UI primitive; across primitives, share styles.
 - **Shared styles** (web): a look several components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
-  - Each file exports one object named after the family, its keys named after parts (`field.label`, `popup.item`, `focus.ring`).
+  - Each file exports one object named after the family, its keys named after parts (`field.label`, `popup.item`, `touch.target`).
   - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props pick classes is a `tv` itself (`dialog`, React Native's `field`).
   - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant. One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
   - Keep a look with one user in its component, and repeat one or two classes rather than share them.
@@ -124,6 +124,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
     - Later variants win, in the order oxlint sorts their names. `className` wins over all of them.
     - oxlint doesn't check the classes of a slot in `compoundVariants`.
   - Style states through Base UI's data attributes (`data-open`, `data-disabled`, `data-side`), not props.
+  - Keyboard focus is the one outline `base.css` draws on every `:focus-visible`, red on `aria-invalid`. A part whose focus sits on an input inside it draws it with `has-focus-visible:focus-outline` (`field-focus:` for a field frame). Add no other focus style, and no `outline-none` on a part that takes focus.
   - A class string stays under 80 characters. Split a longer one into an array (`tv` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.
   - Visual variants are `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
   - Set the default in the destructured props (`size = 'md'`) so the classes and the attribute agree. `null` is not a variant value.

@@ -16,7 +16,6 @@ const autocomplete = tv({
       'text-muted-foreground hover:text-foreground absolute inset-y-0 inset-e-1 my-auto',
       'inline-flex size-6 cursor-default items-center justify-center rounded-md',
       touch.target,
-      'focus-visible:ring-ring/50 outline-none focus-visible:ring-2',
       'disabled:pointer-events-none',
       "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
     ],

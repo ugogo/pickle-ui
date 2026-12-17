@@ -7,12 +7,10 @@ import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
 import { Spinner } from './Spinner';
-import { focus } from './styles/focus';
 import { touch } from './styles/touch';
 
 const buttonVariants = tv({
   base: [
-    focus.ring,
     'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2',
     'whitespace-nowrap rounded-lg border font-medium text-sm',
     'transition-[box-shadow,scale] ease-[cubic-bezier(0.23,1,0.32,1)]',

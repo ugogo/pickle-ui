@@ -23,11 +23,12 @@ type RadioSize = NonNullable<RadioGroupItemProps['size']>;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const SIZE_ROWS: {
-  key: RadioSize;
+  key: 'invalid' | RadioSize;
   label: string;
 }[] = [
   { key: 'md', label: 'Medium' },
   { key: 'sm', label: 'Small' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 const STATE_COLUMNS: {
@@ -38,7 +39,6 @@ const STATE_COLUMNS: {
   { key: 'unchecked', label: 'Unchecked', props: {} },
   { key: 'checked', label: 'Checked', props: {} },
   { key: 'focus', label: 'Focus', props: { className: 'pseudo-focus-visible' } },
-  { key: 'invalid', label: 'Invalid', props: { 'aria-invalid': true } },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
@@ -48,8 +48,9 @@ function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <RadioGroup defaultValue={column.key === 'unchecked' ? undefined : 'option'}>
       <RadioGroup.Item
+        aria-invalid={row.key === 'invalid' || undefined}
         label={column.label}
-        size={row.key as RadioSize}
+        size={row.key === 'invalid' ? 'md' : (row.key as RadioSize)}
         value="option"
         {...STATE_PROPS[column.key]}
       />

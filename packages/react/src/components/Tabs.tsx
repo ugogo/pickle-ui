@@ -7,7 +7,6 @@ import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
-import { focus } from './styles/focus';
 import { touch } from './styles/touch';
 
 const tabs = tv({
@@ -21,9 +20,8 @@ const tabs = tv({
       'data-[orientation=vertical]:flex-col',
       '[&::-webkit-scrollbar]:hidden',
     ],
-    panel: [focus.ring, 'rounded-lg'],
+    panel: 'rounded-lg',
     tab: [
-      focus.ring,
       'bg-muted text-foreground relative inline-flex h-8 shrink-0 cursor-pointer',
       'items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium',
       'whitespace-nowrap transition-[color,background-color,scale]',

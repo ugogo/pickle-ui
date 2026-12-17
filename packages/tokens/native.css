@@ -108,7 +108,8 @@
       --warning-subtle-foreground: var(--color-amber-700);
       --border: --alpha(var(--color-black) / 8%);
       --input: --alpha(var(--color-black) / 10%);
-      --ring: var(--color-neutral-400);
+      /* 4.7:1 on the background: focus outlines need 3:1. */
+      --ring: var(--color-neutral-500);
       --chart-1: var(--color-blue-600);
       --chart-2: var(--color-emerald-600);
       --chart-3: var(--color-amber-600);

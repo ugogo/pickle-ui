@@ -5,14 +5,11 @@ import { useRender } from '@base-ui/react/use-render';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
-import { focus } from './styles/focus';
 
 const badgeVariants = tv({
   base: [
-    focus.ring,
     'relative inline-flex shrink-0 items-center justify-center gap-1',
     'whitespace-nowrap rounded-sm tabular-nums border border-transparent font-medium',
-    'transition-shadow',
     'disabled:pointer-events-none disabled:opacity-64',
     "[&_svg:not([class*='opacity-'])]:opacity-80",
     "[&_svg:not([class*='size-'])]:size-3",

@@ -24,7 +24,8 @@ const MODE_ROWS = [
   { key: 'single', label: 'Single value' },
   { key: 'range', label: 'Range' },
   { key: 'labeled', label: 'With label' },
-  { description: 'The same ring on hover and while dragging', key: 'focus', label: 'Focus' },
+  { key: 'hover', label: 'Hover' },
+  { description: 'Keyboard focus on the thumb', key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
@@ -44,10 +45,11 @@ function SliderPreview({ columnKey, rowKey }: { columnKey: string; rowKey: strin
   const value = isRange ? [max * 0.25, max * 0.75] : [max * 0.45];
 
   return (
-    <div className="w-full min-w-48">
+    // `Review`'s pseudo-states parameter targets the thumb's input, which takes the focus.
+    <div className="w-full min-w-48" data-pseudo-focus={rowKey === 'focus' || undefined}>
       <Slider
         aria-label={`${rowKey} ${columnKey}`}
-        classNames={{ thumb: rowKey === 'focus' ? 'pseudo-hover' : undefined }}
+        classNames={{ thumb: rowKey === 'hover' ? 'pseudo-hover' : undefined }}
         defaultValue={value}
         disabled={rowKey === 'disabled'}
         max={max}
@@ -104,7 +106,7 @@ export const Controlled: StoryDefinition = {
 };
 
 export const Review: StoryDefinition = {
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', pseudo: { focusVisible: ['[data-pseudo-focus] input'] } },
   render: () => (
     <Story.Layout className="max-w-6xl" title="Slider">
       <Story.Section title="Variants and states">

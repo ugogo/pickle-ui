@@ -44,12 +44,6 @@ const STATE_COLUMNS: {
     label: 'Focus',
     props: { className: 'pseudo-focus-visible', defaultChecked: true },
   },
-  {
-    description: 'aria-invalid',
-    key: 'invalid',
-    label: 'Invalid',
-    props: { 'aria-invalid': true, defaultChecked: true },
-  },
   { description: 'disabled', key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
@@ -57,6 +51,7 @@ const SIZE_ROWS = [
   { description: 'size="sm"', key: 'sm', label: 'Small' },
   { description: 'size="md", the default', key: 'md', label: 'Medium' },
   { description: 'label, at the default size', key: 'label', label: 'With a label' },
+  { description: 'aria-invalid, at the default size', key: 'invalid', label: 'Invalid' },
 ];
 
 const STATE_PROPS = Object.fromEntries(
@@ -68,10 +63,13 @@ function CheckboxStateCell({ column, row }: ComponentMatrixCellProps) {
     return <Checkbox label={column.label} {...STATE_PROPS[column.key]} />;
   }
 
+  const isInvalid = row.key === 'invalid';
+
   return (
     <Checkbox
+      aria-invalid={isInvalid || undefined}
       aria-label={`${row.label} ${column.label}`}
-      size={row.key as CheckboxSize}
+      size={isInvalid ? 'md' : (row.key as CheckboxSize)}
       {...STATE_PROPS[column.key]}
     />
   );

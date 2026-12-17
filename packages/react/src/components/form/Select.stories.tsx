@@ -60,18 +60,16 @@ const STATE_COLUMNS: {
     label: 'Disabled',
     props: { disabled: true, value: 'system' },
   },
-  {
-    key: 'invalid',
-    label: 'Invalid',
-    props: { invalid: true, value: 'system' },
-  },
 ];
 
 const STATE_PROPS = Object.fromEntries(
   STATE_COLUMNS.map((state) => [state.key, state.props]),
 ) as Record<string, ThemeSelectStateProps>;
 
-const SELECT_ROWS = [{ key: 'select', label: 'Select' }];
+const SELECT_ROWS = [
+  { key: 'select', label: 'Select' },
+  { description: 'aria-invalid', key: 'invalid', label: 'Invalid' },
+];
 
 // `item-aligned` places the popup from the window, so a frame can't hold it open.
 const POPUP_COLUMNS = [
@@ -142,8 +140,8 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
   );
 }
 
-function SelectMatrixCell({ column }: ComponentMatrixCellProps) {
-  return <ThemeSelect {...STATE_PROPS[column.key]} />;
+function SelectMatrixCell({ column, row }: ComponentMatrixCellProps) {
+  return <ThemeSelect {...STATE_PROPS[column.key]} invalid={row.key === 'invalid'} />;
 }
 
 function ThemeSelect({ disabled, invalid, triggerClassName, value }: ThemeSelectStateProps) {

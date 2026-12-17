@@ -47,14 +47,4 @@ describe('ScrollArea', () => {
       }),
     );
   });
-
-  it('shows a focus ring on the viewport', async () => {
-    const { container } = render(<ScrollArea>Content</ScrollArea>);
-
-    await waitFor(() =>
-      expect(container.querySelector('[data-slot="scroll-area-viewport"]')).toHaveClass(
-        'focus-visible:ring-2',
-      ),
-    );
-  });
 });
