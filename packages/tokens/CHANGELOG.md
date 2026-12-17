@@ -1,5 +1,15 @@
 # @pickle-ui/tokens
 
+## 1.0.0-beta.10
+
+### Minor Changes
+
+- 185aa59: Add `--text-caption` (10px), the size of `Tabs.Count` and `Badge`'s `sm`, as the `text-caption` utility.
+
+### Patch Changes
+
+- 983139b: The light theme's `--ring` is `neutral-500` instead of `neutral-400`, so focus outlines and focused field borders reach 3:1 contrast on the background (4.7:1, from 2.6:1).
+
 ## 1.0.0-beta.9
 
 ### Patch Changes
