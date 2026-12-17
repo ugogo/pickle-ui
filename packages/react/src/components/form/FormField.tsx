@@ -39,9 +39,9 @@ function FormField({
 }: FormFieldProps) {
   const fieldState = useFieldState({ disabled, error, name: props.name });
   // The last message, kept so it can fade out after the error clears.
-  const [shownError, setShownError] = React.useState(fieldState.errorMessage);
-  if (fieldState.errorMessage && fieldState.errorMessage !== shownError) {
-    setShownError(fieldState.errorMessage);
+  const [lastError, setLastError] = React.useState(fieldState.errorMessage);
+  if (fieldState.errorMessage && fieldState.errorMessage !== lastError) {
+    setLastError(fieldState.errorMessage);
   }
 
   return (
@@ -55,9 +55,9 @@ function FormField({
       {label ? <FormLabel>{label}</FormLabel> : null}
       <FormFieldContext.Provider value={fieldState}>{children}</FormFieldContext.Provider>
       {description ? <FormDescription>{description}</FormDescription> : null}
-      {shownError ? (
+      {lastError ? (
         <FormError match={Boolean(fieldState.errorMessage)}>
-          {fieldState.errorMessage || shownError}
+          {fieldState.errorMessage || lastError}
         </FormError>
       ) : null}
     </Field.Root>
