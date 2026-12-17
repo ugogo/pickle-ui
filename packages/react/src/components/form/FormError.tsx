@@ -12,10 +12,15 @@ const formError = tv({
       'overflow-hidden text-destructive text-sm',
       // The field's gap moves into the error, so it opens and closes with the message.
       '-mt-2 before:block before:h-2',
-      // One height transition; browsers without `interpolate-size` show and hide it at once.
-      '[interpolate-size:allow-keywords] transition-[height] duration-150',
-      'ease-[cubic-bezier(0.23,1,0.32,1)] data-ending-style:duration-100',
+      // Browsers without `interpolate-size` show and hide the space at once.
+      '[interpolate-size:allow-keywords] transition-[height,opacity]',
+      'ease-[cubic-bezier(0.23,1,0.32,1)]',
+      // The space opens, then the text fades in; leaving, the text fades before the space closes.
+      'duration-[200ms,150ms] delay-[0ms,50ms]',
+      'data-ending-style:duration-[150ms,75ms] data-ending-style:delay-[50ms,0ms]',
       // `starting:`, not `data-starting-style`: Base UI skips that one when the error mounts open.
+      'starting:opacity-0 data-ending-style:opacity-0',
+      // With reduced motion, a fade only.
       'motion-safe:starting:h-0 motion-safe:data-ending-style:h-0',
     ],
   },
