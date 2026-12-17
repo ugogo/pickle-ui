@@ -14,7 +14,7 @@ const tabs = tv({
     // Inverted on the active tab, whose primary fill would hide a muted pill.
     count: [
       'bg-background/70 text-muted-foreground grid h-5 min-w-5 place-items-center',
-      'rounded-sm px-1.5 text-[.625rem] leading-3 font-medium tabular-nums',
+      'rounded-sm px-1.5 text-caption font-medium tabular-nums',
       'in-aria-selected:bg-primary-foreground in-aria-selected:text-primary',
     ],
     list: [
