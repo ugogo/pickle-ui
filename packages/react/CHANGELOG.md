@@ -1,5 +1,23 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.24
+
+### Minor Changes
+
+- 185aa59: Add `Tabs.Count`, a number beside a tab's label. React Native gets `Tabs`, with the web's parts.
+
+### Patch Changes
+
+- f4955d9: `Form.Field`'s error message fades in and out as its space opens and closes, so the fields below slide instead of jumping, in browsers with `interpolate-size` and unless the user reduces motion. `Form.Field` is now a flex column instead of a grid.
+- f4955d9: Popups (`Menu`, `Popover`, `Select`, `Autocomplete`, `Tooltip`) and dialogs (`Dialog`, `AlertDialog`) open and close with transitions on a strong ease-out curve, so closing one while it opens turns it back from where it is, and they close faster than they open. Popups no longer slide, and skip their animation when Base UI marks it instant (a tooltip right after another, a menu closed from the keyboard). `Button` and `Tabs` press on the same curve.
+- 4d37821: Set the titles of `Dialog`, `AlertDialog`, `Drawer` and `BottomSheet` in medium weight (500) instead of semibold.
+- f4955d9: Buttons, tabs, select triggers, option cards and badges rendered as a link or a button fire a tap without the double-tap delay, and a long press no longer selects their label. Scrollbars and native controls follow the `.dark` class through `color-scheme`.
+- 983139b: Keyboard focus looks the same on every component: a 2px outline around its edge, red when the part is invalid. It grows out from the edge in 150ms, unless the user reduces motion, and leaves at once. It replaces the offset ring of buttons and checkboxes, the soft halo of text fields and the hover halo the `Slider` thumb showed on focus, and stays visible in forced-colors mode. `base.css` draws it on every `:focus-visible`, so an app's own focusable elements get it too. Invalid checkboxes, radios and cards no longer show a red halo at rest, only a red border.
+- f4955d9: `Text` and the titles and descriptions built on it break a word longer than the line, such as an email, instead of overflowing.
+- Updated dependencies [185aa59]
+- Updated dependencies [983139b]
+  - @pickle-ui/tokens@1.0.0-beta.10
+
 ## 1.0.0-beta.23
 
 ### Minor Changes

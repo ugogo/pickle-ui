@@ -1,5 +1,18 @@
 # @pickle-ui/react-native
 
+## 1.0.0-beta.17
+
+### Minor Changes
+
+- 185aa59: Add `Tabs.Count`, a number beside a tab's label. React Native gets `Tabs`, with the web's parts.
+
+### Patch Changes
+
+- 4d37821: Set the titles of `Dialog`, `AlertDialog`, `Drawer` and `BottomSheet` in medium weight (500) instead of semibold.
+- Updated dependencies [185aa59]
+- Updated dependencies [983139b]
+  - @pickle-ui/tokens@1.0.0-beta.10
+
 ## 1.0.0-beta.16
 
 ### Minor Changes
