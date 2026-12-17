@@ -56,6 +56,25 @@ const WEIGHT_ROWS: {
   { description: 'font-semibold', key: 'bold', label: 'Bold' },
 ];
 
+const OVERFLOW_COLUMNS = [
+  { description: 'The default: a word longer than the line breaks', key: 'wrap', label: 'Wraps' },
+  { description: 'truncate', key: 'truncate', label: 'Truncated' },
+];
+
+const OVERFLOW_ROWS: { key: TextVariant; label: string }[] = [
+  { key: 'h4', label: 'H4' },
+  { key: 'body', label: 'Body' },
+  { key: 'small', label: 'Small' },
+];
+
+function OverflowCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <Text truncate={column.key === 'truncate'} variant={row.key as TextVariant}>
+      bartholomew.fitzgerald@northwindholdings.example.com
+    </Text>
+  );
+}
+
 function ScaleCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <div style={column.key === 'custom' ? CUSTOM_SIZES : undefined}>
@@ -120,6 +139,16 @@ export const Review: StoryDefinition = {
           columns={TONE_COLUMNS}
           rows={WEIGHT_ROWS}
           title="Tones and weights"
+        />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <Story.Matrix
+          Cell={OverflowCell}
+          cellClassName="justify-start"
+          cellWidth="minmax(12rem, 12rem)"
+          columns={OVERFLOW_COLUMNS}
+          rows={OVERFLOW_ROWS}
         />
       </Story.Section>
     </Story.Layout>

@@ -32,7 +32,7 @@ export function App() {
               A mini app built with <code>@pickle-ui/react</code>.
             </Text>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <ThemeControls />
             {/* Customization 3: reuse `buttonVariants` on an element Pickle does not render. */}
             <a
@@ -46,7 +46,7 @@ export function App() {
           </div>
         </header>
 
-        <div className="grid items-start gap-6 md:grid-cols-[1fr_20rem]">
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[minmax(0,1fr)_20rem]">
           <ProjectTable onRemove={removeProject} projects={projects} />
           <NewProjectForm onCreate={addProject} />
         </div>

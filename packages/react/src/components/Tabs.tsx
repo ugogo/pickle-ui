@@ -27,7 +27,7 @@ const tabs = tv({
       'bg-muted text-foreground relative inline-flex h-8 shrink-0 cursor-pointer',
       'items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium',
       'whitespace-nowrap transition-[color,background-color,scale]',
-      'motion-safe:active:scale-[0.96]',
+      'ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:active:scale-[0.96]',
       'not-data-active:hover:bg-accent',
       // Unlike coss, the active tab fills itself: a sliding indicator puts a label on the wrong fill.
       'data-active:bg-primary data-active:text-primary-foreground',

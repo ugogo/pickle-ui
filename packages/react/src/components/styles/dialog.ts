@@ -8,9 +8,10 @@ const dialog = tv({
   defaultVariants: { size: 'md' },
   slots: {
     backdrop: [
-      'fixed inset-0 z-50 bg-black/32 backdrop-blur-sm duration-200',
-      'data-open:animate-in data-open:fade-in-0',
-      'data-closed:animate-out data-closed:fade-out-0',
+      'fixed inset-0 z-50 bg-black/32 backdrop-blur-sm',
+      'transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
+      'data-starting-style:opacity-0 data-ending-style:opacity-0',
+      'data-ending-style:duration-150',
       // iOS 26 Safari leaves a gap under a fixed backdrop; coss positions it on the `relative` body.
       'supports-[-webkit-touch-callout:none]:absolute',
     ],
@@ -20,17 +21,20 @@ const dialog = tv({
     panel: '-mx-6 -my-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-1',
     popup: [
       'bg-popover text-popover-foreground relative my-auto flex w-full min-w-0 flex-col',
-      'gap-4 rounded-2xl border p-6 shadow-lg/5 duration-200 outline-none',
+      'gap-4 rounded-2xl border p-6 shadow-lg/5 outline-none',
       'not-dark:bg-clip-padding',
       'before:pointer-events-none before:absolute before:inset-0',
       'before:rounded-[calc(var(--radius-2xl)-1px)]',
       'before:shadow-[0_1px_--theme(--color-black/4%)]',
-      'data-open:animate-in data-open:fade-in-0',
-      'data-closed:animate-out data-closed:fade-out-0',
+      // Transitions, so a dialog closed while it opens turns back from where it is.
+      'transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
+      'data-starting-style:opacity-0 data-ending-style:opacity-0',
+      // Closing is the system answering, so it is quicker than opening.
+      'data-ending-style:duration-150',
       // With reduced motion, a fade only.
-      'motion-safe:data-open:zoom-in-95 motion-safe:data-closed:zoom-out-95',
+      'motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95',
       // A dialog opened on top of this one takes its place, as in coss.
-      'transition-[opacity,scale] opacity-[calc(1-var(--nested-dialogs,0))]',
+      'opacity-[calc(1-var(--nested-dialogs,0))]',
       'sm:scale-[calc(1-0.1*var(--nested-dialogs,0))]',
       'dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
       // With a `Panel`, the popup fits the viewport and the panel scrolls.

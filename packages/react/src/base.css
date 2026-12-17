@@ -152,6 +152,15 @@
     @apply border-border outline-ring/50;
   }
 
+  /* Scrollbars, native controls and the phone keyboard follow the `.dark` class. */
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
   code,
   kbd,
   samp,
