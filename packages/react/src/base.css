@@ -82,6 +82,24 @@
  * scroll-driven animation sets each end's width. Where it can't scroll, or
  * the browser has no scroll-driven animations, nothing fades.
  */
+/**
+ * Keyboard focus, the one look every part shares. An outline rather than a ring, because
+ * forced-colors mode drops box shadows. `@layer base` draws it on every `:focus-visible`; a part
+ * whose focus sits on an input inside it draws it with `has-focus-visible:` or `field-focus:`.
+ */
+@utility focus-outline {
+  /* `outline-solid` resets the style an `outline-none` on the same element leaves. */
+  @apply outline-ring outline-2 outline-solid;
+
+  /*
+   * An animation, not a transition, so it leaves the parts' own `transition-property` alone.
+   * Only the entrance: the outline leaves at once, so it never trails the focus.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    animation: focus-outline-in 150ms ease-out;
+  }
+}
+
 @utility scroll-fade-x {
   @supports (animation-timeline: scroll()) {
     mask-image: linear-gradient(
@@ -127,6 +145,17 @@
   }
 }
 
+/*
+ * Grows outward from the part's edge. Browsers round an outline's width to device pixels, so the
+ * color fades in with it: the fade covers the jumps between the four widths a 2px outline has.
+ */
+@keyframes focus-outline-in {
+  from {
+    outline-color: transparent;
+    outline-width: 0;
+  }
+}
+
 @keyframes scroll-fade-start {
   from {
     --scroll-fade-start: 0px;
@@ -149,7 +178,15 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+
+  :focus-visible {
+    @apply focus-outline;
+  }
+
+  [aria-invalid='true']:focus-visible {
+    @apply outline-destructive;
   }
 
   /* Scrollbars, native controls and the phone keyboard follow the `.dark` class. */

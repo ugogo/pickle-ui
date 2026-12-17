@@ -32,7 +32,6 @@ const STATE_COLUMNS = [
   { key: 'hover', label: 'Hover' },
   { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
-  { key: 'invalid', label: 'Invalid' },
 ];
 
 const PATTERN_ROWS = [
@@ -61,6 +60,7 @@ const PATTERN_ROWS = [
     key: 'textarea',
     label: 'Textarea',
   },
+  { description: 'aria-invalid on the search input', key: 'invalid', label: 'Invalid' },
 ];
 
 const SIZE_COLUMNS = [
@@ -74,12 +74,12 @@ const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', lab
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const className = cn('w-full', column.key === 'hover' && 'pseudo-hover');
   const inputProps = {
-    'aria-invalid': column.key === 'invalid' || undefined,
+    'aria-invalid': row.key === 'invalid' || undefined,
     className: column.key === 'focus' ? 'pseudo-focus-visible' : undefined,
     disabled: column.key === 'disabled',
   };
 
-  if (row.key === 'search') {
+  if (row.key === 'search' || row.key === 'invalid') {
     return (
       <InputGroup className={className}>
         <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" {...inputProps} />

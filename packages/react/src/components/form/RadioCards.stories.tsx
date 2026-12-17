@@ -30,6 +30,7 @@ const CONTENT_ROWS = [
     key: 'indicator',
     label: 'Indicator',
   },
+  { description: 'aria-invalid, text only', key: 'invalid', label: 'Invalid' },
 ];
 
 const STATE_COLUMNS = [
@@ -37,7 +38,6 @@ const STATE_COLUMNS = [
   { key: 'checked', label: 'Checked' },
   { description: 'pseudo-hover', key: 'hover', label: 'Hover' },
   { description: 'pseudo-focus-visible', key: 'focus', label: 'Focus' },
-  { description: 'aria-invalid', key: 'invalid', label: 'Invalid' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
@@ -46,7 +46,6 @@ const STATE_PROPS: Record<string, Omit<RadioCardsItemProps, 'value'>> = {
   disabled: { disabled: true },
   focus: { className: 'pseudo-focus-visible' },
   hover: { className: 'pseudo-hover' },
-  invalid: { 'aria-invalid': true },
   unchecked: {},
 };
 
@@ -58,8 +57,12 @@ function RadioCardsStateCell({ column, row }: ComponentMatrixCellProps) {
       className="w-30"
       defaultValue={column.key === 'checked' ? 'option' : undefined}
     >
-      <RadioCards.Item value="option" {...STATE_PROPS[column.key]}>
-        {row.key === 'text' && 'Monthly'}
+      <RadioCards.Item
+        aria-invalid={row.key === 'invalid' || undefined}
+        value="option"
+        {...STATE_PROPS[column.key]}
+      >
+        {['invalid', 'text'].includes(row.key) && 'Monthly'}
         {row.key === 'icon' && (
           <>
             <IconCat />

@@ -12,13 +12,12 @@ const checkbox = tv({
   slots: {
     base: [
       field.control,
-      'group/checkbox border-input bg-background ring-ring relative',
+      'group/checkbox border-input bg-background relative',
       'cursor-pointer justify-center rounded-[.25rem] border',
       'shadow-xs/5 transition-shadow',
       'aria-invalid:border-destructive/36',
       'aria-invalid:focus-visible:border-destructive/64',
-      'aria-invalid:focus-visible:ring-destructive/48',
-      'dark:not-data-checked:bg-input/32 dark:aria-invalid:ring-destructive/24',
+      'dark:not-data-checked:bg-input/32',
       'not-dark:bg-clip-padding',
       'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
       'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',

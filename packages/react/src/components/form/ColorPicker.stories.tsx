@@ -29,6 +29,7 @@ const FORMAT_ROWS = [
   { key: 'rgb', label: 'RGB' },
   { key: 'hsl', label: 'HSL' },
   { key: 'hsb', label: 'HSB' },
+  { description: 'Keyboard focus on the area thumb, in HEX', key: 'focus', label: 'Focus' },
 ];
 
 const PICKER_COLUMNS = [
@@ -46,7 +47,12 @@ const TRIGGER_ROWS = [{ key: 'hex', label: 'Trigger' }];
 type ColorFormat = 'hex' | 'hsb' | 'hsl' | 'rgb';
 
 function ColorPickerMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  return <PickerPreview format={row.key} mode={column.key} />;
+  return (
+    // Targeted by `Review`'s pseudo-states parameter.
+    <div data-pseudo-focus={row.key === 'focus' || undefined}>
+      <PickerPreview format={row.key === 'focus' ? 'hex' : row.key} mode={column.key} />
+    </div>
+  );
 }
 
 function formatColor(hex: string, format: ColorFormat) {
@@ -238,7 +244,10 @@ export const Inline: StoryDefinition = {
 };
 
 export const Review: StoryDefinition = {
-  parameters: { layout: 'fullscreen' },
+  parameters: {
+    layout: 'fullscreen',
+    pseudo: { focusVisible: ['[data-pseudo-focus] [data-slot=color-picker-area-thumb]'] },
+  },
   render: () => (
     <Story.Layout className="max-w-6xl" title="ColorPicker">
       <Story.Section title="Variants and states">

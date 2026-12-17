@@ -3,7 +3,6 @@ import * as React from 'react';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
-import { focus } from './styles/focus';
 
 const scrollArea = tv({
   slots: {
@@ -22,7 +21,7 @@ const scrollArea = tv({
       'data-[orientation=vertical]:h-(--scroll-area-thumb-height)',
       'data-[orientation=vertical]:w-1.5',
     ],
-    viewport: ['size-full rounded-[inherit]', focus.ring],
+    viewport: 'size-full rounded-[inherit]',
   },
   variants: {
     orientation: {

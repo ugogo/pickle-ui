@@ -32,6 +32,7 @@ const ORIENTATION_COLUMNS = [
 const CONTENT_ROWS = [
   { description: 'Scrollbars drawn without hovering', key: 'overflows', label: 'Overflows' },
   { description: 'No scrollbar is rendered', key: 'fits', label: 'Fits' },
+  { description: 'Keyboard focus on the viewport', key: 'focus', label: 'Focus' },
 ];
 
 const CONTENT_CLASS_NAMES: Record<string, string> = {
@@ -56,6 +57,8 @@ function OrientationCell({ column, row }: ComponentMatrixCellProps) {
         '*:data-[slot=scroll-area-scrollbar]:opacity-100',
       )}
       contentClassName={row.key === 'fits' ? 'p-3' : CONTENT_CLASS_NAMES[column.key]}
+      // Targeted by `Review`'s pseudo-states parameter: the viewport takes the focus.
+      data-pseudo-focus={row.key === 'focus' || undefined}
       orientation={column.key as ScrollAreaProps['orientation']}
     >
       {(row.key === 'fits' ? ITEMS.slice(0, 1) : ITEMS).map((item) => (
@@ -114,7 +117,10 @@ export const Default: StoryDefinition = {
 };
 
 export const Review: StoryDefinition = {
-  parameters: { layout: 'fullscreen' },
+  parameters: {
+    layout: 'fullscreen',
+    pseudo: { focusVisible: ['[data-pseudo-focus] [data-slot=scroll-area-viewport]'] },
+  },
   render: () => (
     <Story.Layout className="max-w-5xl" title="ScrollArea">
       <Story.Section title="Variants and states">

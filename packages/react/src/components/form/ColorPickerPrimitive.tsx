@@ -22,7 +22,6 @@ import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { Button } from '../Button';
 import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
-import { focus } from '../styles/focus';
 import {
   type ColorPickerState,
   type ColorPickerStateProps,
@@ -41,7 +40,6 @@ const colorPicker = tv({
     areaThumb: [
       'absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2',
       'border-white shadow-sm',
-      focus.ring,
     ],
     content: 'flex w-[340px] flex-col gap-4 p-4',
     hexInput: 'font-mono',

@@ -22,7 +22,6 @@ const STATE_COLUMNS = [
   { key: 'hover', label: 'Hover' },
   { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
-  { key: 'invalid', label: 'Invalid' },
 ];
 
 const STATE_CLASS_NAMES: Record<string, string> = {
@@ -34,10 +33,11 @@ const SIZE_ROWS = [
   { key: 'sm', label: 'Small' },
   { key: 'md', label: 'Medium' },
   { key: 'lg', label: 'Large' },
+  { description: 'aria-invalid, at the default size', key: 'invalid', label: 'Invalid' },
 ];
 
 function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const isInvalid = column.key === 'invalid';
+  const isInvalid = row.key === 'invalid';
 
   return (
     <Textarea
@@ -51,7 +51,7 @@ function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
       }
       disabled={column.key === 'disabled'}
       placeholder={isInvalid ? 'Tell us a bit more' : 'Write a message'}
-      size={row.key as NonNullable<TextareaProps['size']>}
+      size={isInvalid ? 'md' : (row.key as NonNullable<TextareaProps['size']>)}
     />
   );
 }

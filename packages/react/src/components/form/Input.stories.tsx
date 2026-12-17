@@ -24,7 +24,6 @@ const STATE_COLUMNS = [
   { key: 'hover', label: 'Hover' },
   { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
-  { key: 'invalid', label: 'Invalid' },
 ];
 
 const STATE_CLASS_NAMES: Record<string, string> = {
@@ -36,6 +35,7 @@ const TYPE_ROWS = [
   { description: 'General text input', key: 'text', label: 'Text' },
   { description: 'Keyboard hint for email', key: 'email', label: 'Email' },
   { description: 'Masked text entry', key: 'password', label: 'Password' },
+  { description: 'aria-invalid, on a text input', key: 'invalid', label: 'Invalid' },
 ];
 
 const SIZE_ROWS = [
@@ -47,7 +47,7 @@ const SIZE_ROWS = [
 ];
 
 function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const isInvalid = column.key === 'invalid';
+  const isInvalid = row.key === 'invalid';
 
   return (
     <Input
@@ -63,7 +63,7 @@ function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
       }
       disabled={column.key === 'disabled'}
       placeholder={isInvalid ? 'Check this value' : row.label}
-      type={row.key}
+      type={isInvalid ? 'text' : row.key}
     />
   );
 }
