@@ -18,7 +18,7 @@ const badge = tv({
     size: {
       lg: { base: 'h-7 min-w-7 px-2', label: 'text-sm' },
       md: { base: 'h-6 min-w-6 px-1.5', label: 'text-xs' },
-      sm: { base: 'h-5 min-w-5 px-1.5', label: 'text-[10px] leading-3' },
+      sm: { base: 'h-5 min-w-5 px-1.5', label: 'text-caption' },
     },
     variant: {
       default: { base: 'bg-primary', label: 'text-primary-foreground' },

@@ -29,6 +29,7 @@ const EXCEPTIONS: Record<string, Record<string, string>> = {
     WithButton: 'The web shows `InputGroup.Button` in `InForm`.',
     WithTextarea: 'Native has no `InputGroup.Textarea`.',
   },
+  Tabs: { Vertical: 'Native tabs scroll sideways only; a vertical list is a web sidebar.' },
   Text: { Nested: "A nested `Text` inherits its parent's style on native only." },
 };
 

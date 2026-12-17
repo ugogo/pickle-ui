@@ -16,6 +16,7 @@ import { Input } from './components/form/Input';
 import { InputGroup } from './components/form/InputGroup';
 import { RadioGroup } from './components/form/RadioGroup';
 import { Textarea } from './components/form/Textarea';
+import { Tabs } from './components/Tabs';
 import { Text } from './components/Text';
 
 // Resolves the components' classes the way an app does: `styles.css`
@@ -100,6 +101,14 @@ async function renderComponents() {
       <RadioGroup>
         <RadioGroup.Item label="Radio label" value="a" />
       </RadioGroup>
+      <Tabs defaultValue="a">
+        <Tabs.List>
+          <Tabs.Tab value="a">
+            Tab label
+            <Tabs.Count>7</Tabs.Count>
+          </Tabs.Tab>
+        </Tabs.List>
+      </Tabs>
       <FormFields />
     </>,
   );
@@ -115,6 +124,8 @@ const SANS_TEXT = [
   '.com',
   'Checkbox label',
   'Radio label',
+  'Tab label',
+  '7',
   'Field label',
   'Field description',
   'Field error',
