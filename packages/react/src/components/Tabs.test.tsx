@@ -13,7 +13,10 @@ function renderTabs(listProps?: { activateOnFocus?: boolean }) {
       <Tabs.List aria-label="Project" {...listProps}>
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
         <Tabs.Tab value="activity">Activity</Tabs.Tab>
-        <Tabs.Tab value="settings">Settings</Tabs.Tab>
+        <Tabs.Tab value="settings">
+          Settings
+          <Tabs.Count>3</Tabs.Count>
+        </Tabs.Tab>
       </Tabs.List>
       <Tabs.Panel value="overview">Overview panel</Tabs.Panel>
       <Tabs.Panel value="activity">Activity panel</Tabs.Panel>
@@ -43,7 +46,7 @@ describe('Tabs', () => {
   it('renders a data-slot on every part', () => {
     const { container } = renderTabs();
 
-    for (const slot of ['tabs', 'tabs-list', 'tabs-tab', 'tabs-panel']) {
+    for (const slot of ['tabs', 'tabs-count', 'tabs-list', 'tabs-tab', 'tabs-panel']) {
       expect(container.querySelector(`[data-slot="${slot}"]`)).toBeInTheDocument();
     }
   });
@@ -90,11 +93,11 @@ describe('Tabs', () => {
     });
     vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(rect(0, 100) as DOMRect);
     vi.spyOn(
-      screen.getByRole('tab', { name: 'Settings' }),
+      screen.getByRole('tab', { name: /^Settings/ }),
       'getBoundingClientRect',
     ).mockReturnValue(rect(150, 200) as DOMRect);
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('tab', { name: /^Settings/ }));
 
     await waitFor(() => expect(scrollLeft).toBe(100));
   });
