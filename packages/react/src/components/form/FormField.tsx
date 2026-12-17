@@ -12,7 +12,9 @@ import { FormLabel } from './FormLabel';
 
 const formField = tv({
   slots: {
-    base: 'grid gap-2',
+    // Flex, not grid: a grid row can't shrink below 0, so the error's negative margin
+    // could not close the gap above it while it leaves.
+    base: 'flex flex-col gap-2',
   },
 });
 
@@ -36,6 +38,11 @@ function FormField({
   ...props
 }: FormFieldProps) {
   const fieldState = useFieldState({ disabled, error, name: props.name });
+  // The last message, kept so it can fade out after the error clears.
+  const [shownError, setShownError] = React.useState(fieldState.errorMessage);
+  if (fieldState.errorMessage && fieldState.errorMessage !== shownError) {
+    setShownError(fieldState.errorMessage);
+  }
 
   return (
     <Field.Root
@@ -48,7 +55,11 @@ function FormField({
       {label ? <FormLabel>{label}</FormLabel> : null}
       <FormFieldContext.Provider value={fieldState}>{children}</FormFieldContext.Provider>
       {description ? <FormDescription>{description}</FormDescription> : null}
-      {fieldState.errorMessage ? <FormError match>{fieldState.errorMessage}</FormError> : null}
+      {shownError ? (
+        <FormError match={Boolean(fieldState.errorMessage)}>
+          {fieldState.errorMessage || shownError}
+        </FormError>
+      ) : null}
     </Field.Root>
   );
 }
