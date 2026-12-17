@@ -4,6 +4,8 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { tv } from '../lib/tv';
 
 const textVariants = tv({
+  // Breaks a word only when it is longer than the line: a long name, an email.
+  base: 'wrap-anywhere',
   // After the variants, so it replaces their `text-pretty` or `text-balance`.
   compoundVariants: [{ class: 'truncate', truncate: true }],
   defaultVariants: { variant: 'body' },
