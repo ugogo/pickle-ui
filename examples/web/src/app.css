@@ -34,7 +34,6 @@
     @apply bg-background text-foreground relative;
   }
 
-  /* Keeps the scrollbar's space, so the page doesn't move when it starts to scroll. */
   html {
     @apply font-sans antialiased;
     scrollbar-gutter: stable;
