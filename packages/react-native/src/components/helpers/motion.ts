@@ -78,6 +78,16 @@ export function useAnimatedTo({
   return value;
 }
 
+/** The durations of the motion tokens, in milliseconds. */
+export function useDurations(): Record<Duration, number> {
+  const [short, normal, long] = useCSSVariable([
+    '--duration-short',
+    '--duration-normal',
+    '--duration-long',
+  ]);
+  return { long: milliseconds(long), normal: milliseconds(normal), short: milliseconds(short) };
+}
+
 /**
  * Keeps a dialog mounted while it animates out, like Base UI's ending style. `progress` eases to 1
  * when `open` turns on and to 0 when it turns off; `present` stays true until it reaches 0. An
@@ -117,14 +127,4 @@ export function useScaleEnter() {
   if (prefersReducedMotion()) return 1;
   // Missing, it doesn't scale.
   return value > 0 ? value : 1;
-}
-
-/** The durations of the motion tokens, in milliseconds. */
-function useDurations(): Record<Duration, number> {
-  const [short, normal, long] = useCSSVariable([
-    '--duration-short',
-    '--duration-normal',
-    '--duration-long',
-  ]);
-  return { long: milliseconds(long), normal: milliseconds(normal), short: milliseconds(short) };
 }
