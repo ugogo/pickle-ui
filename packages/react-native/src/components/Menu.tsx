@@ -24,21 +24,13 @@ import { Platform, View } from 'react-native';
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
-import { DialogPopup } from './helpers/DialogMotion';
-import {
-  type OpenableRef,
-  type OpenProps,
-  OpenStateContext,
-  ORIGINS,
-  useOpenProgress,
-  useOpenState,
-} from './helpers/open';
+import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
+import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
 import { PortalHostNameContext } from './helpers/portal';
 import { useControllableState } from './helpers/useControllableState';
 import { Text, type TextProps } from './Text';
 
 const menu = tv({
-  defaultVariants: { variant: 'default' },
   slots: {
     // Drawn like `Checkbox`'s: the bottom and right borders of a rotated box.
     check: [
@@ -88,9 +80,10 @@ const styles = menu();
 
 export type MenuCheckboxItemProps = Omit<
   React.ComponentProps<typeof CheckboxItem>,
-  'asChild' | 'checked' | 'closeOnPress' | 'onCheckedChange'
+  'asChild' | 'checked' | 'children' | 'closeOnPress' | 'onCheckedChange'
 > & {
   checked?: boolean;
+  children?: ReactNode;
   /** Closes the menu once the item is pressed. Defaults to `false`, as on the web. */
   closeOnPress?: boolean;
   defaultChecked?: boolean;
@@ -108,7 +101,8 @@ export type MenuContentProps = Omit<
 
 export type MenuGroupLabelProps = Omit<React.ComponentProps<typeof Label>, 'asChild'>;
 export type MenuGroupProps = Omit<React.ComponentProps<typeof Group>, 'asChild'>;
-export type MenuItemProps = Omit<React.ComponentProps<typeof Item>, 'asChild'> & {
+export type MenuItemProps = Omit<React.ComponentProps<typeof Item>, 'asChild' | 'children'> & {
+  children?: ReactNode;
   variant?: 'default' | 'destructive';
 };
 export type MenuProps = Omit<React.ComponentProps<typeof Root>, 'asChild' | 'onOpenChange'> &
@@ -125,8 +119,9 @@ export type MenuRadioGroupProps = Omit<
 
 export type MenuRadioItemProps = Omit<
   React.ComponentProps<typeof RadioItem>,
-  'asChild' | 'closeOnPress'
+  'asChild' | 'children' | 'closeOnPress'
 > & {
+  children?: ReactNode;
   /** Closes the menu once the item is pressed. Defaults to `false`, as on the web. */
   closeOnPress?: boolean;
 };
@@ -138,7 +133,10 @@ export type MenuSubContentProps = Omit<
   'asChild' | 'forceMount'
 >;
 export type MenuSubProps = Omit<React.ComponentProps<typeof Sub>, 'asChild'>;
-export type MenuSubTriggerProps = Omit<React.ComponentProps<typeof SubTrigger>, 'asChild'>;
+export type MenuSubTriggerProps = Omit<
+  React.ComponentProps<typeof SubTrigger>,
+  'asChild' | 'children'
+> & { children?: ReactNode };
 export type MenuTriggerProps = ButtonProps;
 
 /** Wraps text in the label, so it takes the item's look; icons and shortcuts render as they are. */
@@ -171,7 +169,7 @@ function MenuCheckboxItem({
       onCheckedChange={setChecked}
       {...props}
     >
-      {itemChildren(children as ReactNode, styles.label())}
+      {itemChildren(children, styles.label())}
       <View className={styles.indicator()}>
         <ItemIndicator>
           <View className={styles.check()} />
@@ -191,7 +189,7 @@ function MenuContent({
   ...props
 }: MenuContentProps) {
   const hostName = use(PortalHostNameContext);
-  const progress = useOpenProgress();
+  const progress = usePopupProgress();
 
   return (
     <Portal hostName={hostName} {...portalProps}>
@@ -204,11 +202,7 @@ function MenuContent({
           sideOffset={sideOffset}
           {...props}
         >
-          <DialogPopup
-            className={styles.content({ className })}
-            progress={progress}
-            style={{ transformOrigin: ORIGINS[side] }}
-          >
+          <DialogPopup className={styles.content({ className })} progress={progress} side={side}>
             {children}
           </DialogPopup>
         </Content>
@@ -228,7 +222,7 @@ function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
 function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
   return (
     <Item className={styles.item({ className, variant })} {...props}>
-      {itemChildren(children as ReactNode, styles.label({ variant }))}
+      {itemChildren(children, styles.label({ variant }))}
     </Item>
   );
 }
@@ -251,7 +245,7 @@ function MenuRadioItem({
       closeOnPress={closeOnPress}
       {...props}
     >
-      {itemChildren(children as ReactNode, styles.label())}
+      {itemChildren(children, styles.label())}
       <View className={styles.indicator()}>
         <ItemIndicator>
           <View className={styles.radioDot()} />
@@ -300,7 +294,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
 
   return (
     <SubTrigger className={styles.item({ className })} {...props}>
-      {itemChildren(children as ReactNode, styles.label())}
+      {itemChildren(children, styles.label())}
       <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
     </SubTrigger>
   );

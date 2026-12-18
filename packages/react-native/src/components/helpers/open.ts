@@ -1,12 +1,6 @@
-import type { Animated } from 'react-native';
+import { createContext, type RefObject, useEffect, useRef, useState } from 'react';
 
-import { createContext, type RefObject, use, useEffect, useRef, useState } from 'react';
-
-import { usePresence } from './motion';
 import { useControllableState } from './useControllableState';
-
-/** Where a popup grows from: the side of its trigger. */
-export const ORIGINS = { bottom: 'top', left: 'right', right: 'left', top: 'bottom' } as const;
 
 /** A trigger of `@rn-primitives`, which opens and closes its overlay. */
 export type OpenableRef = { close: () => void; open: () => void };
@@ -29,17 +23,6 @@ export const OpenStateContext = createContext<null | {
   open: boolean;
   triggerRef: RefObject<null | OpenableRef>;
 }>(null);
-
-/**
- * The progress of a popover's or menu's popup, for `DialogPopup`: it eases in over
- * `--duration-normal` when the overlay opens. Call it in the part that stays mounted: on close,
- * `@rn-primitives` unmounts the portal at once, so only the enter shows.
- */
-export function useOpenProgress(): Animated.Value {
-  const open = use(OpenStateContext)?.open ?? false;
-
-  return usePresence(open, { enter: 'normal', exit: 'short' }).progress;
-}
 
 /**
  * Gives `open` / `defaultOpen` / `onOpenChange` to an overlay of `@rn-primitives`,

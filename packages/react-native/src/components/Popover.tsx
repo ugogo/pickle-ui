@@ -13,15 +13,8 @@ import { View, type ViewProps } from 'react-native';
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
-import { DialogPopup } from './helpers/DialogMotion';
-import {
-  type OpenableRef,
-  type OpenProps,
-  OpenStateContext,
-  ORIGINS,
-  useOpenProgress,
-  useOpenState,
-} from './helpers/open';
+import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
+import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
 import { PortalHostNameContext } from './helpers/portal';
 import { Text, type TextProps } from './Text';
 
@@ -80,7 +73,7 @@ function PopoverContent({
   ...props
 }: PopoverContentProps) {
   const hostName = use(PortalHostNameContext);
-  const progress = useOpenProgress();
+  const progress = usePopupProgress();
 
   return (
     <Portal hostName={hostName} {...portalProps}>
@@ -93,11 +86,7 @@ function PopoverContent({
           sideOffset={sideOffset}
           {...props}
         >
-          <DialogPopup
-            className={styles.content({ className })}
-            progress={progress}
-            style={{ transformOrigin: ORIGINS[side] }}
-          >
+          <DialogPopup className={styles.content({ className })} progress={progress} side={side}>
             {children}
           </DialogPopup>
         </Content>
