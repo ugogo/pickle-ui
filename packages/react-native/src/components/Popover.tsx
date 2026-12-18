@@ -77,13 +77,15 @@ function PopoverContent({
   ...props
 }: PopoverContentProps) {
   // On close, `@rn-primitives` unmounts the portal at once, so only the enter shows.
-  const { progress } = usePresence(use(OpenStateContext)?.open ?? false, {
+  const hostName = use(PortalHostNameContext);
+  const open = use(OpenStateContext)?.open ?? false;
+  const { progress } = usePresence(open, {
     enter: 'normal',
     exit: 'short',
   });
 
   return (
-    <Portal hostName={use(PortalHostNameContext)} {...portalProps}>
+    <Portal hostName={hostName} {...portalProps}>
       <Overlay className={styles.overlay()}>
         <Content
           align={align}
@@ -131,11 +133,10 @@ function PopoverTitle({ className, ...props }: PopoverTitleProps) {
 }
 
 function PopoverTrigger({ ref, ...props }: PopoverTriggerProps) {
+  const triggerRef = use(OpenStateContext)?.triggerRef;
+
   return (
-    <Trigger
-      asChild
-      ref={composeRefs<OpenableRef>(use(OpenStateContext)?.triggerRef, ref as Ref<OpenableRef>)}
-    >
+    <Trigger asChild ref={composeRefs<OpenableRef>(triggerRef, ref as Ref<OpenableRef>)}>
       <Button {...props} />
     </Trigger>
   );
