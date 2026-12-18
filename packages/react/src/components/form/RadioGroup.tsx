@@ -45,8 +45,7 @@ type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
   size?: 'md' | 'sm';
 };
 
-// Typed by its value, as Base UI's group is. `null` checks no radio: a radio never unchecks, so
-// `onValueChange` never hands it back.
+// `null` checks no radio; a radio never unchecks, so `onValueChange` never hands it back.
 type RadioGroupProps<Value = unknown> = Omit<RadioGroupPrimitive.Props<Value>, 'value'> & {
   value?: null | Value;
 };

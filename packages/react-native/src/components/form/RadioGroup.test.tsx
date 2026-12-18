@@ -31,7 +31,6 @@ describe('RadioGroup', () => {
   it('selecting one item deselects the others', async () => {
     const onValueChange = jest.fn();
     await render(
-      // Typed by its values: the handler takes the items' values, not any string.
       <RadioGroup defaultValue="a" onValueChange={(value: 'a' | 'b') => onValueChange(value)}>
         <RadioGroup.Item label="Option A" value="a" />
         <RadioGroup.Item label="Option B" value="b" />

@@ -66,7 +66,6 @@ export type RadioGroupItemProps = Omit<
   value: string;
 };
 
-// Typed by its values, as the web's group is.
 export type RadioGroupProps<Value extends string = string> = React.ComponentProps<typeof View> & {
   defaultValue?: Value;
   disabled?: boolean;

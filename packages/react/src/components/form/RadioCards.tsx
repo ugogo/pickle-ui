@@ -35,8 +35,7 @@ type RadioCardsIndicatorProps = React.ComponentProps<typeof RadioPrimitive.Indic
 
 type RadioCardsItemProps = React.ComponentProps<typeof RadioPrimitive.Root>;
 
-// Typed by its value, as Base UI's group is. `null` checks no radio: a radio never unchecks, so
-// `onValueChange` never hands it back.
+// `null` checks no radio; a radio never unchecks, so `onValueChange` never hands it back.
 type RadioCardsProps<Value = unknown> = Omit<RadioGroupPrimitive.Props<Value>, 'value'> & {
   value?: null | Value;
 };

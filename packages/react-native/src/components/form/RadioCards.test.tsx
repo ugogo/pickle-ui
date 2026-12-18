@@ -28,7 +28,6 @@ describe('RadioCards', () => {
   it('checks the card the user presses and unchecks the others', async () => {
     const onValueChange = jest.fn();
     await render(
-      // Typed by its values: the handler takes the cards' values, not any string.
       <RadioCards defaultValue="cat" onValueChange={(value: 'cat' | 'dog') => onValueChange(value)}>
         <RadioCards.Item value="cat">Cat</RadioCards.Item>
         <RadioCards.Item value="dog">Dog</RadioCards.Item>
