@@ -17,7 +17,7 @@ const popover = tv({
     description: 'text-muted-foreground',
     header: 'flex flex-col gap-1 text-sm',
     positioner: 'z-50 max-w-(--available-width)',
-    title: 'font-heading text-base',
+    title: 'font-heading text-base font-medium',
   },
 });
 

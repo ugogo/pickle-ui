@@ -33,7 +33,7 @@ const popover = tv({
     header: 'gap-1',
     // Native only: catches the presses outside the popover. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
-    title: 'font-heading text-base',
+    title: 'font-heading text-base font-medium',
   },
 });
 
