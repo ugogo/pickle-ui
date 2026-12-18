@@ -14,6 +14,8 @@
   --duration-normal: 150ms;
   /* A dialog opening. */
   --duration-long: 200ms;
+  /* Tailwind's duration for a `transition-*` with none of its own. */
+  --default-transition-duration: var(--duration-normal);
   /* A strong ease-out, for what enters and leaves the screen. */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   /* Where a dialog or popup starts growing from, and shrinks back to. */

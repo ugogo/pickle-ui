@@ -19,7 +19,7 @@ const checkboxCards = tv({
       'border-input bg-background inline-flex size-4.5 shrink-0 rounded-[.25rem] border',
       'text-primary-foreground mt-px items-center justify-center',
       'shadow-xs/5 transition-[background-color,border-color]',
-      'duration-(--duration-short) ease-out',
+      'duration-(--duration-short) ease-out-strong',
       'motion-reduce:transition-none',
       'dark:not-data-checked:bg-input/32',
       'data-checked:border-primary data-checked:bg-primary data-checked:shadow-none',
@@ -28,7 +28,8 @@ const checkboxCards = tv({
     // hides it once the fill has faded, so it draws again on the next check.
     indicatorCheck: [
       'size-3 [stroke-dasharray:24]',
-      'transition-[stroke-dashoffset] delay-50 duration-(--duration-normal) ease-out',
+      'transition-[stroke-dashoffset] delay-50 duration-(--duration-normal)',
+      'ease-out-strong',
       'in-data-unchecked:[stroke-dashoffset:25]',
       'in-data-unchecked:delay-100 in-data-unchecked:duration-0',
       'motion-reduce:transition-none',

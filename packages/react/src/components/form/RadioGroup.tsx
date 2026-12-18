@@ -14,12 +14,12 @@ const radioGroup = tv({
     base: 'grid gap-2',
     indicator: [
       'bg-primary rounded-full',
-      'transition-[scale,opacity] duration-(--duration-short) ease-out',
+      'transition-[scale,opacity] duration-(--duration-short) ease-out-strong',
       'group-data-[size=md]/radio:size-2',
       'group-data-[size=sm]/radio:size-1.5',
       'motion-reduce:transition-none',
-      'data-ending-style:scale-0 data-ending-style:opacity-0',
-      'data-starting-style:scale-0 data-starting-style:opacity-0',
+      'data-ending-style:scale-50 data-ending-style:opacity-0',
+      'data-starting-style:scale-50 data-starting-style:opacity-0',
     ],
     item: [
       field.control,

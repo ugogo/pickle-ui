@@ -37,7 +37,7 @@ export function prefersReducedMotion() {
 }
 
 /**
- * An animated value that eases to `toValue` whenever it changes, like the web's `ease-out`
+ * An animated value that eases to `toValue` whenever it changes, like the web's `ease-out-strong`
  * transitions, and starts there, so a value already set on mount doesn't animate. It jumps when
  * the system asks for less motion, as the web's `motion-reduce:transition-none` does.
  */
@@ -66,7 +66,7 @@ export function useAnimatedTo({
     const animation = Animated.timing(value, {
       delay: instant ? 0 : delay,
       duration: instant ? 0 : durationMs,
-      easing: Easing.out(Easing.cubic),
+      easing: easeOutStrong,
       toValue,
       // react-native-web has no native driver and warns when asked for it.
       useNativeDriver: Platform.OS !== 'web',
@@ -96,7 +96,7 @@ export function usePresence(open: boolean, { enter, exit }: { enter: Duration; e
     if (target.current === open) return;
     target.current = open;
     const animation = Animated.timing(progress, {
-      duration: prefersReducedMotion() ? 0 : open ? enterMs : exitMs,
+      duration: open ? enterMs : exitMs,
       easing: easeOutStrong,
       toValue: open ? 1 : 0,
       useNativeDriver: Platform.OS !== 'web',
@@ -113,6 +113,8 @@ export function usePresence(open: boolean, { enter, exit }: { enter: Duration; e
 /** `--scale-enter`: where a dialog or popup grows from, and shrinks back to. */
 export function useScaleEnter() {
   const value = Number(useCSSVariable('--scale-enter'));
+  // Less motion keeps the fade and drops the scale, as the web's `motion-safe:`.
+  if (prefersReducedMotion()) return 1;
   // Missing, it doesn't scale.
   return value > 0 ? value : 1;
 }
