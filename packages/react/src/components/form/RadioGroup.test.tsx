@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import * as React from 'react';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { RadioGroup } from './RadioGroup';
 
@@ -13,6 +14,31 @@ describe('RadioGroup', () => {
     );
     expect(screen.getByRole('radio', { name: 'Option A' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Option B' })).toBeInTheDocument();
+  });
+
+  it('checks none on a null value, and hands back a checked value with its type', () => {
+    function Species() {
+      const [species, setSpecies] = React.useState<'cat' | 'dog' | null>(null);
+
+      return (
+        <RadioGroup
+          onValueChange={(value) => {
+            expectTypeOf(value).toEqualTypeOf<'cat' | 'dog'>();
+            setSpecies(value);
+          }}
+          value={species}
+        >
+          <RadioGroup.Item label="Cat" value="cat" />
+        </RadioGroup>
+      );
+    }
+
+    render(<Species />);
+    const cat = screen.getByRole('radio', { name: 'Cat' });
+
+    expect(cat).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(cat);
+    expect(cat).toHaveAttribute('aria-checked', 'true');
   });
 
   it('supports compact item sizing', () => {
