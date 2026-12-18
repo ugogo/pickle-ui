@@ -9,9 +9,9 @@ const dialog = tv({
   slots: {
     backdrop: [
       'fixed inset-0 z-50 bg-black/32 backdrop-blur-sm',
-      'transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
+      'transition-opacity duration-(--duration-long) ease-out-strong',
       'data-starting-style:opacity-0 data-ending-style:opacity-0',
-      'data-ending-style:duration-150',
+      'data-ending-style:duration-(--duration-normal)',
       // iOS 26 Safari leaves a gap under a fixed backdrop; coss positions it on the `relative` body.
       'supports-[-webkit-touch-callout:none]:absolute',
     ],
@@ -27,12 +27,13 @@ const dialog = tv({
       'before:rounded-[calc(var(--radius-2xl)-1px)]',
       'before:shadow-[0_1px_--theme(--color-black/4%)]',
       // Transitions, so a dialog closed while it opens turns back from where it is.
-      'transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
+      'transition-[opacity,scale] duration-(--duration-long) ease-out-strong',
       'data-starting-style:opacity-0 data-ending-style:opacity-0',
       // Closing is the system answering, so it is quicker than opening.
-      'data-ending-style:duration-150',
+      'data-ending-style:duration-(--duration-normal)',
       // With reduced motion, a fade only.
-      'motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95',
+      'motion-safe:data-starting-style:scale-enter',
+      'motion-safe:data-ending-style:scale-enter',
       // A dialog opened on top of this one takes its place, as in coss.
       'opacity-[calc(1-var(--nested-dialogs,0))]',
       'sm:scale-[calc(1-0.1*var(--nested-dialogs,0))]',

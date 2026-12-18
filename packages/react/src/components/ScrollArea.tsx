@@ -10,7 +10,7 @@ const scrollArea = tv({
     corner: 'absolute inset-e-0 bottom-0 bg-transparent',
     scrollbar: [
       'pointer-events-none absolute flex touch-none p-0.5 opacity-0 transition-opacity',
-      'duration-150 select-none',
+      'duration-(--duration-normal) select-none',
       'data-hovering:pointer-events-auto data-hovering:opacity-100',
       'data-scrolling:pointer-events-auto data-scrolling:opacity-100',
     ],

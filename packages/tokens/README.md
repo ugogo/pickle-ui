@@ -50,6 +50,15 @@ whatever color tokens you use. Import it after Tailwind to get the
 @import '@pickle-ui/tokens/typography.css';
 ```
 
+## Motion
+
+`motion.css` holds what the components' transitions share on both platforms:
+`--duration-short`, `--duration-normal` and `--duration-long`, the
+`--ease-out-strong` curve and `--scale-enter`, where a dialog or popup grows
+from. Both component packages import it from their `base.css`. Override a
+duration or the scale like any token; React Native keeps its own copy of the
+curve.
+
 ## Theme
 
 `@pickle-ui/tokens/theme` exports `createTheme`, which derives the

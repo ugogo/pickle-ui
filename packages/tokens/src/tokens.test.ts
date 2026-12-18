@@ -1,5 +1,5 @@
 import { compile } from '@tailwindcss/node';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -81,5 +81,24 @@ describe('tokens', () => {
 
     expect(css).toMatch(/\.font-sans \{\s*font-family: var\(\s*--font-sans,\s*ui-sans-serif/);
     expect(css).toMatch(/\.font-mono \{\s*font-family: var\(\s*--font-mono,\s*ui-monospace/);
+  });
+
+  it('declares every motion variable the components read', () => {
+    const motionCss = readFileSync(join(root, 'motion.css'), 'utf8');
+    const declared = new Set([...motionCss.matchAll(/^\s*(--[\w-]+):/gm)].map(([, name]) => name));
+    const read = ['react', 'react-native'].flatMap((name) => {
+      const src = join(root, '..', name, 'src');
+      return readdirSync(src, { recursive: true })
+        .filter((file) => /\.tsx?$/.test(String(file)))
+        .flatMap((file) => [
+          ...readFileSync(join(src, String(file)), 'utf8').matchAll(
+            /--(?:duration|ease|scale)-[\w-]+/g,
+          ),
+        ])
+        .map(([name]) => name);
+    });
+
+    expect(read.length).toBeGreaterThan(0);
+    expect(read.filter((name) => !declared.has(name))).toEqual([]);
   });
 });

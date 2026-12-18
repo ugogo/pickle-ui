@@ -13,6 +13,9 @@
  */
 @import '@pickle-ui/tokens/typography.css';
 
+/* Durations, easing and the enter scale of the transitions, shared with React Native. */
+@import '@pickle-ui/tokens/motion.css';
+
 @source './components/**/*.{ts,tsx}';
 /* Stories and tests ship in `src` but are no part of an app's CSS. */
 @source not './components/**/*.{stories,test}.tsx';

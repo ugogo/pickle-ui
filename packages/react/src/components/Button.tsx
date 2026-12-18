@@ -13,7 +13,7 @@ const buttonVariants = tv({
   base: [
     'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2',
     'whitespace-nowrap rounded-lg border font-medium text-sm',
-    'transition-[box-shadow,scale] ease-[cubic-bezier(0.23,1,0.32,1)]',
+    'transition-[box-shadow,scale] ease-out-strong',
     'motion-safe:active:scale-[0.96]',
     touch.target,
     'disabled:pointer-events-none disabled:opacity-64',

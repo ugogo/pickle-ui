@@ -17,6 +17,7 @@ import { Input } from './components/form/Input';
 import { InputGroup } from './components/form/InputGroup';
 import { RadioGroup } from './components/form/RadioGroup';
 import { Textarea } from './components/form/Textarea';
+import { milliseconds } from './components/helpers/motion';
 import { PortalHost } from './components/PortalHost';
 import { Tabs } from './components/Tabs';
 import { Text } from './components/Text';
@@ -238,5 +239,22 @@ describe('fonts', () => {
         }),
       ).toEqual(every(ALL, 'Nunito'));
     });
+  });
+});
+
+// Not fonts, but the same compiled stylesheet: the motion tokens must reach Uniwind's runtime, or
+// every native animation jumps. Jest's setup falls back to `motion.css`, so read the real hook.
+describe('motion tokens', () => {
+  beforeAll(() => loadStyles(''), 60_000);
+
+  it('reach the runtime through styles.css', async () => {
+    const { useCSSVariable } = jest.requireActual<typeof import('uniwind')>('uniwind');
+    const { result } = await renderHook(() =>
+      useCSSVariable(['--duration-short', '--duration-normal', '--duration-long', '--scale-enter']),
+    );
+    const [short, normal, long, scale] = result.current;
+
+    expect([short, normal, long].map(milliseconds)).toEqual([100, 150, 200]);
+    expect(Number(scale)).toBe(0.96);
   });
 });

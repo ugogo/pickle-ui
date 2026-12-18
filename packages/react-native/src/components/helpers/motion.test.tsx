@@ -4,7 +4,7 @@ import { AccessibilityInfo, Animated } from 'react-native';
 import { useAnimatedTo } from './motion';
 
 function Probe({ toValue }: { toValue: number }) {
-  useAnimatedTo({ delay: 50, duration: 100, toValue });
+  useAnimatedTo({ delay: 50, duration: 'short', toValue });
   return null;
 }
 

@@ -25,7 +25,7 @@ const checkbox = tv({
       '[[data-disabled],[data-checked],[aria-invalid=true]]:inset-shadow-transparent',
     ],
     check: [
-      'transition-[stroke-dashoffset] delay-50 duration-150 ease-out',
+      'transition-[stroke-dashoffset] delay-50 duration-(--duration-normal) ease-out',
       '[stroke-dasharray:24]',
       'group-data-starting-style/checkbox-indicator:[stroke-dashoffset:25]',
       'group-data-[size=md]/checkbox:size-3',
@@ -36,7 +36,7 @@ const checkbox = tv({
     indicator: [
       'text-primary-foreground absolute -inset-px flex items-center justify-center',
       'group/checkbox-indicator rounded-[.25rem] transition-[opacity,background-color]',
-      'duration-100 ease-out',
+      'duration-(--duration-short) ease-out',
       'data-indeterminate:text-foreground',
       'not-data-indeterminate:bg-primary',
       'motion-reduce:transition-none',

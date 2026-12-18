@@ -30,3 +30,25 @@ jest.mock('@expo/ui', () => {
     RNHostView: jest.fn(({ children }) => children),
   };
 });
+
+// Tests don't load the compiled stylesheet, where Uniwind finds the theme's
+// variables: serve the motion tokens straight from `motion.css`.
+jest.mock('uniwind', () => {
+  const { readFileSync } = jest.requireActual('node:fs');
+  const { join } = jest.requireActual('node:path');
+  const uniwind = jest.requireActual('uniwind');
+  const css = readFileSync(join(__dirname, '../tokens/motion.css'), 'utf8');
+  const motion = Object.fromEntries(
+    [...css.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]),
+  );
+  const read = (name, value) => value ?? motion[name];
+  return {
+    ...uniwind,
+    useCSSVariable: (names) => {
+      const values = uniwind.useCSSVariable(names);
+      return Array.isArray(names)
+        ? names.map((name, index) => read(name, values[index]))
+        : read(names, values);
+    },
+  };
+});

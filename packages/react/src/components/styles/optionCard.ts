@@ -10,7 +10,7 @@ const optionCard = {
     'relative flex cursor-pointer items-start gap-2 text-start text-sm',
     'border-input bg-background rounded-lg border p-3',
     'transition-[background-color,border-color,scale]',
-    'duration-150 ease-out motion-reduce:transition-none',
+    'duration-(--duration-normal) ease-out motion-reduce:transition-none',
     // Less than a button's 0.96: a card is wider, so the same scale moves its edges further.
     'motion-safe:active:scale-[0.98]',
     'hover:bg-accent dark:bg-input/32 dark:hover:bg-input/64',

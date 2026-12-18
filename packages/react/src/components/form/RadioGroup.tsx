@@ -13,7 +13,8 @@ const radioGroup = tv({
   slots: {
     base: 'grid gap-2',
     indicator: [
-      'bg-primary rounded-full transition-[scale,opacity] duration-100 ease-out',
+      'bg-primary rounded-full',
+      'transition-[scale,opacity] duration-(--duration-short) ease-out',
       'group-data-[size=md]/radio:size-2',
       'group-data-[size=sm]/radio:size-1.5',
       'motion-reduce:transition-none',

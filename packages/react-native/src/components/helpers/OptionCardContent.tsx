@@ -18,7 +18,7 @@ export function OptionCardContent({
   invalid: boolean;
 }) {
   const styles = optionCard({ invalid });
-  const opacity = useAnimatedTo({ duration: 150, toValue: checked ? 1 : 0 });
+  const opacity = useAnimatedTo({ duration: 'normal', toValue: checked ? 1 : 0 });
 
   return (
     <>
