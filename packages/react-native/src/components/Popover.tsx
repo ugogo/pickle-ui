@@ -13,7 +13,8 @@ import { View, type ViewProps } from 'react-native';
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
-import { Appear, useAnimateIn } from './helpers/Appear';
+import { DialogPopup } from './helpers/DialogMotion';
+import { usePresence } from './helpers/motion';
 import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
 import { PortalHostNameContext } from './helpers/portal';
 import { Text, type TextProps } from './Text';
@@ -37,6 +38,9 @@ const popover = tv({
 });
 
 const styles = popover();
+
+// The popup grows from its trigger's side.
+const ORIGINS = { bottom: 'top', left: 'right', right: 'left', top: 'bottom' } as const;
 
 export type PopoverCloseProps = ButtonProps;
 
@@ -72,7 +76,11 @@ function PopoverContent({
   sideOffset = 4,
   ...props
 }: PopoverContentProps) {
-  const animate = useAnimateIn(use(OpenStateContext)?.open ?? false);
+  // On close, `@rn-primitives` unmounts the portal at once, so only the enter shows.
+  const { progress } = usePresence(use(OpenStateContext)?.open ?? false, {
+    enter: 'normal',
+    exit: 'short',
+  });
 
   return (
     <Portal hostName={use(PortalHostNameContext)} {...portalProps}>
@@ -85,9 +93,13 @@ function PopoverContent({
           sideOffset={sideOffset}
           {...props}
         >
-          <Appear animate={animate} className={styles.content({ className })} side={side}>
+          <DialogPopup
+            className={styles.content({ className })}
+            progress={progress}
+            style={{ transformOrigin: ORIGINS[side] }}
+          >
             {children}
-          </Appear>
+          </DialogPopup>
         </Content>
       </Overlay>
     </Portal>
@@ -108,7 +120,7 @@ function PopoverRoot({ defaultOpen, onOpenChange, open, ...props }: PopoverProps
   const state = useOpenState({ defaultOpen, onOpenChange, open });
 
   return (
-    <OpenStateContext value={{ open: state.open, triggerRef: state.triggerRef }}>
+    <OpenStateContext value={state}>
       <Root onOpenChange={state.onOpenChange} {...props} />
     </OpenStateContext>
   );
@@ -119,12 +131,10 @@ function PopoverTitle({ className, ...props }: PopoverTitleProps) {
 }
 
 function PopoverTrigger({ ref, ...props }: PopoverTriggerProps) {
-  const triggerRef = use(OpenStateContext)?.triggerRef;
-
   return (
     <Trigger
       asChild
-      ref={composeRefs<OpenableRef>(triggerRef ?? undefined, ref as Ref<OpenableRef>)}
+      ref={composeRefs<OpenableRef>(use(OpenStateContext)?.triggerRef, ref as Ref<OpenableRef>)}
     >
       <Button {...props} />
     </Trigger>

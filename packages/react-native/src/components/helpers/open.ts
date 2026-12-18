@@ -25,7 +25,7 @@ export const OpenStateContext = createContext<null | {
 }>(null);
 
 /**
- * Gives `open` / `defaultOpen` / `onOpenChange` to a popover, menu or tooltip of `@rn-primitives`,
+ * Gives `open` / `defaultOpen` / `onOpenChange` to an overlay of `@rn-primitives`,
  * which keeps its own state. The root follows that state through `onOpenChange`, reports only the
  * changes it didn't ask for, and opens or closes the overlay through its trigger to match `open`.
  */
