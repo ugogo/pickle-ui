@@ -174,7 +174,11 @@ function NestedDialog() {
       {(portalProps) => (
         <>
           <Dialog open>
-            <Dialog.Content portalProps={portalProps}>
+            <Dialog.Content
+              // As the web's `initialFocus={false}`: it would take focus.
+              onOpenAutoFocus={(event) => event.preventDefault()}
+              portalProps={portalProps}
+            >
               <Dialog.Header>
                 <Dialog.Title>Team members</Dialog.Title>
                 <Dialog.Description>The next dialog opens over this one.</Dialog.Description>
@@ -182,7 +186,12 @@ function NestedDialog() {
             </Dialog.Content>
           </Dialog>
           <Dialog open>
-            <Dialog.Content portalProps={portalProps} size="sm">
+            <Dialog.Content
+              // As the web's `initialFocus={false}`: it would take focus.
+              onOpenAutoFocus={(event) => event.preventDefault()}
+              portalProps={portalProps}
+              size="sm"
+            >
               <Dialog.Header>
                 <Dialog.Title>Invite a member</Dialog.Title>
                 <Dialog.Description>They get an email with a link.</Dialog.Description>
@@ -204,7 +213,12 @@ function OpenDialog({ className, ...props }: DialogContentProps & { className?: 
     <Story.Frame className={className}>
       {(portalProps) => (
         <Dialog open>
-          <Dialog.Content portalProps={portalProps} {...props} />
+          <Dialog.Content
+            // As the web's `initialFocus={false}`: the last dialog to open would take focus.
+            onOpenAutoFocus={(event) => event.preventDefault()}
+            portalProps={portalProps}
+            {...props}
+          />
         </Dialog>
       )}
     </Story.Frame>

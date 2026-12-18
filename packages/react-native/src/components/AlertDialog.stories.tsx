@@ -84,10 +84,15 @@ function OpenAlertDialog({
   const { action, description, title } = CONTENT[content];
 
   return (
-    <Story.Frame className="h-72">
+    <Story.Frame className="h-64">
       {(portalProps) => (
         <AlertDialog open>
-          <AlertDialog.Content portalProps={portalProps} size={size}>
+          <AlertDialog.Content
+            // As the web's `initialFocus={false}`: the last dialog to open would take focus.
+            onOpenAutoFocus={(event) => event.preventDefault()}
+            portalProps={portalProps}
+            size={size}
+          >
             <AlertDialog.Header>
               <AlertDialog.Title>{title}</AlertDialog.Title>
               <AlertDialog.Description>{description}</AlertDialog.Description>
