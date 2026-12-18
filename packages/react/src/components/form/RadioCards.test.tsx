@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { z } from 'zod/v4';
 
 import { Form } from './Form';
@@ -23,6 +23,31 @@ describe('RadioCards', () => {
     expect(screen.getByRole('radiogroup', { name: 'Species' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Cat' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Dog' })).toBeInTheDocument();
+  });
+
+  it('checks none on a null value, and hands back a checked value with its type', () => {
+    function Species() {
+      const [species, setSpecies] = React.useState<'cat' | 'dog' | null>(null);
+
+      return (
+        <RadioCards
+          onValueChange={(value) => {
+            expectTypeOf(value).toEqualTypeOf<'cat' | 'dog'>();
+            setSpecies(value);
+          }}
+          value={species}
+        >
+          <RadioCards.Item value="cat">Cat</RadioCards.Item>
+        </RadioCards>
+      );
+    }
+
+    render(<Species />);
+    const cat = screen.getByRole('radio', { name: 'Cat' });
+
+    expect(cat).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(cat);
+    expect(cat).toHaveAttribute('aria-checked', 'true');
   });
 
   it('checks the card the user clicks and unchecks the others', () => {

@@ -66,11 +66,11 @@ export type RadioGroupItemProps = Omit<
   value: string;
 };
 
-export type RadioGroupProps = React.ComponentProps<typeof View> & {
-  defaultValue?: string;
+export type RadioGroupProps<Value extends string = string> = React.ComponentProps<typeof View> & {
+  defaultValue?: Value;
   disabled?: boolean;
-  onValueChange?: (value: string) => void;
-  value?: string;
+  onValueChange?: (value: Value) => void;
+  value?: Value;
 };
 
 function RadioGroupItem({
@@ -115,16 +115,16 @@ function RadioGroupItem({
   );
 }
 
-function RadioGroupRoot({
+function RadioGroupRoot<Value extends string>({
   className,
   defaultValue,
   disabled = false,
   onValueChange,
   value,
   ...props
-}: RadioGroupProps) {
+}: RadioGroupProps<Value>) {
   // `value` stays out of the spread: a `View` has none.
-  const [selected, setSelected] = useControllableState(
+  const [selected, setSelected] = useControllableState<string | undefined>(
     value,
     defaultValue,
     onValueChange as ((value: string | undefined) => void) | undefined,

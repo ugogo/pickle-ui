@@ -50,13 +50,13 @@ export type RadioCardsItemProps = Omit<React.ComponentProps<typeof Pressable>, '
   value: string;
 };
 
-export type RadioCardsProps = React.ComponentProps<typeof View> & {
-  defaultValue?: string;
+export type RadioCardsProps<Value extends string = string> = React.ComponentProps<typeof View> & {
+  defaultValue?: Value;
   disabled?: boolean;
   /** Marks every card as invalid, as a field error does on the web. */
   invalid?: boolean;
-  onValueChange?: (value: string) => void;
-  value?: string;
+  onValueChange?: (value: Value) => void;
+  value?: Value;
 };
 
 function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) {
@@ -108,7 +108,7 @@ function RadioCardsItem({
   );
 }
 
-function RadioCardsRoot({
+function RadioCardsRoot<Value extends string>({
   className,
   defaultValue,
   disabled = false,
@@ -116,9 +116,9 @@ function RadioCardsRoot({
   onValueChange,
   value,
   ...props
-}: RadioCardsProps) {
+}: RadioCardsProps<Value>) {
   // `value` stays out of the spread: a `View` has none.
-  const [selected, setSelected] = useControllableState(
+  const [selected, setSelected] = useControllableState<string | undefined>(
     value,
     defaultValue,
     onValueChange as ((value: string | undefined) => void) | undefined,

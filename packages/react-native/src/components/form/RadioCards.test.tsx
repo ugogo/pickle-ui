@@ -28,7 +28,7 @@ describe('RadioCards', () => {
   it('checks the card the user presses and unchecks the others', async () => {
     const onValueChange = jest.fn();
     await render(
-      <RadioCards defaultValue="cat" onValueChange={onValueChange}>
+      <RadioCards defaultValue="cat" onValueChange={(value: 'cat' | 'dog') => onValueChange(value)}>
         <RadioCards.Item value="cat">Cat</RadioCards.Item>
         <RadioCards.Item value="dog">Dog</RadioCards.Item>
       </RadioCards>,

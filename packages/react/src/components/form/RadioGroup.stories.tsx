@@ -74,11 +74,7 @@ export const Controlled: StoryDefinition = {
 
     return (
       <div className="grid gap-3">
-        <RadioGroup
-          aria-label="Plan"
-          onValueChange={(next) => setPlan(next as string)}
-          value={plan}
-        >
+        <RadioGroup aria-label="Plan" onValueChange={setPlan} value={plan}>
           <RadioGroup.Item label="Free" value="free" />
           <RadioGroup.Item label="Team" value="team" />
           <RadioGroup.Item label="Enterprise" value="enterprise" />

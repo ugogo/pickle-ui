@@ -45,7 +45,10 @@ type RadioGroupItemProps = React.ComponentProps<typeof RadioPrimitive.Root> & {
   size?: 'md' | 'sm';
 };
 
-type RadioGroupProps = React.ComponentProps<typeof RadioGroupPrimitive>;
+// `null` checks no radio; a radio never unchecks, so `onValueChange` never hands it back.
+type RadioGroupProps<Value = unknown> = Omit<RadioGroupPrimitive.Props<Value>, 'value'> & {
+  value?: null | Value;
+};
 
 // Base UI gives every radio in a field the field's id. Each item is a field of its own, so it keeps
 // its own. `Field.Item` does the same, but throws when the group stands outside a field.
@@ -79,11 +82,14 @@ function RadioGroupItemControl({
   );
 }
 
-function RadioGroupRoot({ className, ...props }: RadioGroupProps) {
+function RadioGroupRoot<Value>({ className, onValueChange, ...props }: RadioGroupProps<Value>) {
   return (
-    <RadioGroupPrimitive
+    <RadioGroupPrimitive<null | Value>
       className={cn(styles.base(), className)}
       data-slot="radio-group"
+      onValueChange={(value, eventDetails) => {
+        if (value !== null) onValueChange?.(value, eventDetails);
+      }}
       // Base UI names the group after the fieldset's legend, which would win over `aria-label`.
       {...(props['aria-label'] && { 'aria-labelledby': undefined })}
       {...props}

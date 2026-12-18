@@ -35,7 +35,10 @@ type RadioCardsIndicatorProps = React.ComponentProps<typeof RadioPrimitive.Indic
 
 type RadioCardsItemProps = React.ComponentProps<typeof RadioPrimitive.Root>;
 
-type RadioCardsProps = React.ComponentProps<typeof RadioGroupPrimitive>;
+// `null` checks no radio; a radio never unchecks, so `onValueChange` never hands it back.
+type RadioCardsProps<Value = unknown> = Omit<RadioGroupPrimitive.Props<Value>, 'value'> & {
+  value?: null | Value;
+};
 
 function RadioCardsIndicator({
   className,
@@ -70,11 +73,14 @@ function RadioCardsItemControl({ className, ...props }: RadioCardsItemProps) {
   );
 }
 
-function RadioCardsRoot({ className, ...props }: RadioCardsProps) {
+function RadioCardsRoot<Value>({ className, onValueChange, ...props }: RadioCardsProps<Value>) {
   return (
-    <RadioGroupPrimitive
+    <RadioGroupPrimitive<null | Value>
       className={cn(styles.base(), className)}
       data-slot="radio-cards"
+      onValueChange={(value, eventDetails) => {
+        if (value !== null) onValueChange?.(value, eventDetails);
+      }}
       // Base UI names the group after the fieldset's legend, which would win over `aria-label`.
       {...(props['aria-label'] && { 'aria-labelledby': undefined })}
       {...props}
