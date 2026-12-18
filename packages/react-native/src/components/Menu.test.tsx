@@ -97,4 +97,30 @@ describe('Menu', () => {
 
     expect(screen.getByRole('menuitem', { name: 'Email' })).toBeOnTheScreen();
   });
+
+  it('follows open, without reporting the changes it was told', async () => {
+    const onOpenChange = jest.fn();
+    function Controlled({ open }: { open: boolean }) {
+      return (
+        <>
+          <Menu onOpenChange={onOpenChange} open={open}>
+            <Menu.Trigger variant="outline">Actions</Menu.Trigger>
+            <Menu.Content>
+              <Menu.Item>Rename</Menu.Item>
+            </Menu.Content>
+          </Menu>
+          <PortalHost />
+        </>
+      );
+    }
+    await render(<Controlled open />);
+    await layOut();
+
+    expect(screen.getByRole('menuitem', { name: 'Rename' })).toBeOnTheScreen();
+
+    await screen.rerender(<Controlled open={false} />);
+
+    expect(screen.queryByText('Rename', { includeHiddenElements: true })).toBeNull();
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
 });

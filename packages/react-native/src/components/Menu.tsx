@@ -45,7 +45,7 @@ const menu = tv({
     ],
     groupLabel: 'text-muted-foreground font-sans px-2 py-1.5 text-xs font-medium',
     indicator: 'absolute inset-e-2 size-4 items-center justify-center',
-    // 32pt rows, as on the web: the one exception to the 44pt target (AGENTS.md).
+    // 32pt rows, as on the web: the exception to the 44pt target (AGENTS.md, Touch targets).
     item: [
       'flex-row items-center gap-2 rounded-sm px-2 py-1.5',
       'active:bg-accent disabled:opacity-50',
