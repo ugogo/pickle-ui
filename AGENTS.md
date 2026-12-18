@@ -25,7 +25,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 `@pickle-ui/react-native` follows the same layout (`src/components`, `src/entries`, `src/index.ts`, a `*.test.tsx` per component) and the Public API and Component API rules below where React Native allows: no Base UI, no `render` prop and no `data-*` attributes.
 
 - **Platform:** Expo only, built on React Native primitives, styled with token utilities through Uniwind's `className`. No `.web.tsx` bridges to `@pickle-ui/react`; each package exports its own components.
-- **Overlays** (`Dialog`) wrap [`@rn-primitives`](https://rnprimitives.com), the native counterpart of Base UI, and render in the app's `PortalHost`. Their `Trigger` and `Close` are our `Button`, through `asChild`, which stays internal. Its web build runs on Radix, which only Storybook uses.
+- **Overlays** (`Dialog`, `AlertDialog`) wrap [`@rn-primitives`](https://rnprimitives.com), the native counterpart of Base UI, and render in the app's `PortalHost`. Their `Trigger` and `Close` are our `Button`, through `asChild`, which stays internal. Its web build runs on Radix, which only Storybook uses.
 - **A feature for one package:** before adding a component, part, prop or variant to `@pickle-ui/react` or `@pickle-ui/react-native`, ask the user whether the other package gets it in the same PR, also when the other package lacks the whole component.
 - **Parity with the web:** reuse the web component's name, part names, `variant` / `size` / `tone` values, phone dimensions (heights, padding, radii) and text sizes (14px for fields and `md` buttons).
   - Check a port against the web example at 402px and the iOS simulator side by side.

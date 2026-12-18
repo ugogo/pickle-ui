@@ -2,7 +2,7 @@ import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
 
-/** `Dialog`'s look, as `styles/dialog.ts` on the web. */
+/** Shared look for `Dialog` and `AlertDialog`, as `styles/dialog.ts` on the web. */
 export const dialog = tv({
   defaultVariants: { size: 'md' },
   slots: {

@@ -1,0 +1,192 @@
+import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
+
+import * as React from 'react';
+
+import { AlertDialog, type AlertDialogContentProps } from './AlertDialog';
+import { Button } from './Button';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
+
+const meta = {
+  component: AlertDialog,
+  subcomponents: {
+    'AlertDialog.Close': AlertDialog.Close,
+    'AlertDialog.Content': AlertDialog.Content,
+    'AlertDialog.Description': AlertDialog.Description,
+    'AlertDialog.Footer': AlertDialog.Footer,
+    'AlertDialog.Header': AlertDialog.Header,
+    'AlertDialog.Title': AlertDialog.Title,
+    'AlertDialog.Trigger': AlertDialog.Trigger,
+  },
+  title: 'Overlays/AlertDialog',
+} satisfies Meta<typeof AlertDialog>;
+
+export default meta;
+type StoryDefinition = StoryObj<typeof meta>;
+
+const OPEN_COLUMNS = [
+  { description: 'In a frame that stands for the screen', key: 'open', label: 'Open' },
+];
+
+const SIZE_ROWS: {
+  description: string;
+  key: NonNullable<AlertDialogContentProps['size']>;
+  label: string;
+}[] = [
+  { description: 'max-w-sm', key: 'sm', label: 'Small' },
+  { description: 'max-w-lg, the default', key: 'md', label: 'Medium' },
+  { description: 'max-w-2xl', key: 'lg', label: 'Large' },
+];
+
+const CONTENT_ROWS = [
+  { description: 'One-line title', key: 'short', label: 'Short title' },
+  {
+    description: 'Title wraps onto several lines',
+    key: 'long',
+    label: 'Long title',
+  },
+  {
+    description: 'Destructive action button',
+    key: 'destructive',
+    label: 'Destructive',
+  },
+];
+
+const CONTENT: Record<string, { action: string; description: string; title: string }> = {
+  destructive: {
+    action: 'Delete project',
+    description:
+      'This permanently deletes the project and its deployments. This action cannot be undone.',
+    title: 'Delete this project?',
+  },
+  long: {
+    action: 'Archive',
+    description: 'Members keep their exported data. You can restore the workspace within 30 days.',
+    title: 'Archive this workspace and remove access for every member?',
+  },
+  short: {
+    action: 'Discard',
+    description: 'Your unsaved edits will be lost.',
+    title: 'Discard changes?',
+  },
+};
+
+function ContentCell({ row }: ComponentMatrixCellProps) {
+  return <OpenAlertDialog content={row.key} />;
+}
+
+function OpenAlertDialog({
+  content,
+  size,
+}: {
+  content: string;
+  size?: AlertDialogContentProps['size'];
+}) {
+  const { action, description, title } = CONTENT[content];
+
+  return (
+    <Story.Frame className="h-72">
+      {(portalProps) => (
+        <AlertDialog open>
+          <AlertDialog.Content portalProps={portalProps} size={size}>
+            <AlertDialog.Header>
+              <AlertDialog.Title>{title}</AlertDialog.Title>
+              <AlertDialog.Description>{description}</AlertDialog.Description>
+            </AlertDialog.Header>
+            <AlertDialog.Footer>
+              <AlertDialog.Close variant="outline">Cancel</AlertDialog.Close>
+              <AlertDialog.Close variant={content === 'destructive' ? 'destructive' : 'default'}>
+                {action}
+              </AlertDialog.Close>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog>
+      )}
+    </Story.Frame>
+  );
+}
+
+function SizeCell({ row }: ComponentMatrixCellProps) {
+  return <OpenAlertDialog content="short" size={row.key as AlertDialogContentProps['size']} />;
+}
+
+export const Default: StoryDefinition = {
+  render: () => (
+    <AlertDialog>
+      <AlertDialog.Trigger variant="outline">Discard</AlertDialog.Trigger>
+      <AlertDialog.Content>
+        <AlertDialog.Header>
+          <AlertDialog.Title>Discard changes?</AlertDialog.Title>
+          <AlertDialog.Description>Your unsaved edits will be lost.</AlertDialog.Description>
+        </AlertDialog.Header>
+        <AlertDialog.Footer>
+          <AlertDialog.Close variant="outline">Cancel</AlertDialog.Close>
+          <AlertDialog.Close>Discard</AlertDialog.Close>
+        </AlertDialog.Footer>
+      </AlertDialog.Content>
+    </AlertDialog>
+  ),
+};
+
+/** Stays open, and ignores the back button and the backdrop, until the request settles. */
+export const Pending: StoryDefinition = {
+  render: () => {
+    const [open, setOpen] = React.useState(false);
+    const [pending, setPending] = React.useState(false);
+
+    return (
+      <AlertDialog onOpenChange={(next) => pending || setOpen(next)} open={open}>
+        <AlertDialog.Trigger variant="outline-destructive">Delete</AlertDialog.Trigger>
+        <AlertDialog.Content>
+          <AlertDialog.Header>
+            <AlertDialog.Title>Delete this project?</AlertDialog.Title>
+            <AlertDialog.Description>
+              This permanently deletes the project and its deployments.
+            </AlertDialog.Description>
+          </AlertDialog.Header>
+          <AlertDialog.Footer>
+            <AlertDialog.Close disabled={pending} variant="outline">
+              Cancel
+            </AlertDialog.Close>
+            <Button
+              disabled={pending}
+              onPress={async () => {
+                setPending(true);
+
+                try {
+                  await new Promise((resolve) => setTimeout(resolve, 2000));
+                  setOpen(false);
+                } finally {
+                  setPending(false);
+                }
+              }}
+              variant="destructive"
+            >
+              {pending ? 'Deleting…' : 'Delete project'}
+            </Button>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog>
+    );
+  },
+};
+
+export const Review: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Story.Layout className="max-w-5xl" title="AlertDialog">
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={ContentCell}
+          cellClassName="p-0"
+          columns={OPEN_COLUMNS}
+          rows={CONTENT_ROWS}
+        />
+      </Story.Section>
+
+      <Story.Section title="Sizes">
+        <Story.Matrix Cell={SizeCell} cellClassName="p-0" columns={OPEN_COLUMNS} rows={SIZE_ROWS} />
+      </Story.Section>
+    </Story.Layout>
+  ),
+  tags: ['!autodocs'],
+};
