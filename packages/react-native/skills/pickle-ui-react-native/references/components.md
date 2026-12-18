@@ -17,6 +17,7 @@ Each export is also available from its own subpath.
 | `Grid`          | `@pickle-ui/react-native/grid`            | Equal columns built from rows of cells (no CSS grid on native): `columns`, `rows`, `flow`, `gap`, `gapX`, `gapY`, `align`, `justify`, `placeContent`, `placeItems`; items can't stretch to their cell's height, give them `flex-1`                                                                                                              |
 | `Input`         | `@pickle-ui/react-native/input`           | `size`: `sm`, `md`, `lg`, the `Button` heights; `invalid`, `disabled`, `unstyled`                                                                                                                                                                                                                                                               |
 | `InputGroup`    | `@pickle-ui/react-native/input-group`     | Parts: `InputGroup.Input`, `InputGroup.Addon` (`align`: `inline-start`, `inline-end`, `block-start`, `block-end`), `InputGroup.Button`, `InputGroup.Text`                                                                                                                                                                                       |
+| `Popover`       | `@pickle-ui/react-native/popover`         | Content next to its trigger; `open` / `defaultOpen` / `onOpenChange`; parts: `Popover.Trigger`, `Popover.Content` (`side`: `top`, `bottom`; `align`: `start`, `center`, `end`; `portalProps`), `Popover.Header`, `Popover.Title`, `Popover.Description`, `Popover.Close`                                                                        |
 | `PortalHost`    | `@pickle-ui/react-native/portal-host`     | Where the overlays render: mount one at the root of the app, after its screens                                                                                                                                                                                                                                                                  |
 | `RadioCards`    | `@pickle-ui/react-native/radio-cards`     | One choice drawn as cards: `value` / `defaultValue` / `onValueChange`, `disabled`, `invalid`; parts: `RadioCards.Item` (`value`, `invalid`, `disabled`; free children, text wrapped in its label), `RadioCards.Indicator`. No CSS grid: lay out with `flex-row flex-wrap` on the group and `basis-*` on the cards                               |
 | `RadioGroup`    | `@pickle-ui/react-native/radio-group`     | `value` / `defaultValue` / `onValueChange`, `disabled`; parts: `RadioGroup.Item` (`value`, `label`, `invalid`, `disabled`, `size`: `md`, `sm`; `classNames`: `field`, `indicator`, `label`)                                                                                                                                                     |
@@ -42,10 +43,13 @@ from the web:
   It spans the screen's width, where the web's keeps 8px off the sides.
   `BottomSheet.Trigger` and `BottomSheet.Close` are `Button`s, so they take its
   `variant` and `size`.
-- **Overlays** (`Dialog`, `AlertDialog`) are built on [`@rn-primitives`](https://rnprimitives.com)
+- **Overlays** (`Dialog`, `AlertDialog`, `Popover`) are built on [`@rn-primitives`](https://rnprimitives.com)
   and render in a `PortalHost`: mount one at the root of the app, after its
   screens, or they don't show. Their `Trigger` and `Close` parts are
   `Button`s, so they take its `variant` and `size`. Dialogs fade in and out.
+  A popover opens above or below its trigger only, needs its `Trigger` (there
+  is no anchor prop), and fades in but closes at once: `@rn-primitives`
+  unmounts it on close.
 - **Overlay content leaves its tree.** It renders in the `PortalHost`, so
   context from above the overlay doesn't reach it: wrap `Form` or a
   `ScopedVariables` brand inside `X.Content`, not around the overlay. Inside a

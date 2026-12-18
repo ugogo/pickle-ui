@@ -1,4 +1,5 @@
 // Fails the typecheck when a prop takes a name on one platform that it lacks on the other.
+// `side` is left out: a native popover has fewer sides than the web's.
 
 import type * as Web from '../../react/src/index';
 import type * as Native from '../src/index';
@@ -19,6 +20,7 @@ export type WebParity = [
   >,
   None<Differences<Web.InputGroupAddonProps, Native.InputGroupAddonProps, 'align'>>,
   None<Differences<Web.InputProps, Native.InputProps, 'size'>>,
+  None<Differences<Web.PopoverContentProps, Native.PopoverContentProps, 'align'>>,
   None<Differences<Web.RadioGroupItemProps, Native.RadioGroupItemProps, 'size'>>,
   None<Differences<Web.SeparatorProps, Native.SeparatorProps, 'orientation'>>,
   None<Differences<Web.TextareaProps, Native.TextareaProps, 'size'>>,

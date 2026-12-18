@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 
 /**
  * State a component owns unless its parent controls it, like Base UI's
@@ -13,13 +13,10 @@ export function useControllableState<T>(
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
   const controlled = value !== undefined;
 
-  const setValue = useCallback(
-    (next: T) => {
-      if (!controlled) setUncontrolled(next);
-      onChange?.(next);
-    },
-    [controlled, onChange],
-  );
+  function setValue(next: T) {
+    if (!controlled) setUncontrolled(next);
+    onChange?.(next);
+  }
 
   return [controlled ? value : uncontrolled, setValue] as const;
 }

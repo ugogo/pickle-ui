@@ -99,7 +99,8 @@ function TabsList({ className, contentContainerClassName, ...props }: TabsListPr
 }
 
 function TabsPanel({ className, value, ...props }: TabsPanelProps) {
-  if (use(TabsValueContext) !== value) return null;
+  const selected = use(TabsValueContext);
+  if (selected !== value) return null;
 
   return <View className={styles.panel({ className })} role="tabpanel" {...props} />;
 }

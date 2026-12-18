@@ -25,7 +25,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 `@pickle-ui/react-native` follows the same layout (`src/components`, `src/entries`, `src/index.ts`, a `*.test.tsx` per component) and the Public API and Component API rules below where React Native allows: no Base UI, no `render` prop and no `data-*` attributes.
 
 - **Platform:** Expo only, built on React Native primitives, styled with token utilities through Uniwind's `className`. No `.web.tsx` bridges to `@pickle-ui/react`; each package exports its own components.
-- **Overlays** (`Dialog`, `AlertDialog`) wrap [`@rn-primitives`](https://rnprimitives.com), the native counterpart of Base UI, and render in the app's `PortalHost`. Their `Trigger` and `Close` are our `Button`, through `asChild`, which stays internal. Its web build runs on Radix, which only Storybook uses.
+- **Overlays** (`Dialog`, `AlertDialog`, `Popover`) wrap [`@rn-primitives`](https://rnprimitives.com), the native counterpart of Base UI, and render in the app's `PortalHost`. Their `Trigger` and `Close` are our `Button`, through `asChild`, which stays internal. Its web build runs on Radix, which only Storybook uses.
 - **A feature for one package:** before adding a component, part, prop or variant to `@pickle-ui/react` or `@pickle-ui/react-native`, ask the user whether the other package gets it in the same PR, also when the other package lacks the whole component.
 - **Parity with the web:** reuse the web component's name, part names, `variant` / `size` / `tone` values, phone dimensions (heights, padding, radii) and text sizes (14px for fields and `md` buttons).
   - Check a port against the web example at 402px and the iOS simulator side by side.
@@ -118,6 +118,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - Parts built on Base UI get `render` for free. Plain parts that need it use `useRender` with `mergeProps` from `@base-ui/react`.
 - **Props**: each part takes the props of the element or Base UI part it renders (`React.ComponentProps<'div'>`, `React.ComponentProps<typeof PopoverPrimitive.Trigger>`) plus its own, and spreads the rest onto it. `ref` is a regular prop; never use `forwardRef`. State props follow Base UI's names: `open` / `defaultOpen` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `disabled`.
 - **Prop names**: destructure props in the declaration, never into a new variable, and never rename one to `<name>Prop`. A prop whose name the part gives to a derived value stays in the rest, `props`, and is read as `props.<name>`; a hook takes `props` and reads it the same way. A prop that must stay out of the spread keeps its name, and the derived value gets another (`isChecked`).
+- **Context**: read each context with `use` into its own `const` at the top of the part (`const hostName = use(PortalHostNameContext)`), never inline in JSX, a condition or another call.
 - **Styling**:
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
   - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native, with a slot per part, even for a single one. The outer one is `base`, the name `tv` gives it. Only one or two classes on an unnamed element stay inline.

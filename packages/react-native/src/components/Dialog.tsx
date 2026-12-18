@@ -66,10 +66,11 @@ function DialogContent({
   size = 'md',
   ...props
 }: DialogContentProps) {
+  const hostName = use(PortalHostNameContext);
   const { forceMount, open, progress } = useDialogMotion();
 
   return (
-    <Portal forceMount={forceMount} hostName={use(PortalHostNameContext)} {...portalProps}>
+    <Portal forceMount={forceMount} hostName={hostName} {...portalProps}>
       <Overlay
         className={styles.overlay()}
         forceMount={forceMount}

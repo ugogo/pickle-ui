@@ -59,10 +59,11 @@ function AlertDialogContent({
   ...props
 }: AlertDialogContentProps) {
   const disablePointerDismissal = use(PointerDismissalContext);
+  const hostName = use(PortalHostNameContext);
   const { forceMount, open, progress } = useDialogMotion();
 
   return (
-    <Portal forceMount={forceMount} hostName={use(PortalHostNameContext)} {...portalProps}>
+    <Portal forceMount={forceMount} hostName={hostName} {...portalProps}>
       <Overlay
         className={styles.overlay()}
         closeOnPress={!disablePointerDismissal}

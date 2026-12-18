@@ -52,3 +52,14 @@ jest.mock('uniwind', () => {
     },
   };
 });
+
+// `@rn-primitives` places a popover from its trigger's `measure`, which React
+// Native's mock never answers.
+const nativeMethods = jest.requireActual(
+  require.resolve('@react-native/jest-preset/jest/MockNativeMethods', {
+    paths: [require.resolve('jest-expo')],
+  }),
+);
+(nativeMethods.default ?? nativeMethods).measure.mockImplementation((callback) =>
+  callback(0, 0, 80, 40, 0, 0),
+);
