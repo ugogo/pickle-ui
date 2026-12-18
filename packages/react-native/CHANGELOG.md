@@ -1,5 +1,11 @@
 # @pickle-ui/react-native
 
+## 1.0.0-beta.18
+
+### Minor Changes
+
+- 2753e4d: `RadioGroup` and `RadioCards` are typed by their value: `onValueChange` hands back the type `value` holds, and on the web a `null` value checks no radio.
+
 ## 1.0.0-beta.17
 
 ### Minor Changes
