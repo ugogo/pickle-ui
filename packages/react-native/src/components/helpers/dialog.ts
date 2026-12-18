@@ -2,14 +2,14 @@ import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
 
-/** `Dialog`'s look, as `styles/dialog.ts` on the web. */
+/** Shared look for `Dialog` and `AlertDialog`, as `styles/dialog.ts` on the web. */
 export const dialog = tv({
   defaultVariants: { size: 'md' },
   slots: {
     backdrop: 'absolute inset-0 bg-black/32',
     closeButton: 'absolute inset-e-3 top-3',
-    description: 'text-center',
-    footer: 'flex-col-reverse gap-2',
+    description: 'text-center sm:text-start',
+    footer: 'flex-col-reverse gap-2 sm:flex-row sm:justify-end',
     header: 'gap-1.5',
     // Centers the popup over the backdrop: a press on it closes the dialog.
     overlay: [
@@ -26,7 +26,7 @@ export const dialog = tv({
       'bg-popover border-border w-full max-h-full gap-4 rounded-2xl border p-6',
       'shadow-lg shadow-black/5',
     ],
-    title: 'font-heading text-center leading-snug font-medium',
+    title: ['font-heading leading-snug font-medium', 'text-center sm:text-start'],
   },
   variants: {
     // Keeps the title clear of the close button.

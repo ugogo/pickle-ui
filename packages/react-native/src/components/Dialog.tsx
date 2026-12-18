@@ -169,7 +169,7 @@ function DialogTrigger(props: DialogTriggerProps) {
   );
 }
 
-/** A window over the screen for a short task. */
+/** A window over the screen for a short task. Use `AlertDialog` to confirm an action. */
 const Dialog = Object.assign(DialogRoot, {
   Close: DialogClose,
   Content: DialogContent,
@@ -181,4 +181,13 @@ const Dialog = Object.assign(DialogRoot, {
   Trigger: DialogTrigger,
 });
 
-export { Dialog };
+// The parts `AlertDialog` shares.
+export {
+  Dialog,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+};

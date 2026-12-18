@@ -17,6 +17,9 @@ export default function Projects() {
   const addProject = (project: Omit<Project, 'id'>) =>
     setProjects((current) => [...current, { ...project, id: String(Date.now()) }]);
 
+  const removeProject = (id: string) =>
+    setProjects((current) => current.filter((project) => project.id !== id));
+
   const shipProject = (id: string) =>
     setProjects((current) =>
       current.map((project) => (project.id === id ? { ...project, status: 'success' } : project)),
@@ -40,7 +43,7 @@ export default function Projects() {
        * from global.css apply.
        */}
       <ScopedVariables variables={brand ? brand.theme[theme] : {}}>
-        <ProjectList onShip={shipProject} projects={projects} />
+        <ProjectList onRemove={removeProject} onShip={shipProject} projects={projects} />
         <NewProjectForm onCreate={addProject} />
       </ScopedVariables>
     </ScrollView>
