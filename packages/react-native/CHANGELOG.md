@@ -1,5 +1,21 @@
 # @pickle-ui/react-native
 
+## 1.0.0-beta.19
+
+### Minor Changes
+
+- 9f5925b: Add `AlertDialog`, built on `@rn-primitives` like `Dialog`, to confirm an action before it runs. On screens 640pt wide and up, dialogs align their text to the start and put their actions in a row, as on the web.
+- a5cc774: Add `Dialog`, built on `@rn-primitives`, and `PortalHost`, which the app mounts at its root for overlays to render in.
+- 14ee47a: Add `Menu`, built on `@rn-primitives` like `Popover`: a list of actions, checkboxes and radios that opens from a button, with submenus that open in place.
+- 6d3f1c5: Add `Popover`, built on `@rn-primitives` like `Dialog`: content that opens above or below its trigger.
+
+### Patch Changes
+
+- a9fc1ea: Add `motion.css`: the durations (`--duration-short`, `--duration-normal`, `--duration-long`), the `--ease-out-strong` curve and `--scale-enter` that the transitions of both component packages now share. A `transition-*` utility without a duration uses `--duration-normal`. Dialogs grow from 96%, as popups do, instead of 95%. Checkboxes, radios, option cards and `Switch` ease with `--ease-out-strong`, and a radio's dot grows from half its size instead of from nothing. On React Native, dialogs keep their fade when the system asks for less motion, as on the web.
+- eb2cd05: On screens 640pt wide and up, `BottomSheet.Footer` puts its actions in a row at the end, as on the web.
+- Updated dependencies [a9fc1ea]
+  - @pickle-ui/tokens@1.0.0-beta.11
+
 ## 1.0.0-beta.18
 
 ### Minor Changes
