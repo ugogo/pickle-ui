@@ -3,7 +3,7 @@ import { PortalHost as PrimitivePortalHost } from '@rn-primitives/portal';
 export type PortalHostProps = React.ComponentProps<typeof PrimitivePortalHost>;
 
 /**
- * Where `Dialog`, `AlertDialog` and `Popover` render: one at the root of the
+ * Where `Dialog`, `AlertDialog`, `Popover` and `Menu` render: one at the root of the
  * app, after its screens. A `name` makes another host, for an overlay's `portalProps.hostName`.
  */
 export function PortalHost(props: PortalHostProps) {
