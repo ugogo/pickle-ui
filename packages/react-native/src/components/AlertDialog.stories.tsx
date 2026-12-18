@@ -117,7 +117,9 @@ function SizeCell({ row }: ComponentMatrixCellProps) {
 export const Default: StoryDefinition = {
   render: () => (
     <AlertDialog>
-      <AlertDialog.Trigger variant="outline">Discard</AlertDialog.Trigger>
+      <AlertDialog.Trigger className="self-start" variant="outline">
+        Discard
+      </AlertDialog.Trigger>
       <AlertDialog.Content>
         <AlertDialog.Header>
           <AlertDialog.Title>Discard changes?</AlertDialog.Title>
@@ -140,7 +142,9 @@ export const Pending: StoryDefinition = {
 
     return (
       <AlertDialog onOpenChange={(next) => pending || setOpen(next)} open={open}>
-        <AlertDialog.Trigger variant="outline-destructive">Delete</AlertDialog.Trigger>
+        <AlertDialog.Trigger className="self-start" variant="outline-destructive">
+          Delete
+        </AlertDialog.Trigger>
         <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>Delete this project?</AlertDialog.Title>

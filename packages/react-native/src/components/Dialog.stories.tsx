@@ -244,7 +244,9 @@ const CONTENTS: Record<string, React.ComponentType> = {
 export const Default: StoryDefinition = {
   render: () => (
     <Dialog>
-      <Dialog.Trigger variant="outline">Release notes</Dialog.Trigger>
+      <Dialog.Trigger className="self-start" variant="outline">
+        Release notes
+      </Dialog.Trigger>
       <Dialog.Content>
         <Dialog.Header>
           <Dialog.Title>Release notes</Dialog.Title>
@@ -281,7 +283,9 @@ export const WithForm: StoryDefinition = {
 
     return (
       <Dialog onOpenChange={setOpen} open={open}>
-        <Dialog.Trigger variant="outline">Edit profile</Dialog.Trigger>
+        <Dialog.Trigger className="self-start" variant="outline">
+          Edit profile
+        </Dialog.Trigger>
         <Dialog.Content>
           <Form className="shrink gap-4" form={form} onSubmit={() => setOpen(false)}>
             <Dialog.Header>
