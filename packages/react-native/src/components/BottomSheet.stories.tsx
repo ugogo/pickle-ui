@@ -8,6 +8,7 @@ import { z } from 'zod/v4';
 
 import { BottomSheet } from './BottomSheet';
 import { Form } from './form/Form';
+import { Input } from './form/Input';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Text } from './Text';
 
@@ -97,7 +98,9 @@ function SnapPointsCell({ column }: ComponentMatrixCellProps) {
 
   return (
     <BottomSheet snapPoints={snapPoints}>
-      <BottomSheet.Trigger variant="outline">Open</BottomSheet.Trigger>
+      <BottomSheet.Trigger className="self-start" variant="outline">
+        Open
+      </BottomSheet.Trigger>
       <BottomSheet.Content>
         <ActivityContent />
       </BottomSheet.Content>
@@ -108,17 +111,21 @@ function SnapPointsCell({ column }: ComponentMatrixCellProps) {
 export const Default: StoryDefinition = {
   render: () => (
     <BottomSheet>
-      <BottomSheet.Trigger variant="outline">Release notes</BottomSheet.Trigger>
+      <BottomSheet.Trigger className="self-start" variant="outline">
+        Share
+      </BottomSheet.Trigger>
       <BottomSheet.Content>
         <BottomSheet.Header>
-          <BottomSheet.Title>Release notes</BottomSheet.Title>
-          <BottomSheet.Description>What changed in version 1.0.</BottomSheet.Description>
+          <BottomSheet.Title>Share link</BottomSheet.Title>
+          <BottomSheet.Description>
+            Anyone with the link can view this project.
+          </BottomSheet.Description>
         </BottomSheet.Header>
         <BottomSheet.Panel>
-          <Text>The sheet sizes itself to its content, and closes when swiped down.</Text>
+          <Input accessibilityLabel="Link" editable={false} value="https://pickle-ui.dev/p/8f2a" />
         </BottomSheet.Panel>
         <BottomSheet.Footer>
-          <BottomSheet.Close>Got it</BottomSheet.Close>
+          <BottomSheet.Close>Done</BottomSheet.Close>
         </BottomSheet.Footer>
       </BottomSheet.Content>
     </BottomSheet>
@@ -126,23 +133,26 @@ export const Default: StoryDefinition = {
 };
 
 /**
- * A snap point up to 1 is a fraction of the screen's height, a larger one a
- * height in points. This sheet rests at half and drags up to 90%.
- * `showCloseButton` adds a close button to the corner, for a sheet without a
- * footer.
+ * Opens at half height and drags up to 90%. List `snapPoints` from the lowest
+ * to the highest: up to 1 is a fraction of the screen's height, a larger one a
+ * height in points.
  */
 export const SnapPoints: StoryDefinition = {
   render: () => (
     <BottomSheet snapPoints={[0.5, 0.9]}>
-      <BottomSheet.Trigger variant="outline">Notifications</BottomSheet.Trigger>
-      <BottomSheet.Content showCloseButton>
+      <BottomSheet.Trigger className="self-start" variant="outline">
+        Activity
+      </BottomSheet.Trigger>
+      <BottomSheet.Content>
         <BottomSheet.Header>
-          <BottomSheet.Title>Notifications</BottomSheet.Title>
-          <BottomSheet.Description>12 since your last visit.</BottomSheet.Description>
+          <BottomSheet.Title>Activity</BottomSheet.Title>
+          <BottomSheet.Description>Drag up to see all 24 deployments.</BottomSheet.Description>
         </BottomSheet.Header>
-        <BottomSheet.Panel contentContainerClassName="gap-4">
-          {Array.from({ length: 12 }, (_, index) => (
-            <Text key={index}>Ada commented on pull request #{152 - index}.</Text>
+        <BottomSheet.Panel contentContainerClassName="gap-2">
+          {Array.from({ length: 24 }, (_, index) => (
+            <View className="border-border rounded-lg border px-3 py-2" key={index}>
+              <Text>Deployment #{240 - index}</Text>
+            </View>
           ))}
         </BottomSheet.Panel>
       </BottomSheet.Content>
@@ -170,7 +180,9 @@ export const WithForm: StoryDefinition = {
 
     return (
       <BottomSheet onOpenChange={setOpen} open={open}>
-        <BottomSheet.Trigger variant="outline">Edit profile</BottomSheet.Trigger>
+        <BottomSheet.Trigger className="self-start" variant="outline">
+          Edit profile
+        </BottomSheet.Trigger>
         <BottomSheet.Content>
           <Form className="shrink gap-0" form={form} onSubmit={() => setOpen(false)}>
             <BottomSheet.Header>

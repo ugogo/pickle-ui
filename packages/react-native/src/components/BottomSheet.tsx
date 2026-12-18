@@ -15,7 +15,10 @@ const bottomSheet = tv({
   slots: {
     closeButton: 'absolute inset-e-3 top-1',
     content: '',
-    footer: 'border-border bg-muted/72 flex-col-reverse gap-2 border-t px-6 py-4',
+    footer: [
+      'border-border bg-muted/72 flex-col-reverse gap-2 border-t px-6 py-4',
+      'sm:flex-row sm:justify-end',
+    ],
     grabber: 'web:cursor-grab h-5 shrink-0 items-center pt-1.5',
     grabberBar: 'bg-foreground/25 h-[5px] w-9 rounded-full',
     // A shorter top than the web's: the sheet's grabber sits above it.
