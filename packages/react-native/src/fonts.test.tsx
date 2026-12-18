@@ -10,12 +10,14 @@ import { ScopedVariables, useResolveClassNames } from 'uniwind';
 import { Badge } from './components/Badge';
 import { Button } from './components/Button';
 import { Card } from './components/Card';
+import { Dialog } from './components/Dialog';
 import { Checkbox } from './components/form/Checkbox';
 import { Form } from './components/form/Form';
 import { Input } from './components/form/Input';
 import { InputGroup } from './components/form/InputGroup';
 import { RadioGroup } from './components/form/RadioGroup';
 import { Textarea } from './components/form/Textarea';
+import { PortalHost } from './components/PortalHost';
 import { Tabs } from './components/Tabs';
 import { Text } from './components/Text';
 
@@ -110,6 +112,13 @@ async function renderComponents() {
         </Tabs.List>
       </Tabs>
       <FormFields />
+      <Dialog open>
+        <Dialog.Content>
+          <Dialog.Title>Dialog title</Dialog.Title>
+          <Dialog.Description>Dialog description</Dialog.Description>
+        </Dialog.Content>
+      </Dialog>
+      <PortalHost />
     </>,
   );
 }
@@ -129,8 +138,9 @@ const SANS_TEXT = [
   'Field label',
   'Field description',
   'Field error',
+  'Dialog description',
 ];
-const HEADING_TEXT = ['Heading 1', 'Heading 2', 'Card title'];
+const HEADING_TEXT = ['Heading 1', 'Heading 2', 'Card title', 'Dialog title'];
 const FIELDS = ['Input', 'Textarea', 'Group input', 'Form input'];
 
 function elements(names: string[]) {
@@ -194,7 +204,7 @@ describe('fonts', () => {
       60_000,
     );
 
-    it('applies --font-heading to h1, h2 and Card.Title', async () => {
+    it('applies --font-heading to h1, h2 and the titles', async () => {
       await renderComponents();
 
       expect(await fontFamilies(ALL)).toEqual({

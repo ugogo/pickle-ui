@@ -7,6 +7,7 @@ export type WebParity = [
   None<Differences<Web.BadgeProps, Native.BadgeProps, 'size' | 'variant'>>,
   None<Differences<Web.ButtonProps, Native.ButtonProps, 'size' | 'variant'>>,
   None<Differences<Web.CheckboxProps, Native.CheckboxProps, 'size'>>,
+  None<Differences<Web.DialogContentProps, Native.DialogContentProps, 'size'>>,
   None<Differences<Web.FlexProps, Native.FlexProps, 'align' | 'direction' | 'justify' | 'wrap'>>,
   None<
     Differences<

@@ -3,11 +3,12 @@ import '../global.css';
 import { Nunito_400Regular } from '@expo-google-fonts/nunito/400Regular';
 import { Nunito_500Medium } from '@expo-google-fonts/nunito/500Medium';
 import { Nunito_600SemiBold } from '@expo-google-fonts/nunito/600SemiBold';
-import { useColorToken } from '@pickle-ui/react-native';
+import { PortalHost, useColorToken } from '@pickle-ui/react-native';
 import { type FontFamilyDefinition, useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useUniwind } from 'uniwind';
+import { SafeAreaListener } from 'react-native-safe-area-context';
+import { Uniwind, useUniwind } from 'uniwind';
 
 /*
  * The faces of the family global.css sets as `--font-sans`, one per weight
@@ -36,7 +37,8 @@ export default function Layout() {
   if (!fontsLoaded && !fontError) return null;
 
   return (
-    <>
+    // Gives Uniwind the safe area, which `p-safe` and the overlays' padding read.
+    <SafeAreaListener onChange={({ insets }) => Uniwind.updateInsets(insets)} style={{ flex: 1 }}>
       <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
@@ -49,6 +51,8 @@ export default function Layout() {
       >
         <Stack.Screen name="index" options={{ title: 'Pickle projects' }} />
       </Stack>
-    </>
+      {/* Where the overlays, such as Dialog, render, above the screens. */}
+      <PortalHost />
+    </SafeAreaListener>
   );
 }

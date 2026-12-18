@@ -3,7 +3,8 @@
 Pickle UI components for React Native apps built with Expo, styled with
 Pickle's tokens through [Uniwind](https://uniwind.dev). They reuse the names
 of `@pickle-ui/react` (`variant`, `size`, `tone`, `Card.Header`, …) with
-the same dimensions, on React Native primitives.
+the same dimensions, on React Native primitives and, for the overlays,
+[`@rn-primitives`](https://rnprimitives.com).
 
 Browse them in the [Storybook](https://ugogo.github.io/pickle-ui/react-native/),
 rendered in the browser through react-native-web.
@@ -56,6 +57,25 @@ Load every weight under that one name (expo-font's `fontDefinitions`, in
 (`--font-sans-medium`, as Uniwind's FAQ does): the components only read
 `--font-sans` and `--font-heading`, so they'd draw the regular face at every
 weight.
+
+Render a `PortalHost` in your root layout, after the screens: the overlays,
+such as `Dialog`, draw in it. Give Uniwind the safe area too, so a dialog
+clears the notch and the home indicator:
+
+```tsx
+import { PortalHost } from '@pickle-ui/react-native/portal-host';
+import { SafeAreaListener } from 'react-native-safe-area-context';
+import { Uniwind } from 'uniwind';
+
+export default function Layout() {
+  return (
+    <SafeAreaListener onChange={({ insets }) => Uniwind.updateInsets(insets)} style={{ flex: 1 }}>
+      <Stack />
+      <PortalHost />
+    </SafeAreaListener>
+  );
+}
+```
 
 Then use the components:
 
