@@ -39,6 +39,12 @@ type ComponentMatrixRow = {
 /** Where an overlay's `portalProps` send it: a DOM element on the web, a `PortalHost` on native. */
 type FramePortalProps = Pick<PortalProps, 'container' | 'hostName'>;
 
+/** A DOM node, which the package's types don't include. */
+type Listenable = Record<
+  'addEventListener' | 'removeEventListener',
+  (type: string, listener: (event: { stopPropagation: () => void }) => void) => void
+>;
+
 /** The sections of a `Review`, in the order they come in. */
 type SectionTitle = 'Edge cases' | 'Sizes' | 'Variants and states';
 
@@ -150,12 +156,6 @@ function Layout({
     </View>
   );
 }
-
-/** A DOM node, which the package's types don't include. */
-type Listenable = Record<
-  'addEventListener' | 'removeEventListener',
-  (type: string, listener: (event: { stopPropagation: () => void }) => void) => void
->;
 
 const SCROLL_EVENTS = ['touchmove', 'wheel'];
 
