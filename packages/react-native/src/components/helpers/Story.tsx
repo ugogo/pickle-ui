@@ -136,7 +136,11 @@ function Layout({
   title: string;
 }) {
   return (
-    <View className="bg-background min-h-screen" id="story-review">
+    <View
+      className="bg-background min-h-screen"
+      id="story-review"
+      ref={Platform.OS === 'web' ? keepScrolling : undefined}
+    >
       <View className={cn('mx-auto w-full px-8 py-12', className)}>
         <View className="mb-12">
           <Text variant="h1">{title}</Text>
@@ -145,6 +149,29 @@ function Layout({
       </View>
     </View>
   );
+}
+
+/** A DOM node, which the package's types don't include. */
+type Listenable = Record<
+  'addEventListener' | 'removeEventListener',
+  (type: string, listener: (event: { stopPropagation: () => void }) => void) => void
+>;
+
+const SCROLL_EVENTS = ['touchmove', 'wheel'];
+
+/**
+ * Lets the page scroll on the web, where Radix locks it while a modal dialog is open: a `Review`
+ * draws its dialogs open, and `@rn-primitives` can't make them non-modal as the web story does.
+ * The lock listens on `document`, so stopping the events here keeps them from it.
+ * `storybook.css` lifts the rest of the lock.
+ */
+function keepScrolling(node: unknown) {
+  const element = node as Listenable | null;
+  const stop = (event: { stopPropagation: () => void }) => event.stopPropagation();
+  for (const type of SCROLL_EVENTS) element?.addEventListener(type, stop);
+  return () => {
+    for (const type of SCROLL_EVENTS) element?.removeEventListener(type, stop);
+  };
 }
 
 function Matrix({ Cell, cellClassName, className, columns, rows, title }: ComponentMatrixProps) {

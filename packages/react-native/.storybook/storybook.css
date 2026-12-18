@@ -10,6 +10,13 @@
   }
 }
 
+/* A `Review` draws modal dialogs open, whose lock would stop the page from scrolling and taking
+   presses. `Story.Layout` stops its wheel listener. */
+body:has(#story-review) {
+  overflow: visible !important;
+  pointer-events: auto !important;
+}
+
 /* A `Review` draws the same picture every time, so nothing in it moves. */
 #story-review * {
   transition: none !important;
