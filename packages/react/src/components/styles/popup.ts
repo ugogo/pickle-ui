@@ -2,13 +2,15 @@ import { cn } from '../../lib/utils';
 
 // Transitions, not keyframes, so a popup closed while it opens turns back from where it is.
 const motion = cn(
-  'origin-(--transform-origin) transition-[opacity,scale] duration-150',
+  'origin-(--transform-origin) transition-[opacity,scale]',
+  'duration-(--duration-normal)',
   // Closing is the system answering, so it is quicker than opening.
-  'ease-[cubic-bezier(0.23,1,0.32,1)] data-ending-style:duration-100',
+  'ease-out-strong data-ending-style:duration-(--duration-short)',
   'data-instant:duration-0',
   'data-starting-style:opacity-0 data-ending-style:opacity-0',
   // With reduced motion, a fade only.
-  'motion-safe:data-starting-style:scale-96 motion-safe:data-ending-style:scale-96',
+  'motion-safe:data-starting-style:scale-enter',
+  'motion-safe:data-ending-style:scale-enter',
 );
 
 /**

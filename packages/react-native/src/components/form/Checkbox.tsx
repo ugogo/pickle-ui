@@ -155,9 +155,11 @@ export function CheckboxBox({
   const filled = checked && !indeterminate;
   // The fill fades like the web indicator, and the check is revealed once the fill shows. Once
   // the fill has faded out, the check hides again, so it draws on the next check.
-  const fill = useAnimatedTo({ duration: 100, toValue: filled ? 1 : 0 });
+  const fill = useAnimatedTo({ duration: 'short', toValue: filled ? 1 : 0 });
   const tick = useAnimatedTo(
-    filled ? { delay: 50, duration: 150, toValue: 1 } : { delay: 100, duration: 0, toValue: 0 },
+    filled
+      ? { delay: 50, duration: 'normal', toValue: 1 }
+      : { delay: 100, duration: 0, toValue: 0 },
   );
 
   const side = tickSize[size];

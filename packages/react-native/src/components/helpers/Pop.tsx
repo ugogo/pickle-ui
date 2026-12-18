@@ -8,7 +8,7 @@ import { useAnimatedTo } from './motion';
  * child's own.
  */
 export function Pop({ children, visible }: { children: React.ReactNode; visible: boolean }) {
-  const progress = useAnimatedTo({ duration: 100, toValue: visible ? 1 : 0 });
+  const progress = useAnimatedTo({ duration: 'short', toValue: visible ? 1 : 0 });
   const scale = progress.interpolate({ inputRange: [0, 1], outputRange: [0.5, 1] });
 
   return (

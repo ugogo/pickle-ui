@@ -2,7 +2,7 @@ import { useRootContext } from '@rn-primitives/dialog';
 import { Animated, View, type ViewProps } from 'react-native';
 
 import { dialog } from './dialog';
-import { usePresence } from './motion';
+import { usePresence, useScaleEnter } from './motion';
 
 const styles = dialog();
 
@@ -19,24 +19,25 @@ export function DialogBackdrop({ progress }: { progress: Animated.Value }) {
   );
 }
 
-/** The popup's surface, which fades and scales from 95%. */
+/** The popup's surface, which fades and grows from `--scale-enter`. */
 export function DialogPopup({
   progress,
   style,
   ...props
 }: ViewProps & { progress: Animated.Value }) {
-  const scale = progress.interpolate({ inputRange: [0, 1], outputRange: [0.95, 1] });
+  const from = useScaleEnter();
+  const scale = progress.interpolate({ inputRange: [0, 1], outputRange: [from, 1] });
 
   return <AnimatedView style={[{ opacity: progress, transform: [{ scale }] }, style]} {...props} />;
 }
 
 /**
- * The dialog's motion, as `styles/dialog.ts` on the web: 200ms in, 150ms out. `forceMount` keeps
- * its parts mounted while it animates out.
+ * The dialog's motion, as `styles/dialog.ts` on the web: `--duration-long` in, `--duration-normal`
+ * out. `forceMount` keeps its parts mounted while it animates out.
  */
 export function useDialogMotion() {
   const { open } = useRootContext();
-  const { present, progress } = usePresence(open, { enter: 200, exit: 150 });
+  const { present, progress } = usePresence(open, { enter: 'long', exit: 'normal' });
 
   return { forceMount: present ? (true as const) : undefined, open, progress };
 }

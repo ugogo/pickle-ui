@@ -1,12 +1,13 @@
 /**
  * Pickle's components as a content source, so Uniwind generates the classes
- * they use, the type scale behind `Text`'s variants, shared with
+ * they use, the type scale behind `Text`'s variants and the motion, shared with
  * `@pickle-ui/react`, and the native font defaults. `styles.css` imports this
  * file; import it alone, after `uniwind`, to bring your own token set instead
  * of `@pickle-ui/tokens/native.css`. It only declares theme variables, so it
  * compiles in any order.
  */
 @import '@pickle-ui/tokens/typography.css';
+@import '@pickle-ui/tokens/motion.css';
 
 @source './components/**/*.{ts,tsx}';
 

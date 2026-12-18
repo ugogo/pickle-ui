@@ -1,0 +1,23 @@
+/**
+ * Pickle's motion: the durations, easing and starting scale the components'
+ * transitions share, on the web and on React Native. Both component packages
+ * import this file from their `base.css`.
+ *
+ * `static` keeps every variable in the output, used by a class or not:
+ * React Native reads them at runtime, where no class names them.
+ */
+
+@theme static {
+  /* Small state changes, and a popup closing. */
+  --duration-short: 100ms;
+  /* Most transitions: a popup opening, a dialog closing. */
+  --duration-normal: 150ms;
+  /* A dialog opening. */
+  --duration-long: 200ms;
+  /* Tailwind's duration for a `transition-*` with none of its own. */
+  --default-transition-duration: var(--duration-normal);
+  /* A strong ease-out, for what enters and leaves the screen. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Where a dialog or popup starts growing from, and shrinks back to. */
+  --scale-enter: 0.96;
+}

@@ -18,6 +18,7 @@
     "access": "public"
   },
   "exports": {
+    "./motion.css": "./motion.css",
     "./native.css": "./native.css",
     "./theme": {
       "@pickle-ui/source": "./src/theme.ts",
@@ -30,6 +31,7 @@
   },
   "files": [
     "dist",
+    "motion.css",
     "native.css",
     "src",
     "!src/**/*.test.*",

@@ -14,7 +14,7 @@ const formError = tv({
       '-mt-2 before:block before:h-2',
       // Browsers without `interpolate-size` show and hide the space at once.
       '[interpolate-size:allow-keywords] transition-[height,opacity]',
-      'ease-[cubic-bezier(0.23,1,0.32,1)]',
+      'ease-out-strong',
       // The space opens, then the text fades in; leaving, the text fades before the space closes.
       'duration-[200ms,150ms] delay-[0ms,50ms]',
       'data-ending-style:duration-[150ms,75ms] data-ending-style:delay-[50ms,0ms]',

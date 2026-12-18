@@ -12,7 +12,7 @@ const toggle = tv({
     base: [
       field.control,
       'h-[calc(var(--thumb-size)+4px)] w-[calc(var(--thumb-size)*2)] rounded-full p-0.5',
-      'transition-[background-color,box-shadow] duration-200',
+      'transition-[background-color,box-shadow] duration-(--duration-normal)',
       '[--thumb-size:--spacing(4)]',
       'data-checked:bg-primary',
       'data-unchecked:bg-input',
@@ -20,7 +20,9 @@ const toggle = tv({
     thumb: [
       'bg-background pointer-events-none block aspect-square h-full origin-left',
       'rounded-(--thumb-size) shadow-sm/5 ring-0 will-change-transform',
-      '[transition:translate_.15s,border-radius_.15s,scale_.1s_.1s,transform-origin_.15s]',
+      'transition-[translate,border-radius,scale,transform-origin] ease-out-strong',
+      // The press stretch waits a beat, so a tap only slides.
+      'duration-(--duration-normal) delay-[0ms,0ms,var(--duration-short),0ms]',
       'in-[label:active]:rounded-[var(--thumb-size)/calc(var(--thumb-size)*1.1)]',
       'in-[label:active]:not-data-disabled:scale-x-110',
       'data-checked:origin-[var(--thumb-size)_50%]',
