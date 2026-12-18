@@ -14,8 +14,14 @@ import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { DialogPopup } from './helpers/DialogMotion';
-import { usePresence } from './helpers/motion';
-import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
+import {
+  type OpenableRef,
+  type OpenProps,
+  OpenStateContext,
+  ORIGINS,
+  useOpenProgress,
+  useOpenState,
+} from './helpers/open';
 import { PortalHostNameContext } from './helpers/portal';
 import { Text, type TextProps } from './Text';
 
@@ -38,9 +44,6 @@ const popover = tv({
 });
 
 const styles = popover();
-
-// The popup grows from its trigger's side.
-const ORIGINS = { bottom: 'top', left: 'right', right: 'left', top: 'bottom' } as const;
 
 export type PopoverCloseProps = ButtonProps;
 
@@ -76,13 +79,8 @@ function PopoverContent({
   sideOffset = 4,
   ...props
 }: PopoverContentProps) {
-  // On close, `@rn-primitives` unmounts the portal at once, so only the enter shows.
   const hostName = use(PortalHostNameContext);
-  const open = use(OpenStateContext)?.open ?? false;
-  const { progress } = usePresence(open, {
-    enter: 'normal',
-    exit: 'short',
-  });
+  const progress = useOpenProgress();
 
   return (
     <Portal hostName={hostName} {...portalProps}>

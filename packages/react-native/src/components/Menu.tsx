@@ -1,0 +1,336 @@
+import {
+  CheckboxItem,
+  Content,
+  Group,
+  Item,
+  ItemIndicator,
+  Label,
+  Overlay,
+  Portal,
+  type PortalProps,
+  RadioGroup,
+  RadioItem,
+  Root,
+  Separator,
+  Sub,
+  SubContent,
+  SubTrigger,
+  Trigger,
+  useSubContext,
+} from '@rn-primitives/dropdown-menu';
+import { Children, type ReactNode, type Ref, use } from 'react';
+import { Platform, View } from 'react-native';
+
+import { composeRefs } from '../lib/compose-refs';
+import { tv } from '../lib/tv';
+import { Button, type ButtonProps } from './Button';
+import { DialogPopup } from './helpers/DialogMotion';
+import {
+  type OpenableRef,
+  type OpenProps,
+  OpenStateContext,
+  ORIGINS,
+  useOpenProgress,
+  useOpenState,
+} from './helpers/open';
+import { PortalHostNameContext } from './helpers/portal';
+import { useControllableState } from './helpers/useControllableState';
+import { Text, type TextProps } from './Text';
+
+const menu = tv({
+  defaultVariants: { variant: 'default' },
+  slots: {
+    // Drawn like `Checkbox`'s: the bottom and right borders of a rotated box.
+    check: [
+      'border-foreground -mt-px h-[9px] w-[5px] rotate-45',
+      'border-r-[1.5px] border-b-[1.5px]',
+    ],
+    chevron: 'border-muted-foreground ms-auto size-1.5 border-r-[1.5px] border-b-[1.5px]',
+    content: [
+      'bg-popover border-border min-w-36 rounded-lg border p-1',
+      'shadow-lg shadow-black/5',
+      'web:max-h-(--radix-dropdown-menu-content-available-height) web:overflow-y-auto',
+    ],
+    groupLabel: 'text-muted-foreground font-sans px-2 py-1.5 text-xs font-medium',
+    indicator: 'absolute inset-e-2 size-4 items-center justify-center',
+    // 32pt rows, as on the web: the one exception to the 44pt target (AGENTS.md).
+    item: [
+      'flex-row items-center gap-2 rounded-sm px-2 py-1.5',
+      'active:bg-accent disabled:opacity-50',
+    ],
+    label: 'text-foreground font-sans text-sm font-medium',
+    // Native only: catches the presses outside the menu. On the web, Radix does.
+    overlay: 'native:absolute native:inset-0',
+    radioDot: 'bg-foreground size-2 rounded-full',
+    separator: 'bg-border/50 -mx-1 my-1 h-px',
+    shortcut: 'ms-auto text-xs tracking-widest',
+    // On native, the submenu opens in place, under its trigger.
+    subContent: 'ps-4',
+  },
+  variants: {
+    checkable: { true: { item: 'pe-8' } },
+    open: {
+      // Points down at the submenu that opened under it.
+      false: { chevron: '-rotate-45' },
+      true: { chevron: 'rotate-45' },
+    },
+    variant: {
+      default: {},
+      destructive: {
+        item: 'active:bg-destructive/10',
+        label: 'text-destructive',
+      },
+    },
+  },
+});
+
+const styles = menu();
+
+export type MenuCheckboxItemProps = Omit<
+  React.ComponentProps<typeof CheckboxItem>,
+  'asChild' | 'checked' | 'closeOnPress' | 'onCheckedChange'
+> & {
+  checked?: boolean;
+  /** Closes the menu once the item is pressed. Defaults to `false`, as on the web. */
+  closeOnPress?: boolean;
+  defaultChecked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+};
+
+export type MenuContentProps = Omit<
+  React.ComponentProps<typeof Content>,
+  'asChild' | 'children' | 'forceMount'
+> & {
+  children?: ReactNode;
+  /** Where the menu renders: `hostName`, the `PortalHost` to render in; `container`, on the web. */
+  portalProps?: Omit<PortalProps, 'children'>;
+};
+
+export type MenuGroupLabelProps = Omit<React.ComponentProps<typeof Label>, 'asChild'>;
+export type MenuGroupProps = Omit<React.ComponentProps<typeof Group>, 'asChild'>;
+export type MenuItemProps = Omit<React.ComponentProps<typeof Item>, 'asChild'> & {
+  variant?: 'default' | 'destructive';
+};
+export type MenuProps = Omit<React.ComponentProps<typeof Root>, 'asChild' | 'onOpenChange'> &
+  OpenProps;
+
+export type MenuRadioGroupProps = Omit<
+  React.ComponentProps<typeof RadioGroup>,
+  'asChild' | 'onValueChange' | 'value'
+> & {
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  value?: string;
+};
+
+export type MenuRadioItemProps = Omit<
+  React.ComponentProps<typeof RadioItem>,
+  'asChild' | 'closeOnPress'
+> & {
+  /** Closes the menu once the item is pressed. Defaults to `false`, as on the web. */
+  closeOnPress?: boolean;
+};
+
+export type MenuSeparatorProps = Omit<React.ComponentProps<typeof Separator>, 'asChild'>;
+export type MenuShortcutProps = Omit<TextProps, 'tone'>;
+export type MenuSubContentProps = Omit<
+  React.ComponentProps<typeof SubContent>,
+  'asChild' | 'forceMount'
+>;
+export type MenuSubProps = Omit<React.ComponentProps<typeof Sub>, 'asChild'>;
+export type MenuSubTriggerProps = Omit<React.ComponentProps<typeof SubTrigger>, 'asChild'>;
+export type MenuTriggerProps = ButtonProps;
+
+/** Wraps text in the label, so it takes the item's look; icons and shortcuts render as they are. */
+function itemChildren(children: ReactNode, className: string) {
+  return Children.map(children, (child) =>
+    typeof child === 'string' || typeof child === 'number' ? (
+      <Text className={className}>{child}</Text>
+    ) : (
+      child
+    ),
+  );
+}
+
+function MenuCheckboxItem({
+  checked,
+  children,
+  className,
+  closeOnPress = false,
+  defaultChecked = false,
+  onCheckedChange,
+  ...props
+}: MenuCheckboxItemProps) {
+  const [isChecked, setChecked] = useControllableState(checked, defaultChecked, onCheckedChange);
+
+  return (
+    <CheckboxItem
+      checked={isChecked}
+      className={styles.item({ checkable: true, className })}
+      closeOnPress={closeOnPress}
+      onCheckedChange={setChecked}
+      {...props}
+    >
+      {itemChildren(children as ReactNode, styles.label())}
+      <View className={styles.indicator()}>
+        <ItemIndicator>
+          <View className={styles.check()} />
+        </ItemIndicator>
+      </View>
+    </CheckboxItem>
+  );
+}
+
+function MenuContent({
+  align = 'start',
+  children,
+  className,
+  portalProps,
+  side = 'bottom',
+  sideOffset = 4,
+  ...props
+}: MenuContentProps) {
+  const hostName = use(PortalHostNameContext);
+  const progress = useOpenProgress();
+
+  return (
+    <Portal hostName={hostName} {...portalProps}>
+      <Overlay className={styles.overlay()}>
+        <Content
+          align={align}
+          // Keeps the menu 8pt from the screen's edges.
+          insets={{ bottom: 8, left: 8, right: 8, top: 8 }}
+          side={side}
+          sideOffset={sideOffset}
+          {...props}
+        >
+          <DialogPopup
+            className={styles.content({ className })}
+            progress={progress}
+            style={{ transformOrigin: ORIGINS[side] }}
+          >
+            {children}
+          </DialogPopup>
+        </Content>
+      </Overlay>
+    </Portal>
+  );
+}
+
+function MenuGroup(props: MenuGroupProps) {
+  return <Group {...props} />;
+}
+
+function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
+  return <Label className={styles.groupLabel({ className })} {...props} />;
+}
+
+function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
+  return (
+    <Item className={styles.item({ className, variant })} {...props}>
+      {itemChildren(children as ReactNode, styles.label({ variant }))}
+    </Item>
+  );
+}
+
+function MenuRadioGroup({ defaultValue, onValueChange, value, ...props }: MenuRadioGroupProps) {
+  const [currentValue, setValue] = useControllableState(value, defaultValue ?? '', onValueChange);
+
+  return <RadioGroup onValueChange={setValue} value={currentValue} {...props} />;
+}
+
+function MenuRadioItem({
+  children,
+  className,
+  closeOnPress = false,
+  ...props
+}: MenuRadioItemProps) {
+  return (
+    <RadioItem
+      className={styles.item({ checkable: true, className })}
+      closeOnPress={closeOnPress}
+      {...props}
+    >
+      {itemChildren(children as ReactNode, styles.label())}
+      <View className={styles.indicator()}>
+        <ItemIndicator>
+          <View className={styles.radioDot()} />
+        </ItemIndicator>
+      </View>
+    </RadioItem>
+  );
+}
+
+function MenuRoot({ defaultOpen, onOpenChange, open, ...props }: MenuProps) {
+  const state = useOpenState({ defaultOpen, onOpenChange, open });
+
+  return (
+    <OpenStateContext value={state}>
+      <Root onOpenChange={state.onOpenChange} {...props} />
+    </OpenStateContext>
+  );
+}
+
+function MenuSeparator({ className, ...props }: MenuSeparatorProps) {
+  return <Separator className={styles.separator({ className })} {...props} />;
+}
+
+function MenuShortcut({ className, ...props }: MenuShortcutProps) {
+  return <Text className={styles.shortcut({ className })} tone="muted" {...props} />;
+}
+
+function MenuSub(props: MenuSubProps) {
+  return <Sub {...props} />;
+}
+
+function MenuSubContent({ className, ...props }: MenuSubContentProps) {
+  return (
+    <SubContent
+      // On the web, the submenu is a popup beside its trigger.
+      className={
+        Platform.OS === 'web' ? styles.content({ className }) : styles.subContent({ className })
+      }
+      {...props}
+    />
+  );
+}
+
+function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) {
+  const { open } = useSubContext();
+
+  return (
+    <SubTrigger className={styles.item({ className })} {...props}>
+      {itemChildren(children as ReactNode, styles.label())}
+      <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
+    </SubTrigger>
+  );
+}
+
+function MenuTrigger({ ref, ...props }: MenuTriggerProps) {
+  const triggerRef = use(OpenStateContext)?.triggerRef;
+
+  return (
+    <Trigger asChild ref={composeRefs<OpenableRef>(triggerRef, ref as Ref<OpenableRef>)}>
+      <Button {...props} />
+    </Trigger>
+  );
+}
+
+/** A list of actions that opens from a button. */
+const Menu = Object.assign(MenuRoot, {
+  CheckboxItem: MenuCheckboxItem,
+  Content: MenuContent,
+  Group: MenuGroup,
+  GroupLabel: MenuGroupLabel,
+  Item: MenuItem,
+  RadioGroup: MenuRadioGroup,
+  RadioItem: MenuRadioItem,
+  Separator: MenuSeparator,
+  Shortcut: MenuShortcut,
+  Sub: MenuSub,
+  SubContent: MenuSubContent,
+  SubTrigger: MenuSubTrigger,
+  Trigger: MenuTrigger,
+});
+
+export { Menu };
