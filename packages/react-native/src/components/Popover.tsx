@@ -87,7 +87,7 @@ function PopoverContent({
       <Overlay className={styles.overlay()}>
         <Content
           align={align}
-          // The trigger's 44pt hit area and the screen's edges.
+          // Keeps the popover 8pt from the screen's edges.
           insets={{ bottom: 8, left: 8, right: 8, top: 8 }}
           side={side}
           sideOffset={sideOffset}
