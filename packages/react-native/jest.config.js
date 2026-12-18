@@ -9,6 +9,9 @@ export default {
   moduleNameMapper: { '^@pickle-ui/tokens/theme$': '<rootDir>/../tokens/src/theme.ts' },
   preset: 'jest-expo',
   setupFiles: ['./jest.setup.js'],
-  // Uniwind ships TypeScript sources, so Babel compiles it like React Native.
-  transformIgnorePatterns: [modules.replace('(.pnpm|', '(.pnpm|uniwind|'), ...ignorePatterns],
+  // Uniwind ships TypeScript sources and @rn-primitives JSX, so Babel compiles them like React Native.
+  transformIgnorePatterns: [
+    modules.replace('(.pnpm|', '(.pnpm|uniwind|@rn-primitives|'),
+    ...ignorePatterns,
+  ],
 };

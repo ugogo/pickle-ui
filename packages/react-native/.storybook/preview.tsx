@@ -1,5 +1,6 @@
 import type { Decorator, Preview } from '@storybook/react-native-web-vite';
 
+import { PortalHost } from '@rn-primitives/portal';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import { Uniwind } from 'uniwind';
@@ -17,10 +18,12 @@ function ThemeSync({ theme }: { theme: 'dark' | 'light' }) {
   return null;
 }
 
+// The overlays render in the app's `PortalHost`, as in an app's root layout.
 const withTheme: Decorator = (Story, context) => (
   <>
     <ThemeSync theme={context.globals.theme as 'dark' | 'light'} />
     <Story />
+    <PortalHost />
   </>
 );
 

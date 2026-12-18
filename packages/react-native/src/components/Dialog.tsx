@@ -1,0 +1,184 @@
+import {
+  Close,
+  Content,
+  Description,
+  Overlay,
+  Portal,
+  type PortalProps,
+  Root,
+  Title,
+  Trigger,
+} from '@rn-primitives/dialog';
+import { createContext, use } from 'react';
+import { ScrollView, View } from 'react-native';
+
+import { Button, type ButtonProps } from './Button';
+import { AvoidKeyboard } from './helpers/AvoidKeyboard';
+import { CloseIcon } from './helpers/CloseIcon';
+import { dialog, type DialogSize } from './helpers/dialog';
+import { DialogBackdrop, DialogPopup, useDialogMotion } from './helpers/DialogMotion';
+import { PortalHostNameContext } from './helpers/portal';
+import { Text, type TextProps } from './Text';
+
+const styles = dialog();
+
+/** Whether the content shows its close button, which the header keeps clear of. */
+const DialogCloseButtonContext = createContext(false);
+
+export type DialogCloseProps = ButtonProps;
+
+export type DialogContentProps = Omit<
+  React.ComponentProps<typeof Content>,
+  'asChild' | 'forceMount'
+> & {
+  /** Accessible name of the close icon button. Defaults to `"Close"`. */
+  closeLabel?: string;
+  /** Where the dialog renders: `hostName`, the `PortalHost` to render in; `container`, on the web. */
+  portalProps?: Omit<PortalProps, 'children'>;
+  /** Renders a close icon button in the top-right corner. Defaults to `true`. */
+  showCloseButton?: boolean;
+  /** Maximum width of the dialog. Defaults to `md`. */
+  size?: DialogSize;
+};
+
+export type DialogDescriptionProps = Omit<TextProps, 'tone' | 'variant'>;
+export type DialogFooterProps = React.ComponentProps<typeof View>;
+export type DialogHeaderProps = React.ComponentProps<typeof View>;
+export type DialogPanelProps = React.ComponentProps<typeof ScrollView>;
+export type DialogProps = Omit<React.ComponentProps<typeof Root>, 'asChild'>;
+export type DialogTitleProps = Omit<TextProps, 'variant'>;
+export type DialogTriggerProps = ButtonProps;
+
+function DialogClose(props: DialogCloseProps) {
+  return (
+    <Close asChild>
+      <Button {...props} />
+    </Close>
+  );
+}
+
+function DialogContent({
+  children,
+  className,
+  closeLabel = 'Close',
+  portalProps,
+  showCloseButton = true,
+  size = 'md',
+  ...props
+}: DialogContentProps) {
+  const { forceMount, open, progress } = useDialogMotion();
+
+  return (
+    <Portal forceMount={forceMount} hostName={use(PortalHostNameContext)} {...portalProps}>
+      <Overlay
+        className={styles.overlay()}
+        forceMount={forceMount}
+        // Lets presses through while it animates out.
+        style={open ? undefined : { pointerEvents: 'none' }}
+      >
+        <DialogBackdrop progress={progress} />
+        <AvoidKeyboard>
+          <Content asChild forceMount={forceMount} {...props}>
+            <DialogPopup className={styles.popup({ className, size })} progress={progress}>
+              <DialogCloseButtonContext value={showCloseButton}>
+                {children}
+              </DialogCloseButtonContext>
+              {showCloseButton ? (
+                <Close asChild>
+                  <Button
+                    accessibilityLabel={closeLabel}
+                    className={styles.closeButton()}
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <CloseIcon />
+                  </Button>
+                </Close>
+              ) : null}
+            </DialogPopup>
+          </Content>
+        </AvoidKeyboard>
+      </Overlay>
+    </Portal>
+  );
+}
+
+function DialogDescription({ className, ...props }: DialogDescriptionProps) {
+  return (
+    <Description asChild>
+      <Text className={styles.description({ className })} tone="muted" variant="body" {...props} />
+    </Description>
+  );
+}
+
+function DialogFooter({ className, ...props }: DialogFooterProps) {
+  return <View className={styles.footer({ className })} {...props} />;
+}
+
+function DialogHeader({ className, ...props }: DialogHeaderProps) {
+  const showCloseButton = use(DialogCloseButtonContext);
+
+  return <View className={styles.header({ className, showCloseButton })} {...props} />;
+}
+
+/**
+ * Optional: the body between the header and the footer. With it, a tall dialog keeps its header
+ * and footer in view and scrolls the panel.
+ */
+function DialogPanel({
+  children,
+  className,
+  contentContainerClassName,
+  ...props
+}: DialogPanelProps) {
+  return (
+    <ScrollView
+      className={styles.panel({ className })}
+      keyboardShouldPersistTaps="handled"
+      {...props}
+    >
+      {/* Takes the touch before the popup does: on iOS, a scroll view doesn't scroll while an
+          ancestor holds it, and the popup takes every touch so a press inside doesn't close it. */}
+      <View
+        className={styles.panelContent({ className: contentContainerClassName })}
+        onStartShouldSetResponder={() => true}
+      >
+        {children}
+      </View>
+    </ScrollView>
+  );
+}
+
+function DialogRoot(props: DialogProps) {
+  return <Root {...props} />;
+}
+
+function DialogTitle({ className, ...props }: DialogTitleProps) {
+  return (
+    <Title asChild>
+      <Text className={styles.title({ className })} variant="h4" {...props} />
+    </Title>
+  );
+}
+
+function DialogTrigger(props: DialogTriggerProps) {
+  return (
+    <Trigger asChild>
+      <Button {...props} />
+    </Trigger>
+  );
+}
+
+/** A window over the screen for a short task. */
+const Dialog = Object.assign(DialogRoot, {
+  Close: DialogClose,
+  Content: DialogContent,
+  Description: DialogDescription,
+  Footer: DialogFooter,
+  Header: DialogHeader,
+  Panel: DialogPanel,
+  Title: DialogTitle,
+  Trigger: DialogTrigger,
+});
+
+export { Dialog };

@@ -1,6 +1,9 @@
+import type { PortalProps } from '@rn-primitives/dialog';
+
+import { PortalHost } from '@rn-primitives/portal';
 import { type Icon as TablerIconComponent } from '@tabler/icons-react-native';
-import { type ComponentType, type ReactNode } from 'react';
-import { ScrollView, View } from 'react-native';
+import { type ComponentType, type ReactNode, useId, useState } from 'react';
+import { Platform, ScrollView, View } from 'react-native';
 import { useResolveClassNames } from 'uniwind';
 
 import { cn } from '../../lib/cn';
@@ -33,8 +36,48 @@ type ComponentMatrixRow = {
   label: string;
 };
 
+/** Where an overlay's `portalProps` send it: a DOM element on the web, a `PortalHost` on native. */
+type FramePortalProps = Pick<PortalProps, 'container' | 'hostName'>;
+
 /** The sections of a `Review`, in the order they come in. */
 type SectionTitle = 'Edge cases' | 'Sizes' | 'Variants and states';
+
+/**
+ * A stand-in for the screen, so a `Review` draws its overlays open and in place.
+ * `children` gets the `portalProps` to pass to the overlay's `Content`.
+ */
+function Frame({
+  children,
+  className,
+}: {
+  children: (portalProps: FramePortalProps) => ReactNode;
+  className?: string;
+}) {
+  const hostName = useId();
+  // react-native-web renders a `View` as a DOM element, the container Radix's portal takes.
+  const [container, setContainer] = useState<PortalProps['container']>(null);
+  const web = Platform.OS === 'web';
+
+  return (
+    <View
+      className={cn('relative h-80 w-full overflow-hidden', className)}
+      ref={web ? setContainer : undefined}
+      // Makes the overlays' `fixed` parts fill the frame on the web, not the window.
+      style={web ? { transform: [{ translateX: 0 }] } : undefined}
+    >
+      {web ? (
+        container ? (
+          children({ container })
+        ) : null
+      ) : (
+        <>
+          {children({ hostName })}
+          <PortalHost name={hostName} />
+        </>
+      )}
+    </View>
+  );
+}
 
 /**
  * A Tabler icon, the library the web stories use, dimmed and pulled in like
@@ -187,6 +230,7 @@ function Section({ children, title }: { children: ReactNode; title: SectionTitle
 }
 
 const Story = Object.assign(Layout, {
+  Frame,
   Icon,
   Item,
   Layout,

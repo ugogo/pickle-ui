@@ -1,19 +1,19 @@
 import { BottomSheet as ExpoBottomSheet, Host, RNHostView, type SnapPoint } from '@expo/ui';
-import { createContext, use, useMemo } from 'react';
+import { PortalHost } from '@rn-primitives/portal';
+import { createContext, use, useId, useMemo } from 'react';
 import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { useColorToken } from '../hooks/useColorToken';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
+import { CloseIcon } from './helpers/CloseIcon';
+import { PortalHostNameContext } from './helpers/portal';
 import { useControllableState } from './helpers/useControllableState';
 import { Text, type TextProps } from './Text';
 
 const bottomSheet = tv({
   slots: {
     closeButton: 'absolute inset-e-3 top-1',
-    closeIcon: 'size-4 items-center justify-center opacity-80',
-    closeIconFall: 'bg-foreground absolute h-[1.5px] w-4 -rotate-45 rounded-full',
-    closeIconRise: 'bg-foreground absolute h-[1.5px] w-4 rotate-45 rounded-full',
     content: '',
     footer: 'border-border bg-muted/72 flex-col-reverse gap-2 border-t px-6 py-4',
     grabber: 'web:cursor-grab h-5 shrink-0 items-center pt-1.5',
@@ -137,6 +137,7 @@ function BottomSheetContent({
       ? Math.max(...snapPoints.map((point) => toHeight(point, windowHeight)))
       : undefined;
   const height = !snapPoints ? 'content' : androidHeight === undefined ? 'sheet' : 'points';
+  const hostName = useId();
   const content = (
     <View
       aria-modal
@@ -145,7 +146,7 @@ function BottomSheetContent({
       {...props}
     >
       <BottomSheetCloseButtonContext value={showCloseButton}>
-        {children}
+        <PortalHostNameContext value={hostName}>{children}</PortalHostNameContext>
       </BottomSheetCloseButtonContext>
       {showCloseButton ? (
         <Button
@@ -158,6 +159,8 @@ function BottomSheetContent({
           <CloseIcon />
         </Button>
       ) : null}
+      {/* Last, so an overlay opened in the sheet draws above its footer. */}
+      <PortalHost name={hostName} />
     </View>
   );
 
@@ -280,16 +283,6 @@ function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {
       }}
       {...props}
     />
-  );
-}
-
-/** The web's `IconX`, drawn with two bars: the package ships no icon set. */
-function CloseIcon() {
-  return (
-    <View className={styles.closeIcon()}>
-      <View className={styles.closeIconRise()} />
-      <View className={styles.closeIconFall()} />
-    </View>
   );
 }
 

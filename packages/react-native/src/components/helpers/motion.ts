@@ -43,8 +43,11 @@ export function useAnimatedTo({
   return value;
 }
 
+/** The web overlays' `ease-[cubic-bezier(0.23,1,0.32,1)]`. */
+export const overlayEasing = Easing.bezier(0.23, 1, 0.32, 1);
+
 /** Whether the system asks for less motion: read on first use, then kept current. */
-function prefersReducedMotion() {
+export function prefersReducedMotion() {
   if (reduceMotion === undefined) {
     reduceMotion = false;
     void AccessibilityInfo.isReduceMotionEnabled().then((enabled) => {
@@ -55,4 +58,33 @@ function prefersReducedMotion() {
     });
   }
   return reduceMotion;
+}
+
+/**
+ * Keeps a dialog mounted while it animates out, like Base UI's ending style. `progress` eases to 1
+ * when `open` turns on and to 0 when it turns off; `present` stays true until it reaches 0. An
+ * overlay open on its first render starts at 1, so it doesn't animate.
+ */
+export function usePresence(open: boolean, { enter, exit }: { enter: number; exit: number }) {
+  const [progress] = useState(() => new Animated.Value(open ? 1 : 0));
+  const [present, setPresent] = useState(open);
+  const target = useRef(open);
+  if (open && !present) setPresent(true);
+
+  useEffect(() => {
+    if (target.current === open) return;
+    target.current = open;
+    const animation = Animated.timing(progress, {
+      duration: prefersReducedMotion() ? 0 : open ? enter : exit,
+      easing: overlayEasing,
+      toValue: open ? 1 : 0,
+      useNativeDriver: Platform.OS !== 'web',
+    });
+    animation.start(({ finished }) => {
+      if (finished && !open) setPresent(false);
+    });
+    return () => animation.stop();
+  }, [enter, exit, open, progress]);
+
+  return { present: open || present, progress };
 }
