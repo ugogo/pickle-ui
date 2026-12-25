@@ -33,12 +33,13 @@ import { Text, type TextProps } from './Text';
 
 const menu = tv({
   slots: {
-    // Drawn like `Checkbox`'s: the bottom and right borders of a rotated box.
+    // Drawn like `Checkbox`'s: the bottom and right borders of a rotated box. Right-to-left swaps
+    // the side borders but not the rotation, so the box stays `ltr`.
     check: [
-      'border-foreground -mt-px h-[9px] w-[5px] rotate-45',
+      'border-foreground -mt-px h-[9px] w-[5px] rotate-45 [direction:ltr]',
       'border-r-[1.5px] border-b-[1.5px]',
     ],
-    chevron: 'border-muted-foreground ms-auto size-1.5 border-r-[1.5px] border-b-[1.5px]',
+    chevron: 'border-muted-foreground ms-auto size-1.5 border-e-[1.5px] border-b-[1.5px]',
     content: [
       'bg-popover border-border min-w-36 rounded-lg border p-1',
       'shadow-lg shadow-black/5',
@@ -51,7 +52,7 @@ const menu = tv({
       'flex-row items-center gap-2 rounded-sm px-2 py-1.5',
       'active:bg-accent disabled:opacity-50',
     ],
-    label: 'text-foreground font-sans text-sm font-medium',
+    label: 'text-foreground shrink font-sans text-sm font-medium',
     // Native only: catches the presses outside the menu. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
     radioDot: 'bg-foreground size-2 rounded-full',
@@ -63,8 +64,8 @@ const menu = tv({
   variants: {
     checkable: { true: { item: 'pe-8' } },
     open: {
-      false: { chevron: '-rotate-45' },
-      true: { chevron: 'rotate-45' },
+      false: { chevron: '-rotate-45 rtl:rotate-45' },
+      true: { chevron: 'rotate-45 rtl:-rotate-45' },
     },
     variant: {
       default: {},
@@ -293,7 +294,7 @@ function MenuTrigger({ ref, ...props }: MenuTriggerProps) {
   const triggerRef = use(OpenStateContext)?.triggerRef;
 
   return (
-    <Trigger asChild ref={composeRefs<OpenableRef>(triggerRef, ref as Ref<OpenableRef>)}>
+    <Trigger asChild ref={composeRefs(triggerRef, ref as Ref<OpenableRef>)}>
       <Button {...props} />
     </Trigger>
   );
