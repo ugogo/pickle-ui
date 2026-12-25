@@ -2,7 +2,13 @@ set -e
 
 pnpm exec lint-staged
 
-for package in @pickle-ui/react @pickle-ui/react-native; do
+for name in react react-native; do
+  # CI scans both on every pull request: here, only a package this commit touches.
+  if git diff --cached --quiet -- "packages/$name"; then
+    continue
+  fi
+
+  package="@pickle-ui/$name"
   doctor_output="$(NO_COLOR=1 pnpm --filter "$package" exec react-doctor)"
   printf '%s\n' "$doctor_output"
 
