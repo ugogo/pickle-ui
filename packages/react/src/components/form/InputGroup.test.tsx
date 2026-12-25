@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createPortal } from 'react-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { Checkbox } from './Checkbox';
 import { InputGroup } from './InputGroup';
 import { RadioGroup } from './RadioGroup';
+import { Select } from './Select';
 import { Switch } from './Switch';
 
 describe('InputGroup', () => {
@@ -21,6 +22,43 @@ describe('InputGroup', () => {
     fireEvent.mouseDown(screen.getByText('Results'));
 
     expect(screen.getByRole('textbox', { name: 'Search' })).toHaveFocus();
+    expect(screen.getByText('Results')).toHaveAttribute('data-slot', 'input-group-text');
+  });
+
+  it("runs an addon's own onMouseDown before it focuses the input", () => {
+    const handleMouseDown = vi.fn();
+
+    render(
+      <InputGroup>
+        <InputGroup.Input aria-label="Search" />
+        <InputGroup.Addon onMouseDown={(event) => event.preventDefault()}>
+          Prevented
+        </InputGroup.Addon>
+        <InputGroup.Addon onMouseDown={handleMouseDown}>Results</InputGroup.Addon>
+      </InputGroup>,
+    );
+    const input = screen.getByRole('textbox', { name: 'Search' });
+
+    fireEvent.mouseDown(screen.getByText('Prevented'));
+    expect(input).not.toHaveFocus();
+
+    fireEvent.mouseDown(screen.getByText('Results'));
+    expect(handleMouseDown).toHaveBeenCalledOnce();
+    expect(input).toHaveFocus();
+  });
+
+  it('styles the button, not its addon, with the className of InputGroup.Button', () => {
+    render(
+      <InputGroup>
+        <InputGroup.Input aria-label="Search" />
+        <InputGroup.Button className="text-destructive">Clear</InputGroup.Button>
+      </InputGroup>,
+    );
+    const button = screen.getByRole('button', { name: 'Clear' });
+
+    expect(button).toHaveClass('text-destructive');
+    expect(button).not.toHaveClass('text-foreground');
+    expect(button.parentElement).not.toHaveClass('text-destructive');
   });
 
   it('leaves the focus alone when a control in an addon is pressed', () => {
@@ -30,6 +68,9 @@ describe('InputGroup', () => {
         <InputGroup.Addon>
           <InputGroup.Button>Clear</InputGroup.Button>
           <Checkbox label="Regex" />
+          <Select>
+            <Select.Trigger aria-label="Kind" />
+          </Select>
           <Switch label="Live" />
           <RadioGroup aria-label="Scope">
             <RadioGroup.Item aria-label="All" value="all" />
@@ -42,6 +83,7 @@ describe('InputGroup', () => {
       screen.getByRole('button', { name: 'Clear' }),
       screen.getByRole('checkbox', { name: 'Regex' }),
       screen.getByText('Regex'),
+      screen.getByRole('combobox', { name: 'Kind' }),
       screen.getByRole('switch', { name: 'Live' }),
       screen.getByRole('radio', { name: 'All' }),
     ]) {
