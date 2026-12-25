@@ -2,7 +2,7 @@ import { Input as InputPrimitive } from '@base-ui/react/input';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cn } from '../../lib/utils';
+import { cn, cnState } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const input = tv({
@@ -55,6 +55,10 @@ const input = tv({
 const styles = input();
 
 type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputElement>, 'size'> & {
+  /**
+   * Renders a plain `<input>`, for the `render` of a Base UI part that is the field. It ignores
+   * what only Base UI reads: `onValueChange`, `render`, a function `className` or `style`.
+   */
   nativeInput?: boolean;
   size?: 'lg' | 'md' | 'sm' | number;
   unstyled?: boolean;
@@ -70,27 +74,30 @@ function Input({
   ...props
 }: InputProps) {
   const resolvedSize = typeof size === 'number' ? 'md' : size;
+  const base = styles.base({
+    framed: !unstyled,
+    size: resolvedSize,
+    // Any other type adds no class.
+    type: props.type as 'file' | 'search' | undefined,
+  });
+
   const inputProps = {
-    className: cn(
-      styles.base({
-        framed: !unstyled,
-        size: resolvedSize,
-        // Any other type adds no class.
-        type: props.type as 'file' | 'search' | undefined,
-      }),
-      className,
-    ),
     'data-size': resolvedSize,
     'data-slot': 'input',
     size: typeof size === 'number' ? size : undefined,
   };
 
   return nativeInput ? (
-    <input {...inputProps} style={typeof style === 'function' ? undefined : style} {...props} />
+    <input
+      {...inputProps}
+      className={cn(base, className)}
+      style={typeof style === 'function' ? undefined : style}
+      {...props}
+    />
   ) : (
-    <InputPrimitive {...inputProps} style={style} {...props} />
+    <InputPrimitive {...inputProps} className={cnState(base, className)} style={style} {...props} />
   );
 }
 
-export { Input, InputPrimitive };
+export { Input };
 export type { InputProps };

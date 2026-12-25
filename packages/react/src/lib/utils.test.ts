@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 
-import { cn } from './utils';
+import { cn, cnState } from './utils';
 
 const { resolve } = createRequire(import.meta.url);
 
@@ -27,5 +27,21 @@ describe('cn', () => {
   it('drops a wrapping style before a later truncate', () => {
     expect(cn('text-balance', 'truncate')).toBe('truncate');
     expect(cn('truncate', 'text-pretty')).toBe('truncate text-pretty');
+  });
+});
+
+describe('cnState', () => {
+  it('merges the classes a function returns for its state', () => {
+    const className = cnState('px-2 text-sm', ({ open }: { open: boolean }) =>
+      open ? 'px-4' : undefined,
+    );
+
+    expect(className).toBeTypeOf('function');
+    expect((className as (state: { open: boolean }) => string)({ open: true })).toBe(
+      'text-sm px-4',
+    );
+    expect((className as (state: { open: boolean }) => string)({ open: false })).toBe(
+      'px-2 text-sm',
+    );
   });
 });
