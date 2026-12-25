@@ -50,7 +50,10 @@ function ColorPickerMatrixCell({ column, row }: ComponentMatrixCellProps) {
 
   return (
     // Targeted by `Review`'s pseudo-states parameter.
-    <div data-pseudo-focus={row.key === 'focus' || undefined}>
+    <div
+      className={column.key === 'popover' ? 'w-full' : undefined}
+      data-pseudo-focus={row.key === 'focus' || undefined}
+    >
       {column.key === 'inline' ? (
         <ColorPicker {...pickerProps} inline>
           <ColorPicker.Content className="border-border rounded-md border">

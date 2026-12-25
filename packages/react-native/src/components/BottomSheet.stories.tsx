@@ -99,10 +99,10 @@ export const WithForm: StoryDefinition = {
       ),
     });
 
-    // Closing without saving drops the edits.
+    // Drops the edits a cancel left.
     const handleOpenChange = (next: boolean) => {
       setOpen(next);
-      if (!next) form.reset();
+      if (next) form.reset();
     };
 
     return (
