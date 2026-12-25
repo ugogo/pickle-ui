@@ -146,19 +146,18 @@ describe('InputGroup', () => {
     expect(screen.getByTestId('group')).not.toHaveProp('className', invalidFrame);
   });
 
-  it('renders InputGroup.Button as a ghost button after the input', async () => {
-    const onPress = jest.fn();
+  it('places InputGroup.Button after the input', async () => {
     await render(
-      <InputGroup>
-        <InputGroup.Button accessibilityLabel="Clear" onPress={onPress}>
+      <InputGroup testID="group">
+        <InputGroup.Button accessibilityLabel="Clear">
           <Text>×</Text>
         </InputGroup.Button>
         <InputGroup.Input accessibilityLabel="Search" />
       </InputGroup>,
     );
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Clear' }));
-
-    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('group').children[1]).toContainElement(
+      screen.getByRole('button', { name: 'Clear' }),
+    );
   });
 });

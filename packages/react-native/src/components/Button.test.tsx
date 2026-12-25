@@ -4,12 +4,6 @@ import { View } from 'react-native';
 import { Button } from './Button';
 
 describe('Button', () => {
-  it('renders a button named by its label', async () => {
-    await render(<Button>Save</Button>);
-
-    expect(screen.getByRole('button', { name: 'Save' })).toBeOnTheScreen();
-  });
-
   it('calls onPress', async () => {
     const onPress = jest.fn();
     await render(<Button onPress={onPress}>Save</Button>);

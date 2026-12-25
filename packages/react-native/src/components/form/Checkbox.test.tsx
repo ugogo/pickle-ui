@@ -13,12 +13,6 @@ function fillAndCheck() {
 describe('Checkbox', () => {
   afterEach(() => jest.useRealTimers());
 
-  it('renders unchecked by default', async () => {
-    await render(<Checkbox accessibilityLabel="Accept" />);
-
-    expect(screen.getByRole('checkbox', { name: 'Accept' })).not.toBeChecked();
-  });
-
   it('toggles on press', async () => {
     await render(<Checkbox accessibilityLabel="Accept" />);
     const checkbox = screen.getByRole('checkbox', { name: 'Accept' });

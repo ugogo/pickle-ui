@@ -54,29 +54,6 @@ describe('Popover', () => {
 
     expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
   });
-
-  it('follows open, without reporting the changes it was told', async () => {
-    const onOpenChange = jest.fn();
-    await renderPopover({ onOpenChange, open: true });
-    await layOut();
-
-    expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
-
-    await screen.rerender(
-      <>
-        <Popover onOpenChange={onOpenChange} open={false}>
-          <Popover.Trigger variant="outline">Share</Popover.Trigger>
-          <Popover.Content>
-            <Popover.Title>Share this page</Popover.Title>
-          </Popover.Content>
-        </Popover>
-        <PortalHost />
-      </>,
-    );
-
-    expect(screen.queryByRole('header')).toBeNull();
-    expect(onOpenChange).not.toHaveBeenCalled();
-  });
 });
 
 describe('Popover, controlled', () => {
@@ -94,10 +71,16 @@ describe('Popover, controlled', () => {
     );
   }
 
-  it('reports nothing on mount', async () => {
+  it('follows open, without reporting the changes it was told', async () => {
     const onOpenChange = jest.fn();
-    await render(<Controlled onOpenChange={onOpenChange} open={false} />);
+    await render(<Controlled onOpenChange={onOpenChange} open />);
+    await layOut();
 
+    expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
+
+    await screen.rerender(<Controlled onOpenChange={onOpenChange} open={false} />);
+
+    expect(screen.queryByRole('header')).toBeNull();
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 

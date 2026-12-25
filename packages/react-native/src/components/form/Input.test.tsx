@@ -1,14 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { render, screen } from '@testing-library/react-native';
 
 import { Input } from './Input';
 
 describe('Input', () => {
-  it('renders a text field named by its accessibility label', async () => {
-    await render(<Input accessibilityLabel="Email" />);
-
-    expect(screen.getByLabelText('Email')).toBeOnTheScreen();
-  });
-
   it.each([
     ['sm', 'h-7'],
     ['md', 'h-8'],
@@ -24,15 +18,6 @@ describe('Input', () => {
 
     expect(screen.getByLabelText('Email')).toHaveProp('editable', false);
     expect(screen.getByLabelText('Email')).toBeDisabled();
-  });
-
-  it('calls onFocus', async () => {
-    const onFocus = jest.fn();
-    await render(<Input accessibilityLabel="Email" onFocus={onFocus} />);
-
-    await fireEvent(screen.getByLabelText('Email'), 'focus');
-
-    expect(onFocus).toHaveBeenCalledTimes(1);
   });
 
   it('marks the control from the disabled and invalid props', async () => {

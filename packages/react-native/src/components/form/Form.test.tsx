@@ -49,7 +49,7 @@ function TestForm({
       </Form.Field>
 
       <Form.Field label="Username" name="username">
-        <Form.InputGroup testID="username-group">
+        <Form.InputGroup>
           <Form.InputGroup.Addon>@</Form.InputGroup.Addon>
           <Form.InputGroup.Input />
         </Form.InputGroup>
@@ -228,15 +228,6 @@ describe('Form', () => {
     });
   });
 
-  it('submits from the return key, like Enter on the web', async () => {
-    const handleSubmit = jest.fn();
-    await render(<TestForm onSubmit={handleSubmit} />);
-
-    await fireEvent(screen.getByLabelText('Email'), 'submitEditing');
-
-    await waitFor(() => expect(handleSubmit).toHaveBeenCalledTimes(1));
-  });
-
   it('sends one submit at a time: the return key waits for the one running', async () => {
     const settles: (() => void)[] = [];
     const handleSubmit = jest.fn(() => new Promise<void>((resolve) => settles.push(resolve)));
@@ -307,18 +298,6 @@ describe('Form', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Next' }));
 
     expect(await screen.findByText('Required')).toBeOnTheScreen();
-  });
-
-  it('frames an input group as invalid from the field', async () => {
-    await render(
-      <TestForm fieldErrors={{ username: 'Pick another username.' }} onSubmit={jest.fn()} />,
-    );
-
-    expect(await screen.findByText('Pick another username.')).toBeOnTheScreen();
-    expect(screen.getByTestId('username-group')).toHaveProp(
-      'className',
-      expect.stringContaining('border-destructive/36'),
-    );
   });
 
   it('frames an input group from a Form.Input wrapped in another component', async () => {

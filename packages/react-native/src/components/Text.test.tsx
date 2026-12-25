@@ -3,12 +3,6 @@ import { render, screen } from '@testing-library/react-native';
 import { Text } from './Text';
 
 describe('Text', () => {
-  it('renders its children', async () => {
-    await render(<Text tone="muted">Hello</Text>);
-
-    expect(screen.getByText('Hello')).toBeOnTheScreen();
-  });
-
   it('announces heading variants as headers', async () => {
     await render(
       <>

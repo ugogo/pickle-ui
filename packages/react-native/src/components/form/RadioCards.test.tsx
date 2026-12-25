@@ -8,7 +8,7 @@ import { Form } from './Form';
 import { RadioCards } from './RadioCards';
 
 describe('RadioCards', () => {
-  it('names the group and each card from its text', async () => {
+  it('names the group and each card from its text, and holds an icon on the first line', async () => {
     await render(
       <RadioCards accessibilityLabel="Species">
         <RadioCards.Item value="cat">
@@ -22,7 +22,11 @@ describe('RadioCards', () => {
     expect(screen.getByLabelText('Species')).toHaveProp('role', 'radiogroup');
     expect(screen.getByRole('radio', { name: 'Cat' })).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: 'Dog' })).toBeOnTheScreen();
-    expect(screen.getByTestId('icon')).toBeOnTheScreen();
+    expect(screen.getByTestId('icon').parent).toHaveProp(
+      'className',
+      expect.stringContaining('min-h-5'),
+    );
+    expect(screen.getByText('Cat')).toHaveProp('className', expect.stringContaining('text-sm'));
   });
 
   it('checks the card the user presses and unchecks the others', async () => {
@@ -94,23 +98,6 @@ describe('RadioCards', () => {
       'className',
       expect.stringContaining('border-primary'),
     );
-  });
-
-  it('holds element children on the first line, and wraps text in the label', async () => {
-    await render(
-      <RadioCards>
-        <RadioCards.Item value="cat">
-          <View testID="icon" />
-          Cat
-        </RadioCards.Item>
-      </RadioCards>,
-    );
-
-    expect(screen.getByTestId('icon').parent).toHaveProp(
-      'className',
-      expect.stringContaining('min-h-5'),
-    );
-    expect(screen.getByText('Cat')).toHaveProp('className', expect.stringContaining('text-sm'));
   });
 
   it('reaches 44pt with hitSlop', async () => {

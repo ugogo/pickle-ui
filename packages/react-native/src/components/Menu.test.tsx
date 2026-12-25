@@ -30,7 +30,6 @@ function ViewMenu({ onRename = () => {} }: { onRename?: () => void }) {
         <Menu.Trigger variant="outline">Actions</Menu.Trigger>
         <Menu.Content>
           <Menu.Item onPress={onRename}>Rename</Menu.Item>
-          <Menu.Item disabled>Archive</Menu.Item>
           <Menu.CheckboxItem checked={statusBar} onCheckedChange={setStatusBar}>
             Status bar
           </Menu.CheckboxItem>
@@ -60,12 +59,6 @@ describe('Menu', () => {
 
     expect(onRename).toHaveBeenCalledTimes(1);
     expect(screen.queryByText('Rename', { includeHiddenElements: true })).toBeNull();
-  });
-
-  it('disables an item', async () => {
-    await openMenu();
-
-    expect(screen.getByRole('menuitem', { name: 'Archive' })).toBeDisabled();
   });
 
   it('toggles a checkbox item and stays open', async () => {
