@@ -8,7 +8,12 @@ const progress = tv({
   slots: {
     base: 'grid w-full gap-2',
     indicator: [
-      'bg-primary h-full rounded-full transition-[width] duration-300',
+      'bg-primary h-full rounded-full',
+      // A full bar the track cuts, slid by `--progress`: Base UI's inline width would animate layout.
+      'not-data-indeterminate:w-full!',
+      'not-data-indeterminate:translate-x-[calc((var(--progress)-1)*var(--progress-dir,1)*100%)]',
+      'transition-[translate] duration-(--duration-long) ease-out-strong',
+      'motion-reduce:transition-none',
       // Base UI leaves the width unset while `value` is null.
       'data-indeterminate:animate-progress-indeterminate data-indeterminate:w-1/3',
       'rtl:[--progress-dir:-1]',
@@ -51,11 +56,30 @@ function ProgressLabel({ className, ...props }: ProgressLabelProps) {
   );
 }
 
-function ProgressRoot({ children, className, ...props }: ProgressProps) {
+function ProgressRoot({
+  children,
+  className,
+  max = 100,
+  min = 0,
+  style,
+  value,
+  ...props
+}: ProgressProps) {
+  const ratio = value === null ? 0 : Math.min(Math.max((value - min) / (max - min), 0), 1);
+  const progressStyle = { '--progress': ratio } as React.CSSProperties;
+
   return (
     <ProgressPrimitive.Root
       className={cn(styles.base(), className)}
       data-slot="progress"
+      max={max}
+      min={min}
+      style={
+        typeof style === 'function'
+          ? (state) => ({ ...progressStyle, ...style(state) })
+          : { ...progressStyle, ...style }
+      }
+      value={value}
       {...props}
     >
       {children ?? <ProgressTrack />}

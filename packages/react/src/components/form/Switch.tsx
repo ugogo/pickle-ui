@@ -23,8 +23,9 @@ const toggle = tv({
       'transition-[translate,border-radius,scale,transform-origin] ease-out-strong',
       // The press stretch waits a beat, so a tap only slides.
       'duration-(--duration-normal) delay-[0ms,0ms,var(--duration-short),0ms]',
+      'motion-reduce:transition-none',
       'in-[label:active]:rounded-[var(--thumb-size)/calc(var(--thumb-size)*1.1)]',
-      'in-[label:active]:not-data-disabled:scale-x-110',
+      'motion-safe:in-[label:active]:not-data-disabled:scale-x-110',
       'data-checked:origin-[var(--thumb-size)_50%]',
       'data-checked:translate-x-[calc(var(--thumb-size)-4px)]',
       'rtl:origin-right rtl:data-checked:origin-left',

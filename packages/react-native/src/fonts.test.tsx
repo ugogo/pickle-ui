@@ -254,6 +254,26 @@ describe('fonts of the tokens alone', () => {
   }, 60_000);
 });
 
+// Not fonts, but the same compiled stylesheet: without its themes, every color is empty.
+describe('theme colors', () => {
+  it.each([
+    ['alone', ''],
+    [
+      'next to the themes of the app',
+      '@layer theme { :root { @variant light { --primary: red; } @variant dark { --primary: blue; } } }',
+    ],
+  ])(
+    'reach the runtime %s',
+    async (_name, css) => {
+      loadStyles(css);
+      const { result } = await renderHook(() => useResolveClassNames('bg-popover'));
+
+      expect(result.current.backgroundColor).toBe('#ffffff');
+    },
+    60_000,
+  );
+});
+
 // Not fonts, but the same compiled stylesheet: the motion tokens must reach Uniwind's runtime, or
 // every native animation jumps. Jest's setup falls back to `motion.css`, so read the real hook.
 describe('motion tokens', () => {

@@ -2,6 +2,7 @@ import { cn } from '../../lib/utils';
 
 // iOS sheet curve, as in coss ui's Drawer. Moves use `transform`, which Base
 // UI's inline drag offset replaces, where `translate-*` would add to it.
+// Longer than the motion tokens: a sheet crosses its whole height.
 const motion = cn('duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none');
 
 /** Shared look for `Drawer` and `BottomSheet`. */

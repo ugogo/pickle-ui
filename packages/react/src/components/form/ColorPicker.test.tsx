@@ -501,6 +501,7 @@ describe('ColorPicker.Area', () => {
     const area = screen.getByRole('slider', { name: 'Saturation and brightness' });
 
     expect(area).toHaveAttribute('tabindex', '0');
+    expect(area).toHaveAttribute('aria-roledescription', '2D color area');
     expect(area).toHaveAttribute('aria-valuetext', 'Saturation 50%, brightness 50%');
 
     fireEvent.keyDown(area, { key: 'ArrowRight' });

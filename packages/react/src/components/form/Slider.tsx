@@ -28,7 +28,7 @@ const slider = tv({
     markTick: 'bg-muted-foreground/70 h-1 w-px',
     thumb: [
       'border-primary bg-background ring-ring/50 size-4.5',
-      'rounded-full border-2 shadow-sm transition-[color,box-shadow]',
+      'rounded-full border-2 shadow-sm transition-shadow',
       'before:absolute before:-inset-2.5 before:content-[""]',
       'hover:ring-5',
       'has-focus-visible:focus-outline',

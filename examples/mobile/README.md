@@ -65,7 +65,7 @@ utilities. See
 
 6. In that layout, add the `SafeAreaListener` and the `PortalHost` that
    [the package's install steps](../../packages/react-native/README.md#install)
-   show. `Dialog`, `AlertDialog`, `Popover` and `Menu` don't show without them.
+   show. `Dialog`, `AlertDialog`, `Popover`, `Menu` and `Autocomplete` don't show without them.
 
 7. In `tsconfig.json`, add `"types": ["expo/types"]` to `compilerOptions`
    (not `customConditions`, which is for this monorepo).

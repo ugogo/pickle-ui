@@ -51,7 +51,7 @@ export default function Layout() {
       >
         <Stack.Screen name="index" options={{ title: 'Pickle projects' }} />
       </Stack>
-      {/* Where Dialog, AlertDialog, Popover and Menu render, above the screens. */}
+      {/* Where Dialog, AlertDialog, Popover, Menu and Autocomplete render, above the screens. */}
       <PortalHost />
     </SafeAreaListener>
   );

@@ -4,20 +4,26 @@ import { tv } from '../../lib/tv';
 
 const closeIcon = tv({
   slots: {
-    base: 'size-4 items-center justify-center opacity-80',
-    fall: 'bg-foreground absolute h-[1.5px] w-4 -rotate-45 rounded-full',
-    rise: 'bg-foreground absolute h-[1.5px] w-4 rotate-45 rounded-full',
+    // Tabler's strokes at 16px: 12 of its 24 units on each axis, 2 thick, with round ends.
+    bar: 'absolute h-[1.33px] w-[12.65px] rounded-full',
+    base: 'size-4 items-center justify-center',
+  },
+  variants: {
+    muted: {
+      false: { bar: 'bg-foreground', base: 'opacity-80' },
+      true: { bar: 'bg-muted-foreground' },
+    },
   },
 });
 
 const styles = closeIcon();
 
 /** The web's `IconX`, drawn with two bars: the package ships no icon set. */
-export function CloseIcon() {
+export function CloseIcon({ muted = false }: { muted?: boolean }) {
   return (
-    <View className={styles.base()}>
-      <View className={styles.rise()} />
-      <View className={styles.fall()} />
+    <View className={styles.base({ muted })}>
+      <View className={styles.bar({ className: 'rotate-45', muted })} />
+      <View className={styles.bar({ className: '-rotate-45', muted })} />
     </View>
   );
 }
