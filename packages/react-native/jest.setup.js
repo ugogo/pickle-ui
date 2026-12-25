@@ -12,7 +12,6 @@ void Easing.linear;
 
 // Expo UI's sheet is a native view. The mock shows its content while it's
 // presented, and an accessibility escape stands in for a swipe down.
-/* global jest */
 jest.mock('@expo/ui', () => {
   const { createElement } = jest.requireActual('react');
   const { View } = jest.requireActual('react-native');
@@ -41,15 +40,10 @@ jest.mock('uniwind', () => {
   const motion = Object.fromEntries(
     [...css.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]),
   );
-  const read = (name, value) => value ?? motion[name];
   return {
     ...uniwind,
-    useCSSVariable: (names) => {
-      const values = uniwind.useCSSVariable(names);
-      return Array.isArray(names)
-        ? names.map((name, index) => read(name, values[index]))
-        : read(names, values);
-    },
+    useCSSVariable: (names) =>
+      Array.isArray(names) ? names.map((name) => motion[name]) : motion[names],
   };
 });
 
@@ -60,6 +54,4 @@ const nativeMethods = jest.requireActual(
     paths: [require.resolve('jest-expo')],
   }),
 );
-(nativeMethods.default ?? nativeMethods).measure.mockImplementation((callback) =>
-  callback(0, 0, 80, 40, 0, 0),
-);
+nativeMethods.default.measure.mockImplementation((callback) => callback(0, 0, 80, 40, 0, 0));

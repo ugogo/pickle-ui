@@ -4,7 +4,6 @@
     "customConditions": [],
     "types": []
   },
-  "include": ["src"],
   "exclude": [
     "src/**/*.stories.tsx",
     "src/**/*.test.ts",

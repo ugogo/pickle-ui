@@ -1,11 +1,8 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 
 const config: StorybookConfig = {
-  addons: ['@storybook/addon-links', '@storybook/addon-docs', 'storybook-addon-pseudo-states'],
-  framework: {
-    name: '@storybook/react-vite',
-    options: {},
-  },
+  addons: ['@storybook/addon-docs', 'storybook-addon-pseudo-states'],
+  framework: '@storybook/react-vite',
   // The pictures the stories show, so none comes from the network.
   staticDirs: ['./public'],
   stories: ['./*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
