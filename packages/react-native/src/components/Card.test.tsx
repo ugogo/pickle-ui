@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react-native';
+import { Text } from 'react-native';
 
 import { Button } from './Button';
 import { Card } from './Card';
@@ -47,5 +48,25 @@ describe('Card', () => {
       'className',
       expect.stringContaining('flex-row'),
     );
+  });
+
+  it('keeps no removed child when a fragment follows the title', async () => {
+    const header = (hasBadge: boolean) => (
+      <Card.Header>
+        {hasBadge ? <Text>Beta</Text> : null}
+        <Card.Title>Projects</Card.Title>
+        <>
+          <Card.Description>Four active</Card.Description>
+          <Card.Action>
+            <Text>All</Text>
+          </Card.Action>
+        </>
+      </Card.Header>
+    );
+    const { rerender } = await render(header(true));
+
+    await rerender(header(false));
+    expect(screen.queryByText('Beta')).not.toBeOnTheScreen();
+    expect(screen.getAllByText('Projects')).toHaveLength(1);
   });
 });

@@ -167,6 +167,10 @@ describe('InputGroup', () => {
 
     await rerender(names({}, false));
     expect(screen.getByLabelText('Last name')).not.toHaveProp('className', divider);
+
+    await rerender(names({}));
+    expect(screen.getByLabelText('First name')).not.toHaveProp('className', divider);
+    expect(screen.getByLabelText('Last name')).toHaveProp('className', divider);
   });
 
   it('places InputGroup.Button after the input', async () => {

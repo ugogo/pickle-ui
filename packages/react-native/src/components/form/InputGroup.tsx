@@ -1,5 +1,4 @@
 import {
-  Children,
   createContext,
   isValidElement,
   type ReactNode,
@@ -16,6 +15,7 @@ import { composeRefs } from '../../lib/compose-refs';
 import { tv } from '../../lib/tv';
 import { Button, type ButtonProps } from '../Button';
 import { field } from '../helpers/field';
+import { flattenChildren } from '../helpers/flattenChildren';
 import { labelText } from '../helpers/labelText';
 import { Input, type InputProps } from './Input';
 
@@ -76,8 +76,6 @@ const inputGroup = tv({
 const styles = inputGroup();
 
 type InputGroupContextValue = {
-  /** The first input: the others draw a divider before them. */
-  firstInput?: string;
   hasInlineEnd: boolean;
   hasInlineStart: boolean;
   /**
@@ -88,10 +86,13 @@ type InputGroupContextValue = {
   setInputStates: React.Dispatch<React.SetStateAction<InputStates>>;
 };
 
-/** Each input's state, in order. Like in `inputs`, `null` keeps the place of one that changes. */
+/** Each input's state, `null` once it unmounts. */
 type InputStates = Map<string, null | Pick<InputProps, 'disabled' | 'invalid'>>;
 
 const InputGroupContext = createContext<InputGroupContextValue | null>(null);
+
+/** Whether an input follows another one in the group, and draws a divider before it. */
+const DividedContext = createContext(false);
 
 export type InputGroupAddonProps = React.ComponentProps<typeof Pressable> & {
   align?: InputGroupAlign;
@@ -155,7 +156,8 @@ function InputGroupInput({
   ...props
 }: InputGroupInputProps) {
   const group = useInputGroup('Input');
-  const { firstInput, inputs, setInputStates } = group;
+  const divided = use(DividedContext);
+  const { inputs, setInputStates } = group;
   const id = useId();
 
   // The web's group reads its inputs in CSS, with `has-[input[aria-invalid]]`.
@@ -170,7 +172,7 @@ function InputGroupInput({
     <Input
       className={styles.input({
         className,
-        divided: firstInput !== undefined && firstInput !== id,
+        divided,
         hasInlineEnd: group.hasInlineEnd,
         hasInlineStart: group.hasInlineStart,
         size,
@@ -194,22 +196,30 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
   const parts = sortChildren(children);
   const hasInlineEnd = parts['inline-end'].length > 0;
   const hasInlineStart = parts['inline-start'].length > 0;
-  const firstInput = [...inputStates].find(([, state]) => state)?.[0];
   const context = useMemo(
     () => ({
-      firstInput,
       hasInlineEnd,
       hasInlineStart,
       inputs,
       setInputStates,
     }),
-    [firstInput, hasInlineEnd, hasInlineStart, inputs],
+    [hasInlineEnd, hasInlineStart, inputs],
   );
   const hasBlock = parts['block-start'].length > 0 || parts['block-end'].length > 0;
   const states = [...inputStates.values()];
   const disabled = states.some((state) => state?.disabled);
   const invalid = states.some((state) => state?.invalid);
-  const row = [...parts['inline-start'], ...parts.field, ...parts['inline-end']];
+  const fields = parts.field.filter((child) => isValidElement(child));
+  const firstInput = fields.find((child) => child.type !== InputGroupText);
+  const row = [
+    ...parts['inline-start'],
+    ...fields.map((child) => (
+      <DividedContext key={child.key} value={child !== firstInput}>
+        {child}
+      </DividedContext>
+    )),
+    ...parts['inline-end'],
+  ];
 
   return (
     <InputGroupContext value={context}>
@@ -258,7 +268,7 @@ function sortChildren(children: ReactNode) {
     'inline-start': [],
   };
 
-  for (const child of Children.toArray(children)) {
+  for (const child of flattenChildren(children)) {
     if (
       isValidElement<{ align?: InputGroupAlign }>(child) &&
       (child.type === InputGroupAddon || child.type === InputGroupButton)
