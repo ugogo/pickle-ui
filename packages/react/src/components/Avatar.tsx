@@ -3,7 +3,7 @@ import type * as React from 'react';
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
 
 import { tv } from '../lib/tv';
-import { cnState } from '../lib/utils';
+import { cn } from '../lib/utils';
 
 const avatar = tv({
   slots: {
@@ -38,7 +38,7 @@ type AvatarProps = React.ComponentProps<typeof AvatarPrimitive.Root>;
 function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
   return (
     <AvatarPrimitive.Fallback
-      className={cnState(styles.fallback(), className)}
+      className={cn(styles.fallback(), className)}
       data-slot="avatar-fallback"
       {...props}
     />
@@ -52,7 +52,7 @@ function AvatarGroup({ className, ...props }: AvatarGroupProps) {
 function AvatarImage({ className, ...props }: AvatarImageProps) {
   return (
     <AvatarPrimitive.Image
-      className={cnState(styles.image(), className)}
+      className={cn(styles.image(), className)}
       data-slot="avatar-image"
       {...props}
     />
@@ -61,11 +61,7 @@ function AvatarImage({ className, ...props }: AvatarImageProps) {
 
 function AvatarRoot({ className, ...props }: AvatarProps) {
   return (
-    <AvatarPrimitive.Root
-      className={cnState(styles.base(), className)}
-      data-slot="avatar"
-      {...props}
-    />
+    <AvatarPrimitive.Root className={cn(styles.base(), className)} data-slot="avatar" {...props} />
   );
 }
 

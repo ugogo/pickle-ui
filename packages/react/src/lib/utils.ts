@@ -20,16 +20,23 @@ export const twMerge = extendTailwindMerge({
   },
 });
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+/** Base UI's `className`, as a function of the part's state. */
+type ClassNameFunction = (state: never) => string | undefined;
 
-/** `cn` for a Base UI part, whose `className` can be a function of its state. */
-export function cnState<State>(
-  base: ClassValue,
-  className: ((state: State) => string | undefined) | string | undefined,
-) {
-  return typeof className === 'function'
-    ? (state: State) => cn(base, className(state))
-    : cn(base, className);
+type ClassNameResult<Input> = Input extends (state: infer State) => unknown
+  ? (state: State) => string
+  : string;
+
+/**
+ * Joins class names; later classes win. With a function among them, as Base UI's `className` can
+ * be, it returns a function of the same state.
+ */
+export function cn<Inputs extends (ClassNameFunction | ClassValue)[]>(
+  ...inputs: Inputs
+): ClassNameResult<Inputs[number]>;
+export function cn(...inputs: unknown[]) {
+  const join = (state?: unknown) =>
+    twMerge(clsx(inputs.map((input) => (typeof input === 'function' ? input(state) : input))));
+
+  return inputs.some((input) => typeof input === 'function') ? join : join();
 }

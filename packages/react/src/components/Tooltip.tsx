@@ -2,7 +2,7 @@ import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { cnState } from '../lib/utils';
+import { cn } from '../lib/utils';
 import { popup } from './styles/popup';
 
 const tooltip = tv({
@@ -61,7 +61,7 @@ function TooltipContent({
         sideOffset={sideOffset}
       >
         <TooltipPrimitive.Popup
-          className={cnState(styles.content(), className)}
+          className={cn(styles.content(), className)}
           data-slot="tooltip-content"
           {...props}
         >

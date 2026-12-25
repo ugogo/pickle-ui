@@ -3,7 +3,7 @@ import type { ComponentProps, CSSProperties } from 'react';
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 
 import { tv } from '../../lib/tv';
-import { cnState } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 
 const slider = tv({
   slots: {
@@ -80,7 +80,7 @@ function getThumbLabel(label: string, index: number, count: number) {
 function SliderLabel({ className, ...props }: SliderLabelProps) {
   return (
     <SliderPrimitive.Label
-      className={cnState(styles.label(), className)}
+      className={cn(styles.label(), className)}
       data-slot="slider-label"
       {...props}
     />
@@ -135,7 +135,7 @@ function SliderRoot({
   return (
     <SliderPrimitive.Root
       aria-labelledby={ariaLabelledBy}
-      className={cnState(styles.base(), className)}
+      className={cn(styles.base(), className)}
       data-slot="slider"
       defaultValue={defaultValue}
       thumbAlignment="edge"
@@ -181,7 +181,7 @@ function SliderRoot({
 function SliderValue({ className, ...props }: SliderValueProps) {
   return (
     <SliderPrimitive.Value
-      className={cnState(styles.value(), className)}
+      className={cn(styles.value(), className)}
       data-slot="slider-value"
       {...props}
     />

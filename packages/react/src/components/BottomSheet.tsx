@@ -4,7 +4,7 @@ import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { cnState } from '../lib/utils';
+import { cn } from '../lib/utils';
 import {
   Drawer,
   DrawerBackdrop,
@@ -132,7 +132,7 @@ function BottomSheetContent({
         />
         <DrawerPrimitive.Viewport className={styles.viewport()}>
           <DrawerPrimitive.Popup
-            className={cnState(styles.popup({ showCloseButton }), className)}
+            className={cn(styles.popup({ showCloseButton }), className)}
             data-slot="bottom-sheet-content"
             {...props}
           >
@@ -180,7 +180,7 @@ function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
 
   return (
     <Drawer.Panel
-      className={cnState(styles.panel({ snapState }), className)}
+      className={cn(styles.panel({ snapState }), className)}
       data-base-ui-swipe-ignore={snapState === 'none' ? '' : undefined}
       data-slot="bottom-sheet-panel"
       {...props}

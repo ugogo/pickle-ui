@@ -19,7 +19,7 @@ import {
   rgbToHex8,
 } from '../../lib/color';
 import { tv } from '../../lib/tv';
-import { cnState } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { Button } from '../Button';
 import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
 import {
@@ -477,7 +477,7 @@ function ColorPickerFormatSelect({
       <SelectTrigger
         aria-label={ariaLabel}
         // A select trigger fills its row; this one leaves the row to the channels.
-        className={cnState('w-fit shrink-0', className)}
+        className={cn('w-fit shrink-0', className)}
         data-slot="color-picker-format-select-trigger"
       >
         <SelectValue />

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
-import { cn, cnState } from '../lib/utils';
+import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { dialog } from './styles/dialog';
 import { drawer } from './styles/drawer';
@@ -192,7 +192,7 @@ function DrawerContent({
       <DrawerBackdrop />
       <DrawerPrimitive.Viewport className={styles.viewport()}>
         <DrawerPrimitive.Popup
-          className={cnState(styles.popup({ showCloseButton, size, variant }), className)}
+          className={cn(styles.popup({ showCloseButton, size, variant }), className)}
           data-size={size}
           data-slot="drawer-content"
           data-variant={variant}
@@ -209,7 +209,7 @@ function DrawerContent({
 function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
   return (
     <DrawerPrimitive.Description
-      className={cnState(dialogStyles.description(), className)}
+      className={cn(dialogStyles.description(), className)}
       data-slot="drawer-description"
       {...props}
     />
@@ -231,7 +231,7 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
 function DrawerPanel({ className, ...props }: DrawerPanelProps) {
   return (
     <DrawerPrimitive.Content
-      className={cnState(styles.panel(), className)}
+      className={cn(styles.panel(), className)}
       data-slot="drawer-panel"
       {...props}
     />
@@ -245,7 +245,7 @@ function DrawerRoot({ side = 'right', ...props }: DrawerProps) {
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
   return (
     <DrawerPrimitive.Title
-      className={cnState(dialogStyles.title(), className)}
+      className={cn(dialogStyles.title(), className)}
       data-slot="drawer-title"
       {...props}
     />

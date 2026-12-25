@@ -3,7 +3,7 @@ import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cnState } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 import { popup } from '../styles/popup';
 import { touch } from '../styles/touch';
@@ -121,7 +121,7 @@ function SelectContent({
         sideOffset={sideOffset}
       >
         <SelectPrimitive.Popup
-          className={cnState(styles.content({ position }), className)}
+          className={cn(styles.content({ position }), className)}
           data-slot="select-content"
           {...props}
         >
@@ -153,7 +153,7 @@ function SelectGroup(props: SelectGroupProps) {
 function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
   return (
     <SelectPrimitive.GroupLabel
-      className={cnState(popup.groupLabel, className)}
+      className={cn(popup.groupLabel, className)}
       data-slot="select-group-label"
       {...props}
     />
@@ -163,7 +163,7 @@ function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
 function SelectItem({ children, className, ...props }: SelectItemProps) {
   return (
     <SelectPrimitive.Item
-      className={cnState(styles.item(), className)}
+      className={cn(styles.item(), className)}
       data-slot="select-item"
       {...props}
     >
@@ -180,7 +180,7 @@ function SelectItem({ children, className, ...props }: SelectItemProps) {
 function SelectLabel({ className, ...props }: SelectLabelProps) {
   return (
     <SelectPrimitive.Label
-      className={cnState(field.label, className)}
+      className={cn(field.label, className)}
       data-slot="select-label"
       {...props}
     />
@@ -202,7 +202,7 @@ function SelectRoot<Value, Multiple extends boolean | undefined = false>({
 function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   return (
     <SelectPrimitive.Separator
-      className={cnState(popup.separator, className)}
+      className={cn(popup.separator, className)}
       data-slot="select-separator"
       {...props}
     />
@@ -212,7 +212,7 @@ function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
 function SelectTrigger({ children, className, ...props }: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
-      className={cnState(styles.trigger(), className)}
+      className={cn(styles.trigger(), className)}
       data-slot="select-trigger"
       {...props}
     >
@@ -227,7 +227,7 @@ function SelectTrigger({ children, className, ...props }: SelectTriggerProps) {
 function SelectValue({ className, ...props }: SelectValueProps) {
   return (
     <SelectPrimitive.Value
-      className={cnState(styles.value(), className)}
+      className={cn(styles.value(), className)}
       data-slot="select-value"
       {...props}
     />

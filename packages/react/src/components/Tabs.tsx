@@ -6,7 +6,7 @@ import * as React from 'react';
 import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect';
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
-import { cnState } from '../lib/utils';
+import { cn } from '../lib/utils';
 import { touch } from './styles/touch';
 
 const tabs = tv({
@@ -122,7 +122,7 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
 
   return (
     <TabsPrimitive.List
-      className={cnState(styles.list(), className)}
+      className={cn(styles.list(), className)}
       data-slot="tabs-list"
       ref={composeRefs(ref, setList)}
       {...props}
@@ -133,7 +133,7 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
 function TabsPanel({ className, ...props }: TabsPanelProps) {
   return (
     <TabsPrimitive.Panel
-      className={cnState(styles.panel(), className)}
+      className={cn(styles.panel(), className)}
       data-slot="tabs-panel"
       {...props}
     />
@@ -147,11 +147,7 @@ function TabsRoot(props: TabsProps) {
 
 function TabsTab({ className, ...props }: TabsTabProps) {
   return (
-    <TabsPrimitive.Tab
-      className={cnState(styles.tab(), className)}
-      data-slot="tabs-tab"
-      {...props}
-    />
+    <TabsPrimitive.Tab className={cn(styles.tab(), className)} data-slot="tabs-tab" {...props} />
   );
 }
 

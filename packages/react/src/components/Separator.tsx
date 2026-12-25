@@ -2,7 +2,7 @@ import { Separator as SeparatorPrimitive } from '@base-ui/react/separator';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { cnState } from '../lib/utils';
+import { cn } from '../lib/utils';
 
 const separator = tv({
   slots: {
@@ -23,7 +23,7 @@ type SeparatorProps = React.ComponentProps<typeof SeparatorPrimitive>;
 function Separator({ className, orientation = 'horizontal', ...props }: SeparatorProps) {
   return (
     <SeparatorPrimitive
-      className={cnState(styles.base(), className)}
+      className={cn(styles.base(), className)}
       data-slot="separator"
       orientation={orientation}
       {...props}

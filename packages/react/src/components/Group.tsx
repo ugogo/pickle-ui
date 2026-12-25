@@ -6,7 +6,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
-import { cnState } from '../lib/utils';
+import { cn } from '../lib/utils';
 import { Separator, type SeparatorProps } from './Separator';
 
 const group = tv({
@@ -86,11 +86,7 @@ function GroupRoot({ className, orientation = 'horizontal', ...props }: GroupPro
 
 function GroupSeparator({ className, orientation = 'vertical', ...props }: GroupSeparatorProps) {
   return (
-    <Separator
-      className={cnState(styles.separator(), className)}
-      orientation={orientation}
-      {...props}
-    />
+    <Separator className={cn(styles.separator(), className)} orientation={orientation} {...props} />
   );
 }
 

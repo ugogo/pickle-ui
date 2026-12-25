@@ -3,7 +3,7 @@ import { Radio as RadioPrimitive } from '@base-ui/react/radio';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cnState } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { optionCard } from '../styles/optionCard';
 import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 
@@ -42,7 +42,7 @@ function RadioCardsIndicator({
 }: RadioCardsIndicatorProps) {
   return (
     <RadioPrimitive.Indicator
-      className={cnState(styles.indicator(), className)}
+      className={cn(styles.indicator(), className)}
       data-slot="radio-card-indicator"
       // Mounted while unchecked, so the empty circle shows.
       keepMounted={keepMounted}
@@ -60,7 +60,7 @@ function RadioCardsItem(props: RadioCardsItemProps) {
 function RadioCardsItemControl({ className, ...props }: RadioCardsItemProps) {
   return (
     <RadioPrimitive.Root
-      className={cnState(styles.item(), className)}
+      className={cn(styles.item(), className)}
       data-slot="radio-card"
       {...props}
     />

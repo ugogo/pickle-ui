@@ -2,7 +2,7 @@ import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import * as React from 'react';
 
-import { cnState } from '../lib/utils';
+import { cn } from '../lib/utils';
 import { dialog, type DialogSize } from './styles/dialog';
 
 const styles = dialog();
@@ -46,7 +46,7 @@ function AlertDialogContent({
       />
       <AlertDialogPrimitive.Viewport className={styles.viewport()}>
         <AlertDialogPrimitive.Popup
-          className={cnState(styles.popup({ size }), className)}
+          className={cn(styles.popup({ size }), className)}
           data-size={size}
           data-slot="alert-dialog-content"
           // The Dialog root renders `dialog`.
@@ -61,7 +61,7 @@ function AlertDialogContent({
 function AlertDialogDescription({ className, ...props }: AlertDialogDescriptionProps) {
   return (
     <AlertDialogPrimitive.Description
-      className={cnState(styles.description(), className)}
+      className={cn(styles.description(), className)}
       data-slot="alert-dialog-description"
       {...props}
     />
@@ -92,7 +92,7 @@ function AlertDialogRoot({ disablePointerDismissal = false, ...props }: AlertDia
 function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps) {
   return (
     <AlertDialogPrimitive.Title
-      className={cnState(styles.title(), className)}
+      className={cn(styles.title(), className)}
       data-slot="alert-dialog-title"
       {...props}
     />

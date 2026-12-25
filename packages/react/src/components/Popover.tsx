@@ -2,7 +2,7 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { cnState } from '../lib/utils';
+import { cn } from '../lib/utils';
 import { popup } from './styles/popup';
 import { Text } from './Text';
 
@@ -63,7 +63,7 @@ function PopoverContent({
         sideOffset={sideOffset}
       >
         <PopoverPrimitive.Popup
-          className={cnState(styles.content(), className)}
+          className={cn(styles.content(), className)}
           data-slot="popover-content"
           {...props}
         />
@@ -75,7 +75,7 @@ function PopoverContent({
 function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
   return (
     <PopoverPrimitive.Description
-      className={cnState(styles.description(), className)}
+      className={cn(styles.description(), className)}
       data-slot="popover-description"
       {...props}
     />
@@ -93,7 +93,7 @@ function PopoverRoot({ ...props }: PopoverProps) {
 function PopoverTitle({ className, ...props }: PopoverTitleProps) {
   return (
     <PopoverPrimitive.Title
-      className={cnState(styles.title(), className)}
+      className={cn(styles.title(), className)}
       data-slot="popover-title"
       render={<Text as="h2" variant="h4" />}
       {...props}

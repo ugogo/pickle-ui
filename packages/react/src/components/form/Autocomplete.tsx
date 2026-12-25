@@ -5,7 +5,7 @@ import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cnState } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { popup } from '../styles/popup';
 import { touch } from '../styles/touch';
 import { Input } from './Input';
@@ -105,7 +105,7 @@ function AutocompleteContent({
         sideOffset={sideOffset}
       >
         <AutocompletePrimitive.Popup
-          className={cnState(styles.content(), className)}
+          className={cn(styles.content(), className)}
           data-slot="autocomplete-content"
           {...props}
         />
@@ -117,7 +117,7 @@ function AutocompleteContent({
 function AutocompleteEmpty({ className, ...props }: AutocompleteEmptyProps) {
   return (
     <AutocompletePrimitive.Empty
-      className={cnState(styles.empty(), className)}
+      className={cn(styles.empty(), className)}
       data-slot="autocomplete-empty"
       {...props}
     />
@@ -131,7 +131,7 @@ function AutocompleteGroup(props: AutocompleteGroupProps) {
 function AutocompleteGroupLabel({ className, ...props }: AutocompleteGroupLabelProps) {
   return (
     <AutocompletePrimitive.GroupLabel
-      className={cnState(popup.groupLabel, className)}
+      className={cn(popup.groupLabel, className)}
       data-slot="autocomplete-group-label"
       {...props}
     />
@@ -149,7 +149,7 @@ function AutocompleteInput({
 }: AutocompleteInputProps) {
   return (
     <AutocompletePrimitive.InputGroup
-      className={cnState(styles.inputGroup(), className)}
+      className={cn(styles.inputGroup(), className)}
       data-slot="autocomplete-input-group"
     >
       <AutocompletePrimitive.Input
@@ -184,7 +184,7 @@ function AutocompleteInput({
 function AutocompleteItem({ className, ...props }: AutocompleteItemProps) {
   return (
     <AutocompletePrimitive.Item
-      className={cnState(popup.item, className)}
+      className={cn(popup.item, className)}
       data-slot="autocomplete-item"
       {...props}
     />
@@ -194,7 +194,7 @@ function AutocompleteItem({ className, ...props }: AutocompleteItemProps) {
 function AutocompleteList({ className, ...props }: AutocompleteListProps) {
   return (
     <AutocompletePrimitive.List
-      className={cnState(styles.list(), className)}
+      className={cn(styles.list(), className)}
       data-slot="autocomplete-list"
       {...props}
     />
@@ -225,7 +225,7 @@ function AutocompleteRoot<Item>({
 function AutocompleteSeparator({ className, ...props }: AutocompleteSeparatorProps) {
   return (
     <AutocompletePrimitive.Separator
-      className={cnState(popup.separator, className)}
+      className={cn(popup.separator, className)}
       data-slot="autocomplete-separator"
       {...props}
     />
@@ -235,7 +235,7 @@ function AutocompleteSeparator({ className, ...props }: AutocompleteSeparatorPro
 function AutocompleteStatus({ className, ...props }: AutocompleteStatusProps) {
   return (
     <AutocompletePrimitive.Status
-      className={cnState(styles.status(), className)}
+      className={cn(styles.status(), className)}
       data-slot="autocomplete-status"
       {...props}
     />

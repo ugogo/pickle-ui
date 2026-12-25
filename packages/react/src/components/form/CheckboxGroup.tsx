@@ -2,7 +2,7 @@ import { CheckboxGroup as CheckboxGroupPrimitive } from '@base-ui/react/checkbox
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cnState } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 
 const checkboxGroup = tv({
   slots: {
@@ -21,7 +21,7 @@ type CheckboxGroupProps = React.ComponentProps<typeof CheckboxGroupPrimitive>;
 function CheckboxGroup({ className, ...props }: CheckboxGroupProps) {
   return (
     <CheckboxGroupPrimitive
-      className={cnState(styles.base(), className)}
+      className={cn(styles.base(), className)}
       data-slot="checkbox-group"
       // Base UI names the group after the field's label, which would win over `aria-label`.
       {...(props['aria-label'] && { 'aria-labelledby': undefined })}

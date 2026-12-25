@@ -2,7 +2,7 @@ import { Field } from '@base-ui/react/field';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cnState } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 
 const formDescription = tv({
   slots: {
@@ -17,7 +17,7 @@ type FormDescriptionProps = React.ComponentProps<typeof Field.Description>;
 function FormDescription({ className, ...props }: FormDescriptionProps) {
   return (
     <Field.Description
-      className={cnState(styles.base(), className)}
+      className={cn(styles.base(), className)}
       data-slot="field-description"
       {...props}
     />

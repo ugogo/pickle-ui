@@ -4,7 +4,7 @@
 
 Fix the web components. What changes for an app:
 
-- Every part built on Base UI applies a `className` function.
+- Every part built on Base UI applies a `className` function. `cn` takes one too, and then returns a function.
 - A disabled or loading `Button` rendered as another element runs no `onClick`.
 - `Card.Title` follows `truncate` and `weight`, `Alert.Title` follows `weight`, and `Alert.Description` cuts with an ellipsis.
 - `Text` with `truncate` cuts the `small` and `code` variants, and any `span`, at the width of a block parent.

@@ -2,7 +2,7 @@ import { Field } from '@base-ui/react/field';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cnState } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 
 const formError = tv({
   slots: {
@@ -30,7 +30,7 @@ type FormErrorProps = React.ComponentProps<typeof Field.Error>;
 
 function FormError({ className, ...props }: FormErrorProps) {
   return (
-    <Field.Error className={cnState(styles.base(), className)} data-slot="field-error" {...props} />
+    <Field.Error className={cn(styles.base(), className)} data-slot="field-error" {...props} />
   );
 }
 

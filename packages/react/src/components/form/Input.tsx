@@ -2,7 +2,7 @@ import { Input as InputPrimitive } from '@base-ui/react/input';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cn, cnState } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const input = tv({
@@ -90,12 +90,12 @@ function Input({
   return nativeInput ? (
     <input
       {...inputProps}
-      className={cn(base, className)}
+      className={cn(base, typeof className === 'function' ? undefined : className)}
       style={typeof style === 'function' ? undefined : style}
       {...props}
     />
   ) : (
-    <InputPrimitive {...inputProps} className={cnState(base, className)} style={style} {...props} />
+    <InputPrimitive {...inputProps} className={cn(base, className)} style={style} {...props} />
   );
 }
 

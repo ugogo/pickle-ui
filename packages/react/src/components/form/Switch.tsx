@@ -4,7 +4,7 @@ import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cnState } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const toggle = tv({
@@ -59,11 +59,7 @@ function Switch({ label, ...props }: SwitchProps) {
 
 function SwitchControl({ className, ...props }: Omit<SwitchProps, 'label'>) {
   return (
-    <SwitchPrimitive.Root
-      className={cnState(styles.base(), className)}
-      data-slot="switch"
-      {...props}
-    >
+    <SwitchPrimitive.Root className={cn(styles.base(), className)} data-slot="switch" {...props}>
       <SwitchPrimitive.Thumb className={styles.thumb()} data-slot="switch-thumb" />
     </SwitchPrimitive.Root>
   );
