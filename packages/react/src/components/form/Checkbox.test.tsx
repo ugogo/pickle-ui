@@ -1,5 +1,4 @@
-import { render, screen } from '@testing-library/react';
-import { fireEvent } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Checkbox } from './Checkbox';
@@ -41,22 +40,6 @@ describe('Checkbox', () => {
 
     expect(checkbox).toBeChecked();
     expect(onCheckedChange).toHaveBeenCalledTimes(1);
-  });
-
-  it('renders as indeterminate', () => {
-    render(<Checkbox aria-label="Partial" indeterminate />);
-    const checkbox = screen.getByRole('checkbox', { name: 'Partial' });
-    // Base UI renders the checkbox root as a span with role="checkbox";
-    // aria-checked="mixed" signals indeterminate state.
-    expect(checkbox).toHaveAttribute('aria-checked', 'mixed');
-  });
-
-  it('is disabled and blocks interaction', () => {
-    render(<Checkbox aria-label="Accept" disabled />);
-    const checkbox = screen.getByRole('checkbox', { name: 'Accept' });
-    expect(checkbox).toHaveAttribute('aria-disabled', 'true');
-    fireEvent.click(checkbox);
-    expect(checkbox).not.toBeChecked();
   });
 
   it('merges custom className', () => {

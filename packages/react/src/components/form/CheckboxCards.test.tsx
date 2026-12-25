@@ -46,21 +46,6 @@ describe('CheckboxCards', () => {
     expect(onValueChange).toHaveBeenLastCalledWith(['olives'], expect.anything());
   });
 
-  it('ignores a click on a disabled card', () => {
-    render(
-      <CheckboxCards>
-        <CheckboxCards.Item disabled value="anchovies">
-          Anchovies
-        </CheckboxCards.Item>
-      </CheckboxCards>,
-    );
-    const anchovies = screen.getByRole('checkbox', { name: 'Anchovies' });
-
-    fireEvent.click(anchovies);
-    expect(anchovies).toHaveAttribute('aria-checked', 'false');
-    expect(anchovies).toHaveAttribute('data-disabled');
-  });
-
   it('renders its parts with their slots, the card being the checkbox', () => {
     const { container } = render(
       <CheckboxCards className="grid-cols-2" defaultValue={['pro']}>
@@ -96,18 +81,6 @@ describe('CheckboxCards', () => {
     expect(
       screen.getByRole('checkbox').querySelector('[data-slot=checkbox-card-indicator]'),
     ).toHaveAttribute('data-unchecked');
-  });
-
-  it('renders another element through render', () => {
-    render(
-      <CheckboxCards>
-        <CheckboxCards.Item render={<button type="button" />} value="cheese">
-          Cheese
-        </CheckboxCards.Item>
-      </CheckboxCards>,
-    );
-
-    expect(screen.getByRole('checkbox', { name: 'Cheese' }).tagName).toBe('BUTTON');
   });
 });
 

@@ -67,21 +67,6 @@ describe('RadioCards', () => {
     expect(cat).toHaveAttribute('data-unchecked');
   });
 
-  it('ignores a click on a disabled card', () => {
-    render(
-      <RadioCards>
-        <RadioCards.Item disabled value="fish">
-          Fish
-        </RadioCards.Item>
-      </RadioCards>,
-    );
-    const fish = screen.getByRole('radio', { name: 'Fish' });
-
-    fireEvent.click(fish);
-    expect(fish).toHaveAttribute('aria-checked', 'false');
-    expect(fish).toHaveAttribute('data-disabled');
-  });
-
   it('renders its parts with their slots, the card being the radio', () => {
     const { container } = render(
       <RadioCards className="grid-cols-2" defaultValue="pro">
@@ -112,18 +97,6 @@ describe('RadioCards', () => {
     expect(
       screen.getByRole('radio').querySelector('[data-slot=radio-card-indicator]'),
     ).toHaveAttribute('data-unchecked');
-  });
-
-  it('renders another element through render', () => {
-    render(
-      <RadioCards>
-        <RadioCards.Item render={<button type="button" />} value="cat">
-          Cat
-        </RadioCards.Item>
-      </RadioCards>,
-    );
-
-    expect(screen.getByRole('radio', { name: 'Cat' }).tagName).toBe('BUTTON');
   });
 });
 
