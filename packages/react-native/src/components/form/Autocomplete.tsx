@@ -250,7 +250,7 @@ function AutocompleteInput({
           size="icon-xs"
           variant="ghost"
         >
-          <CloseIcon />
+          <CloseIcon muted />
         </Button>
       ) : null}
     </View>
