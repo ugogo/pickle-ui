@@ -1,8 +1,8 @@
-import { Children, isValidElement } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { labelText } from './helpers/labelText';
 
 // Same variants and sizes as `Badge` in @pickle-ui/react.
 const badge = tv({
@@ -53,13 +53,7 @@ export function Badge({
 
   return (
     <View className={styles.base({ className })} {...props}>
-      {Children.map(children, (child) =>
-        typeof child === 'string' || typeof child === 'number' ? (
-          <Text className={styles.label({ className: labelClassName })}>{child}</Text>
-        ) : isValidElement(child) ? (
-          child
-        ) : null,
-      )}
+      {labelText(children, styles.label({ className: labelClassName }))}
     </View>
   );
 }

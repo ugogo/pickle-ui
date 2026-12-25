@@ -1,7 +1,8 @@
-import { Children, createContext, isValidElement, use } from 'react';
+import { createContext, use } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { tv } from '../lib/tv';
+import { labelText } from './helpers/labelText';
 import { useControllableState } from './helpers/useControllableState';
 
 // Same dimensions and colors as `Tabs` in @pickle-ui/react on a phone.
@@ -146,13 +147,7 @@ function TabsTab({
       {...props}
     >
       <TabActiveContext value={active}>
-        {Children.map(children, (child) =>
-          typeof child === 'string' || typeof child === 'number' ? (
-            <Text className={styles.tabLabel({ active, className: labelClassName })}>{child}</Text>
-          ) : isValidElement(child) ? (
-            child
-          ) : null,
-        )}
+        {labelText(children, styles.tabLabel({ active, className: labelClassName }))}
       </TabActiveContext>
     </Pressable>
   );

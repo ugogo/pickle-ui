@@ -16,6 +16,7 @@ import { composeRefs } from '../../lib/compose-refs';
 import { tv } from '../../lib/tv';
 import { Button, type ButtonProps } from '../Button';
 import { field } from '../helpers/field';
+import { labelText } from '../helpers/labelText';
 import { Input, type InputProps } from './Input';
 
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
@@ -110,13 +111,7 @@ function InputGroupAddon({
       onPress={() => [...group.inputs.values()].find(Boolean)?.focus()}
       {...props}
     >
-      {Children.map(children, (child) =>
-        typeof child === 'string' || typeof child === 'number' ? (
-          <Text className={styles.addonText()}>{child}</Text>
-        ) : (
-          child
-        ),
-      )}
+      {labelText(children, styles.addonText())}
     </Pressable>
   );
 }

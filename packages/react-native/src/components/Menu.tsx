@@ -18,13 +18,14 @@ import {
   Trigger,
   useSubContext,
 } from '@rn-primitives/dropdown-menu';
-import { Children, type ReactNode, type Ref, use } from 'react';
+import { type ReactNode, type Ref, use } from 'react';
 import { Platform, View } from 'react-native';
 
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
+import { labelText } from './helpers/labelText';
 import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
 import { PortalHostNameContext } from './helpers/portal';
 import { useControllableState } from './helpers/useControllableState';
@@ -139,17 +140,6 @@ export type MenuSubTriggerProps = Omit<
 > & { children?: ReactNode };
 export type MenuTriggerProps = ButtonProps;
 
-/** Wraps text in the label, so it takes the item's look; icons and shortcuts render as they are. */
-function itemChildren(children: ReactNode, className: string) {
-  return Children.map(children, (child) =>
-    typeof child === 'string' || typeof child === 'number' ? (
-      <Text className={className}>{child}</Text>
-    ) : (
-      child
-    ),
-  );
-}
-
 function MenuCheckboxItem({
   checked,
   children,
@@ -169,7 +159,7 @@ function MenuCheckboxItem({
       onCheckedChange={setChecked}
       {...props}
     >
-      {itemChildren(children, styles.label())}
+      {labelText(children, styles.label())}
       <View className={styles.indicator()}>
         <ItemIndicator>
           <View className={styles.check()} />
@@ -222,7 +212,7 @@ function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
 function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
   return (
     <Item className={styles.item({ className, variant })} {...props}>
-      {itemChildren(children, styles.label({ variant }))}
+      {labelText(children, styles.label({ variant }))}
     </Item>
   );
 }
@@ -245,7 +235,7 @@ function MenuRadioItem({
       closeOnPress={closeOnPress}
       {...props}
     >
-      {itemChildren(children, styles.label())}
+      {labelText(children, styles.label())}
       <View className={styles.indicator()}>
         <ItemIndicator>
           <View className={styles.radioDot()} />
@@ -294,7 +284,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
 
   return (
     <SubTrigger className={styles.item({ className })} {...props}>
-      {itemChildren(children, styles.label())}
+      {labelText(children, styles.label())}
       <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
     </SubTrigger>
   );

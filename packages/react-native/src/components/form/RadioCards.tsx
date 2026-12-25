@@ -1,11 +1,11 @@
-import { createContext, use, useMemo } from 'react';
+import { createContext, use } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { tv } from '../../lib/tv';
 import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
 import { Pop } from '../helpers/Pop';
-import { useControllableState } from '../helpers/useControllableState';
+import { RadioGroup, RadioGroupContext, type RadioGroupProps } from './RadioGroup';
 
 // Same slots, classes and order as `RadioCards` in @pickle-ui/react, with the cards' look from
 // `optionCard`. Native has no `::after`, so `indicatorDot` draws the web's `after:` dot. React
@@ -13,7 +13,6 @@ import { useControllableState } from '../helpers/useControllableState';
 const radioCards = tv({
   extend: optionCard,
   slots: {
-    base: 'gap-2',
     indicator: [
       'border-input bg-background size-4 shrink-0 rounded-full border',
       'items-center justify-center',
@@ -30,14 +29,7 @@ const radioCards = tv({
 
 const styles = radioCards();
 
-type RadioCardsContextValue = {
-  disabled: boolean;
-  invalid: boolean;
-  onSelect: (value: string) => void;
-  value: string | undefined;
-};
-
-const RadioCardsContext = createContext<null | RadioCardsContextValue>(null);
+const RadioCardsInvalidContext = createContext(false);
 const RadioCardsItemContext = createContext(false);
 
 export type RadioCardsIndicatorProps = React.ComponentProps<typeof View>;
@@ -50,13 +42,9 @@ export type RadioCardsItemProps = Omit<React.ComponentProps<typeof Pressable>, '
   value: string;
 };
 
-export type RadioCardsProps<Value extends string = string> = React.ComponentProps<typeof View> & {
-  defaultValue?: Value;
-  disabled?: boolean;
+export type RadioCardsProps<Value extends string = string> = RadioGroupProps<Value> & {
   /** Marks every card as invalid, as a field error does on the web. */
   invalid?: boolean;
-  onValueChange?: (value: Value) => void;
-  value?: Value;
 };
 
 function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) {
@@ -79,7 +67,8 @@ function RadioCardsItem({
   value,
   ...props
 }: RadioCardsItemProps) {
-  const group = use(RadioCardsContext);
+  const group = use(RadioGroupContext);
+  const groupInvalid = use(RadioCardsInvalidContext);
   if (!group) throw new Error('RadioCards.Item must be inside a RadioCards.');
 
   const checked = group.value === value;
@@ -89,7 +78,7 @@ function RadioCardsItem({
     <RadioCardsItemContext value={checked}>
       <Pressable
         aria-checked={checked}
-        className={styles.item({ checked, className, invalid: invalid || group.invalid })}
+        className={styles.item({ checked, className, invalid: invalid || groupInvalid })}
         hitSlop={optionCardHitSlop}
         onPress={() => group.onSelect(value)}
         role="radio"
@@ -97,7 +86,7 @@ function RadioCardsItem({
         // After the spread, so the group's `disabled` reaches the item.
         disabled={disabled}
       >
-        <OptionCardContent checked={checked} invalid={invalid || group.invalid}>
+        <OptionCardContent checked={checked} invalid={invalid || groupInvalid}>
           {children}
         </OptionCardContent>
       </Pressable>
@@ -106,33 +95,13 @@ function RadioCardsItem({
 }
 
 function RadioCardsRoot<Value extends string>({
-  className,
-  defaultValue,
-  disabled = false,
   invalid = false,
-  onValueChange,
-  value,
   ...props
 }: RadioCardsProps<Value>) {
-  // `value` stays out of the spread: a `View` has none.
-  const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
-
-  const context = useMemo(
-    () => ({
-      disabled,
-      invalid,
-      onSelect: (next: string) => {
-        if (next !== selected) setSelected(next as Value);
-      },
-      value: selected,
-    }),
-    [disabled, invalid, selected, setSelected],
-  );
-
   return (
-    <RadioCardsContext value={context}>
-      <View className={styles.base({ className })} role="radiogroup" {...props} />
-    </RadioCardsContext>
+    <RadioCardsInvalidContext value={invalid}>
+      <RadioGroup {...props} />
+    </RadioCardsInvalidContext>
   );
 }
 
