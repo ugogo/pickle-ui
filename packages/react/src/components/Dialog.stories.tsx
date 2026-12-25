@@ -253,10 +253,24 @@ export const WithForm: StoryDefinition = {
     });
 
     return (
-      <Dialog onOpenChange={setOpen} open={open}>
+      <Dialog
+        onOpenChange={(nextOpen) => {
+          setOpen(nextOpen);
+          // Drops the edits a cancel left.
+          if (nextOpen) form.reset();
+        }}
+        open={open}
+      >
         <Dialog.Trigger render={<Button variant="outline" />}>Edit profile</Dialog.Trigger>
         <Dialog.Content>
-          <Form className="contents space-y-0" form={form} onSubmit={() => setOpen(false)}>
+          <Form
+            className="contents space-y-0"
+            form={form}
+            onSubmit={(values) => {
+              form.reset(values);
+              setOpen(false);
+            }}
+          >
             <Dialog.Header>
               <Dialog.Title>Edit profile</Dialog.Title>
               <Dialog.Description>Make changes, then save when you are done.</Dialog.Description>
