@@ -1,5 +1,51 @@
 # @pickle-ui/react-native
 
+## 1.0.0-beta.19
+
+### Minor Changes
+
+- 9f5925b: Add `AlertDialog`, built on `@rn-primitives` like `Dialog`, to confirm an action before it runs. On screens 640pt wide and up, dialogs align their text to the start and put their actions in a row, as on the web.
+- 8d48563: Add `disablePointerDismissal` to `Dialog`, to keep it open when the backdrop is pressed.
+- a5cc774: Add `Dialog`, built on `@rn-primitives`, and `PortalHost`, which the app mounts at its root for overlays to render in.
+- 14ee47a: Add `Menu`, built on `@rn-primitives` like `Popover`: a list of actions, checkboxes and radios that opens from a button, with submenus that open in place.
+- 6d3f1c5: Add `Popover`, built on `@rn-primitives` like `Dialog`: content that opens above or below its trigger.
+
+### Patch Changes
+
+- a9fc1ea: Add `motion.css`: the durations (`--duration-short`, `--duration-normal`, `--duration-long`), the `--ease-out-strong` curve and `--scale-enter` that the transitions of both component packages now share. A `transition-*` utility without a duration uses `--duration-normal`. Dialogs grow from 96%, as popups do, instead of 95%. Checkboxes, radios, option cards and `Switch` ease with `--ease-out-strong`, and a radio's dot grows from half its size instead of from nothing. On React Native, dialogs keep their fade when the system asks for less motion, as on the web.
+- eb2cd05: On screens 640pt wide and up, `BottomSheet.Footer` puts its actions in a row at the end, as on the web.
+- 8d48563: - Interpolated text (`{count} items`) is one label in `Button`, `Badge`, `Tabs.Tab`, `Menu` items, `InputGroup.Addon` and the option cards, with no gap around the number.
+  - `Dialog` and `AlertDialog` titles and descriptions apply `truncate`, `numberOfLines`, margins and padding on iOS and Android.
+  - `Tabs.Tab` runs its own `onPress` and still selects the tab.
+  - `Grid`'s `align` wins over `placeItems`, as on the web.
+  - Check marks and the `Menu` submenu chevron draw correctly in right-to-left layouts.
+  - A long `Menu` label next to an icon wraps inside its row.
+  - The first overlay an app opens no longer scales when the system asks for less motion.
+  - `Button`'s loading spinner follows the `xs` and `xl` sizes.
+  - `Card.Header` finds a `Card.Action` inside a fragment.
+  - An app's CSS leaves out the classes only the stories use.
+- 8d48563: Form fixes:
+  
+  - `Form.Field`'s `error` marks its control as invalid, as on the web, and `error={false}` no longer hides React Hook Form's message.
+  - `Form.RadioGroup` marks its radios as invalid with its field.
+  - Form controls are disabled with a form that has `disabled: true`.
+  - Pressing a checkbox, radio or card marks its field as touched, so `onBlur` and `onTouched` rules run on the press.
+  - `form.reset()` clears `Form.RadioGroup` and `Form.RadioCards` in a form without default values.
+  - VoiceOver announces `Form.Error`.
+  - `onPress` on `Checkbox`, `CheckboxCards.Item`, `InputGroup.Addon`, `RadioCards.Item` and `RadioGroup.Item` runs with the part's own action instead of replacing it.
+  - `size` on `InputGroup.Input` sizes the group, and a divider separates two inputs in one group.
+  - `RadioGroup` and `RadioCards` take `value={null}` for no choice.
+  - A long `Checkbox` or `RadioGroup.Item` label wraps inside its row.
+  - A tap on the bottom of a labelled radio no longer picks the next one: its touch target stops halfway to the next row.
+- 8d48563: Drop the manifest fields that `exports` already covers: the `import` conditions, and the top-level `style` (with `main` and `types` in `@pickle-ui/tokens`).
+- 8d48563: - Export `FormButtonProps`.
+  - `cn` takes nested arrays, like the web's.
+  - The install steps include `react-hook-form`, and the agent skill covers `Menu` and `BottomSheet`'s `snapPoints`.
+- Updated dependencies [a9fc1ea]
+- Updated dependencies [8d48563]
+- Updated dependencies [8d48563]
+  - @pickle-ui/tokens@1.0.0-beta.11
+
 ## 1.0.0-beta.18
 
 ### Minor Changes
