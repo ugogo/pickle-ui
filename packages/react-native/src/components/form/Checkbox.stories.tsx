@@ -38,20 +38,16 @@ const CONTENT_ROWS = [
   { description: 'Medium, pressed by its label too', key: 'label', label: 'With a label' },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((state) => [state.key, state.props]),
-) as Record<string, Partial<CheckboxProps>>;
-
-function CheckboxCell({ column, row }: ComponentMatrixCellProps) {
+function CheckboxCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
   if (row.key === 'label') {
-    return <Checkbox label="Accept terms" {...STATE_PROPS[column.key]} />;
+    return <Checkbox label="Accept terms" {...column.props} />;
   }
 
   return (
     <Checkbox
       accessibilityLabel={`${row.label} ${column.label}`}
       size={row.key as CheckboxSize}
-      {...STATE_PROPS[column.key]}
+      {...column.props}
     />
   );
 }

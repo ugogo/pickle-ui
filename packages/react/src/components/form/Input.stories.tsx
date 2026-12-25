@@ -33,7 +33,6 @@ const STATE_CLASS_NAMES: Record<string, string> = {
 
 const TYPE_ROWS = [
   { description: 'General text input', key: 'text', label: 'Text' },
-  { description: 'Keyboard hint for email', key: 'email', label: 'Email' },
   { description: 'Masked text entry', key: 'password', label: 'Password' },
   { description: 'aria-invalid, on a text input', key: 'invalid', label: 'Invalid' },
 ];
@@ -54,13 +53,7 @@ function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
       aria-invalid={isInvalid || undefined}
       aria-label={`${row.label} ${column.label}`}
       className={STATE_CLASS_NAMES[column.key]}
-      defaultValue={
-        ['filled', 'focus', 'hover'].includes(column.key)
-          ? row.key === 'email'
-            ? 'hello@pickle.dev'
-            : 'Pickle UI'
-          : undefined
-      }
+      defaultValue={['filled', 'focus', 'hover'].includes(column.key) ? 'Pickle UI' : undefined}
       disabled={column.key === 'disabled'}
       placeholder={isInvalid ? 'Check this value' : row.label}
       type={isInvalid ? 'text' : row.key}

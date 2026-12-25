@@ -69,7 +69,7 @@ const OVERFLOW_ROWS: { key: TextVariant; label: string }[] = [
 
 function OverflowCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Text truncate={column.key === 'truncate'} variant={row.key as TextVariant}>
+    <Text className="w-40" truncate={column.key === 'truncate'} variant={row.key as TextVariant}>
       bartholomew.fitzgerald@northwindholdings.example.com
     </Text>
   );
@@ -146,7 +146,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={OverflowCell}
           cellClassName="justify-start"
-          cellWidth="minmax(12rem, 12rem)"
+          cellWidth="12rem"
           columns={OVERFLOW_COLUMNS}
           rows={OVERFLOW_ROWS}
         />

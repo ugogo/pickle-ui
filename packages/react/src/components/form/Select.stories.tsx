@@ -61,10 +61,6 @@ const STATE_COLUMNS: {
   },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((state) => [state.key, state.props]),
-) as Record<string, ThemeSelectStateProps>;
-
 const SELECT_ROWS = [
   { key: 'select', label: 'Select' },
   { description: 'aria-invalid', key: 'invalid', label: 'Invalid' },
@@ -139,8 +135,8 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
   );
 }
 
-function SelectMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  return <ThemeSelect {...STATE_PROPS[column.key]} invalid={row.key === 'invalid'} />;
+function SelectMatrixCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
+  return <ThemeSelect {...column.props} invalid={row.key === 'invalid'} />;
 }
 
 function ThemeSelect({ disabled, invalid, triggerClassName, value }: ThemeSelectStateProps) {

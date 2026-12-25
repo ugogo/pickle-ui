@@ -9,7 +9,7 @@ import { z } from 'zod/v4';
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Form } from './Form';
-import { InputGroup, type InputGroupInputProps } from './InputGroup';
+import { InputGroup } from './InputGroup';
 
 const meta = {
   component: InputGroup,
@@ -90,7 +90,19 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   }
 
   if (row.key === 'password') {
-    return <PasswordInputGroupCell groupClassName={className} {...inputProps} />;
+    return (
+      <InputGroup className={className}>
+        <InputGroup.Input
+          aria-label="Password with toggle visibility"
+          placeholder="Enter your password"
+          type="password"
+          {...inputProps}
+        />
+        <InputGroup.Button aria-label="Show password" disabled={inputProps.disabled}>
+          <IconEye aria-hidden size={16} />
+        </InputGroup.Button>
+      </InputGroup>
+    );
   }
 
   if (row.key === 'domain') {
@@ -124,36 +136,6 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
         <InputGroup.Text>Draft</InputGroup.Text>
         <Button className="ms-auto" disabled={inputProps.disabled} size="sm">
           Send
-        </Button>
-      </InputGroup.Addon>
-    </InputGroup>
-  );
-}
-
-function PasswordInputGroupCell({
-  groupClassName,
-  ...inputProps
-}: InputGroupInputProps & { groupClassName: string | undefined }) {
-  const [showPassword, setShowPassword] = React.useState(false);
-
-  return (
-    <InputGroup className={groupClassName}>
-      <InputGroup.Input
-        aria-label="Password with toggle visibility"
-        placeholder="Enter your password"
-        type={showPassword ? 'text' : 'password'}
-        {...inputProps}
-      />
-      <InputGroup.Addon align="inline-end">
-        <Button
-          aria-label={showPassword ? 'Hide password' : 'Show password'}
-          disabled={inputProps.disabled}
-          onClick={() => setShowPassword((visible) => !visible)}
-          size="icon-xs"
-          type="button"
-          variant="ghost"
-        >
-          {showPassword ? <IconEyeOff aria-hidden size={16} /> : <IconEye aria-hidden size={16} />}
         </Button>
       </InputGroup.Addon>
     </InputGroup>

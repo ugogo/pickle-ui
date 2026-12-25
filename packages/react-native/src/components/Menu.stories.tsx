@@ -63,11 +63,9 @@ const ITEM_COLUMNS: { key: string; label: string; props: Partial<MenuItemProps> 
 
 const ITEM_ROWS = [{ description: 'Every kind of item', key: 'items', label: 'Items' }];
 
-const ITEM_PROPS = Object.fromEntries(ITEM_COLUMNS.map(({ key, props }) => [key, props]));
-
 // The cells ignore presses and focus outside, or each menu that opens closes the one before it.
-function MenuItemsCell({ column }: ComponentMatrixCellProps) {
-  const props = ITEM_PROPS[column.key];
+function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>) {
+  const { props } = column;
 
   return (
     <Story.Frame className="h-84 items-center pt-4">

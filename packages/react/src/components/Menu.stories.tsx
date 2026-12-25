@@ -62,10 +62,8 @@ const ITEM_COLUMNS = [
 
 const ITEM_ROWS = [{ description: 'Every kind of item', key: 'items', label: 'Items' }];
 
-const ITEM_PROPS = Object.fromEntries(ITEM_COLUMNS.map(({ key, props }) => [key, props]));
-
-function MenuItemsCell({ column }: ComponentMatrixCellProps) {
-  const props = ITEM_PROPS[column.key];
+function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>) {
+  const { props } = column;
 
   return (
     <Story.Frame className="flex h-84 justify-center pt-4">

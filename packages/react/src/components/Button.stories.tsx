@@ -31,10 +31,6 @@ const STATE_COLUMNS: {
   { key: 'loading', label: 'Loading', props: { loading: true } },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((state) => [state.key, state.props]),
-) as Record<string, Partial<ButtonProps>>;
-
 const VARIANT_ROWS: {
   key: ButtonVariant;
   label: string;
@@ -107,9 +103,12 @@ function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
-function ButtonStateCell({ column, row }: ComponentMatrixCellProps) {
+function ButtonStateCell({
+  column,
+  row,
+}: ComponentMatrixCellProps<typeof STATE_COLUMNS, typeof VARIANT_ROWS>) {
   return (
-    <Button variant={row.key as ButtonVariant} {...STATE_PROPS[column.key]}>
+    <Button variant={row.key} {...column.props}>
       Button
     </Button>
   );

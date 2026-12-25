@@ -47,13 +47,7 @@ const SIZE_ROWS: (ComponentMatrixRow & { key: DialogSize })[] = [
   { description: 'max-w-2xl', key: 'lg', label: 'Large' },
 ];
 
-const profileSchema = z.object({
-  name: z.string().trim().min(1, 'Enter your name.'),
-  username: z.string().trim().min(2, 'Use at least 2 characters.'),
-});
-
 const CONTENT_ROWS: ComponentMatrixRow[] = [
-  { description: 'Header, body text and one action', key: 'basic', label: 'Basic' },
   {
     description: 'showCloseButton={false}, two actions',
     key: 'no-close',
@@ -96,10 +90,7 @@ function ContentCell({ row }: ComponentMatrixCellProps) {
 }
 
 function FormContent() {
-  const form = useForm<z.infer<typeof profileSchema>>({
-    defaultValues: { name: 'Ada Lovelace', username: 'ada' },
-    resolver: zodResolver(profileSchema),
-  });
+  const form = useForm({ defaultValues: { name: 'Ada Lovelace', username: 'ada' } });
 
   return (
     <Form className="shrink gap-4" form={form} onSubmit={() => {}}>
@@ -232,7 +223,6 @@ function SizeCell({ row }: ComponentMatrixCellProps) {
 }
 
 const CONTENTS: Record<string, React.ComponentType> = {
-  basic: BasicContent,
   form: FormContent,
   long: LongContent,
   'no-close': NoCloseContent,

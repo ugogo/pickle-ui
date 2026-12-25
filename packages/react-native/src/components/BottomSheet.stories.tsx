@@ -9,7 +9,6 @@ import { z } from 'zod/v4';
 import { BottomSheet } from './BottomSheet';
 import { Form } from './form/Form';
 import { Input } from './form/Input';
-import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Text } from './Text';
 
 const meta = {
@@ -29,84 +28,6 @@ const meta = {
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
-
-// Native only: one snap point sets the sheet's height. On the web a sheet fits
-// its content, so that matrix compares contents.
-const SNAP_POINT_COLUMNS: {
-  description: string;
-  key: string;
-  label: string;
-  snapPoints: number[];
-}[] = [
-  {
-    description: 'Half the screen; the panel scrolls',
-    key: 'half',
-    label: '[0.5]',
-    snapPoints: [0.5],
-  },
-  {
-    description: 'The panel fills the sheet, the footer stays at its foot',
-    key: 'tall',
-    label: '[0.9]',
-    snapPoints: [0.9],
-  },
-  {
-    description: 'A height in points',
-    key: 'height',
-    label: '[360]',
-    snapPoints: [360],
-  },
-];
-
-const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
-  id: index,
-  label: `Deployment #${240 - index}`,
-}));
-
-const SHEET_ROWS = [
-  {
-    description: 'Drag down to close',
-    key: 'default',
-    label: 'Default',
-  },
-];
-
-/** A header, a long scrolling panel and a footer. */
-function ActivityContent() {
-  return (
-    <>
-      <BottomSheet.Header>
-        <BottomSheet.Title>Activity</BottomSheet.Title>
-        <BottomSheet.Description>The last 24 deployments.</BottomSheet.Description>
-      </BottomSheet.Header>
-      <BottomSheet.Panel contentContainerClassName="gap-2">
-        {ACTIVITY.map(({ id, label }) => (
-          <View className="border-border rounded-lg border px-3 py-2" key={id}>
-            <Text>{label}</Text>
-          </View>
-        ))}
-      </BottomSheet.Panel>
-      <BottomSheet.Footer>
-        <BottomSheet.Close variant="outline">Close</BottomSheet.Close>
-      </BottomSheet.Footer>
-    </>
-  );
-}
-
-function SnapPointsCell({ column }: ComponentMatrixCellProps) {
-  const { snapPoints } = SNAP_POINT_COLUMNS.find(({ key }) => key === column.key) ?? {};
-
-  return (
-    <BottomSheet snapPoints={snapPoints}>
-      <BottomSheet.Trigger className="self-start" variant="outline">
-        Open
-      </BottomSheet.Trigger>
-      <BottomSheet.Content>
-        <ActivityContent />
-      </BottomSheet.Content>
-    </BottomSheet>
-  );
-}
 
 export const Default: StoryDefinition = {
   render: () => (
@@ -212,22 +133,4 @@ export const WithForm: StoryDefinition = {
       </BottomSheet>
     );
   },
-};
-
-// The sheets stay closed: Expo UI's web sheet is a top-layer `<dialog>`, which no frame holds.
-export const Review: StoryDefinition = {
-  parameters: { layout: 'fullscreen' },
-  render: () => (
-    <Story.Layout className="max-w-5xl" title="BottomSheet">
-      <Story.Section title="Variants and states">
-        <Text className="mb-4" tone="muted">
-          A number up to 1 is a fraction of the screen&apos;s height, a larger one a height in
-          points. Android&apos;s sheet is as tall as the largest and can also rest at half the
-          screen.
-        </Text>
-        <Story.Matrix Cell={SnapPointsCell} columns={SNAP_POINT_COLUMNS} rows={SHEET_ROWS} />
-      </Story.Section>
-    </Story.Layout>
-  ),
-  tags: ['!autodocs'],
 };

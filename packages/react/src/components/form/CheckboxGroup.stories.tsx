@@ -55,18 +55,14 @@ const LAYOUT_ROWS = [
   },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((column) => [column.key, column.props]),
-) as Record<string, Partial<CheckboxGroupProps>>;
-
-function CheckboxGroupCell({ column, row }: ComponentMatrixCellProps) {
+function CheckboxGroupCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
   const withParent = row.key === 'parent';
 
   return (
     <CheckboxGroup
       allValues={withParent ? FRAMEWORKS.map((framework) => framework.value) : undefined}
       aria-label={`${row.label} ${column.label}`}
-      {...STATE_PROPS[column.key]}
+      {...column.props}
     >
       {withParent ? <Checkbox label="All frameworks" parent /> : null}
       {FRAMEWORKS.map((framework) => (

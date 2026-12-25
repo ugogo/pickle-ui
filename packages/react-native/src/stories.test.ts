@@ -13,6 +13,9 @@ const EXCEPTIONS: Record<string, Record<string, string>> = {
     AsLink: 'Native has no `render`.',
     WithIcon: "A native icon doesn't inherit the label's color.",
   },
+  BottomSheet: {
+    Review: 'Expo UI portals its web sheet to `body`, so no frame can draw one open.',
+  },
   Button: { AsLink: 'Native has no `render`.' },
   Card: { AsLink: 'Native has no `render`.' },
   Form: {

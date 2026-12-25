@@ -11,7 +11,7 @@ import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
 import { Form } from './Form';
-import { InputGroup, type InputGroupInputProps } from './InputGroup';
+import { InputGroup } from './InputGroup';
 
 const meta = {
   component: InputGroup,
@@ -69,7 +69,19 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   }
 
   if (row.key === 'password') {
-    return <PasswordInputGroupCell {...inputProps} />;
+    return (
+      <InputGroup>
+        <InputGroup.Input
+          accessibilityLabel="Password with toggle visibility"
+          placeholder="Enter your password"
+          secureTextEntry
+          {...inputProps}
+        />
+        <InputGroup.Button accessibilityLabel="Show password" disabled={inputProps.disabled}>
+          <Story.Icon icon={IconEye} />
+        </InputGroup.Button>
+      </InputGroup>
+    );
   }
 
   if (row.key === 'block-start') {
@@ -89,28 +101,6 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
         {...inputProps}
       />
       <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
-    </InputGroup>
-  );
-}
-
-function PasswordInputGroupCell(inputProps: InputGroupInputProps) {
-  const [showPassword, setShowPassword] = React.useState(false);
-
-  return (
-    <InputGroup>
-      <InputGroup.Input
-        accessibilityLabel="Password with toggle visibility"
-        placeholder="Enter your password"
-        secureTextEntry={!showPassword}
-        {...inputProps}
-      />
-      <InputGroup.Button
-        accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
-        disabled={inputProps.disabled}
-        onPress={() => setShowPassword((visible) => !visible)}
-      >
-        <Story.Icon icon={showPassword ? IconEyeOff : IconEye} />
-      </InputGroup.Button>
     </InputGroup>
   );
 }
