@@ -50,11 +50,6 @@ const CONTENT_COLUMNS: {
   },
 ];
 
-const profileSchema = z.object({
-  name: z.string().trim().min(1, 'Enter your name.'),
-  username: z.string().trim().min(2, 'Use at least 2 characters.'),
-});
-
 const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
   id: index,
   label: `Deployment #${240 - index}`,
@@ -83,10 +78,7 @@ function ContentCell({ column }: ComponentMatrixCellProps) {
 }
 
 function ProfileForm() {
-  const form = useForm<z.infer<typeof profileSchema>>({
-    defaultValues: { name: 'Ada Lovelace', username: 'ada' },
-    resolver: zodResolver(profileSchema),
-  });
+  const form = useForm({ defaultValues: { name: 'Ada Lovelace', username: 'ada' } });
 
   return (
     <Form className="contents space-y-0" form={form} onSubmit={() => {}}>

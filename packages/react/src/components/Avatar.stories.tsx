@@ -18,11 +18,10 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 const STATE_ROWS = [
   { key: 'image', label: 'Image' },
-  { key: 'fallback', label: 'Fallback' },
   {
     description: 'keepMounted on an image that fails to load',
     key: 'broken',
-    label: 'Broken image',
+    label: 'Fallback',
   },
 ];
 
@@ -36,13 +35,11 @@ function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
 
   return (
     <Avatar className={column.key === 'square' ? 'rounded-lg' : undefined}>
-      {row.key === 'fallback' ? null : (
-        <Avatar.Image
-          alt="Maya Chen"
-          keepMounted={broken}
-          src={broken ? '/missing-avatar.png' : 'maya-chen.svg'}
-        />
-      )}
+      <Avatar.Image
+        alt="Maya Chen"
+        keepMounted={broken}
+        src={broken ? '/missing-avatar.png' : 'maya-chen.svg'}
+      />
       <Avatar.Fallback>MC</Avatar.Fallback>
     </Avatar>
   );

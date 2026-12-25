@@ -8,7 +8,6 @@ import { Button } from './Button';
 import { Input } from './form/Input';
 import { Group } from './Group';
 import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helpers/Story';
-import { Popover } from './Popover';
 
 const meta = {
   component: Group,
@@ -34,9 +33,9 @@ const PATTERN_ROWS = [
     label: 'Vertical',
   },
   {
-    description: 'Action button with popover trigger',
-    key: 'with-popup',
-    label: 'With popup',
+    description: 'Action button with an icon button',
+    key: 'split',
+    label: 'Split button',
   },
   {
     description: 'Adjacent inputs with separator',
@@ -67,7 +66,7 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     );
   }
 
-  if (row.key === 'with-popup') {
+  if (row.key === 'split') {
     return (
       <Group aria-label="Repository actions">
         <Button disabled={disabled} variant="outline">
@@ -76,21 +75,9 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
           <Badge variant="secondary">48</Badge>
         </Button>
         <Group.Separator />
-        <Popover>
-          <Popover.Trigger
-            render={<Button aria-label="Fork options" size="icon" variant="outline" />}
-          >
-            <IconChevronDown aria-hidden="true" stroke={2} />
-          </Popover.Trigger>
-          <Popover.Content align="end" className="w-64">
-            <Popover.Header>
-              <Popover.Title>Existing forks</Popover.Title>
-              <Popover.Description>
-                You do not have any forks of this repository.
-              </Popover.Description>
-            </Popover.Header>
-          </Popover.Content>
-        </Popover>
+        <Button aria-label="Fork options" size="icon" variant="outline">
+          <IconChevronDown aria-hidden="true" stroke={2} />
+        </Button>
       </Group>
     );
   }

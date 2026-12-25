@@ -53,14 +53,10 @@ const SIDE_ROWS = [
   { description: 'Left of the trigger', key: 'left', label: 'Left' },
 ];
 
-const ITEM_COLUMNS: { key: string; label: string; props: { disabled?: boolean } }[] = [
+const ITEM_COLUMNS = [
   { key: 'default', label: 'Default', props: {} },
   // Base UI sets the attribute on the item under the pointer or the keyboard's focus.
-  {
-    key: 'highlighted',
-    label: 'Highlighted',
-    props: { 'data-highlighted': '' } as { disabled?: boolean },
-  },
+  { key: 'highlighted', label: 'Highlighted', props: { 'data-highlighted': '' } },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
@@ -255,14 +251,12 @@ export const WithCheckboxAndRadioItems: StoryDefinition = {
             </Menu.CheckboxItem>
           </Menu.Group>
           <Menu.Separator />
-          <Menu.Group>
+          <Menu.RadioGroup onValueChange={(value) => setTheme(value as string)} value={theme}>
             <Menu.GroupLabel>Theme</Menu.GroupLabel>
-            <Menu.RadioGroup onValueChange={(value) => setTheme(value as string)} value={theme}>
-              <Menu.RadioItem value="light">Light</Menu.RadioItem>
-              <Menu.RadioItem value="dark">Dark</Menu.RadioItem>
-              <Menu.RadioItem value="system">System</Menu.RadioItem>
-            </Menu.RadioGroup>
-          </Menu.Group>
+            <Menu.RadioItem value="light">Light</Menu.RadioItem>
+            <Menu.RadioItem value="dark">Dark</Menu.RadioItem>
+            <Menu.RadioItem value="system">System</Menu.RadioItem>
+          </Menu.RadioGroup>
         </Menu.Content>
       </Menu>
     );

@@ -43,11 +43,6 @@ const CONTENT_CLASS_NAMES: Record<string, string> = {
 
 const ITEMS = Array.from({ length: 12 }, (_, index) => `Item ${index + 1}`);
 
-const releases = Array.from({ length: 18 }, (_, index) => ({
-  date: `Jun ${20 - index}`,
-  version: `0.${18 - index}.0`,
-}));
-
 function OrientationCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <ScrollArea
@@ -64,30 +59,6 @@ function OrientationCell({ column, row }: ComponentMatrixCellProps) {
       {(row.key === 'fits' ? ITEMS.slice(0, 1) : ITEMS).map((item) => (
         <div className="bg-muted flex h-10 w-24 items-center justify-center rounded-md" key={item}>
           <Text as="span">{item}</Text>
-        </div>
-      ))}
-    </ScrollArea>
-  );
-}
-
-function Releases() {
-  return (
-    <ScrollArea
-      className="border-border h-72 w-80 rounded-md border"
-      contentClassName="p-4 pe-6 pb-0"
-    >
-      <Text as="h3" className="mb-3" variant="h4">
-        Releases
-      </Text>
-      <Text className="mb-3 truncate" tone="muted">
-        A truncated line ends with an ellipsis instead of widening the area that scrolls.
-      </Text>
-      {releases.map((release) => (
-        <div className="border-border flex justify-between border-t py-3" key={release.version}>
-          <Text as="span">{release.version}</Text>
-          <Text as="span" tone="muted">
-            {release.date}
-          </Text>
         </div>
       ))}
     </ScrollArea>
@@ -128,17 +99,15 @@ export const Review: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Edge cases">
-        <div className="grid gap-10">
-          <div className="grid gap-3">
-            <Text tone="muted" variant="small">
-              Right to left: the scrollbar moves to the left edge
-            </Text>
-            <DirectionProvider direction="rtl">
-              <div dir="rtl">
-                <Releases />
-              </div>
-            </DirectionProvider>
-          </div>
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Right to left: the scrollbar moves to the left edge
+          </Text>
+          <DirectionProvider direction="rtl">
+            <div dir="rtl">
+              <OrientationCell column={ORIENTATION_COLUMNS[0]} row={CONTENT_ROWS[0]} />
+            </div>
+          </DirectionProvider>
         </div>
       </Story.Section>
     </Story.Layout>
