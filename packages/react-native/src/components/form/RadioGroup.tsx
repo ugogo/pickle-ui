@@ -73,7 +73,6 @@ export type RadioGroupProps<Value extends string = string> = React.ComponentProp
 };
 
 function RadioGroupItem({
-  accessibilityState,
   className,
   classNames,
   invalid = false,
@@ -90,9 +89,7 @@ function RadioGroupItem({
 
   return (
     <Pressable
-      accessibilityState={{ ...accessibilityState, checked, disabled }}
       aria-checked={checked}
-      aria-disabled={disabled}
       className={styles.item({
         className: label ? classNames?.field : undefined,
         labelled: Boolean(label),

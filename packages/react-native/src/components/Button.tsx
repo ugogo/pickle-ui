@@ -151,7 +151,6 @@ const iconEndPadding: Partial<Record<string, string>> = {
 
 /** Runs an action when pressed. */
 export function Button({
-  accessibilityState,
   children,
   className,
   disabled,
@@ -169,11 +168,7 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{
-        ...accessibilityState,
-        busy: loading,
-        disabled: isDisabled,
-      }}
+      aria-busy={loading}
       // Before `className`, so a consumer's padding replaces the trim.
       className={styles.base({
         className: [

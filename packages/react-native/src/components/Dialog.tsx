@@ -25,6 +25,9 @@ const styles = dialog();
 /** Whether the content shows its close button, which the header keeps clear of. */
 const DialogCloseButtonContext = createContext(false);
 
+/** Whether a press on the backdrop leaves the dialog open. */
+const PointerDismissalContext = createContext(false);
+
 export type DialogCloseProps = ButtonProps;
 
 export type DialogContentProps = Omit<
@@ -45,7 +48,13 @@ export type DialogDescriptionProps = Omit<TextProps, 'tone' | 'variant'>;
 export type DialogFooterProps = React.ComponentProps<typeof View>;
 export type DialogHeaderProps = React.ComponentProps<typeof View>;
 export type DialogPanelProps = React.ComponentProps<typeof ScrollView>;
-export type DialogProps = Omit<React.ComponentProps<typeof Root>, 'asChild'>;
+export type DialogProps = Omit<React.ComponentProps<typeof Root>, 'asChild'> & {
+  /**
+   * Keeps the dialog open when the backdrop is pressed, so it only closes through a close button
+   * or the back button. Defaults to `false`: a backdrop press closes it.
+   */
+  disablePointerDismissal?: boolean;
+};
 export type DialogTitleProps = Omit<TextProps, 'variant'>;
 export type DialogTriggerProps = ButtonProps;
 
@@ -61,11 +70,13 @@ function DialogContent({
   children,
   className,
   closeLabel = 'Close',
+  onInteractOutside,
   portalProps,
   showCloseButton = true,
   size = 'md',
   ...props
 }: DialogContentProps) {
+  const disablePointerDismissal = use(PointerDismissalContext);
   const hostName = use(PortalHostNameContext);
   const { forceMount, open, progress } = useDialogMotion();
 
@@ -73,13 +84,25 @@ function DialogContent({
     <Portal forceMount={forceMount} hostName={hostName} {...portalProps}>
       <Overlay
         className={styles.overlay()}
+        closeOnPress={!disablePointerDismissal}
         forceMount={forceMount}
         // Lets presses through while it animates out.
         style={open ? undefined : { pointerEvents: 'none' }}
       >
         <DialogBackdrop progress={progress} />
         <AvoidKeyboard>
-          <Content asChild forceMount={forceMount} {...props}>
+          <Content
+            asChild
+            forceMount={forceMount}
+            // The web's outside press, which `closeOnPress` doesn't reach. A DOM event, which the
+            // native build's types leave out.
+            onInteractOutside={(event) => {
+              if (disablePointerDismissal)
+                (event as unknown as { preventDefault: () => void }).preventDefault();
+              onInteractOutside?.(event);
+            }}
+            {...props}
+          >
             <DialogPopup className={styles.popup({ className, size })} progress={progress}>
               <DialogCloseButtonContext value={showCloseButton}>
                 {children}
@@ -150,8 +173,12 @@ function DialogPanel({
   );
 }
 
-function DialogRoot(props: DialogProps) {
-  return <Root {...props} />;
+function DialogRoot({ disablePointerDismissal = false, ...props }: DialogProps) {
+  return (
+    <PointerDismissalContext value={disablePointerDismissal}>
+      <Root {...props} />
+    </PointerDismissalContext>
+  );
 }
 
 function DialogTitle({ className, ...props }: DialogTitleProps) {
@@ -186,6 +213,7 @@ const Dialog = Object.assign(DialogRoot, {
 export {
   Dialog,
   DialogClose,
+  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,

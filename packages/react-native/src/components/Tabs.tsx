@@ -116,24 +116,14 @@ function TabsRoot({ defaultValue, onValueChange, value, ...props }: TabsProps) {
   );
 }
 
-function TabsTab({
-  accessibilityState,
-  children,
-  className,
-  labelClassName,
-  value,
-  ...props
-}: TabsTabProps) {
+function TabsTab({ children, className, labelClassName, value, ...props }: TabsTabProps) {
   const select = use(TabsSelectContext);
   if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
 
   const active = use(TabsValueContext) === value;
-  const disabled = Boolean(props.disabled);
 
   return (
     <Pressable
-      accessibilityState={{ ...accessibilityState, disabled, selected: active }}
-      aria-disabled={disabled}
       aria-selected={active}
       className={styles.tab({ active, className })}
       hitSlop={tabHitSlop}
