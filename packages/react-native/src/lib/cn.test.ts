@@ -7,6 +7,10 @@ describe('cn', () => {
     expect(cn('px-2 text-sm', false, null, undefined, 'px-4')).toBe('text-sm px-4');
   });
 
+  it('takes nested arrays', () => {
+    expect(cn('px-2', ['text-sm', false, ['px-4']])).toBe('text-sm px-4');
+  });
+
   it('keeps every size of the type scale next to a text color', () => {
     const typographyCss = readFileSync(require.resolve('@pickle-ui/tokens/typography.css'), 'utf8');
     const sizes = [...typographyCss.matchAll(/--text-(\w+(?:-\w+)*):/g)].map(

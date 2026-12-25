@@ -19,7 +19,7 @@ const NON_COMPONENT_EXPORTS = [
 
 const entriesDir = join(dirname(fileURLToPath(import.meta.url)), 'entries');
 const entryNames = readdirSync(entriesDir)
-  .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
+  .filter((file) => file.endsWith('.ts'))
   .map((file) => file.replace(/\.ts$/, ''));
 
 const exportNames = Object.keys(publicApi).sort();

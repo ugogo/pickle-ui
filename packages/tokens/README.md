@@ -19,8 +19,9 @@ To use the tokens without the components, import them after Tailwind:
 Every token becomes a utility (`bg-primary`, `text-muted-foreground`,
 `rounded-lg`, …). Add the `dark` class to an ancestor to switch to the dark
 values. Override a variable after the import to retheme; `.dark` overrides
-work the same way. See the `@pickle-ui/react` README for the token list and
-theming options.
+work the same way. The
+[theming guide](https://github.com/ugogo/pickle-ui/blob/main/packages/react/skills/pickle-ui-react/references/theming.md)
+lists the tokens and the theming options.
 
 ## React Native
 
@@ -33,10 +34,11 @@ With [Uniwind](https://uniwind.dev), import `native.css` after Uniwind:
 ```
 
 The values are Uniwind's `light` and `dark` themes, so they follow the system
-color scheme or `Uniwind.setTheme()`.
+color scheme or `Uniwind.setTheme()`. Text keeps the system font until you name
+a family after the import: `@theme { --font-sans: 'Nunito'; }`.
 
-`native.css` holds the values; `theme.css` imports it and maps the `dark`
-theme to the `.dark` class for the web.
+`native.css` holds the values; `theme.css` imports it, maps the `dark` theme to
+the `.dark` class and sets the web's font stacks.
 
 ## Type scale
 
@@ -64,9 +66,9 @@ curve.
 `@pickle-ui/tokens/theme` exports `createTheme`, which derives the
 brand-dependent tokens (`--primary`, `--primary-foreground` and `--ring`)
 for the light and dark themes from one color,
-and `themeToCss`, which writes the result as CSS rules for the web. The
-component packages re-export them as `@pickle-ui/react/theme` and
-`@pickle-ui/react-native/theme`; import from there in an app.
+and `themeToCss`, which writes the result as CSS rules for the web. In an app,
+import them from `@pickle-ui/react/theme`, or `createTheme` alone from
+`@pickle-ui/react-native/theme`.
 
 ```ts
 import { createTheme } from '@pickle-ui/tokens/theme';

@@ -12,10 +12,11 @@ rendered in the browser through react-native-web.
 ## Install
 
 In an Expo app, install the package with Uniwind and Tailwind CSS v4.2 or
-later:
+later. React Hook Form is a peer dependency that only the `Form` components
+use:
 
 ```bash
-npx expo install @pickle-ui/react-native@beta uniwind tailwindcss @expo/ui
+npx expo install @pickle-ui/react-native@beta uniwind tailwindcss @expo/ui react-hook-form
 ```
 
 Point Uniwind's Metro plugin at your stylesheet in `metro.config.js`:
@@ -61,6 +62,7 @@ clears the notch and the home indicator:
 
 ```tsx
 import { PortalHost } from '@pickle-ui/react-native/portal-host';
+import { Stack } from 'expo-router';
 import { SafeAreaListener } from 'react-native-safe-area-context';
 import { Uniwind } from 'uniwind';
 
@@ -77,7 +79,8 @@ export default function Layout() {
 Then use the components:
 
 ```tsx
-import { Button, Card, Text } from '@pickle-ui/react-native';
+import { Button } from '@pickle-ui/react-native/button';
+import { Card } from '@pickle-ui/react-native/card';
 
 export function Welcome() {
   return (

@@ -10,14 +10,3 @@
 @import 'uniwind';
 @import '@pickle-ui/tokens/native.css';
 @import './base.css';
-
-/*
- * The tokens' `--font-*` variables refer to themselves: the web then uses their fallback stacks,
- * but Uniwind overflows the call stack. So take the native defaults from `base.css` again. Declare
- * your own `--font-*` after importing this file.
- */
-@theme {
-  --font-sans: var(--pickle-no-font);
-  --font-heading: var(--font-sans);
-  --font-mono: var(--pickle-no-font);
-}

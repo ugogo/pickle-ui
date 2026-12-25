@@ -37,9 +37,9 @@ const TYPE_CHECKED = {
 
 // Class-name mistakes and string length: oxfmt already sorts classes (`sortTailwindcss`).
 const TAILWIND = {
-  // No fix: a longer string is split by hand, one string per variant (AGENTS.md, Styling).
   'tailwindcss/consistent-variant-order': 'error',
   'tailwindcss/enforce-canonical': 'error',
+  // No fix: a longer string is split by hand, one string per variant (AGENTS.md, Styling).
   'tailwindcss/enforce-consistent-line-wrapping': ['error', { printWidth: 80 }],
   'tailwindcss/enforce-shorthand': 'error',
   'tailwindcss/no-conflicting-classes': 'error',

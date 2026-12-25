@@ -39,13 +39,13 @@ section with the commands for a standalone app.
 Each technique is marked with a `Customization N` comment in the code. The
 numbers follow the [theming guide](../packages/react/skills/pickle-ui-react/references/theming.md).
 
-| N   | Technique                   | Web                                                    | Mobile                                                    |
-| --- | --------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
-| 1   | Override tokens in CSS      | `web/src/app.css`                                      | `mobile/src/global.css`                                   |
-| 1b  | Change the brand at runtime | `web/src/components/ThemeControls.tsx` (`createTheme`) | `mobile/src/brands.ts` (`createTheme`, `ScopedVariables`) |
-| 2   | Pass `className`            | `web/src/components/NewProjectForm.tsx`                | `mobile/src/components/NewProjectForm.tsx`                |
-| 3   | Reuse a variant function    | `web/src/App.tsx` (`buttonVariants` on a link)         | none: `@pickle-ui/react-native` exports no variants yet   |
-| 4   | Target `data-slot` in CSS   | `web/src/app.css`                                      | none: React Native has no CSS selectors                   |
+| N   | Technique                   | Web                                                    | Mobile                                                  |
+| --- | --------------------------- | ------------------------------------------------------ | ------------------------------------------------------- |
+| 1   | Override tokens in CSS      | `web/src/app.css`                                      | `mobile/src/global.css`                                 |
+| 1b  | Change the brand at runtime | `web/src/components/ThemeControls.tsx` (`createTheme`) | `mobile/src/app/index.tsx` (`ScopedVariables`)          |
+| 2   | Pass `className`            | `web/src/components/NewProjectForm.tsx`                | `mobile/src/components/NewProjectForm.tsx`              |
+| 3   | Reuse a variant function    | `web/src/App.tsx` (`buttonVariants` on a link)         | none: `@pickle-ui/react-native` exports no variants yet |
+| 4   | Target `data-slot` in CSS   | `web/src/app.css`                                      | none: React Native has no CSS selectors                 |
 
 Three more patterns have no number:
 

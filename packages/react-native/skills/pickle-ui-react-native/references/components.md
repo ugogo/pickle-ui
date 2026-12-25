@@ -6,7 +6,7 @@ Each export is also available from its own subpath.
 | --------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `AlertDialog`   | `@pickle-ui/react-native/alert-dialog`    | Asks to confirm an action; `open` / `defaultOpen` / `onOpenChange`, `disablePointerDismissal` (a backdrop press leaves it open); parts: `AlertDialog.Trigger`, `AlertDialog.Content` (`size`: `sm`, `md`, `lg`; `portalProps`), `AlertDialog.Header`, `AlertDialog.Title`, `AlertDialog.Description`, `AlertDialog.Footer`, `AlertDialog.Close`                                                                                                                                                                 |
 | `Badge`         | `@pickle-ui/react-native/badge`           | `variant`: `default`, `secondary`, `outline`, `destructive`, `info`, `success`, `warning`, `error`; `size`: `sm`, `md`, `lg`                                                                                                                                                                                                                                                                                                                                                                                    |
-| `BottomSheet`   | `@pickle-ui/react-native/bottom-sheet`    | The platform's bottom sheet through Expo UI, sized to its content; `open` / `defaultOpen` / `onOpenChange`; parts: `BottomSheet.Trigger`, `BottomSheet.Content` (`showCloseButton`, `closeLabel`), `BottomSheet.Header`, `BottomSheet.Title`, `BottomSheet.Description`, `BottomSheet.Panel`, `BottomSheet.Footer`, `BottomSheet.Close`                                                                                                                                                                         |
+| `BottomSheet`   | `@pickle-ui/react-native/bottom-sheet`    | The platform's bottom sheet through Expo UI, sized to its content, or to `snapPoints`; `open` / `defaultOpen` / `onOpenChange`, `snapPoints` (fractions of the screen up to 1, or points); parts: `BottomSheet.Trigger`, `BottomSheet.Content` (`showCloseButton`, `closeLabel`), `BottomSheet.Header`, `BottomSheet.Title`, `BottomSheet.Description`, `BottomSheet.Panel`, `BottomSheet.Footer`, `BottomSheet.Close`                                                                                          |
 | `Button`        | `@pickle-ui/react-native/button`          | `variant`: `default`, `destructive`, `secondary`, `secondary-destructive`, `outline`, `outline-destructive`, `ghost`, `ghost-destructive`, `link`; `size`: `xs` … `xl`, `icon-xs` … `icon-xl`; `loading`                                                                                                                                                                                                                                                                                                        |
 | `Card`          | `@pickle-ui/react-native/card`            | Parts: `Card.Header`, `Card.Title`, `Card.Description`, `Card.Action`, `Card.Content`, `Card.Footer`                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `Checkbox`      | `@pickle-ui/react-native/checkbox`        | `checked` / `defaultChecked` / `onCheckedChange`, `indeterminate`, `invalid`, `disabled`, `label`; `size`: `md`, `sm`; `classNames`: `field`, `indicator`, `label`                                                                                                                                                                                                                                                                                                                                              |
@@ -40,7 +40,8 @@ from the web:
 - **`BottomSheet`** is the platform's sheet through
   [Expo UI](https://docs.expo.dev/versions/latest/sdk/ui/)'s `BottomSheet`
   (a peer dependency, included in Expo Go): the system draws its shape,
-  grabber and backdrop, and sizes it, so it has no `variant` or `size`.
+  grabber and backdrop, so it has no `variant` or `size`. It takes the height of
+  its content, or rests at `snapPoints`.
   It spans the screen's width, where the web's keeps 8px off the sides.
   `BottomSheet.Trigger` and `BottomSheet.Close` are `Button`s, so they take its
   `variant` and `size`.
@@ -59,11 +60,12 @@ from the web:
   popup holds the touch: give its content a `View` with
   `onStartShouldSetResponder={() => true}`. `Dialog.Panel` does this already.
 - **Form fields** take `invalid` and `disabled` props where the web reads the
-  `aria-invalid` and `disabled` attributes, and draw the web's focus ring
-  while they have focus.
-- **`Checkbox` and `RadioGroup.Item`** have one more slot. Text styles don't
-  cascade on native, so `classNames.field` styles the row around the control
-  and `classNames.label` only the label text.
+  `aria-invalid` and `disabled` attributes, and draw a focus ring while
+  they have focus.
+- **`Checkbox` and `RadioGroup.Item`** take `classNames` (`field`, `indicator`,
+  `label`) where the web uses `data-slot`. Text styles don't cascade on native,
+  so `classNames.field` styles the row around the control and `classNames.label`
+  only the label text.
 - **`Form`** needs `react-hook-form` (a peer dependency). React Native has no
   `<form>`, so `Form` takes `onSubmit` and runs it through `handleSubmit` when
   `Form.Button` is pressed, or the return key in a `Form.Input`, like Enter on
@@ -79,6 +81,6 @@ from the web:
 - **`Text`** sizes come from the shared type scale (`--text-h1` … `--text-code`
   in `@pickle-ui/tokens/typography.css`); override them like any token.
   Headings (`h1` … `h4`) are announced as headers.
-- **Fonts**: every component's text uses `--font-sans`, and `h1`, `h2` and
-  `Card.Title` use `--font-heading`, like the web; `code` keeps the platform's
-  monospace font.
+- **Fonts**: every component's text uses `--font-sans`, and `h1`, `h2`,
+  `Card.Title` and the overlay titles use `--font-heading`, like the web; `code`
+  keeps the platform's monospace font.
