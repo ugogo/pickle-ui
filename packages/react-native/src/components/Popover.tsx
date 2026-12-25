@@ -28,7 +28,6 @@ const popover = tv({
       // overlay notes on `ScrollView`).
       'web:max-h-(--radix-popover-content-available-height) web:overflow-y-auto',
     ],
-    description: 'font-sans',
     header: 'gap-1',
     // Native only: catches the presses outside the popover. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
@@ -95,10 +94,8 @@ function PopoverContent({
   );
 }
 
-function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
-  return (
-    <Text className={styles.description({ className })} tone="muted" variant="body" {...props} />
-  );
+function PopoverDescription(props: PopoverDescriptionProps) {
+  return <Text tone="muted" variant="body" {...props} />;
 }
 
 function PopoverHeader({ className, ...props }: PopoverHeaderProps) {

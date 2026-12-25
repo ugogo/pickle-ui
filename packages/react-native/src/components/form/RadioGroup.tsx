@@ -124,17 +124,13 @@ function RadioGroupRoot<Value extends string>({
   ...props
 }: RadioGroupProps<Value>) {
   // `value` stays out of the spread: a `View` has none.
-  const [selected, setSelected] = useControllableState<string | undefined>(
-    value,
-    defaultValue,
-    onValueChange as ((value: string | undefined) => void) | undefined,
-  );
+  const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
 
   const context = useMemo(
     () => ({
       disabled,
       onSelect: (next: string) => {
-        if (next !== selected) setSelected(next);
+        if (next !== selected) setSelected(next as Value);
       },
       value: selected,
     }),

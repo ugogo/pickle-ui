@@ -107,11 +107,7 @@ function TabsPanel({ className, value, ...props }: TabsPanelProps) {
 
 function TabsRoot({ defaultValue, onValueChange, value, ...props }: TabsProps) {
   // `value` stays out of the spread: a `View` has none.
-  const [selected, setSelected] = useControllableState(
-    value,
-    defaultValue,
-    onValueChange as ((value: string | undefined) => void) | undefined,
-  );
+  const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
 
   return (
     <TabsValueContext value={selected}>

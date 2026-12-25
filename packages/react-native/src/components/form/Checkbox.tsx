@@ -145,7 +145,6 @@ export function CheckboxBox({
   ...props
 }: Omit<React.ComponentProps<typeof View>, 'children'> & {
   checked: boolean;
-  className?: string;
   disabled: boolean;
   indeterminate: boolean;
   indicatorClassName?: string;

@@ -67,7 +67,6 @@ function CheckboxCardsIndicator(props: CheckboxCardsIndicatorProps) {
 
 // Unlike the web, no press scale: native buttons don't scale either.
 function CheckboxCardsItem({
-  accessibilityState,
   children,
   className,
   invalid = false,
@@ -83,9 +82,7 @@ function CheckboxCardsItem({
   return (
     <CheckboxCardsItemContext value={checked}>
       <Pressable
-        accessibilityState={{ ...accessibilityState, checked, disabled }}
         aria-checked={checked}
-        aria-disabled={disabled}
         className={styles.item({ checked, className, invalid: invalid || group.invalid })}
         hitSlop={optionCardHitSlop}
         onPress={() => group.onToggle(value)}
@@ -102,11 +99,9 @@ function CheckboxCardsItem({
   );
 }
 
-const NO_VALUES: string[] = [];
-
 function CheckboxCardsRoot({
   className,
-  defaultValue = NO_VALUES,
+  defaultValue = [],
   disabled = false,
   invalid = false,
   onValueChange,

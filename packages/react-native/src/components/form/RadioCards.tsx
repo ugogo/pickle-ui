@@ -73,7 +73,6 @@ function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) 
 
 // Unlike the web, no press scale: native buttons don't scale either.
 function RadioCardsItem({
-  accessibilityState,
   children,
   className,
   invalid = false,
@@ -89,9 +88,7 @@ function RadioCardsItem({
   return (
     <RadioCardsItemContext value={checked}>
       <Pressable
-        accessibilityState={{ ...accessibilityState, checked, disabled }}
         aria-checked={checked}
-        aria-disabled={disabled}
         className={styles.item({ checked, className, invalid: invalid || group.invalid })}
         hitSlop={optionCardHitSlop}
         onPress={() => group.onSelect(value)}
@@ -118,18 +115,14 @@ function RadioCardsRoot<Value extends string>({
   ...props
 }: RadioCardsProps<Value>) {
   // `value` stays out of the spread: a `View` has none.
-  const [selected, setSelected] = useControllableState<string | undefined>(
-    value,
-    defaultValue,
-    onValueChange as ((value: string | undefined) => void) | undefined,
-  );
+  const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
 
   const context = useMemo(
     () => ({
       disabled,
       invalid,
       onSelect: (next: string) => {
-        if (next !== selected) setSelected(next);
+        if (next !== selected) setSelected(next as Value);
       },
       value: selected,
     }),

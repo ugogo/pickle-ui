@@ -5,12 +5,12 @@ import { useState } from 'react';
  * `checked` / `defaultChecked` / `onCheckedChange` trios: `value` wins when
  * defined, and every change is reported through `onChange`.
  */
-export function useControllableState<T>(
+export function useControllableState<T, Default extends T | undefined>(
   value: T | undefined,
-  defaultValue: T,
+  defaultValue: Default,
   onChange?: (value: T) => void,
 ) {
-  const [uncontrolled, setUncontrolled] = useState(defaultValue);
+  const [uncontrolled, setUncontrolled] = useState<Default | T>(defaultValue);
   const controlled = value !== undefined;
 
   function setValue(next: T) {

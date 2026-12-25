@@ -6,8 +6,7 @@ import { tv } from '../lib/tv';
 
 const spinner = tv({
   slots: {
-    base: 'items-center justify-center',
-    box: 'text-foreground size-6',
+    base: 'text-foreground size-6 items-center justify-center',
     ring: 'size-3/4 rounded-full',
   },
 });
@@ -34,7 +33,7 @@ export function Spinner({
   ...props
 }: SpinnerProps) {
   const [turn] = useState(() => new Animated.Value(0));
-  const box = styles.box({ className });
+  const box = styles.base({ className });
   // React Native has no `currentColor`: the ring reads the `text-*` color, and
   // its stroke follows the box like the icon's (2px at 24px).
   const { color, width } = useResolveClassNames(box);
@@ -66,7 +65,7 @@ export function Spinner({
       accessibilityRole={ariaHidden ? undefined : 'progressbar'}
       accessible={!ariaHidden}
       aria-hidden={ariaHidden}
-      className={styles.base({ className: box })}
+      className={box}
       style={[style, { transform: [{ rotate }] }]}
       {...props}
     >
