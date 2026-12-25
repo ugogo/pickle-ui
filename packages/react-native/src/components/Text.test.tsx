@@ -3,12 +3,6 @@ import { render, screen } from '@testing-library/react-native';
 import { Text } from './Text';
 
 describe('Text', () => {
-  it('renders its children', async () => {
-    await render(<Text tone="muted">Hello</Text>);
-
-    expect(screen.getByText('Hello')).toBeOnTheScreen();
-  });
-
   it('announces heading variants as headers', async () => {
     await render(
       <>
@@ -19,6 +13,15 @@ describe('Text', () => {
 
     expect(screen.getByRole('header', { name: 'Projects' })).toBeOnTheScreen();
     expect(screen.queryByRole('header', { name: 'Everything in flight' })).toBeNull();
+  });
+
+  it('takes the color of its tone', async () => {
+    await render(<Text tone="muted">Everything in flight</Text>);
+
+    expect(screen.getByText('Everything in flight')).toHaveProp(
+      'className',
+      expect.stringContaining('text-muted-foreground'),
+    );
   });
 
   it('cuts truncated text to one line', async () => {
@@ -36,7 +39,7 @@ describe('Text', () => {
 
     expect(screen.getByText('pnpm test')).toHaveStyle({
       color: 'red',
-      fontFamily: expect.any(String),
+      fontFamily: 'Menlo',
     });
   });
 

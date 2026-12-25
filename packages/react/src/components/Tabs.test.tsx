@@ -3,10 +3,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Tabs } from './Tabs';
 
-function rect(left: number, right: number) {
-  return { bottom: 44, height: 44, left, right, top: 0, width: right - left, x: left, y: 0 };
-}
-
 function renderTabs(listProps?: { activateOnFocus?: boolean }) {
   return render(
     <Tabs defaultValue="overview">
@@ -67,7 +63,7 @@ describe('Tabs', () => {
     );
   });
 
-  it('only moves focus between tabs without activateOnFocus', () => {
+  it('only moves focus between tabs without activateOnFocus', async () => {
     renderTabs();
 
     const overview = screen.getByRole('tab', { name: 'Overview' });
@@ -75,6 +71,7 @@ describe('Tabs', () => {
     overview.focus();
     fireEvent.keyDown(overview, { key: 'ArrowRight' });
 
+    await waitFor(() => expect(screen.getByRole('tab', { name: 'Activity' })).toHaveFocus());
     expect(overview).toHaveAttribute('aria-selected', 'true');
   });
 
@@ -82,24 +79,35 @@ describe('Tabs', () => {
     renderTabs();
 
     const list = screen.getByRole('tablist');
-    let scrollLeft = 0;
 
-    Object.defineProperty(list, 'scrollLeft', {
-      configurable: true,
-      get: () => scrollLeft,
-      set: (value: number) => {
-        scrollLeft = value;
-      },
-    });
-    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(rect(0, 100) as DOMRect);
+    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 44));
     vi.spyOn(
       screen.getByRole('tab', { name: /^Settings/ }),
       'getBoundingClientRect',
-    ).mockReturnValue(rect(150, 200) as DOMRect);
+    ).mockReturnValue(new DOMRect(150, 0, 50, 44));
 
     fireEvent.click(screen.getByRole('tab', { name: /^Settings/ }));
 
-    await waitFor(() => expect(scrollLeft).toBe(100));
+    await waitFor(() => expect(list.scrollLeft).toBe(100));
+  });
+
+  it('shows the start of a tab wider than the list, in both directions', async () => {
+    renderTabs();
+
+    const list = screen.getByRole('tablist');
+    const settings = screen.getByRole('tab', { name: /^Settings/ });
+
+    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 44));
+    vi.spyOn(settings, 'getBoundingClientRect').mockReturnValue(new DOMRect(-50, 0, 200, 44));
+
+    fireEvent.click(settings);
+
+    await waitFor(() => expect(list.scrollLeft).toBe(-50));
+
+    list.style.direction = 'rtl';
+    settings.firstChild!.textContent = 'All settings';
+
+    await waitFor(() => expect(list.scrollLeft).toBe(0));
   });
 
   it('leaves the scroll alone when an inactive tab changes, not the active one', async () => {
@@ -107,26 +115,18 @@ describe('Tabs', () => {
 
     const list = screen.getByRole('tablist');
     const overview = screen.getByRole('tab', { name: 'Overview' });
-    let scrollLeft = 0;
 
-    Object.defineProperty(list, 'scrollLeft', {
-      configurable: true,
-      get: () => scrollLeft,
-      set: (value: number) => {
-        scrollLeft = value;
-      },
-    });
-    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(rect(0, 100) as DOMRect);
-    vi.spyOn(overview, 'getBoundingClientRect').mockReturnValue(rect(150, 200) as DOMRect);
+    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 44));
+    vi.spyOn(overview, 'getBoundingClientRect').mockReturnValue(new DOMRect(150, 0, 50, 44));
 
     screen.getByRole('tab', { name: 'Activity' }).firstChild!.textContent = 'Recent activity';
     await new Promise((resolve) => setTimeout(resolve));
 
-    expect(scrollLeft).toBe(0);
+    expect(list.scrollLeft).toBe(0);
 
     overview.firstChild!.textContent = 'Project overview';
 
-    await waitFor(() => expect(scrollLeft).toBe(100));
+    await waitFor(() => expect(list.scrollLeft).toBe(100));
   });
 
   it('keeps watching the same list when it re-renders', () => {

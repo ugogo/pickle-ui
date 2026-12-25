@@ -1,16 +1,11 @@
 /**
- * Color helpers for the color picker.
- *
- * culori performs every color-space conversion and string parse. The functions
- * here are thin adapters that translate between culori's normalized shape
- * (`{ mode, r/g/b: 0–1, alpha: 0–1 }`) and the integer/percentage shape the UI
- * works in (`ColorValue` with 0–255 channels, HSL/HSV in degrees/percent), plus
- * rounding and null-hue handling for greys.
+ * culori's channels go from 0 to 1. The picker's are 0–255 for RGB, and degrees and percent for
+ * HSL and HSV.
  */
 
-/* eslint-disable perfectionist/sort-objects, perfectionist/sort-object-types, perfectionist/sort-interfaces, perfectionist/sort-modules, perfectionist/sort-switch-case -- color values read best in their conventional order (RGBA/HSVA channels, culori's mode-first shape, rgb↔x conversion pairs, format precedence) rather than alphabetically. */
+/* eslint-disable perfectionist/sort-objects, perfectionist/sort-interfaces, perfectionist/sort-modules, perfectionist/sort-switch-case -- color channels read best in their usual order. */
 
-import { converter, formatHex, type Hsv, parse, type Rgb } from 'culori';
+import { converter, formatHex, formatHex8, type Hsv, parse, type Rgb } from 'culori';
 
 export const colorFormats = ['hex', 'rgb', 'hsl', 'hsb'] as const;
 
@@ -28,6 +23,14 @@ export interface HSVColorValue {
   s: number;
   v: number;
   a: number;
+  /** The saturation in HSL, kept for white and black, which have none. */
+  hslS?: number;
+}
+
+export interface HSLValue {
+  h: number;
+  s: number;
+  l: number;
 }
 
 const toRgb = converter('rgb');
@@ -80,18 +83,11 @@ function parseHsbString(value: string): Hsv | null {
 
   return {
     mode: 'hsv',
-    h: Number.parseFloat(hsbMatch[1] ?? '0'),
-    s: clamp(Number.parseFloat(hsbMatch[2] ?? '0') / 100, 0, 1),
-    v: clamp(Number.parseFloat(hsbMatch[3] ?? '0') / 100, 0, 1),
+    h: Number.parseFloat(hsbMatch[1]),
+    s: clamp(Number.parseFloat(hsbMatch[2]) / 100, 0, 1),
+    v: clamp(Number.parseFloat(hsbMatch[3]) / 100, 0, 1),
     alpha: parseAlphaValue(hsbMatch[4], hsbMatch[5]),
   };
-}
-
-export function hexToRgb(hex: string, alpha?: number): ColorValue {
-  const color = parse(hex);
-  const rgb = color ? toRgb(color) : undefined;
-
-  return rgb ? { ...fromCuloriRgb(rgb), a: alpha ?? 1 } : { r: 0, g: 0, b: 0, a: alpha ?? 1 };
 }
 
 export function isColorEqual(a: ColorValue, b: ColorValue) {
@@ -99,7 +95,12 @@ export function isColorEqual(a: ColorValue, b: ColorValue) {
 }
 
 export function rgbToHex(color: ColorValue): string {
-  return formatHex(toCuloriRgb(color)) ?? '#000000';
+  return formatHex(toCuloriRgb(color));
+}
+
+/** The hex, with the alpha of a color that is not opaque. */
+export function rgbToHex8(color: ColorValue): string {
+  return color.a < 1 ? formatHex8(toCuloriRgb(color)) : rgbToHex(color);
 }
 
 /** Not rounded, so that `hsvToRgb` gives the same color back. */
@@ -126,30 +127,26 @@ export function hsvToRgb(hsv: HSVColorValue): ColorValue {
   );
 }
 
-export function rgbToHsl(color: ColorValue) {
-  const hsl = toHsl(toCuloriRgb(color));
+/** Takes the hue as it is: going through RGB drops the hue of a grey, and can move any by 1. */
+export function hsvToHsl(hsv: HSVColorValue): HSLValue {
+  const hsl = toHsl({ mode: 'hsv', h: hsv.h, s: hsv.s / 100, v: hsv.v / 100 });
+  const hasSaturation = hsl.l > 0 && hsl.l < 1;
 
   return {
-    h: Math.round(hsl.h ?? 0),
-    s: Math.round(hsl.s * 100),
+    h: Math.round(hsv.h),
+    s: Math.round(hasSaturation ? hsl.s * 100 : (hsv.hslS ?? 0)),
     l: Math.round(hsl.l * 100),
   };
 }
 
-export function hslToRgb(hsl: { h: number; s: number; l: number }, alpha = 1): ColorValue {
-  return fromCuloriRgb(
-    toRgb({
-      mode: 'hsl',
-      h: hsl.h,
-      s: hsl.s / 100,
-      l: hsl.l / 100,
-      alpha,
-    }),
-  );
+export function hslToHsv(hsl: HSLValue, alpha: number): HSVColorValue {
+  const hsv = toHsv({ mode: 'hsl', h: hsl.h, s: hsl.s / 100, l: hsl.l / 100 });
+
+  return { h: hsl.h, s: hsv.s * 100, v: hsv.v * 100, a: alpha, hslS: hsl.s };
 }
 
-/** Takes HSV, so that the `hsb()` text matches it: going through RGB can move the hue by 1. */
-export function colorToString(hsv: HSVColorValue, format: ColorFormat = 'hex'): string {
+/** Takes HSV, so that the `hsl()` and `hsb()` texts match it. */
+export function colorToString(hsv: HSVColorValue, format: ColorFormat): string {
   const color = hsvToRgb(hsv);
 
   switch (format) {
@@ -160,7 +157,7 @@ export function colorToString(hsv: HSVColorValue, format: ColorFormat = 'hex'): 
         ? `rgba(${color.r}, ${color.g}, ${color.b}, ${color.a})`
         : `rgb(${color.r}, ${color.g}, ${color.b})`;
     case 'hsl': {
-      const hsl = rgbToHsl(color);
+      const hsl = hsvToHsl(hsv);
       return color.a < 1
         ? `hsla(${hsl.h}, ${hsl.s}%, ${hsl.l}%, ${color.a})`
         : `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;

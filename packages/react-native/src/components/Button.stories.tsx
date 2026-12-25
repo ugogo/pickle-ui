@@ -35,10 +35,6 @@ const STATE_COLUMNS: {
   { key: 'loading', label: 'Loading', props: { loading: true } },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((state) => [state.key, state.props]),
-) as Record<string, Partial<ButtonProps>>;
-
 const VARIANT_ROWS: {
   key: ButtonVariant;
   label: string;
@@ -67,10 +63,6 @@ const SIZE_COLUMNS: {
   { description: 'h-10', icon: 'icon-xl', key: 'xl', label: 'Extra large' },
 ];
 
-const ICON_SIZES = Object.fromEntries(
-  SIZE_COLUMNS.map((column) => [column.key, column.icon]),
-) as Record<string, ButtonSize>;
-
 // The web's `[&_svg]:size-*` per button size, in points.
 const ICON_PIXELS: Record<string, number> = { xl: 18, xs: 14 };
 
@@ -84,7 +76,7 @@ const CONTENT_ROWS = [
   },
 ];
 
-function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
+function ButtonSizeCell({ column, row }: ComponentMatrixCellProps<typeof SIZE_COLUMNS>) {
   // Icons don't inherit the label's color on native; pass it to the icon.
   const icon = (
     <Story.Icon
@@ -96,23 +88,26 @@ function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
 
   if (row.key === 'icon') {
     return (
-      <Button accessibilityLabel="Add" size={ICON_SIZES[column.key]}>
+      <Button accessibilityLabel="Add" size={column.icon}>
         {icon}
       </Button>
     );
   }
 
   return (
-    <Button size={column.key as ButtonSize}>
+    <Button size={column.key}>
       {row.key === 'with-icon' ? icon : null}
       Add
     </Button>
   );
 }
 
-function ButtonStateCell({ column, row }: ComponentMatrixCellProps) {
+function ButtonStateCell({
+  column,
+  row,
+}: ComponentMatrixCellProps<typeof STATE_COLUMNS, typeof VARIANT_ROWS>) {
   return (
-    <Button variant={row.key as ButtonVariant} {...STATE_PROPS[column.key]}>
+    <Button variant={row.key} {...column.props}>
       Button
     </Button>
   );

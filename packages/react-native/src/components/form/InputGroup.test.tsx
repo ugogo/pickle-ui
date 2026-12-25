@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 import { createRef } from 'react';
 import { Text, type TextInputInstance } from 'react-native';
 
@@ -70,12 +70,13 @@ describe('InputGroup', () => {
     expect(screen.getByTestId('group')).not.toHaveProp('className', ring);
   });
 
-  it('focuses its first input when an addon is pressed', async () => {
+  it('focuses its first input when an addon is pressed, and still calls onPress', async () => {
+    const onPress = jest.fn();
     const minRef = createRef<TextInputInstance>();
     const maxRef = createRef<TextInputInstance>();
     const group = (hasMin: boolean) => (
       <InputGroup>
-        <InputGroup.Addon>$</InputGroup.Addon>
+        <InputGroup.Addon onPress={onPress}>$</InputGroup.Addon>
         {hasMin ? <InputGroup.Input ref={minRef} /> : null}
         <InputGroup.Input ref={maxRef} />
       </InputGroup>
@@ -89,6 +90,7 @@ describe('InputGroup', () => {
     Object.assign(maxRef.current!, { focus: focusMax });
 
     await fireEvent.press(screen.getByText('$'));
+    expect(onPress).toHaveBeenCalledTimes(1);
     expect(focusMin).toHaveBeenCalledTimes(1);
     expect(focusMax).not.toHaveBeenCalled();
 
@@ -146,10 +148,35 @@ describe('InputGroup', () => {
     expect(screen.getByTestId('group')).not.toHaveProp('className', invalidFrame);
   });
 
-  it('renders InputGroup.Button as a ghost button after the input', async () => {
+  it('divides its inputs, whatever the first one goes through', async () => {
+    const names = (props: InputGroupInputProps, hasFirst = true) => (
+      <InputGroup>
+        {hasFirst ? <InputGroup.Input accessibilityLabel="First name" {...props} /> : null}
+        <InputGroup.Input accessibilityLabel="Last name" />
+      </InputGroup>
+    );
+    const divider = expect.stringContaining('border-s');
+
+    const { rerender } = await render(names({}));
+    expect(screen.getByLabelText('First name')).not.toHaveProp('className', divider);
+    expect(screen.getByLabelText('Last name')).toHaveProp('className', divider);
+
+    await rerender(names({ invalid: true }));
+    expect(screen.getByLabelText('First name')).not.toHaveProp('className', divider);
+    expect(screen.getByLabelText('Last name')).toHaveProp('className', divider);
+
+    await rerender(names({}, false));
+    expect(screen.getByLabelText('Last name')).not.toHaveProp('className', divider);
+
+    await rerender(names({}));
+    expect(screen.getByLabelText('First name')).not.toHaveProp('className', divider);
+    expect(screen.getByLabelText('Last name')).toHaveProp('className', divider);
+  });
+
+  it('places InputGroup.Button after the input', async () => {
     const onPress = jest.fn();
     await render(
-      <InputGroup>
+      <InputGroup testID="group">
         <InputGroup.Button accessibilityLabel="Clear" onPress={onPress}>
           <Text>×</Text>
         </InputGroup.Button>
@@ -157,8 +184,10 @@ describe('InputGroup', () => {
       </InputGroup>,
     );
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Clear' }));
+    const button = screen.getByRole('button', { name: 'Clear' });
+    expect(screen.getByTestId('group').children[1]).toContainElement(button);
 
+    await userEvent.press(button);
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });

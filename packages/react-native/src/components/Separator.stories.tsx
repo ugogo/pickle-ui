@@ -13,7 +13,7 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-/** A vertical separator takes its row's height: give the row one. */
+/** A vertical separator stretches to its row's height. */
 export const Default: StoryDefinition = {
   render: () => (
     <YStack className="max-w-sm" gap={3}>

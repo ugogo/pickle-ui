@@ -1,4 +1,4 @@
-import type { CSSProperties, Ref } from 'react';
+import type { ComponentProps, CSSProperties } from 'react';
 
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 
@@ -17,11 +17,7 @@ const slider = tv({
       'data-[orientation=vertical]:flex-col data-[orientation=vertical]:justify-center',
       'data-[orientation=vertical]:px-3',
     ],
-    indicator: [
-      'bg-primary rounded-full select-none',
-      'data-[orientation=horizontal]:h-full',
-      'data-[orientation=vertical]:w-full',
-    ],
+    indicator: 'bg-primary rounded-full',
     label: 'text-sm font-medium',
     mark: 'flex w-0 flex-col items-center justify-center gap-2',
     markLabel: '',
@@ -31,17 +27,15 @@ const slider = tv({
     ],
     markTick: 'bg-muted-foreground/70 h-1 w-px',
     thumb: [
-      'border-primary bg-background ring-ring/50 relative block size-4.5 shrink-0',
+      'border-primary bg-background ring-ring/50 size-4.5',
       'rounded-full border-2 shadow-sm transition-[color,box-shadow]',
-      'select-none',
       'before:absolute before:-inset-2.5 before:content-[""]',
       'hover:ring-5',
       'has-focus-visible:focus-outline',
-      'data-disabled:pointer-events-none',
       'data-dragging:ring-5',
     ],
     track: [
-      'bg-input relative grow rounded-full select-none',
+      'bg-input grow rounded-full',
       'data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full',
       'data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5',
     ],
@@ -56,12 +50,9 @@ const slider = tv({
 
 const styles = slider();
 
-type SliderLabelProps = SliderPrimitive.Label.Props & {
-  ref?: Ref<HTMLDivElement>;
-};
+type SliderLabelProps = SliderPrimitive.Label.Props;
 
-type SliderMarksProps = {
-  className?: string;
+type SliderMarksProps = ComponentProps<'div'> & {
   labelInterval?: number;
   max?: number;
   min?: number;
@@ -73,22 +64,24 @@ type SliderProps = SliderPrimitive.Root.Props & {
   classNames?: Partial<Record<'control' | 'indicator' | 'thumb' | 'track', string>>;
   getAriaLabel?: SliderPrimitive.Thumb.Props['getAriaLabel'];
   getAriaValueText?: SliderPrimitive.Thumb.Props['getAriaValueText'];
-  /** Draws the filled track. `false` for a custom track, as in the color picker. Defaults to `true`. */
+  /** Draws the filled track. `false` for a custom one, as in the color picker. Defaults to `true`. */
   indicator?: boolean;
-  ref?: Ref<HTMLDivElement>;
   trackStyle?: CSSProperties;
 };
 
-type SliderValueProps = SliderPrimitive.Value.Props & {
-  ref?: Ref<HTMLOutputElement>;
-};
+type SliderValueProps = SliderPrimitive.Value.Props;
 
-function SliderLabel({ className, ref, ...props }: SliderLabelProps) {
+function getThumbLabel(label: string, index: number, count: number) {
+  if (count === 1) return label;
+
+  return `${label} ${index === 0 ? 'minimum' : index === count - 1 ? 'maximum' : index + 1}`;
+}
+
+function SliderLabel({ className, ...props }: SliderLabelProps) {
   return (
     <SliderPrimitive.Label
       className={cn(styles.label(), className)}
       data-slot="slider-label"
-      ref={ref}
       {...props}
     />
   );
@@ -100,12 +93,13 @@ function SliderMarks({
   max = 100,
   min = 0,
   step = 1,
+  ...props
 }: SliderMarksProps) {
-  const tickCount = Math.floor((max - min) / step) + 1;
-  const ticks = Array.from({ length: tickCount }, (_, index) => min + index * step);
+  const tickCount = Math.floor(trimFloat((max - min) / step)) + 1;
+  const ticks = Array.from({ length: tickCount }, (_, index) => trimFloat(min + index * step));
 
   return (
-    <div aria-hidden className={styles.marks({ className })} role="presentation">
+    <div aria-hidden className={styles.marks({ className })} data-slot="slider-marks" {...props}>
       {ticks.map((tick, index) => {
         const showLabel = index % labelInterval === 0;
 
@@ -131,23 +125,12 @@ function SliderRoot({
   getAriaLabel,
   getAriaValueText,
   indicator = true,
-  max = 100,
-  min = 0,
-  ref,
   trackStyle,
   value,
   ...props
 }: SliderProps) {
   const resolved = value ?? defaultValue;
   const thumbCount = Array.isArray(resolved) ? resolved.length : 1;
-  const getThumbAriaLabel =
-    getAriaLabel ??
-    (typeof ariaLabel === 'string'
-      ? (index: number) =>
-          thumbCount > 1
-            ? `${ariaLabel} ${index === 0 ? 'minimum' : index === thumbCount - 1 ? 'maximum' : index + 1}`
-            : ariaLabel
-      : undefined);
 
   return (
     <SliderPrimitive.Root
@@ -155,9 +138,6 @@ function SliderRoot({
       className={cn(styles.base(), className)}
       data-slot="slider"
       defaultValue={defaultValue}
-      max={max}
-      min={min}
-      ref={ref}
       thumbAlignment="edge"
       value={value}
       {...props}
@@ -181,11 +161,12 @@ function SliderRoot({
           {Array.from({ length: thumbCount }, (_, index) => (
             <SliderPrimitive.Thumb
               aria-describedby={ariaDescribedBy}
-              aria-label={getThumbAriaLabel ? undefined : ariaLabel}
+              // A string, not a function: a Server Component can't pass one to Base UI.
+              aria-label={ariaLabel && getThumbLabel(ariaLabel, index, thumbCount)}
               aria-labelledby={ariaLabelledBy}
               className={styles.thumb({ className: classNames?.thumb })}
               data-slot="slider-thumb"
-              getAriaLabel={getThumbAriaLabel}
+              getAriaLabel={getAriaLabel}
               getAriaValueText={getAriaValueText}
               index={index}
               key={String(index)}
@@ -197,15 +178,19 @@ function SliderRoot({
   );
 }
 
-function SliderValue({ className, ref, ...props }: SliderValueProps) {
+function SliderValue({ className, ...props }: SliderValueProps) {
   return (
     <SliderPrimitive.Value
       className={cn(styles.value(), className)}
       data-slot="slider-value"
-      ref={ref}
       {...props}
     />
   );
+}
+
+/** Drops the noise of float math: `3 * 0.1` is 0.30000000000000004. */
+function trimFloat(value: number) {
+  return Number(value.toFixed(10));
 }
 
 /** Picks a number, or a range, along a track. */
@@ -215,5 +200,5 @@ const Slider = Object.assign(SliderRoot, {
   Value: SliderValue,
 });
 
-export { Slider, SliderPrimitive };
+export { Slider };
 export type { SliderLabelProps, SliderMarksProps, SliderProps, SliderValueProps };

@@ -51,6 +51,22 @@ describe('Text', () => {
     expect(screen.getByText('Class')).not.toHaveClass('text-balance');
   });
 
+  it('gives a truncated inline element a box to cut its text at', () => {
+    render(
+      <>
+        <Text truncate variant="small">
+          Span
+        </Text>
+        <Text as="p" truncate variant="small">
+          Paragraph
+        </Text>
+      </>,
+    );
+
+    expect(screen.getByText('Span')).toHaveClass('inline-block', 'max-w-full');
+    expect(screen.getByText('Paragraph')).not.toHaveClass('inline-block');
+  });
+
   it('keeps the body size next to a tone color', () => {
     render(<Text tone="muted">Muted body size</Text>);
     const el = screen.getByText('Muted body size');
@@ -101,14 +117,6 @@ describe('Text', () => {
   });
 
   it('tone="muted" adds text-muted-foreground and is orthogonal to variant', () => {
-    render(
-      <Text tone="muted" variant="body">
-        Muted body
-      </Text>,
-    );
-    const muted = screen.getByText('Muted body');
-    expect(muted).toHaveClass('text-muted-foreground');
-
     render(
       <Text tone="muted" variant="h3">
         Muted heading

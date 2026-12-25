@@ -10,7 +10,6 @@ import { cn } from '../lib/utils';
 import { Separator, type SeparatorProps } from './Separator';
 
 const group = tv({
-  defaultVariants: { orientation: 'horizontal' },
   slots: {
     base: [
       'flex w-fit',
@@ -21,17 +20,20 @@ const group = tv({
     ],
     separator: [
       'bg-input pointer-events-none relative z-2',
-      'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:bg-ring',
-      'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:translate-x-px',
+      'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=color-picker-input]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:bg-ring',
+      // Moves 1px onto the focused field's missing border.
+      '[--shift:0px] data-[orientation=horizontal]:translate-y-(--shift)',
+      'data-[orientation=vertical]:translate-x-(--shift)',
+      'rtl:data-[orientation=vertical]:-translate-x-(--shift)',
+      'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=color-picker-input]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:[--shift:1px]',
       'dark:before:bg-input/32',
-      '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:bg-ring',
+      '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=color-picker-input]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:bg-ring',
       'before:absolute before:inset-0',
-      '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:-translate-x-px',
+      '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=color-picker-input]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:[--shift:-1px]',
     ],
     text: [
       'border-input bg-muted text-muted-foreground inline-flex h-8',
       'items-center gap-2 rounded-lg border px-3 text-sm whitespace-nowrap shadow-xs/5',
-      'outline-none transition-shadow',
       'not-dark:bg-clip-padding',
       'inset-shadow-[0_-1px_--theme(--color-black/6%)]',
       'dark:bg-input/64 dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
@@ -107,5 +109,5 @@ const Group = Object.assign(GroupRoot, {
   Text: GroupText,
 });
 
-export { Group, GroupRoot, GroupSeparator, GroupText };
+export { Group };
 export type { GroupProps, GroupSeparatorProps, GroupTextProps };

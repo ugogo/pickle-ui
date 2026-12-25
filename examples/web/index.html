@@ -2,18 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <title>Pickle UI · Web example</title>
     <script>
       // Pick the color scheme before the first paint, so dark mode never
       // flashes light. ThemeControls.tsx keeps it in sync afterwards.
+      let scheme;
       try {
-        const scheme = localStorage.getItem('pickle-example-scheme');
-        const dark =
-          scheme === 'dark' ||
-          (scheme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark', dark);
-      } catch {}
+        scheme = localStorage.getItem('pickle-example-scheme');
+      } catch {
+        // Storage is blocked: follow the system.
+      }
+
+      const dark =
+        scheme === 'dark' ||
+        (scheme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
     </script>
   </head>
   <body>

@@ -1,3 +1,5 @@
+import type { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
+
 import * as React from 'react';
 import {
   get,
@@ -7,24 +9,21 @@ import {
   useFormState,
 } from 'react-hook-form';
 
-type FieldControlOptions = {
-  /** The control's own `disabled`. */
+import { composeRefs } from '../../lib/compose-refs';
+
+/** The props of an `Input` or a `Textarea` that its registration sets too. */
+type FieldInputProps<Element> = {
   disabled?: boolean;
-  /** The form value whose errors mark the control invalid. Defaults to the field's. */
   name?: string;
+  onBlur?: React.FocusEventHandler<Element>;
+  onChange?: React.ChangeEventHandler<Element>;
+  ref?: React.Ref<Element>;
 };
 
 type FieldStateOptions = {
-  /** The field's or control's own `disabled`. */
   disabled?: boolean;
   /** A message that replaces React Hook Form's. */
   error?: React.ReactNode;
-  name?: string;
-};
-
-/** What a `Form.Field` publishes for the control inside it. */
-type FormFieldContextValue = {
-  disabled?: boolean;
   name?: string;
 };
 
@@ -38,7 +37,8 @@ type WithoutAriaInvalid<Props> = Omit<Props, 'aria-invalid'> & {
  */
 const FormControlContext = React.createContext<null | { name: string; onBlur: () => void }>(null);
 
-const FormFieldContext = React.createContext<FormFieldContextValue | null>(null);
+/** What a `Form.Field` publishes for the control inside it. */
+const FormFieldContext = React.createContext<null | { disabled?: boolean; name?: string }>(null);
 
 /** What a `Form.Fieldset` publishes for the fields and controls inside it. */
 const FormFieldsetContext = React.createContext<null | { disabled: boolean }>(null);
@@ -48,25 +48,22 @@ function getErrorMessage(error: unknown): React.ReactNode {
     return undefined;
   }
 
-  const message = (error as { message?: unknown }).message;
+  const { message, root } = error as { message?: unknown; root?: unknown };
 
   if (React.isValidElement(message) || typeof message === 'string' || typeof message === 'number') {
     return message;
   }
 
-  return undefined;
+  // An array whose rows are registered holds its own error there.
+  return getErrorMessage(root);
 }
 
 /**
  * The `aria-invalid` and `disabled` of a field's control. React Hook Form tracks field state but
  * attaches neither to a custom control.
  */
-function useFieldControl(props: FieldControlOptions = {}) {
-  const field = React.useContext(FormFieldContext);
-  const { disabled, invalid } = useFieldState({
-    disabled: props.disabled,
-    name: props.name ?? field?.name,
-  });
+function useFieldControl(props: Pick<FieldStateOptions, 'disabled' | 'name'>) {
+  const { disabled, invalid } = useFieldState(props);
 
   return {
     // Left out rather than `undefined`, which would erase the field's own `aria-invalid`.
@@ -75,9 +72,26 @@ function useFieldControl(props: FieldControlOptions = {}) {
   };
 }
 
-/** Registers an uncontrolled control, such as a native input, under the field's name. */
-function useFieldRegistration(name?: string) {
-  return useFormMethods().register(useRequiredFieldName(name));
+/** The props that bind an `Input` or a `Textarea`, which hold their own value, to the form. */
+function useFieldInput<Element extends HTMLInputElement | HTMLTextAreaElement>(
+  props: FieldInputProps<Element>,
+): FieldInputProps<Element> & { 'aria-invalid'?: true } {
+  const registration = useFormMethods().register(useRequiredFieldName(props.name));
+  const controlProps = useFieldControl({ disabled: props.disabled, name: registration.name });
+
+  return {
+    ...registration,
+    ...controlProps,
+    onBlur: (event) => {
+      void registration.onBlur(event);
+      props.onBlur?.(event);
+    },
+    onChange: (event) => {
+      void registration.onChange(event);
+      props.onChange?.(event);
+    },
+    ref: composeRefs(props.ref, registration.ref),
+  };
 }
 
 /**
@@ -101,14 +115,44 @@ function useFieldState({ disabled, error, name }: FieldStateOptions) {
 
   return {
     disabled: Boolean(disabled || field?.disabled || fieldset?.disabled || formState.disabled),
-    errorMessage: error ?? getErrorMessage(fieldError),
-    invalid: Boolean(error ?? fieldError),
+    errorMessage: error || getErrorMessage(fieldError),
+    invalid: Boolean(error || fieldError),
     name,
   };
 }
 
+/** The props that bind a `Checkbox` or a `Switch` to the form value under its name. */
+function useFieldToggle({ name, ...props }: CheckboxPrimitive.Root.Props) {
+  const field = useFieldValue({
+    defaultValue: props.defaultChecked ?? false,
+    inputRef: props.inputRef,
+    name,
+  });
+
+  const controlProps = useFieldControl({ disabled: props.disabled, name: field.name });
+
+  return {
+    ...controlProps,
+    checked: Boolean(field.value),
+    inputRef: field.ref,
+    name: field.name,
+    onBlur: (event) => {
+      field.onBlur();
+      props.onBlur?.(event);
+    },
+    onCheckedChange: (checked, eventDetails) => {
+      field.onChange(checked);
+      props.onCheckedChange?.(checked, eventDetails);
+    },
+  } satisfies CheckboxPrimitive.Root.Props;
+}
+
 /** The form value behind a controlled control, under the field's name. */
-function useFieldValue(props: { defaultValue?: unknown; name?: string }) {
+function useFieldValue(props: {
+  defaultValue?: unknown;
+  inputRef?: React.Ref<HTMLInputElement>;
+  name?: string;
+}) {
   const { control } = useFormMethods();
   const name = useRequiredFieldName(props.name);
 
@@ -118,7 +162,7 @@ function useFieldValue(props: { defaultValue?: unknown; name?: string }) {
     name,
   });
 
-  return field;
+  return props.inputRef ? { ...field, ref: composeRefs(props.inputRef, field.ref) } : field;
 }
 
 function useFormMethods() {
@@ -147,9 +191,9 @@ export {
   FormFieldContext,
   FormFieldsetContext,
   useFieldControl,
-  useFieldRegistration,
+  useFieldInput,
   useFieldState,
+  useFieldToggle,
   useFieldValue,
-  useFormMethods,
 };
-export type { FormFieldContextValue, WithoutAriaInvalid };
+export type { WithoutAriaInvalid };

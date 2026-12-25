@@ -32,9 +32,9 @@ import { Dialog } from '@pickle-ui/react/dialog';
 | [`@pickle-ui/react-native`](./packages/react-native) | React Native components for Expo, through Uniwind. |
 | [`@pickle-ui/tokens`](./packages/tokens)             | Design tokens as Tailwind CSS v4 theme variables.  |
 
-See each package's README for installation and usage. Each package also ships
-an [agent skill](./packages/react/README.md#use-with-ai-agents) for coding
-agents.
+See each package's README for installation and usage. Both component packages
+also ship an [agent skill](./packages/react/README.md#use-with-ai-agents) for
+coding agents.
 
 ## Examples
 

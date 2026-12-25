@@ -5,7 +5,6 @@ import { tv } from '../lib/tv';
 import { Text, type TextProps } from './Text';
 
 const alert = tv({
-  defaultVariants: { variant: 'default' },
   slots: {
     action: [
       'col-start-1 mt-2 flex items-center gap-1.5 self-start',
@@ -29,6 +28,8 @@ const alert = tv({
     title: 'col-start-1 text-sm leading-5 font-medium [[data-slot=alert-icon]~&]:col-start-2',
   },
   variants: {
+    // `text-overflow` does nothing on a flex container.
+    truncate: { true: { description: 'block' } },
     variant: {
       default: {
         base: 'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',
@@ -55,6 +56,10 @@ const alert = tv({
         ],
       },
     },
+    weight: {
+      bold: { title: 'font-semibold' },
+      normal: { title: 'font-normal' },
+    },
   },
 });
 
@@ -63,20 +68,21 @@ const styles = alert();
 type AlertActionProps = React.ComponentProps<'div'>;
 type AlertDescriptionProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
 type AlertIconProps = React.ComponentProps<'div'>;
-type AlertProps = React.ComponentProps<'div'> & VariantProps<typeof alert>;
+type AlertProps = Pick<VariantProps<typeof alert>, 'variant'> & React.ComponentProps<'div'>;
 type AlertTitleProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
 
 function AlertAction({ className, ...props }: AlertActionProps) {
   return <div className={styles.action({ className })} data-slot="alert-action" {...props} />;
 }
 
-function AlertDescription({ className, ...props }: AlertDescriptionProps) {
+function AlertDescription({ className, truncate, ...props }: AlertDescriptionProps) {
   return (
     <Text
       as="div"
-      className={styles.description({ className })}
+      className={styles.description({ className, truncate })}
       data-slot="alert-description"
       tone="muted"
+      truncate={truncate}
       variant="body"
       {...props}
     />
@@ -105,24 +111,20 @@ function AlertRoot({ className, variant = 'default', ...props }: AlertProps) {
   );
 }
 
-function AlertTitle({ className, ...props }: AlertTitleProps) {
+function AlertTitle({ className, weight, ...props }: AlertTitleProps) {
   return (
     <Text
       as="div"
-      className={styles.title({ className })}
+      className={styles.title({ className, weight })}
       data-slot="alert-title"
       variant="body"
+      weight={weight}
       {...props}
     />
   );
 }
 
-/**
- * No live-region role by default, so static notices are not announced on page
- * load. When the alert appears in response to a user action, pass
- * `role="alert"` for urgent messages (failures) or `role="status"` for polite
- * ones (confirmations, info).
- */
+/** A notice in the page: a failure, a warning or a tip. */
 const Alert = Object.assign(AlertRoot, {
   Action: AlertAction,
   Description: AlertDescription,
@@ -130,7 +132,7 @@ const Alert = Object.assign(AlertRoot, {
   Title: AlertTitle,
 });
 
-export { Alert, AlertAction, AlertDescription, AlertIcon, AlertTitle };
+export { Alert };
 export type {
   AlertActionProps,
   AlertDescriptionProps,

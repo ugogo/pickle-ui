@@ -1,23 +1,17 @@
 /**
- * Pickle base styles: animation and variant plugins, the content source for
- * Tailwind, the `.dark` variant, shared utilities and element resets.
+ * Pickle base styles: variant plugins, the content source for Tailwind,
+ * the `.dark` variant, shared utilities and element resets.
  * Import this with your own token set instead of `@pickle-ui/react/theme.css`.
  */
 
-@import 'tw-animate-css';
-
-/**
- * Type scale behind `Text`'s variants and the `text-<variant>` utilities,
- * shared with React Native. It comes from here rather than `theme.css`
- * because the components need it whatever token set an app brings.
- */
+/* Type scale, shared with React Native; here so it comes with any token set. */
 @import '@pickle-ui/tokens/typography.css';
 
 /* Durations, easing and the enter scale of the transitions, shared with React Native. */
 @import '@pickle-ui/tokens/motion.css';
 
 @source './components/**/*.{ts,tsx}';
-/* Stories and tests ship in `src` but are no part of an app's CSS. */
+/* Stories ship in `src`, and tests sit beside them; neither is part of an app's CSS. */
 @source not './components/**/*.{stories,test}.tsx';
 @source not './components/helpers/Story*.tsx';
 
@@ -25,43 +19,13 @@
  * Data-attribute variants, vendored from shadcn/ui's `shadcn/tailwind.css`
  * (MIT, https://github.com/shadcn-ui/ui) so the `shadcn` CLI package is not a
  * runtime dependency. Only the variants the components use are kept. Unlike
- * Tailwind's native `data-*` variants they use `:where()` (zero specificity),
- * match the Radix-style `data-state` attribute, and ignore `data-x="false"`.
+ * Tailwind's native `data-*` variants they use `:where()` (zero specificity)
+ * and ignore `data-x="false"`.
  */
-@custom-variant data-open {
-  &:where([data-state='open']),
-  &:where([data-open]:not([data-open='false'])) {
-    @slot;
-  }
-}
-
-@custom-variant data-closed {
-  &:where([data-state='closed']),
-  &:where([data-closed]:not([data-closed='false'])) {
-    @slot;
-  }
-}
-
-@custom-variant data-checked {
-  &:where([data-state='checked']),
-  &:where([data-checked]:not([data-checked='false'])) {
-    @slot;
-  }
-}
-
-@custom-variant data-unchecked {
-  &:where([data-state='unchecked']),
-  &:where([data-unchecked]:not([data-unchecked='false'])) {
-    @slot;
-  }
-}
-
-@custom-variant data-disabled {
-  &:where([data-disabled='true']),
-  &:where([data-disabled]:not([data-disabled='false'])) {
-    @slot;
-  }
-}
+@custom-variant data-closed (&:where([data-closed]:not([data-closed='false'])));
+@custom-variant data-checked (&:where([data-checked]:not([data-checked='false'])));
+@custom-variant data-unchecked (&:where([data-unchecked]:not([data-unchecked='false'])));
+@custom-variant data-disabled (&:where([data-disabled]:not([data-disabled='false'])));
 
 /**
  * States of a text field's frame: the field itself, or the `input` or `textarea` in it, so
@@ -81,11 +45,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /**
- * Fades the ends of a horizontal scroller past which content hides, in CSS: a
- * scroll-driven animation sets each end's width. Where it can't scroll, or
- * the browser has no scroll-driven animations, nothing fades.
- */
-/**
  * Keyboard focus, the one look every part shares. An outline rather than a ring, because
  * forced-colors mode drops box shadows. `@layer base` draws it on every `:focus-visible`; a part
  * whose focus sits on an input inside it draws it with `has-focus-visible:` or `field-focus:`.
@@ -99,10 +58,15 @@
    * Only the entrance: the outline leaves at once, so it never trails the focus.
    */
   @media (prefers-reduced-motion: no-preference) {
-    animation: focus-outline-in 150ms ease-out;
+    animation: focus-outline-in var(--duration-normal) ease-out;
   }
 }
 
+/**
+ * Fades the ends of a horizontal scroller past which content hides, in CSS: a
+ * scroll-driven animation sets each end's width. Where it can't scroll, or
+ * the browser has no scroll-driven animations, nothing fades.
+ */
 @utility scroll-fade-x {
   @supports (animation-timeline: scroll()) {
     mask-image: linear-gradient(
@@ -116,7 +80,7 @@
       scroll-fade-start linear both,
       scroll-fade-end linear both;
     animation-timeline: scroll(self inline);
-    /* Unregistered properties switch halfway through each 1px range: an end fades as soon as content hides past it. */
+    /* Unregistered properties switch halfway through each 1px range: an end fades at once. */
     animation-range:
       0 1px,
       calc(100% - 1px) 100%;
@@ -205,6 +169,6 @@
   kbd,
   samp,
   pre {
-    font-family: var(--font-mono);
+    @apply font-mono;
   }
 }

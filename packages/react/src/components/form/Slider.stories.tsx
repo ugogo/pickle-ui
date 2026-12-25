@@ -35,27 +35,23 @@ const SCALE_COLUMNS = [
 ];
 
 function SliderMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  return <SliderPreview columnKey={column.key} rowKey={row.key} />;
-}
-
-function SliderPreview({ columnKey, rowKey }: { columnKey: string; rowKey: string }) {
-  const isRange = rowKey === 'range';
-  const isStepped = columnKey === 'stepped';
+  const isRange = row.key === 'range';
+  const isStepped = column.key === 'stepped';
   const max = isStepped ? 12 : 100;
   const value = isRange ? [max * 0.25, max * 0.75] : [max * 0.45];
 
   return (
     // `Review`'s pseudo-states parameter targets the thumb's input, which takes the focus.
-    <div className="w-full min-w-48" data-pseudo-focus={rowKey === 'focus' || undefined}>
+    <div className="w-full min-w-48" data-pseudo-focus={row.key === 'focus' || undefined}>
       <Slider
-        aria-label={`${rowKey} ${columnKey}`}
-        classNames={{ thumb: rowKey === 'hover' ? 'pseudo-hover' : undefined }}
+        aria-label={`${row.key} ${column.key}`}
+        classNames={{ thumb: row.key === 'hover' ? 'pseudo-hover' : undefined }}
         defaultValue={value}
-        disabled={rowKey === 'disabled'}
+        disabled={row.key === 'disabled'}
         max={max}
         step={isStepped ? 1 : undefined}
       >
-        {rowKey === 'labeled' ? (
+        {row.key === 'labeled' ? (
           <div className="mb-3 flex items-center justify-between">
             <Slider.Label>Intensity</Slider.Label>
             <Slider.Value />
@@ -118,7 +114,7 @@ export const Review: StoryDefinition = {
             {
               description: (
                 <>
-                  The <code>Slider.Control</code> padding. The visible track stays thin, but the
+                  The <code>slider-control</code> padding. The visible track stays thin, but the
                   grabbable region extends above and below it.
                 </>
               ),

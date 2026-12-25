@@ -21,13 +21,16 @@ export type FormFieldProps = Omit<React.ComponentProps<typeof View>, 'children'>
   description?: ReactNode;
   /** Replaces the error message React Hook Form holds for the field. */
   error?: ReactNode;
-  /** Names the control and focuses the field's first input when pressed, like the web's `<label>`. */
+  /**
+   * Names the control and focuses the field's first input when pressed, like the web's `<label>`.
+   * VoiceOver only reads a string: with an element, give the control an `accessibilityLabel`.
+   */
   label?: ReactNode;
   name?: string;
 };
 
 /**
- * A labelled field bound to `name`, like `Form.Field` in @pickle-ui/react:
+ * A labelled field bound to `name`, like the web `Form.Field`:
  * the label, the control, its description, then its error.
  */
 export function FormField({
@@ -47,7 +50,7 @@ export function FormField({
     disabled: !name,
     name,
   });
-  const errorMessage = error ?? getErrorMessage(name && get(errors, name));
+  const errorMessage = error || getErrorMessage(name && get(errors, name));
   const labelId = useId();
   const labelProps = label
     ? {
@@ -64,7 +67,9 @@ export function FormField({
           {label}
         </FormLabel>
       ) : null}
-      <FormFieldContext value={{ inputs, labelProps, name }}>{children}</FormFieldContext>
+      <FormFieldContext value={{ inputs, invalid: Boolean(error), labelProps, name }}>
+        {children}
+      </FormFieldContext>
       {description ? <FormDescription>{description}</FormDescription> : null}
       {errorMessage ? <FormError>{errorMessage}</FormError> : null}
     </View>

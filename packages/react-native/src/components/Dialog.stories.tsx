@@ -47,13 +47,7 @@ const SIZE_ROWS: (ComponentMatrixRow & { key: DialogSize })[] = [
   { description: 'max-w-2xl', key: 'lg', label: 'Large' },
 ];
 
-const profileSchema = z.object({
-  name: z.string().trim().min(1, 'Enter your name.'),
-  username: z.string().trim().min(2, 'Use at least 2 characters.'),
-});
-
 const CONTENT_ROWS: ComponentMatrixRow[] = [
-  { description: 'Header, body text and one action', key: 'basic', label: 'Basic' },
   {
     description: 'showCloseButton={false}, two actions',
     key: 'no-close',
@@ -95,12 +89,8 @@ function ContentCell({ row }: ComponentMatrixCellProps) {
   );
 }
 
-/** A `Form` around the header, panel and footer, so `Form.Button` in the footer submits it. */
 function FormContent() {
-  const form = useForm<z.infer<typeof profileSchema>>({
-    defaultValues: { name: 'Ada Lovelace', username: 'ada' },
-    resolver: zodResolver(profileSchema),
-  });
+  const form = useForm({ defaultValues: { name: 'Ada Lovelace', username: 'ada' } });
 
   return (
     <Form className="shrink gap-4" form={form} onSubmit={() => {}}>
@@ -187,7 +177,6 @@ function NestedDialog() {
           </Dialog>
           <Dialog open>
             <Dialog.Content
-              // As the web's `initialFocus={false}`: it would take focus.
               onOpenAutoFocus={(event) => event.preventDefault()}
               portalProps={portalProps}
               size="sm"
@@ -234,7 +223,6 @@ function SizeCell({ row }: ComponentMatrixCellProps) {
 }
 
 const CONTENTS: Record<string, React.ComponentType> = {
-  basic: BasicContent,
   form: FormContent,
   long: LongContent,
   'no-close': NoCloseContent,
@@ -281,13 +269,26 @@ export const WithForm: StoryDefinition = {
       ),
     });
 
+    // Drops the edits a cancel left.
+    const handleOpenChange = (next: boolean) => {
+      setOpen(next);
+      if (next) form.reset();
+    };
+
     return (
-      <Dialog onOpenChange={setOpen} open={open}>
+      <Dialog onOpenChange={handleOpenChange} open={open}>
         <Dialog.Trigger className="self-start" variant="outline">
           Edit profile
         </Dialog.Trigger>
         <Dialog.Content>
-          <Form className="shrink gap-4" form={form} onSubmit={() => setOpen(false)}>
+          <Form
+            className="shrink gap-4"
+            form={form}
+            onSubmit={(values) => {
+              form.reset(values);
+              setOpen(false);
+            }}
+          >
             <Dialog.Header>
               <Dialog.Title>Edit profile</Dialog.Title>
               <Dialog.Description>Make changes, then save when you are done.</Dialog.Description>

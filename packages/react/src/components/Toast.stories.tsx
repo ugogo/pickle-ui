@@ -171,6 +171,8 @@ export const WithPromise: StoryDefinition = {
  * `actionProps` adds a button to the toast, here to close it.
  */
 export const WithManager: StoryDefinition = {
+  // On its own page: every provider of a page shows the global manager's toasts.
+  parameters: { docs: { story: { height: '12rem', inline: false } } },
   render: () => (
     <Toast.Provider position="top-center">
       <Button

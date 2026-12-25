@@ -50,12 +50,6 @@ const preview: Preview = {
     theme: 'light',
   },
   parameters: {
-    controls: {
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
-      },
-    },
     docs: { page: DocsPage },
   },
   // A docs page per component, generated from its comments, examples and types.

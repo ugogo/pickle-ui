@@ -35,11 +35,6 @@ describe('BottomSheet', () => {
 
     expect(sheet).toHaveAccessibleDescription('Review your items.');
     expect(sheet).toHaveAttribute('data-slot', 'bottom-sheet-content');
-    expect(screen.getByRole('heading', { name: 'Cart' })).toHaveAttribute(
-      'data-slot',
-      'bottom-sheet-title',
-    );
-    expect(document.querySelector('[data-slot=bottom-sheet-backdrop]')).toBeTruthy();
   });
 
   it('names every part it builds on Drawer with its own slot', async () => {
@@ -49,7 +44,7 @@ describe('BottomSheet', () => {
     const sheet = await openSheet();
 
     expect(trigger).toHaveAttribute('data-slot', 'bottom-sheet-trigger');
-    for (const part of ['backdrop', 'header', 'description', 'panel', 'footer']) {
+    for (const part of ['backdrop', 'title', 'header', 'description', 'panel', 'footer']) {
       expect(document.querySelector(`[data-slot=bottom-sheet-${part}]`)).toBeTruthy();
     }
     for (const name of ['Close', 'Keep shopping']) {
@@ -104,6 +99,23 @@ describe('BottomSheet', () => {
 
       expect(panel).not.toHaveAttribute('data-base-ui-swipe-ignore');
       expect(panel.classList.contains('overflow-hidden')).toBe(!scrolls);
+    },
+  );
+
+  it.each([{ defaultSnapPoint: null }, { snapPoint: null }])(
+    'scrolls the panel of a sheet fully raised by a null snap point (%o)',
+    async (props) => {
+      render(
+        <BottomSheet snapPoints={[0.5, 1]} {...props}>
+          <BottomSheet.Trigger>Open cart</BottomSheet.Trigger>
+          <BottomSheet.Content>
+            <BottomSheet.Title>Cart</BottomSheet.Title>
+            <BottomSheet.Panel>Two items</BottomSheet.Panel>
+          </BottomSheet.Content>
+        </BottomSheet>,
+      );
+
+      expect(within(await openSheet()).getByText('Two items')).not.toHaveClass('overflow-hidden');
     },
   );
 

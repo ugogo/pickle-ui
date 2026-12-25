@@ -1,35 +1,12 @@
 'use client';
 
-import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
+import { useFieldToggle, type WithoutAriaInvalid } from './Form.context';
 import { Switch, type SwitchProps } from './Switch';
 
 type FormSwitchProps = WithoutAriaInvalid<SwitchProps>;
 
-function FormSwitch({ name, ...props }: FormSwitchProps) {
-  const field = useFieldValue({
-    defaultValue: props.defaultChecked ?? false,
-    name,
-  });
-
-  const controlProps = useFieldControl({ disabled: props.disabled, name: field.name });
-
-  return (
-    <Switch
-      {...props}
-      {...controlProps}
-      checked={Boolean(field.value)}
-      inputRef={field.ref}
-      name={field.name}
-      onBlur={(event) => {
-        field.onBlur();
-        props.onBlur?.(event);
-      }}
-      onCheckedChange={(checked, eventDetails) => {
-        field.onChange(checked);
-        props.onCheckedChange?.(checked, eventDetails);
-      }}
-    />
-  );
+function FormSwitch(props: FormSwitchProps) {
+  return <Switch {...props} {...useFieldToggle(props)} />;
 }
 
 export { FormSwitch };

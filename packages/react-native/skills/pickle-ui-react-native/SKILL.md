@@ -10,7 +10,7 @@ The package documents its installed version. Paths below start at `node_modules/
 ## Steps
 
 1. **Check the setup.** The app's global stylesheet imports `@pickle-ui/react-native/styles.css`, `metro.config.js` wraps its config in `withUniwindConfig`, and the root layout renders a `PortalHost` after its screens and passes the safe area to `Uniwind.updateInsets`. If any is missing, apply all of `README.md` § Install.
-2. **Pick the components** from the table of `skills/pickle-ui-react-native/references/components.md`. It lists every export with its subpath, parts, props and variant values. A web component missing from it (`Menu`, `Select`, `Toast`, …) doesn't exist here: build it from the exports and token classes.
+2. **Pick the components** from the table of `skills/pickle-ui-react-native/references/components.md`. It lists every export with its subpath, parts, props and variant values. A web component missing from it (`Select`, `Toast`, `Tooltip`, …) doesn't exist here: build it from the exports and token classes.
 3. **Read the list under that table** for each component you use: it says where native differs from the web. `references/theming.md` covers token overrides and brand colors.
 4. **Read each component's examples**: `src/components/<Name>.stories.tsx` (`form/<Name>` for a form control, `layout/<Name>` for `Flex`, `Grid` and the stacks). Start at `export const Default`: every story from there to `Review` is a composition to copy, and the code above it serves `Review`. `src/recipes/Recipes.stories.tsx` holds compositions of several components. Stories import from `./<Name>`: in an app, import from the subpath.
 5. **Read the source for a prop the stories don't show**: `<Name>.tsx` beside the stories.

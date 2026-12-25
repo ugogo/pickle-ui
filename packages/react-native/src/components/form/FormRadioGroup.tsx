@@ -1,24 +1,17 @@
-import { useFieldLabel, useFieldValue } from './Form.context';
-import { RadioGroup, type RadioGroupProps } from './RadioGroup';
+import { useFieldSelection } from './Form.context';
+import { RadioGroup, RadioGroupInvalidContext, type RadioGroupProps } from './RadioGroup';
 
 export type FormRadioGroupProps = Omit<RadioGroupProps, 'value'> & {
   name?: string;
 };
 
-function FormRadioGroupRoot({ name, onValueChange, ...props }: FormRadioGroupProps) {
-  const { field } = useFieldValue({ defaultValue: props.defaultValue, name });
-  const labelProps = useFieldLabel(props);
+function FormRadioGroupRoot(props: FormRadioGroupProps) {
+  const { invalid, ...selection } = useFieldSelection(props);
 
   return (
-    <RadioGroup
-      {...labelProps}
-      {...props}
-      onValueChange={(value) => {
-        field.onChange(value);
-        onValueChange?.(value);
-      }}
-      value={field.value}
-    />
+    <RadioGroupInvalidContext value={invalid}>
+      <RadioGroup {...selection} />
+    </RadioGroupInvalidContext>
   );
 }
 

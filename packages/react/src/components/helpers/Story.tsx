@@ -10,9 +10,9 @@ type AnatomyLegendItem = {
   title: string;
 };
 
-type ComponentMatrixCellProps = {
-  column: ComponentMatrixColumn;
-  row: ComponentMatrixRow;
+type ComponentMatrixCellProps<Columns = ComponentMatrixColumn[], Rows = ComponentMatrixRow[]> = {
+  column: Columns extends (infer Column)[] ? Column : never;
+  row: Rows extends (infer Row)[] ? Row : never;
 };
 
 type ComponentMatrixColumn = {
@@ -21,13 +21,12 @@ type ComponentMatrixColumn = {
   label: string;
 };
 
-type ComponentMatrixProps = {
-  Cell: ComponentType<ComponentMatrixCellProps>;
+type ComponentMatrixProps<Column, Row> = {
+  Cell: ComponentType<{ column: Column; row: Row }>;
   cellClassName?: string;
   cellWidth?: string;
-  className?: string;
-  columns: ComponentMatrixColumn[];
-  rows: ComponentMatrixRow[];
+  columns: Column[];
+  rows: Row[];
   /** Names the matrix when its section holds several. */
   title?: string;
 };
@@ -38,7 +37,6 @@ type ComponentMatrixRow = {
   label: string;
 };
 
-/** The sections of a `Review`, in the order they come in. */
 type SectionTitle = 'Edge cases' | 'Sizes' | 'Variants and states';
 
 /** Dashed fill for an enlarged hit area, on the component and in its legend swatch. */
@@ -102,7 +100,7 @@ function Layout({
   title: string;
 }) {
   return (
-    <div className="bg-background text-foreground min-h-screen font-sans" data-story-review="">
+    <div data-story-review="">
       <div className={cn('mx-auto px-8 py-12', className)}>
         <header className="mb-12">
           <Text as="h1" variant="h1">
@@ -115,20 +113,14 @@ function Layout({
   );
 }
 
-function Matrix({
+function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatrixRow>({
   Cell,
   cellClassName,
-  cellWidth = 'minmax(8rem, 1fr)',
-  className,
+  cellWidth = '8rem',
   columns,
   rows,
   title,
-}: ComponentMatrixProps) {
-  const resolvedCellWidth =
-    cellWidth.includes('fr') || cellWidth.includes('minmax(')
-      ? cellWidth
-      : `minmax(${cellWidth}, 1fr)`;
-
+}: ComponentMatrixProps<Column, Row>) {
   return (
     <div>
       {title ? (
@@ -136,11 +128,11 @@ function Matrix({
           {title}
         </Text>
       ) : null}
-      <div className={cn('border-border overflow-x-auto rounded-lg border', className)}>
+      <div className="border-border overflow-x-auto rounded-lg border">
         <div
           className="grid"
           style={{
-            gridTemplateColumns: `10rem repeat(${columns.length}, ${resolvedCellWidth})`,
+            gridTemplateColumns: `10rem repeat(${columns.length}, minmax(${cellWidth}, 1fr))`,
           }}
         >
           <div className="border-border bg-muted/30 border-r border-b p-4" />
@@ -175,7 +167,7 @@ function Matrix({
                   {row.label}
                 </Text>
                 {row.description ? (
-                  <Text as="div" className="mt-1 max-w-40" tone="muted" variant="small">
+                  <Text as="div" className="mt-1" tone="muted" variant="small">
                     {row.description}
                   </Text>
                 ) : null}
@@ -222,9 +214,4 @@ const Story = Object.assign(Layout, {
 });
 
 export { hitAreaClassName, Story };
-export type {
-  AnatomyLegendItem,
-  ComponentMatrixCellProps,
-  ComponentMatrixColumn,
-  ComponentMatrixRow,
-};
+export type { ComponentMatrixCellProps, ComponentMatrixColumn, ComponentMatrixRow };

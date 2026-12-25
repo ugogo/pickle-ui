@@ -29,25 +29,16 @@ const SIDE_COLUMNS: {
   { key: 'left', label: 'Left' },
 ];
 
-const TRIGGER_ROWS = [
-  { key: 'text', label: 'Text trigger' },
-  { key: 'icon', label: 'Icon-only trigger' },
-];
+const CONTENT_ROWS = [{ key: 'content', label: 'Content' }];
 
-function TooltipMatrixCell({ column, row }: ComponentMatrixCellProps) {
+function TooltipMatrixCell({ column }: ComponentMatrixCellProps) {
   return (
     <Story.Frame className="flex h-32 items-center justify-center">
       {(container) => (
         <Tooltip open>
-          {row.key === 'icon' ? (
-            <Tooltip.Trigger
-              render={<Button aria-label="Copy link" size="icon" variant="outline" />}
-            >
-              <IconCopy />
-            </Tooltip.Trigger>
-          ) : (
-            <Tooltip.Trigger render={<Button variant="outline" />}>Copy</Tooltip.Trigger>
-          )}
+          <Tooltip.Trigger render={<Button aria-label="Copy link" size="icon" variant="outline" />}>
+            <IconCopy />
+          </Tooltip.Trigger>
           <Tooltip.Content
             portalProps={{ container }}
             side={column.key as TooltipContentProps['side']}
@@ -123,7 +114,7 @@ export const Review: StoryDefinition = {
           Cell={TooltipMatrixCell}
           cellClassName="p-0"
           columns={SIDE_COLUMNS}
-          rows={TRIGGER_ROWS}
+          rows={CONTENT_ROWS}
         />
       </Story.Section>
     </Story.Layout>

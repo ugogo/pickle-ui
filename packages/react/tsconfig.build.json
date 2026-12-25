@@ -3,12 +3,11 @@
   "compilerOptions": {
     "customConditions": []
   },
-  "include": ["src"],
   "exclude": [
-    "src/**/*.stories.ts",
     "src/**/*.stories.tsx",
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
-    "src/components/helpers/Story*.tsx"
+    "src/components/helpers/Story*.tsx",
+    "src/test-setup.ts"
   ]
 }

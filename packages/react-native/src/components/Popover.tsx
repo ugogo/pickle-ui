@@ -28,7 +28,6 @@ const popover = tv({
       // overlay notes on `ScrollView`).
       'web:max-h-(--radix-popover-content-available-height) web:overflow-y-auto',
     ],
-    description: 'font-sans',
     header: 'gap-1',
     // Native only: catches the presses outside the popover. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
@@ -95,10 +94,8 @@ function PopoverContent({
   );
 }
 
-function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
-  return (
-    <Text className={styles.description({ className })} tone="muted" variant="body" {...props} />
-  );
+function PopoverDescription(props: PopoverDescriptionProps) {
+  return <Text tone="muted" variant="body" {...props} />;
 }
 
 function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
@@ -123,13 +120,13 @@ function PopoverTrigger({ ref, ...props }: PopoverTriggerProps) {
   const triggerRef = use(OpenStateContext)?.triggerRef;
 
   return (
-    <Trigger asChild ref={composeRefs<OpenableRef>(triggerRef, ref as Ref<OpenableRef>)}>
+    <Trigger asChild ref={composeRefs(triggerRef, ref as Ref<OpenableRef>)}>
       <Button {...props} />
     </Trigger>
   );
 }
 
-/** Content that opens next to its trigger and leaves the screen usable. */
+/** Content that opens next to its trigger. A press outside closes it. */
 const Popover = Object.assign(PopoverRoot, {
   Close: PopoverClose,
   Content: PopoverContent,

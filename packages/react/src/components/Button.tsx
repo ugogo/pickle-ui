@@ -112,14 +112,12 @@ const buttonVariants = tv({
       secondary: [
         'border-transparent bg-secondary text-secondary-foreground',
         'hover:bg-secondary/90',
-        'data-pressed:bg-secondary/90',
         '*:data-[slot=button-loading-indicator]:text-secondary-foreground',
         '[:active,[data-pressed]]:bg-secondary/80',
       ],
       'secondary-destructive': [
         'border-transparent bg-destructive-subtle text-destructive-subtle-foreground',
         'hover:bg-destructive-subtle/90',
-        'data-pressed:bg-destructive-subtle/90',
         '*:data-[slot=button-loading-indicator]:text-destructive-subtle-foreground',
         '[:active,[data-pressed]]:bg-destructive-subtle/80',
       ],
@@ -132,11 +130,7 @@ export interface ButtonProps
   loading?: boolean;
 }
 
-/**
- * Icon-only buttons need an explicit `size="icon"` (or `icon-*`) and
- * `aria-label`. Use `render` to render a semantic element such as an anchor
- * while keeping button styling: `<Button render={<a href="/docs" />}>`.
- */
+/** Runs an action, or links to a page through `render`. */
 function Button({
   children,
   className,
@@ -162,11 +156,7 @@ function Button({
       <>
         {children}
         {loading ? (
-          <Spinner
-            aria-hidden
-            className="pointer-events-none absolute"
-            data-slot="button-loading-indicator"
-          />
+          <Spinner aria-hidden className="absolute" data-slot="button-loading-indicator" />
         ) : null}
       </>
     ),
@@ -187,7 +177,7 @@ function Button({
     'data-slot': 'button',
     'data-variant': variant,
     disabled: isDisabled,
-    onClick: isBlocked ? (event: React.MouseEvent) => event.preventDefault() : undefined,
+    onClickCapture: isBlocked ? preventClick : undefined,
     tabIndex: isBlocked ? -1 : undefined,
     type: isNativeButton ? (type ?? 'button') : type,
   };
@@ -231,6 +221,12 @@ function getIconSides(children: React.ReactNode) {
     end: isIcon(items[items.length - 1]) && hasLabel(items.slice(0, -1)),
     start: isIcon(items[0]) && hasLabel(items.slice(1)),
   };
+}
+
+// In the capture phase, so no `onClick` runs: not the button's, the rendered element's or a parent's.
+function preventClick(event: React.MouseEvent) {
+  event.preventDefault();
+  event.stopPropagation();
 }
 
 export { Button, buttonVariants };

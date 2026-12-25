@@ -30,7 +30,6 @@ const STATE_COLUMNS = [
 
 const TYPE_ROWS = [
   { description: 'General text input', key: 'text', label: 'Text' },
-  { description: 'Keyboard for email', key: 'email', label: 'Email' },
   { description: 'Masked text entry', key: 'password', label: 'Password' },
 ];
 
@@ -49,16 +48,9 @@ function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
     <Input
       accessibilityLabel={`${row.label} ${column.label}`}
       className={column.key === 'focus' ? 'pseudo-focus' : undefined}
-      defaultValue={
-        ['filled', 'focus'].includes(column.key)
-          ? row.key === 'email'
-            ? 'hello@pickle.dev'
-            : 'Pickle UI'
-          : undefined
-      }
+      defaultValue={['filled', 'focus'].includes(column.key) ? 'Pickle UI' : undefined}
       disabled={column.key === 'disabled'}
       invalid={isInvalid}
-      keyboardType={row.key === 'email' ? 'email-address' : 'default'}
       placeholder={isInvalid ? 'Check this value' : row.label}
       secureTextEntry={row.key === 'password'}
     />

@@ -38,8 +38,7 @@ export function FormRoot<FormValues extends FieldValues = FieldValues, Output = 
   onSubmit,
   ...props
 }: FormProps<FormValues, Output>) {
-  // React Hook Form sets `isSubmitting` before its first await: a second
-  // call sees it.
+  // Set before React Hook Form's first await, so the render before the next event shows it.
   const submit = () => {
     if (!onSubmit || form.formState.isSubmitting) return;
     void form.handleSubmit(onSubmit)();

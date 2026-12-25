@@ -3,14 +3,11 @@ import { type Insets, Pressable, Text, View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
 
-// Same variants, sizes and dimensions as `Button` in @pickle-ui/react on a
-// phone, with the same text sizes. `hitSlop` stretches every size to a
-// 44pt touch target, like the web's `pointer-coarse` hit area.
 const button = tv({
   compoundVariants: [{ className: { label: 'underline' }, pressed: true, variant: 'link' }],
-  defaultVariants: { size: 'md', variant: 'default' },
   slots: {
     base: 'flex-row items-center justify-center gap-2 rounded-lg border disabled:opacity-64',
     // The web's 1px inner highlight on solid buttons. Uniwind draws
@@ -29,13 +26,23 @@ const button = tv({
       icon: { base: 'size-8', label: 'text-sm' },
       'icon-lg': { base: 'size-9', label: 'text-sm' },
       'icon-sm': { base: 'size-7', label: 'text-sm' },
-      'icon-xl': { base: 'size-10', label: 'text-sm' },
-      'icon-xs': { base: 'size-6 rounded-md', highlight: 'rounded-md', label: 'text-sm' },
+      'icon-xl': { base: 'size-10', label: 'text-sm', spinner: 'size-4.5' },
+      'icon-xs': {
+        base: 'size-6 rounded-md',
+        highlight: 'rounded-md',
+        label: 'text-sm',
+        spinner: 'size-3.5',
+      },
       lg: { base: 'h-9 px-3.5', label: 'text-sm' },
       md: { base: 'h-8 px-3', label: 'text-sm' },
       sm: { base: 'h-7 gap-1.5 px-2.5', label: 'text-sm' },
-      xl: { base: 'h-10 px-4', label: 'text-base' },
-      xs: { base: 'h-6 gap-1 rounded-md px-2', highlight: 'rounded-md', label: 'text-xs' },
+      xl: { base: 'h-10 px-4', label: 'text-base', spinner: 'size-4.5' },
+      xs: {
+        base: 'h-6 gap-1 rounded-md px-2',
+        highlight: 'rounded-md',
+        label: 'text-xs',
+        spinner: 'size-3.5',
+      },
     },
     variant: {
       default: {
@@ -153,9 +160,8 @@ const iconEndPadding: Partial<Record<string, string>> = {
   xs: 'pe-1.5',
 };
 
-/** An icon alone needs an `icon` size and an `accessibilityLabel`. */
+/** Runs an action when pressed. */
 export function Button({
-  accessibilityState,
   children,
   className,
   disabled,
@@ -173,11 +179,7 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{
-        ...accessibilityState,
-        busy: loading,
-        disabled: isDisabled,
-      }}
+      aria-busy={loading}
       // Before `className`, so a consumer's padding replaces the trim.
       className={styles.base({
         className: [
@@ -197,8 +199,8 @@ export function Button({
           ) : null}
           {/* While loading, the content stays in place, invisible, so the
               button keeps its width under the spinner. */}
-          {Children.map(children, (child) =>
-            typeof child === 'string' || typeof child === 'number' ? (
+          {Children.map(joinText(children), (child) =>
+            typeof child === 'string' ? (
               <Text
                 className={styles.label({
                   className: [loading && 'opacity-0', labelClassName],
@@ -207,13 +209,11 @@ export function Button({
               >
                 {child}
               </Text>
-            ) : isValidElement(child) ? (
-              loading ? (
-                <View className="opacity-0">{child}</View>
-              ) : (
-                child
-              )
-            ) : null,
+            ) : loading ? (
+              <View className="opacity-0">{child}</View>
+            ) : (
+              child
+            ),
           )}
           {loading ? (
             <View className="absolute">

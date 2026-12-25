@@ -23,7 +23,7 @@ const radioGroup = tv({
     ],
     item: [
       field.control,
-      'peer group/radio border-input bg-background',
+      'group/radio border-input bg-background',
       'dark:not-data-checked:bg-input/32',
       'cursor-pointer justify-center rounded-full border',
       'transition-[border-color]',

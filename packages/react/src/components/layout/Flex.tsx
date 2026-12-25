@@ -37,7 +37,6 @@ function Flex({
   gapX,
   gapY,
   justify,
-  ref,
   wrap,
   ...props
 }: FlexProps) {
@@ -47,7 +46,6 @@ function Flex({
     <Component
       className={flex({ align, className, direction, gap, gapX, gapY, justify, wrap })}
       data-slot="flex"
-      ref={ref}
       {...props}
     />
   );

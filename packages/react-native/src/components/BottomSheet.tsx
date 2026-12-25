@@ -1,6 +1,6 @@
 import { BottomSheet as ExpoBottomSheet, Host, RNHostView, type SnapPoint } from '@expo/ui';
 import { PortalHost } from '@rn-primitives/portal';
-import { createContext, use, useId, useMemo } from 'react';
+import { createContext, use, useId } from 'react';
 import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { useColorToken } from '../hooks/useColorToken';
@@ -72,9 +72,7 @@ export type BottomSheetCloseProps = ButtonProps;
 export type BottomSheetContentProps = React.ComponentProps<typeof View> & {
   /** Accessible name of the close icon button. Defaults to `"Close"`. */
   closeLabel?: string;
-  /**
-   * Renders a close icon button in the top-right corner. Defaults to `false`.
-   */
+  /** Renders a close icon button in the top-right corner. Defaults to `false`. */
   showCloseButton?: boolean;
 };
 
@@ -177,7 +175,6 @@ function BottomSheetContent({
       isPresented={open}
       // A swipe, a tap on the backdrop or Android's back button.
       onDismiss={() => setOpen(false)}
-      // The web draws its own grabber, where iOS draws the system's.
       showDragIndicator={Platform.OS !== 'web'}
       snapPoints={snapPoints?.map(toSnapPoint)}
     >
@@ -258,15 +255,8 @@ function BottomSheetRoot({
   ...props
 }: BottomSheetProps) {
   const [open, setOpen] = useControllableState(props.open, defaultOpen, onOpenChange);
-  const value = useMemo(
-    // An empty list is no snap points, as Expo UI reads it.
-    () => ({
-      open,
-      setOpen,
-      snapPoints: snapPoints?.length ? snapPoints : undefined,
-    }),
-    [open, setOpen, snapPoints],
-  );
+  // An empty list is no snap points, as Expo UI reads it.
+  const value = { open, setOpen, snapPoints: snapPoints?.length ? snapPoints : undefined };
 
   return <BottomSheetContext value={value}>{children}</BottomSheetContext>;
 }
@@ -310,12 +300,10 @@ function keepWebSheetDraggable(node: unknown) {
   return () => panel.removeEventListener('animationend', onAnimationEnd);
 }
 
-/** A snap point's height in points: a fraction up to 1, points beyond. */
 function toHeight(snapPoint: number, windowHeight: number) {
   return snapPoint <= 1 ? snapPoint * windowHeight : snapPoint;
 }
 
-/** A snap point as Expo UI takes it: a fraction up to 1, points beyond. */
 function toSnapPoint(snapPoint: number): SnapPoint {
   return snapPoint <= 1 ? { fraction: snapPoint } : { height: snapPoint };
 }

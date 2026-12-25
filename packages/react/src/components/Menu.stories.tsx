@@ -53,23 +53,17 @@ const SIDE_ROWS = [
   { description: 'Left of the trigger', key: 'left', label: 'Left' },
 ];
 
-const ITEM_COLUMNS: { key: string; label: string; props: { disabled?: boolean } }[] = [
+const ITEM_COLUMNS = [
   { key: 'default', label: 'Default', props: {} },
   // Base UI sets the attribute on the item under the pointer or the keyboard's focus.
-  {
-    key: 'highlighted',
-    label: 'Highlighted',
-    props: { 'data-highlighted': '' } as { disabled?: boolean },
-  },
+  { key: 'highlighted', label: 'Highlighted', props: { 'data-highlighted': '' } },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
 const ITEM_ROWS = [{ description: 'Every kind of item', key: 'items', label: 'Items' }];
 
-const ITEM_PROPS = Object.fromEntries(ITEM_COLUMNS.map(({ key, props }) => [key, props]));
-
-function MenuItemsCell({ column }: ComponentMatrixCellProps) {
-  const props = ITEM_PROPS[column.key];
+function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>) {
+  const { props } = column;
 
   return (
     <Story.Frame className="flex h-84 justify-center pt-4">
@@ -255,14 +249,12 @@ export const WithCheckboxAndRadioItems: StoryDefinition = {
             </Menu.CheckboxItem>
           </Menu.Group>
           <Menu.Separator />
-          <Menu.Group>
+          <Menu.RadioGroup onValueChange={setTheme} value={theme}>
             <Menu.GroupLabel>Theme</Menu.GroupLabel>
-            <Menu.RadioGroup onValueChange={(value) => setTheme(value as string)} value={theme}>
-              <Menu.RadioItem value="light">Light</Menu.RadioItem>
-              <Menu.RadioItem value="dark">Dark</Menu.RadioItem>
-              <Menu.RadioItem value="system">System</Menu.RadioItem>
-            </Menu.RadioGroup>
-          </Menu.Group>
+            <Menu.RadioItem value="light">Light</Menu.RadioItem>
+            <Menu.RadioItem value="dark">Dark</Menu.RadioItem>
+            <Menu.RadioItem value="system">System</Menu.RadioItem>
+          </Menu.RadioGroup>
         </Menu.Content>
       </Menu>
     );

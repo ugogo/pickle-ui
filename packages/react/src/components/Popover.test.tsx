@@ -46,18 +46,16 @@ describe('Popover', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
-  it('renders in the portal container with an anchor and alignOffset', async () => {
+  it('renders in the portal container', async () => {
     const container = document.createElement('div');
-    const anchor = document.createElement('div');
 
-    document.body.append(container, anchor);
-    renderPopover({ alignOffset: 8, anchor, portalProps: { container } });
+    document.body.append(container);
+    renderPopover({ portalProps: { container } });
     fireEvent.click(screen.getByRole('button', { name: 'Share' }));
 
     const popup = await screen.findByRole('dialog');
 
     expect(container).toContainElement(popup);
     container.remove();
-    anchor.remove();
   });
 });

@@ -1,36 +1,22 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { useForm } from 'react-hook-form';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { z } from 'zod/v4';
 
 import { CheckboxCards } from './CheckboxCards';
 import { Form } from './Form';
 
 describe('CheckboxCards', () => {
-  it('names the group and each card from its text', async () => {
-    await render(
-      <CheckboxCards accessibilityLabel="Diet">
-        <CheckboxCards.Item value="cheese">
-          <View testID="icon" />
-          Cheese
-        </CheckboxCards.Item>
-        <CheckboxCards.Item value="eggs">Eggs</CheckboxCards.Item>
-      </CheckboxCards>,
-    );
-
-    expect(screen.getByLabelText('Diet')).toHaveProp('role', 'group');
-    expect(screen.getByRole('checkbox', { name: 'Cheese' })).toBeOnTheScreen();
-    expect(screen.getByRole('checkbox', { name: 'Eggs' })).toBeOnTheScreen();
-    expect(screen.getByTestId('icon')).toBeOnTheScreen();
-  });
-
   it('checks every card the user presses, and unchecks one pressed again', async () => {
+    const onPress = jest.fn();
     const onValueChange = jest.fn();
     await render(
       <CheckboxCards defaultValue={['cheese']} onValueChange={onValueChange}>
         <CheckboxCards.Item value="cheese">Cheese</CheckboxCards.Item>
-        <CheckboxCards.Item value="eggs">Eggs</CheckboxCards.Item>
+        <CheckboxCards.Item onPress={onPress} value="eggs">
+          Eggs
+        </CheckboxCards.Item>
       </CheckboxCards>,
     );
 
@@ -38,6 +24,7 @@ describe('CheckboxCards', () => {
     expect(screen.getByRole('checkbox', { name: 'Cheese' })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'Eggs' })).toBeChecked();
     expect(onValueChange).toHaveBeenLastCalledWith(['cheese', 'eggs']);
+    expect(onPress).toHaveBeenCalledTimes(1);
 
     await fireEvent.press(screen.getByText('Cheese'));
     expect(screen.getByRole('checkbox', { name: 'Cheese' })).not.toBeChecked();

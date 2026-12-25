@@ -6,13 +6,14 @@ import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
 import { FormLabel } from './FormLabel';
 
-// Same sizes as `RadioGroup` in @pickle-ui/react.
 const radioGroup = tv({
   slots: {
     base: 'gap-2',
     control: 'border-input bg-background items-center justify-center rounded-full border',
     indicator: 'bg-primary rounded-full',
     item: 'disabled:opacity-64',
+    // The label is measured at the row's full width unless it shrinks.
+    label: 'shrink',
   },
   variants: {
     checked: {
@@ -36,20 +37,20 @@ const radioGroup = tv({
 
 const styles = radioGroup();
 
-// Stretches the circle to a 44pt touch target, vertically only when a label widens it.
+// Stretches the circle to a 44pt touch target.
 const controlHitSlop = { md: 14, sm: 15 } as const;
-const fieldHitSlop = {
-  md: { bottom: 14, top: 14 },
-  sm: { bottom: 15, top: 15 },
-} as const;
+// Half the gap between rows: any further, a tap on a row's last points would pick the next one.
+const fieldHitSlop = { bottom: 4, top: 4 } as const;
 
 type RadioGroupContextValue = {
   disabled: boolean;
   onSelect: (value: string) => void;
-  value: string | undefined;
+  value: null | string | undefined;
 };
 
 const RadioGroupContext = createContext<null | RadioGroupContextValue>(null);
+/** Marks every option of a `RadioCards` or of a form field as invalid. */
+const RadioGroupInvalidContext = createContext(false);
 
 export type RadioGroupItemProps = Omit<
   React.ComponentProps<typeof Pressable>,
@@ -70,20 +71,22 @@ export type RadioGroupProps<Value extends string = string> = React.ComponentProp
   defaultValue?: Value;
   disabled?: boolean;
   onValueChange?: (value: Value) => void;
-  value?: Value;
+  /** The `value` of the picked item. `null` picks none. */
+  value?: null | Value;
 };
 
 function RadioGroupItem({
-  accessibilityState,
   className,
   classNames,
   invalid = false,
   label,
+  onPress,
   size = 'md',
   value,
   ...props
 }: RadioGroupItemProps) {
   const group = use(RadioGroupContext);
+  const groupInvalid = use(RadioGroupInvalidContext);
   if (!group) throw new Error('RadioGroup.Item must be inside a RadioGroup.');
 
   const checked = group.value === value;
@@ -91,26 +94,31 @@ function RadioGroupItem({
 
   return (
     <Pressable
-      accessibilityState={{ ...accessibilityState, checked, disabled }}
       aria-checked={checked}
-      aria-disabled={disabled}
       className={styles.item({
         className: label ? classNames?.field : undefined,
         labelled: Boolean(label),
       })}
-      hitSlop={label ? fieldHitSlop[size] : controlHitSlop[size]}
-      onPress={() => group.onSelect(value)}
+      hitSlop={label ? fieldHitSlop : controlHitSlop[size]}
+      onPress={(event) => {
+        onPress?.(event);
+        group.onSelect(value);
+      }}
       role="radio"
       {...props}
       // After the spread, so the group's `disabled` reaches the item.
       disabled={disabled}
     >
-      <View className={styles.control({ checked, className, invalid, size })}>
+      <View
+        className={styles.control({ checked, className, invalid: invalid || groupInvalid, size })}
+      >
         <Pop visible={checked}>
           <View className={styles.indicator({ className: classNames?.indicator, size })} />
         </Pop>
       </View>
-      {label ? <FormLabel className={classNames?.label}>{label}</FormLabel> : null}
+      {label ? (
+        <FormLabel className={styles.label({ className: classNames?.label })}>{label}</FormLabel>
+      ) : null}
     </Pressable>
   );
 }
@@ -123,18 +131,19 @@ function RadioGroupRoot<Value extends string>({
   value,
   ...props
 }: RadioGroupProps<Value>) {
-  // `value` stays out of the spread: a `View` has none.
-  const [selected, setSelected] = useControllableState<string | undefined>(
+  const [selected, setSelected] = useControllableState<null | Value, undefined | Value>(
     value,
     defaultValue,
-    onValueChange as ((value: string | undefined) => void) | undefined,
+    (next) => {
+      if (next !== null) onValueChange?.(next);
+    },
   );
 
   const context = useMemo(
     () => ({
       disabled,
       onSelect: (next: string) => {
-        if (next !== selected) setSelected(next);
+        if (next !== selected) setSelected(next as Value);
       },
       value: selected,
     }),
@@ -153,4 +162,4 @@ const RadioGroup = Object.assign(RadioGroupRoot, {
   Item: RadioGroupItem,
 });
 
-export { RadioGroup, RadioGroupItem };
+export { RadioGroup, RadioGroupContext, RadioGroupInvalidContext };

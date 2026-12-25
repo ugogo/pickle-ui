@@ -39,7 +39,6 @@ const SIZE_ROWS: {
 ];
 
 const CONTENT_ROWS = [
-  { description: 'One-line title', key: 'short', label: 'Short title' },
   {
     description: 'Title wraps onto several lines',
     key: 'long',

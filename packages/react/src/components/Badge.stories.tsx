@@ -52,7 +52,7 @@ const VARIANT_ROWS = [
 
 /** A leading svg takes the badge's size. */
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
-  const Icon = ICONS[row.key] ?? IconTag;
+  const Icon = ICONS[row.key];
 
   return (
     <Badge

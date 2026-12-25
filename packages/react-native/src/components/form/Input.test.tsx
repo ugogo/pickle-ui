@@ -1,20 +1,17 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { render, screen } from '@testing-library/react-native';
 
+import { Button } from '../Button';
 import { Input } from './Input';
 
 describe('Input', () => {
-  it('renders a text field named by its accessibility label', async () => {
-    await render(<Input accessibilityLabel="Email" />);
-
-    expect(screen.getByLabelText('Email')).toBeOnTheScreen();
-  });
-
-  it.each([
-    ['sm', 'h-7'],
-    ['md', 'h-8'],
-    ['lg', 'h-9'],
-  ] as const)('matches the Button height at size %s', async (size, height) => {
-    await render(<Input accessibilityLabel="Email" size={size} />);
+  it.each(['sm', 'md', 'lg'] as const)('matches the Button height at size %s', async (size) => {
+    await render(
+      <>
+        <Input accessibilityLabel="Email" size={size} />
+        <Button size={size}>Submit</Button>
+      </>,
+    );
+    const [height] = screen.getByRole('button').props.className.match(/\bh-\S+/);
 
     expect(screen.getByLabelText('Email')).toHaveProp('className', expect.stringContaining(height));
   });
@@ -24,15 +21,6 @@ describe('Input', () => {
 
     expect(screen.getByLabelText('Email')).toHaveProp('editable', false);
     expect(screen.getByLabelText('Email')).toBeDisabled();
-  });
-
-  it('calls onFocus', async () => {
-    const onFocus = jest.fn();
-    await render(<Input accessibilityLabel="Email" onFocus={onFocus} />);
-
-    await fireEvent(screen.getByLabelText('Email'), 'focus');
-
-    expect(onFocus).toHaveBeenCalledTimes(1);
   });
 
   it('marks the control from the disabled and invalid props', async () => {
@@ -49,7 +37,7 @@ describe('Input', () => {
 
     expect(screen.getByLabelText('Search')).toHaveProp(
       'className',
-      expect.stringMatching(/h-8.*x$/),
+      expect.not.stringMatching(/border|focus:/),
     );
   });
 });

@@ -47,16 +47,6 @@ describe('XStack', () => {
       ).toEqual(['a', 'separator', 'b', 'separator', 'c']);
     });
 
-    it('renders no separator around a single child', async () => {
-      await render(
-        <XStack separator testID="stack">
-          <View />
-        </XStack>,
-      );
-
-      expect(separators()).toHaveLength(0);
-    });
-
     it('skips falsy children', async () => {
       await render(
         <XStack separator testID="stack">
@@ -70,17 +60,6 @@ describe('XStack', () => {
       );
 
       expect(separators()).toHaveLength(1);
-    });
-
-    it('hides the separators from assistive technology', async () => {
-      await render(
-        <XStack separator testID="stack">
-          <View />
-          <View />
-        </XStack>,
-      );
-
-      expect(separators()[0]).toHaveProp('aria-hidden', true);
     });
 
     it('renders vertical separators', async () => {

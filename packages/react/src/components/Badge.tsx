@@ -47,7 +47,7 @@ const badgeVariants = tv({
 
 interface BadgeProps extends useRender.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
 
-/** Use `render` for a badge that is a link or a button: `<Badge render={<a href="/inbox" />}>`. */
+/** A short label that tells a status, a count or a category. */
 function Badge({ className, ref, render, size = 'md', variant = 'default', ...props }: BadgeProps) {
   const defaultProps = {
     className: badgeVariants({ className, size, variant }),

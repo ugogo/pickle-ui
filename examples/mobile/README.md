@@ -13,18 +13,9 @@ You need the iOS Simulator (Xcode) or an Android emulator, or a phone with
 [Expo Go](https://expo.dev/go) to scan the QR code. If another Metro server
 holds port 8081, Expo offers the next port.
 
-`Button`, `Badge`, `BottomSheet`, `Card`, `Input`, `Text`, `XStack`, `YStack`, `cn`
-and `useColorToken` come from `@pickle-ui/react-native`. They reuse the web
-API's names (`variant`, `size`, `tone`, `Card.Header`, …) and the web's
-dimensions. `src/components` only holds the
-screen's own pieces, styled with token utilities (`bg-primary`,
-`text-muted-foreground`, `border-border`, `rounded-xl`). See
+`src/components` only holds the screen's own pieces, styled with token
+utilities. See
 [What carries over to native](../README.md#what-carries-over-to-native).
-
-The example reads `@pickle-ui/react-native` from its TypeScript sources
-through the `@pickle-ui/source` export condition (`unstable_conditionNames` in
-`metro.config.js`, `customConditions` in `tsconfig.json`), so library edits
-reload without a build. Leave both out of your own app.
 
 ## Files
 
@@ -32,11 +23,11 @@ reload without a build. Leave both out of your own app.
 | ----------------------------------- | --------------------------------------------------------- |
 | `metro.config.js`                   | `withUniwindConfig` pointing at the CSS entry             |
 | `src/global.css`                    | Setup, token overrides as Uniwind themes, the app's font  |
-| `src/app/_layout.tsx`               | Loading the CSS and the font, token colors for the header |
+| `src/app/_layout.tsx`               | Loading the CSS and the font, header colors, `PortalHost` |
 | `src/app/index.tsx`                 | `ScopedVariables` applying a brand to part of the screen  |
 | `src/brands.ts`                     | Runtime brands derived with `createTheme`                 |
 | `src/components/ThemeControls.tsx`  | `Uniwind.setTheme`, brand swatches                        |
-| `src/components/ProjectList.tsx`    | A controlled `BottomSheet` with a project's details       |
+| `src/components/ProjectList.tsx`    | A controlled `BottomSheet`, an `AlertDialog` for deletes  |
 | `src/components/NewProjectForm.tsx` | `Input`, tokens on a native `Switch`, `className` merge   |
 
 ## Setup in your own app
@@ -53,7 +44,7 @@ reload without a build. Leave both out of your own app.
 2. Add Pickle, Uniwind and Tailwind:
 
    ```bash
-   npx expo install @pickle-ui/react-native@beta uniwind tailwindcss @expo/ui
+   npx expo install @pickle-ui/react-native@beta uniwind tailwindcss @expo/ui react-hook-form
    ```
 
 3. Copy `metro.config.js` without the `unstable_conditionNames` block. It
@@ -72,19 +63,25 @@ reload without a build. Leave both out of your own app.
 5. Import it once from the root layout: `import '../global.css';` at the top
    of `src/app/_layout.tsx`.
 
-6. In `tsconfig.json`, add `"types": ["expo/types"]` to `compilerOptions`
+6. In that layout, add the `SafeAreaListener` and the `PortalHost` that
+   [the package's install steps](../../packages/react-native/README.md#install)
+   show. `Dialog`, `AlertDialog`, `Popover` and `Menu` don't show without them.
+
+7. In `tsconfig.json`, add `"types": ["expo/types"]` to `compilerOptions`
    (not `customConditions`, which is for this monorepo).
    It declares CSS imports for TypeScript. Without it, `tsc` only passes
    after `expo start` has written the gitignored `expo-env.d.ts`, so CI
    fails on the `global.css` import.
 
-7. Run `npx expo start` once. Metro writes `src/uniwind-types.d.ts`, which
+8. Run `npx expo start` once. Metro writes `src/uniwind-types.d.ts`, which
    adds `className` to React Native's types. Commit it as Metro writes it,
    and add it to `.prettierignore`: Uniwind rewrites the file whenever its
    content differs, so a formatter would dirty it on every start.
 
-8. Copy `src/brands.ts`, `src/projects.ts`, `src/components` and `src/app`
-   for the full screen.
+9. Copy `src/brands.ts`, `src/projects.ts`, `src/components` and `src/app`
+   for the full screen. Its text uses Nunito: run
+   `npx expo install @expo-google-fonts/nunito`, and add the `@theme` block of
+   this folder's `src/global.css` to yours.
 
 ## Things that differ from the web
 

@@ -3,9 +3,6 @@
   "version": "1.0.0-beta.10",
   "type": "module",
   "description": "Pickle UI design tokens: colors, radii and the type scale as Tailwind CSS v4 theme variables, and createTheme to derive a theme from a brand color.",
-  "main": "dist/theme.js",
-  "types": "dist/theme.d.ts",
-  "style": "theme.css",
   "sideEffects": [
     "**/*.css"
   ],
@@ -23,7 +20,6 @@
     "./theme": {
       "@pickle-ui/source": "./src/theme.ts",
       "types": "./dist/theme.d.ts",
-      "import": "./dist/theme.js",
       "default": "./dist/theme.js"
     },
     "./theme.css": "./theme.css",

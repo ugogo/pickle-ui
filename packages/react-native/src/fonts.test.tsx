@@ -1,4 +1,3 @@
-/// <reference types="node" />
 import { render, renderHook, type RenderHookOptions, screen } from '@testing-library/react-native';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -54,14 +53,16 @@ function FormFields() {
   );
 }
 
-/** Compiles `styles.css` and `css` as an app's `global.css` and loads them. */
-function loadStyles(css: string) {
+const STYLES = `@import '${join(__dirname, 'styles.css')}';`;
+
+/** Compiles `imports` and `css` as an app's `global.css` and loads them. */
+function loadStyles(css: string, imports = STYLES) {
   // Inside the package, so the compiled module's `require('uniwind')` resolves.
   const cache = join(__dirname, '../node_modules/.cache');
   mkdirSync(cache, { recursive: true });
   const dir = mkdtempSync(join(cache, 'pickle-fonts-'));
   const file = join(dir, 'global.css');
-  writeFileSync(file, `@import '${join(__dirname, 'styles.css')}';\n${css}`);
+  writeFileSync(file, `${imports}\n${css}`);
   try {
     const code = execFileSync(
       process.execPath,
@@ -82,7 +83,6 @@ async function renderComponents() {
       <Text variant="h1">Heading 1</Text>
       <Text variant="h2">Heading 2</Text>
       <Text variant="h3">Heading 3</Text>
-      <Text variant="code">pnpm test</Text>
       <Card>
         <Card.Header>
           <Card.Title>Card title</Card.Title>
@@ -175,12 +175,6 @@ describe('fonts', () => {
 
       expect(await fontFamilies(ALL)).toEqual(every(ALL, undefined));
     });
-
-    it('keeps the monospace font for code', async () => {
-      await renderComponents();
-
-      expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Menlo');
-    });
   });
 
   describe('when the app sets --font-sans', () => {
@@ -190,12 +184,6 @@ describe('fonts', () => {
       await renderComponents();
 
       expect(await fontFamilies(ALL)).toEqual(every(ALL, 'Nunito'));
-    });
-
-    it('keeps the monospace font for code', async () => {
-      await renderComponents();
-
-      expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Menlo');
     });
   });
 
@@ -240,6 +228,30 @@ describe('fonts', () => {
       ).toEqual(every(ALL, 'Nunito'));
     });
   });
+});
+
+// The setup in the tokens' README, without this package's stylesheet.
+describe('fonts of the tokens alone', () => {
+  const TOKENS =
+    "@import 'tailwindcss'; @import 'uniwind'; @import '@pickle-ui/tokens/native.css'; @source inline('font-sans font-heading font-mono');";
+
+  async function families() {
+    const { result } = await renderHook(() =>
+      ['font-sans', 'font-heading', 'font-mono'].map(
+        (name) => useResolveClassNames(name).fontFamily,
+      ),
+    );
+
+    return result.current;
+  }
+
+  it('keep the system font until the app sets --font-sans', async () => {
+    loadStyles('', TOKENS);
+    expect(await families()).toEqual([undefined, undefined, undefined]);
+
+    loadStyles("@theme { --font-sans: 'Nunito'; }", TOKENS);
+    expect(await families()).toEqual(['Nunito', 'Nunito', undefined]);
+  }, 60_000);
 });
 
 // Not fonts, but the same compiled stylesheet: the motion tokens must reach Uniwind's runtime, or

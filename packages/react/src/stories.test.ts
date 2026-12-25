@@ -3,54 +3,43 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-// Guards "Stories" in AGENTS.md: at most three examples, `Default` first, without the `Story`
-// helper; then `Review`, left out of the docs page, with its sections in order.
+// Guards "Stories" in AGENTS.md, in both packages: at most three examples, `Default` first,
+// without the `Story` helper; then `Review`, left out of the docs page, with its sections in order.
 
 const GROUPS = ['Actions', 'Content', 'Feedback', 'Forms', 'Layout', 'Overlays'];
 const SECTIONS = ['Variants and states', 'Sizes', 'Edge cases'];
 
-const components = join(dirname(fileURLToPath(import.meta.url)), 'components');
+const packages = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
-const stories = readdirSync(components, { recursive: true })
-  .map(String)
-  .filter((file) => file.endsWith('.stories.tsx'))
-  .map((file) => {
-    const source = readFileSync(join(components, file), 'utf8');
+const stories = ['react', 'react-native'].flatMap((name) => {
+  const components = join(packages, name, 'src/components');
 
-    return {
-      component: basename(file, '.stories.tsx'),
-      file,
-      names: storyNames(source),
-      source,
-      title: storyTitle(source),
-    };
-  });
+  return readdirSync(components, { recursive: true })
+    .map(String)
+    .filter((file) => file.endsWith('.stories.tsx'))
+    .map((file) => {
+      const source = readFileSync(join(components, file), 'utf8');
 
-/** Counts the items of each `<THING>_COLUMNS` and `<THING>_ROWS` array, as the source writes them. */
+      return {
+        component: basename(file, '.stories.tsx'),
+        file: `${name}/${file}`,
+        names: storyNames(source),
+        source,
+        title: storyTitle(source),
+      };
+    });
+});
+
+/** Counts the items of each `<THING>_COLUMNS` and `<THING>_ROWS` array by their `key`. */
 function matrixAxes(source: string) {
-  return [...source.matchAll(/^const (\w+_(COLUMNS|ROWS))\b[^=]*=\s*/gm)].map((match) => {
-    const start = match.index + match[0].length;
-    let count = source[start] === '[' ? 0 : Number.NaN;
-    let depth = 0;
-    let filled = false;
-
-    for (let index = start; !Number.isNaN(count) && index < source.length; index++) {
-      const char = source[index];
-      const closes = ']})'.includes(char);
-
-      if (closes) depth--;
-      if ((closes && depth === 0) || (char === ',' && depth === 1)) {
-        if (filled) count++;
-        filled = false;
-      } else if (depth > 0 && char.trim() !== '') {
-        filled = true;
-      }
-      if (closes && depth === 0) break;
-      if ('[{('.includes(char)) depth++;
-    }
-
-    return { axis: match[2], count, name: match[1] };
-  });
+  return [...source.matchAll(/^const (\w+_(COLUMNS|ROWS))\b[^=]*=\s*(\[[^]*?\];)?/gm)].map(
+    ([, name, axis, items]) => ({
+      axis,
+      // Not a number when the constant is not a literal array.
+      count: items ? items.split(/\bkey: /).length - 1 : Number.NaN,
+      name,
+    }),
+  );
 }
 
 function storyNames(source: string) {

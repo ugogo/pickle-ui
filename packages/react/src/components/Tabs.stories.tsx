@@ -33,18 +33,16 @@ const STATE_COLUMNS: {
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const STATE_PROPS = Object.fromEntries(STATE_COLUMNS.map(({ key, props }) => [key, props]));
-
 const TAB_ROWS = [
   { key: 'tab', label: 'Tab' },
   { key: 'count', label: 'With a count' },
 ];
 
-function TabCell({ column, row }: ComponentMatrixCellProps) {
+function TabCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
   return (
     <Tabs value={column.key === 'selected' ? 'overview' : null}>
       <Tabs.List aria-label={column.label}>
-        <Tabs.Tab value="overview" {...STATE_PROPS[column.key]}>
+        <Tabs.Tab value="overview" {...column.props}>
           Overview
           {row.key === 'count' && <Tabs.Count>12</Tabs.Count>}
         </Tabs.Tab>
@@ -141,7 +139,7 @@ export const Review: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-6xl" title="Tabs">
       <Story.Section title="Variants and states">
-        <Story.Matrix Cell={TabCell} cellWidth="8rem" columns={STATE_COLUMNS} rows={TAB_ROWS} />
+        <Story.Matrix Cell={TabCell} columns={STATE_COLUMNS} rows={TAB_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

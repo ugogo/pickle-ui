@@ -1,9 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Text } from '../Text';
@@ -45,17 +43,13 @@ const STATE_COLUMNS: {
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((state) => [state.key, state.props]),
-) as Record<string, Partial<SwitchProps>>;
-
 const SWITCH_ROWS = [{ key: 'switch', label: 'Switch' }];
 
-function SwitchStateCell({ column }: ComponentMatrixCellProps) {
+function SwitchStateCell({ column }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
   return (
     // The label holds the pressed state, and `Switch` renders it.
     <div className={column.key === 'pressed' ? 'pseudo-active-all' : undefined}>
-      <Switch label={column.label} {...STATE_PROPS[column.key]} />
+      <Switch label={column.label} {...column.props} />
     </div>
   );
 }
@@ -80,13 +74,10 @@ export const Controlled: StoryDefinition = {
 /** The field takes the `name`. The switch keeps its own label, so the field has none. */
 export const InForm: StoryDefinition = {
   render: () => {
-    const form = useForm({
-      defaultValues: { productUpdates: true },
-      resolver: zodResolver(z.object({ productUpdates: z.boolean() })),
-    });
+    const form = useForm({ defaultValues: { productUpdates: true } });
 
     return (
-      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field description="About one email a month." name="productUpdates">
           <Form.Switch label="Email me about new features" />
         </Form.Field>
@@ -101,12 +92,7 @@ export const Review: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-5xl" title="Switch">
       <Story.Section title="Variants and states">
-        <Story.Matrix
-          Cell={SwitchStateCell}
-          cellWidth="8rem"
-          columns={STATE_COLUMNS}
-          rows={SWITCH_ROWS}
-        />
+        <Story.Matrix Cell={SwitchStateCell} columns={STATE_COLUMNS} rows={SWITCH_ROWS} />
       </Story.Section>
 
       <Story.Section title="Edge cases">

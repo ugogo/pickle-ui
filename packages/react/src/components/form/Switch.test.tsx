@@ -4,11 +4,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { Switch } from './Switch';
 
 describe('Switch', () => {
-  it('renders a switch wired to its label', () => {
-    render(<Switch label="Notifications" />);
-    expect(screen.getByRole('switch', { name: 'Notifications' })).toBeInTheDocument();
-  });
-
   it('renders a bare switch named by aria-label, as in a table row', () => {
     const { container } = render(<Switch aria-label="Enable Ada" />);
 

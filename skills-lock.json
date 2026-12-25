@@ -11,7 +11,7 @@
     },
     "coss": {
       "commit": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
-      "computedHash": "coss-ui-migration",
+      "computedHash": "b8ce9e8aa0db086eaf21aee001726cb129f9927267b1bf6e1e688dfbb4fb9b6f",
       "skillPath": "apps/ui/skills/coss/SKILL.md",
       "source": "cosscom/ui",
       "sourceType": "github"
@@ -20,15 +20,6 @@
       "computedHash": "39a9358732dcff385e9e4d3e60b4547856f834e54a58b35e455aa9bd49928c13",
       "skillPath": "skills/improve/SKILL.md",
       "source": "shadcn/improve",
-      "sourceType": "github"
-    },
-    "storybook-init": {
-      "commit": "bc28841a7add1ba8ba152816a73f39b94fb11eaa",
-      "computedHash": "5f69de886d5f079f02d3f111b8fe91f2497110d127d190c47f19ad235feaa42a",
-      "installMode": "copy",
-      "ref": "v11.0.1",
-      "skillPath": "skills/storybook-init/SKILL.md",
-      "source": "storybookjs/skills",
       "sourceType": "github"
     },
     "storybook-setup": {

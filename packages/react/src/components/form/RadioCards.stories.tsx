@@ -117,7 +117,7 @@ export const InForm: StoryDefinition = {
     });
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={() => form.reset()}>
+      <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field label="Plan" name="plan">
           <Form.RadioCards className="sm:grid-cols-2">
             <Form.RadioCards.Item value="solo">

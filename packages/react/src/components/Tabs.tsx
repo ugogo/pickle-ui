@@ -54,12 +54,10 @@ type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>;
 type TabsTabProps = React.ComponentProps<typeof TabsPrimitive.Tab>;
 
 function findActiveTab(list: HTMLElement) {
-  return [...list.querySelectorAll<HTMLElement>('[role="tab"][data-active]')].find(
-    (node) => node.closest('[role="tablist"]') === list,
-  );
+  return list.querySelector<HTMLElement>('[role="tab"][data-active]');
 }
 
-/** Scrolls the list sideways, never the page, until its active tab shows; a tab wider than the list shows its start. */
+/** Scrolls the list, never the page, until its active tab shows, or the start of a wider one. */
 function revealActiveTab(list: HTMLElement) {
   const tab = findActiveTab(list);
 
@@ -70,10 +68,15 @@ function revealActiveTab(list: HTMLElement) {
   const { left, right } = tab.getBoundingClientRect();
   const visible = list.getBoundingClientRect();
   // `auto` reads as NaN.
-  const padding = parseFloat(getComputedStyle(list).scrollPaddingInlineStart) || 0;
-  const pastEnd = Math.max(0, right - visible.right + padding);
+  const { direction, scrollPaddingInlineStart } = getComputedStyle(list);
+  const padding = parseFloat(scrollPaddingInlineStart) || 0;
+  const pastLeft = left - visible.left - padding;
+  const pastRight = right - visible.right + padding;
 
-  list.scrollLeft += Math.min(left - visible.left - padding, pastEnd);
+  list.scrollLeft +=
+    direction === 'rtl'
+      ? Math.max(pastRight, Math.min(0, pastLeft))
+      : Math.min(pastLeft, Math.max(0, pastRight));
 }
 
 /** A number beside a tab's label, such as the items its panel lists. */
@@ -82,7 +85,8 @@ function TabsCount({ className, ...props }: TabsCountProps) {
 }
 
 /**
- * Scrolls sideways when its tabs overflow, keeps the active one in view and fades the ends past which tabs hide.
+ * Scrolls sideways when its tabs overflow, keeps the active one in view and fades the ends past
+ * which tabs hide.
  * Bleed it into a page's gutter with `-mx-4 px-4`.
  */
 function TabsList({ className, ref, ...props }: TabsListProps) {
@@ -96,7 +100,8 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
     }
 
     revealActiveTab(list);
-    // Only a new active tab or a change inside it (a rename): other changes leave a strip the user scrolled alone.
+
+    // Only a new or renamed active tab: other changes leave a strip the user scrolled alone.
     const observer = new MutationObserver((records) => {
       const tab = findActiveTab(list);
 
@@ -135,7 +140,7 @@ function TabsPanel({ className, ...props }: TabsPanelProps) {
   );
 }
 
-// No layout classes: a `render` element's own (`<YStack gap={6} />`) would clash with them outside `cn`.
+// No layout classes: a `render` element's own (`<YStack gap={6} />`) would clash with them.
 function TabsRoot(props: TabsProps) {
   return <TabsPrimitive.Root data-slot="tabs" {...props} />;
 }
@@ -154,5 +159,5 @@ const Tabs = Object.assign(TabsRoot, {
   Tab: TabsTab,
 });
 
-export { Tabs, TabsCount, TabsList, TabsPanel, TabsRoot, TabsTab };
+export { Tabs };
 export type { TabsCountProps, TabsListProps, TabsPanelProps, TabsProps, TabsTabProps };

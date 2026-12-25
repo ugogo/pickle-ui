@@ -7,6 +7,7 @@ const optionCard = {
   item: cn(
     touch.target,
     // Content starts at the top: the indicators and direct icons center on the first line.
+    // Unlike other items, 400 rather than `font-medium`: the card holds running text as well as a name.
     'relative flex cursor-pointer items-start gap-2 text-start text-sm',
     'border-input bg-background rounded-lg border p-3',
     'transition-[background-color,border-color,scale]',

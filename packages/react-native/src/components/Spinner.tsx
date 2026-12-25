@@ -6,8 +6,7 @@ import { tv } from '../lib/tv';
 
 const spinner = tv({
   slots: {
-    base: 'items-center justify-center',
-    box: 'text-foreground size-6',
+    base: 'text-foreground size-6 items-center justify-center',
     ring: 'size-3/4 rounded-full',
   },
 });
@@ -19,13 +18,7 @@ export type SpinnerProps = Omit<React.ComponentProps<typeof View>, 'children'> &
   'aria-hidden'?: boolean;
 };
 
-/**
- * The web `Spinner`'s look on native: a three-quarter ring turning in
- * 0.6s, drawn inside a `size-6` box like the web icon. Size it with
- * `size-*` and color it with `text-*`, as on the web. Announced as "Loading"
- * by default; `accessibilityLabel` replaces the name and `aria-hidden` makes
- * it decorative.
- */
+/** Shows that something is loading. Size it with `size-*` and color it with `text-*`. */
 export function Spinner({
   accessibilityLabel = 'Loading',
   'aria-hidden': ariaHidden = false,
@@ -34,7 +27,7 @@ export function Spinner({
   ...props
 }: SpinnerProps) {
   const [turn] = useState(() => new Animated.Value(0));
-  const box = styles.box({ className });
+  const box = styles.base({ className });
   // React Native has no `currentColor`: the ring reads the `text-*` color, and
   // its stroke follows the box like the icon's (2px at 24px).
   const { color, width } = useResolveClassNames(box);
@@ -66,14 +59,14 @@ export function Spinner({
       accessibilityRole={ariaHidden ? undefined : 'progressbar'}
       accessible={!ariaHidden}
       aria-hidden={ariaHidden}
-      className={styles.base({ className: box })}
+      className={box}
       style={[style, { transform: [{ rotate }] }]}
       {...props}
     >
       <View
         className={styles.ring()}
         style={{
-          borderColor: typeof color === 'string' ? color : undefined,
+          borderColor: color,
           borderTopColor: 'transparent',
           borderWidth: strokeWidth,
         }}

@@ -3,9 +3,8 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { tv } from '../../lib/tv';
 import { textVariants } from '../Text';
 
-/** Shared look for `Dialog`, `AlertDialog` and `Drawer` (and `BottomSheet` through it); not part of the public API. */
+/** Shared look for `Dialog`, `AlertDialog`, `Drawer` and `BottomSheet`; not public. */
 const dialog = tv({
-  defaultVariants: { size: 'md' },
   slots: {
     backdrop: [
       'fixed inset-0 z-50 bg-black/32 backdrop-blur-sm',
@@ -36,7 +35,7 @@ const dialog = tv({
       'motion-safe:data-ending-style:scale-enter',
       // A dialog opened on top of this one takes its place, as in coss.
       'opacity-[calc(1-var(--nested-dialogs,0))]',
-      'sm:scale-[calc(1-0.1*var(--nested-dialogs,0))]',
+      'sm:motion-safe:scale-[calc(1-0.1*var(--nested-dialogs,0))]',
       'dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
       // With a `Panel`, the popup fits the viewport and the panel scrolls.
       'has-data-[slot=dialog-panel]:max-h-full',

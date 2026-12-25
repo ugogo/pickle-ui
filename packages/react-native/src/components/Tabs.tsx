@@ -1,10 +1,10 @@
-import { Children, createContext, isValidElement, use } from 'react';
+import { createContext, use } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { tv } from '../lib/tv';
+import { labelText } from './helpers/labelText';
 import { useControllableState } from './helpers/useControllableState';
 
-// Same dimensions and colors as `Tabs` in @pickle-ui/react on a phone.
 const tabs = tv({
   slots: {
     // Pulled into the tab's end padding, so it sits as far from the end as from the top and bottom.
@@ -39,7 +39,6 @@ const tabs = tv({
 
 const styles = tabs();
 
-// Separate contexts, each holding a value that is already stable.
 const TabsValueContext = createContext<string | undefined>(undefined);
 const TabsSelectContext = createContext<((value: string) => void) | null>(null);
 const TabActiveContext = createContext(false);
@@ -60,6 +59,7 @@ export type TabsPanelProps = React.ComponentProps<typeof View> & {
 };
 
 export type TabsProps = React.ComponentProps<typeof View> & {
+  /** The first active tab. Unlike on the web, none is active without it or `value`. */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   value?: string;
@@ -84,7 +84,8 @@ function TabsCount({ children, className, labelClassName, ...props }: TabsCountP
 }
 
 /** Scrolls sideways when its tabs overflow. */
-// shortcut: doesn't scroll an active tab past the edge into view, as the web does; add it when a strip outgrows a phone.
+// shortcut: doesn't scroll an active tab past the edge into view, as the web does; add it when a
+// strip outgrows a phone.
 function TabsList({ className, contentContainerClassName, ...props }: TabsListProps) {
   return (
     <ScrollView
@@ -106,12 +107,7 @@ function TabsPanel({ className, value, ...props }: TabsPanelProps) {
 }
 
 function TabsRoot({ defaultValue, onValueChange, value, ...props }: TabsProps) {
-  // `value` stays out of the spread: a `View` has none.
-  const [selected, setSelected] = useControllableState(
-    value,
-    defaultValue,
-    onValueChange as ((value: string | undefined) => void) | undefined,
-  );
+  const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
 
   return (
     <TabsValueContext value={selected}>
@@ -122,41 +118,26 @@ function TabsRoot({ defaultValue, onValueChange, value, ...props }: TabsProps) {
   );
 }
 
-function TabsTab({
-  accessibilityState,
-  children,
-  className,
-  labelClassName,
-  value,
-  ...props
-}: TabsTabProps) {
+function TabsTab({ children, className, labelClassName, onPress, value, ...props }: TabsTabProps) {
   const select = use(TabsSelectContext);
   if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
 
   const active = use(TabsValueContext) === value;
-  const disabled = Boolean(props.disabled);
 
   return (
     <Pressable
-      accessibilityState={{ ...accessibilityState, disabled, selected: active }}
-      aria-disabled={disabled}
       aria-selected={active}
       className={styles.tab({ active, className })}
       hitSlop={tabHitSlop}
-      onPress={() => {
+      onPress={(event) => {
+        onPress?.(event);
         if (!active) select(value);
       }}
       role="tab"
       {...props}
     >
       <TabActiveContext value={active}>
-        {Children.map(children, (child) =>
-          typeof child === 'string' || typeof child === 'number' ? (
-            <Text className={styles.tabLabel({ active, className: labelClassName })}>{child}</Text>
-          ) : isValidElement(child) ? (
-            child
-          ) : null,
-        )}
+        {labelText(children, styles.tabLabel({ active, className: labelClassName }))}
       </TabActiveContext>
     </Pressable>
   );
@@ -170,4 +151,4 @@ const Tabs = Object.assign(TabsRoot, {
   Tab: TabsTab,
 });
 
-export { Tabs, TabsCount, TabsList, TabsPanel, TabsTab };
+export { Tabs };

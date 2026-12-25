@@ -4,7 +4,6 @@ import { tv } from '../../lib/tv';
 
 /** Shared look for `Dialog` and `AlertDialog`, as `styles/dialog.ts` on the web. */
 export const dialog = tv({
-  defaultVariants: { size: 'md' },
   slots: {
     backdrop: 'absolute inset-0 bg-black/32',
     closeButton: 'absolute inset-e-3 top-3',

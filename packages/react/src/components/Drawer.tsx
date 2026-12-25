@@ -20,7 +20,6 @@ const edgeFill = cn(
 );
 
 const drawerVariants = tv({
-  defaultVariants: { size: 'md', variant: 'inset' },
   slots: {
     backdrop: [
       'fixed inset-0 z-50 bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress,0))]',
@@ -54,8 +53,8 @@ const drawerVariants = tv({
       'data-starting-style:[transform:translateX(var(--drawer-out))]',
     ],
     viewport: [
-      'fixed inset-0 z-50 flex justify-end',
-      'has-data-[swipe-direction=left]:justify-start',
+      'fixed inset-0 z-50 flex [justify-content:right]',
+      'has-data-[swipe-direction=left]:[justify-content:left]',
     ],
   },
   variants: {
@@ -115,9 +114,7 @@ type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
   closeLabel?: string;
   /** Props for Base UI's `Drawer.Portal`, such as `container` or `keepMounted`. */
   portalProps?: DrawerPrimitive.Portal.Props;
-  /**
-   * Renders a close icon button in the top-right corner. Defaults to `false`.
-   */
+  /** Renders a close icon button in the top-right corner. Defaults to `false`. */
   showCloseButton?: boolean;
   /** Maximum width of the drawer. Defaults to `md`. */
   size?: DrawerSize;
@@ -271,7 +268,6 @@ const Drawer = Object.assign(DrawerRoot, {
   Trigger: DrawerTrigger,
 });
 
-// The parts `BottomSheet` builds on; `entries/drawer.ts` exports only `Drawer`.
 export { Drawer, DrawerBackdrop, DrawerCloseButton };
 export type {
   DrawerCloseProps,

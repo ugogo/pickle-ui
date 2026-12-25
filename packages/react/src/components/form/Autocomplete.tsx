@@ -29,14 +29,9 @@ const autocomplete = tv({
       'data-closed:hidden',
     ],
     empty: 'text-muted-foreground text-center text-sm not-empty:py-6 empty:hidden',
-    group: 'scroll-my-1',
     input: '',
     inputGroup: 'relative w-full',
-    list: [
-      'max-h-[min(var(--available-height),23rem)] scroll-py-1 overflow-y-auto',
-      'overscroll-contain p-1',
-      'data-empty:hidden',
-    ],
+    list: ['max-h-92 scroll-py-1 overflow-y-auto overscroll-contain p-1', 'data-empty:hidden'],
     positioner: 'z-50',
     status: 'text-muted-foreground px-3 py-2 text-sm empty:hidden',
   },
@@ -129,14 +124,8 @@ function AutocompleteEmpty({ className, ...props }: AutocompleteEmptyProps) {
   );
 }
 
-function AutocompleteGroup({ className, ...props }: AutocompleteGroupProps) {
-  return (
-    <AutocompletePrimitive.Group
-      className={cn(styles.group(), className)}
-      data-slot="autocomplete-group"
-      {...props}
-    />
-  );
+function AutocompleteGroup(props: AutocompleteGroupProps) {
+  return <AutocompletePrimitive.Group data-slot="autocomplete-group" {...props} />;
 }
 
 function AutocompleteGroupLabel({ className, ...props }: AutocompleteGroupLabelProps) {

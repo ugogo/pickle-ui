@@ -7,9 +7,6 @@ import { OptionCardContent } from '../helpers/OptionCardContent';
 import { useControllableState } from '../helpers/useControllableState';
 import { CheckboxBox } from './Checkbox';
 
-// Same slots as `CheckboxCards` in @pickle-ui/react, with the cards' look from `optionCard`. The
-// indicator is `Checkbox`'s own animated box: it fills, then its check wipes in. React Native has
-// no CSS grid: lay the cards out with `flex-row flex-wrap` and a `basis-*` on each card.
 const checkboxCards = tv({
   extend: optionCard,
   slots: {
@@ -67,10 +64,10 @@ function CheckboxCardsIndicator(props: CheckboxCardsIndicatorProps) {
 
 // Unlike the web, no press scale: native buttons don't scale either.
 function CheckboxCardsItem({
-  accessibilityState,
   children,
   className,
   invalid = false,
+  onPress,
   value,
   ...props
 }: CheckboxCardsItemProps) {
@@ -83,12 +80,13 @@ function CheckboxCardsItem({
   return (
     <CheckboxCardsItemContext value={checked}>
       <Pressable
-        accessibilityState={{ ...accessibilityState, checked, disabled }}
         aria-checked={checked}
-        aria-disabled={disabled}
         className={styles.item({ checked, className, invalid: invalid || group.invalid })}
         hitSlop={optionCardHitSlop}
-        onPress={() => group.onToggle(value)}
+        onPress={(event) => {
+          onPress?.(event);
+          group.onToggle(value);
+        }}
         role="checkbox"
         {...props}
         // After the spread, so the group's `disabled` reaches the item.
@@ -102,18 +100,15 @@ function CheckboxCardsItem({
   );
 }
 
-const NO_VALUES: string[] = [];
-
 function CheckboxCardsRoot({
   className,
-  defaultValue = NO_VALUES,
+  defaultValue = [],
   disabled = false,
   invalid = false,
   onValueChange,
   value,
   ...props
 }: CheckboxCardsProps) {
-  // `value` stays out of the spread: a `View` has none.
   const [checked, setChecked] = useControllableState(value, defaultValue, onValueChange);
 
   const context = useMemo(

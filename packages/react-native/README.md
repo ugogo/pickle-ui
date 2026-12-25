@@ -12,10 +12,11 @@ rendered in the browser through react-native-web.
 ## Install
 
 In an Expo app, install the package with Uniwind and Tailwind CSS v4.2 or
-later:
+later. React Hook Form is a peer dependency that only the `Form` components
+use:
 
 ```bash
-npx expo install @pickle-ui/react-native@beta uniwind tailwindcss @expo/ui
+npx expo install @pickle-ui/react-native@beta uniwind tailwindcss @expo/ui react-hook-form
 ```
 
 Point Uniwind's Metro plugin at your stylesheet in `metro.config.js`:
@@ -48,15 +49,12 @@ To bring your own token set, import its pieces instead: `tailwindcss`,
 content sources, the `Text` type scale and the font defaults.
 
 To use your app's font, set `--font-sans` to one family name after the import
-(`@theme { --font-sans: 'Nunito'; }`) and load its faces under that name with
-expo-font; each text's weight picks its face. Headings follow, unless you also
-set `--font-heading`. Without `--font-sans`, text keeps the system font.
-
-Load every weight under that one name (expo-font's `fontDefinitions`, in
-`useFonts` or its config plugin) rather than declaring a family per weight
-(`--font-sans-medium`, as Uniwind's FAQ does): the components only read
-`--font-sans` and `--font-heading`, so they'd draw the regular face at every
-weight.
+(`@theme { --font-sans: 'Nunito'; }`). Load every weight under that name with
+expo-font's `fontDefinitions`, in `useFonts` or its config plugin: each text's
+weight picks its face. A family per weight (`--font-sans-medium`, as Uniwind's
+FAQ does) isn't read, so every weight would draw the regular face. Headings
+follow, unless you also set `--font-heading`. Without `--font-sans`, text keeps
+the system font.
 
 Render a `PortalHost` in your root layout, after the screens: the overlays,
 such as `Dialog`, draw in it. Give Uniwind the safe area too, so a dialog
@@ -64,6 +62,7 @@ clears the notch and the home indicator:
 
 ```tsx
 import { PortalHost } from '@pickle-ui/react-native/portal-host';
+import { Stack } from 'expo-router';
 import { SafeAreaListener } from 'react-native-safe-area-context';
 import { Uniwind } from 'uniwind';
 
@@ -80,7 +79,8 @@ export default function Layout() {
 Then use the components:
 
 ```tsx
-import { Button, Card, Text } from '@pickle-ui/react-native';
+import { Button } from '@pickle-ui/react-native/button';
+import { Card } from '@pickle-ui/react-native/card';
 
 export function Welcome() {
   return (

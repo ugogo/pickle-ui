@@ -1,18 +1,15 @@
-'use client';
-
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
-import { CheckboxGroup as CheckboxGroupPrimitive } from '@base-ui/react/checkbox-group';
 import { Field } from '@base-ui/react/field';
-import { IconCheck } from '@tabler/icons-react';
+import { IconCheck, IconMinus } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { optionCard } from '../styles/optionCard';
+import { CheckboxGroup, type CheckboxGroupProps } from './CheckboxGroup';
 
 const checkboxCards = tv({
   slots: {
-    base: 'grid gap-2',
     // The box of a `Checkbox`, centered on the card's first line of `text-sm`. It fills as
     // `Checkbox` does, then its check draws from its start.
     indicator: [
@@ -23,6 +20,7 @@ const checkboxCards = tv({
       'motion-reduce:transition-none',
       'dark:not-data-checked:bg-input/32',
       'data-checked:border-primary data-checked:bg-primary data-checked:shadow-none',
+      'data-indeterminate:text-foreground',
     ],
     // Tabler's check path is 21.2 units long: a 24-unit dash offset by 25 hides it. Unchecking
     // hides it once the fill has faded, so it draws again on the next check.
@@ -33,18 +31,23 @@ const checkboxCards = tv({
       'in-data-unchecked:[stroke-dashoffset:25]',
       'in-data-unchecked:delay-100 in-data-unchecked:duration-0',
       'motion-reduce:transition-none',
+      'in-data-indeterminate:hidden',
     ],
+    indicatorMinus: 'hidden size-3 in-data-indeterminate:block',
     item: optionCard.item,
   },
 });
 
 const styles = checkboxCards();
 
-type CheckboxCardsIndicatorProps = React.ComponentProps<typeof CheckboxPrimitive.Indicator>;
+type CheckboxCardsIndicatorProps = Omit<
+  React.ComponentProps<typeof CheckboxPrimitive.Indicator>,
+  'children'
+>;
 
 type CheckboxCardsItemProps = React.ComponentProps<typeof CheckboxPrimitive.Root>;
 
-type CheckboxCardsProps = React.ComponentProps<typeof CheckboxGroupPrimitive>;
+type CheckboxCardsProps = CheckboxGroupProps;
 
 function CheckboxCardsIndicator({
   className,
@@ -60,6 +63,7 @@ function CheckboxCardsIndicator({
       {...props}
     >
       <IconCheck className={styles.indicatorCheck()} />
+      <IconMinus className={styles.indicatorMinus()} />
     </CheckboxPrimitive.Indicator>
   );
 }
@@ -80,16 +84,8 @@ function CheckboxCardsItemControl({ className, ...props }: CheckboxCardsItemProp
   );
 }
 
-function CheckboxCardsRoot({ className, ...props }: CheckboxCardsProps) {
-  return (
-    <CheckboxGroupPrimitive
-      className={cn(styles.base(), className)}
-      data-slot="checkbox-cards"
-      // Base UI names the group after the fieldset's legend, which would win over `aria-label`.
-      {...(props['aria-label'] && { 'aria-labelledby': undefined })}
-      {...props}
-    />
-  );
+function CheckboxCardsRoot(props: CheckboxCardsProps) {
+  return <CheckboxGroup data-slot="checkbox-cards" {...props} />;
 }
 
 /**

@@ -20,10 +20,7 @@ const stubSvgSoundModule: Plugin = {
 // Uniwind's Vite plugin turning their `className`s into styles.
 const config: StorybookConfig = {
   addons: ['@storybook/addon-docs', 'storybook-addon-pseudo-states'],
-  framework: {
-    name: '@storybook/react-native-web-vite',
-    options: {},
-  },
+  framework: '@storybook/react-native-web-vite',
   stories: ['./*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
   // Guides first, then the component groups. Stories keep their file's order.
   storySorts: [

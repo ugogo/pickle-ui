@@ -1,5 +1,3 @@
-'use client';
-
 import { Input as InputPrimitive } from '@base-ui/react/input';
 import * as React from 'react';
 
@@ -17,7 +15,7 @@ const input = tv({
   // Unlike coss, one element: an inset shadow draws the highlight a wrapper held.
   slots: {
     base: [
-      'w-full min-w-0',
+      'w-full min-w-0 leading-none',
       'placeholder:text-muted-foreground/72',
       // The browser's autofill colors are `!important`, so clip its background and repaint the text.
       'autofill:bg-clip-text',
@@ -25,11 +23,10 @@ const input = tv({
     ],
   },
   variants: {
-    // First, so the file input's color replaces the frame's. `leading-none` comes after the frame,
-    // whose `text-sm` would drop it.
+    // First, so the file input's color replaces the frame's.
     framed: {
-      false: { base: 'leading-none outline-none' },
-      true: { base: [field.frame, 'leading-none'] },
+      false: { base: 'outline-none' },
+      true: { base: field.frame },
     },
     // Matches the `Button` height for the same size, so they line up side by side.
     size: {
@@ -41,13 +38,12 @@ const input = tv({
       file: {
         base: [
           'text-muted-foreground',
-          'file:me-3 file:bg-transparent file:font-medium file:text-foreground file:text-sm',
+          'file:me-3 file:font-medium file:text-foreground file:text-sm',
         ],
       },
       search: {
         base: [
           '[&::-webkit-search-cancel-button]:appearance-none',
-          '[&::-webkit-search-decoration]:appearance-none',
           '[&::-webkit-search-results-button]:appearance-none',
           '[&::-webkit-search-results-decoration]:appearance-none',
         ],
@@ -59,6 +55,10 @@ const input = tv({
 const styles = input();
 
 type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputElement>, 'size'> & {
+  /**
+   * Renders a plain `<input>`, for the `render` of a Base UI part that is the field. It ignores
+   * what only Base UI reads: `onValueChange`, `render`, a function `className` or `style`.
+   */
   nativeInput?: boolean;
   size?: 'lg' | 'md' | 'sm' | number;
   unstyled?: boolean;
@@ -74,27 +74,30 @@ function Input({
   ...props
 }: InputProps) {
   const resolvedSize = typeof size === 'number' ? 'md' : size;
+  const base = styles.base({
+    framed: !unstyled,
+    size: resolvedSize,
+    // Any other type adds no class.
+    type: props.type as 'file' | 'search' | undefined,
+  });
+
   const inputProps = {
-    className: cn(
-      styles.base({
-        framed: !unstyled,
-        size: resolvedSize,
-        // Any other type adds no class.
-        type: props.type as 'file' | 'search' | undefined,
-      }),
-      className,
-    ),
     'data-size': resolvedSize,
     'data-slot': 'input',
     size: typeof size === 'number' ? size : undefined,
   };
 
   return nativeInput ? (
-    <input {...inputProps} style={typeof style === 'function' ? undefined : style} {...props} />
+    <input
+      {...inputProps}
+      className={cn(base, typeof className === 'function' ? undefined : className)}
+      style={typeof style === 'function' ? undefined : style}
+      {...props}
+    />
   ) : (
-    <InputPrimitive {...inputProps} style={style} {...props} />
+    <InputPrimitive {...inputProps} className={cn(base, className)} style={style} {...props} />
   );
 }
 
-export { Input, InputPrimitive };
+export { Input };
 export type { InputProps };

@@ -10,6 +10,8 @@ export type FormFieldContextValue = {
    * that detaches leaves `null`, so a re-render keeps its place.
    */
   inputs: Map<string, null | TextInputInstance>;
+  /** The field shows its own `error`, which React Hook Form doesn't know about. */
+  invalid: boolean;
   /** Names the field's control by its label. A field without a label has none. */
   labelProps?: { accessibilityLabel?: string; 'aria-labelledby': string };
   name?: string;
@@ -41,14 +43,20 @@ export function useFieldLabel(props: {
  */
 export function useFieldRegistration(
   name: string | undefined,
-  { onBlur, onChangeText, ref }: Pick<TextInputProps, 'onBlur' | 'onChangeText' | 'ref'>,
+  {
+    onBlur,
+    onChangeText,
+    ref,
+    ...props
+  }: Pick<TextInputProps, 'onBlur' | 'onChangeText' | 'ref'> & { disabled?: boolean },
 ) {
-  const { field, fieldState } = useFieldValue({ name });
+  const { disabled, field, invalid } = useFieldValue({ disabled: props.disabled, name });
   const inputs = use(FormFieldContext)?.inputs;
   const id = useId();
 
   return {
-    invalid: fieldState.invalid,
+    disabled,
+    invalid,
     onBlur: (event: BlurEvent) => {
       field.onBlur();
       onBlur?.(event);
@@ -65,8 +73,47 @@ export function useFieldRegistration(
   };
 }
 
+/** Binds a control picked from options to its form value: the props of its root. */
+export function useFieldSelection<Value, Props extends object>({
+  name,
+  onValueChange,
+  ...props
+}: Props & {
+  accessibilityLabel?: string;
+  defaultValue?: Value;
+  disabled?: boolean;
+  name?: string;
+  onValueChange?: (value: Value) => void;
+}) {
+  const { disabled, field, invalid } = useFieldValue({
+    defaultValue: props.defaultValue,
+    disabled: props.disabled,
+    name,
+  });
+
+  const labelProps = useFieldLabel(props);
+
+  return {
+    ...labelProps,
+    ...props,
+    disabled,
+    invalid,
+    onValueChange: (value: Value) => {
+      field.onChange(value);
+      field.onBlur();
+      onValueChange?.(value);
+    },
+    // `undefined` would hand the control its own state back, with the last choice in it.
+    value: field.value ?? null,
+  };
+}
+
 /** The form value behind a control and its state, under its own name or its field's. */
-export function useFieldValue(props: { defaultValue?: unknown; name?: string }) {
+export function useFieldValue(props: {
+  defaultValue?: unknown;
+  disabled?: boolean;
+  name?: string;
+}) {
   const { control } = useFormMethods();
   const field = use(FormFieldContext);
   const name = props.name ?? field?.name;
@@ -75,7 +122,13 @@ export function useFieldValue(props: { defaultValue?: unknown; name?: string }) 
     throw new Error('A form control requires a name prop or a parent <Form.Field name="...">.');
   }
 
-  return useController({ control, defaultValue: props.defaultValue, name });
+  const controller = useController({ control, defaultValue: props.defaultValue, name });
+
+  return {
+    disabled: props.disabled || controller.field.disabled,
+    field: controller.field,
+    invalid: controller.fieldState.invalid || Boolean(field?.invalid),
+  };
 }
 
 export function useFormMethods() {

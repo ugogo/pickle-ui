@@ -1,30 +1,24 @@
 /**
- * Pickle design tokens: the Tailwind theme mapping plus the light and dark
- * values, written as Uniwind themes (`@variant light` / `@variant dark`).
- * React Native apps using Uniwind import this file after `uniwind`. Web apps
- * import `theme.css`, which adds the `light` and `dark` variants on top.
- * Every theme declares the same variables, as Uniwind requires.
+ * Pickle design tokens: the Tailwind theme mapping, then the light and dark values as Uniwind
+ * themes, which must all declare the same variables. React Native apps import it after `uniwind`;
+ * web apps import `theme.css`, which adds the `light` and `dark` variants.
  *
- * Unlike shadcn/ui and the Tailwind docs, the dark values are not a `.dark { … }`
- * block next to `:root { … }`: Uniwind ignores selectors like `.dark` and only
- * reads themes from `@variant` blocks. Do not define the `light` or `dark`
- * variants here either: Uniwind owns them, and redefining them makes every
- * theme color resolve to nothing on native. On their own, these blocks do not
- * compile for the web ("unknown variant: light"); `theme.css` supplies the
- * variants there. The rule targets `.dark` as well as `:root` so that on the
- * web a `.dark` element below `<html>` gets the dark values too; Uniwind
- * ignores that selector.
+ * Not shadcn/ui's `.dark { … }` block: Uniwind reads themes only from `@variant` blocks. Never
+ * define `light` or `dark` here: Uniwind owns them, and redefining them empties every theme color
+ * on native. `.dark` is targeted for web elements below `<html>`; Uniwind ignores it.
  */
 
 /*
- * The fonts read the app's `--font-*` wherever it sets them. Their own
- * declaration refers to itself, which leaves the variable unset, so the
- * fallback stacks apply until the app declares one.
+ * No font until the app declares one: `--pickle-no-font` is never set, so text keeps the system
+ * font. `theme.css` replaces these with the web's font stacks.
  */
+@theme default {
+  --font-sans: var(--pickle-no-font);
+  --font-heading: var(--font-sans);
+  --font-mono: var(--pickle-no-font);
+}
+
 @theme inline {
-  --font-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
-  --font-heading: var(--font-heading, var(--font-sans));
-  --font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -71,10 +65,13 @@
 }
 
 @layer theme {
+  /* Not on `.dark`, where it would win over an app's `:root` radius. */
+  :root {
+    --radius: 0.625rem;
+  }
+
   :root,
   .dark {
-    --radius: 0.625rem;
-
     @variant light {
       --background: var(--color-white);
       --foreground: var(--color-neutral-800);

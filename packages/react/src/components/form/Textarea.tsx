@@ -16,7 +16,6 @@ const textarea = tv({
     ],
   },
   variants: {
-    // First, so the size's padding comes after the frame's classes.
     framed: {
       false: { base: 'outline-none' },
       true: { base: field.frame },
@@ -38,8 +37,8 @@ type TextareaProps = React.ComponentProps<'textarea'> & {
 };
 
 /**
- * Grows with its content (`field-sizing: content`) from three lines. Set a
- * `min-h-*` class to change the minimum: `field-sizing: content` ignores `rows`.
+ * Starts between two and three lines tall and grows with its content (`field-sizing: content`).
+ * Set a `min-h-*` class to change the minimum: `field-sizing: content` ignores `rows`.
  * It takes the width of its container, never the width of its text.
  */
 function Textarea({

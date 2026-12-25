@@ -1,5 +1,5 @@
 import { PortalHost } from '@rn-primitives/portal';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 
 import { Popover, type PopoverProps } from './Popover';
 
@@ -43,7 +43,7 @@ describe('Popover', () => {
     expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Share' })).toBeExpanded();
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Done' }));
+    await userEvent.press(screen.getByRole('button', { name: 'Done' }));
 
     expect(screen.queryByRole('header')).toBeNull();
   });
@@ -53,29 +53,6 @@ describe('Popover', () => {
     await layOut();
 
     expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
-  });
-
-  it('follows open, without reporting the changes it was told', async () => {
-    const onOpenChange = jest.fn();
-    await renderPopover({ onOpenChange, open: true });
-    await layOut();
-
-    expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
-
-    await screen.rerender(
-      <>
-        <Popover onOpenChange={onOpenChange} open={false}>
-          <Popover.Trigger variant="outline">Share</Popover.Trigger>
-          <Popover.Content>
-            <Popover.Title>Share this page</Popover.Title>
-          </Popover.Content>
-        </Popover>
-        <PortalHost />
-      </>,
-    );
-
-    expect(screen.queryByRole('header')).toBeNull();
-    expect(onOpenChange).not.toHaveBeenCalled();
   });
 });
 
@@ -94,10 +71,16 @@ describe('Popover, controlled', () => {
     );
   }
 
-  it('reports nothing on mount', async () => {
+  it('follows open, without reporting the changes it was told', async () => {
     const onOpenChange = jest.fn();
-    await render(<Controlled onOpenChange={onOpenChange} open={false} />);
+    await render(<Controlled onOpenChange={onOpenChange} open />);
+    await layOut();
 
+    expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
+
+    await screen.rerender(<Controlled onOpenChange={onOpenChange} open={false} />);
+
+    expect(screen.queryByRole('header')).toBeNull();
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 

@@ -9,11 +9,13 @@ for name in react react-native; do
   fi
 
   package="@pickle-ui/$name"
-  doctor_output="$(NO_COLOR=1 pnpm --filter "$package" exec react-doctor)"
+  doctor_status=0
+  doctor_output="$(NO_COLOR=1 pnpm --filter "$package" exec react-doctor)" || doctor_status=$?
   printf '%s\n' "$doctor_output"
 
-  if ! printf '%s\n' "$doctor_output" | grep -Eq '100[[:space:]]*/[[:space:]]*100'; then
-    printf '%s\n' "React Doctor score for $package must be 100/100."
+  if [ "$doctor_status" -ne 0 ] ||
+    ! printf '%s\n' "$doctor_output" | grep -Eq '100[[:space:]]*/[[:space:]]*100'; then
+    printf '%s\n' "React Doctor score for $package must be 100/100, without errors."
     exit 1
   fi
 done

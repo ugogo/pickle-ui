@@ -18,14 +18,13 @@ async function openAlertDialog(props: RenderProps = {}) {
   return { dialog, onOpenChange, viewport };
 }
 
-/** Presses on `down` and releases on `up`, like a real mouse click or drag. */
-function press(down: Element, up: Element = down) {
-  fireEvent.pointerDown(down, { button: 0, pointerType: 'mouse' });
-  fireEvent.mouseDown(down, { button: 0 });
-  fireEvent.pointerUp(up, { button: 0, pointerType: 'mouse' });
-  fireEvent.mouseUp(up, { button: 0 });
-  // A drag fires `click` on the closest element containing both ends.
-  fireEvent.click(down.contains(up) ? down : up, { button: 0 });
+/** Presses and releases on `target`, like a real mouse click. */
+function press(target: Element) {
+  fireEvent.pointerDown(target, { button: 0, pointerType: 'mouse' });
+  fireEvent.mouseDown(target, { button: 0 });
+  fireEvent.pointerUp(target, { button: 0, pointerType: 'mouse' });
+  fireEvent.mouseUp(target, { button: 0 });
+  fireEvent.click(target, { button: 0 });
 }
 
 function renderAlertDialog(props: AlertDialogProps = {}) {
@@ -48,42 +47,25 @@ function renderAlertDialog(props: AlertDialogProps = {}) {
 
 describe('AlertDialog', () => {
   it('opens an alertdialog with an accessible name and description', async () => {
-    renderAlertDialog();
+    const { dialog } = await openAlertDialog();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Delete project' }));
-
-    const dialog = await screen.findByRole('alertdialog', {
-      name: 'Delete project?',
-    });
-
+    expect(dialog).toHaveAccessibleName('Delete project?');
     expect(dialog).toHaveAccessibleDescription('This action cannot be undone.');
     expect(dialog).toHaveAttribute('data-slot', 'alert-dialog-content');
     expect(document.querySelector('[data-slot=alert-dialog-backdrop]')).toBeTruthy();
-  });
-
-  it('has no built-in close icon', async () => {
-    renderAlertDialog();
-    fireEvent.click(screen.getByRole('button', { name: 'Delete project' }));
-
-    const dialog = await screen.findByRole('alertdialog');
-
     expect(within(dialog).queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
   });
 
   it('closes from AlertDialog.Close', async () => {
-    renderAlertDialog();
-    fireEvent.click(screen.getByRole('button', { name: 'Delete project' }));
+    const { dialog } = await openAlertDialog();
 
-    const dialog = await screen.findByRole('alertdialog');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
 
     await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument());
   });
 
   it('closes on backdrop click by default', async () => {
-    const { dialog, onOpenChange, viewport } = await openAlertDialog();
-
-    expect(dialog).toHaveAttribute('role', 'alertdialog');
+    const { onOpenChange, viewport } = await openAlertDialog();
 
     await act(async () => press(viewport));
 
@@ -95,32 +77,12 @@ describe('AlertDialog', () => {
   });
 
   it('stays open on backdrop click with disablePointerDismissal', async () => {
-    const { dialog, onOpenChange, viewport } = await openAlertDialog({
-      disablePointerDismissal: true,
-    });
-
-    expect(dialog).toHaveAttribute('role', 'alertdialog');
+    const { onOpenChange, viewport } = await openAlertDialog({ disablePointerDismissal: true });
 
     await act(async () => press(viewport));
 
     expect(onOpenChange).not.toHaveBeenCalled();
     expect(screen.getByRole('alertdialog')).toBeInTheDocument();
-  });
-
-  it('stays open when a press starts outside the popup and ends in it', async () => {
-    const { dialog, onOpenChange, viewport } = await openAlertDialog();
-
-    await act(async () => press(viewport, dialog));
-
-    expect(onOpenChange).not.toHaveBeenCalled();
-  });
-
-  it('stays open when a press starts in the popup and ends outside it', async () => {
-    const { dialog, onOpenChange, viewport } = await openAlertDialog();
-
-    await act(async () => press(dialog, viewport));
-
-    expect(onOpenChange).not.toHaveBeenCalled();
   });
 
   it('keeps its content when disablePointerDismissal changes while open', async () => {

@@ -23,27 +23,37 @@ function renderItem(fruit: string) {
 }
 
 function type(value: string) {
-  fireEvent.focus(getInput());
   // Base UI only treats events with an inputType as typed queries.
   fireEvent.input(getInput(), { inputType: 'insertText', target: { value } });
 }
 
 describe('Autocomplete', () => {
-  it('suggests the items that match the text', () => {
+  it('gives a className function the state of its part', () => {
     render(
-      <Autocomplete items={FRUITS}>
-        <Autocomplete.Input aria-label="Fruit" />
+      <Autocomplete defaultOpen items={FRUITS}>
+        <Autocomplete.Input
+          aria-label="Fruit"
+          className={({ open }) => (open ? 'is-open' : 'is-closed')}
+        />
         <Autocomplete.Content>
-          <Autocomplete.List>{renderItem}</Autocomplete.List>
+          <Autocomplete.List>
+            {(fruit: string) => (
+              <Autocomplete.Item
+                className={({ highlighted }) => (highlighted ? 'px-8' : 'px-4')}
+                key={fruit}
+                value={fruit}
+              >
+                {fruit}
+              </Autocomplete.Item>
+            )}
+          </Autocomplete.List>
         </Autocomplete.Content>
       </Autocomplete>,
     );
 
-    expect(options()).toEqual([]);
-
-    type('an');
-
-    expect(options()).toEqual(['Banana']);
+    expect(document.querySelector('[data-slot=autocomplete-input-group]')).toHaveClass('is-open');
+    expect(screen.getByRole('option', { name: 'Apple' })).toHaveClass('px-4', 'text-sm');
+    expect(screen.getByRole('option', { name: 'Apple' })).not.toHaveClass('px-2');
   });
 
   it('keeps text that matches no item as the value', async () => {

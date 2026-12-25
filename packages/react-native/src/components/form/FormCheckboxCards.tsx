@@ -1,26 +1,17 @@
 import { CheckboxCards, type CheckboxCardsProps } from './CheckboxCards';
-import { useFieldLabel, useFieldValue } from './Form.context';
+import { useFieldSelection } from './Form.context';
 
 export type FormCheckboxCardsProps = Omit<CheckboxCardsProps, 'invalid' | 'value'> & {
   name?: string;
 };
 
-function FormCheckboxCardsRoot({ name, onValueChange, ...props }: FormCheckboxCardsProps) {
-  const { field, fieldState } = useFieldValue({ defaultValue: props.defaultValue ?? [], name });
-  const labelProps = useFieldLabel(props);
+function FormCheckboxCardsRoot(props: FormCheckboxCardsProps) {
+  const { value, ...selection } = useFieldSelection({
+    ...props,
+    defaultValue: props.defaultValue ?? [],
+  });
 
-  return (
-    <CheckboxCards
-      {...labelProps}
-      {...props}
-      invalid={fieldState.invalid}
-      onValueChange={(value) => {
-        field.onChange(value);
-        onValueChange?.(value);
-      }}
-      value={field.value}
-    />
-  );
+  return <CheckboxCards {...selection} value={value ?? []} />;
 }
 
 /** A `CheckboxCards` bound to the field's value, an array. */

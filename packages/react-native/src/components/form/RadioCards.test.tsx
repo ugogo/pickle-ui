@@ -8,7 +8,7 @@ import { Form } from './Form';
 import { RadioCards } from './RadioCards';
 
 describe('RadioCards', () => {
-  it('names the group and each card from its text', async () => {
+  it('names the group and each card from its text, and holds an icon on the first line', async () => {
     await render(
       <RadioCards accessibilityLabel="Species">
         <RadioCards.Item value="cat">
@@ -22,15 +22,22 @@ describe('RadioCards', () => {
     expect(screen.getByLabelText('Species')).toHaveProp('role', 'radiogroup');
     expect(screen.getByRole('radio', { name: 'Cat' })).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: 'Dog' })).toBeOnTheScreen();
-    expect(screen.getByTestId('icon')).toBeOnTheScreen();
+    expect(screen.getByTestId('icon').parent).toHaveProp(
+      'className',
+      expect.stringContaining('min-h-5'),
+    );
+    expect(screen.getByText('Cat')).toHaveProp('className', expect.stringContaining('text-sm'));
   });
 
   it('checks the card the user presses and unchecks the others', async () => {
+    const onPress = jest.fn();
     const onValueChange = jest.fn();
     await render(
       <RadioCards defaultValue="cat" onValueChange={(value: 'cat' | 'dog') => onValueChange(value)}>
         <RadioCards.Item value="cat">Cat</RadioCards.Item>
-        <RadioCards.Item value="dog">Dog</RadioCards.Item>
+        <RadioCards.Item onPress={onPress} value="dog">
+          Dog
+        </RadioCards.Item>
       </RadioCards>,
     );
 
@@ -39,6 +46,7 @@ describe('RadioCards', () => {
     expect(screen.getByRole('radio', { name: 'Dog' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'Cat' })).not.toBeChecked();
     expect(onValueChange).toHaveBeenCalledWith('dog');
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 
   it('ignores a press on a disabled card or in a disabled group', async () => {
@@ -94,23 +102,6 @@ describe('RadioCards', () => {
       'className',
       expect.stringContaining('border-primary'),
     );
-  });
-
-  it('holds element children on the first line, and wraps text in the label', async () => {
-    await render(
-      <RadioCards>
-        <RadioCards.Item value="cat">
-          <View testID="icon" />
-          Cat
-        </RadioCards.Item>
-      </RadioCards>,
-    );
-
-    expect(screen.getByTestId('icon').parent).toHaveProp(
-      'className',
-      expect.stringContaining('min-h-5'),
-    );
-    expect(screen.getByText('Cat')).toHaveProp('className', expect.stringContaining('text-sm'));
   });
 
   it('reaches 44pt with hitSlop', async () => {

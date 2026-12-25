@@ -58,11 +58,7 @@ function ProgressRoot({ children, className, ...props }: ProgressProps) {
       data-slot="progress"
       {...props}
     >
-      {children ?? (
-        <ProgressTrack>
-          <ProgressIndicator />
-        </ProgressTrack>
-      )}
+      {children ?? <ProgressTrack />}
     </ProgressPrimitive.Root>
   );
 }
@@ -97,7 +93,7 @@ const Progress = Object.assign(ProgressRoot, {
   Value: ProgressValue,
 });
 
-export { Progress, ProgressIndicator, ProgressLabel, ProgressRoot, ProgressTrack, ProgressValue };
+export { Progress };
 export type {
   ProgressIndicatorProps,
   ProgressLabelProps,

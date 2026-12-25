@@ -6,13 +6,15 @@ the broadest to the most targeted.
 
 ## Dark mode
 
-Add the `dark` class to an ancestor to switch to the dark theme:
+Add the `dark` class to `<html>` to switch to the dark theme:
 
-```tsx
-<div className="dark">
-  <App />
-</div>
+```html
+<html class="dark"></html>
 ```
+
+On an element further down, it leaves out the overlays (`Dialog`, `Menu`,
+`Toast`, …), which render at the end of `body`: give each one a container
+inside that element with `portalProps={{ container }}`.
 
 Pickle only reacts to that class, never to `prefers-color-scheme` on its own,
 so you decide how the scheme is chosen. To follow the system preference, mirror
@@ -58,8 +60,8 @@ own:
   the light and dark values. Import it to share Pickle's palette in a project
   that does not use the components. It re-exports `@pickle-ui/tokens/theme.css`,
   which `@pickle-ui/react` installs as a dependency.
-- `@pickle-ui/react/base.css` holds everything else: animation and variant
-  plugins, the `.dark` variant, the `Text` type scale (from
+- `@pickle-ui/react/base.css` holds everything else: variant plugins,
+  the `.dark` variant, the `Text` type scale (from
   `@pickle-ui/tokens/typography.css`), the motion tokens (from
   `@pickle-ui/tokens/motion.css`), shared utilities, and element resets.
   Import it with a token set of your own instead of `theme.css`.
@@ -120,12 +122,14 @@ themeToCss(theme);
 // .dark { … }
 ```
 
-Write that string to a stylesheet at build time, or apply a scheme at runtime
-by spreading its variables as inline styles:
+Write that string to a stylesheet at build time, or render it in a `<style>` at
+runtime. To brand one part of a page, spread a scheme's variables as inline
+styles. Like the `dark` class, they don't reach the overlays, which need
+`portalProps={{ container }}`:
 
 ```tsx
 <div className="dark" style={theme.dark}>
-  <App />
+  <Preview />
 </div>
 ```
 
@@ -180,7 +184,10 @@ it:
 `control`, `indicator`, `thumb` and `track`:
 
 ```tsx
-<Slider classNames={{ thumb: 'size-6', track: 'h-2' }} defaultValue={40} />
+<Slider
+  classNames={{ thumb: 'size-6', track: 'data-[orientation=horizontal]:h-2' }}
+  defaultValue={40}
+/>
 ```
 
 ## 3. Reuse the variant functions
@@ -203,14 +210,15 @@ import { cn } from '@pickle-ui/react/cn';
 ```
 
 Merge them with `@pickle-ui/react/cn`. A stock `tailwind-merge` reads `text-h1` …
-`text-code` from `textVariants` as colors and drops them next to one, so a
-`cn` of your own must declare them as font sizes:
+`text-code` from `textVariants` and `text-caption` from `badgeVariants` as
+colors and drops them next to one, so a `cn` of your own must declare them as
+font sizes:
 
 ```ts
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ['body', 'code', 'h1', 'h2', 'h3', 'h4', 'lead', 'small'],
+      text: ['body', 'caption', 'code', 'h1', 'h2', 'h3', 'h4', 'lead', 'small'],
     },
   },
 });

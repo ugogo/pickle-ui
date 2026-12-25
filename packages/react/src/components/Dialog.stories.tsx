@@ -47,13 +47,7 @@ const SIZE_ROWS: (ComponentMatrixRow & { key: DialogSize })[] = [
   { description: 'max-w-2xl', key: 'lg', label: 'Large' },
 ];
 
-const profileSchema = z.object({
-  name: z.string().trim().min(1, 'Enter your name.'),
-  username: z.string().trim().min(2, 'Use at least 2 characters.'),
-});
-
 const CONTENT_ROWS: ComponentMatrixRow[] = [
-  { description: 'Header, body text and one action', key: 'basic', label: 'Basic' },
   {
     description: 'showCloseButton={false}, two actions',
     key: 'no-close',
@@ -95,16 +89,8 @@ function ContentCell({ row }: ComponentMatrixCellProps) {
   );
 }
 
-/**
- * A `Form` around the header, panel and footer, so `Form.Button` in the footer
- * submits it. `contents` (and no `space-y`) keeps the three parts laid out
- * by the dialog.
- */
 function FormContent() {
-  const form = useForm<z.infer<typeof profileSchema>>({
-    defaultValues: { name: 'Ada Lovelace', username: 'ada' },
-    resolver: zodResolver(profileSchema),
-  });
+  const form = useForm({ defaultValues: { name: 'Ada Lovelace', username: 'ada' } });
 
   return (
     <Form className="contents space-y-0" form={form} onSubmit={() => {}}>
@@ -223,7 +209,6 @@ function SizeCell({ row }: ComponentMatrixCellProps) {
 }
 
 const CONTENTS: Record<string, React.ComponentType> = {
-  basic: BasicContent,
   form: FormContent,
   long: LongContent,
   'no-close': NoCloseContent,
@@ -268,10 +253,24 @@ export const WithForm: StoryDefinition = {
     });
 
     return (
-      <Dialog onOpenChange={setOpen} open={open}>
+      <Dialog
+        onOpenChange={(nextOpen) => {
+          setOpen(nextOpen);
+          // Drops the edits a cancel left.
+          if (nextOpen) form.reset();
+        }}
+        open={open}
+      >
         <Dialog.Trigger render={<Button variant="outline" />}>Edit profile</Dialog.Trigger>
         <Dialog.Content>
-          <Form className="contents space-y-0" form={form} onSubmit={() => setOpen(false)}>
+          <Form
+            className="contents space-y-0"
+            form={form}
+            onSubmit={(values) => {
+              form.reset(values);
+              setOpen(false);
+            }}
+          >
             <Dialog.Header>
               <Dialog.Title>Edit profile</Dialog.Title>
               <Dialog.Description>Make changes, then save when you are done.</Dialog.Description>

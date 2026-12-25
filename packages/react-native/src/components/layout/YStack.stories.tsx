@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { Separator } from '../Separator';
 import { Text } from '../Text';
 import { YStack } from './YStack';
 
@@ -22,15 +21,9 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** `separator` alone draws a `Separator`; a function draws its own, given the orientation. */
-export const CustomSeparator: StoryDefinition = {
+export const WithSeparator: StoryDefinition = {
   render: () => (
-    <YStack
-      gap={3}
-      separator={({ orientation }) => (
-        <Separator aria-hidden className="bg-primary" orientation={orientation} />
-      )}
-    >
+    <YStack gap={3} separator>
       <Text>Groceries</Text>
       <Text>Chores</Text>
       <Text>Calendar</Text>

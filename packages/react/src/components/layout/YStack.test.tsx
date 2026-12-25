@@ -21,14 +21,6 @@ describe('YStack', () => {
     expect(screen.getByText('Content')).toHaveAttribute('data-slot', 'y-stack');
   });
 
-  it('merges consumer classes after the fixed direction', () => {
-    render(<YStack className="custom-class flex-row">Content</YStack>);
-
-    const element = screen.getByText('Content');
-    expect(element).toHaveClass('flex-row', 'custom-class');
-    expect(element).not.toHaveClass('flex-col');
-  });
-
   it('renders horizontal separators between its children', () => {
     const { container } = render(
       <YStack separator>

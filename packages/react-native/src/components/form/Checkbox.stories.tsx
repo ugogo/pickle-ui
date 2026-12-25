@@ -28,11 +28,7 @@ const STATE_COLUMNS: {
   { key: 'unchecked', label: 'Unchecked', props: {} },
   { key: 'checked', label: 'Checked', props: { defaultChecked: true } },
   { key: 'indeterminate', label: 'Mixed', props: { indeterminate: true } },
-  {
-    key: 'invalid',
-    label: 'Invalid',
-    props: { defaultChecked: true, invalid: true },
-  },
+  { key: 'invalid', label: 'Invalid', props: { invalid: true } },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
@@ -42,20 +38,16 @@ const CONTENT_ROWS = [
   { description: 'Medium, pressed by its label too', key: 'label', label: 'With a label' },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((state) => [state.key, state.props]),
-) as Record<string, Partial<CheckboxProps>>;
-
-function CheckboxCell({ column, row }: ComponentMatrixCellProps) {
+function CheckboxCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
   if (row.key === 'label') {
-    return <Checkbox label="Accept terms" {...STATE_PROPS[column.key]} />;
+    return <Checkbox label="Accept terms" {...column.props} />;
   }
 
   return (
     <Checkbox
       accessibilityLabel={`${row.label} ${column.label}`}
       size={row.key as CheckboxSize}
-      {...STATE_PROPS[column.key]}
+      {...column.props}
     />
   );
 }
@@ -64,10 +56,7 @@ export const Default: StoryDefinition = {
   args: { label: 'Accept terms' },
 };
 
-/**
- * A parent checkbox holds the state of its group: native has no `CheckboxGroup`.
- * `indeterminate` shows a minus while only some of the group is checked.
- */
+/** A parent checkbox holds the state of its group: native has no `CheckboxGroup`. */
 export const Controlled: StoryDefinition = {
   render: () => {
     const lists = ['Groceries', 'Chores', 'Calendar'];

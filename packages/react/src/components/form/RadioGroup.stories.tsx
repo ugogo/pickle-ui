@@ -42,9 +42,7 @@ const STATE_COLUMNS: {
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const STATE_PROPS = Object.fromEntries(STATE_COLUMNS.map(({ key, props }) => [key, props]));
-
-function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
+function RadioStateCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
   return (
     <RadioGroup defaultValue={column.key === 'unchecked' ? undefined : 'option'}>
       <RadioGroup.Item
@@ -52,7 +50,7 @@ function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
         label={column.label}
         size={row.key === 'invalid' ? 'md' : (row.key as RadioSize)}
         value="option"
-        {...STATE_PROPS[column.key]}
+        {...column.props}
       />
     </RadioGroup>
   );
@@ -94,7 +92,7 @@ export const InForm: StoryDefinition = {
     });
 
     return (
-      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field
           description="How should we reach you for account alerts?"
           label="Notification channel"

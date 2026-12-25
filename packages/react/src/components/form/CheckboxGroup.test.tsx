@@ -1,5 +1,6 @@
+import { Field } from '@base-ui/react/field';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { Checkbox } from './Checkbox';
 import { CheckboxGroup } from './CheckboxGroup';
@@ -22,18 +23,17 @@ describe('CheckboxGroup', () => {
     expect(screen.getByRole('checkbox', { name: 'Next.js' })).not.toBeChecked();
   });
 
-  it('reports the checked values as an array', () => {
-    const onValueChange = vi.fn();
-
+  it('keeps its aria-label inside a labelled field', () => {
     render(
-      <CheckboxGroup aria-label="Frameworks" defaultValue={['vite']} onValueChange={onValueChange}>
-        <Checkbox label="Next.js" value="next" />
-        <Checkbox label="Vite" value="vite" />
-      </CheckboxGroup>,
+      <Field.Root>
+        <Field.Label>Stack</Field.Label>
+        <CheckboxGroup aria-label="Frameworks">
+          <Checkbox label="Vite" value="vite" />
+        </CheckboxGroup>
+      </Field.Root>,
     );
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Next.js' }));
 
-    expect(onValueChange).toHaveBeenLastCalledWith(['vite', 'next'], expect.anything());
+    expect(screen.getByRole('group', { name: 'Frameworks' })).toBeInTheDocument();
   });
 
   it('checks and clears every value from a parent checkbox', () => {
@@ -58,15 +58,5 @@ describe('CheckboxGroup', () => {
     for (const name of ['Next.js', 'Vite', 'Astro']) {
       expect(screen.getByRole('checkbox', { name })).not.toBeChecked();
     }
-  });
-
-  it('disables every checkbox', () => {
-    render(
-      <CheckboxGroup aria-label="Frameworks" disabled>
-        <Checkbox label="Next.js" value="next" />
-      </CheckboxGroup>,
-    );
-
-    expect(screen.getByRole('checkbox', { name: 'Next.js' })).toHaveAttribute('data-disabled');
   });
 });

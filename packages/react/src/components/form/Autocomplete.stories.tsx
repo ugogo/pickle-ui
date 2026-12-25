@@ -137,8 +137,7 @@ function FruitList() {
   );
 }
 
-function PopupCell({ column }: ComponentMatrixCellProps) {
-  const { key, text } = POPUP_COLUMNS.find((item) => item.key === column.key)!;
+function PopupCell({ column: { key, text } }: ComponentMatrixCellProps<typeof POPUP_COLUMNS>) {
   const matches = FRUITS.filter((fruit) => fruit.toLowerCase().includes(text.toLowerCase()));
 
   return (
@@ -159,18 +158,18 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
   );
 }
 
-function SizeCell({ column, row }: ComponentMatrixCellProps) {
-  const { size } = SIZE_COLUMNS.find((item) => item.key === column.key)!;
-  const { clearable } = INPUT_ROWS.find((item) => item.key === row.key)!;
-
-  return <FruitAutocomplete clearable={clearable} filled size={size} />;
+function SizeCell({
+  column,
+  row,
+}: ComponentMatrixCellProps<typeof SIZE_COLUMNS, typeof INPUT_ROWS>) {
+  return <FruitAutocomplete clearable={row.clearable} filled size={column.size} />;
 }
 
-function StateCell({ column, row }: ComponentMatrixCellProps) {
-  const { props } = STATE_COLUMNS.find((state) => state.key === column.key)!;
-  const { clearable } = INPUT_ROWS.find((item) => item.key === row.key)!;
-
-  return <FruitAutocomplete {...props} clearable={clearable} />;
+function StateCell({
+  column,
+  row,
+}: ComponentMatrixCellProps<typeof STATE_COLUMNS, typeof INPUT_ROWS>) {
+  return <FruitAutocomplete {...column.props} clearable={row.clearable} />;
 }
 
 /** Without `Autocomplete.Empty`, text that matches nothing shows no popup. */
@@ -239,7 +238,7 @@ export const InForm: StoryDefinition = {
       <Form className="max-w-xs" form={form} onSubmit={() => {}}>
         <Form.Field description="Pick a suggestion or type any city." label="City" name="city">
           <Form.Autocomplete items={['Amsterdam', 'Berlin', 'Lisbon', 'London', 'Paris', 'Rome']}>
-            <Form.Autocomplete.Input autoComplete="off" />
+            <Form.Autocomplete.Input />
             <Form.Autocomplete.Content>
               <Form.Autocomplete.List>
                 {(city: string) => (

@@ -1,5 +1,3 @@
-'use client';
-
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler/icons-react';
 import * as React from 'react';
@@ -14,13 +12,8 @@ const select = tv({
   slots: {
     // The list scrolls, not the popup, as in coss: Base UI shows the scroll arrows from the list.
     content: [popup.surface, 'relative min-w-36 overflow-hidden'],
-    group: 'scroll-my-1',
-    item: [
-      popup.item,
-      'pe-8',
-      'focus:bg-accent focus:text-accent-foreground',
-      '*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2',
-    ],
+    item: [popup.item, 'pe-8'],
+    itemText: 'has-[>svg]:flex has-[>svg]:items-center has-[>svg]:gap-2',
     list: 'max-h-(--available-height) scroll-py-6 overflow-y-auto p-1',
     positioner: 'z-50',
     scrollDownButton: [
@@ -45,20 +38,17 @@ const select = tv({
       "[&_svg:not([class*='size-'])]:size-4",
     ],
     triggerIcon: 'text-muted-foreground',
-    triggerIconSvg: 'pointer-events-none size-4',
-    value: 'min-w-0 flex-1 truncate text-start',
+    value: [
+      'min-w-0 flex-1 truncate text-start',
+      // The label of an item with an icon: inline, since a flex box draws no ellipsis.
+      '*:[svg]:me-1.5 *:[svg]:inline',
+    ],
   },
   variants: {
     position: {
       'item-aligned': {},
       popper: {
-        content: [
-          'min-w-(--anchor-width)',
-          'data-[side=bottom]:translate-y-1',
-          'data-[side=left]:-translate-x-1',
-          'data-[side=right]:translate-x-1',
-          'data-[side=top]:-translate-y-1',
-        ],
+        content: 'min-w-(--anchor-width)',
       },
     },
   },
@@ -132,29 +122,32 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           className={cn(styles.content({ position }), className)}
-          data-align-trigger={position === 'item-aligned'}
           data-slot="select-content"
           {...props}
         >
-          <SelectScrollUpButton />
+          <SelectPrimitive.ScrollUpArrow
+            className={styles.scrollUpButton()}
+            data-slot="select-scroll-up-button"
+          >
+            <IconChevronUp />
+          </SelectPrimitive.ScrollUpArrow>
           <SelectPrimitive.List className={styles.list()} data-slot="select-list">
             {children}
           </SelectPrimitive.List>
-          <SelectScrollDownButton />
+          <SelectPrimitive.ScrollDownArrow
+            className={styles.scrollDownButton()}
+            data-slot="select-scroll-down-button"
+          >
+            <IconChevronDown />
+          </SelectPrimitive.ScrollDownArrow>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
   );
 }
 
-function SelectGroup({ className, ...props }: SelectGroupProps) {
-  return (
-    <SelectPrimitive.Group
-      className={cn(styles.group(), className)}
-      data-slot="select-group"
-      {...props}
-    />
-  );
+function SelectGroup(props: SelectGroupProps) {
+  return <SelectPrimitive.Group data-slot="select-group" {...props} />;
 }
 
 function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
@@ -172,7 +165,6 @@ function SelectItem({ children, className, ...props }: SelectItemProps) {
     <SelectPrimitive.Item
       className={cn(styles.item(), className)}
       data-slot="select-item"
-      label={typeof children === 'string' ? children : undefined}
       {...props}
     >
       <span className={popup.indicator} data-slot="select-item-indicator">
@@ -180,7 +172,7 @@ function SelectItem({ children, className, ...props }: SelectItemProps) {
           <IconCheck />
         </SelectPrimitive.ItemIndicator>
       </span>
-      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemText className={styles.itemText()}>{children}</SelectPrimitive.ItemText>
     </SelectPrimitive.Item>
   );
 }
@@ -201,42 +193,9 @@ function SelectRoot<Value, Multiple extends boolean | undefined = false>({
   ...props
 }: SelectProps<Value, Multiple>) {
   return (
-    <SelectPrimitive.Root<Value, Multiple>
-      items={items ?? (deriveSelectItems(children) as SelectProps<Value, Multiple>['items'])}
-      {...props}
-    >
+    <SelectPrimitive.Root items={items ?? deriveSelectItems(children)} {...props}>
       {children}
     </SelectPrimitive.Root>
-  );
-}
-
-function SelectScrollDownButton({
-  className,
-  ...props
-}: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>) {
-  return (
-    <SelectPrimitive.ScrollDownArrow
-      className={cn(styles.scrollDownButton(), className)}
-      data-slot="select-scroll-down-button"
-      {...props}
-    >
-      <IconChevronDown />
-    </SelectPrimitive.ScrollDownArrow>
-  );
-}
-
-function SelectScrollUpButton({
-  className,
-  ...props
-}: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>) {
-  return (
-    <SelectPrimitive.ScrollUpArrow
-      className={cn(styles.scrollUpButton(), className)}
-      data-slot="select-scroll-up-button"
-      {...props}
-    >
-      <IconChevronUp />
-    </SelectPrimitive.ScrollUpArrow>
   );
 }
 
@@ -259,7 +218,7 @@ function SelectTrigger({ children, className, ...props }: SelectTriggerProps) {
     >
       {children}
       <SelectPrimitive.Icon className={styles.triggerIcon()} data-slot="select-trigger-icon">
-        <IconSelector className={styles.triggerIconSvg()} />
+        <IconSelector />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -275,11 +234,7 @@ function SelectValue({ className, ...props }: SelectValueProps) {
   );
 }
 
-/**
- * The trigger shows an item's label from `items`, which defaults to the `Select.Item`s found
- * among the children. Pass `items` when the items sit in a component of your own, or when the
- * list is long.
- */
+/** Picks one value from a list that opens from a button. */
 const Select = Object.assign(SelectRoot, {
   Content: SelectContent,
   Group: SelectGroup,
@@ -291,19 +246,7 @@ const Select = Object.assign(SelectRoot, {
   Value: SelectValue,
 });
 
-export {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectGroupLabel,
-  SelectItem,
-  SelectLabel,
-  SelectScrollDownButton,
-  SelectScrollUpButton,
-  SelectSeparator,
-  SelectTrigger,
-  SelectValue,
-};
+export { Select, SelectContent, SelectItem, SelectTrigger, SelectValue };
 export type {
   SelectContentProps,
   SelectGroupLabelProps,

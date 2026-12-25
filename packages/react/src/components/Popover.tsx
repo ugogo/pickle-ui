@@ -15,7 +15,7 @@ const popover = tv({
       'max-h-(--available-height) overflow-y-auto',
     ],
     description: 'text-muted-foreground',
-    header: 'flex flex-col gap-1 text-sm',
+    header: 'flex flex-col gap-1',
     positioner: 'z-50 max-w-(--available-width)',
     title: 'font-heading text-base font-medium',
   },
@@ -115,15 +115,7 @@ const Popover = Object.assign(PopoverRoot, {
   Trigger: PopoverTrigger,
 });
 
-export {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-};
+export { Popover, PopoverContent, PopoverTrigger };
 export type {
   PopoverCloseProps,
   PopoverContentProps,

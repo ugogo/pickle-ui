@@ -26,7 +26,7 @@ The package documents its installed version. Paths below start at `node_modules/
 
 | Need                                                | Use                                                  |
 | --------------------------------------------------- | ---------------------------------------------------- |
-| A confirmation the user must answer                 | `AlertDialog`                                        |
+| A confirmation before an action                     | `AlertDialog`                                        |
 | A modal with content or a form                      | `Dialog`, or `BottomSheet` on a phone-sized layout   |
 | A panel from the side of the screen                 | `Drawer`                                             |
 | Content anchored to a button                        | `Popover`                                            |
@@ -66,7 +66,7 @@ The table covers the choices that are easy to get wrong. `references/components.
 - **Position a popup on `Content`** with `side`, `align`, `sideOffset` or `alignOffset` (`Popover`, `Menu`, `Tooltip`, `Select`, `Autocomplete`). `Drawer` takes `side` on the root. Render any overlay into your own container with `portalProps={{ container }}`.
 - **A long body goes in `Panel`** (`Dialog`, `Drawer`, `BottomSheet`), which scrolls between the header and the footer.
 - **`Toast` renders nothing in place**: mount one `Toast.Provider` near the root, then call `Toast.useToast().add({ title, description, type })`.
-- **`BottomSheet` closes on a swipe down.** A swipe in its `Footer` never closes it. Before you set `snapPoints`, read the comments in `src/components/BottomSheet.tsx`: list them from the lowest to the highest, and put `data-base-ui-swipe-ignore` on content outside the `Panel` that holds a field.
+- **`BottomSheet` closes on a swipe down.** A swipe in its `Footer` never closes it. Before you set `snapPoints`, read the `SnapPoints` story in `src/components/BottomSheet.stories.tsx`: list them from the lowest to the highest, and put `data-base-ui-swipe-ignore` on content outside the `Panel` that holds a field.
 
 ### Forms
 
@@ -80,7 +80,7 @@ The table covers the choices that are easy to get wrong. `references/components.
 - **Style with tokens**: `bg-primary`, `text-muted-foreground`, `border-input`. A raw palette color such as `bg-blue-500` ignores the theme and dark mode.
 - **`className` merges last and wins.** Reach an inner part through its `data-slot`: `className="*:data-[slot=switch-thumb]:bg-info"`. Only `Slider` takes `classNames`.
 - **Global rules** target `data-slot`, `data-variant` and `data-size` inside `@layer utilities`.
-- **Dark mode** is the `dark` class on an ancestor. Pickle never reads `prefers-color-scheme` on its own.
+- **Dark mode** is the `dark` class on `<html>`, so the overlays in `body` follow. Pickle never reads `prefers-color-scheme` on its own.
 - **Brand colors** come from `createTheme` in `@pickle-ui/react/theme`, which derives both schemes from one color.
 
 ## Report

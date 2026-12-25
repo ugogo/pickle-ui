@@ -19,7 +19,7 @@ const NON_COMPONENT_EXPORTS = [
 
 const entriesDir = join(dirname(fileURLToPath(import.meta.url)), 'entries');
 const entryNames = readdirSync(entriesDir)
-  .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
+  .filter((file) => file.endsWith('.ts'))
   .map((file) => file.replace(/\.ts$/, ''));
 
 const exportNames = Object.keys(publicApi).sort();
@@ -92,13 +92,7 @@ describe('public API', () => {
   it('does not export compound parts under parallel names', () => {
     const parallel = exportNames.flatMap((name) => {
       // eslint-disable-next-line import/namespace -- reads every export by its name
-      const value = publicApi[name as keyof typeof publicApi];
-
-      if (typeof value !== 'function') {
-        return [];
-      }
-
-      return Object.keys(value)
+      return Object.keys(publicApi[name as keyof typeof publicApi])
         .map((part) => `${name}${part}`)
         .filter((partName) => exportNames.includes(partName));
     });
@@ -110,10 +104,7 @@ describe('public API', () => {
     const entryExports = new Set<string>();
 
     for (const name of entryNames) {
-      const module = (await import(pathToFileURL(join(entriesDir, `${name}.ts`)).href)) as Record<
-        string,
-        unknown
-      >;
+      const module = await import(pathToFileURL(join(entriesDir, `${name}.ts`)).href);
 
       for (const key of Object.keys(module)) {
         entryExports.add(key);

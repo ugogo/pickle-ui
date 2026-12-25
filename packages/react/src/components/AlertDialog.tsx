@@ -80,7 +80,7 @@ function AlertDialogHeader({ className, ...props }: AlertDialogHeaderProps) {
   );
 }
 
-// Unlike coss, a backdrop click closes it like Escape does; `disablePointerDismissal` forces a choice.
+// Unlike coss, a backdrop click closes it, as Escape does, unless `disablePointerDismissal`.
 function AlertDialogRoot({ disablePointerDismissal = false, ...props }: AlertDialogProps) {
   // Base UI's alert dialog always ignores outside presses. A modal Dialog root shares every part
   // and closes on them; one root for both keeps the content when the prop changes while open.

@@ -46,8 +46,24 @@ describe('Alert', () => {
     }
   });
 
-  it('has no live role by default and accepts one', () => {
-    const { rerender } = render(
+  it('applies the weight of its title and the truncate of its description', () => {
+    render(
+      <Alert>
+        <Alert.Title>Default</Alert.Title>
+        <Alert.Title weight="bold">Bold</Alert.Title>
+        <Alert.Description truncate>Truncated</Alert.Description>
+      </Alert>,
+    );
+
+    expect(screen.getByText('Default')).toHaveClass('font-medium');
+    expect(screen.getByText('Bold')).toHaveClass('font-semibold');
+    expect(screen.getByText('Bold')).not.toHaveClass('font-medium');
+    expect(screen.getByText('Truncated')).toHaveClass('block', 'truncate');
+    expect(screen.getByText('Truncated')).not.toHaveClass('flex');
+  });
+
+  it('has no live role by default', () => {
+    render(
       <Alert>
         <Alert.Title>Notice</Alert.Title>
       </Alert>,
@@ -55,13 +71,5 @@ describe('Alert', () => {
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(screen.getByText('Notice').parentElement).toHaveAttribute('data-variant', 'default');
-
-    rerender(
-      <Alert role="alert" variant="destructive">
-        <Alert.Title>Failed</Alert.Title>
-      </Alert>,
-    );
-
-    expect(screen.getByRole('alert')).toHaveTextContent('Failed');
   });
 });

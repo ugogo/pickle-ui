@@ -28,11 +28,16 @@ const bottomSheet = tv({
       'pb-[calc(1rem+var(--sheet-inset)+var(--sheet-lift))] transition-[padding]',
       drawer.motion,
     ],
-    panel: 'touch-pan-y',
+    // A top snap point below 1 leaves part of the sheet under the screen. An empty box past the
+    // panel's end scrolls its content above it, out of flow: Base UI measures the sheet's height.
+    panel: [
+      'relative touch-pan-y',
+      'after:pointer-events-none after:absolute after:block after:w-px',
+      'after:h-[calc(1.5rem+var(--panel-lift))]',
+    ],
     popup: [
-      'bg-popover text-popover-foreground relative flex max-h-full w-full min-w-0',
+      'bg-popover text-popover-foreground relative flex max-h-full w-full',
       'flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none',
-      'not-dark:bg-clip-padding',
       // Base UI's keyboard provider sets `--drawer-keyboard-inset`, so the keyboard lifts the
       // sheet. A footer takes this padding instead, so its fill reaches the screen's edge.
       '[--sheet-keyboard:var(--drawer-keyboard-inset,0px)]',
@@ -40,10 +45,10 @@ const bottomSheet = tv({
       // How far a lower snap point rests the sheet below the screen; the keyboard takes its share.
       '[--sheet-snap:var(--drawer-snap-point-offset,0px)]',
       '[--sheet-lift:max(0px,calc(var(--sheet-snap)-var(--sheet-keyboard)))]',
-      'pb-(--sheet-inset)',
-      'has-data-[slot=bottom-sheet-footer]:pb-0',
+      'pb-(--sheet-inset) has-data-[slot=bottom-sheet-footer]:pb-0',
+      '[--panel-lift:var(--sheet-lift)]',
+      'has-data-[slot=bottom-sheet-footer]:[--panel-lift:0px]',
       drawer.swipe,
-      // `snapPoints` on the root rest the sheet lower by `--drawer-snap-point-offset`.
       '[transform:translateY(calc(var(--sheet-snap)+var(--drawer-swipe-movement-y,0px)))]',
       'data-ending-style:[transform:translateY(100%)]',
       'data-starting-style:[transform:translateY(100%)]',
@@ -72,7 +77,7 @@ const bottomSheet = tv({
     // at a lower snap point; keep it whole. The panel scrolls once the sheet is at its top snap
     // point, so a drag below it moves the sheet. Unlike coss: the content is reached by raising it.
     snapState: {
-      lower: { backdrop: 'opacity-100', panel: 'overflow-hidden' },
+      lower: { backdrop: 'opacity-100', panel: 'overflow-hidden after:hidden' },
       none: {},
       top: { backdrop: 'opacity-100' },
     },
@@ -185,7 +190,8 @@ function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
 
 function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
   const { defaultSnapPoint, snapPoint, snapPoints = [] } = props;
-  const firstSnapPoint = defaultSnapPoint ?? snapPoints[0] ?? null;
+  // As in Base UI, `null` is a value: the sheet rests fully raised.
+  const firstSnapPoint = defaultSnapPoint === undefined ? snapPoints[0] : defaultSnapPoint;
   // Mirrors Base UI's own snap point when uncontrolled, as it reads only within its parts.
   const [restingSnapPoint, setRestingSnapPoint] =
     React.useState<BottomSheetProps['snapPoint']>(firstSnapPoint);
@@ -198,7 +204,7 @@ function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
   const snapState =
     snapPoints.length < 2
       ? 'none'
-      : Object.is(activeSnapPoint, snapPoints[snapPoints.length - 1])
+      : activeSnapPoint === null || Object.is(activeSnapPoint, snapPoints[snapPoints.length - 1])
         ? 'top'
         : 'lower';
 
@@ -224,7 +230,7 @@ function BottomSheetTrigger(props: BottomSheetTriggerProps) {
   return <Drawer.Trigger data-slot="bottom-sheet-trigger" {...props} />;
 }
 
-/** List `snapPoints` from the lowest to the highest: the Panel scrolls at the last one. */
+/** A sheet that slides up from the bottom of the screen, for a short task. */
 const BottomSheet = Object.assign(BottomSheetRoot, {
   Close: BottomSheetClose,
   Content: BottomSheetContent,

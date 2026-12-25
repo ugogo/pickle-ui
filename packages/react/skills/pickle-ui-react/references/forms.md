@@ -179,5 +179,7 @@ a group named by its `legend`:
 follows it. A control not built on Base UI, such as a plain `<input>`, needs
 `<Form.Label htmlFor="…">` instead of the field's `label`.
 
-A control outside a `Form` has no label part: give it an `aria-label`, or a
+Outside a `Form`, `Select.Label`, `Slider.Label` and the `label` prop of
+`Checkbox`, `Switch` and `RadioGroup.Item` name their control. `Input`,
+`Textarea` and `Autocomplete` have no label part: give them an `aria-label`, or a
 `<label htmlFor>` of your own.

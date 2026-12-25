@@ -5,7 +5,7 @@ import { Button } from '../Button';
 import { Input } from './Input';
 
 const heightClasses = (element: Element) =>
-  [...element.classList].filter((name) => /^(sm:)?h-/.test(name)).sort();
+  [...element.classList].filter((name) => name.startsWith('h-')).sort();
 
 describe('Input', () => {
   it.each(['sm', 'md', 'lg'] as const)('matches the Button height at size %s', (size) => {
@@ -29,6 +29,18 @@ describe('Input', () => {
     const { container } = render(<Input aria-label="Email" className="class-x" />);
     expect(container.firstElementChild).toBe(screen.getByRole('textbox', { name: 'Email' }));
     expect(container.firstElementChild).toHaveClass('class-x');
+  });
+
+  it('gives a className function the state of the field', () => {
+    render(
+      <Input
+        aria-label="Email"
+        className={({ disabled }) => (disabled ? 'is-off' : '')}
+        disabled
+      />,
+    );
+
+    expect(screen.getByRole('textbox')).toHaveClass('is-off', 'h-8');
   });
 
   it('exposes the resolved size on the input', () => {

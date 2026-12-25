@@ -55,18 +55,14 @@ const LAYOUT_ROWS = [
   },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((column) => [column.key, column.props]),
-) as Record<string, Partial<CheckboxGroupProps>>;
-
-function CheckboxGroupCell({ column, row }: ComponentMatrixCellProps) {
+function CheckboxGroupCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
   const withParent = row.key === 'parent';
 
   return (
     <CheckboxGroup
       allValues={withParent ? FRAMEWORKS.map((framework) => framework.value) : undefined}
       aria-label={`${row.label} ${column.label}`}
-      {...STATE_PROPS[column.key]}
+      {...column.props}
     >
       {withParent ? <Checkbox label="All frameworks" parent /> : null}
       {FRAMEWORKS.map((framework) => (
@@ -91,7 +87,6 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** A `Checkbox` with `parent` checks or clears every value in `allValues`. */
 export const WithParent: StoryDefinition = {
   render: () => {
     const [value, setValue] = React.useState(['next']);
@@ -128,7 +123,7 @@ export const InForm: StoryDefinition = {
     });
 
     return (
-      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field description="For account alerts." label="Notify me by" name="channels">
           <Form.CheckboxGroup>
             <Checkbox label="Email" value="email" />

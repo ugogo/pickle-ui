@@ -14,10 +14,9 @@ const table = tv({
       'text-muted-foreground h-10 px-4 text-start align-middle text-xs font-medium',
       'tracking-wide whitespace-nowrap uppercase',
     ],
-    header: '[&_tr]:border-b',
     row: [
       // Separated borders don't draw on rows, so cells draw the row's bottom border.
-      'border-border border-b transition-none',
+      'border-border border-b',
       'hover:bg-muted/30',
       '[:where(&>*)]:[border-bottom:inherit]',
     ],
@@ -59,26 +58,17 @@ function TableHead({ className, ...props }: TableHeadProps) {
 }
 
 function TableHeader({ className, ...props }: TableHeaderProps) {
-  return <thead className={styles.header({ className })} data-slot="table-header" {...props} />;
+  return <thead className={className} data-slot="table-header" {...props} />;
 }
 
-function TableRoot({
-  children,
-  className,
-  containerClassName,
-  containerProps,
-  ref,
-  ...props
-}: TableProps) {
+function TableRoot({ className, containerClassName, containerProps, ...props }: TableProps) {
   return (
     <div
       className={styles.container({ className: containerClassName })}
       data-slot="table-container"
       {...containerProps}
     >
-      <table className={styles.base({ className })} data-slot="table" ref={ref} {...props}>
-        {children}
-      </table>
+      <table className={styles.base({ className })} data-slot="table" {...props} />
     </div>
   );
 }
@@ -98,7 +88,7 @@ const Table = Object.assign(TableRoot, {
   Row: TableRow,
 });
 
-export { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow };
+export { Table };
 export type {
   TableBodyProps,
   TableCaptionProps,

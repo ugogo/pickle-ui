@@ -1,17 +1,16 @@
 import type { PortalProps } from '@rn-primitives/dialog';
 
-import { PortalHost } from '@rn-primitives/portal';
 import { type Icon as TablerIconComponent } from '@tabler/icons-react-native';
-import { type ComponentType, type ReactNode, useId, useState } from 'react';
-import { Platform, ScrollView, View } from 'react-native';
+import { type ComponentType, type ReactNode, useState } from 'react';
+import { ScrollView, View } from 'react-native';
 import { useResolveClassNames } from 'uniwind';
 
 import { cn } from '../../lib/cn';
 import { Text } from '../Text';
 
-type ComponentMatrixCellProps = {
-  column: ComponentMatrixColumn;
-  row: ComponentMatrixRow;
+type ComponentMatrixCellProps<Columns = ComponentMatrixColumn[], Rows = ComponentMatrixRow[]> = {
+  column: Columns extends (infer Column)[] ? Column : never;
+  row: Rows extends (infer Row)[] ? Row : never;
 };
 
 type ComponentMatrixColumn = {
@@ -20,12 +19,11 @@ type ComponentMatrixColumn = {
   label: string;
 };
 
-type ComponentMatrixProps = {
-  Cell: ComponentType<ComponentMatrixCellProps>;
+type ComponentMatrixProps<Column, Row> = {
+  Cell: ComponentType<{ column: Column; row: Row }>;
   cellClassName?: string;
-  className?: string;
-  columns: ComponentMatrixColumn[];
-  rows: ComponentMatrixRow[];
+  columns: Column[];
+  rows: Row[];
   /** Names the matrix when its section holds several. */
   title?: string;
 };
@@ -36,16 +34,12 @@ type ComponentMatrixRow = {
   label: string;
 };
 
-/** Where an overlay's `portalProps` send it: a DOM element on the web, a `PortalHost` on native. */
-type FramePortalProps = Pick<PortalProps, 'container' | 'hostName'>;
-
 /** A DOM node, which the package's types don't include. */
 type Listenable = Record<
   'addEventListener' | 'removeEventListener',
   (type: string, listener: (event: { stopPropagation: () => void }) => void) => void
 >;
 
-/** The sections of a `Review`, in the order they come in. */
 type SectionTitle = 'Edge cases' | 'Sizes' | 'Variants and states';
 
 /**
@@ -56,31 +50,20 @@ function Frame({
   children,
   className,
 }: {
-  children: (portalProps: FramePortalProps) => ReactNode;
+  children: (portalProps: Pick<PortalProps, 'container'>) => ReactNode;
   className?: string;
 }) {
-  const hostName = useId();
   // react-native-web renders a `View` as a DOM element, the container Radix's portal takes.
   const [container, setContainer] = useState<PortalProps['container']>(null);
-  const web = Platform.OS === 'web';
 
   return (
     <View
-      className={cn('relative h-80 w-full overflow-hidden', className)}
-      ref={web ? setContainer : undefined}
-      // Makes the overlays' `fixed` parts fill the frame on the web, not the window.
-      style={web ? { transform: [{ translateX: 0 }] } : undefined}
+      className={cn('h-80 w-full overflow-hidden', className)}
+      ref={setContainer}
+      // Makes the overlays' `fixed` parts fill the frame, not the window.
+      style={{ transform: [{ translateX: 0 }] }}
     >
-      {web ? (
-        container ? (
-          children({ container })
-        ) : null
-      ) : (
-        <>
-          {children({ hostName })}
-          <PortalHost name={hostName} />
-        </>
-      )}
+      {container ? children({ container }) : null}
     </View>
   );
 }
@@ -128,10 +111,6 @@ function Item({ children, className }: { children: string; className?: string })
   );
 }
 
-// Same layout as `Story` in @pickle-ui/react, built on React Native
-// primitives: a 10rem column of row labels, then one column per matrix
-// column that grows from 8rem, like the web's `minmax(8rem, 1fr)`, since React
-// Native has no CSS grid.
 function Layout({
   children,
   className,
@@ -142,11 +121,7 @@ function Layout({
   title: string;
 }) {
   return (
-    <View
-      className="bg-background min-h-screen"
-      id="story-review"
-      ref={Platform.OS === 'web' ? keepScrolling : undefined}
-    >
+    <View className="bg-background min-h-screen" id="story-review" ref={keepScrolling}>
       <View className={cn('mx-auto w-full px-8 py-12', className)}>
         <View className="mb-12">
           <Text variant="h1">{title}</Text>
@@ -174,7 +149,14 @@ function keepScrolling(node: unknown) {
   };
 }
 
-function Matrix({ Cell, cellClassName, className, columns, rows, title }: ComponentMatrixProps) {
+// Native has no CSS grid: a 10rem column of row labels, then columns that grow from 8rem.
+function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatrixRow>({
+  Cell,
+  cellClassName,
+  columns,
+  rows,
+  title,
+}: ComponentMatrixProps<Column, Row>) {
   return (
     <View>
       {title ? (
@@ -183,7 +165,7 @@ function Matrix({ Cell, cellClassName, className, columns, rows, title }: Compon
         </Text>
       ) : null}
       <ScrollView
-        className={cn('border-border bg-card/20 rounded-md border', className)}
+        className="border-border bg-card/20 rounded-md border"
         contentContainerClassName="w-full"
         horizontal
       >
@@ -218,7 +200,7 @@ function Matrix({ Cell, cellClassName, className, columns, rows, title }: Compon
               >
                 <Text className="text-sm font-medium">{row.label}</Text>
                 {row.description ? (
-                  <Text className="mt-1 max-w-40 text-xs" tone="muted">
+                  <Text className="mt-1 text-xs" tone="muted">
                     {row.description}
                   </Text>
                 ) : null}

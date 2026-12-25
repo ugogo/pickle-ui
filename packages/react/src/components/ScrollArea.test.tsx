@@ -1,21 +1,19 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { ScrollArea } from './ScrollArea';
 
 describe('ScrollArea', () => {
-  it('composes its viewport and content automatically', async () => {
+  it('composes its viewport and content automatically', () => {
     const { container } = render(<ScrollArea>Scrollable content</ScrollArea>);
 
-    await waitFor(() =>
-      expect(container.querySelector('[data-slot="scroll-area-viewport"]')).toContainElement(
-        screen.getByText('Scrollable content'),
-      ),
+    expect(container.querySelector('[data-slot="scroll-area-viewport"]')).toContainElement(
+      screen.getByText('Scrollable content'),
     );
   });
 
-  it('keeps low-level parts available for custom composition', async () => {
-    render(
+  it('keeps low-level parts available for custom composition', () => {
+    const { container } = render(
       <ScrollArea.Root>
         <ScrollArea.Viewport data-testid="custom-viewport">
           <ScrollArea.Content>Custom content</ScrollArea.Content>
@@ -23,28 +21,23 @@ describe('ScrollArea', () => {
       </ScrollArea.Root>,
     );
 
-    await waitFor(() =>
-      expect(screen.getByTestId('custom-viewport')).toHaveTextContent('Custom content'),
-    );
+    expect(screen.getByTestId('custom-viewport')).toHaveTextContent('Custom content');
+    expect(container.querySelectorAll('[data-slot="scroll-area-viewport"]')).toHaveLength(1);
   });
 
-  it('keeps the content as wide as the viewport, so long text wraps', async () => {
+  it('keeps the content as wide as the viewport, so long text wraps', () => {
     const { container } = render(<ScrollArea>Long text</ScrollArea>);
 
-    await waitFor(() =>
-      expect(container.querySelector('[data-slot="scroll-area-content"]')).toHaveStyle({
-        minWidth: '0',
-      }),
-    );
+    expect(container.querySelector('[data-slot="scroll-area-content"]')).toHaveStyle({
+      minWidth: '0',
+    });
   });
 
-  it('lets the content of a horizontal area grow past the viewport', async () => {
+  it('lets the content of a horizontal area grow past the viewport', () => {
     const { container } = render(<ScrollArea orientation="horizontal">Wide row</ScrollArea>);
 
-    await waitFor(() =>
-      expect(container.querySelector('[data-slot="scroll-area-content"]')).toHaveStyle({
-        minWidth: 'fit-content',
-      }),
-    );
+    expect(container.querySelector('[data-slot="scroll-area-content"]')).toHaveStyle({
+      minWidth: 'fit-content',
+    });
   });
 });

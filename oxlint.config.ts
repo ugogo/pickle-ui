@@ -2,23 +2,10 @@ import perfectionist from 'eslint-plugin-perfectionist';
 import storybook from 'eslint-plugin-storybook';
 import { defineConfig } from 'oxlint';
 
-// eslint-plugin-react-hooks' `recommended-latest`: native in oxlint's `react` plugin, but `rules-of-hooks`.
+// eslint-plugin-react-hooks' `recommended-latest` rules outside oxlint's correctness.
 const REACT_HOOKS = {
-  'react-hooks-js/rules-of-hooks': 'error',
-  'react/error-boundaries': 'error',
-  'react/exhaustive-deps': 'error',
-  'react/globals': 'error',
-  'react/immutability': 'error',
-  'react/incompatible-library': 'error',
-  'react/preserve-manual-memoization': 'error',
-  'react/purity': 'error',
-  'react/refs': 'error',
-  'react/set-state-in-effect': 'error',
-  'react/set-state-in-render': 'error',
-  'react/static-components': 'error',
+  'react/rules-of-hooks': 'error',
   'react/unsupported-syntax': 'error',
-  'react/use-memo': 'error',
-  'react/void-use-memo': 'error',
 } as const;
 
 // The rules of `@eslint/js` and typescript-eslint's `recommended` outside oxlint's correctness.
@@ -42,21 +29,17 @@ const RECOMMENDED = {
   'typescript/no-unsafe-function-type': 'error',
 } as const;
 
-// Type-aware: `recommended-type-checked` rules that catch bugs, and one cleanup.
+// Type-aware `recommended-type-checked` rules outside oxlint's correctness.
 const TYPE_CHECKED = {
-  'typescript/await-thenable': 'error',
-  'typescript/no-array-delete': 'error',
-  'typescript/no-for-in-array': 'error',
-  'typescript/no-implied-eval': 'error',
   'typescript/no-unnecessary-type-assertion': 'error',
   'typescript/prefer-promise-reject-errors': 'error',
 } as const;
 
 // Class-name mistakes and string length: oxfmt already sorts classes (`sortTailwindcss`).
 const TAILWIND = {
-  // No fix: a longer string is split by hand, one string per variant (AGENTS.md, Styling).
   'tailwindcss/consistent-variant-order': 'error',
   'tailwindcss/enforce-canonical': 'error',
+  // No fix: a longer string is split by hand, one string per variant (AGENTS.md, Styling).
   'tailwindcss/enforce-consistent-line-wrapping': ['error', { printWidth: 80 }],
   'tailwindcss/enforce-shorthand': 'error',
   'tailwindcss/no-conflicting-classes': 'error',
@@ -68,30 +51,12 @@ const TAILWIND = {
   'tailwindcss/no-unknown-classes': 'error',
 } as const;
 
-const STORYBOOK_RULES = Object.fromEntries(
-  Object.entries(storybook.configs['flat/recommended'][1].rules ?? {}).filter(([rule]) =>
-    rule.startsWith('storybook/'),
-  ),
-);
-
 export default defineConfig({
   categories: { correctness: 'error' },
 
-  ignorePatterns: [
-    '.claude',
-    '**/dist',
-    '**/storybook-static',
-    '**/node_modules',
-    '**/uniwind-types.d.ts',
-  ],
+  ignorePatterns: ['.claude', '**/uniwind-types.d.ts'],
 
-  jsPlugins: [
-    'eslint-plugin-perfectionist',
-    'eslint-plugin-storybook',
-    'oxlint-tailwindcss',
-    // Its `rules-of-hooks` is the one oxlint's `react` plugin lacks.
-    { name: 'react-hooks-js', specifier: 'eslint-plugin-react-hooks' },
-  ],
+  jsPlugins: ['eslint-plugin-perfectionist', 'eslint-plugin-storybook', 'oxlint-tailwindcss'],
 
   // Type-aware rules run on TypeScript 7 (`oxlint-tsgolint`); a warning fails like an error, and a
   // disable comment that no longer silences anything is reported.
@@ -102,10 +67,6 @@ export default defineConfig({
       env: { browser: true, es2022: true },
       files: ['**/*.{ts,tsx}'],
       rules: {
-        'no-unused-vars': [
-          'error',
-          { argsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_', varsIgnorePattern: '^_' },
-        ],
         'prefer-const': 'error',
       },
     },
@@ -113,10 +74,7 @@ export default defineConfig({
     // Storybook's `flat/recommended`: its `storybook/*` rules, and hooks allowed in `render`.
     {
       files: ['**/*.stories.{ts,tsx}'],
-      rules: {
-        ...STORYBOOK_RULES,
-        'react-hooks-js/rules-of-hooks': 'off',
-      },
+      rules: storybook.configs['flat/recommended'][1].rules,
     },
     // Tests and stories pass placeholder classes (`custom-class`) to check `className`.
     {
@@ -130,10 +88,7 @@ export default defineConfig({
       files: ['**/*.test.{ts,tsx}'],
       plugins: ['vitest'],
       rules: {
-        // Vitest's `expect(value, message)`, sometimes behind a condition.
-        'vitest/no-conditional-expect': 'off',
         'vitest/require-mock-type-parameters': 'off',
-        'vitest/valid-expect': ['error', { maxArgs: 2 }],
       },
     },
 
@@ -173,14 +128,8 @@ export default defineConfig({
       },
     },
 
-    {
-      env: { node: true },
-      files: ['**/*.{cjs,mjs}', '**/*.config.{js,ts,cts,mts}', '**/.storybook/**'],
-    },
-
     // Metro only loads a CommonJS config.
     {
-      env: { commonjs: true, node: true },
       files: ['examples/mobile/metro.config.js'],
       rules: { 'typescript/no-require-imports': 'off' },
     },
@@ -194,8 +143,6 @@ export default defineConfig({
     ...REACT_HOOKS,
     ...TAILWIND,
     ...TYPE_CHECKED,
-    // The automatic JSX runtime imports React itself.
-    'react/react-in-jsx-scope': 'off',
     // Reports destructured functions that never read `this`.
     'typescript/unbound-method': 'off',
   },

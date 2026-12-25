@@ -56,13 +56,24 @@ function FormField({
       <FormFieldContext.Provider value={fieldState}>{children}</FormFieldContext.Provider>
       {description ? <FormDescription>{description}</FormDescription> : null}
       {lastError ? (
-        <FormError match={Boolean(fieldState.errorMessage)}>
-          {fieldState.errorMessage || lastError}
-        </FormError>
+        <FormError match={Boolean(fieldState.errorMessage)}>{lastError}</FormError>
       ) : null}
     </Field.Root>
   );
 }
 
-export { FormField };
+/** Base UI marks the items of a group invalid through a field, so a group outside one gets its own. */
+function FormGroupField({
+  children,
+  invalid,
+}: {
+  children: React.ReactElement<Record<string, unknown>>;
+  invalid?: boolean;
+}) {
+  const field = React.useContext(FormFieldContext);
+
+  return field ? children : <Field.Root invalid={invalid} render={children} />;
+}
+
+export { FormField, FormGroupField };
 export type { FormFieldProps };

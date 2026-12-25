@@ -15,11 +15,13 @@ import { FormRadioGroup, type FormRadioGroupProps } from './FormRadioGroup';
 import { type FormProps, FormRoot } from './FormRoot';
 import { FormTextarea, type FormTextareaProps } from './FormTextarea';
 
+export type FormButtonProps = ButtonProps;
+
 /**
  * A `Button` that submits the form when pressed, like the web's submit
  * button. Pass `onPress` to give it another action.
  */
-function FormButton({ onPress, ...props }: ButtonProps) {
+function FormButton({ onPress, ...props }: FormButtonProps) {
   const submit = use(FormSubmitContext);
 
   return <Button onPress={onPress ?? submit} {...props} />;

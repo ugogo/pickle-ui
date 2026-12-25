@@ -1,12 +1,3 @@
-/**
- * Theme generator: derives Pickle's brand-dependent tokens from a single
- * primary color so apps can theme the library without hand-writing CSS
- * variables. Tokens that do not depend on the brand (neutrals, status colors)
- * keep the values from `native.css`. Platform-free: the web applies the result
- * with `themeToCss` or as a `style`, React Native with Uniwind's
- * `ScopedVariables` or `Uniwind.updateCSSVariables`.
- */
-
 import { clampChroma, converter, formatCss, type Oklch, parse, wcagContrast } from 'culori';
 
 type Theme = {
@@ -44,11 +35,11 @@ const LIGHT_FOREGROUND: Oklch = { c: 0, h: 0, l: 1, mode: 'oklch' };
 const DARK_FOREGROUND: Oklch = { c: 0.006, h: 285.9, l: 0.21, mode: 'oklch' };
 
 /**
- * Build the light and dark token sets for a brand color. On the web, apply
- * the result with `themeToCss` in a stylesheet, or spread `theme.light` /
- * `theme.dark` as the `style` of a wrapper element. On React Native, pass the
- * set for the active scheme to Uniwind's `ScopedVariables`; fonts don't apply
- * there.
+ * Build the light and dark token sets for a brand color. Neutrals and status colors keep the
+ * values from `native.css`. On the web, apply the result with `themeToCss` in a stylesheet, or
+ * spread `theme.light` / `theme.dark` as the `style` of a wrapper element. On React Native, pass
+ * the active scheme's set to Uniwind's `ScopedVariables` or `Uniwind.updateCSSVariables`; a font
+ * there is one family name, not a stack.
  */
 export function createTheme(options: ThemeOptions): Theme {
   const primary = parseColor(options.primary, 'primary');
@@ -58,8 +49,8 @@ export function createTheme(options: ThemeOptions): Theme {
   const shared = sharedVariables(options);
 
   return {
-    dark: { ...shared, ...brandVariables(primaryDark) },
-    light: { ...shared, ...brandVariables(primary) },
+    dark: { ...shared, ...brandVariables(primaryDark), '--ring': format(soften(primaryDark)) },
+    light: { ...shared, ...brandVariables(primary), '--ring': format(lightRing(primary)) },
   };
 }
 
@@ -82,7 +73,6 @@ function brandVariables(primary: Oklch): ThemeVariables {
   return {
     '--primary': format(primary),
     '--primary-foreground': format(foreground),
-    '--ring': format({ ...primary, c: primary.c * 0.6 }),
   };
 }
 
@@ -106,6 +96,17 @@ function lightenForDark(color: Oklch): Oklch {
   };
 }
 
+/** The softened brand color, darkened until a focus outline shows on white: 3:1. */
+function lightRing(primary: Oklch) {
+  let ring = soften(primary);
+
+  while (wcagContrast(ring, LIGHT_FOREGROUND) < 3) {
+    ring = clampChroma({ ...ring, l: ring.l - 0.01 }, 'oklch');
+  }
+
+  return ring;
+}
+
 function parseColor(value: string, name: string): Oklch {
   const color = parse(value);
 
@@ -125,6 +126,10 @@ function sharedVariables({ fonts, radius }: ThemeOptions): ThemeVariables {
   if (fonts?.mono) variables['--font-mono'] = fonts.mono;
 
   return variables;
+}
+
+function soften(color: Oklch): Oklch {
+  return clampChroma({ ...color, c: color.c * 0.6 }, 'oklch');
 }
 
 export type { Theme, ThemeCssOptions, ThemeFonts, ThemeOptions, ThemeVariables };

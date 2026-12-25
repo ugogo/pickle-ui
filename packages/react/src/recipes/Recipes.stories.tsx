@@ -52,7 +52,14 @@ export const FormInDialog: StoryDefinition = {
     });
 
     return (
-      <Dialog onOpenChange={setOpen} open={open}>
+      <Dialog
+        onOpenChange={(nextOpen) => {
+          setOpen(nextOpen);
+          // Drops the edits a cancel left.
+          if (nextOpen) form.reset();
+        }}
+        open={open}
+      >
         <Dialog.Trigger render={<Button />}>Invite</Dialog.Trigger>
         <Dialog.Content>
           <Form
@@ -60,7 +67,6 @@ export const FormInDialog: StoryDefinition = {
             form={form}
             onSubmit={(values) => {
               setOpen(false);
-              form.reset();
               toast.add({ description: values.email, title: 'Invitation sent', type: 'success' });
             }}
           >

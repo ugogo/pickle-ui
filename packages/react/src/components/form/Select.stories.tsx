@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { IconMoon, IconSun } from '@tabler/icons-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { cn } from '../../lib/utils';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Text } from '../Text';
 import { Form } from './Form';
@@ -62,10 +62,6 @@ const STATE_COLUMNS: {
   },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((state) => [state.key, state.props]),
-) as Record<string, ThemeSelectStateProps>;
-
 const SELECT_ROWS = [
   { key: 'select', label: 'Select' },
   { description: 'aria-invalid', key: 'invalid', label: 'Invalid' },
@@ -75,6 +71,7 @@ const SELECT_ROWS = [
 const POPUP_COLUMNS = [
   { description: 'Every state of an item', key: 'items', label: 'Items' },
   { description: 'Select.GroupLabel and Select.Separator', key: 'groups', label: 'Groups' },
+  { description: 'An icon in Select.Item', key: 'icons', label: 'Icons' },
 ];
 
 const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
@@ -109,7 +106,7 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
             <Select.Value />
           </Select.Trigger>
           <Select.Content portalProps={{ container }}>
-            {column.key === 'items' ? (
+            {column.key === 'items' && (
               <>
                 <Select.Item value="light">Light, selected</Select.Item>
                 <Select.Item data-highlighted="" value="dark">
@@ -119,7 +116,8 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
                   System, disabled
                 </Select.Item>
               </>
-            ) : (
+            )}
+            {column.key === 'groups' && (
               <>
                 <Select.Group>
                   <Select.GroupLabel>Theme</Select.GroupLabel>
@@ -133,6 +131,18 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
                 </Select.Group>
               </>
             )}
+            {column.key === 'icons' && (
+              <>
+                <Select.Item value="light">
+                  <IconSun />
+                  Light
+                </Select.Item>
+                <Select.Item value="dark">
+                  <IconMoon />
+                  Dark
+                </Select.Item>
+              </>
+            )}
           </Select.Content>
         </Select>
       )}
@@ -140,18 +150,15 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
   );
 }
 
-function SelectMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  return <ThemeSelect {...STATE_PROPS[column.key]} invalid={row.key === 'invalid'} />;
+function SelectMatrixCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
+  return <ThemeSelect {...column.props} invalid={row.key === 'invalid'} />;
 }
 
 function ThemeSelect({ disabled, invalid, triggerClassName, value }: ThemeSelectStateProps) {
   return (
     <Select defaultValue={value} disabled={disabled}>
       <Select.Label className="sr-only">Theme</Select.Label>
-      <Select.Trigger
-        aria-invalid={invalid || undefined}
-        className={cn('w-full', triggerClassName)}
-      >
+      <Select.Trigger aria-invalid={invalid || undefined} className={triggerClassName}>
         <Select.Value placeholder="Theme" />
       </Select.Trigger>
       <Select.Content>
@@ -196,7 +203,8 @@ function RoleItem({ label, value }: { label: string; value: string }) {
 
 /**
  * `Select` reads the trigger's labels from the `Select.Item`s among its children. It can't
- * see the ones inside a component of your own, here `RoleItem`: pass them as `items`.
+ * see the ones inside a component of your own, here `RoleItem`: pass them as `items`, as for a
+ * long list.
  */
 export const CustomItems: StoryDefinition = {
   render: () => (
@@ -268,7 +276,6 @@ export const Review: StoryDefinition = {
       <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={SelectMatrixCell}
-          cellClassName="*:w-full"
           columns={STATE_COLUMNS}
           rows={SELECT_ROWS}
           title="Trigger"

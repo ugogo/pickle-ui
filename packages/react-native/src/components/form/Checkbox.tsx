@@ -8,6 +8,7 @@ import { FormLabel } from './FormLabel';
 
 // Same box sizes as `Checkbox` in @pickle-ui/react. The web draws Tabler's check and minus icons.
 // Without SVG, the check is the bottom and right borders of a rotated box, and the minus a bar.
+// Right-to-left swaps the side borders but not the rotation, so the check stays `ltr`.
 const checkbox = tv({
   slots: {
     base: 'disabled:opacity-64',
@@ -16,8 +17,10 @@ const checkbox = tv({
       'shadow-xs shadow-black/5',
       'dark:bg-input/32',
     ],
-    check: 'border-primary-foreground -mt-px rotate-45',
+    check: 'border-primary-foreground -mt-px rotate-45 [direction:ltr]',
     fill: 'bg-primary absolute -inset-px items-center justify-center rounded-[4px]',
+    // The label is measured at the row's full width unless it shrinks.
+    label: 'shrink',
     minus: 'bg-foreground rounded-full',
     tick: 'items-center justify-center',
   },
@@ -79,11 +82,10 @@ export type CheckboxProps = Omit<
 };
 
 /**
- * A checkbox, like `Checkbox` in @pickle-ui/react. Give it a `label`, or an
+ * A checkbox, like the web `Checkbox`. Give it a `label`, or an
  * `accessibilityLabel` when visible text elsewhere names it.
  */
 export function Checkbox({
-  accessibilityState,
   checked,
   className,
   classNames,
@@ -93,29 +95,24 @@ export function Checkbox({
   invalid = false,
   label,
   onCheckedChange,
+  onPress,
   size = 'md',
   ...props
 }: CheckboxProps) {
-  // `checked` stays out of the spread: a `Pressable` has none.
   const [isChecked, setChecked] = useControllableState(checked, defaultChecked, onCheckedChange);
   return (
-    // `role` and `aria-*` are React Native's current accessibility props;
-    // `accessibilityState` keeps any extra state the caller passes.
     <Pressable
-      accessibilityState={{
-        ...accessibilityState,
-        checked: indeterminate ? 'mixed' : isChecked,
-        disabled,
-      }}
       aria-checked={indeterminate ? 'mixed' : isChecked}
-      aria-disabled={disabled}
       className={styles.base({
         className: label ? classNames?.field : undefined,
         labelled: Boolean(label),
       })}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : boxHitSlop[size]}
-      onPress={() => setChecked(!isChecked)}
+      onPress={(event) => {
+        onPress?.(event);
+        setChecked(!isChecked);
+      }}
       role="checkbox"
       {...props}
     >
@@ -128,7 +125,9 @@ export function Checkbox({
         invalid={invalid}
         size={size}
       />
-      {label ? <FormLabel className={classNames?.label}>{label}</FormLabel> : null}
+      {label ? (
+        <FormLabel className={styles.label({ className: classNames?.label })}>{label}</FormLabel>
+      ) : null}
     </Pressable>
   );
 }
@@ -145,7 +144,6 @@ export function CheckboxBox({
   ...props
 }: Omit<React.ComponentProps<typeof View>, 'children'> & {
   checked: boolean;
-  className?: string;
   disabled: boolean;
   indeterminate: boolean;
   indicatorClassName?: string;

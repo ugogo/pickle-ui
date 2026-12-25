@@ -18,13 +18,14 @@ import {
   Trigger,
   useSubContext,
 } from '@rn-primitives/dropdown-menu';
-import { Children, type ReactNode, type Ref, use } from 'react';
+import { type ReactNode, type Ref, use } from 'react';
 import { Platform, View } from 'react-native';
 
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
+import { labelText } from './helpers/labelText';
 import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
 import { PortalHostNameContext } from './helpers/portal';
 import { useControllableState } from './helpers/useControllableState';
@@ -32,12 +33,13 @@ import { Text, type TextProps } from './Text';
 
 const menu = tv({
   slots: {
-    // Drawn like `Checkbox`'s: the bottom and right borders of a rotated box.
+    // Drawn like `Checkbox`'s: the bottom and right borders of a rotated box. Right-to-left swaps
+    // the side borders but not the rotation, so the box stays `ltr`.
     check: [
-      'border-foreground -mt-px h-[9px] w-[5px] rotate-45',
+      'border-foreground -mt-px h-[9px] w-[5px] rotate-45 [direction:ltr]',
       'border-r-[1.5px] border-b-[1.5px]',
     ],
-    chevron: 'border-muted-foreground ms-auto size-1.5 border-r-[1.5px] border-b-[1.5px]',
+    chevron: 'border-muted-foreground ms-auto size-1.5 border-e-[1.5px] border-b-[1.5px]',
     content: [
       'bg-popover border-border min-w-36 rounded-lg border p-1',
       'shadow-lg shadow-black/5',
@@ -50,7 +52,7 @@ const menu = tv({
       'flex-row items-center gap-2 rounded-sm px-2 py-1.5',
       'active:bg-accent disabled:opacity-50',
     ],
-    label: 'text-foreground font-sans text-sm font-medium',
+    label: 'text-foreground shrink font-sans text-sm font-medium',
     // Native only: catches the presses outside the menu. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
     radioDot: 'bg-foreground size-2 rounded-full',
@@ -62,9 +64,8 @@ const menu = tv({
   variants: {
     checkable: { true: { item: 'pe-8' } },
     open: {
-      // Points down at the submenu that opened under it.
-      false: { chevron: '-rotate-45' },
-      true: { chevron: 'rotate-45' },
+      false: { chevron: '-rotate-45 rtl:rotate-45' },
+      true: { chevron: 'rotate-45 rtl:-rotate-45' },
     },
     variant: {
       default: {},
@@ -139,17 +140,6 @@ export type MenuSubTriggerProps = Omit<
 > & { children?: ReactNode };
 export type MenuTriggerProps = ButtonProps;
 
-/** Wraps text in the label, so it takes the item's look; icons and shortcuts render as they are. */
-function itemChildren(children: ReactNode, className: string) {
-  return Children.map(children, (child) =>
-    typeof child === 'string' || typeof child === 'number' ? (
-      <Text className={className}>{child}</Text>
-    ) : (
-      child
-    ),
-  );
-}
-
 function MenuCheckboxItem({
   checked,
   children,
@@ -169,7 +159,7 @@ function MenuCheckboxItem({
       onCheckedChange={setChecked}
       {...props}
     >
-      {itemChildren(children, styles.label())}
+      {labelText(children, styles.label())}
       <View className={styles.indicator()}>
         <ItemIndicator>
           <View className={styles.check()} />
@@ -222,7 +212,7 @@ function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
 function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
   return (
     <Item className={styles.item({ className, variant })} {...props}>
-      {itemChildren(children, styles.label({ variant }))}
+      {labelText(children, styles.label({ variant }))}
     </Item>
   );
 }
@@ -245,7 +235,7 @@ function MenuRadioItem({
       closeOnPress={closeOnPress}
       {...props}
     >
-      {itemChildren(children, styles.label())}
+      {labelText(children, styles.label())}
       <View className={styles.indicator()}>
         <ItemIndicator>
           <View className={styles.radioDot()} />
@@ -294,7 +284,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
 
   return (
     <SubTrigger className={styles.item({ className })} {...props}>
-      {itemChildren(children, styles.label())}
+      {labelText(children, styles.label())}
       <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
     </SubTrigger>
   );
@@ -304,7 +294,7 @@ function MenuTrigger({ ref, ...props }: MenuTriggerProps) {
   const triggerRef = use(OpenStateContext)?.triggerRef;
 
   return (
-    <Trigger asChild ref={composeRefs<OpenableRef>(triggerRef, ref as Ref<OpenableRef>)}>
+    <Trigger asChild ref={composeRefs(triggerRef, ref as Ref<OpenableRef>)}>
       <Button {...props} />
     </Trigger>
   );

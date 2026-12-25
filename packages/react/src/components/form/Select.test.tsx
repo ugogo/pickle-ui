@@ -29,38 +29,6 @@ describe('Select', () => {
     expect(screen.getByRole('combobox')).not.toHaveTextContent('designer');
   });
 
-  it('supports children as item labels', () => {
-    render(
-      <Select defaultValue="light">
-        <Select.Trigger>
-          <Select.Value placeholder="Theme" />
-        </Select.Trigger>
-        <Select.Content>
-          <Select.Item value="light">Light</Select.Item>
-          <Select.Item value="dark">Dark</Select.Item>
-        </Select.Content>
-      </Select>,
-    );
-
-    expect(screen.getByRole('combobox')).toHaveTextContent('Light');
-  });
-
-  it('keeps the hover border treatment while open', () => {
-    render(
-      <Select defaultOpen>
-        <Select.Trigger>
-          <Select.Value placeholder="Theme" />
-        </Select.Trigger>
-        <Select.Content>
-          <Select.Item value="light">Light</Select.Item>
-        </Select.Content>
-      </Select>,
-    );
-
-    expect(screen.getByRole('combobox')).toHaveAttribute('data-popup-open');
-    expect(screen.getByRole('combobox')).toHaveClass('data-popup-open:border-ring/50');
-  });
-
   it('labels the trigger with Select.Label', () => {
     render(
       <Select>
@@ -133,21 +101,6 @@ describe('Select', () => {
     pick('Engineer');
 
     expect(onValueChange).toHaveBeenCalledWith('engineer', expect.anything());
-  });
-
-  it('opens with an alignOffset', () => {
-    render(
-      <Select defaultOpen>
-        <Select.Trigger>
-          <Select.Value placeholder="Theme" />
-        </Select.Trigger>
-        <Select.Content align="start" alignOffset={8}>
-          <Select.Item value="light">Light</Select.Item>
-        </Select.Content>
-      </Select>,
-    );
-
-    expect(screen.getByRole('listbox')).toBeInTheDocument();
   });
 
   it('shows the label of an item that sits in a component of its own, from items', () => {

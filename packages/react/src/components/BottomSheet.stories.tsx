@@ -50,11 +50,6 @@ const CONTENT_COLUMNS: {
   },
 ];
 
-const profileSchema = z.object({
-  name: z.string().trim().min(1, 'Enter your name.'),
-  username: z.string().trim().min(2, 'Use at least 2 characters.'),
-});
-
 const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
   id: index,
   label: `Deployment #${240 - index}`,
@@ -82,16 +77,8 @@ function ContentCell({ column }: ComponentMatrixCellProps) {
   );
 }
 
-/**
- * A `Form` around the header, panel and footer, so `Form.Button` in the footer
- * submits it. `contents` (and no `space-y`) keeps the three parts laid out
- * by the sheet.
- */
 function ProfileForm() {
-  const form = useForm<z.infer<typeof profileSchema>>({
-    defaultValues: { name: 'Ada Lovelace', username: 'ada' },
-    resolver: zodResolver(profileSchema),
-  });
+  const form = useForm({ defaultValues: { name: 'Ada Lovelace', username: 'ada' } });
 
   return (
     <Form className="contents space-y-0" form={form} onSubmit={() => {}}>
@@ -223,12 +210,26 @@ export const WithForm: StoryDefinition = {
     });
 
     return (
-      <BottomSheet onOpenChange={setOpen} open={open}>
+      <BottomSheet
+        onOpenChange={(nextOpen) => {
+          setOpen(nextOpen);
+          // Drops the edits a cancel left.
+          if (nextOpen) form.reset();
+        }}
+        open={open}
+      >
         <BottomSheet.Trigger render={<Button variant="outline" />}>
           Edit profile
         </BottomSheet.Trigger>
         <BottomSheet.Content>
-          <Form className="contents space-y-0" form={form} onSubmit={() => setOpen(false)}>
+          <Form
+            className="contents space-y-0"
+            form={form}
+            onSubmit={(values) => {
+              form.reset(values);
+              setOpen(false);
+            }}
+          >
             <BottomSheet.Header>
               <BottomSheet.Title>Edit profile</BottomSheet.Title>
               <BottomSheet.Description>

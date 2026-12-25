@@ -1,7 +1,8 @@
-import { Children, isValidElement } from 'react';
+import { isValidElement } from 'react';
 import { View } from 'react-native';
 
 import { tv } from '../lib/tv';
+import { flattenChildren } from './helpers/flattenChildren';
 import { Text, type TextProps } from './Text';
 
 const card = tv({
@@ -31,6 +32,7 @@ export type CardTitleProps = Omit<TextProps, 'tone' | 'variant'>;
 // The parts sit in a column with `gap-4` and their own side padding, which
 // reproduces the web's spacing between header, content and footer.
 
+/** Sits beside the title. Put it directly in `Card.Header`, not in a component of your own. */
 function CardAction({ className, ...props }: CardActionProps) {
   return <View className={styles.action({ className })} {...props} />;
 }
@@ -56,7 +58,7 @@ function CardFooter({ className, ...props }: CardFooterProps) {
 function CardHeader({ children, className, ...props }: CardHeaderProps) {
   const actions: React.ReactNode[] = [];
   const rest: React.ReactNode[] = [];
-  for (const child of Children.toArray(children)) {
+  for (const child of flattenChildren(children)) {
     (isValidElement(child) && child.type === CardAction ? actions : rest).push(child);
   }
 
@@ -97,4 +99,4 @@ const Card = Object.assign(CardRoot, {
   Title: CardTitle,
 });
 
-export { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };
+export { Card };

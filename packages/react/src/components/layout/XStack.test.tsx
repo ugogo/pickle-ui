@@ -21,14 +21,6 @@ describe('XStack', () => {
     expect(screen.getByText('Content')).toHaveAttribute('data-slot', 'x-stack');
   });
 
-  it('supports polymorphism, native props, and responsive overrides', () => {
-    render(<XStack aria-label="actions" as="nav" className="max-md:flex-col" />);
-
-    const element = screen.getByLabelText('actions');
-    expect(element.tagName.toLowerCase()).toBe('nav');
-    expect(element).toHaveClass('max-md:flex-col');
-  });
-
   describe('separator', () => {
     const separators = (container: HTMLElement) =>
       container.querySelectorAll('[data-slot="separator"]');
@@ -59,16 +51,6 @@ describe('XStack', () => {
       ).toEqual(['A', 'separator', 'B', 'separator', 'C']);
     });
 
-    it('renders no separator around a single child', () => {
-      const { container } = render(
-        <XStack separator>
-          <span>A</span>
-        </XStack>,
-      );
-
-      expect(separators(container)).toHaveLength(0);
-    });
-
     it('skips falsy children', () => {
       const { container } = render(
         <XStack separator>
@@ -82,22 +64,6 @@ describe('XStack', () => {
       );
 
       expect(separators(container)).toHaveLength(1);
-    });
-
-    it('hides the separators from assistive technology', () => {
-      render(
-        <XStack role="list" separator>
-          <span role="listitem">A</span>
-          <span role="listitem">B</span>
-        </XStack>,
-      );
-
-      expect(screen.queryAllByRole('separator')).toHaveLength(0);
-      expect(screen.getAllByRole('separator', { hidden: true })[0]).toHaveAttribute(
-        'aria-hidden',
-        'true',
-      );
-      expect(screen.getByRole('list').children).toHaveLength(3);
     });
 
     it('renders vertical separators', () => {

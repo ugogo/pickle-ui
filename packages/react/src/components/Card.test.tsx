@@ -4,19 +4,21 @@ import { describe, expect, it } from 'vitest';
 import { Card } from './Card';
 
 describe('Card', () => {
-  it('exposes its semantic compound slots', () => {
+  it('renders its parts', () => {
     render(
-      <Card>
+      <Card data-testid="card">
         <Card.Header>
           <Card.Title>Account</Card.Title>
-          <Card.Description>Manage your profile.</Card.Description>
+          <Card.Action>Edit</Card.Action>
         </Card.Header>
-        <Card.Content>Content</Card.Content>
+        <Card.Content>Ada Lovelace</Card.Content>
+        <Card.Footer>Saved today</Card.Footer>
       </Card>,
     );
 
-    expect(screen.getByRole('heading', { name: 'Account' })).toBeInTheDocument();
-    expect(screen.getByText('Manage your profile.')).toBeInTheDocument();
+    expect(screen.getByText('Edit')).toHaveAttribute('data-slot', 'card-action');
+    expect(screen.getByText('Ada Lovelace')).toHaveAttribute('data-slot', 'card-content');
+    expect(screen.getByText('Saved today')).toHaveAttribute('data-slot', 'card-footer');
   });
 
   it('renders its root, title and description on the elements passed to render', () => {
@@ -52,5 +54,18 @@ describe('Card', () => {
     expect(title).toHaveAttribute('data-truncate', '');
     expect(description).toHaveAttribute('data-tone', 'muted');
     expect(description).toHaveAttribute('data-weight', 'bold');
+  });
+
+  it('applies the truncate and weight of its title', () => {
+    render(
+      <Card.Title truncate weight="normal">
+        Account
+      </Card.Title>,
+    );
+
+    const title = screen.getByRole('heading', { name: 'Account' });
+
+    expect(title).toHaveClass('truncate', 'font-normal');
+    expect(title).not.toHaveClass('text-balance');
   });
 });

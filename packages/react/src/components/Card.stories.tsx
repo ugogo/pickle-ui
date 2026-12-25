@@ -44,7 +44,6 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** `render` swaps the element: the root becomes a link. */
 export const AsLink: StoryDefinition = {
   render: () => (
     <Card className="max-w-lg" render={<a href="#brine" />}>

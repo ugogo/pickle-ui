@@ -10,7 +10,7 @@ import {
   Trigger,
 } from '@rn-primitives/dialog';
 import { createContext, use } from 'react';
-import { ScrollView, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 
 import { Button, type ButtonProps } from './Button';
 import { AvoidKeyboard } from './helpers/AvoidKeyboard';
@@ -24,6 +24,9 @@ const styles = dialog();
 
 /** Whether the content shows its close button, which the header keeps clear of. */
 const DialogCloseButtonContext = createContext(false);
+
+/** Whether a press on the backdrop leaves the dialog open. */
+const PointerDismissalContext = createContext(false);
 
 export type DialogCloseProps = ButtonProps;
 
@@ -45,7 +48,13 @@ export type DialogDescriptionProps = Omit<TextProps, 'tone' | 'variant'>;
 export type DialogFooterProps = React.ComponentProps<typeof View>;
 export type DialogHeaderProps = React.ComponentProps<typeof View>;
 export type DialogPanelProps = React.ComponentProps<typeof ScrollView>;
-export type DialogProps = Omit<React.ComponentProps<typeof Root>, 'asChild'>;
+export type DialogProps = Omit<React.ComponentProps<typeof Root>, 'asChild'> & {
+  /**
+   * Keeps the dialog open when the backdrop is pressed, so it only closes through a close button
+   * or the back button. Defaults to `false`: a backdrop press closes it.
+   */
+  disablePointerDismissal?: boolean;
+};
 export type DialogTitleProps = Omit<TextProps, 'variant'>;
 export type DialogTriggerProps = ButtonProps;
 
@@ -61,11 +70,13 @@ function DialogContent({
   children,
   className,
   closeLabel = 'Close',
+  onInteractOutside,
   portalProps,
   showCloseButton = true,
   size = 'md',
   ...props
 }: DialogContentProps) {
+  const disablePointerDismissal = use(PointerDismissalContext);
   const hostName = use(PortalHostNameContext);
   const { forceMount, open, progress } = useDialogMotion();
 
@@ -73,13 +84,25 @@ function DialogContent({
     <Portal forceMount={forceMount} hostName={hostName} {...portalProps}>
       <Overlay
         className={styles.overlay()}
+        closeOnPress={!disablePointerDismissal}
         forceMount={forceMount}
         // Lets presses through while it animates out.
         style={open ? undefined : { pointerEvents: 'none' }}
       >
         <DialogBackdrop progress={progress} />
         <AvoidKeyboard>
-          <Content asChild forceMount={forceMount} {...props}>
+          <Content
+            asChild
+            forceMount={forceMount}
+            // The web's outside press, which `closeOnPress` doesn't reach. A DOM event, which the
+            // native build's types leave out.
+            onInteractOutside={(event) => {
+              if (disablePointerDismissal)
+                (event as { preventDefault: () => void }).preventDefault();
+              onInteractOutside?.(event);
+            }}
+            {...props}
+          >
             <DialogPopup className={styles.popup({ className, size })} progress={progress}>
               <DialogCloseButtonContext value={showCloseButton}>
                 {children}
@@ -104,12 +127,14 @@ function DialogContent({
   );
 }
 
+// Only Radix's `Title` and `Description` take `asChild`: the native ones wrap their child in a text
+// of their own, and a nested text ignores `numberOfLines`, margins and padding.
 function DialogDescription({ className, ...props }: DialogDescriptionProps) {
-  return (
-    <Description asChild>
-      <Text className={styles.description({ className })} tone="muted" variant="body" {...props} />
-    </Description>
+  const description = (
+    <Text className={styles.description({ className })} tone="muted" variant="body" {...props} />
   );
+
+  return Platform.OS === 'web' ? <Description asChild>{description}</Description> : description;
 }
 
 function DialogFooter({ className, ...props }: DialogFooterProps) {
@@ -150,16 +175,20 @@ function DialogPanel({
   );
 }
 
-function DialogRoot(props: DialogProps) {
-  return <Root {...props} />;
+function DialogRoot({ disablePointerDismissal = false, ...props }: DialogProps) {
+  return (
+    <PointerDismissalContext value={disablePointerDismissal}>
+      <Root {...props} />
+    </PointerDismissalContext>
+  );
 }
 
 function DialogTitle({ className, ...props }: DialogTitleProps) {
-  return (
-    <Title asChild>
-      <Text className={styles.title({ className })} variant="h4" {...props} />
-    </Title>
+  const title = (
+    <Text className={styles.title({ className })} role="heading" variant="h4" {...props} />
   );
+
+  return Platform.OS === 'web' ? <Title asChild>{title}</Title> : title;
 }
 
 function DialogTrigger(props: DialogTriggerProps) {
@@ -186,6 +215,7 @@ const Dialog = Object.assign(DialogRoot, {
 export {
   Dialog,
   DialogClose,
+  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,

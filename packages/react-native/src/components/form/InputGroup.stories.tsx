@@ -11,7 +11,7 @@ import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
 import { Form } from './Form';
-import { InputGroup, type InputGroupInputProps } from './InputGroup';
+import { InputGroup } from './InputGroup';
 
 const meta = {
   component: InputGroup,
@@ -45,7 +45,14 @@ const PATTERN_ROWS = [
   { description: 'align="block-start"', key: 'block-start', label: 'Block start' },
 ];
 
-/** Icons don't inherit a color on native: pass it with `useColorToken`. */
+const SIZE_COLUMNS = [
+  { key: 'sm', label: 'sm' },
+  { key: 'md', label: 'md' },
+  { key: 'lg', label: 'lg' },
+];
+
+const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];
+
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const inputProps = {
     disabled: column.key === 'disabled',
@@ -70,7 +77,19 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   }
 
   if (row.key === 'password') {
-    return <PasswordInputGroupCell {...inputProps} />;
+    return (
+      <InputGroup>
+        <InputGroup.Input
+          accessibilityLabel="Password with toggle visibility"
+          placeholder="Enter your password"
+          secureTextEntry
+          {...inputProps}
+        />
+        <InputGroup.Button accessibilityLabel="Show password" disabled={inputProps.disabled}>
+          <Story.Icon icon={IconEye} />
+        </InputGroup.Button>
+      </InputGroup>
+    );
   }
 
   if (row.key === 'block-start') {
@@ -94,33 +113,24 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
-function PasswordInputGroupCell(inputProps: InputGroupInputProps) {
-  const [showPassword, setShowPassword] = React.useState(false);
-
-  return (
-    <InputGroup>
-      <InputGroup.Input
-        accessibilityLabel="Password with toggle visibility"
-        placeholder="Enter your password"
-        secureTextEntry={!showPassword}
-        {...inputProps}
-      />
-      <InputGroup.Button
-        accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
-        disabled={inputProps.disabled}
-        onPress={() => setShowPassword((visible) => !visible)}
-      >
-        <Story.Icon icon={showPassword ? IconEyeOff : IconEye} />
-      </InputGroup.Button>
-    </InputGroup>
-  );
-}
-
 /** The group hears its input's focus event, so the story sends it one without moving the focus. */
 function sendFocus(input: unknown) {
   const node = input as null | { dispatchEvent: (event: Event) => void };
 
   node?.dispatchEvent(new Event('focusin', { bubbles: true }));
+}
+
+function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
+  const size = column.key as 'lg' | 'md' | 'sm';
+
+  return (
+    <InputGroup>
+      <InputGroup.Addon>
+        <Story.Icon icon={IconSearch} />
+      </InputGroup.Addon>
+      <InputGroup.Input accessibilityLabel={`Search, ${size}`} placeholder="Search…" size={size} />
+    </InputGroup>
+  );
 }
 
 export const Default: StoryDefinition = {
@@ -209,6 +219,14 @@ export const Review: StoryDefinition = {
           cellClassName="items-stretch"
           columns={STATE_COLUMNS}
           rows={PATTERN_ROWS}
+        />
+      </Story.Section>
+      <Story.Section title="Sizes">
+        <Story.Matrix
+          Cell={SizeMatrixCell}
+          cellClassName="items-stretch"
+          columns={SIZE_COLUMNS}
+          rows={SIZE_ROWS}
         />
       </Story.Section>
     </Story.Layout>

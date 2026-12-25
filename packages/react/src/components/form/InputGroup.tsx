@@ -10,7 +10,6 @@ import { Input, type InputProps } from './Input';
 import { Textarea, type TextareaProps } from './Textarea';
 
 const inputGroup = tv({
-  defaultVariants: { align: 'inline-start' },
   slots: {
     addon: [
       'flex h-auto cursor-text select-none items-center justify-center gap-2',
@@ -35,6 +34,9 @@ const inputGroup = tv({
       '**:[input[data-size=sm]]:h-6.5',
       '**:[input[data-size=md]]:h-7.5',
       '**:[input[data-size=lg]]:h-8.5',
+      // Read by the addons, wherever they sit around the control.
+      '[--addon-padding:--spacing(3)]',
+      'has-[:is(input,textarea)[data-size=sm]]:[--addon-padding:--spacing(2.5)]',
     ],
     text: [
       'text-muted-foreground overflow-hidden flex items-center gap-2 leading-none',
@@ -46,35 +48,25 @@ const inputGroup = tv({
   variants: {
     align: {
       'block-end': {
-        addon: [
-          'order-last w-full justify-start px-3 pb-3',
-          '[.border-t]:pt-3',
-          '[[data-size=sm]+&]:px-2.5',
-        ],
+        addon: ['order-last w-full justify-start px-(--addon-padding) pb-3', '[.border-t]:pt-3'],
       },
       'block-start': {
-        addon: [
-          'order-first w-full justify-start px-3 pt-3',
-          '[.border-b]:pb-3',
-          '[[data-size=sm]+&]:px-2.5',
-        ],
+        addon: ['order-first w-full justify-start px-(--addon-padding) pt-3', '[.border-b]:pb-3'],
       },
       'inline-end': {
         addon: [
-          'order-last pe-3',
+          'order-last pe-(--addon-padding)',
           'has-[>:last-child[data-slot=badge]]:-me-1.5',
           'has-[>button]:-me-2',
           'has-[>kbd:last-child]:-me-1.5',
-          '[[data-size=sm]+&]:pe-2.5',
         ],
       },
       'inline-start': {
         addon: [
-          'order-first ps-3',
+          'order-first ps-(--addon-padding)',
           'has-[>:last-child[data-slot=badge]]:-ms-1.5',
           'has-[>button]:-ms-2',
           'has-[>kbd:last-child]:-ms-1.5',
-          '[[data-size=sm]+&]:ps-2.5',
         ],
       },
     },
@@ -96,7 +88,12 @@ type InputGroupTextareaProps = TextareaProps;
 
 type InputGroupTextProps = React.ComponentProps<'span'>;
 
-function InputGroupAddon({ align = 'inline-start', className, ...props }: InputGroupAddonProps) {
+function InputGroupAddon({
+  align = 'inline-start',
+  className,
+  onMouseDown,
+  ...props
+}: InputGroupAddonProps) {
   return (
     // react-doctor-disable-next-line react-doctor/no-static-element-interactions -- mousedown delegates focus to the grouped input without making the addon itself a separate control
     <div
@@ -104,15 +101,17 @@ function InputGroupAddon({ align = 'inline-start', className, ...props }: InputG
       data-align={align}
       data-slot="input-group-addon"
       onMouseDown={(event) => {
+        onMouseDown?.(event);
+
         const target = event.target as HTMLElement;
 
         // A press in a menu or popover opened from the addon reaches it through the portal.
-        if (!event.currentTarget.contains(target)) {
+        if (event.defaultPrevented || !event.currentTarget.contains(target)) {
           return;
         }
 
         const isInteractive = target.closest(
-          "button, a, input, label, select, textarea, [role='button'], [role='checkbox'], [role='combobox'], [role='listbox'], [role='radio'], [role='switch'], [data-slot='select-trigger']",
+          "button, a, input, label, select, textarea, [role='button'], [role='checkbox'], [role='combobox'], [role='listbox'], [role='radio'], [role='switch']",
         );
 
         if (isInteractive) {
@@ -137,13 +136,12 @@ function InputGroupAddon({ align = 'inline-start', className, ...props }: InputG
 
 function InputGroupButton({
   align = 'inline-end',
-  className,
   size = 'icon-xs',
   variant = 'ghost',
   ...props
 }: InputGroupButtonProps) {
   return (
-    <InputGroupAddon align={align} className={className}>
+    <InputGroupAddon align={align}>
       <Button size={size} variant={variant} {...props} />
     </InputGroupAddon>
   );
@@ -160,7 +158,7 @@ function InputGroupRoot({ className, ...props }: InputGroupProps) {
 }
 
 function InputGroupText({ className, ...props }: InputGroupTextProps) {
-  return <span className={styles.text({ className })} {...props} />;
+  return <span className={styles.text({ className })} data-slot="input-group-text" {...props} />;
 }
 
 function InputGroupTextarea(props: InputGroupTextareaProps) {
@@ -176,14 +174,7 @@ const InputGroup = Object.assign(InputGroupRoot, {
   Textarea: InputGroupTextarea,
 });
 
-export {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupText,
-  InputGroupTextarea,
-};
+export { InputGroup, InputGroupInput };
 export type {
   InputGroupAddonProps,
   InputGroupButtonProps,

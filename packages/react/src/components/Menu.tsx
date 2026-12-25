@@ -31,7 +31,6 @@ type MenuSubTriggerProps = React.ComponentProps<typeof MenuPrimitive.SubmenuTrig
 type MenuTriggerProps = React.ComponentProps<typeof MenuPrimitive.Trigger>;
 
 const menu = tv({
-  defaultVariants: { variant: 'default' },
   slots: {
     checkableItem: [popup.item, 'pe-8'],
     content: [
@@ -40,25 +39,26 @@ const menu = tv({
       'p-1 outline-none',
     ],
     item: popup.item,
-    positioner: 'z-50 outline-none',
+    positioner: 'z-50',
     radioDot: 'size-2',
     shortcut: 'ms-auto text-xs tracking-widest',
     subTrigger: [
       popup.item,
       'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
-      "[&_svg:not([class*='text-'])]:text-muted-foreground",
+      "[&_svg:not([class^='text-'],[class*='_text-'],[class*=':text-'])]:text-muted-foreground",
     ],
     subTriggerIcon: 'ms-auto rtl:rotate-180',
   },
   variants: {
     variant: {
-      default: { item: "[&_svg:not([class*='text-'])]:text-muted-foreground" },
+      default: {
+        item: "[&_svg:not([class^='text-'],[class*='_text-'],[class*=':text-'])]:text-muted-foreground",
+      },
       destructive: {
         item: [
           'text-destructive',
           'data-highlighted:bg-destructive/10 data-highlighted:text-destructive',
           'dark:data-highlighted:bg-destructive/20',
-          '[&_svg]:text-destructive',
         ],
       },
     },
@@ -193,30 +193,19 @@ function MenuSub({ ...props }: MenuSubProps) {
 function MenuSubContent({
   align = 'start',
   alignOffset = -5,
-  anchor,
-  className,
-  portalProps,
   side = 'inline-end',
   sideOffset = 0,
   ...props
 }: MenuSubContentProps) {
   return (
-    <MenuPrimitive.Portal {...portalProps}>
-      <MenuPrimitive.Positioner
-        align={align}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        className={styles.positioner()}
-        side={side}
-        sideOffset={sideOffset}
-      >
-        <MenuPrimitive.Popup
-          className={cn(styles.content(), className)}
-          data-slot="menu-sub-content"
-          {...props}
-        />
-      </MenuPrimitive.Positioner>
-    </MenuPrimitive.Portal>
+    <MenuContent
+      align={align}
+      alignOffset={alignOffset}
+      data-slot="menu-sub-content"
+      side={side}
+      sideOffset={sideOffset}
+      {...props}
+    />
   );
 }
 
@@ -254,22 +243,7 @@ const Menu = Object.assign(MenuRoot, {
   Trigger: MenuTrigger,
 });
 
-export {
-  Menu,
-  MenuCheckboxItem,
-  MenuContent,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuItem,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuSeparator,
-  MenuShortcut,
-  MenuSub,
-  MenuSubContent,
-  MenuSubTrigger,
-  MenuTrigger,
-};
+export { Menu };
 export type {
   MenuCheckboxItemProps,
   MenuContentProps,

@@ -10,13 +10,15 @@ const tooltip = tv({
     arrow: [
       'bg-foreground size-2 rotate-45 rounded-[1px]',
       'data-[side=bottom]:-top-1',
+      'data-[side=inline-end]:-inset-s-1',
+      'data-[side=inline-start]:-inset-e-1',
       'data-[side=left]:-right-1',
       'data-[side=right]:-left-1',
       'data-[side=top]:-bottom-1',
     ],
     content: [
       popup.motion,
-      'bg-foreground text-background relative z-50 w-fit max-w-xs',
+      'bg-foreground text-background relative w-fit max-w-xs',
       'rounded-md px-2 py-1 text-xs text-balance',
     ],
     positioner: 'z-50',
@@ -90,5 +92,5 @@ const Tooltip = Object.assign(TooltipRoot, {
   Trigger: TooltipTrigger,
 });
 
-export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger };
+export { Tooltip };
 export type { TooltipContentProps, TooltipProps, TooltipProviderProps, TooltipTriggerProps };

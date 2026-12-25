@@ -14,12 +14,14 @@ const meta = {
   subcomponents: {
     'Form.Button': Form.Button,
     'Form.Checkbox': Form.Checkbox,
+    'Form.CheckboxCards': Form.CheckboxCards,
     'Form.Description': Form.Description,
     'Form.Error': Form.Error,
     'Form.Field': Form.Field,
     'Form.Input': Form.Input,
     'Form.InputGroup': Form.InputGroup,
     'Form.Label': Form.Label,
+    'Form.RadioCards': Form.RadioCards,
     'Form.RadioGroup': Form.RadioGroup,
     'Form.Textarea': Form.Textarea,
   },
@@ -63,8 +65,6 @@ const FIELDS: Record<string, { label: string; value: string }> = {
   textarea: { label: 'Bio', value: 'Mathematician.' },
 };
 
-const CASE_PROPS = Object.fromEntries(CASE_COLUMNS.map(({ key, props }) => [key, props]));
-
 function FieldControl({ control }: { control: string }) {
   if (control === 'textarea') {
     return <Form.Textarea />;
@@ -82,13 +82,13 @@ function FieldControl({ control }: { control: string }) {
   return <Form.Input />;
 }
 
-function FieldMatrixCell({ column, row }: ComponentMatrixCellProps) {
+function FieldMatrixCell({ column, row }: ComponentMatrixCellProps<typeof CASE_COLUMNS>) {
   const field = FIELDS[row.key];
   const form = useForm({ defaultValues: { value: field.value } });
 
   return (
     <Form form={form}>
-      <Form.Field label={field.label} name="value" {...CASE_PROPS[column.key]}>
+      <Form.Field label={field.label} name="value" {...column.props}>
         <FieldControl control={row.key} />
       </Form.Field>
     </Form>
