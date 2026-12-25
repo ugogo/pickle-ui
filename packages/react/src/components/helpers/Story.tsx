@@ -38,7 +38,6 @@ type ComponentMatrixRow = {
   label: string;
 };
 
-/** The sections of a `Review`, in the order they come in. */
 type SectionTitle = 'Edge cases' | 'Sizes' | 'Variants and states';
 
 /** Dashed fill for an enlarged hit area, on the component and in its legend swatch. */

@@ -60,10 +60,7 @@ export const Default: StoryDefinition = {
   args: { label: 'Accept terms' },
 };
 
-/**
- * A parent checkbox holds the state of its group: native has no `CheckboxGroup`.
- * `indeterminate` shows a minus while only some of the group is checked.
- */
+/** A parent checkbox holds the state of its group: native has no `CheckboxGroup`. */
 export const Controlled: StoryDefinition = {
   render: () => {
     const lists = ['Groceries', 'Chores', 'Calendar'];

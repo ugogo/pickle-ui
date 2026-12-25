@@ -45,7 +45,6 @@ type Listenable = Record<
   (type: string, listener: (event: { stopPropagation: () => void }) => void) => void
 >;
 
-/** The sections of a `Review`, in the order they come in. */
 type SectionTitle = 'Edge cases' | 'Sizes' | 'Variants and states';
 
 /**
@@ -128,10 +127,6 @@ function Item({ children, className }: { children: string; className?: string })
   );
 }
 
-// Same layout as `Story` in @pickle-ui/react, built on React Native
-// primitives: a 10rem column of row labels, then one column per matrix
-// column that grows from 8rem, like the web's `minmax(8rem, 1fr)`, since React
-// Native has no CSS grid.
 function Layout({
   children,
   className,
@@ -174,6 +169,7 @@ function keepScrolling(node: unknown) {
   };
 }
 
+// Native has no CSS grid: a 10rem column of row labels, then columns that grow from 8rem.
 function Matrix({ Cell, cellClassName, className, columns, rows, title }: ComponentMatrixProps) {
   return (
     <View>

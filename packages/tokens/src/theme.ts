@@ -1,12 +1,3 @@
-/**
- * Theme generator: derives Pickle's brand-dependent tokens from a single
- * primary color so apps can theme the library without hand-writing CSS
- * variables. Tokens that do not depend on the brand (neutrals, status colors)
- * keep the values from `native.css`. Platform-free: the web applies the result
- * with `themeToCss` or as a `style`, React Native with Uniwind's
- * `ScopedVariables` or `Uniwind.updateCSSVariables`.
- */
-
 import { clampChroma, converter, formatCss, type Oklch, parse, wcagContrast } from 'culori';
 
 type Theme = {
@@ -44,11 +35,11 @@ const LIGHT_FOREGROUND: Oklch = { c: 0, h: 0, l: 1, mode: 'oklch' };
 const DARK_FOREGROUND: Oklch = { c: 0.006, h: 285.9, l: 0.21, mode: 'oklch' };
 
 /**
- * Build the light and dark token sets for a brand color. On the web, apply
- * the result with `themeToCss` in a stylesheet, or spread `theme.light` /
- * `theme.dark` as the `style` of a wrapper element. On React Native, pass the
- * set for the active scheme to Uniwind's `ScopedVariables`; fonts don't apply
- * there.
+ * Build the light and dark token sets for a brand color. Neutrals and status colors keep the
+ * values from `native.css`. On the web, apply the result with `themeToCss` in a stylesheet, or
+ * spread `theme.light` / `theme.dark` as the `style` of a wrapper element. On React Native, pass
+ * the active scheme's set to Uniwind's `ScopedVariables` or `Uniwind.updateCSSVariables`; a font
+ * there is one family name, not a stack.
  */
 export function createTheme(options: ThemeOptions): Theme {
   const primary = parseColor(options.primary, 'primary');

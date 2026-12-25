@@ -149,7 +149,7 @@ const iconEndPadding: Partial<Record<string, string>> = {
   xs: 'pe-1.5',
 };
 
-/** An icon alone needs an `icon` size and an `accessibilityLabel`. */
+/** Runs an action when pressed. */
 export function Button({
   accessibilityState,
   children,

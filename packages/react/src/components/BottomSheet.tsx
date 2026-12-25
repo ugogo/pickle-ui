@@ -43,7 +43,6 @@ const bottomSheet = tv({
       'pb-(--sheet-inset)',
       'has-data-[slot=bottom-sheet-footer]:pb-0',
       drawer.swipe,
-      // `snapPoints` on the root rest the sheet lower by `--drawer-snap-point-offset`.
       '[transform:translateY(calc(var(--sheet-snap)+var(--drawer-swipe-movement-y,0px)))]',
       'data-ending-style:[transform:translateY(100%)]',
       'data-starting-style:[transform:translateY(100%)]',

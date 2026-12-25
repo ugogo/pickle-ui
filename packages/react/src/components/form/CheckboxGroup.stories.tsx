@@ -91,7 +91,6 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** A `Checkbox` with `parent` checks or clears every value in `allValues`. */
 export const WithParent: StoryDefinition = {
   render: () => {
     const [value, setValue] = React.useState(['next']);

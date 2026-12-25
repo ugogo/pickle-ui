@@ -6,11 +6,7 @@
 
 @import 'tw-animate-css';
 
-/**
- * Type scale behind `Text`'s variants and the `text-<variant>` utilities,
- * shared with React Native. It comes from here rather than `theme.css`
- * because the components need it whatever token set an app brings.
- */
+/* Type scale, shared with React Native; here so it comes with any token set. */
 @import '@pickle-ui/tokens/typography.css';
 
 /* Durations, easing and the enter scale of the transitions, shared with React Native. */

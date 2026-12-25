@@ -175,7 +175,6 @@ function BottomSheetContent({
       isPresented={open}
       // A swipe, a tap on the backdrop or Android's back button.
       onDismiss={() => setOpen(false)}
-      // The web draws its own grabber, where iOS draws the system's.
       showDragIndicator={Platform.OS !== 'web'}
       snapPoints={snapPoints?.map(toSnapPoint)}
     >

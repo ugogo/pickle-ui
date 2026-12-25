@@ -130,11 +130,7 @@ export interface ButtonProps
   loading?: boolean;
 }
 
-/**
- * Icon-only buttons need an explicit `size="icon"` (or `icon-*`) and
- * `aria-label`. Use `render` to render a semantic element such as an anchor
- * while keeping button styling: `<Button render={<a href="/docs" />}>`.
- */
+/** Runs an action, or links to a page through `render`. */
 function Button({
   children,
   className,

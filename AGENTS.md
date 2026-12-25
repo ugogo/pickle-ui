@@ -35,18 +35,16 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 - **Stories:** each component ships a `*.stories.tsx` following [Stories](#stories), titled like the web story. It has the web file's examples and `Review` sections, minus what React Native lacks: a prop, a part, hover states, `render`. An example only one platform has goes in `EXCEPTIONS` of the native `src/stories.test.ts`, with its reason; a native-only section or matrix says why in a comment. Its `Review` draws with the package's own `src/components/helpers/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives). Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
 - **Styles:** apps import only `src/styles.css`. It imports `tailwindcss`, `uniwind`, `@pickle-ui/tokens/native.css` and `./base.css` (the components' `@source`, the type scale and the native font defaults), in that order, then replaces the tokens' `--font-*` variables: they refer to themselves, which the web resolves but Uniwind can't.
 - **Import order:** keep Tailwind and Uniwind in that file. Uniwind compiles each imported stylesheet on its own to find themes, so a stylesheet that imports the tokens must import both before them, or the `@variant light` / `@variant dark` blocks and Uniwind's `--spacing` utilities fail to compile.
-- **`base.css`:** only imports `@pickle-ui/tokens/typography.css` and `motion.css` and declares the font defaults in `@theme default` (theme variables, no themes), so it also works after an app's own token set.
 - **Fonts:** every component that renders text sets `font-sans` (`font-heading` where the web component does), so an app's `--font-sans` reaches it. With none set, the defaults read an undeclared variable and text keeps the system font.
 
-`@pickle-ui/tokens` is the source of truth for color and radius values (`packages/tokens/native.css`) for the type scale behind `Text` (`packages/tokens/typography.css`) and for motion (`packages/tokens/motion.css`), both imported by both packages' `base.css`.
-
-- A transition uses the motion tokens (`duration-(--duration-normal)`, `ease-out-strong`, `scale-enter`), on native through `helpers/motion.ts`. Add a token only when several components share the new value.
+`@pickle-ui/tokens` is the source of truth for color and radius values (`packages/tokens/native.css`), for the type scale behind `Text` (`packages/tokens/typography.css`) and for motion (`packages/tokens/motion.css`), both imported by both packages' `base.css`.
 
 - Its values are Uniwind themes (`@variant light` / `@variant dark`), and every theme must declare the same variables.
 - `packages/tokens/theme.css` imports it and defines the `light` and `dark` variants for the web. Never define those variants in `native.css`: Uniwind owns them.
 - `packages/react/src/theme.css` only imports `@pickle-ui/tokens/theme.css`, so `@pickle-ui/react/theme.css` keeps working for consumers.
 - Platform-free code both component packages need (names, values, pure functions, never class strings) lives in `packages/tokens/src`. It is built to `dist` and read from `src` through the `@pickle-ui/source` condition by the packages' tests, typecheck and Storybooks. Each package re-exports what apps import (`@pickle-ui/react/theme`, `@pickle-ui/react-native/theme`). See [ADR 0001](docs/adr/0001-shared-code-lives-in-tokens.md).
 - `src/tokens.test.ts` compiles the stylesheets and checks that light and dark declare the same variables and that every variable `createTheme` writes is declared and read by a utility.
+- A transition uses the motion tokens (`duration-(--duration-normal)`, `ease-out-strong`, `scale-enter`), on native through `helpers/motion.ts`. Add a token only when several components share the new value.
 
 ## Tooling
 
@@ -236,16 +234,6 @@ This repo follows [Conventional Commits](https://www.conventionalcommits.org/). 
 - Keep the subject ≤ ~72 characters; put detail in the body.
 - Use a scope when it adds clarity: `feat(button): add ghost variant`.
 - Breaking changes: add `!` after the type/scope (`feat!:`) and/or a `BREAKING CHANGE:` footer.
-
-**Examples:**
-
-```
-feat(button): add ghost and link variants
-fix: resolve @/ alias in Storybook vite config
-docs: document commit convention in AGENTS.md
-chore: add README and project config
-build: bump React, Vite, and TypeScript to latest
-```
 
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->

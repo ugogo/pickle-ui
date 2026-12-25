@@ -22,15 +22,6 @@
       "source": "shadcn/improve",
       "sourceType": "github"
     },
-    "storybook-init": {
-      "commit": "bc28841a7add1ba8ba152816a73f39b94fb11eaa",
-      "computedHash": "5f69de886d5f079f02d3f111b8fe91f2497110d127d190c47f19ad235feaa42a",
-      "installMode": "copy",
-      "ref": "v11.0.1",
-      "skillPath": "skills/storybook-init/SKILL.md",
-      "source": "storybookjs/skills",
-      "sourceType": "github"
-    },
     "storybook-setup": {
       "commit": "bc28841a7add1ba8ba152816a73f39b94fb11eaa",
       "computedHash": "a7d19d80e3362781a5c39a2c45eca1eda5d5d0947fd18b831a79c62759a55586",

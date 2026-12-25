@@ -13,18 +13,9 @@ You need the iOS Simulator (Xcode) or an Android emulator, or a phone with
 [Expo Go](https://expo.dev/go) to scan the QR code. If another Metro server
 holds port 8081, Expo offers the next port.
 
-`Button`, `Badge`, `BottomSheet`, `Card`, `Input`, `Text`, `XStack`, `YStack`, `cn`
-and `useColorToken` come from `@pickle-ui/react-native`. They reuse the web
-API's names (`variant`, `size`, `tone`, `Card.Header`, …) and the web's
-dimensions. `src/components` only holds the
-screen's own pieces, styled with token utilities (`bg-primary`,
-`text-muted-foreground`, `border-border`, `rounded-xl`). See
+`src/components` only holds the screen's own pieces, styled with token
+utilities. See
 [What carries over to native](../README.md#what-carries-over-to-native).
-
-The example reads `@pickle-ui/react-native` from its TypeScript sources
-through the `@pickle-ui/source` export condition (`unstable_conditionNames` in
-`metro.config.js`, `customConditions` in `tsconfig.json`), so library edits
-reload without a build. Leave both out of your own app.
 
 ## Files
 

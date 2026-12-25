@@ -12,10 +12,9 @@
 @import './base.css';
 
 /*
- * The tokens' `--font-*` variables read the app's own on the web, where an
- * unset one falls back to the inherited font. Uniwind resolves them to
- * themselves and overflows the stack, so take the native defaults from
- * `base.css` again. Declare your own `--font-*` after importing this file.
+ * The tokens' `--font-*` variables refer to themselves: the web then uses their fallback stacks,
+ * but Uniwind overflows the call stack. So take the native defaults from `base.css` again. Declare
+ * your own `--font-*` after importing this file.
  */
 @theme {
   --font-sans: var(--pickle-no-font);
