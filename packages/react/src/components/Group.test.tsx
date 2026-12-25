@@ -5,7 +5,7 @@ import { Button } from './Button';
 import { Group } from './Group';
 
 describe('Group', () => {
-  it('renders grouped controls with separators', () => {
+  it('renders a horizontal group with vertical separators by default', () => {
     render(
       <Group aria-label="Actions">
         <Button>One</Button>
@@ -14,22 +14,11 @@ describe('Group', () => {
       </Group>,
     );
 
-    expect(screen.getByRole('group', { name: 'Actions' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'One' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Two' })).toBeInTheDocument();
-  });
-
-  it('defaults to horizontal orientation', () => {
-    render(
-      <Group aria-label="Actions">
-        <Button>One</Button>
-      </Group>,
-    );
-
     expect(screen.getByRole('group', { name: 'Actions' })).toHaveAttribute(
       'data-orientation',
       'horizontal',
     );
+    expect(screen.getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical');
   });
 
   it('supports vertical orientation', () => {

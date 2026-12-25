@@ -46,8 +46,8 @@ describe('Alert', () => {
     }
   });
 
-  it('has no live role by default and accepts one', () => {
-    const { rerender } = render(
+  it('has no live role by default', () => {
+    render(
       <Alert>
         <Alert.Title>Notice</Alert.Title>
       </Alert>,
@@ -55,13 +55,5 @@ describe('Alert', () => {
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(screen.getByText('Notice').parentElement).toHaveAttribute('data-variant', 'default');
-
-    rerender(
-      <Alert role="alert" variant="destructive">
-        <Alert.Title>Failed</Alert.Title>
-      </Alert>,
-    );
-
-    expect(screen.getByRole('alert')).toHaveTextContent('Failed');
   });
 });

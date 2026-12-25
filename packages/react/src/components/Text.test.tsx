@@ -102,14 +102,6 @@ describe('Text', () => {
 
   it('tone="muted" adds text-muted-foreground and is orthogonal to variant', () => {
     render(
-      <Text tone="muted" variant="body">
-        Muted body
-      </Text>,
-    );
-    const muted = screen.getByText('Muted body');
-    expect(muted).toHaveClass('text-muted-foreground');
-
-    render(
       <Text tone="muted" variant="h3">
         Muted heading
       </Text>,

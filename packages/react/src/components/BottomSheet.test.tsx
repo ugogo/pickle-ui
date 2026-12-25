@@ -35,11 +35,6 @@ describe('BottomSheet', () => {
 
     expect(sheet).toHaveAccessibleDescription('Review your items.');
     expect(sheet).toHaveAttribute('data-slot', 'bottom-sheet-content');
-    expect(screen.getByRole('heading', { name: 'Cart' })).toHaveAttribute(
-      'data-slot',
-      'bottom-sheet-title',
-    );
-    expect(document.querySelector('[data-slot=bottom-sheet-backdrop]')).toBeTruthy();
   });
 
   it('names every part it builds on Drawer with its own slot', async () => {
@@ -49,7 +44,7 @@ describe('BottomSheet', () => {
     const sheet = await openSheet();
 
     expect(trigger).toHaveAttribute('data-slot', 'bottom-sheet-trigger');
-    for (const part of ['backdrop', 'header', 'description', 'panel', 'footer']) {
+    for (const part of ['backdrop', 'title', 'header', 'description', 'panel', 'footer']) {
       expect(document.querySelector(`[data-slot=bottom-sheet-${part}]`)).toBeTruthy();
     }
     for (const name of ['Close', 'Keep shopping']) {

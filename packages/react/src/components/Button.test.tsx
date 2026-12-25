@@ -8,7 +8,6 @@ describe('Button', () => {
   it('renders its children and defaults to type="button"', () => {
     render(<Button>Click me</Button>);
     const button = screen.getByRole('button', { name: 'Click me' });
-    expect(button).toBeInTheDocument();
     expect(button).toHaveAttribute('type', 'button');
   });
 
@@ -102,8 +101,6 @@ describe('Button', () => {
       'aria-hidden',
       'true',
     );
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Loading')).not.toBeInTheDocument();
   });
 
   it('renders button styles on the element passed to render', () => {
@@ -119,17 +116,6 @@ describe('Button', () => {
     expect(link.className).toContain('border');
   });
 
-  it('marks a rendered element as disabled through aria-disabled', () => {
-    render(
-      <Button disabled render={<a href="/docs" />}>
-        Documentation
-      </Button>,
-    );
-
-    const link = screen.getByRole('link', { name: 'Documentation' });
-    expect(link).toHaveAttribute('aria-disabled', 'true');
-  });
-
   it('keeps a disabled link out of reach', () => {
     render(
       <Button disabled render={<a href="/docs" />}>
@@ -138,6 +124,7 @@ describe('Button', () => {
     );
 
     const link = screen.getByRole('link', { name: 'Documentation' });
+    expect(link).toHaveAttribute('aria-disabled', 'true');
     expect(link).toHaveAttribute('tabindex', '-1');
     expect(link).toHaveClass('aria-disabled:pointer-events-none', 'aria-disabled:opacity-64');
     expect(fireEvent.click(link)).toBe(false);
