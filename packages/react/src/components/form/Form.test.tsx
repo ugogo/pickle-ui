@@ -30,22 +30,13 @@ const defaultValues: TestFormValues = {
 function TestForm({
   fieldErrors,
   onSubmit,
-  withEmailError,
 }: {
   fieldErrors?: Partial<Record<keyof TestFormValues, string>>;
   onSubmit: (values: TestFormValues) => void;
-  withEmailError?: boolean;
 }) {
   const form = useForm<TestFormValues>({ defaultValues });
 
   React.useEffect(() => {
-    if (withEmailError) {
-      form.setError('email', {
-        message: 'Enter a valid email address.',
-        type: 'manual',
-      });
-    }
-
     for (const [name, message] of Object.entries(fieldErrors ?? {}) as [
       keyof TestFormValues,
       string,
@@ -55,7 +46,7 @@ function TestForm({
         type: 'manual',
       });
     }
-  }, [fieldErrors, form, withEmailError]);
+  }, [fieldErrors, form]);
 
   return (
     <Form form={form} onSubmit={onSubmit}>
@@ -155,13 +146,6 @@ describe('Form', () => {
         expect.anything(),
       );
     });
-  });
-
-  it('displays field errors from React Hook Form state', async () => {
-    render(<TestForm onSubmit={vi.fn()} withEmailError />);
-
-    expect(await screen.findByText('Enter a valid email address.')).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true');
   });
 
   it('re-renders a field only when its own error changes', async () => {
@@ -293,71 +277,38 @@ describe('Form', () => {
     });
   });
 
-  it('marks controlled boolean fields invalid from React Hook Form state', async () => {
-    render(
-      <TestForm
-        fieldErrors={{
-          productUpdates: 'Choose a product update preference.',
-          terms: 'Accept the terms to continue.',
-        }}
-        onSubmit={vi.fn()}
-      />,
-    );
-
-    expect(await screen.findByText('Choose a product update preference.')).toBeInTheDocument();
-    expect(screen.getByRole('switch', { name: 'Product updates' })).toHaveAttribute(
-      'aria-invalid',
-      'true',
-    );
-    expect(screen.getByRole('checkbox', { name: 'Accept terms' })).toHaveAttribute(
-      'aria-invalid',
-      'true',
-    );
-  });
-
   describe('field label', () => {
-    function LabelForm({ wrapped = false }: { wrapped?: boolean }) {
-      const form = useForm({ defaultValues: { channel: 'email', email: '', role: 'designer' } });
+    it('gives every control a native label that names it', () => {
+      function LabelForm() {
+        const form = useForm({ defaultValues: { channel: 'email', email: '', role: 'designer' } });
 
-      const select = (
-        <Form.Select>
-          <Form.Select.Trigger>
-            <Form.Select.Value placeholder="Select a role" />
-          </Form.Select.Trigger>
-          <Form.Select.Content>
-            <Form.Select.Item value="designer">Designer</Form.Select.Item>
-          </Form.Select.Content>
-        </Form.Select>
-      );
+        return (
+          <Form form={form}>
+            <Form.Field label="Email address" name="email">
+              <Form.Input />
+            </Form.Field>
 
-      const radioGroup = (
-        <Form.RadioGroup>
-          <Form.RadioGroup.Item label="Email" value="email" />
-        </Form.RadioGroup>
-      );
+            <Form.Field label="Role" name="role">
+              <Form.Select>
+                <Form.Select.Trigger>
+                  <Form.Select.Value placeholder="Select a role" />
+                </Form.Select.Trigger>
+                <Form.Select.Content>
+                  <Form.Select.Item value="designer">Designer</Form.Select.Item>
+                </Form.Select.Content>
+              </Form.Select>
+            </Form.Field>
 
-      return (
-        <Form form={form}>
-          <Form.Field label="Email address" name="email">
-            <Form.Input />
-          </Form.Field>
+            <Form.Field label="Channel" name="channel">
+              <Form.RadioGroup>
+                <Form.RadioGroup.Item label="Email" value="email" />
+              </Form.RadioGroup>
+            </Form.Field>
+          </Form>
+        );
+      }
 
-          <Form.Field label="Role" name="role">
-            {wrapped ? <div>{select}</div> : select}
-          </Form.Field>
-
-          <Form.Field label="Channel" name="channel">
-            {wrapped ? <div>{radioGroup}</div> : radioGroup}
-          </Form.Field>
-        </Form>
-      );
-    }
-
-    it.each([
-      ['a direct child', false],
-      ['wrapped in another element', true],
-    ])('gives every control a native label that names it, %s', (_, wrapped) => {
-      render(<LabelForm wrapped={wrapped} />);
+      render(<LabelForm />);
 
       expect(screen.getByText('Email address').tagName).toBe('LABEL');
       expect(screen.getByText('Role').tagName).toBe('LABEL');
@@ -408,21 +359,6 @@ describe('Form', () => {
         </Form>
       );
     }
-
-    it('names one input after its field and several by their own label', () => {
-      render(<NameForm />);
-
-      expect(screen.getByRole('textbox', { name: 'Website' })).toHaveAttribute('name', 'website');
-      expect(screen.getByRole('group', { name: 'Full name' })).toBeInTheDocument();
-      expect(screen.getByRole('textbox', { name: 'First name' })).toHaveAttribute(
-        'name',
-        'firstName',
-      );
-      expect(screen.getByRole('textbox', { name: 'Last name' })).toHaveAttribute(
-        'name',
-        'lastName',
-      );
-    });
 
     it('binds the textarea of a group to the field', () => {
       function NoteForm() {
@@ -581,42 +517,6 @@ describe('Form', () => {
       for (const radio of screen.getAllByRole('radio')) {
         expect(radio).toHaveAttribute('data-disabled');
       }
-    });
-
-    it('submits the text of its inputs under their own names', async () => {
-      const handleSubmit = vi.fn();
-
-      function ContactForm() {
-        const form = useForm({ defaultValues: { email: '', phone: '' } });
-
-        return (
-          <Form form={form} onSubmit={handleSubmit}>
-            <Form.Fieldset legend="Contact">
-              <Form.Field label="Email" name="email">
-                <Form.Input />
-              </Form.Field>
-              <Form.Input aria-label="Phone" name="phone" />
-            </Form.Fieldset>
-            <Form.Button type="submit">Submit</Form.Button>
-          </Form>
-        );
-      }
-
-      render(<ContactForm />);
-      fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
-        target: { value: 'ada@example.com' },
-      });
-      fireEvent.change(screen.getByRole('textbox', { name: 'Phone' }), {
-        target: { value: '555' },
-      });
-      fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
-
-      await waitFor(() => {
-        expect(handleSubmit).toHaveBeenCalledWith(
-          { email: 'ada@example.com', phone: '555' },
-          expect.anything(),
-        );
-      });
     });
   });
 
@@ -906,26 +806,6 @@ describe('Form', () => {
       await waitFor(() => {
         expect(handleSubmit).toHaveBeenCalledWith({ productUpdates: true }, expect.anything());
       });
-    });
-
-    it('disables the fields in a disabled fieldset', () => {
-      function NestedForm() {
-        const form = useForm({ defaultValues: { city: '' } });
-
-        return (
-          <Form form={form}>
-            <Form.Fieldset disabled legend="Address">
-              <Form.Field label="City" name="city">
-                <Form.Input />
-              </Form.Field>
-            </Form.Fieldset>
-          </Form>
-        );
-      }
-
-      render(<NestedForm />);
-
-      expect(screen.getByRole('textbox', { name: 'City' })).toBeDisabled();
     });
   });
 

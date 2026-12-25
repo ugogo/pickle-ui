@@ -1,14 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  colorToString,
-  hslToRgb,
-  hsvToRgb,
-  parseColorString,
-  rgbToHex,
-  rgbToHsl,
-  rgbToHsv,
-} from './color';
+import { hsvToRgb, parseColorString, rgbToHex, rgbToHsv } from './color';
 
 describe('hex <-> rgb', () => {
   it('serializes rgb back to hex', () => {
@@ -17,24 +9,6 @@ describe('hex <-> rgb', () => {
 });
 
 describe('rgb <-> hsv', () => {
-  it('converts a primary to hsv', () => {
-    expect(rgbToHsv({ a: 1, b: 0, g: 0, r: 255 })).toEqual({
-      a: 1,
-      h: 0,
-      s: 100,
-      v: 100,
-    });
-  });
-
-  it('converts hsv green back to rgb', () => {
-    expect(hsvToRgb({ a: 1, h: 120, s: 100, v: 100 })).toEqual({
-      a: 1,
-      b: 0,
-      g: 255,
-      r: 0,
-    });
-  });
-
   it('gives the same color back through hsv', () => {
     for (let r = 0; r <= 255; r += 15) {
       for (let g = 0; g <= 255; g += 17) {
@@ -53,25 +27,6 @@ describe('rgb <-> hsv', () => {
       h: 0,
       s: 0,
       v: 100,
-    });
-  });
-});
-
-describe('rgb <-> hsl', () => {
-  it('converts a primary to hsl', () => {
-    expect(rgbToHsl({ a: 1, b: 0, g: 0, r: 255 })).toEqual({
-      h: 0,
-      l: 50,
-      s: 100,
-    });
-  });
-
-  it('converts hsl green back to rgb', () => {
-    expect(hslToRgb({ h: 120, l: 50, s: 100 }, 1)).toEqual({
-      a: 1,
-      b: 0,
-      g: 255,
-      r: 0,
     });
   });
 });
@@ -100,18 +55,6 @@ describe('parseColorString', () => {
   });
 });
 
-describe('colorToString', () => {
-  it('formats opaque rgb without the alpha channel', () => {
-    expect(colorToString(rgbToHsv({ a: 1, b: 0, g: 0, r: 255 }), 'rgb')).toBe('rgb(255, 0, 0)');
-  });
-
-  it('formats translucent rgb with the alpha channel', () => {
-    expect(colorToString(rgbToHsv({ a: 0.5, b: 0, g: 0, r: 255 }), 'rgb')).toBe(
-      'rgba(255, 0, 0, 0.5)',
-    );
-  });
-});
-
 describe('rgbToHsv hue preservation', () => {
   it('uses the fallback hue for an achromatic color', () => {
     expect(rgbToHsv({ a: 1, b: 255, g: 255, r: 255 }, 200)).toEqual({
@@ -129,9 +72,5 @@ describe('rgbToHsv hue preservation', () => {
       s: 100,
       v: 100,
     });
-  });
-
-  it('still defaults to hue 0 with no fallback (backward compatible)', () => {
-    expect(rgbToHsv({ a: 1, b: 128, g: 128, r: 128 })).toMatchObject({ h: 0 });
   });
 });

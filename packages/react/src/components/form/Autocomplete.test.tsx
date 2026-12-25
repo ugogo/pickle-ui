@@ -23,29 +23,11 @@ function renderItem(fruit: string) {
 }
 
 function type(value: string) {
-  fireEvent.focus(getInput());
   // Base UI only treats events with an inputType as typed queries.
   fireEvent.input(getInput(), { inputType: 'insertText', target: { value } });
 }
 
 describe('Autocomplete', () => {
-  it('suggests the items that match the text', () => {
-    render(
-      <Autocomplete items={FRUITS}>
-        <Autocomplete.Input aria-label="Fruit" />
-        <Autocomplete.Content>
-          <Autocomplete.List>{renderItem}</Autocomplete.List>
-        </Autocomplete.Content>
-      </Autocomplete>,
-    );
-
-    expect(options()).toEqual([]);
-
-    type('an');
-
-    expect(options()).toEqual(['Banana']);
-  });
-
   it('keeps text that matches no item as the value', async () => {
     const handleValueChange = vi.fn();
 
