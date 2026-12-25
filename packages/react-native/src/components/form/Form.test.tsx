@@ -1,12 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { createRef, Profiler, useEffect } from 'react';
-import { type FieldValues, useForm } from 'react-hook-form';
-import { type TextInputInstance } from 'react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { createRef, Profiler, useEffect, useImperativeHandle } from 'react';
+import { type FieldValues, useForm, type UseFormProps, type UseFormReturn } from 'react-hook-form';
+import { AccessibilityInfo, Platform, type TextInputInstance } from 'react-native';
 import { z } from 'zod/v4';
 
 import { Button } from '../Button';
-import { Form, type FormInputProps, type FormProps } from './Form';
+import { Form, type FormFieldProps, type FormInputProps, type FormProps } from './Form';
 
 type TestFormValues = {
   channel: string;
@@ -23,6 +23,61 @@ const defaultValues: TestFormValues = {
   terms: false,
   username: '',
 };
+
+/** One of each control, in fields that share their props. */
+function ControlsForm({
+  formRef,
+  options,
+  ...field
+}: Partial<FormFieldProps> & { formRef?: React.Ref<UseFormReturn>; options?: UseFormProps }) {
+  const form = useForm(options);
+  useImperativeHandle(formRef, () => form);
+
+  return (
+    <Form form={form}>
+      <Form.Field name="input" {...field}>
+        <Form.Input testID="input" />
+      </Form.Field>
+
+      <Form.Field name="textarea" {...field}>
+        <Form.Textarea testID="textarea" />
+      </Form.Field>
+
+      <Form.Field name="group" {...field}>
+        <Form.InputGroup testID="group">
+          <Form.InputGroup.Input testID="group-input" />
+        </Form.InputGroup>
+      </Form.Field>
+
+      <Form.Field name="checkbox" {...field}>
+        <Form.Checkbox label="Checkbox" />
+      </Form.Field>
+
+      <Form.Field name="radio" {...field}>
+        <Form.RadioGroup>
+          <Form.RadioGroup.Item label="Radio" value="a" />
+        </Form.RadioGroup>
+      </Form.Field>
+
+      <Form.Field name="radioCards" {...field}>
+        <Form.RadioCards>
+          <Form.RadioCards.Item value="a">Radio card</Form.RadioCards.Item>
+        </Form.RadioCards>
+      </Form.Field>
+
+      <Form.Field name="checkboxCards" {...field}>
+        <Form.CheckboxCards>
+          <Form.CheckboxCards.Item value="a">Checkbox card</Form.CheckboxCards.Item>
+        </Form.CheckboxCards>
+      </Form.Field>
+    </Form>
+  );
+}
+
+/** The options of `ControlsForm`: each is pressed, where the text inputs are typed in. */
+function getOptions() {
+  return [...screen.getAllByRole('checkbox'), ...screen.getAllByRole('radio')];
+}
 
 function TestForm({
   fieldErrors,
@@ -251,8 +306,11 @@ describe('Form', () => {
       <TestForm fieldErrors={{ email: 'Enter a valid email address.' }} onSubmit={jest.fn()} />,
     );
 
-    expect(await screen.findByText('Enter a valid email address.')).toBeOnTheScreen();
-    expect(screen.getByText("We'll send a confirmation link.")).toBeOnTheScreen();
+    const texts = await screen.findAllByText(/confirmation link|valid email/);
+    expect(texts.map((text) => text.children[0])).toEqual([
+      "We'll send a confirmation link.",
+      'Enter a valid email address.',
+    ]);
     expect(screen.getByLabelText('Email')).toHaveProp(
       'className',
       expect.stringContaining('border-destructive/36'),
@@ -375,6 +433,99 @@ describe('Form', () => {
     );
 
     expect(await screen.findByText('Accept the terms to continue.')).toBeOnTheScreen();
+    expect(screen.getByTestId('checkbox-fill').parent).toHaveProp(
+      'className',
+      expect.stringContaining('border-destructive/36'),
+    );
+  });
+
+  it("marks every control invalid from its field's error prop", async () => {
+    const { rerender } = await render(<ControlsForm />);
+    const countInvalid = () =>
+      screen.container.queryAll((node) => /border-destructive/.test(node.props.className)).length;
+
+    expect(countInvalid()).toBe(0);
+
+    await rerender(<ControlsForm error="Taken" />);
+    expect(screen.getAllByText('Taken')).toHaveLength(7);
+    expect(countInvalid()).toBe(7);
+  });
+
+  it('marks the radios invalid from React Hook Form state', async () => {
+    await render(<TestForm fieldErrors={{ channel: 'Pick a channel.' }} onSubmit={jest.fn()} />);
+
+    expect(await screen.findByText('Pick a channel.')).toBeOnTheScreen();
+    for (const radio of screen.getAllByRole('radio')) {
+      expect(radio.children[0]).toHaveProp(
+        'className',
+        expect.stringContaining('border-destructive'),
+      );
+    }
+  });
+
+  it("keeps React Hook Form's message while its own error is false", async () => {
+    const formRef = createRef<UseFormReturn>();
+    await render(<ControlsForm error={false} formRef={formRef} />);
+
+    await act(() => formRef.current!.setError('input', { message: 'Required' }));
+    expect(screen.getByText('Required')).toBeOnTheScreen();
+  });
+
+  it('disables every control of a disabled form', async () => {
+    await render(<ControlsForm options={{ disabled: true }} />);
+
+    for (const testID of ['input', 'textarea', 'group-input']) {
+      expect(screen.getByTestId(testID)).toHaveProp('editable', false);
+    }
+    for (const option of getOptions()) {
+      expect(option).toBeDisabled();
+    }
+  });
+
+  it('marks the fields of pressed options as touched', async () => {
+    const formRef = createRef<UseFormReturn>();
+    await render(<ControlsForm formRef={formRef} />);
+
+    for (const option of getOptions()) {
+      await fireEvent.press(option);
+    }
+
+    for (const name of ['checkbox', 'checkboxCards', 'radio', 'radioCards']) {
+      expect(formRef.current!.getFieldState(name).isTouched).toBe(true);
+    }
+  });
+
+  it('clears pressed options on a reset without default values', async () => {
+    const formRef = createRef<UseFormReturn>();
+    await render(<ControlsForm formRef={formRef} />);
+
+    for (const option of getOptions()) {
+      await fireEvent.press(option);
+      expect(option).toBeChecked();
+    }
+
+    await act(() => formRef.current!.reset());
+    for (const option of getOptions()) {
+      expect(option).not.toBeChecked();
+    }
+  });
+
+  it('announces an error when it appears', async () => {
+    const announce = jest.mocked(AccessibilityInfo.announceForAccessibilityWithOptions);
+    announce.mockClear();
+
+    const { rerender } = await render(<Form.Error>Pick {2} alerts.</Form.Error>);
+    await rerender(<Form.Error>Pick {2} alerts.</Form.Error>);
+
+    expect(screen.getByRole('alert')).toHaveProp('accessibilityLiveRegion', 'polite');
+    expect(announce).toHaveBeenCalledTimes(1);
+    expect(announce).toHaveBeenCalledWith('Pick 2 alerts.', { queue: true });
+
+    // Android announces the live region by itself.
+    const os = jest.replaceProperty(Platform, 'OS', 'android');
+    await rerender(<Form.Error>Pick {3} alerts.</Form.Error>);
+    expect(announce).toHaveBeenCalledTimes(1);
+    os.restore();
   });
 
   it('names the radio group by the field label', async () => {

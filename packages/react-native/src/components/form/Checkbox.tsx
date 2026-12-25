@@ -18,6 +18,8 @@ const checkbox = tv({
     ],
     check: 'border-primary-foreground -mt-px rotate-45',
     fill: 'bg-primary absolute -inset-px items-center justify-center rounded-[4px]',
+    // The label is measured at the row's full width unless it shrinks.
+    label: 'shrink',
     minus: 'bg-foreground rounded-full',
     tick: 'items-center justify-center',
   },
@@ -79,7 +81,7 @@ export type CheckboxProps = Omit<
 };
 
 /**
- * A checkbox, like `Checkbox` in @pickle-ui/react. Give it a `label`, or an
+ * A checkbox, like the web `Checkbox`. Give it a `label`, or an
  * `accessibilityLabel` when visible text elsewhere names it.
  */
 export function Checkbox({
@@ -92,6 +94,7 @@ export function Checkbox({
   invalid = false,
   label,
   onCheckedChange,
+  onPress,
   size = 'md',
   ...props
 }: CheckboxProps) {
@@ -105,7 +108,10 @@ export function Checkbox({
       })}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : boxHitSlop[size]}
-      onPress={() => setChecked(!isChecked)}
+      onPress={(event) => {
+        onPress?.(event);
+        setChecked(!isChecked);
+      }}
       role="checkbox"
       {...props}
     >
@@ -118,7 +124,9 @@ export function Checkbox({
         invalid={invalid}
         size={size}
       />
-      {label ? <FormLabel className={classNames?.label}>{label}</FormLabel> : null}
+      {label ? (
+        <FormLabel className={styles.label({ className: classNames?.label })}>{label}</FormLabel>
+      ) : null}
     </Pressable>
   );
 }

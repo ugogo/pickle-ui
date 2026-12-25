@@ -7,8 +7,9 @@ export type FormCheckboxProps = Omit<CheckboxProps, 'checked' | 'invalid'> & {
 
 /** A `Checkbox` bound to the field's boolean value. */
 export function FormCheckbox({ name, onCheckedChange, ...props }: FormCheckboxProps) {
-  const { field, fieldState } = useFieldValue({
+  const { disabled, field, invalid } = useFieldValue({
     defaultValue: props.defaultChecked ?? false,
+    disabled: props.disabled,
     name,
   });
   const labelProps = useFieldLabel(props);
@@ -18,9 +19,12 @@ export function FormCheckbox({ name, onCheckedChange, ...props }: FormCheckboxPr
       {...labelProps}
       {...props}
       checked={Boolean(field.value)}
-      invalid={fieldState.invalid}
+      disabled={disabled}
+      invalid={invalid}
       onCheckedChange={(checked) => {
         field.onChange(checked);
+        // A touch never blurs the box, so the press itself marks the field as touched.
+        field.onBlur();
         onCheckedChange?.(checked);
       }}
     />
