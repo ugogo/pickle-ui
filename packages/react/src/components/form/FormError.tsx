@@ -14,8 +14,9 @@ const formError = tv({
       '[interpolate-size:allow-keywords] transition-[height,opacity]',
       'ease-out-strong',
       // The space opens, then the text fades in; leaving, the text fades before the space closes.
-      'duration-[200ms,150ms] delay-[0ms,50ms]',
-      'data-ending-style:duration-[150ms,75ms] data-ending-style:delay-[50ms,0ms]',
+      'duration-[var(--duration-long),var(--duration-normal)] delay-[0ms,50ms]',
+      'data-ending-style:duration-[var(--duration-normal),75ms]',
+      'data-ending-style:delay-[50ms,0ms]',
       // `starting:`, not `data-starting-style`: Base UI skips that one when the error mounts open.
       'starting:opacity-0 data-ending-style:opacity-0',
       // With reduced motion, a fade only.

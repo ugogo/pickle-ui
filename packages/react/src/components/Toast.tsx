@@ -76,6 +76,7 @@ const toast = tv({
       'translate-y-[calc(var(--toast-swipe-movement-y)+var(--toast-dir)*(var(--toast-index)*var(--toast-peek)+var(--toast-shrink)*var(--toast-stack-height)))]',
       'scale-(--toast-scale)',
       'data-expanded:translate-y-(--toast-expanded-y) data-expanded:scale-100',
+      // Longer than the motion tokens: a toast crosses 150% of its height, and the stack moves with it.
       'transition-[translate,scale,opacity,height] duration-500 ease-out-strong',
       'data-ending-style:opacity-0',
       'data-limited:opacity-0',
@@ -104,6 +105,7 @@ const toast = tv({
     ],
     content: [
       'flex items-start gap-2.5 overflow-hidden px-3.5 py-3 transition-opacity',
+      // Half the stack's move, so the text is in before the toast settles.
       'duration-250',
       'data-behind:pointer-events-none data-behind:opacity-0',
       'data-expanded:pointer-events-auto data-expanded:opacity-100',
