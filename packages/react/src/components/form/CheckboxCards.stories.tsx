@@ -36,6 +36,7 @@ const CONTENT_ROWS = [
 const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
+  { description: 'indeterminate', key: 'indeterminate', label: 'Mixed' },
   { description: 'pseudo-hover', key: 'hover', label: 'Hover' },
   { description: 'pseudo-focus-visible', key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
@@ -46,6 +47,7 @@ const STATE_PROPS: Record<string, Omit<CheckboxCardsItemProps, 'value'>> = {
   disabled: { disabled: true },
   focus: { className: 'pseudo-focus-visible' },
   hover: { className: 'pseudo-hover' },
+  indeterminate: { indeterminate: true },
   unchecked: {},
 };
 
@@ -119,7 +121,7 @@ export const InForm: StoryDefinition = {
     });
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={() => form.reset()}>
+      <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field label="Alerts" name="alerts">
           <Form.CheckboxCards className="sm:grid-cols-2">
             <Form.CheckboxCards.Item value="meals">

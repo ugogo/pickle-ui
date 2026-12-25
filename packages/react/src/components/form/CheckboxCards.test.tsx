@@ -49,7 +49,7 @@ describe('CheckboxCards', () => {
   it('renders its parts with their slots, the card being the checkbox', () => {
     const { container } = render(
       <CheckboxCards className="grid-cols-2" defaultValue={['pro']}>
-        <CheckboxCards.Item className="items-start" value="pro">
+        <CheckboxCards.Item className="items-center" value="pro">
           <CheckboxCards.Indicator />
           Pro
         </CheckboxCards.Item>
@@ -62,7 +62,7 @@ describe('CheckboxCards', () => {
       'grid-cols-2',
     );
     expect(card).toHaveAttribute('data-slot', 'checkbox-card');
-    expect(card).toHaveClass('items-start');
+    expect(card).toHaveClass('items-center');
     expect(card.querySelector('[data-slot=checkbox-card-indicator]')).toHaveAttribute(
       'data-checked',
     );
