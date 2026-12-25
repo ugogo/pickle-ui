@@ -238,7 +238,7 @@ export const InForm: StoryDefinition = {
       <Form className="max-w-xs" form={form} onSubmit={() => {}}>
         <Form.Field description="Pick a suggestion or type any city." label="City" name="city">
           <Form.Autocomplete items={['Amsterdam', 'Berlin', 'Lisbon', 'London', 'Paris', 'Rome']}>
-            <Form.Autocomplete.Input autoComplete="off" />
+            <Form.Autocomplete.Input />
             <Form.Autocomplete.Content>
               <Form.Autocomplete.List>
                 {(city: string) => (

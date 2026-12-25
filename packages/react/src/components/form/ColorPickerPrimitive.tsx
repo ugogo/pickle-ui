@@ -11,13 +11,15 @@ import {
   type ColorFormat,
   colorFormats,
   colorToString,
-  hslToRgb,
+  hslToHsv,
+  type HSLValue,
+  hsvToHsl,
   parseColorString,
   rgbToHex,
-  rgbToHsl,
+  rgbToHex8,
 } from '../../lib/color';
 import { tv } from '../../lib/tv';
-import { cn } from '../../lib/utils';
+import { cnState } from '../../lib/utils';
 import { Button } from '../Button';
 import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
 import {
@@ -38,6 +40,7 @@ const colorPicker = tv({
       'absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2',
       'border-white shadow-sm',
     ],
+    channelTrack: '[--track-end:right] rtl:[--track-end:left]',
     content: 'flex w-[340px] flex-col gap-4 p-4',
     hexInput: 'font-mono',
     input: 'tabular-nums',
@@ -73,6 +76,13 @@ declare global {
   }
 }
 
+interface ChannelSliderProps extends ColorPickerChannelSliderProps {
+  max: number;
+  onChannelChange: (value: number) => void;
+  trackStyle: React.CSSProperties;
+  value: number;
+}
+
 interface ColorPickerContextValue extends ColorPickerState {
   disabled?: boolean;
   inline?: boolean;
@@ -85,6 +95,11 @@ type ColorPickerAreaProps = DivProps & {
   /** The thumb's value text. Defaults to "Saturation 50%, brightness 80%". */
   getAriaValueText?: (saturation: number, brightness: number) => string;
 };
+
+type ColorPickerChannelSliderProps = Omit<
+  React.ComponentProps<typeof Slider>,
+  'defaultValue' | 'indicator' | 'max' | 'min' | 'step' | 'trackStyle' | 'value'
+>;
 
 type ColorPickerContentProps = Omit<
   React.ComponentProps<typeof PopoverContent>,
@@ -129,6 +144,38 @@ interface NumberInputProps extends Omit<
   value: number;
 }
 
+/** One channel of a color, on a track painted with its colors. */
+function ChannelSlider({
+  classNames,
+  disabled,
+  onChannelChange,
+  onValueChange,
+  value,
+  ...props
+}: ChannelSliderProps) {
+  const context = useColorPickerContext();
+
+  return (
+    <Slider
+      {...props}
+      classNames={{
+        ...classNames,
+        track: styles.channelTrack({ className: classNames?.track }),
+      }}
+      disabled={disabled || context.disabled}
+      indicator={false}
+      onValueChange={(nextValue, eventDetails) => {
+        if (context.readOnly) return;
+
+        onChannelChange(getSliderValue(nextValue));
+        onValueChange?.(nextValue, eventDetails);
+      }}
+      step={1}
+      value={[value]}
+    />
+  );
+}
+
 function ColorPicker({
   defaultFormat,
   defaultOpen,
@@ -157,13 +204,17 @@ function ColorPicker({
     value,
   });
 
-  const root = useRender({ defaultTagName: 'div', props, render });
+  const root = useRender({
+    defaultTagName: 'div',
+    props: { 'data-slot': 'color-picker', ...props },
+    render,
+  });
 
   const content = (
     <>
       {root}
       {name && (
-        <input disabled={disabled} name={name} type="hidden" value={rgbToHex(state.color)} />
+        <input disabled={disabled} name={name} type="hidden" value={rgbToHex8(state.color)} />
       )}
     </>
   );
@@ -182,27 +233,24 @@ function ColorPicker({
   );
 }
 
-function ColorPickerAlphaSlider(props: React.ComponentProps<typeof Slider>) {
-  const { color, disabled, hsv, setHsv } = useColorPickerContext();
+function ColorPickerAlphaSlider(props: ColorPickerChannelSliderProps) {
+  const { color, hsv, setHsv } = useColorPickerContext();
 
   const gradientColor = colorToString({ ...hsv, a: 1 }, 'rgb');
 
   return (
-    <Slider
+    <ChannelSlider
       aria-label="Alpha"
       data-slot="color-picker-alpha-slider"
       {...props}
-      disabled={disabled}
-      indicator={false}
       max={100}
-      onValueChange={(value) => setHsv({ ...hsv, a: getSliderValue(value) / 100 })}
-      step={1}
+      onChannelChange={(alpha) => setHsv({ ...hsv, a: alpha / 100 })}
       trackStyle={{
-        backgroundImage: `linear-gradient(to right, transparent, ${gradientColor}), linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%)`,
+        backgroundImage: `linear-gradient(to var(--track-end), transparent, ${gradientColor}), linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%)`,
         backgroundPosition: '0 0, 0 0, 0 4px, 4px -4px, -4px 0px',
         backgroundSize: 'auto, 8px 8px, 8px 8px, 8px 8px, 8px 8px',
       }}
-      value={[Math.round(color.a * 100)]}
+      value={Math.round(color.a * 100)}
     />
   );
 }
@@ -311,8 +359,13 @@ function ColorPickerArea({
 
 function ColorPickerContent({
   align,
+  alignOffset,
+  anchor,
   children,
   className,
+  finalFocus,
+  initialFocus,
+  portalProps,
   render,
   side,
   sideOffset,
@@ -338,7 +391,12 @@ function ColorPickerContent({
   return (
     <PopoverContent
       align={align}
+      alignOffset={alignOffset}
+      anchor={anchor}
       data-slot="color-picker-content"
+      finalFocus={finalFocus}
+      initialFocus={initialFocus}
+      portalProps={portalProps}
       render={render}
       side={side}
       sideOffset={sideOffset}
@@ -350,14 +408,23 @@ function ColorPickerContent({
   );
 }
 
-function ColorPickerEyeDropper({ children, ...props }: React.ComponentProps<typeof Button>) {
+function ColorPickerEyeDropper({
+  children,
+  onClick,
+  variant = 'outline',
+  ...props
+}: React.ComponentProps<typeof Button>) {
   const context = useColorPickerContext();
-
-  const EyeDropper = typeof window === 'undefined' ? undefined : window.EyeDropper;
+  // Not read while rendering: the server has no `window`, and hydration expects its HTML.
+  const EyeDropper = React.useSyncExternalStore(
+    subscribeToNothing,
+    () => window.EyeDropper,
+    () => undefined,
+  );
 
   if (!EyeDropper) return null;
 
-  const onEyeDropper = async () => {
+  const pickFromScreen = async () => {
     try {
       const result = await new EyeDropper().open();
       const pickedColor = parseColorString(result.sRGBHex);
@@ -366,17 +433,25 @@ function ColorPickerEyeDropper({ children, ...props }: React.ComponentProps<type
         context.setColor({ ...pickedColor, a: context.color.a });
       }
     } catch (error) {
+      // The user left with Escape.
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+
       console.warn('EyeDropper error:', error);
     }
   };
 
   return (
     <Button
+      aria-label={children ? undefined : 'Pick from screen'}
       data-slot="color-picker-eye-dropper"
       {...props}
       disabled={props.disabled || context.disabled || context.readOnly}
-      onClick={onEyeDropper}
-      variant="outline"
+      onClick={(event) => {
+        onClick?.(event);
+
+        if (!event.defaultPrevented) void pickFromScreen();
+      }}
+      variant={variant}
     >
       {children ?? <IconColorPicker />}
     </Button>
@@ -402,7 +477,7 @@ function ColorPickerFormatSelect({
       <SelectTrigger
         aria-label={ariaLabel}
         // A select trigger fills its row; this one leaves the row to the channels.
-        className={cn('w-fit shrink-0', className)}
+        className={cnState('w-fit shrink-0', className)}
         data-slot="color-picker-format-select-trigger"
       >
         <SelectValue />
@@ -418,72 +493,58 @@ function ColorPickerFormatSelect({
   );
 }
 
-function ColorPickerHueSlider(props: React.ComponentProps<typeof Slider>) {
-  const { disabled, hsv, setHsv } = useColorPickerContext();
+function ColorPickerHueSlider(props: ColorPickerChannelSliderProps) {
+  const { hsv, setHsv } = useColorPickerContext();
 
   return (
-    <Slider
+    <ChannelSlider
       aria-label="Hue"
       data-slot="color-picker-hue-slider"
       {...props}
-      disabled={disabled}
-      indicator={false}
       max={360}
-      onValueChange={(value) => setHsv({ ...hsv, h: getSliderValue(value) })}
-      step={1}
+      onChannelChange={(h) => setHsv({ ...hsv, h })}
       trackStyle={{
         background:
-          'linear-gradient(to right,#ff0000 0%,#ffff00 16.66%,#00ff00 33.33%,#00ffff 50%,#0000ff 66.66%,#ff00ff 83.33%,#ff0000 100%)',
+          'linear-gradient(to var(--track-end),#ff0000 0%,#ffff00 16.66%,#00ff00 33.33%,#00ffff 50%,#0000ff 66.66%,#ff00ff 83.33%,#ff0000 100%)',
       }}
-      value={[Math.round(hsv.h)]}
+      value={Math.round(hsv.h)}
     />
   );
 }
 
-function ColorPickerInput({ className, withoutAlpha, ...props }: ColorPickerInputProps) {
+function ColorPickerInput({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  className,
+  id,
+  withoutAlpha,
+  ...props
+}: ColorPickerInputProps) {
   const context = useColorPickerContext();
   const { color, format, hsv, setColor, setHsv } = context;
-  // The text typed in the hex field, kept until it leaves: "#16a" is not a color yet.
-  const [hexDraft, setHexDraft] = React.useState<null | string>(null);
+  const hsl = hsvToHsl(hsv);
 
-  const hex = rgbToHex(color);
-  const draftColor = hexDraft === null ? null : parseColorString(hexDraft);
-  // A draft that is a color shows only while it is the picker's color: an edit the app ignored
-  // shows the app's value.
-  const hexText =
-    hexDraft !== null && (!draftColor || rgbToHex(draftColor) === hex) ? hexDraft : hex;
-
-  const hsl = rgbToHsl(color);
   const fieldProps = {
     ...props,
     disabled: props.disabled || context.disabled,
     readOnly: props.readOnly || context.readOnly,
   };
 
+  // They name the group of fields, or the hex when it is alone.
+  const nameProps = { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, id };
+  const isHexAlone = format === 'hex' && withoutAlpha;
+
+  function setHsl(nextHsl: HSLValue) {
+    setHsv(hslToHsv(nextHsl, hsv.a));
+  }
+
   return (
-    <InputGroup className={styles.input({ className })}>
-      {format === 'hex' && (
-        <InputGroupInput
-          aria-label="Hex color value"
-          {...fieldProps}
-          className={styles.hexInput()}
-          onBlur={(event) => {
-            setHexDraft(null);
-            fieldProps.onBlur?.(event);
-          }}
-          onChange={(event) => {
-            const parsedColor = parseColorString(event.target.value);
-
-            setHexDraft(event.target.value);
-
-            if (parsedColor) {
-              setColor({ ...parsedColor, a: color.a });
-            }
-          }}
-          placeholder="#000000"
-          value={hexText}
-        />
-      )}
+    <InputGroup
+      className={styles.input({ className })}
+      data-slot="color-picker-input"
+      {...(!isHexAlone && nameProps)}
+    >
+      {format === 'hex' && <HexInput {...fieldProps} {...(isHexAlone && nameProps)} />}
       {format === 'rgb' && (
         <>
           <NumberInput
@@ -515,21 +576,21 @@ function ColorPickerInput({ className, withoutAlpha, ...props }: ColorPickerInpu
             aria-label="Hue degree (0-360)"
             {...fieldProps}
             max={360}
-            onValueChange={(h) => setColor(hslToRgb({ ...hsl, h }, color.a))}
+            onValueChange={(h) => setHsl({ ...hsl, h })}
             value={hsl.h}
           />
           <NumberInput
             aria-label="Saturation percentage (0-100)"
             {...fieldProps}
             max={100}
-            onValueChange={(s) => setColor(hslToRgb({ ...hsl, s }, color.a))}
+            onValueChange={(s) => setHsl({ ...hsl, s })}
             value={hsl.s}
           />
           <NumberInput
             aria-label="Lightness percentage (0-100)"
             {...fieldProps}
             max={100}
-            onValueChange={(l) => setColor(hslToRgb({ ...hsl, l }, color.a))}
+            onValueChange={(l) => setHsl({ ...hsl, l })}
             value={hsl.l}
           />
         </>
@@ -573,7 +634,7 @@ function ColorPickerInput({ className, withoutAlpha, ...props }: ColorPickerInpu
   );
 }
 
-function ColorPickerSwatch({ className, render, ...props }: DivProps) {
+function ColorPickerSwatch({ className, render, style, ...props }: DivProps) {
   const { color, disabled, format, hsv } = useColorPickerContext();
 
   const colorString = colorToString(hsv, 'rgb');
@@ -593,6 +654,7 @@ function ColorPickerSwatch({ className, render, ...props }: DivProps) {
             }
           : { backgroundColor: colorString }),
         forcedColorAdjust: 'none',
+        ...style,
       },
     },
     render,
@@ -610,6 +672,45 @@ function ColorPickerTrigger({ disabled, render, ...props }: ColorPickerTriggerPr
       disabled={isDisabled}
       render={<Button render={render} />}
       {...props}
+    />
+  );
+}
+
+function HexInput({
+  'aria-label': ariaLabel = 'Hex color value',
+  onBlur,
+  ...props
+}: Omit<ColorPickerInputProps, 'className' | 'withoutAlpha'>) {
+  const { color, setColor } = useColorPickerContext();
+  // The text typed, kept until the focus leaves: "#16a" is not a color yet.
+  const [draft, setDraft] = React.useState<null | string>(null);
+
+  const hex = rgbToHex(color);
+  const draftColor = draft === null ? null : parseColorString(draft);
+  // A draft that is a color shows only while it is the picker's color: an edit the app ignored
+  // shows the app's value.
+  const text = draft !== null && (!draftColor || rgbToHex(draftColor) === hex) ? draft : hex;
+
+  return (
+    <InputGroupInput
+      {...props}
+      aria-label={ariaLabel}
+      className={styles.hexInput()}
+      onBlur={(event) => {
+        setDraft(null);
+        onBlur?.(event);
+      }}
+      onChange={(event) => {
+        const parsedColor = parseColorString(event.target.value);
+
+        setDraft(event.target.value);
+
+        if (parsedColor) {
+          setColor({ ...parsedColor, a: color.a });
+        }
+      }}
+      placeholder="#000000"
+      value={text}
     />
   );
 }
@@ -637,7 +738,7 @@ function NumberInput({
         }
       }}
       readOnly={readOnly}
-      render={<React.Fragment />}
+      render={({ children }) => <>{children}</>}
       step={1}
       value={Math.round(value)}
     >
@@ -655,6 +756,10 @@ function NumberInput({
       />
     </NumberField.Root>
   );
+}
+
+function subscribeToNothing() {
+  return () => {};
 }
 
 function useColorPickerContext() {

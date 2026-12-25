@@ -104,7 +104,7 @@ export const Default: StoryDefinition = {
       <ColorPicker.Content>
         <ColorPicker.Area />
         <div className="flex items-center gap-2">
-          <ColorPicker.EyeDropper aria-label="Pick from screen" />
+          <ColorPicker.EyeDropper />
           <div className="w-full">
             <ColorPicker.HueSlider />
             <ColorPicker.AlphaSlider />

@@ -23,3 +23,13 @@ export const twMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+/** `cn` for a Base UI part, whose `className` can be a function of its state. */
+export function cnState<State>(
+  base: ClassValue,
+  className: ((state: State) => string | undefined) | string | undefined,
+) {
+  return typeof className === 'function'
+    ? (state: State) => cn(base, className(state))
+    : cn(base, className);
+}

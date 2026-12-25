@@ -1,5 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import * as React from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ColorPicker, type ColorPickerProps } from './ColorPicker';
@@ -43,6 +45,16 @@ function ControlledPicker({ value: initialValue, ...props }: ColorPickerProps) {
 
 function fieldValues() {
   return screen.getAllByRole<HTMLInputElement>('textbox').map((field) => field.value);
+}
+
+/** The browser's API, which jsdom lacks. */
+function stubEyeDropper(open: () => Promise<{ sRGBHex: string }>) {
+  vi.stubGlobal(
+    'EyeDropper',
+    class {
+      open = open;
+    },
+  );
 }
 
 describe('ColorPicker value', () => {
@@ -120,6 +132,52 @@ describe('ColorPicker value', () => {
     expect(screen.getByLabelText('Hue')).toHaveValue('200');
   });
 
+  it('edits the hue of a grey from the HSL field', () => {
+    const handleValueChange = vi.fn();
+
+    render(
+      <ControlledPicker defaultFormat="hsl" onValueChange={handleValueChange} value="#888888" />,
+    );
+
+    change(screen.getByRole('textbox', { name: /Hue/ }), 200);
+
+    expect(screen.getByLabelText('Hue')).toHaveValue('200');
+    expect(fieldValues()).toEqual(['200', '0', '53', '100']);
+    expect(handleValueChange).toHaveBeenLastCalledWith('hsl(200, 0%, 53%)');
+  });
+
+  it.each([0, 100])('keeps the HSL saturation through a lightness of %s', (lightness) => {
+    render(<ControlledPicker defaultFormat="hsl" value="hsl(200, 60%, 50%)" />);
+
+    const lightnessField = screen.getByRole('textbox', { name: /Lightness/ });
+
+    change(lightnessField, lightness);
+    change(screen.getByLabelText('Alpha'), 40);
+    expect(fieldValues()).toEqual(['200', '60', String(lightness), '40']);
+
+    change(lightnessField, 50);
+    expect(fieldValues()).toEqual(['200', '60', '50', '40']);
+  });
+
+  it('runs the handler of a channel slider along with its own, unless it is disabled', () => {
+    const handleHueChange = vi.fn();
+    const handleValueChange = vi.fn();
+
+    render(
+      <ColorPicker defaultValue="#ff0000" inline onValueChange={handleValueChange}>
+        <ColorPicker.HueSlider onValueChange={handleHueChange} />
+        <ColorPicker.AlphaSlider disabled />
+      </ColorPicker>,
+    );
+
+    change(screen.getByLabelText('Hue'), 120);
+
+    expect(handleHueChange).toHaveBeenCalledExactlyOnceWith([120], expect.anything());
+    expect(handleValueChange).toHaveBeenCalledExactlyOnceWith('#00ff00');
+    expect(screen.getByLabelText('Hue')).toBeEnabled();
+    expect(screen.getByLabelText('Alpha')).toBeDisabled();
+  });
+
   it('reports an HSB edit too small to change the RGB color', () => {
     const handleValueChange = vi.fn();
 
@@ -146,12 +204,7 @@ describe('ColorPicker value', () => {
   });
 
   it('picks from the screen and keeps the alpha', async () => {
-    vi.stubGlobal(
-      'EyeDropper',
-      class {
-        open = () => Promise.resolve({ sRGBHex: '#16a34a' });
-      },
-    );
+    stubEyeDropper(() => Promise.resolve({ sRGBHex: '#16a34a' }));
 
     render(
       <ColorPicker defaultValue="#3b82f680" inline>
@@ -187,6 +240,70 @@ describe('ColorPicker value', () => {
       </ColorPicker>,
     );
     expect(fieldValues()).toEqual(['#ff0000', '50']);
+  });
+});
+
+describe('ColorPicker.EyeDropper', () => {
+  it("runs the consumer's onClick first, which can prevent the pick", () => {
+    const open = vi.fn(() => Promise.resolve({ sRGBHex: '#16a34a' }));
+    stubEyeDropper(open);
+
+    render(
+      <ColorPicker inline>
+        <ColorPicker.EyeDropper onClick={(event) => event.preventDefault()} variant="ghost" />
+      </ColorPicker>,
+    );
+    const button = screen.getByRole('button', { name: 'Pick from screen' });
+
+    fireEvent.click(button);
+
+    expect(open).not.toHaveBeenCalled();
+    expect(button).toHaveAttribute('data-variant', 'ghost');
+  });
+
+  it('warns about a failure, but not when the user cancels', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const open = vi
+      .fn<() => Promise<{ sRGBHex: string }>>()
+      .mockRejectedValueOnce(new DOMException('Canceled', 'AbortError'))
+      .mockRejectedValueOnce(new DOMException('Failed', 'OperationError'));
+    stubEyeDropper(open);
+
+    render(
+      <ColorPicker inline>
+        <ColorPicker.EyeDropper />
+      </ColorPicker>,
+    );
+
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(screen.getByRole('button'));
+
+    await waitFor(() => expect(warn).toHaveBeenCalled());
+    expect(warn).toHaveBeenCalledExactlyOnceWith(
+      'EyeDropper error:',
+      expect.objectContaining({ name: 'OperationError' }),
+    );
+    warn.mockRestore();
+  });
+
+  it('hydrates the HTML of a server, which has no eye dropper', async () => {
+    const picker = (
+      <ColorPicker inline>
+        <ColorPicker.EyeDropper />
+      </ColorPicker>
+    );
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(picker);
+    stubEyeDropper(() => Promise.resolve({ sRGBHex: '#16a34a' }));
+    const handleRecoverableError = vi.fn();
+
+    const root = await act(() =>
+      hydrateRoot(container, picker, { onRecoverableError: handleRecoverableError }),
+    );
+
+    expect(handleRecoverableError).not.toHaveBeenCalled();
+    expect(container.querySelector('button')).not.toBeNull();
+    act(() => root.unmount());
   });
 });
 
@@ -261,11 +378,14 @@ describe('ColorPicker typing', () => {
 });
 
 describe('ColorPicker names', () => {
-  it('names its sliders and format select, and lets a prop replace the names', () => {
+  it('names its icon button, sliders and format select, and lets a prop replace the names', () => {
+    vi.stubGlobal('EyeDropper', class {});
+
     render(
       <ColorPicker inline>
         <ColorPicker.Content>
           <ColorPicker.Area />
+          <ColorPicker.EyeDropper />
           <ColorPicker.HueSlider />
           <ColorPicker.AlphaSlider aria-label="Opacity" />
           <ColorPicker.FormatSelect />
@@ -278,6 +398,26 @@ describe('ColorPicker names', () => {
     expect(screen.getByLabelText('Hue')).toHaveAttribute('type', 'range');
     expect(screen.getByLabelText('Opacity')).toHaveAttribute('type', 'range');
     expect(screen.getByRole('combobox', { name: 'Color format' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pick from screen' })).toBeInTheDocument();
+  });
+
+  it('puts the name and id of ColorPicker.Input on its group, or on the hex when alone', () => {
+    const renderInput = (props: { format: 'hex' | 'rgb'; withoutAlpha?: boolean }) => (
+      <ColorPicker format={props.format} inline>
+        <ColorPicker.Input aria-label="Brand" id="brand" withoutAlpha={props.withoutAlpha} />
+      </ColorPicker>
+    );
+    const { container, rerender } = render(renderInput({ format: 'rgb' }));
+
+    expect(screen.getByRole('group', { name: 'Brand' })).toHaveAttribute('id', 'brand');
+    expect(container.querySelectorAll('#brand')).toHaveLength(1);
+    expect(screen.getByRole('textbox', { name: /Red/ })).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Brand' })).toBeNull();
+
+    rerender(renderInput({ format: 'hex', withoutAlpha: true }));
+
+    expect(screen.getByRole('textbox', { name: 'Brand' })).toHaveAttribute('id', 'brand');
+    expect(container.querySelectorAll('#brand')).toHaveLength(1);
   });
 });
 
@@ -377,7 +517,7 @@ describe('ColorPicker.Area', () => {
   it('picks nothing from a touch the app prevented', () => {
     const handleValueChange = vi.fn();
     const { container } = render(
-      <ColorPicker inline onValueChange={handleValueChange}>
+      <ColorPicker defaultValue="#3b82f6" inline onValueChange={handleValueChange}>
         <ColorPicker.Area onPointerDown={(event) => event.preventDefault()} />
       </ColorPicker>,
     );
@@ -413,6 +553,10 @@ describe('ColorPicker in a form', () => {
     change(screen.getAllByRole('textbox', { name: /Hex/ })[0], '#00ff00');
 
     expect(submitted()).toEqual([['brand', '#00ff00']]);
+
+    change(screen.getAllByLabelText('Alpha')[0], 40);
+
+    expect(submitted()).toEqual([['brand', '#00ff0066']]);
   });
 });
 
@@ -487,6 +631,55 @@ describe('ColorPicker', () => {
 
     const swatch = screen.getByRole('img', { name: /Current color/ });
     expect(swatch.tagName).toBe('SPAN');
+  });
+
+  it("keeps the swatch's own style next to its color", () => {
+    render(
+      <ColorPicker defaultValue="#00ff00" inline>
+        <ColorPicker.Swatch style={{ width: 99 }} />
+      </ColorPicker>,
+    );
+
+    expect(screen.getByRole('img')).toHaveStyle({
+      backgroundColor: 'rgb(0, 255, 0)',
+      width: '99px',
+    });
+  });
+
+  it('gives its root and its input a slot', () => {
+    const { container } = render(
+      <ColorPicker inline>
+        <ColorPicker.Input />
+      </ColorPicker>,
+    );
+
+    expect(
+      container.querySelector('[data-slot=color-picker] > [data-slot=color-picker-input]'),
+    ).not.toBeNull();
+  });
+
+  it('logs no React error for the props of a popover inline, nor for a disabled field', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const renderPicker = (value: string) => (
+      <ColorPicker disabled inline value={value}>
+        <ColorPicker.Content
+          alignOffset={4}
+          anchor={null}
+          finalFocus={false}
+          initialFocus={false}
+          portalProps={{ keepMounted: true }}
+        >
+          <ColorPicker.Input />
+        </ColorPicker.Content>
+      </ColorPicker>
+    );
+    const { rerender } = render(renderPicker('#111111'));
+
+    // React checks the props of a fragment only when it updates.
+    rerender(renderPicker('#222222'));
+
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
   });
 
   it('lets ColorPicker.Input be disabled on its own', () => {
