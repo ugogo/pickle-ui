@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Button } from '../Button';
-import { Separator } from '../Separator';
 import { Text } from '../Text';
 import { YStack } from './YStack';
 
@@ -24,19 +23,9 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/**
- * `separator` alone draws the default one. A decorative separator of your own
- * takes `aria-hidden`, as the default one does.
- */
-export const CustomSeparator: StoryDefinition = {
+export const WithSeparator: StoryDefinition = {
   render: () => (
-    <YStack
-      className="max-w-sm"
-      gap={3}
-      separator={({ orientation }) => (
-        <Separator aria-hidden className="bg-primary" orientation={orientation} />
-      )}
-    >
+    <YStack className="max-w-sm" gap={3} separator>
       <Text>Groceries</Text>
       <Text>Chores</Text>
       <Text>Calendar</Text>
