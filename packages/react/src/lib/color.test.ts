@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { hsvToRgb, parseColorString, rgbToHex, rgbToHsv } from './color';
+import { colorToString, hsvToRgb, parseColorString, rgbToHex, rgbToHsv } from './color';
 
 describe('hex <-> rgb', () => {
   it('serializes rgb back to hex', () => {
@@ -50,8 +50,30 @@ describe('parseColorString', () => {
     });
   });
 
+  it('reads the alpha of an hsba() string, as a number or a percentage', () => {
+    expect(parseColorString('hsba(120, 100%, 100%, 0.4)')?.a).toBe(0.4);
+    expect(parseColorString('hsb(120 100% 100% / 40%)')?.a).toBe(0.4);
+  });
+
   it('returns null for an unparseable string', () => {
     expect(parseColorString('definitely not a color')).toBeNull();
+  });
+});
+
+describe('colorToString', () => {
+  it.each([
+    ['hsl', 1, 'hsl(200, 60%, 50%)'],
+    ['hsl', 0.4, 'hsla(200, 60%, 50%, 0.4)'],
+    ['hsb', 1, 'hsb(200, 75%, 80%)'],
+    ['hsb', 0.4, 'hsba(200, 75%, 80%, 0.4)'],
+  ] as const)('writes %s with an alpha of %s', (format, a, expected) => {
+    expect(colorToString({ a, h: 200, s: 75, v: 80 }, format)).toBe(expected);
+  });
+
+  it('writes hue 0 for a grey that was never given one', () => {
+    expect(colorToString(rgbToHsv({ a: 1, b: 136, g: 136, r: 136 }), 'hsl')).toBe(
+      'hsl(0, 0%, 53%)',
+    );
   });
 });
 
