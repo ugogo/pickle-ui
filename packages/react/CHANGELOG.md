@@ -1,5 +1,14 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.27
+
+### Patch Changes
+
+- 001ee11: Announce `ColorPicker.Area` as a "2D color area". Replace the text with `aria-roledescription`.
+- 001ee11: Finish the move to the shared motion rules: `Progress` slides its bar instead of animating its width, `Switch` no longer slides or stretches when the system asks for less motion, and `Form.Error` reads the duration tokens.
+- Updated dependencies [001ee11]
+  - @pickle-ui/tokens@1.0.0-beta.12
+
 ## 1.0.0-beta.26
 
 ### Minor Changes

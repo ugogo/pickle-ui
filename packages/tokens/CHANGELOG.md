@@ -1,5 +1,11 @@
 # @pickle-ui/tokens
 
+## 1.0.0-beta.12
+
+### Patch Changes
+
+- 001ee11: Fix every token color being empty on React Native: Uniwind dropped the light and dark values of `native.css`.
+
 ## 1.0.0-beta.11
 
 ### Minor Changes
