@@ -1,10 +1,8 @@
 /**
- * Pickle base styles: animation and variant plugins, the content source for
- * Tailwind, the `.dark` variant, shared utilities and element resets.
+ * Pickle base styles: variant plugins, the content source for Tailwind,
+ * the `.dark` variant, shared utilities and element resets.
  * Import this with your own token set instead of `@pickle-ui/react/theme.css`.
  */
-
-@import 'tw-animate-css';
 
 /* Type scale, shared with React Native; here so it comes with any token set. */
 @import '@pickle-ui/tokens/typography.css';
@@ -21,37 +19,12 @@
  * Data-attribute variants, vendored from shadcn/ui's `shadcn/tailwind.css`
  * (MIT, https://github.com/shadcn-ui/ui) so the `shadcn` CLI package is not a
  * runtime dependency. Only the variants the components use are kept. Unlike
- * Tailwind's native `data-*` variants they use `:where()` (zero specificity),
- * match the Radix-style `data-state` attribute, and ignore `data-x="false"`.
+ * Tailwind's native `data-*` variants they use `:where()` (zero specificity)
+ * and ignore `data-x="false"`.
  */
-@custom-variant data-open {
-  &:where([data-state='open']),
-  &:where([data-open]:not([data-open='false'])) {
-    @slot;
-  }
-}
-
-@custom-variant data-closed {
-  &:where([data-state='closed']),
-  &:where([data-closed]:not([data-closed='false'])) {
-    @slot;
-  }
-}
-
-@custom-variant data-checked {
-  &:where([data-state='checked']),
-  &:where([data-checked]:not([data-checked='false'])) {
-    @slot;
-  }
-}
-
-@custom-variant data-unchecked {
-  &:where([data-state='unchecked']),
-  &:where([data-unchecked]:not([data-unchecked='false'])) {
-    @slot;
-  }
-}
-
+@custom-variant data-closed (&:where([data-closed]:not([data-closed='false'])));
+@custom-variant data-checked (&:where([data-checked]:not([data-checked='false'])));
+@custom-variant data-unchecked (&:where([data-unchecked]:not([data-unchecked='false'])));
 @custom-variant data-disabled (&:where([data-disabled]:not([data-disabled='false'])));
 
 /**

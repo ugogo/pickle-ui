@@ -20,7 +20,6 @@
     ".": {
       "@pickle-ui/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
     "./styles.css": "./src/styles.css",
@@ -28,7 +27,6 @@
     "./*": {
       "@pickle-ui/source": "./src/entries/*.ts",
       "types": "./dist/entries/*.d.ts",
-      "import": "./dist/entries/*.js",
       "default": "./dist/entries/*.js"
     }
   },

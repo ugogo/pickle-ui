@@ -48,15 +48,12 @@ To bring your own token set, import its pieces instead: `tailwindcss`,
 content sources, the `Text` type scale and the font defaults.
 
 To use your app's font, set `--font-sans` to one family name after the import
-(`@theme { --font-sans: 'Nunito'; }`) and load its faces under that name with
-expo-font; each text's weight picks its face. Headings follow, unless you also
-set `--font-heading`. Without `--font-sans`, text keeps the system font.
-
-Load every weight under that one name (expo-font's `fontDefinitions`, in
-`useFonts` or its config plugin) rather than declaring a family per weight
-(`--font-sans-medium`, as Uniwind's FAQ does): the components only read
-`--font-sans` and `--font-heading`, so they'd draw the regular face at every
-weight.
+(`@theme { --font-sans: 'Nunito'; }`). Load every weight under that name with
+expo-font's `fontDefinitions`, in `useFonts` or its config plugin: each text's
+weight picks its face. A family per weight (`--font-sans-medium`, as Uniwind's
+FAQ does) isn't read, so every weight would draw the regular face. Headings
+follow, unless you also set `--font-heading`. Without `--font-sans`, text keeps
+the system font.
 
 Render a `PortalHost` in your root layout, after the screens: the overlays,
 such as `Dialog`, draw in it. Give Uniwind the safe area too, so a dialog
