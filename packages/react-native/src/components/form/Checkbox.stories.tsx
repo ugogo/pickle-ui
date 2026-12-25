@@ -28,11 +28,7 @@ const STATE_COLUMNS: {
   { key: 'unchecked', label: 'Unchecked', props: {} },
   { key: 'checked', label: 'Checked', props: { defaultChecked: true } },
   { key: 'indeterminate', label: 'Mixed', props: { indeterminate: true } },
-  {
-    key: 'invalid',
-    label: 'Invalid',
-    props: { defaultChecked: true, invalid: true },
-  },
+  { key: 'invalid', label: 'Invalid', props: { invalid: true } },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 

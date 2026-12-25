@@ -37,9 +37,7 @@ const STATE_COLUMNS: {
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const STATE_PROPS = Object.fromEntries(
-  STATE_COLUMNS.map((state) => [state.key, state.props]),
-) as Record<string, Partial<TabsTabProps>>;
+const STATE_PROPS = Object.fromEntries(STATE_COLUMNS.map(({ key, props }) => [key, props]));
 
 const TAB_ROWS = [
   { key: 'tab', label: 'Tab' },
