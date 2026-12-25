@@ -25,7 +25,7 @@ const exportOf = (entry: string) =>
   entry.replace(/(^|-)(\w)/g, (_, _dash: string, letter: string) => letter.toUpperCase());
 
 const entryNames = readdirSync(join(root, 'src/entries'))
-  .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
+  .filter((file) => file.endsWith('.ts'))
   .map((file) => file.replace(/\.ts$/, ''));
 
 describe('agent skill', () => {

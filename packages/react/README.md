@@ -19,8 +19,8 @@ expects it:
 pnpm add @pickle-ui/react tailwindcss react-hook-form
 ```
 
-Pickle requires Tailwind CSS v4.3 or later and React 18 or 19. Set Tailwind up
-for your bundler first, with
+Pickle requires Tailwind CSS v4.3 or later and React 19. Set Tailwind up for your
+bundler first, with
 [its installation guide](https://tailwindcss.com/docs/installation): Pickle
 adds no build step of its own.
 

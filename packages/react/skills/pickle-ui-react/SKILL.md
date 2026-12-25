@@ -26,7 +26,7 @@ The package documents its installed version. Paths below start at `node_modules/
 
 | Need                                                | Use                                                  |
 | --------------------------------------------------- | ---------------------------------------------------- |
-| A confirmation the user must answer                 | `AlertDialog`                                        |
+| A confirmation before an action                     | `AlertDialog`                                        |
 | A modal with content or a form                      | `Dialog`, or `BottomSheet` on a phone-sized layout   |
 | A panel from the side of the screen                 | `Drawer`                                             |
 | Content anchored to a button                        | `Popover`                                            |
@@ -80,7 +80,7 @@ The table covers the choices that are easy to get wrong. `references/components.
 - **Style with tokens**: `bg-primary`, `text-muted-foreground`, `border-input`. A raw palette color such as `bg-blue-500` ignores the theme and dark mode.
 - **`className` merges last and wins.** Reach an inner part through its `data-slot`: `className="*:data-[slot=switch-thumb]:bg-info"`. Only `Slider` takes `classNames`.
 - **Global rules** target `data-slot`, `data-variant` and `data-size` inside `@layer utilities`.
-- **Dark mode** is the `dark` class on an ancestor. Pickle never reads `prefers-color-scheme` on its own.
+- **Dark mode** is the `dark` class on `<html>`, so the overlays in `body` follow. Pickle never reads `prefers-color-scheme` on its own.
 - **Brand colors** come from `createTheme` in `@pickle-ui/react/theme`, which derives both schemes from one color.
 
 ## Report

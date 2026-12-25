@@ -27,6 +27,9 @@ jobs:
             run: pnpm --filter './packages/*' --filter '!@pickle-ui/react-native' run test
           - name: Test (react-native)
             run: pnpm --filter @pickle-ui/react-native run test
+          # The web package's build ends by importing every published subpath.
+          - name: Build
+            run: pnpm run build
     steps:
       - name: Checkout
         uses: actions/checkout@v5

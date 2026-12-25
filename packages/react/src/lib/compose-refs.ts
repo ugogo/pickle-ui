@@ -7,29 +7,19 @@ type PossibleRef<T> = React.Ref<T> | undefined;
 
 function composeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
   return (node) => {
-    let hasCleanup = false;
-    const cleanups = refs.map((ref) => {
-      const cleanup = setRef(ref, node);
-      if (!hasCleanup && typeof cleanup === 'function') {
-        hasCleanup = true;
-      }
-      return cleanup;
-    });
+    const cleanups = refs.map((ref) => setRef(ref, node));
 
-    // Only return a cleanup when a ref returned one: React 18 logs an error
-    // for a callback ref that returns a value.
-    if (hasCleanup) {
-      return () => {
-        for (let i = 0; i < cleanups.length; i++) {
-          const cleanup = cleanups[i];
-          if (typeof cleanup === 'function') {
-            cleanup();
-          } else {
-            setRef(refs[i], null);
-          }
+    return () => {
+      refs.forEach((ref, i) => {
+        const cleanup = cleanups[i];
+
+        if (typeof cleanup === 'function') {
+          cleanup();
+        } else {
+          setRef(ref, null);
         }
-      };
-    }
+      });
+    };
   };
 }
 
