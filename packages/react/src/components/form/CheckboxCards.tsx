@@ -4,7 +4,7 @@ import { IconCheck, IconMinus } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cn } from '../../lib/utils';
+import { cnState } from '../../lib/utils';
 import { optionCard } from '../styles/optionCard';
 import { CheckboxGroup, type CheckboxGroupProps } from './CheckboxGroup';
 
@@ -56,7 +56,7 @@ function CheckboxCardsIndicator({
 }: CheckboxCardsIndicatorProps) {
   return (
     <CheckboxPrimitive.Indicator
-      className={cn(styles.indicator(), className)}
+      className={cnState(styles.indicator(), className)}
       data-slot="checkbox-card-indicator"
       // Mounted while unchecked, so the empty box shows.
       keepMounted={keepMounted}
@@ -77,7 +77,7 @@ function CheckboxCardsItem(props: CheckboxCardsItemProps) {
 function CheckboxCardsItemControl({ className, ...props }: CheckboxCardsItemProps) {
   return (
     <CheckboxPrimitive.Root
-      className={cn(styles.item(), className)}
+      className={cnState(styles.item(), className)}
       data-slot="checkbox-card"
       {...props}
     />

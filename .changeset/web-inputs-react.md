@@ -16,5 +16,5 @@ Fix the form inputs. What changes for an app:
 - `Select`'s parts and a `Slider` with an `aria-label` render from Server Components.
 - `Slider.Marks` takes the props of a `div` and handles a fractional `step`: no `0.30000000000000004`, no missing last tick.
 - `InputGroup.Addon` runs your `onMouseDown` along with its own, and follows a `sm` control wherever it sits in the group.
-- `Autocomplete`, `Input`, `Select` and `Slider` parts apply a `className` function.
+- Every part built on Base UI applies a `className` function.
 - New slots: `color-picker`, `color-picker-input` (was `input-group`), `input-group-text` and `slider-marks`.

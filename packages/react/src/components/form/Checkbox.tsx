@@ -5,7 +5,7 @@ import { IconCheck, IconMinus } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cn } from '../../lib/utils';
+import { cnState } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const checkbox = tv({
@@ -85,7 +85,7 @@ function Checkbox({ label, ...props }: CheckboxProps) {
 function CheckboxControl({ className, size = 'md', ...props }: Omit<CheckboxProps, 'label'>) {
   return (
     <CheckboxPrimitive.Root
-      className={cn(styles.base({ size }), className)}
+      className={cnState(styles.base({ size }), className)}
       data-size={size}
       data-slot="checkbox"
       {...props}

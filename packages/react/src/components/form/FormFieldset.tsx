@@ -4,7 +4,7 @@ import { Fieldset } from '@base-ui/react/fieldset';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cn } from '../../lib/utils';
+import { cnState } from '../../lib/utils';
 import { field } from '../styles/field';
 import { Text } from '../Text';
 import { FormFieldsetContext, useFieldState } from './Form.context';
@@ -57,7 +57,7 @@ function FormFieldset({
 
   return (
     <Fieldset.Root
-      className={cn(styles.base(), className)}
+      className={cnState(styles.base(), className)}
       data-slot="fieldset"
       disabled={fieldState.disabled}
       {...props}

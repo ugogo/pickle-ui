@@ -6,7 +6,7 @@ import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cn } from '../../lib/utils';
+import { cnState } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const radioGroup = tv({
@@ -73,7 +73,7 @@ function RadioGroupItemControl({
 }: Omit<RadioGroupItemProps, 'label'>) {
   return (
     <RadioPrimitive.Root
-      className={cn(styles.item({ size }), className)}
+      className={cnState(styles.item({ size }), className)}
       data-size={size}
       data-slot="radio"
       {...props}
@@ -86,7 +86,7 @@ function RadioGroupItemControl({
 function RadioGroupRoot<Value>({ className, onValueChange, ...props }: RadioGroupProps<Value>) {
   return (
     <RadioGroupPrimitive<null | Value>
-      className={cn(styles.base(), className)}
+      className={cnState(styles.base(), className)}
       data-slot="radio-group"
       onValueChange={(value, eventDetails) => {
         if (value !== null) onValueChange?.(value, eventDetails);
