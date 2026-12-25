@@ -1,5 +1,5 @@
 import { PortalHost } from '@rn-primitives/portal';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 
 import { Popover, type PopoverProps } from './Popover';
 
@@ -43,7 +43,7 @@ describe('Popover', () => {
     expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Share' })).toBeExpanded();
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Done' }));
+    await userEvent.press(screen.getByRole('button', { name: 'Done' }));
 
     expect(screen.queryByRole('header')).toBeNull();
   });

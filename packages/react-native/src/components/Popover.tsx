@@ -120,13 +120,13 @@ function PopoverTrigger({ ref, ...props }: PopoverTriggerProps) {
   const triggerRef = use(OpenStateContext)?.triggerRef;
 
   return (
-    <Trigger asChild ref={composeRefs<OpenableRef>(triggerRef, ref as Ref<OpenableRef>)}>
+    <Trigger asChild ref={composeRefs(triggerRef, ref as Ref<OpenableRef>)}>
       <Button {...props} />
     </Trigger>
   );
 }
 
-/** Content that opens next to its trigger and leaves the screen usable. */
+/** Content that opens next to its trigger. A press outside closes it. */
 const Popover = Object.assign(PopoverRoot, {
   Close: PopoverClose,
   Content: PopoverContent,

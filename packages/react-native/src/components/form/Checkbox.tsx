@@ -8,6 +8,7 @@ import { FormLabel } from './FormLabel';
 
 // Same box sizes as `Checkbox` in @pickle-ui/react. The web draws Tabler's check and minus icons.
 // Without SVG, the check is the bottom and right borders of a rotated box, and the minus a bar.
+// Right-to-left swaps the side borders but not the rotation, so the check stays `ltr`.
 const checkbox = tv({
   slots: {
     base: 'disabled:opacity-64',
@@ -16,7 +17,7 @@ const checkbox = tv({
       'shadow-xs shadow-black/5',
       'dark:bg-input/32',
     ],
-    check: 'border-primary-foreground -mt-px rotate-45',
+    check: 'border-primary-foreground -mt-px rotate-45 [direction:ltr]',
     fill: 'bg-primary absolute -inset-px items-center justify-center rounded-[4px]',
     // The label is measured at the row's full width unless it shrinks.
     label: 'shrink',

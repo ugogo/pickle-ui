@@ -30,8 +30,8 @@ jest.mock('@expo/ui', () => {
   };
 });
 
-// Tests don't load the compiled stylesheet, where Uniwind finds the theme's
-// variables: serve the motion tokens straight from `motion.css`.
+// Most tests don't load the compiled stylesheet, where Uniwind finds the
+// theme's variables: serve the motion tokens straight from `motion.css`.
 jest.mock('uniwind', () => {
   const { readFileSync } = jest.requireActual('node:fs');
   const { join } = jest.requireActual('node:path');

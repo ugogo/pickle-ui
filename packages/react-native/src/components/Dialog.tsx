@@ -10,7 +10,7 @@ import {
   Trigger,
 } from '@rn-primitives/dialog';
 import { createContext, use } from 'react';
-import { ScrollView, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 
 import { Button, type ButtonProps } from './Button';
 import { AvoidKeyboard } from './helpers/AvoidKeyboard';
@@ -98,7 +98,7 @@ function DialogContent({
             // native build's types leave out.
             onInteractOutside={(event) => {
               if (disablePointerDismissal)
-                (event as unknown as { preventDefault: () => void }).preventDefault();
+                (event as { preventDefault: () => void }).preventDefault();
               onInteractOutside?.(event);
             }}
             {...props}
@@ -127,12 +127,14 @@ function DialogContent({
   );
 }
 
+// Only Radix's `Title` and `Description` take `asChild`: the native ones wrap their child in a text
+// of their own, and a nested text ignores `numberOfLines`, margins and padding.
 function DialogDescription({ className, ...props }: DialogDescriptionProps) {
-  return (
-    <Description asChild>
-      <Text className={styles.description({ className })} tone="muted" variant="body" {...props} />
-    </Description>
+  const description = (
+    <Text className={styles.description({ className })} tone="muted" variant="body" {...props} />
   );
+
+  return Platform.OS === 'web' ? <Description asChild>{description}</Description> : description;
 }
 
 function DialogFooter({ className, ...props }: DialogFooterProps) {
@@ -182,11 +184,11 @@ function DialogRoot({ disablePointerDismissal = false, ...props }: DialogProps) 
 }
 
 function DialogTitle({ className, ...props }: DialogTitleProps) {
-  return (
-    <Title asChild>
-      <Text className={styles.title({ className })} variant="h4" {...props} />
-    </Title>
+  const title = (
+    <Text className={styles.title({ className })} role="heading" variant="h4" {...props} />
   );
+
+  return Platform.OS === 'web' ? <Title asChild>{title}</Title> : title;
 }
 
 function DialogTrigger(props: DialogTriggerProps) {

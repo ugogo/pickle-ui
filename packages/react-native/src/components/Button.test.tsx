@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 import { View } from 'react-native';
 
 import { Button } from './Button';
@@ -8,7 +8,7 @@ describe('Button', () => {
     const onPress = jest.fn();
     await render(<Button onPress={onPress}>Save</Button>);
 
-    await fireEvent.press(screen.getByRole('button'));
+    await userEvent.press(screen.getByRole('button'));
 
     expect(onPress).toHaveBeenCalledTimes(1);
   });
@@ -37,6 +37,18 @@ describe('Button', () => {
 
     expect(screen.getByRole('button')).toContainElement(screen.getByTestId('icon'));
     expect(screen.getByText('Add project')).toBeOnTheScreen();
+  });
+
+  it('keeps interpolated text in one label', async () => {
+    const count = 3;
+    await render(
+      <Button>
+        <View />
+        Delete {count} files
+      </Button>,
+    );
+
+    expect(screen.getByText('Delete 3 files')).toBeOnTheScreen();
   });
 
   it('trims the icon side unless the consumer sets its own padding', async () => {

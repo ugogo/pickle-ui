@@ -1,13 +1,13 @@
-import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { tv } from '../../lib/tv';
+import { flattenChildren } from '../helpers/flattenChildren';
 import { layout, type LayoutAlign, type LayoutGap, type LayoutJustify } from '../helpers/layout';
 
 // React Native has no CSS grid, so `Grid` places its children itself: one row
 // of equal `flex-1` cells per grid row, spaced by `gapX`, and the rows stacked
-// and spaced by `gapY`. Empty cells and rows keep their size, so every column
-// stays the same width and `rows` keeps its tracks, as on the web.
+// and spaced by `gapY`. Empty cells keep their width, so every column stays the
+// same width. A row is as tall as its content, so an empty one only adds its gap.
 
 type GridFlow = 'column' | 'column-dense' | 'dense' | 'row' | 'row-dense';
 type GridPlaceContent = 'baseline' | 'stretch' | LayoutJustify;
@@ -16,20 +16,9 @@ type GridTrackCount = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 const grid = tv({
   slots: { base: '', cell: 'flex-1', row: 'flex-row' },
   // Cells are columns: `items-*` places an item across the cell's width and `justify-*` down its
-  // height. `distribution` spreads the cells along each row and `placeContent` the rows down the
-  // grid, like CSS `justify-content` and `align-content`. Cells share each row's width, so only a
-  // grid taller than its rows shows the difference; `stretch` grows the rows into that height.
+  // height. `placeContent` spreads the rows down the grid, like CSS `align-content`, so only a grid
+  // taller than its rows shows the difference; `stretch` grows the rows into that height.
   variants: {
-    distribution: {
-      around: { row: 'justify-around' },
-      baseline: { row: 'justify-start' },
-      between: { row: 'justify-between' },
-      center: { row: 'justify-center' },
-      end: { row: 'justify-end' },
-      evenly: { row: 'justify-evenly' },
-      start: { row: 'justify-start' },
-      stretch: { row: 'justify-start' },
-    },
     horizontal: {
       baseline: { cell: 'items-start' },
       center: { cell: 'items-center' },
@@ -74,12 +63,13 @@ export type GridProps = React.ComponentProps<typeof View> & {
   gap?: LayoutGap;
   gapX?: LayoutGap;
   gapY?: LayoutGap;
-  /** Distributes the cells along each row, like CSS `justify-content`. */
+  /** Changes nothing on native: the cells share each row's width. */
   justify?: LayoutJustify;
-  /** Distributes the rows and the cells, like CSS `place-content`. */
+  /** Distributes the rows, like CSS `align-content`. */
   placeContent?: GridPlaceContent;
-  /** Places each item across and down its cell, like CSS `place-items`. */
+  /** Places each item across and down its cell, like CSS `place-items`. `align` wins over it. */
   placeItems?: LayoutAlign;
+  /** Each row is as tall as its content, unlike the web's equal rows. */
   rows?: GridTrackCount;
 };
 
@@ -97,7 +87,6 @@ export function Grid({
   gap,
   gapX = gap,
   gapY = gap,
-  justify,
   placeContent,
   placeItems,
   rows,
@@ -111,8 +100,7 @@ export function Grid({
   const columnCount = byColumn
     ? Math.max(columns ?? 1, Math.ceil(items.length / rowCount))
     : (columns ?? 1);
-  const vertical = placeItems ?? align;
-  const distribution = placeContent ?? justify;
+  const vertical = align ?? placeItems;
 
   return (
     <View
@@ -120,10 +108,7 @@ export function Grid({
       {...props}
     >
       {Array.from({ length: rowCount }, (_, row) => (
-        <View
-          className={styles.row({ className: layout({ gapX }), distribution, placeContent })}
-          key={row}
-        >
+        <View className={styles.row({ className: layout({ gapX }), placeContent })} key={row}>
           {Array.from({ length: columnCount }, (_, column) => (
             <View className={styles.cell({ horizontal: placeItems, vertical })} key={column}>
               {items[byColumn ? column * rowCount + row : row * columnCount + column]}
@@ -132,14 +117,5 @@ export function Grid({
         </View>
       ))}
     </View>
-  );
-}
-
-/** The grid items, with fragments opened up as on the web. */
-function flattenChildren(children: ReactNode): ReactNode[] {
-  return Children.toArray(children).flatMap((child) =>
-    isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
-      ? flattenChildren(child.props.children)
-      : [child],
   );
 }

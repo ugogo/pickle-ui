@@ -3,6 +3,7 @@ import { type Insets, Pressable, Text, View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
 
 const button = tv({
@@ -25,13 +26,23 @@ const button = tv({
       icon: { base: 'size-8', label: 'text-sm' },
       'icon-lg': { base: 'size-9', label: 'text-sm' },
       'icon-sm': { base: 'size-7', label: 'text-sm' },
-      'icon-xl': { base: 'size-10', label: 'text-sm' },
-      'icon-xs': { base: 'size-6 rounded-md', highlight: 'rounded-md', label: 'text-sm' },
+      'icon-xl': { base: 'size-10', label: 'text-sm', spinner: 'size-4.5' },
+      'icon-xs': {
+        base: 'size-6 rounded-md',
+        highlight: 'rounded-md',
+        label: 'text-sm',
+        spinner: 'size-3.5',
+      },
       lg: { base: 'h-9 px-3.5', label: 'text-sm' },
       md: { base: 'h-8 px-3', label: 'text-sm' },
       sm: { base: 'h-7 gap-1.5 px-2.5', label: 'text-sm' },
-      xl: { base: 'h-10 px-4', label: 'text-base' },
-      xs: { base: 'h-6 gap-1 rounded-md px-2', highlight: 'rounded-md', label: 'text-xs' },
+      xl: { base: 'h-10 px-4', label: 'text-base', spinner: 'size-4.5' },
+      xs: {
+        base: 'h-6 gap-1 rounded-md px-2',
+        highlight: 'rounded-md',
+        label: 'text-xs',
+        spinner: 'size-3.5',
+      },
     },
     variant: {
       default: {
@@ -188,8 +199,8 @@ export function Button({
           ) : null}
           {/* While loading, the content stays in place, invisible, so the
               button keeps its width under the spinner. */}
-          {Children.map(children, (child) =>
-            typeof child === 'string' || typeof child === 'number' ? (
+          {Children.map(joinText(children), (child) =>
+            typeof child === 'string' ? (
               <Text
                 className={styles.label({
                   className: [loading && 'opacity-0', labelClassName],
@@ -198,13 +209,11 @@ export function Button({
               >
                 {child}
               </Text>
-            ) : isValidElement(child) ? (
-              loading ? (
-                <View className="opacity-0">{child}</View>
-              ) : (
-                child
-              )
-            ) : null,
+            ) : loading ? (
+              <View className="opacity-0">{child}</View>
+            ) : (
+              child
+            ),
           )}
           {loading ? (
             <View className="absolute">

@@ -1,6 +1,8 @@
 @import '../src/styles.css';
 
-/* `base.css` leaves the recipes out of an app's CSS; Storybook needs their classes. */
+/* `base.css` leaves the stories out of an app's CSS; Storybook needs their classes. */
+@source '../src/components/**/*.stories.tsx';
+@source '../src/components/helpers/Story*.tsx';
 @source '../src/recipes/*.stories.tsx';
 
 /* Usage stories have no `Story.Layout` to paint the theme's background. */

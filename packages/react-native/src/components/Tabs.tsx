@@ -59,6 +59,7 @@ export type TabsPanelProps = React.ComponentProps<typeof View> & {
 };
 
 export type TabsProps = React.ComponentProps<typeof View> & {
+  /** The first active tab. Unlike on the web, none is active without it or `value`. */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   value?: string;
@@ -83,7 +84,8 @@ function TabsCount({ children, className, labelClassName, ...props }: TabsCountP
 }
 
 /** Scrolls sideways when its tabs overflow. */
-// shortcut: doesn't scroll an active tab past the edge into view, as the web does; add it when a strip outgrows a phone.
+// shortcut: doesn't scroll an active tab past the edge into view, as the web does; add it when a
+// strip outgrows a phone.
 function TabsList({ className, contentContainerClassName, ...props }: TabsListProps) {
   return (
     <ScrollView
@@ -116,7 +118,7 @@ function TabsRoot({ defaultValue, onValueChange, value, ...props }: TabsProps) {
   );
 }
 
-function TabsTab({ children, className, labelClassName, value, ...props }: TabsTabProps) {
+function TabsTab({ children, className, labelClassName, onPress, value, ...props }: TabsTabProps) {
   const select = use(TabsSelectContext);
   if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
 
@@ -127,7 +129,8 @@ function TabsTab({ children, className, labelClassName, value, ...props }: TabsT
       aria-selected={active}
       className={styles.tab({ active, className })}
       hitSlop={tabHitSlop}
-      onPress={() => {
+      onPress={(event) => {
+        onPress?.(event);
         if (!active) select(value);
       }}
       role="tab"

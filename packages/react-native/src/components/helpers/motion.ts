@@ -93,6 +93,8 @@ export function usePresence(open: boolean, { enter, exit }: { enter: Duration; e
   if (open && !present) setPresent(true);
 
   useEffect(() => {
+    // Read on mount, as in `useAnimatedTo`: the popup reads it as it opens.
+    prefersReducedMotion();
     if (target.current === open) return;
     target.current = open;
     const animation = Animated.timing(progress, {
@@ -107,7 +109,7 @@ export function usePresence(open: boolean, { enter, exit }: { enter: Duration; e
     return () => animation.stop();
   }, [enterMs, exitMs, open, progress]);
 
-  return { present: open || present, progress };
+  return { present, progress };
 }
 
 /** `--scale-enter`: where a dialog or popup grows from, and shrinks back to. */

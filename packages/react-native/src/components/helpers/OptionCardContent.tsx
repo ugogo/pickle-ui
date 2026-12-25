@@ -1,6 +1,7 @@
 import { Children } from 'react';
 import { Animated, Text, View } from 'react-native';
 
+import { joinText } from './labelText';
 import { useAnimatedTo } from './motion';
 import { optionCard } from './optionCard';
 
@@ -28,12 +29,12 @@ export function OptionCardContent({
         style={{ opacity }}
         testID="option-card-checked"
       />
-      {Children.map(children, (child) =>
-        typeof child === 'string' || typeof child === 'number' ? (
+      {Children.map(joinText(children), (child) =>
+        typeof child === 'string' ? (
           <Text className={styles.itemLabel()}>{child}</Text>
-        ) : child ? (
+        ) : (
           <View className={styles.itemChild()}>{child}</View>
-        ) : null,
+        ),
       )}
     </>
   );

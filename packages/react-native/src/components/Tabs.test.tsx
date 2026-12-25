@@ -74,6 +74,23 @@ describe('Tabs', () => {
     expect(screen.getByRole('tab', { name: 'Overview' })).toBeSelected();
   });
 
+  it("runs a tab's own onPress and still selects it", async () => {
+    const onPress = jest.fn();
+    await render(
+      <Tabs defaultValue="overview">
+        <Tabs.Tab value="overview">Overview</Tabs.Tab>
+        <Tabs.Tab onPress={onPress} value="activity">
+          Activity
+        </Tabs.Tab>
+      </Tabs>,
+    );
+
+    await fireEvent.press(screen.getByRole('tab', { name: 'Activity' }));
+
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('tab', { name: 'Activity' })).toBeSelected();
+  });
+
   it('ignores a press on a disabled tab', async () => {
     const onValueChange = jest.fn();
     await render(<ProjectTabs defaultValue="overview" onValueChange={onValueChange} />);
