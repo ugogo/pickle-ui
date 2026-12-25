@@ -1,4 +1,4 @@
-import { extendTailwindMerge } from 'tailwind-merge';
+import { type ClassNameValue, extendTailwindMerge } from 'tailwind-merge';
 
 /**
  * Teaches tailwind-merge Pickle's type scale: `text-body`, `text-h1`, … are
@@ -17,6 +17,6 @@ export const twMerge = extendTailwindMerge({
 });
 
 /** Joins class names; later classes win, like `@pickle-ui/react/cn`. */
-export function cn(...classes: Array<false | null | string | undefined>) {
-  return twMerge(classes.filter(Boolean).join(' '));
+export function cn(...classes: ClassNameValue[]) {
+  return twMerge(classes);
 }

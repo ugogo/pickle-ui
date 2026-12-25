@@ -20,9 +20,9 @@ const EXCEPTIONS: Record<string, Record<string, string>> = {
   Card: { AsLink: 'Native has no `render`.' },
   Form: {
     Fieldsets: 'Native has no `Form.Fieldset`.',
-    SlowSubmit: 'The return key submits again on native while a request runs.',
+    SlowSubmit: 'Native guards the return key, which a loading button blocks on the web.',
   },
-  Grid: { EqualHeight: 'Native has no CSS grid, so equal heights take a prop.' },
+  Grid: { EqualHeight: 'Native has no CSS grid, so equal heights take `flex-1` on each item.' },
   InputGroup: {
     WithButton: 'The web shows `InputGroup.Button` in `InForm`.',
     WithTextarea: 'Native has no `InputGroup.Textarea`.',
