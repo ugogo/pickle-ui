@@ -20,18 +20,13 @@ type CheckboxSize = NonNullable<CheckboxProps['size']>;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const STATE_COLUMNS: {
-  description: string;
+  description?: string;
   key: string;
   label: string;
   props: Partial<CheckboxProps>;
 }[] = [
-  { description: 'The default', key: 'unchecked', label: 'Unchecked', props: {} },
-  {
-    description: 'defaultChecked',
-    key: 'checked',
-    label: 'Checked',
-    props: { defaultChecked: true },
-  },
+  { key: 'unchecked', label: 'Unchecked', props: {} },
+  { key: 'checked', label: 'Checked', props: { defaultChecked: true } },
   {
     description: 'indeterminate',
     key: 'indeterminate',
@@ -39,12 +34,11 @@ const STATE_COLUMNS: {
     props: { indeterminate: true },
   },
   {
-    description: 'Keyboard focus',
     key: 'focus',
     label: 'Focus',
     props: { className: 'pseudo-focus-visible', defaultChecked: true },
   },
-  { description: 'disabled', key: 'disabled', label: 'Disabled', props: { disabled: true } },
+  { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
 const SIZE_ROWS = [
