@@ -24,16 +24,18 @@ describe('Card', () => {
     expect(screen.getByTestId('footer')).toBeOnTheScreen();
   });
 
-  it('places Card.Action in the header', async () => {
+  it('places Card.Action beside the title, in a fragment too', async () => {
     await render(
       <Card>
         <Card.Header testID="header">
           <Card.Title>Projects</Card.Title>
-          <Card.Action>
-            <Button size="sm" variant="outline">
-              View all
-            </Button>
-          </Card.Action>
+          <>
+            <Card.Action>
+              <Button size="sm" variant="outline">
+                View all
+              </Button>
+            </Card.Action>
+          </>
         </Card.Header>
       </Card>,
     );
@@ -41,6 +43,9 @@ describe('Card', () => {
     expect(screen.getByTestId('header')).toContainElement(
       screen.getByRole('button', { name: 'View all' }),
     );
-    expect(screen.getByText('Projects')).toBeOnTheScreen();
+    expect(screen.getByTestId('header')).toHaveProp(
+      'className',
+      expect.stringContaining('flex-row'),
+    );
   });
 });

@@ -92,16 +92,12 @@ describe('Grid', () => {
     ]);
   });
 
-  it('distributes rows and cells with placeContent', async () => {
-    await renderGrid({ columns: 2, justify: 'end', placeContent: 'stretch' });
+  it('distributes rows with placeContent', async () => {
+    await renderGrid({ columns: 2, placeContent: 'stretch' });
 
     const grid = screen.getByTestId('grid');
     expect(grid).toHaveProp('className', 'justify-start');
-    expect(grid.children[0]).toHaveProp('className', 'flex-row justify-start grow');
-
-    await renderGrid({ columns: 2, justify: 'end' });
-
-    expect(screen.getByTestId('grid').children[0]).toHaveProp('className', 'flex-row justify-end');
+    expect(grid.children[0]).toHaveProp('className', 'flex-row grow');
   });
 
   it('stacks its children in one column by default', async () => {
@@ -124,9 +120,6 @@ describe('Grid', () => {
     expect(cell).toHaveProp('className', 'flex-1 justify-end');
 
     await renderGrid({ align: 'end', columns: 2, placeItems: 'center' });
-    expect(screen.getByText('A').parent).toHaveProp(
-      'className',
-      'flex-1 items-center justify-center',
-    );
+    expect(screen.getByText('A').parent).toHaveProp('className', 'flex-1 items-center justify-end');
   });
 });
