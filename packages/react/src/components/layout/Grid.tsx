@@ -83,7 +83,6 @@ function Grid({
   justify,
   placeContent,
   placeItems,
-  ref,
   rows,
   ...props
 }: GridProps) {
@@ -105,7 +104,6 @@ function Grid({
         rows,
       })}
       data-slot="grid"
-      ref={ref}
       {...props}
     />
   );

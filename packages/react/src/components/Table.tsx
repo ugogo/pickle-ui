@@ -62,23 +62,14 @@ function TableHeader({ className, ...props }: TableHeaderProps) {
   return <thead className={styles.header({ className })} data-slot="table-header" {...props} />;
 }
 
-function TableRoot({
-  children,
-  className,
-  containerClassName,
-  containerProps,
-  ref,
-  ...props
-}: TableProps) {
+function TableRoot({ className, containerClassName, containerProps, ...props }: TableProps) {
   return (
     <div
       className={styles.container({ className: containerClassName })}
       data-slot="table-container"
       {...containerProps}
     >
-      <table className={styles.base({ className })} data-slot="table" ref={ref} {...props}>
-        {children}
-      </table>
+      <table className={styles.base({ className })} data-slot="table" {...props} />
     </div>
   );
 }

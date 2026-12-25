@@ -20,7 +20,6 @@ const edgeFill = cn(
 );
 
 const drawerVariants = tv({
-  defaultVariants: { size: 'md', variant: 'inset' },
   slots: {
     backdrop: [
       'fixed inset-0 z-50 bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress,0))]',

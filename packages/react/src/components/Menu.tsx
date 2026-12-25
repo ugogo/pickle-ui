@@ -31,7 +31,6 @@ type MenuSubTriggerProps = React.ComponentProps<typeof MenuPrimitive.SubmenuTrig
 type MenuTriggerProps = React.ComponentProps<typeof MenuPrimitive.Trigger>;
 
 const menu = tv({
-  defaultVariants: { variant: 'default' },
   slots: {
     checkableItem: [popup.item, 'pe-8'],
     content: [

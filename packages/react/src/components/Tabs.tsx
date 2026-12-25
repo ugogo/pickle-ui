@@ -54,9 +54,7 @@ type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>;
 type TabsTabProps = React.ComponentProps<typeof TabsPrimitive.Tab>;
 
 function findActiveTab(list: HTMLElement) {
-  return [...list.querySelectorAll<HTMLElement>('[role="tab"][data-active]')].find(
-    (node) => node.closest('[role="tablist"]') === list,
-  );
+  return list.querySelector<HTMLElement>('[role="tab"][data-active]');
 }
 
 /** Scrolls the list sideways, never the page, until its active tab shows; a tab wider than the list shows its start. */

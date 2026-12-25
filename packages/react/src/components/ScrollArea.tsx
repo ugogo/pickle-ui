@@ -6,27 +6,23 @@ import { cn } from '../lib/utils';
 
 const scrollArea = tv({
   slots: {
-    base: 'relative',
-    corner: 'absolute inset-e-0 bottom-0 bg-transparent',
     scrollbar: [
-      'pointer-events-none absolute flex touch-none p-0.5 opacity-0 transition-opacity',
-      'duration-(--duration-normal) select-none',
+      'pointer-events-none flex p-0.5 opacity-0 transition-opacity',
+      'duration-(--duration-normal)',
       'data-hovering:pointer-events-auto data-hovering:opacity-100',
       'data-scrolling:pointer-events-auto data-scrolling:opacity-100',
     ],
     thumb: [
-      'bg-border relative rounded-full',
+      'bg-border rounded-full',
       'data-[orientation=horizontal]:h-1.5',
-      'data-[orientation=horizontal]:w-(--scroll-area-thumb-width)',
-      'data-[orientation=vertical]:h-(--scroll-area-thumb-height)',
       'data-[orientation=vertical]:w-1.5',
     ],
     viewport: 'size-full rounded-[inherit]',
   },
   variants: {
     orientation: {
-      horizontal: { scrollbar: 'inset-x-0 bottom-0 h-2.5 items-center' },
-      vertical: { scrollbar: 'inset-y-0 inset-e-0 w-2.5 justify-center' },
+      horizontal: { scrollbar: 'h-2.5 items-center' },
+      vertical: { scrollbar: 'w-2.5 justify-center' },
     },
   },
 });
@@ -50,14 +46,8 @@ function ScrollAreaContent(props: ScrollAreaContentProps) {
   return <ScrollAreaPrimitive.Content data-slot="scroll-area-content" {...props} />;
 }
 
-function ScrollAreaCorner({ className, ...props }: ScrollAreaCornerProps) {
-  return (
-    <ScrollAreaPrimitive.Corner
-      className={cn(styles.corner(), className)}
-      data-slot="scroll-area-corner"
-      {...props}
-    />
-  );
+function ScrollAreaCorner(props: ScrollAreaCornerProps) {
+  return <ScrollAreaPrimitive.Corner data-slot="scroll-area-corner" {...props} />;
 }
 
 function ScrollAreaFacade({
@@ -88,14 +78,8 @@ function ScrollAreaFacade({
   );
 }
 
-function ScrollAreaRoot({ className, ...props }: ScrollAreaRootProps) {
-  return (
-    <ScrollAreaPrimitive.Root
-      className={cn(styles.base(), className)}
-      data-slot="scroll-area"
-      {...props}
-    />
-  );
+function ScrollAreaRoot(props: ScrollAreaRootProps) {
+  return <ScrollAreaPrimitive.Root data-slot="scroll-area" {...props} />;
 }
 
 function ScrollAreaScrollbar({

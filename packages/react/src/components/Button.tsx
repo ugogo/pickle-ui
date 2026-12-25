@@ -112,14 +112,12 @@ const buttonVariants = tv({
       secondary: [
         'border-transparent bg-secondary text-secondary-foreground',
         'hover:bg-secondary/90',
-        'data-pressed:bg-secondary/90',
         '*:data-[slot=button-loading-indicator]:text-secondary-foreground',
         '[:active,[data-pressed]]:bg-secondary/80',
       ],
       'secondary-destructive': [
         'border-transparent bg-destructive-subtle text-destructive-subtle-foreground',
         'hover:bg-destructive-subtle/90',
-        'data-pressed:bg-destructive-subtle/90',
         '*:data-[slot=button-loading-indicator]:text-destructive-subtle-foreground',
         '[:active,[data-pressed]]:bg-destructive-subtle/80',
       ],
@@ -162,11 +160,7 @@ function Button({
       <>
         {children}
         {loading ? (
-          <Spinner
-            aria-hidden
-            className="pointer-events-none absolute"
-            data-slot="button-loading-indicator"
-          />
+          <Spinner aria-hidden className="absolute" data-slot="button-loading-indicator" />
         ) : null}
       </>
     ),

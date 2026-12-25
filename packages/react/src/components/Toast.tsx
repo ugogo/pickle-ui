@@ -11,16 +11,12 @@ import {
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { cn } from '../lib/utils';
 import { buttonVariants } from './Button';
 import { Spinner } from './Spinner';
 import { Text } from './Text';
 
 type SwipeDirection = 'down' | 'left' | 'right' | 'up';
 
-type ToastActionProps = React.ComponentProps<typeof ToastPrimitive.Action>;
-type ToastCloseProps = React.ComponentProps<typeof ToastPrimitive.Close>;
-type ToastDescriptionProps = React.ComponentProps<typeof ToastPrimitive.Description>;
 type ToastObject = ToastPrimitive.Root.ToastObject;
 type ToastPosition =
   | 'bottom-center'
@@ -43,7 +39,6 @@ type ToastProviderProps = React.ComponentProps<typeof ToastPrimitive.Provider> &
    */
   position?: ToastPosition;
 };
-type ToastTitleProps = React.ComponentProps<typeof ToastPrimitive.Title>;
 
 /**
  * Global toast manager, usable outside React (`Toast.manager.add({ … })`).
@@ -61,7 +56,6 @@ const swipeDirections: Record<ToastPosition, SwipeDirection[]> = {
 };
 
 const toast = tv({
-  defaultVariants: { position: 'bottom-right' },
   slots: {
     action: buttonVariants({ size: 'xs', variant: 'outline' }),
     actions: 'flex shrink-0 items-center gap-1',
@@ -74,7 +68,7 @@ const toast = tv({
       '[--toast-shrink:calc(1-var(--toast-scale))]',
       '[--toast-stack-height:var(--toast-frontmost-height,var(--toast-height))]',
       'absolute inset-x-0 z-[calc(1000-var(--toast-index))] h-(--toast-stack-height)',
-      'w-full select-none',
+      'select-none',
       'in-[[data-position^=bottom]]:bottom-0 in-[[data-position^=bottom]]:origin-bottom',
       'in-[[data-position^=top]]:top-0 in-[[data-position^=top]]:origin-top',
       'data-expanded:h-(--toast-height)',
@@ -99,10 +93,9 @@ const toast = tv({
       'data-ending-style:data-[swipe-direction=up]:translate-y-[calc(var(--toast-swipe-movement-y)-150%)]',
       // Keeps the stack expanded while the pointer crosses the gap.
       'after:absolute after:inset-x-0 after:h-[calc(var(--toast-gap)+1px)]',
-      "after:content-['']",
       'in-[[data-position^=bottom]]:after:top-full',
       'in-[[data-position^=top]]:after:bottom-full',
-      'bg-popover text-popover-foreground rounded-xl border bg-clip-padding text-sm',
+      'bg-popover text-popover-foreground rounded-xl border bg-clip-padding',
       'shadow-lg/5',
     ],
     body: 'flex min-w-0 flex-1 flex-col gap-0.5',
@@ -143,45 +136,6 @@ const toastIcons: Record<string, React.ReactNode> = {
   success: <IconCircleCheck className="text-success" />,
   warning: <IconAlertTriangle className="text-warning" />,
 };
-
-function ToastAction({ className, ...props }: ToastActionProps) {
-  return (
-    <ToastPrimitive.Action
-      className={cn(styles.action(), className)}
-      data-slot="toast-action"
-      {...props}
-    />
-  );
-}
-
-function ToastClose({
-  'aria-label': ariaLabel = 'Close',
-  children,
-  className,
-  ...props
-}: ToastCloseProps) {
-  return (
-    <ToastPrimitive.Close
-      aria-label={ariaLabel}
-      className={cn(styles.close(), className)}
-      data-slot="toast-close"
-      {...props}
-    >
-      {children ?? <IconX />}
-    </ToastPrimitive.Close>
-  );
-}
-
-function ToastDescription({ className, ...props }: ToastDescriptionProps) {
-  return (
-    <ToastPrimitive.Description
-      className={cn(styles.description(), className)}
-      data-slot="toast-description"
-      render={<Text tone="muted" variant="body" />}
-      {...props}
-    />
-  );
-}
 
 function ToastList({ closeLabel, position }: { closeLabel: string; position: ToastPosition }) {
   const { toasts } = ToastPrimitive.useToastManager();
@@ -252,26 +206,29 @@ function ToastRoot({
           </div>
         ) : null}
         <div className={styles.body()}>
-          <ToastTitle />
-          <ToastDescription />
+          <ToastPrimitive.Title
+            className={styles.title()}
+            data-slot="toast-title"
+            render={<Text as="h2" variant="body" />}
+          />
+          <ToastPrimitive.Description
+            className={styles.description()}
+            data-slot="toast-description"
+            render={<Text tone="muted" variant="body" />}
+          />
         </div>
         <div className={styles.actions()}>
-          <ToastAction />
-          <ToastClose aria-label={closeLabel} />
+          <ToastPrimitive.Action className={styles.action()} data-slot="toast-action" />
+          <ToastPrimitive.Close
+            aria-label={closeLabel}
+            className={styles.close()}
+            data-slot="toast-close"
+          >
+            <IconX />
+          </ToastPrimitive.Close>
         </div>
       </ToastPrimitive.Content>
     </ToastPrimitive.Root>
-  );
-}
-
-function ToastTitle({ className, ...props }: ToastTitleProps) {
-  return (
-    <ToastPrimitive.Title
-      className={cn(styles.title(), className)}
-      data-slot="toast-title"
-      render={<Text as="h2" variant="body" />}
-      {...props}
-    />
   );
 }
 
