@@ -9,6 +9,17 @@ import {
   useFormState,
 } from 'react-hook-form';
 
+import { composeRefs } from '../../lib/compose-refs';
+
+/** The props of an `Input` or a `Textarea` that its registration sets too. */
+type FieldInputProps<Element> = {
+  disabled?: boolean;
+  name?: string;
+  onBlur?: React.FocusEventHandler<Element>;
+  onChange?: React.ChangeEventHandler<Element>;
+  ref?: React.Ref<Element>;
+};
+
 type FieldStateOptions = {
   disabled?: boolean;
   /** A message that replaces React Hook Form's. */
@@ -37,13 +48,14 @@ function getErrorMessage(error: unknown): React.ReactNode {
     return undefined;
   }
 
-  const message = (error as { message?: unknown }).message;
+  const { message, root } = error as { message?: unknown; root?: unknown };
 
   if (React.isValidElement(message) || typeof message === 'string' || typeof message === 'number') {
     return message;
   }
 
-  return undefined;
+  // An array whose rows are registered holds its own error there.
+  return getErrorMessage(root);
 }
 
 /**
@@ -60,9 +72,26 @@ function useFieldControl(props: Pick<FieldStateOptions, 'disabled' | 'name'>) {
   };
 }
 
-/** Registers an uncontrolled control, such as a native input, under the field's name. */
-function useFieldRegistration(name?: string) {
-  return useFormMethods().register(useRequiredFieldName(name));
+/** The props that bind an `Input` or a `Textarea`, which hold their own value, to the form. */
+function useFieldInput<Element extends HTMLInputElement | HTMLTextAreaElement>(
+  props: FieldInputProps<Element>,
+): FieldInputProps<Element> & { 'aria-invalid'?: true } {
+  const registration = useFormMethods().register(useRequiredFieldName(props.name));
+  const controlProps = useFieldControl({ disabled: props.disabled, name: registration.name });
+
+  return {
+    ...registration,
+    ...controlProps,
+    onBlur: (event) => {
+      void registration.onBlur(event);
+      props.onBlur?.(event);
+    },
+    onChange: (event) => {
+      void registration.onChange(event);
+      props.onChange?.(event);
+    },
+    ref: composeRefs(props.ref, registration.ref),
+  };
 }
 
 /**
@@ -86,15 +115,20 @@ function useFieldState({ disabled, error, name }: FieldStateOptions) {
 
   return {
     disabled: Boolean(disabled || field?.disabled || fieldset?.disabled || formState.disabled),
-    errorMessage: error ?? getErrorMessage(fieldError),
-    invalid: Boolean(error ?? fieldError),
+    errorMessage: error || getErrorMessage(fieldError),
+    invalid: Boolean(error || fieldError),
     name,
   };
 }
 
 /** The props that bind a `Checkbox` or a `Switch` to the form value under its name. */
 function useFieldToggle({ name, ...props }: CheckboxPrimitive.Root.Props) {
-  const field = useFieldValue({ defaultValue: props.defaultChecked ?? false, name });
+  const field = useFieldValue({
+    defaultValue: props.defaultChecked ?? false,
+    inputRef: props.inputRef,
+    name,
+  });
+
   const controlProps = useFieldControl({ disabled: props.disabled, name: field.name });
 
   return {
@@ -114,7 +148,11 @@ function useFieldToggle({ name, ...props }: CheckboxPrimitive.Root.Props) {
 }
 
 /** The form value behind a controlled control, under the field's name. */
-function useFieldValue(props: { defaultValue?: unknown; name?: string }) {
+function useFieldValue(props: {
+  defaultValue?: unknown;
+  inputRef?: React.Ref<HTMLInputElement>;
+  name?: string;
+}) {
   const { control } = useFormMethods();
   const name = useRequiredFieldName(props.name);
 
@@ -124,7 +162,7 @@ function useFieldValue(props: { defaultValue?: unknown; name?: string }) {
     name,
   });
 
-  return field;
+  return props.inputRef ? { ...field, ref: composeRefs(props.inputRef, field.ref) } : field;
 }
 
 function useFormMethods() {
@@ -153,7 +191,7 @@ export {
   FormFieldContext,
   FormFieldsetContext,
   useFieldControl,
-  useFieldRegistration,
+  useFieldInput,
   useFieldState,
   useFieldToggle,
   useFieldValue,

@@ -4,14 +4,7 @@ import { FormCheckboxGroup, type FormCheckboxGroupProps } from './FormCheckboxGr
 type FormCheckboxCardsProps = FormCheckboxGroupProps;
 
 function FormCheckboxCardsRoot(props: FormCheckboxCardsProps) {
-  return (
-    <FormCheckboxGroup
-      data-slot="checkbox-cards"
-      // Base UI names the group after the fieldset's legend, which would win over `aria-label`.
-      {...(props['aria-label'] && { 'aria-labelledby': undefined })}
-      {...props}
-    />
-  );
+  return <FormCheckboxGroup data-slot="checkbox-cards" {...props} />;
 }
 
 const FormCheckboxCards = Object.assign(FormCheckboxCardsRoot, {

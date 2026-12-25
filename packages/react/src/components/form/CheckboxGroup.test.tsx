@@ -1,3 +1,4 @@
+import { Field } from '@base-ui/react/field';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
@@ -20,6 +21,19 @@ describe('CheckboxGroup', () => {
     expect(group).toHaveAttribute('data-slot', 'checkbox-group');
     expect(screen.getByRole('checkbox', { name: 'Vite' })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'Next.js' })).not.toBeChecked();
+  });
+
+  it('keeps its aria-label inside a labelled field', () => {
+    render(
+      <Field.Root>
+        <Field.Label>Stack</Field.Label>
+        <CheckboxGroup aria-label="Frameworks">
+          <Checkbox label="Vite" value="vite" />
+        </CheckboxGroup>
+      </Field.Root>,
+    );
+
+    expect(screen.getByRole('group', { name: 'Frameworks' })).toBeInTheDocument();
   });
 
   it('checks and clears every value from a parent checkbox', () => {

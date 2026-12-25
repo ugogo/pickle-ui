@@ -21,7 +21,7 @@ type FormAutocompleteProps<Item> = WithoutAriaInvalid<AutocompleteProps<Item>>;
 
 function FormAutocompleteInput({ onBlur, ...props }: FormAutocompleteInputProps) {
   const control = React.useContext(FormControlContext);
-  const controlProps = useFieldControl({ name: control?.name });
+  const controlProps = useFieldControl({ disabled: props.disabled, name: control?.name });
 
   return (
     <Autocomplete.Input
@@ -38,6 +38,7 @@ function FormAutocompleteInput({ onBlur, ...props }: FormAutocompleteInputProps)
 function FormAutocompleteRoot<Item>({ name, ...props }: FormAutocompleteProps<Item>) {
   const field = useFieldValue({
     defaultValue: props.defaultValue,
+    inputRef: props.inputRef,
     name,
   });
 
