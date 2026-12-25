@@ -626,25 +626,20 @@ function NumberInput({
   value,
   ...props
 }: NumberInputProps) {
-  const [cleared, setCleared] = React.useState(false);
-
   return (
     <NumberField.Root
       disabled={disabled}
       max={max}
       min={0}
       onValueChange={(number) => {
-        setCleared(number === null);
-
         if (number !== null) {
           onValueChange(number);
         }
       }}
-      onValueCommitted={() => setCleared(false)}
       readOnly={readOnly}
       render={<React.Fragment />}
       step={1}
-      value={cleared ? null : Math.round(value)}
+      value={Math.round(value)}
     >
       <NumberField.Input
         render={({ onChange, ...inputProps }: React.ComponentProps<'input'>) => (

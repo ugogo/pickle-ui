@@ -45,13 +45,7 @@ const select = tv({
     position: {
       'item-aligned': {},
       popper: {
-        content: [
-          'min-w-(--anchor-width)',
-          'data-[side=bottom]:translate-y-1',
-          'data-[side=left]:-translate-x-1',
-          'data-[side=right]:translate-x-1',
-          'data-[side=top]:-translate-y-1',
-        ],
+        content: 'min-w-(--anchor-width)',
       },
     },
   },
@@ -125,7 +119,6 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           className={cn(styles.content({ position }), className)}
-          data-align-trigger={position === 'item-aligned'}
           data-slot="select-content"
           {...props}
         >
