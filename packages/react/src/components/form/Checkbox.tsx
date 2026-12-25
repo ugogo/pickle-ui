@@ -16,6 +16,7 @@ const checkbox = tv({
       'cursor-pointer justify-center rounded-[.25rem] border',
       'shadow-xs/5 transition-shadow',
       'aria-invalid:border-destructive/36',
+      'aria-invalid:focus-visible:border-destructive/64',
       'dark:not-data-checked:bg-input/32',
       'not-dark:bg-clip-padding',
       'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
