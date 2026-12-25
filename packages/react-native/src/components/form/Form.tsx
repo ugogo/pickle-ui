@@ -2,6 +2,7 @@ import { use } from 'react';
 
 import { Button, type ButtonProps } from '../Button';
 import { FormSubmitContext } from './Form.context';
+import { FormAutocomplete, type FormAutocompleteProps } from './FormAutocomplete';
 import { FormCheckbox, type FormCheckboxProps } from './FormCheckbox';
 import { FormCheckboxCards, type FormCheckboxCardsProps } from './FormCheckboxCards';
 import { FormDescription, type FormDescriptionProps } from './FormDescription';
@@ -29,6 +30,7 @@ function FormButton({ onPress, ...props }: FormButtonProps) {
 
 /** Binds the controls to React Hook Form: their values, labels and error messages. */
 const Form = Object.assign(FormRoot, {
+  Autocomplete: FormAutocomplete,
   Button: FormButton,
   Checkbox: FormCheckbox,
   CheckboxCards: FormCheckboxCards,
@@ -45,6 +47,7 @@ const Form = Object.assign(FormRoot, {
 
 export { Form };
 export type {
+  FormAutocompleteProps,
   FormCheckboxCardsProps,
   FormCheckboxProps,
   FormDescriptionProps,

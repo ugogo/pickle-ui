@@ -5,6 +5,7 @@ import type * as Web from '../../react/src/index';
 import type * as Native from '../src/index';
 
 export type WebParity = [
+  None<Differences<Web.AutocompleteInputProps, Native.AutocompleteInputProps, 'size'>>,
   None<Differences<Web.BadgeProps, Native.BadgeProps, 'size' | 'variant'>>,
   None<Differences<Web.ButtonProps, Native.ButtonProps, 'size' | 'variant'>>,
   None<Differences<Web.CheckboxProps, Native.CheckboxProps, 'size'>>,
