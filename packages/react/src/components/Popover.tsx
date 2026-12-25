@@ -115,15 +115,7 @@ const Popover = Object.assign(PopoverRoot, {
   Trigger: PopoverTrigger,
 });
 
-export {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-};
+export { Popover, PopoverContent, PopoverTrigger };
 export type {
   PopoverCloseProps,
   PopoverContentProps,

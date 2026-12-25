@@ -72,5 +72,5 @@ const Avatar = Object.assign(AvatarRoot, {
   Image: AvatarImage,
 });
 
-export { Avatar, AvatarFallback, AvatarGroup, AvatarImage, AvatarRoot };
+export { Avatar };
 export type { AvatarFallbackProps, AvatarGroupProps, AvatarImageProps, AvatarProps };

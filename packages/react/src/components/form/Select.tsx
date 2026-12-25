@@ -14,7 +14,6 @@ const select = tv({
   slots: {
     // The list scrolls, not the popup, as in coss: Base UI shows the scroll arrows from the list.
     content: [popup.surface, 'relative min-w-36 overflow-hidden'],
-    group: 'scroll-my-1',
     item: [popup.item, 'pe-8'],
     list: 'max-h-(--available-height) scroll-py-6 overflow-y-auto p-1',
     positioner: 'z-50',
@@ -151,14 +150,8 @@ function SelectContent({
   );
 }
 
-function SelectGroup({ className, ...props }: SelectGroupProps) {
-  return (
-    <SelectPrimitive.Group
-      className={cn(styles.group(), className)}
-      data-slot="select-group"
-      {...props}
-    />
-  );
+function SelectGroup(props: SelectGroupProps) {
+  return <SelectPrimitive.Group data-slot="select-group" {...props} />;
 }
 
 function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {

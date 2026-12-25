@@ -5,7 +5,6 @@ import { tv } from '../lib/tv';
 import { labelText } from './helpers/labelText';
 
 const badge = tv({
-  defaultVariants: { size: 'md', variant: 'default' },
   slots: {
     base: [
       'flex-row items-center justify-center gap-1 self-start rounded-sm border',

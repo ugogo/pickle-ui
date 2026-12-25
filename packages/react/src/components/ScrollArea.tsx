@@ -130,14 +130,7 @@ const ScrollArea = Object.assign(ScrollAreaFacade, {
   Viewport: ScrollAreaViewport,
 });
 
-export {
-  ScrollArea,
-  ScrollAreaContent,
-  ScrollAreaCorner,
-  ScrollAreaScrollbar,
-  ScrollAreaThumb,
-  ScrollAreaViewport,
-};
+export { ScrollArea };
 export type {
   ScrollAreaContentProps,
   ScrollAreaCornerProps,

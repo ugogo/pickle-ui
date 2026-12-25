@@ -56,12 +56,7 @@
   }
 }
 
-@custom-variant data-disabled {
-  &:where([data-disabled='true']),
-  &:where([data-disabled]:not([data-disabled='false'])) {
-    @slot;
-  }
-}
+@custom-variant data-disabled (&:where([data-disabled]:not([data-disabled='false'])));
 
 /**
  * States of a text field's frame: the field itself, or the `input` or `textarea` in it, so

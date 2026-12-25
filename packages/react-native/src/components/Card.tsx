@@ -97,4 +97,4 @@ const Card = Object.assign(CardRoot, {
   Title: CardTitle,
 });
 
-export { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };
+export { Card };

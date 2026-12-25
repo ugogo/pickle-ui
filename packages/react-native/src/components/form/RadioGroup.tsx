@@ -147,4 +147,4 @@ const RadioGroup = Object.assign(RadioGroupRoot, {
   Item: RadioGroupItem,
 });
 
-export { RadioGroup, RadioGroupContext, RadioGroupItem };
+export { RadioGroup, RadioGroupContext };

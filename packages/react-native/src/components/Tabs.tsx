@@ -158,4 +158,4 @@ const Tabs = Object.assign(TabsRoot, {
   Tab: TabsTab,
 });
 
-export { Tabs, TabsCount, TabsList, TabsPanel, TabsTab };
+export { Tabs };

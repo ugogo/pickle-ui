@@ -152,5 +152,5 @@ const Tabs = Object.assign(TabsRoot, {
   Tab: TabsTab,
 });
 
-export { Tabs, TabsCount, TabsList, TabsPanel, TabsRoot, TabsTab };
+export { Tabs };
 export type { TabsCountProps, TabsListProps, TabsPanelProps, TabsProps, TabsTabProps };

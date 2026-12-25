@@ -20,7 +20,7 @@ const SCHEME_ICONS = {
 export function ThemeControls() {
   const [scheme, setScheme] = useState<Scheme>(readScheme);
   const [brand, setBrand] = useState<null | string>(null);
-  const [pickerValue, setPickerValue] = useState(readLightPrimary);
+  const [lightPrimary] = useState(readLightPrimary);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   // Pickle's dark values apply below any element with the `dark` class. In
@@ -50,17 +50,7 @@ export function ThemeControls() {
     <div className="flex items-center gap-2">
       {css && <style>{css}</style>}
 
-      <ColorPicker
-        onOpenChange={(open) => {
-          // Without a picked brand, start from app.css's light primary.
-          if (open && !brand) setPickerValue(readLightPrimary());
-        }}
-        onValueChange={(value) => {
-          setPickerValue(value);
-          setBrand(value);
-        }}
-        value={pickerValue}
-      >
+      <ColorPicker onValueChange={setBrand} value={brand ?? lightPrimary}>
         <ColorPicker.Trigger className="gap-2" ref={triggerRef} variant="outline">
           <span className="bg-primary size-4 rounded-full" />
           Brand

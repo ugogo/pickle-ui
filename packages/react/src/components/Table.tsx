@@ -89,7 +89,7 @@ const Table = Object.assign(TableRoot, {
   Row: TableRow,
 });
 
-export { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow };
+export { Table };
 export type {
   TableBodyProps,
   TableCaptionProps,

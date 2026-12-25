@@ -5,7 +5,6 @@ import { tv } from '../lib/tv';
 import { Text, type TextProps } from './Text';
 
 const alert = tv({
-  defaultVariants: { variant: 'default' },
   slots: {
     action: [
       'col-start-1 mt-2 flex items-center gap-1.5 self-start',
@@ -125,7 +124,7 @@ const Alert = Object.assign(AlertRoot, {
   Title: AlertTitle,
 });
 
-export { Alert, AlertAction, AlertDescription, AlertIcon, AlertTitle };
+export { Alert };
 export type {
   AlertActionProps,
   AlertDescriptionProps,

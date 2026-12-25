@@ -55,16 +55,7 @@ export type TextProps = React.ComponentProps<'p'> &
   };
 
 /** Every text of an app: headings, body, small print and inline code. */
-function Text({
-  as,
-  className,
-  ref,
-  tone,
-  truncate,
-  variant = 'body',
-  weight,
-  ...props
-}: TextProps) {
+function Text({ as, className, tone, truncate, variant = 'body', weight, ...props }: TextProps) {
   const Component = as ?? variantElement[variant];
   return (
     <Component
@@ -74,7 +65,6 @@ function Text({
       data-truncate={truncate ? '' : undefined}
       data-variant={variant}
       data-weight={weight}
-      ref={ref}
       {...props}
     />
   );

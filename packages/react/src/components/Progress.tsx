@@ -93,7 +93,7 @@ const Progress = Object.assign(ProgressRoot, {
   Value: ProgressValue,
 });
 
-export { Progress, ProgressIndicator, ProgressLabel, ProgressRoot, ProgressTrack, ProgressValue };
+export { Progress };
 export type {
   ProgressIndicatorProps,
   ProgressLabelProps,

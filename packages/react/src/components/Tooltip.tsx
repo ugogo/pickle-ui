@@ -90,5 +90,5 @@ const Tooltip = Object.assign(TooltipRoot, {
   Trigger: TooltipTrigger,
 });
 
-export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger };
+export { Tooltip };
 export type { TooltipContentProps, TooltipProps, TooltipProviderProps, TooltipTriggerProps };

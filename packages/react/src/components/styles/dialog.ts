@@ -5,7 +5,6 @@ import { textVariants } from '../Text';
 
 /** Shared look for `Dialog`, `AlertDialog` and `Drawer` (and `BottomSheet` through it); not part of the public API. */
 const dialog = tv({
-  defaultVariants: { size: 'md' },
   slots: {
     backdrop: [
       'fixed inset-0 z-50 bg-black/32 backdrop-blur-sm',

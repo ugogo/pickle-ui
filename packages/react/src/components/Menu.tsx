@@ -242,22 +242,7 @@ const Menu = Object.assign(MenuRoot, {
   Trigger: MenuTrigger,
 });
 
-export {
-  Menu,
-  MenuCheckboxItem,
-  MenuContent,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuItem,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuSeparator,
-  MenuShortcut,
-  MenuSub,
-  MenuSubContent,
-  MenuSubTrigger,
-  MenuTrigger,
-};
+export { Menu };
 export type {
   MenuCheckboxItemProps,
   MenuContentProps,

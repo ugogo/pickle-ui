@@ -10,7 +10,6 @@ import { cn } from '../lib/utils';
 import { Separator, type SeparatorProps } from './Separator';
 
 const group = tv({
-  defaultVariants: { orientation: 'horizontal' },
   slots: {
     base: [
       'flex w-fit',
@@ -107,5 +106,5 @@ const Group = Object.assign(GroupRoot, {
   Text: GroupText,
 });
 
-export { Group, GroupRoot, GroupSeparator, GroupText };
+export { Group };
 export type { GroupProps, GroupSeparatorProps, GroupTextProps };

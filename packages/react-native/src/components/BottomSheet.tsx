@@ -1,6 +1,6 @@
 import { BottomSheet as ExpoBottomSheet, Host, RNHostView, type SnapPoint } from '@expo/ui';
 import { PortalHost } from '@rn-primitives/portal';
-import { createContext, use, useId, useMemo } from 'react';
+import { createContext, use, useId } from 'react';
 import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { useColorToken } from '../hooks/useColorToken';
@@ -256,15 +256,8 @@ function BottomSheetRoot({
   ...props
 }: BottomSheetProps) {
   const [open, setOpen] = useControllableState(props.open, defaultOpen, onOpenChange);
-  const value = useMemo(
-    // An empty list is no snap points, as Expo UI reads it.
-    () => ({
-      open,
-      setOpen,
-      snapPoints: snapPoints?.length ? snapPoints : undefined,
-    }),
-    [open, setOpen, snapPoints],
-  );
+  // An empty list is no snap points, as Expo UI reads it.
+  const value = { open, setOpen, snapPoints: snapPoints?.length ? snapPoints : undefined };
 
   return <BottomSheetContext value={value}>{children}</BottomSheetContext>;
 }

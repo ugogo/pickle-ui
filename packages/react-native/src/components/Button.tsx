@@ -7,7 +7,6 @@ import { Spinner } from './Spinner';
 
 const button = tv({
   compoundVariants: [{ className: { label: 'underline' }, pressed: true, variant: 'link' }],
-  defaultVariants: { size: 'md', variant: 'default' },
   slots: {
     base: 'flex-row items-center justify-center gap-2 rounded-lg border disabled:opacity-64',
     // The web's 1px inner highlight on solid buttons. Uniwind draws
