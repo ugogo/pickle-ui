@@ -1,9 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Text } from '../Text';
@@ -80,10 +78,7 @@ export const Controlled: StoryDefinition = {
 /** The field takes the `name`. The switch keeps its own label, so the field has none. */
 export const InForm: StoryDefinition = {
   render: () => {
-    const form = useForm({
-      defaultValues: { productUpdates: true },
-      resolver: zodResolver(z.object({ productUpdates: z.boolean() })),
-    });
+    const form = useForm({ defaultValues: { productUpdates: true } });
 
     return (
       <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
