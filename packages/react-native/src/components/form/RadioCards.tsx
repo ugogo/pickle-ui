@@ -7,9 +7,7 @@ import { OptionCardContent } from '../helpers/OptionCardContent';
 import { Pop } from '../helpers/Pop';
 import { RadioGroup, RadioGroupContext, type RadioGroupProps } from './RadioGroup';
 
-// Same slots, classes and order as `RadioCards` in @pickle-ui/react, with the cards' look from
-// `optionCard`. Native has no `::after`, so `indicatorDot` draws the web's `after:` dot. React
-// Native has no CSS grid: lay the cards out with `flex-row flex-wrap` and a `basis-*` on each card.
+// Native has no `::after`, so `indicatorDot` draws the web's `after:` dot.
 const radioCards = tv({
   extend: optionCard,
   slots: {

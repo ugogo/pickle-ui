@@ -5,7 +5,6 @@ import { tv } from '../lib/tv';
 import { labelText } from './helpers/labelText';
 import { useControllableState } from './helpers/useControllableState';
 
-// Same dimensions and colors as `Tabs` in @pickle-ui/react on a phone.
 const tabs = tv({
   slots: {
     // Pulled into the tab's end padding, so it sits as far from the end as from the top and bottom.
@@ -40,7 +39,6 @@ const tabs = tv({
 
 const styles = tabs();
 
-// Separate contexts, each holding a value that is already stable.
 const TabsValueContext = createContext<string | undefined>(undefined);
 const TabsSelectContext = createContext<((value: string) => void) | null>(null);
 const TabActiveContext = createContext(false);
@@ -107,7 +105,6 @@ function TabsPanel({ className, value, ...props }: TabsPanelProps) {
 }
 
 function TabsRoot({ defaultValue, onValueChange, value, ...props }: TabsProps) {
-  // `value` stays out of the spread: a `View` has none.
   const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
 
   return (

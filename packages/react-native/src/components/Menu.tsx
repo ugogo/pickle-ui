@@ -63,7 +63,6 @@ const menu = tv({
   variants: {
     checkable: { true: { item: 'pe-8' } },
     open: {
-      // Points down at the submenu that opened under it.
       false: { chevron: '-rotate-45' },
       true: { chevron: 'rotate-45' },
     },

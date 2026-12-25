@@ -96,7 +96,6 @@ function AlertDialogContent({
   );
 }
 
-// As on the web, a backdrop press closes it; `disablePointerDismissal` forces a choice.
 function AlertDialogRoot({ disablePointerDismissal = false, ...props }: AlertDialogProps) {
   return (
     <PointerDismissalContext value={disablePointerDismissal}>

@@ -96,7 +96,6 @@ export function Checkbox({
   size = 'md',
   ...props
 }: CheckboxProps) {
-  // `checked` stays out of the spread: a `Pressable` has none.
   const [isChecked, setChecked] = useControllableState(checked, defaultChecked, onCheckedChange);
   return (
     // `role` and `aria-*` are React Native's current accessibility props;

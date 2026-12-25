@@ -6,7 +6,6 @@ import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
 import { FormLabel } from './FormLabel';
 
-// Same sizes as `RadioGroup` in @pickle-ui/react.
 const radioGroup = tv({
   slots: {
     base: 'gap-2',
@@ -123,7 +122,6 @@ function RadioGroupRoot<Value extends string>({
   value,
   ...props
 }: RadioGroupProps<Value>) {
-  // `value` stays out of the spread: a `View` has none.
   const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
 
   const context = useMemo(

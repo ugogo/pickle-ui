@@ -5,9 +5,6 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { tv } from '../lib/tv';
 import { Spinner } from './Spinner';
 
-// Same variants, sizes and dimensions as `Button` in @pickle-ui/react on a
-// phone, with the same text sizes. `hitSlop` stretches every size to a
-// 44pt touch target, like the web's `pointer-coarse` hit area.
 const button = tv({
   compoundVariants: [{ className: { label: 'underline' }, pressed: true, variant: 'link' }],
   defaultVariants: { size: 'md', variant: 'default' },

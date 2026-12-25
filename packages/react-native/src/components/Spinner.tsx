@@ -18,13 +18,7 @@ export type SpinnerProps = Omit<React.ComponentProps<typeof View>, 'children'> &
   'aria-hidden'?: boolean;
 };
 
-/**
- * The web `Spinner`'s look on native: a three-quarter ring turning in
- * 0.6s, drawn inside a `size-6` box like the web icon. Size it with
- * `size-*` and color it with `text-*`, as on the web. Announced as "Loading"
- * by default; `accessibilityLabel` replaces the name and `aria-hidden` makes
- * it decorative.
- */
+/** Shows that something is loading. Size it with `size-*` and color it with `text-*`. */
 export function Spinner({
   accessibilityLabel = 'Loading',
   'aria-hidden': ariaHidden = false,

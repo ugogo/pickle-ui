@@ -95,7 +95,6 @@ function ContentCell({ row }: ComponentMatrixCellProps) {
   );
 }
 
-/** A `Form` around the header, panel and footer, so `Form.Button` in the footer submits it. */
 function FormContent() {
   const form = useForm<z.infer<typeof profileSchema>>({
     defaultValues: { name: 'Ada Lovelace', username: 'ada' },
@@ -187,7 +186,6 @@ function NestedDialog() {
           </Dialog>
           <Dialog open>
             <Dialog.Content
-              // As the web's `initialFocus={false}`: it would take focus.
               onOpenAutoFocus={(event) => event.preventDefault()}
               portalProps={portalProps}
               size="sm"

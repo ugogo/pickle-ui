@@ -2,8 +2,7 @@ import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
 
-// Same props and spacing scale as the layout helper of @pickle-ui/react. Each
-// class is written out in full so Uniwind finds it in the source.
+// Each class is written out in full so Uniwind finds it in the source.
 export const layout = tv({
   variants: {
     align: {

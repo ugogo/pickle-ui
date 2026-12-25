@@ -47,8 +47,6 @@ const grid = tv({
       start: { base: 'justify-start' },
       stretch: { base: 'justify-start', row: 'grow' },
     },
-    // A cell can't stretch an item vertically, so `stretch` and `baseline` place it at the top; give
-    // the item `flex-1` to fill its cell's height.
     vertical: {
       baseline: { cell: 'justify-start' },
       center: { cell: 'justify-center' },

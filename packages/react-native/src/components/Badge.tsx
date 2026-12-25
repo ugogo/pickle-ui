@@ -4,7 +4,6 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { tv } from '../lib/tv';
 import { labelText } from './helpers/labelText';
 
-// Same variants and sizes as `Badge` in @pickle-ui/react.
 const badge = tv({
   defaultVariants: { size: 'md', variant: 'default' },
   slots: {

@@ -72,9 +72,7 @@ export type BottomSheetCloseProps = ButtonProps;
 export type BottomSheetContentProps = React.ComponentProps<typeof View> & {
   /** Accessible name of the close icon button. Defaults to `"Close"`. */
   closeLabel?: string;
-  /**
-   * Renders a close icon button in the top-right corner. Defaults to `false`.
-   */
+  /** Renders a close icon button in the top-right corner. Defaults to `false`. */
   showCloseButton?: boolean;
 };
 
@@ -310,12 +308,10 @@ function keepWebSheetDraggable(node: unknown) {
   return () => panel.removeEventListener('animationend', onAnimationEnd);
 }
 
-/** A snap point's height in points: a fraction up to 1, points beyond. */
 function toHeight(snapPoint: number, windowHeight: number) {
   return snapPoint <= 1 ? snapPoint * windowHeight : snapPoint;
 }
 
-/** A snap point as Expo UI takes it: a fraction up to 1, points beyond. */
 function toSnapPoint(snapPoint: number): SnapPoint {
   return snapPoint <= 1 ? { fraction: snapPoint } : { height: snapPoint };
 }

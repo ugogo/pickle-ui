@@ -45,7 +45,6 @@ const PATTERN_ROWS = [
   { description: 'align="block-start"', key: 'block-start', label: 'Block start' },
 ];
 
-/** Icons don't inherit a color on native: pass it with `useColorToken`. */
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const inputProps = {
     disabled: column.key === 'disabled',
