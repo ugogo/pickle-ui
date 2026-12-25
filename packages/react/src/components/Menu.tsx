@@ -192,30 +192,19 @@ function MenuSub({ ...props }: MenuSubProps) {
 function MenuSubContent({
   align = 'start',
   alignOffset = -5,
-  anchor,
-  className,
-  portalProps,
   side = 'inline-end',
   sideOffset = 0,
   ...props
 }: MenuSubContentProps) {
   return (
-    <MenuPrimitive.Portal {...portalProps}>
-      <MenuPrimitive.Positioner
-        align={align}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        className={styles.positioner()}
-        side={side}
-        sideOffset={sideOffset}
-      >
-        <MenuPrimitive.Popup
-          className={cn(styles.content(), className)}
-          data-slot="menu-sub-content"
-          {...props}
-        />
-      </MenuPrimitive.Positioner>
-    </MenuPrimitive.Portal>
+    <MenuContent
+      align={align}
+      alignOffset={alignOffset}
+      data-slot="menu-sub-content"
+      side={side}
+      sideOffset={sideOffset}
+      {...props}
+    />
   );
 }
 

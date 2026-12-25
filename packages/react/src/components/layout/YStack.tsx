@@ -1,14 +1,8 @@
-import { type RenderSeparator, separate } from '../helpers/separate';
-import { Flex, type FlexProps } from './Flex';
+import { separate } from '../helpers/separate';
+import { Flex } from './Flex';
+import { type XStackProps } from './XStack';
 
-type YStackProps = Omit<FlexProps, 'direction'> & {
-  /**
-   * Renders a separator between each two children: a decorative `Separator`
-   * for `true`, or what a function returns, given the separator's index and
-   * its orientation. Give a decorative node `aria-hidden`.
-   */
-  separator?: boolean | RenderSeparator;
-};
+type YStackProps = XStackProps;
 
 /** A column of items with a gap, and optionally a separator, between them. */
 function YStack({ children, separator, ...props }: YStackProps) {

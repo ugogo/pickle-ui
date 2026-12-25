@@ -58,11 +58,7 @@ function ProgressRoot({ children, className, ...props }: ProgressProps) {
       data-slot="progress"
       {...props}
     >
-      {children ?? (
-        <ProgressTrack>
-          <ProgressIndicator />
-        </ProgressTrack>
-      )}
+      {children ?? <ProgressTrack />}
     </ProgressPrimitive.Root>
   );
 }
