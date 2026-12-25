@@ -28,6 +28,8 @@ const alert = tv({
     title: 'col-start-1 text-sm leading-5 font-medium [[data-slot=alert-icon]~&]:col-start-2',
   },
   variants: {
+    // `text-overflow` does nothing on a flex container.
+    truncate: { true: { description: 'block' } },
     variant: {
       default: {
         base: 'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',
@@ -54,6 +56,10 @@ const alert = tv({
         ],
       },
     },
+    weight: {
+      bold: { title: 'font-semibold' },
+      normal: { title: 'font-normal' },
+    },
   },
 });
 
@@ -62,20 +68,21 @@ const styles = alert();
 type AlertActionProps = React.ComponentProps<'div'>;
 type AlertDescriptionProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
 type AlertIconProps = React.ComponentProps<'div'>;
-type AlertProps = React.ComponentProps<'div'> & VariantProps<typeof alert>;
+type AlertProps = Pick<VariantProps<typeof alert>, 'variant'> & React.ComponentProps<'div'>;
 type AlertTitleProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
 
 function AlertAction({ className, ...props }: AlertActionProps) {
   return <div className={styles.action({ className })} data-slot="alert-action" {...props} />;
 }
 
-function AlertDescription({ className, ...props }: AlertDescriptionProps) {
+function AlertDescription({ className, truncate, ...props }: AlertDescriptionProps) {
   return (
     <Text
       as="div"
-      className={styles.description({ className })}
+      className={styles.description({ className, truncate })}
       data-slot="alert-description"
       tone="muted"
+      truncate={truncate}
       variant="body"
       {...props}
     />
@@ -104,13 +111,14 @@ function AlertRoot({ className, variant = 'default', ...props }: AlertProps) {
   );
 }
 
-function AlertTitle({ className, ...props }: AlertTitleProps) {
+function AlertTitle({ className, weight, ...props }: AlertTitleProps) {
   return (
     <Text
       as="div"
-      className={styles.title({ className })}
+      className={styles.title({ className, weight })}
       data-slot="alert-title"
       variant="body"
+      weight={weight}
       {...props}
     />
   );

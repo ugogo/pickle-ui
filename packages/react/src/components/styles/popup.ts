@@ -27,6 +27,9 @@ const popup = {
     'relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5',
     'text-sm font-medium outline-none select-none',
     'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
+    // Forced colors drop the highlight's fill.
+    'forced-colors:data-highlighted:outline-2',
+    'forced-colors:data-highlighted:outline-solid',
     'data-disabled:pointer-events-none data-disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
     "[&_svg:not([class*='size-'])]:size-4",

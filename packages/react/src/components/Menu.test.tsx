@@ -95,6 +95,23 @@ describe('Menu', () => {
     );
   });
 
+  it('applies a className function with the state of the part', () => {
+    render(
+      <Menu defaultOpen>
+        <Menu.Trigger>View</Menu.Trigger>
+        <Menu.Content>
+          <Menu.CheckboxItem checked className={({ checked }) => (checked ? 'ps-4' : 'ps-6')}>
+            Status bar
+          </Menu.CheckboxItem>
+        </Menu.Content>
+      </Menu>,
+    );
+
+    const item = screen.getByRole('menuitemcheckbox', { name: 'Status bar' });
+
+    expect(item).toHaveClass('ps-4', 'pe-8');
+  });
+
   it('renders in the portal container', async () => {
     const container = document.createElement('div');
 

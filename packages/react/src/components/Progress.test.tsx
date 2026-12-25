@@ -23,7 +23,7 @@ describe('Progress', () => {
       </Progress>,
     );
 
-    expect(screen.getByText('Design')).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'Design' })).toBeInTheDocument();
   });
 
   it('sweeps a short bar while the value is unknown, instead of filling the track', () => {

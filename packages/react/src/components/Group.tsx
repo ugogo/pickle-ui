@@ -6,7 +6,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
-import { cn } from '../lib/utils';
+import { cnState } from '../lib/utils';
 import { Separator, type SeparatorProps } from './Separator';
 
 const group = tv({
@@ -21,11 +21,15 @@ const group = tv({
     separator: [
       'bg-input pointer-events-none relative z-2',
       'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:bg-ring',
-      'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:translate-x-px',
+      // Moves 1px onto the focused field's missing border.
+      '[--shift:0px] data-[orientation=horizontal]:translate-y-(--shift)',
+      'data-[orientation=vertical]:translate-x-(--shift)',
+      'rtl:data-[orientation=vertical]:-translate-x-(--shift)',
+      'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:[--shift:1px]',
       'dark:before:bg-input/32',
       '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:bg-ring',
       'before:absolute before:inset-0',
-      '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:-translate-x-px',
+      '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:[--shift:-1px]',
     ],
     text: [
       'border-input bg-muted text-muted-foreground inline-flex h-8',
@@ -82,7 +86,11 @@ function GroupRoot({ className, orientation = 'horizontal', ...props }: GroupPro
 
 function GroupSeparator({ className, orientation = 'vertical', ...props }: GroupSeparatorProps) {
   return (
-    <Separator className={cn(styles.separator(), className)} orientation={orientation} {...props} />
+    <Separator
+      className={cnState(styles.separator(), className)}
+      orientation={orientation}
+      {...props}
+    />
   );
 }
 

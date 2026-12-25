@@ -2,7 +2,7 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { cn } from '../lib/utils';
+import { cnState } from '../lib/utils';
 import { popup } from './styles/popup';
 import { Text } from './Text';
 
@@ -15,7 +15,7 @@ const popover = tv({
       'max-h-(--available-height) overflow-y-auto',
     ],
     description: 'text-muted-foreground',
-    header: 'flex flex-col gap-1 text-sm',
+    header: 'flex flex-col gap-1',
     positioner: 'z-50 max-w-(--available-width)',
     title: 'font-heading text-base font-medium',
   },
@@ -63,7 +63,7 @@ function PopoverContent({
         sideOffset={sideOffset}
       >
         <PopoverPrimitive.Popup
-          className={cn(styles.content(), className)}
+          className={cnState(styles.content(), className)}
           data-slot="popover-content"
           {...props}
         />
@@ -75,7 +75,7 @@ function PopoverContent({
 function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
   return (
     <PopoverPrimitive.Description
-      className={cn(styles.description(), className)}
+      className={cnState(styles.description(), className)}
       data-slot="popover-description"
       {...props}
     />
@@ -93,7 +93,7 @@ function PopoverRoot({ ...props }: PopoverProps) {
 function PopoverTitle({ className, ...props }: PopoverTitleProps) {
   return (
     <PopoverPrimitive.Title
-      className={cn(styles.title(), className)}
+      className={cnState(styles.title(), className)}
       data-slot="popover-title"
       render={<Text as="h2" variant="h4" />}
       {...props}

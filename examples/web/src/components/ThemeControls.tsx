@@ -90,9 +90,9 @@ export function ThemeControls() {
         </Menu.Trigger>
         <Menu.Content align="end">
           <Menu.RadioGroup
-            onValueChange={(value) => {
-              setScheme(value as Scheme);
-              saveScheme(value as Scheme);
+            onValueChange={(value: Scheme) => {
+              setScheme(value);
+              saveScheme(value);
             }}
             value={scheme}
           >

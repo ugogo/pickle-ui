@@ -112,7 +112,11 @@ const toast = tv({
     icon: 'flex h-5 shrink-0 items-center [&_svg]:size-4',
     title: 'text-sm leading-5 font-medium',
     // Above the dialogs' `z-50`, so a dialog opened after a toast doesn't cover it.
-    viewport: 'fixed z-60 flex w-[calc(100%-var(--spacing)*8)] max-w-90 outline-none',
+    // As tall as the front toast, which it sits behind, so its focus outline goes around that toast.
+    viewport: [
+      'fixed z-60 flex h-(--toast-frontmost-height) w-[calc(100%-var(--spacing)*8)]',
+      'max-w-90 rounded-xl',
+    ],
   },
   variants: {
     position: {

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
-import { cn } from '../lib/utils';
+import { cn, cnState } from '../lib/utils';
 import { Button } from './Button';
 import { dialog } from './styles/dialog';
 import { drawer } from './styles/drawer';
@@ -53,8 +53,8 @@ const drawerVariants = tv({
       'data-starting-style:[transform:translateX(var(--drawer-out))]',
     ],
     viewport: [
-      'fixed inset-0 z-50 flex justify-end',
-      'has-data-[swipe-direction=left]:justify-start',
+      'fixed inset-0 z-50 flex [justify-content:right]',
+      'has-data-[swipe-direction=left]:[justify-content:left]',
     ],
   },
   variants: {
@@ -192,7 +192,7 @@ function DrawerContent({
       <DrawerBackdrop />
       <DrawerPrimitive.Viewport className={styles.viewport()}>
         <DrawerPrimitive.Popup
-          className={cn(styles.popup({ showCloseButton, size, variant }), className)}
+          className={cnState(styles.popup({ showCloseButton, size, variant }), className)}
           data-size={size}
           data-slot="drawer-content"
           data-variant={variant}
@@ -209,7 +209,7 @@ function DrawerContent({
 function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
   return (
     <DrawerPrimitive.Description
-      className={cn(dialogStyles.description(), className)}
+      className={cnState(dialogStyles.description(), className)}
       data-slot="drawer-description"
       {...props}
     />
@@ -231,7 +231,7 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
 function DrawerPanel({ className, ...props }: DrawerPanelProps) {
   return (
     <DrawerPrimitive.Content
-      className={cn(styles.panel(), className)}
+      className={cnState(styles.panel(), className)}
       data-slot="drawer-panel"
       {...props}
     />
@@ -245,7 +245,7 @@ function DrawerRoot({ side = 'right', ...props }: DrawerProps) {
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
   return (
     <DrawerPrimitive.Title
-      className={cn(dialogStyles.title(), className)}
+      className={cnState(dialogStyles.title(), className)}
       data-slot="drawer-title"
       {...props}
     />

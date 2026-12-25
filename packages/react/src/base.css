@@ -11,7 +11,7 @@
 @import '@pickle-ui/tokens/motion.css';
 
 @source './components/**/*.{ts,tsx}';
-/* Stories and tests ship in `src` but are no part of an app's CSS. */
+/* Stories ship in `src`, and tests sit beside them; neither is part of an app's CSS. */
 @source not './components/**/*.{stories,test}.tsx';
 @source not './components/helpers/Story*.tsx';
 
@@ -45,11 +45,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /**
- * Fades the ends of a horizontal scroller past which content hides, in CSS: a
- * scroll-driven animation sets each end's width. Where it can't scroll, or
- * the browser has no scroll-driven animations, nothing fades.
- */
-/**
  * Keyboard focus, the one look every part shares. An outline rather than a ring, because
  * forced-colors mode drops box shadows. `@layer base` draws it on every `:focus-visible`; a part
  * whose focus sits on an input inside it draws it with `has-focus-visible:` or `field-focus:`.
@@ -63,10 +58,15 @@
    * Only the entrance: the outline leaves at once, so it never trails the focus.
    */
   @media (prefers-reduced-motion: no-preference) {
-    animation: focus-outline-in 150ms ease-out;
+    animation: focus-outline-in var(--duration-normal) ease-out;
   }
 }
 
+/**
+ * Fades the ends of a horizontal scroller past which content hides, in CSS: a
+ * scroll-driven animation sets each end's width. Where it can't scroll, or
+ * the browser has no scroll-driven animations, nothing fades.
+ */
 @utility scroll-fade-x {
   @supports (animation-timeline: scroll()) {
     mask-image: linear-gradient(
@@ -80,7 +80,7 @@
       scroll-fade-start linear both,
       scroll-fade-end linear both;
     animation-timeline: scroll(self inline);
-    /* Unregistered properties switch halfway through each 1px range: an end fades as soon as content hides past it. */
+    /* Unregistered properties switch halfway through each 1px range: an end fades at once. */
     animation-range:
       0 1px,
       calc(100% - 1px) 100%;
@@ -169,6 +169,6 @@
   kbd,
   samp,
   pre {
-    font-family: var(--font-mono);
+    @apply font-mono;
   }
 }

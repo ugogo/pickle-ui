@@ -58,7 +58,7 @@ function Frame({
 
   return (
     <View
-      className={cn('relative h-80 w-full overflow-hidden', className)}
+      className={cn('h-80 w-full overflow-hidden', className)}
       ref={setContainer}
       // Makes the overlays' `fixed` parts fill the frame, not the window.
       style={{ transform: [{ translateX: 0 }] }}
@@ -200,7 +200,7 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
               >
                 <Text className="text-sm font-medium">{row.label}</Text>
                 {row.description ? (
-                  <Text className="mt-1 max-w-40 text-xs" tone="muted">
+                  <Text className="mt-1 text-xs" tone="muted">
                     {row.description}
                   </Text>
                 ) : null}

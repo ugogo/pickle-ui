@@ -46,6 +46,22 @@ describe('Alert', () => {
     }
   });
 
+  it('applies the weight of its title and the truncate of its description', () => {
+    render(
+      <Alert>
+        <Alert.Title>Default</Alert.Title>
+        <Alert.Title weight="bold">Bold</Alert.Title>
+        <Alert.Description truncate>Truncated</Alert.Description>
+      </Alert>,
+    );
+
+    expect(screen.getByText('Default')).toHaveClass('font-medium');
+    expect(screen.getByText('Bold')).toHaveClass('font-semibold');
+    expect(screen.getByText('Bold')).not.toHaveClass('font-medium');
+    expect(screen.getByText('Truncated')).toHaveClass('block', 'truncate');
+    expect(screen.getByText('Truncated')).not.toHaveClass('flex');
+  });
+
   it('has no live role by default', () => {
     render(
       <Alert>

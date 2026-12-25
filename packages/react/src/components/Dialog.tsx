@@ -2,7 +2,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
-import { cn } from '../lib/utils';
+import { cnState } from '../lib/utils';
 import { Button } from './Button';
 import { dialog, type DialogSize } from './styles/dialog';
 
@@ -45,7 +45,7 @@ function DialogContent({
       <DialogPrimitive.Backdrop className={styles.backdrop()} data-slot="dialog-backdrop" />
       <DialogPrimitive.Viewport className={styles.viewport()}>
         <DialogPrimitive.Popup
-          className={cn(styles.popup({ showCloseButton, size }), className)}
+          className={cnState(styles.popup({ showCloseButton, size }), className)}
           data-size={size}
           data-slot="dialog-content"
           {...props}
@@ -70,7 +70,7 @@ function DialogContent({
 function DialogDescription({ className, ...props }: DialogDescriptionProps) {
   return (
     <DialogPrimitive.Description
-      className={cn(styles.description(), className)}
+      className={cnState(styles.description(), className)}
       data-slot="dialog-description"
       {...props}
     />
@@ -100,7 +100,7 @@ function DialogRoot({ ...props }: DialogProps) {
 function DialogTitle({ className, ...props }: DialogTitleProps) {
   return (
     <DialogPrimitive.Title
-      className={cn(styles.title(), className)}
+      className={cnState(styles.title(), className)}
       data-slot="dialog-title"
       {...props}
     />

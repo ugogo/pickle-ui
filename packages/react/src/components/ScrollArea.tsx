@@ -2,7 +2,7 @@ import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { cn } from '../lib/utils';
+import { cnState } from '../lib/utils';
 
 const scrollArea = tv({
   slots: {
@@ -90,7 +90,7 @@ function ScrollAreaScrollbar({
 }: ScrollAreaScrollbarProps) {
   return (
     <ScrollAreaPrimitive.Scrollbar
-      className={cn(styles.scrollbar({ orientation }), className)}
+      className={cnState(styles.scrollbar({ orientation }), className)}
       data-slot="scroll-area-scrollbar"
       orientation={orientation}
       {...props}
@@ -103,7 +103,7 @@ function ScrollAreaScrollbar({
 function ScrollAreaThumb({ className, ...props }: ScrollAreaThumbProps) {
   return (
     <ScrollAreaPrimitive.Thumb
-      className={cn(styles.thumb(), className)}
+      className={cnState(styles.thumb(), className)}
       data-slot="scroll-area-thumb"
       {...props}
     />
@@ -113,7 +113,7 @@ function ScrollAreaThumb({ className, ...props }: ScrollAreaThumbProps) {
 function ScrollAreaViewport({ className, ...props }: ScrollAreaViewportProps) {
   return (
     <ScrollAreaPrimitive.Viewport
-      className={cn(styles.viewport(), className)}
+      className={cnState(styles.viewport(), className)}
       data-slot="scroll-area-viewport"
       {...props}
     />

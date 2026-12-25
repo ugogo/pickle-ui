@@ -33,11 +33,11 @@ const CONTENT_COLUMNS = [
 ];
 
 const VARIANT_ROWS = [
-  { description: 'A neutral notice', key: 'default', label: 'Default' },
-  { description: 'Something worth knowing', key: 'info', label: 'Info' },
-  { description: 'An action that worked', key: 'success', label: 'Success' },
-  { description: 'Something to act on soon', key: 'warning', label: 'Warning' },
-  { description: 'A failure', key: 'destructive', label: 'Destructive' },
+  { key: 'default', label: 'Default' },
+  { key: 'info', label: 'Info' },
+  { key: 'success', label: 'Success' },
+  { key: 'warning', label: 'Warning' },
+  { key: 'destructive', label: 'Destructive' },
 ];
 
 const CONTENT: Record<string, { description: string; icon: typeof IconInfoCircle; title: string }> =

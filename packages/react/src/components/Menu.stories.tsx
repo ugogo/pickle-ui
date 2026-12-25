@@ -249,7 +249,7 @@ export const WithCheckboxAndRadioItems: StoryDefinition = {
             </Menu.CheckboxItem>
           </Menu.Group>
           <Menu.Separator />
-          <Menu.RadioGroup onValueChange={(value) => setTheme(value as string)} value={theme}>
+          <Menu.RadioGroup onValueChange={setTheme} value={theme}>
             <Menu.GroupLabel>Theme</Menu.GroupLabel>
             <Menu.RadioItem value="light">Light</Menu.RadioItem>
             <Menu.RadioItem value="dark">Dark</Menu.RadioItem>

@@ -2,7 +2,7 @@ import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { cn } from '../lib/utils';
+import { cnState } from '../lib/utils';
 
 const progress = tv({
   slots: {
@@ -34,7 +34,7 @@ type ProgressValueProps = React.ComponentProps<typeof ProgressPrimitive.Value>;
 function ProgressIndicator({ className, ...props }: ProgressIndicatorProps) {
   return (
     <ProgressPrimitive.Indicator
-      className={cn(styles.indicator(), className)}
+      className={cnState(styles.indicator(), className)}
       data-slot="progress-indicator"
       {...props}
     />
@@ -44,7 +44,7 @@ function ProgressIndicator({ className, ...props }: ProgressIndicatorProps) {
 function ProgressLabel({ className, ...props }: ProgressLabelProps) {
   return (
     <ProgressPrimitive.Label
-      className={cn(styles.label(), className)}
+      className={cnState(styles.label(), className)}
       data-slot="progress-label"
       {...props}
     />
@@ -54,7 +54,7 @@ function ProgressLabel({ className, ...props }: ProgressLabelProps) {
 function ProgressRoot({ children, className, ...props }: ProgressProps) {
   return (
     <ProgressPrimitive.Root
-      className={cn(styles.base(), className)}
+      className={cnState(styles.base(), className)}
       data-slot="progress"
       {...props}
     >
@@ -66,7 +66,7 @@ function ProgressRoot({ children, className, ...props }: ProgressProps) {
 function ProgressTrack({ children, className, ...props }: ProgressTrackProps) {
   return (
     <ProgressPrimitive.Track
-      className={cn(styles.track(), className)}
+      className={cnState(styles.track(), className)}
       data-slot="progress-track"
       {...props}
     >
@@ -78,7 +78,7 @@ function ProgressTrack({ children, className, ...props }: ProgressTrackProps) {
 function ProgressValue({ className, ...props }: ProgressValueProps) {
   return (
     <ProgressPrimitive.Value
-      className={cn(styles.value(), className)}
+      className={cnState(styles.value(), className)}
       data-slot="progress-value"
       {...props}
     />

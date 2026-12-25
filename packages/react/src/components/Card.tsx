@@ -20,19 +20,23 @@ const card = tv({
       'before:shadow-[0_1px_--theme(--color-black/4%)]',
       'dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
     ],
+    // `in-*` matches a card at any height, so `not-in-*` leaves out a card nested in the one it means.
     content: [
       'flex-1 p-6',
-      'in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0',
-      'in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:pt-0',
+      'in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:not-in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))_[data-slot=card]:not(:has(>[data-slot=card-footer]:not(.border-t)))]:pb-0',
+      'in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:not-in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))_[data-slot=card]:not(:has(>[data-slot=card-header]:not(.border-b)))]:pt-0',
     ],
-    description: 'text-muted-foreground text-sm',
-    footer: 'flex items-center p-6 in-[[data-slot=card]:has(>[data-slot=card-content])]:pt-4',
+    description: 'text-sm',
+    footer: [
+      'flex items-center p-6',
+      'in-[[data-slot=card]:has(>[data-slot=card-content])]:not-in-[[data-slot=card]:has(>[data-slot=card-content])_[data-slot=card]:not(:has(>[data-slot=card-content]))]:pt-4',
+    ],
     header: [
       'grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 p-6',
-      'in-[[data-slot=card]:has(>[data-slot=card-content])]:pb-4',
+      'in-[[data-slot=card]:has(>[data-slot=card-content])]:not-in-[[data-slot=card]:has(>[data-slot=card-content])_[data-slot=card]:not(:has(>[data-slot=card-content]))]:pb-4',
       'has-data-[slot=card-action]:grid-cols-[1fr_auto]',
     ],
-    title: 'font-heading leading-none font-semibold text-balance',
+    title: 'font-heading leading-none',
   },
 });
 
