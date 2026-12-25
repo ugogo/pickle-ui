@@ -24,7 +24,7 @@ const flex = tv({
 export type FlexProps = React.ComponentProps<typeof View> & VariantProps<typeof flex>;
 
 /**
- * A `View` laid out with flexbox props, like `Flex` in @pickle-ui/react. It
+ * A `View` laid out with flexbox props, like the web `Flex`. It
  * defaults to a row, as on the web, where React Native's `View` stacks its
  * children in a column.
  */

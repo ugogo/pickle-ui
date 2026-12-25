@@ -84,7 +84,7 @@ export type GridProps = React.ComponentProps<typeof View> & {
 };
 
 /**
- * Lays its children out in equal columns, like `Grid` in @pickle-ui/react.
+ * Lays its children out in equal columns, like the web `Grid`.
  * Items fill their cell's width by default and the cells of a row share its
  * height.
  */
