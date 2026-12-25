@@ -11,3 +11,15 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant light (&:not(:where(.dark, .dark *)));
+
+/*
+ * The fonts read the app's `--font-*` wherever it sets them. Their own
+ * declaration refers to itself, which leaves the variable unset, so the
+ * fallback stacks apply until the app declares one. Uniwind can't resolve
+ * that, so `native.css` has its own defaults.
+ */
+@theme inline {
+  --font-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  --font-heading: var(--font-heading, var(--font-sans));
+  --font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}

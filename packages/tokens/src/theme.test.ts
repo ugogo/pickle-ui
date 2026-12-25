@@ -1,3 +1,4 @@
+import { wcagContrast } from 'culori';
 import { describe, expect, it } from 'vitest';
 
 import { createTheme, themeToCss } from './theme';
@@ -17,6 +18,14 @@ describe('createTheme', () => {
 
     expect(onDarkFill.light['--primary-foreground']).toBe('oklch(1 0 0)');
     expect(onLightFill.light['--primary-foreground']).not.toBe('oklch(1 0 0)');
+  });
+
+  it('darkens the light focus ring of a pale brand color to 3:1 on white', () => {
+    const contrast = (primary: string) =>
+      wcagContrast(createTheme({ primary }).light['--ring'], 'white');
+
+    expect(contrast('#facc15')).toBeGreaterThanOrEqual(3);
+    expect(contrast('#ffffff')).toBeGreaterThanOrEqual(3);
   });
 
   it('uses primaryDark as given and passes radius and fonts through', () => {

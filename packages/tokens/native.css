@@ -9,14 +9,16 @@
  */
 
 /*
- * The fonts read the app's `--font-*` wherever it sets them. Their own
- * declaration refers to itself, which leaves the variable unset, so the
- * fallback stacks apply until the app declares one.
+ * No font until the app declares one: `--pickle-no-font` is never set, so text keeps the system
+ * font. `theme.css` replaces these with the web's font stacks.
  */
+@theme default {
+  --font-sans: var(--pickle-no-font);
+  --font-heading: var(--font-sans);
+  --font-mono: var(--pickle-no-font);
+}
+
 @theme inline {
-  --font-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
-  --font-heading: var(--font-heading, var(--font-sans));
-  --font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -63,10 +65,13 @@
 }
 
 @layer theme {
+  /* Not on `.dark`, where it would win over an app's `:root` radius. */
+  :root {
+    --radius: 0.625rem;
+  }
+
   :root,
   .dark {
-    --radius: 0.625rem;
-
     @variant light {
       --background: var(--color-white);
       --foreground: var(--color-neutral-800);

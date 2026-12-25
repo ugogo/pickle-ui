@@ -49,8 +49,8 @@ export function createTheme(options: ThemeOptions): Theme {
   const shared = sharedVariables(options);
 
   return {
-    dark: { ...shared, ...brandVariables(primaryDark) },
-    light: { ...shared, ...brandVariables(primary) },
+    dark: { ...shared, ...brandVariables(primaryDark), '--ring': format(soften(primaryDark)) },
+    light: { ...shared, ...brandVariables(primary), '--ring': format(lightRing(primary)) },
   };
 }
 
@@ -73,7 +73,6 @@ function brandVariables(primary: Oklch): ThemeVariables {
   return {
     '--primary': format(primary),
     '--primary-foreground': format(foreground),
-    '--ring': format({ ...primary, c: primary.c * 0.6 }),
   };
 }
 
@@ -97,6 +96,17 @@ function lightenForDark(color: Oklch): Oklch {
   };
 }
 
+/** The softened brand color, darkened until a focus outline shows on white: 3:1. */
+function lightRing(primary: Oklch) {
+  let ring = soften(primary);
+
+  while (wcagContrast(ring, LIGHT_FOREGROUND) < 3) {
+    ring = clampChroma({ ...ring, l: ring.l - 0.01 }, 'oklch');
+  }
+
+  return ring;
+}
+
 function parseColor(value: string, name: string): Oklch {
   const color = parse(value);
 
@@ -116,6 +126,10 @@ function sharedVariables({ fonts, radius }: ThemeOptions): ThemeVariables {
   if (fonts?.mono) variables['--font-mono'] = fonts.mono;
 
   return variables;
+}
+
+function soften(color: Oklch): Oklch {
+  return clampChroma({ ...color, c: color.c * 0.6 }, 'oklch');
 }
 
 export type { Theme, ThemeCssOptions, ThemeFonts, ThemeOptions, ThemeVariables };
