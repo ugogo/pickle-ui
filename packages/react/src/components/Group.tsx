@@ -30,7 +30,6 @@ const group = tv({
     text: [
       'border-input bg-muted text-muted-foreground inline-flex h-8',
       'items-center gap-2 rounded-lg border px-3 text-sm whitespace-nowrap shadow-xs/5',
-      'outline-none transition-shadow',
       'not-dark:bg-clip-padding',
       'inset-shadow-[0_-1px_--theme(--color-black/6%)]',
       'dark:bg-input/64 dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',

@@ -39,7 +39,7 @@ const menu = tv({
       'p-1 outline-none',
     ],
     item: popup.item,
-    positioner: 'z-50 outline-none',
+    positioner: 'z-50',
     radioDot: 'size-2',
     shortcut: 'ms-auto text-xs tracking-widest',
     subTrigger: [
@@ -57,7 +57,6 @@ const menu = tv({
           'text-destructive',
           'data-highlighted:bg-destructive/10 data-highlighted:text-destructive',
           'dark:data-highlighted:bg-destructive/20',
-          '[&_svg]:text-destructive',
         ],
       },
     },

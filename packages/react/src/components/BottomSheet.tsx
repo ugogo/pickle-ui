@@ -30,9 +30,8 @@ const bottomSheet = tv({
     ],
     panel: 'touch-pan-y',
     popup: [
-      'bg-popover text-popover-foreground relative flex max-h-full w-full min-w-0',
+      'bg-popover text-popover-foreground relative flex max-h-full w-full',
       'flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none',
-      'not-dark:bg-clip-padding',
       // Base UI's keyboard provider sets `--drawer-keyboard-inset`, so the keyboard lifts the
       // sheet. A footer takes this padding instead, so its fill reaches the screen's edge.
       '[--sheet-keyboard:var(--drawer-keyboard-inset,0px)]',

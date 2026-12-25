@@ -14,10 +14,9 @@ const table = tv({
       'text-muted-foreground h-10 px-4 text-start align-middle text-xs font-medium',
       'tracking-wide whitespace-nowrap uppercase',
     ],
-    header: '[&_tr]:border-b',
     row: [
       // Separated borders don't draw on rows, so cells draw the row's bottom border.
-      'border-border border-b transition-none',
+      'border-border border-b',
       'hover:bg-muted/30',
       '[:where(&>*)]:[border-bottom:inherit]',
     ],
@@ -59,7 +58,7 @@ function TableHead({ className, ...props }: TableHeadProps) {
 }
 
 function TableHeader({ className, ...props }: TableHeaderProps) {
-  return <thead className={styles.header({ className })} data-slot="table-header" {...props} />;
+  return <thead className={className} data-slot="table-header" {...props} />;
 }
 
 function TableRoot({ className, containerClassName, containerProps, ...props }: TableProps) {
