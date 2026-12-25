@@ -32,19 +32,10 @@ async function compiledUtilities() {
   return compiler.build(candidates);
 }
 
-/** Variables declared directly inside the first `@variant <name> { … }` block. */
+/** Variables declared in the `@variant <name> { … }` block. */
 function themeVariables(name: string) {
-  const start = nativeCss.indexOf(`@variant ${name} {`);
-  let depth = 0;
-  let end = start;
-  for (let i = nativeCss.indexOf('{', start); i < nativeCss.length; i++) {
-    if (nativeCss[i] === '{') depth++;
-    if (nativeCss[i] === '}' && --depth === 0) {
-      end = i;
-      break;
-    }
-  }
-  const block = nativeCss.slice(start, end);
+  const block = nativeCss.match(new RegExp(`@variant ${name} \\{([^}]*)\\}`))?.[1] ?? '';
+
   return new Set([...block.matchAll(/^\s*(--[\w-]+):/gm)].map(([, v]) => v));
 }
 

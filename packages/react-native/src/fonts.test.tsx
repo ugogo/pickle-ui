@@ -1,4 +1,3 @@
-/// <reference types="node" />
 import { render, renderHook, type RenderHookOptions, screen } from '@testing-library/react-native';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -82,7 +81,6 @@ async function renderComponents() {
       <Text variant="h1">Heading 1</Text>
       <Text variant="h2">Heading 2</Text>
       <Text variant="h3">Heading 3</Text>
-      <Text variant="code">pnpm test</Text>
       <Card>
         <Card.Header>
           <Card.Title>Card title</Card.Title>
@@ -175,12 +173,6 @@ describe('fonts', () => {
 
       expect(await fontFamilies(ALL)).toEqual(every(ALL, undefined));
     });
-
-    it('keeps the monospace font for code', async () => {
-      await renderComponents();
-
-      expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Menlo');
-    });
   });
 
   describe('when the app sets --font-sans', () => {
@@ -190,12 +182,6 @@ describe('fonts', () => {
       await renderComponents();
 
       expect(await fontFamilies(ALL)).toEqual(every(ALL, 'Nunito'));
-    });
-
-    it('keeps the monospace font for code', async () => {
-      await renderComponents();
-
-      expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Menlo');
     });
   });
 

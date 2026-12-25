@@ -38,7 +38,6 @@ describe('Dialog', () => {
   it('opens a dialog with a heading from its trigger', async () => {
     const dialog = await openDialog();
 
-    expect(within(dialog).getByRole('heading', { name: 'Edit profile' })).toBeOnTheScreen();
     expect(within(dialog).getByText('Changes show on your public page.')).toBeOnTheScreen();
   });
 

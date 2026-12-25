@@ -30,7 +30,7 @@ describe('Text', () => {
 
     expect(screen.getByText('pnpm test')).toHaveStyle({
       color: 'red',
-      fontFamily: expect.any(String),
+      fontFamily: 'Menlo',
     });
   });
 

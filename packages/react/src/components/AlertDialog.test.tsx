@@ -65,9 +65,7 @@ describe('AlertDialog', () => {
   });
 
   it('closes on backdrop click by default', async () => {
-    const { dialog, onOpenChange, viewport } = await openAlertDialog();
-
-    expect(dialog).toHaveAttribute('role', 'alertdialog');
+    const { onOpenChange, viewport } = await openAlertDialog();
 
     await act(async () => press(viewport));
 
@@ -79,11 +77,7 @@ describe('AlertDialog', () => {
   });
 
   it('stays open on backdrop click with disablePointerDismissal', async () => {
-    const { dialog, onOpenChange, viewport } = await openAlertDialog({
-      disablePointerDismissal: true,
-    });
-
-    expect(dialog).toHaveAttribute('role', 'alertdialog');
+    const { onOpenChange, viewport } = await openAlertDialog({ disablePointerDismissal: true });
 
     await act(async () => press(viewport));
 

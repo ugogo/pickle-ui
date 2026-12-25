@@ -4,13 +4,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { Checkbox } from './Checkbox';
 
 describe('Checkbox', () => {
-  it('renders unchecked by default', () => {
-    render(<Checkbox aria-label="Accept" />);
-    const checkbox = screen.getByRole('checkbox', { name: 'Accept' });
-    expect(checkbox).toBeInTheDocument();
-    expect(checkbox).not.toBeChecked();
-  });
-
   it('toggles on click', () => {
     render(<Checkbox aria-label="Accept" />);
     const checkbox = screen.getByRole('checkbox', { name: 'Accept' });

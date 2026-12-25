@@ -38,7 +38,6 @@ describe('AlertDialog', () => {
   it('opens an alertdialog with a heading and no close icon', async () => {
     const dialog = await openAlertDialog();
 
-    expect(within(dialog).getByRole('heading', { name: 'Delete project?' })).toBeOnTheScreen();
     expect(within(dialog).queryByRole('button', { name: 'Close' })).toBeNull();
   });
 

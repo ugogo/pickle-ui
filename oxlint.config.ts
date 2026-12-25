@@ -88,8 +88,6 @@ export default defineConfig({
       files: ['**/*.test.{ts,tsx}'],
       plugins: ['vitest'],
       rules: {
-        // entries.test.ts asserts inside a condition.
-        'vitest/no-conditional-expect': 'off',
         'vitest/require-mock-type-parameters': 'off',
       },
     },
