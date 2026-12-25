@@ -57,9 +57,21 @@ export type TextProps = React.ComponentProps<'p'> &
 /** Every text of an app: headings, body, small print and inline code. */
 function Text({ as, className, tone, truncate, variant = 'body', weight, ...props }: TextProps) {
   const Component = as ?? variantElement[variant];
+  const isInline = Component === 'code' || Component === 'span';
+
   return (
     <Component
-      className={textVariants({ className, tone, truncate, variant, weight })}
+      className={textVariants({
+        // An inline box has no width to cut its text at. `clip` keeps its baseline, unlike `hidden`.
+        className: [
+          truncate && isInline && 'inline-block max-w-full min-w-0 overflow-clip',
+          className,
+        ],
+        tone,
+        truncate,
+        variant,
+        weight,
+      })}
       data-slot="text"
       data-tone={tone}
       data-truncate={truncate ? '' : undefined}

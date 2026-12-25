@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { Button } from './Button';
 import { Dialog } from './Dialog';
@@ -129,6 +129,22 @@ describe('Button', () => {
     expect(link).toHaveClass('aria-disabled:pointer-events-none', 'aria-disabled:opacity-64');
     expect(fireEvent.click(link)).toBe(false);
   });
+
+  it.each([{ disabled: true }, { loading: true }])(
+    'runs no click handler of a blocked link with %o',
+    (props) => {
+      const onClick = vi.fn();
+
+      render(
+        <Button {...props} onClick={onClick} render={<a href="/docs" onClick={onClick} />}>
+          Documentation
+        </Button>,
+      );
+
+      expect(fireEvent.click(screen.getByRole('link', { name: 'Documentation' }))).toBe(false);
+      expect(onClick).not.toHaveBeenCalled();
+    },
+  );
 
   it('keeps a disabled link component out of reach', () => {
     function Link(props: React.ComponentProps<'a'>) {

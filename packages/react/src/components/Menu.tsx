@@ -4,7 +4,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
-import { cn } from '../lib/utils';
+import { cnState } from '../lib/utils';
 import { popup } from './styles/popup';
 import { Text, type TextProps } from './Text';
 
@@ -45,13 +45,15 @@ const menu = tv({
     subTrigger: [
       popup.item,
       'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
-      "[&_svg:not([class*='text-'])]:text-muted-foreground",
+      "[&_svg:not([class^='text-'],[class*='_text-'],[class*=':text-'])]:text-muted-foreground",
     ],
     subTriggerIcon: 'ms-auto rtl:rotate-180',
   },
   variants: {
     variant: {
-      default: { item: "[&_svg:not([class*='text-'])]:text-muted-foreground" },
+      default: {
+        item: "[&_svg:not([class^='text-'],[class*='_text-'],[class*=':text-'])]:text-muted-foreground",
+      },
       destructive: {
         item: [
           'text-destructive',
@@ -68,7 +70,7 @@ const styles = menu();
 function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
-      className={cn(styles.checkableItem(), className)}
+      className={cnState(styles.checkableItem(), className)}
       data-slot="menu-checkbox-item"
       {...props}
     >
@@ -103,7 +105,7 @@ function MenuContent({
         sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup
-          className={cn(styles.content(), className)}
+          className={cnState(styles.content(), className)}
           data-slot="menu-content"
           {...props}
         />
@@ -119,7 +121,7 @@ function MenuGroup({ ...props }: MenuGroupProps) {
 function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
   return (
     <MenuPrimitive.GroupLabel
-      className={cn(popup.groupLabel, className)}
+      className={cnState(popup.groupLabel, className)}
       data-slot="menu-group-label"
       {...props}
     />
@@ -129,7 +131,7 @@ function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
 function MenuItem({ className, variant = 'default', ...props }: MenuItemProps) {
   return (
     <MenuPrimitive.Item
-      className={cn(styles.item({ variant }), className)}
+      className={cnState(styles.item({ variant }), className)}
       data-slot="menu-item"
       data-variant={variant}
       {...props}
@@ -144,7 +146,7 @@ function MenuRadioGroup({ ...props }: MenuRadioGroupProps) {
 function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
   return (
     <MenuPrimitive.RadioItem
-      className={cn(styles.checkableItem(), className)}
+      className={cnState(styles.checkableItem(), className)}
       data-slot="menu-radio-item"
       {...props}
     >
@@ -165,7 +167,7 @@ function MenuRoot({ ...props }: MenuProps) {
 function MenuSeparator({ className, ...props }: MenuSeparatorProps) {
   return (
     <MenuPrimitive.Separator
-      className={cn(popup.separator, className)}
+      className={cnState(popup.separator, className)}
       data-slot="menu-separator"
       {...props}
     />
@@ -210,7 +212,7 @@ function MenuSubContent({
 function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) {
   return (
     <MenuPrimitive.SubmenuTrigger
-      className={cn(styles.subTrigger(), className)}
+      className={cnState(styles.subTrigger(), className)}
       data-slot="menu-sub-trigger"
       {...props}
     >

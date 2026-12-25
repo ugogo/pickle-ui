@@ -63,7 +63,7 @@ describe('Tabs', () => {
     );
   });
 
-  it('only moves focus between tabs without activateOnFocus', () => {
+  it('only moves focus between tabs without activateOnFocus', async () => {
     renderTabs();
 
     const overview = screen.getByRole('tab', { name: 'Overview' });
@@ -71,6 +71,7 @@ describe('Tabs', () => {
     overview.focus();
     fireEvent.keyDown(overview, { key: 'ArrowRight' });
 
+    await waitFor(() => expect(screen.getByRole('tab', { name: 'Activity' })).toHaveFocus());
     expect(overview).toHaveAttribute('aria-selected', 'true');
   });
 
@@ -88,6 +89,25 @@ describe('Tabs', () => {
     fireEvent.click(screen.getByRole('tab', { name: /^Settings/ }));
 
     await waitFor(() => expect(list.scrollLeft).toBe(100));
+  });
+
+  it('shows the start of a tab wider than the list, in both directions', async () => {
+    renderTabs();
+
+    const list = screen.getByRole('tablist');
+    const settings = screen.getByRole('tab', { name: /^Settings/ });
+
+    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 44));
+    vi.spyOn(settings, 'getBoundingClientRect').mockReturnValue(new DOMRect(-50, 0, 200, 44));
+
+    fireEvent.click(settings);
+
+    await waitFor(() => expect(list.scrollLeft).toBe(-50));
+
+    list.style.direction = 'rtl';
+    settings.firstChild!.textContent = 'All settings';
+
+    await waitFor(() => expect(list.scrollLeft).toBe(0));
   });
 
   it('leaves the scroll alone when an inactive tab changes, not the active one', async () => {

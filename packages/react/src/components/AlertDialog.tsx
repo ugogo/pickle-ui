@@ -2,7 +2,7 @@ import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import * as React from 'react';
 
-import { cn } from '../lib/utils';
+import { cnState } from '../lib/utils';
 import { dialog, type DialogSize } from './styles/dialog';
 
 const styles = dialog();
@@ -46,7 +46,7 @@ function AlertDialogContent({
       />
       <AlertDialogPrimitive.Viewport className={styles.viewport()}>
         <AlertDialogPrimitive.Popup
-          className={cn(styles.popup({ size }), className)}
+          className={cnState(styles.popup({ size }), className)}
           data-size={size}
           data-slot="alert-dialog-content"
           // The Dialog root renders `dialog`.
@@ -61,7 +61,7 @@ function AlertDialogContent({
 function AlertDialogDescription({ className, ...props }: AlertDialogDescriptionProps) {
   return (
     <AlertDialogPrimitive.Description
-      className={cn(styles.description(), className)}
+      className={cnState(styles.description(), className)}
       data-slot="alert-dialog-description"
       {...props}
     />
@@ -80,7 +80,7 @@ function AlertDialogHeader({ className, ...props }: AlertDialogHeaderProps) {
   );
 }
 
-// Unlike coss, a backdrop click closes it like Escape does; `disablePointerDismissal` forces a choice.
+// Unlike coss, a backdrop click closes it, as Escape does, unless `disablePointerDismissal`.
 function AlertDialogRoot({ disablePointerDismissal = false, ...props }: AlertDialogProps) {
   // Base UI's alert dialog always ignores outside presses. A modal Dialog root shares every part
   // and closes on them; one root for both keeps the content when the prop changes while open.
@@ -92,7 +92,7 @@ function AlertDialogRoot({ disablePointerDismissal = false, ...props }: AlertDia
 function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps) {
   return (
     <AlertDialogPrimitive.Title
-      className={cn(styles.title(), className)}
+      className={cnState(styles.title(), className)}
       data-slot="alert-dialog-title"
       {...props}
     />

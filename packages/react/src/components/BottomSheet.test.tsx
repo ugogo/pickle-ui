@@ -102,6 +102,23 @@ describe('BottomSheet', () => {
     },
   );
 
+  it.each([{ defaultSnapPoint: null }, { snapPoint: null }])(
+    'scrolls the panel of a sheet fully raised by a null snap point (%o)',
+    async (props) => {
+      render(
+        <BottomSheet snapPoints={[0.5, 1]} {...props}>
+          <BottomSheet.Trigger>Open cart</BottomSheet.Trigger>
+          <BottomSheet.Content>
+            <BottomSheet.Title>Cart</BottomSheet.Title>
+            <BottomSheet.Panel>Two items</BottomSheet.Panel>
+          </BottomSheet.Content>
+        </BottomSheet>,
+      );
+
+      expect(within(await openSheet()).getByText('Two items')).not.toHaveClass('overflow-hidden');
+    },
+  );
+
   it('closes from BottomSheet.Close', async () => {
     renderSheet();
 

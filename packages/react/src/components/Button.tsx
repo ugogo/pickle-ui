@@ -130,6 +130,12 @@ export interface ButtonProps
   loading?: boolean;
 }
 
+// In the capture phase, so no `onClick` runs: not the button's, the rendered element's or a parent's.
+function blockClick(event: React.MouseEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 /** Runs an action, or links to a page through `render`. */
 function Button({
   children,
@@ -177,7 +183,7 @@ function Button({
     'data-slot': 'button',
     'data-variant': variant,
     disabled: isDisabled,
-    onClick: isBlocked ? (event: React.MouseEvent) => event.preventDefault() : undefined,
+    onClickCapture: isBlocked ? blockClick : undefined,
     tabIndex: isBlocked ? -1 : undefined,
     type: isNativeButton ? (type ?? 'button') : type,
   };
