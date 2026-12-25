@@ -1,7 +1,6 @@
 'use client';
 
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
-import { CheckboxGroup as CheckboxGroupPrimitive } from '@base-ui/react/checkbox-group';
 import { Field } from '@base-ui/react/field';
 import { IconCheck } from '@tabler/icons-react';
 import * as React from 'react';
@@ -9,10 +8,10 @@ import * as React from 'react';
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { optionCard } from '../styles/optionCard';
+import { CheckboxGroup, type CheckboxGroupProps } from './CheckboxGroup';
 
 const checkboxCards = tv({
   slots: {
-    base: 'grid gap-2',
     // The box of a `Checkbox`, centered on the card's first line of `text-sm`. It fills as
     // `Checkbox` does, then its check draws from its start.
     indicator: [
@@ -44,7 +43,7 @@ type CheckboxCardsIndicatorProps = React.ComponentProps<typeof CheckboxPrimitive
 
 type CheckboxCardsItemProps = React.ComponentProps<typeof CheckboxPrimitive.Root>;
 
-type CheckboxCardsProps = React.ComponentProps<typeof CheckboxGroupPrimitive>;
+type CheckboxCardsProps = CheckboxGroupProps;
 
 function CheckboxCardsIndicator({
   className,
@@ -80,16 +79,8 @@ function CheckboxCardsItemControl({ className, ...props }: CheckboxCardsItemProp
   );
 }
 
-function CheckboxCardsRoot({ className, ...props }: CheckboxCardsProps) {
-  return (
-    <CheckboxGroupPrimitive
-      className={cn(styles.base(), className)}
-      data-slot="checkbox-cards"
-      // Base UI names the group after the fieldset's legend, which would win over `aria-label`.
-      {...(props['aria-label'] && { 'aria-labelledby': undefined })}
-      {...props}
-    />
-  );
+function CheckboxCardsRoot(props: CheckboxCardsProps) {
+  return <CheckboxGroup data-slot="checkbox-cards" {...props} />;
 }
 
 /**

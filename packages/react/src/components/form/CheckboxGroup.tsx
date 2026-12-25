@@ -23,6 +23,8 @@ function CheckboxGroup({ className, ...props }: CheckboxGroupProps) {
     <CheckboxGroupPrimitive
       className={cn(styles.base(), className)}
       data-slot="checkbox-group"
+      // Base UI names the group after the field's label, which would win over `aria-label`.
+      {...(props['aria-label'] && { 'aria-labelledby': undefined })}
       {...props}
     />
   );
