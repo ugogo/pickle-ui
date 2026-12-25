@@ -1,5 +1,12 @@
 import { PortalHost } from '@rn-primitives/portal';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
+import {
+  fireEvent,
+  render,
+  screen,
+  userEvent,
+  waitFor,
+  within,
+} from '@testing-library/react-native';
 
 import { AlertDialog, type AlertDialogProps } from './AlertDialog';
 
@@ -44,7 +51,7 @@ describe('AlertDialog', () => {
   it('closes from AlertDialog.Close', async () => {
     const dialog = await openAlertDialog();
 
-    await fireEvent.press(within(dialog).getByRole('button', { name: 'Cancel' }));
+    await userEvent.press(within(dialog).getByRole('button', { name: 'Cancel' }));
 
     await waitFor(() => expect(screen.queryByRole('heading')).toBeNull());
   });
@@ -58,10 +65,11 @@ describe('AlertDialog', () => {
   });
 
   it('stays open on a backdrop press with disablePointerDismissal', async () => {
-    const dialog = await openAlertDialog({ disablePointerDismissal: true });
+    const onOpenChange = jest.fn();
+    const dialog = await openAlertDialog({ disablePointerDismissal: true, onOpenChange });
 
     await fireEvent.press(dialog.parent!);
 
-    expect(popup()).toBeOnTheScreen();
+    expect(onOpenChange).not.toHaveBeenCalledWith(false);
   });
 });
