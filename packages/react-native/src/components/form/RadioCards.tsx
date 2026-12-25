@@ -5,7 +5,12 @@ import { tv } from '../../lib/tv';
 import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
 import { Pop } from '../helpers/Pop';
-import { RadioGroup, RadioGroupContext, type RadioGroupProps } from './RadioGroup';
+import {
+  RadioGroup,
+  RadioGroupContext,
+  RadioGroupInvalidContext,
+  type RadioGroupProps,
+} from './RadioGroup';
 
 // Native has no `::after`, so `indicatorDot` draws the web's `after:` dot.
 const radioCards = tv({
@@ -27,7 +32,6 @@ const radioCards = tv({
 
 const styles = radioCards();
 
-const RadioCardsInvalidContext = createContext(false);
 const RadioCardsItemContext = createContext(false);
 
 export type RadioCardsIndicatorProps = React.ComponentProps<typeof View>;
@@ -62,11 +66,12 @@ function RadioCardsItem({
   children,
   className,
   invalid = false,
+  onPress,
   value,
   ...props
 }: RadioCardsItemProps) {
   const group = use(RadioGroupContext);
-  const groupInvalid = use(RadioCardsInvalidContext);
+  const groupInvalid = use(RadioGroupInvalidContext);
   if (!group) throw new Error('RadioCards.Item must be inside a RadioCards.');
 
   const checked = group.value === value;
@@ -78,7 +83,10 @@ function RadioCardsItem({
         aria-checked={checked}
         className={styles.item({ checked, className, invalid: invalid || groupInvalid })}
         hitSlop={optionCardHitSlop}
-        onPress={() => group.onSelect(value)}
+        onPress={(event) => {
+          onPress?.(event);
+          group.onSelect(value);
+        }}
         role="radio"
         {...props}
         // After the spread, so the group's `disabled` reaches the item.
@@ -97,9 +105,9 @@ function RadioCardsRoot<Value extends string>({
   ...props
 }: RadioCardsProps<Value>) {
   return (
-    <RadioCardsInvalidContext value={invalid}>
+    <RadioGroupInvalidContext value={invalid}>
       <RadioGroup {...props} />
-    </RadioCardsInvalidContext>
+    </RadioGroupInvalidContext>
   );
 }
 

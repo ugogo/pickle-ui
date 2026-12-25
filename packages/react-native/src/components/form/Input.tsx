@@ -18,7 +18,8 @@ const input = tv({
       sm: { base: 'h-7 px-2.5' },
     },
     unstyled: {
-      true: { base: 'flex-1 outline-0' },
+      // A browser's input keeps a minimum width, which would push a trailing addon out.
+      true: { base: 'web:min-w-0 flex-1 outline-0' },
     },
   },
 });
@@ -35,7 +36,7 @@ export type InputProps = React.ComponentProps<typeof TextInput> & {
   unstyled?: boolean;
 };
 
-/** A single-line text field, like `Input` in @pickle-ui/react. */
+/** A single-line text field, like the web `Input`. */
 export function Input({
   className,
   disabled = false,

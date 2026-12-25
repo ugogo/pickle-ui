@@ -9,11 +9,14 @@ import { Form } from './Form';
 
 describe('CheckboxCards', () => {
   it('checks every card the user presses, and unchecks one pressed again', async () => {
+    const onPress = jest.fn();
     const onValueChange = jest.fn();
     await render(
       <CheckboxCards defaultValue={['cheese']} onValueChange={onValueChange}>
         <CheckboxCards.Item value="cheese">Cheese</CheckboxCards.Item>
-        <CheckboxCards.Item value="eggs">Eggs</CheckboxCards.Item>
+        <CheckboxCards.Item onPress={onPress} value="eggs">
+          Eggs
+        </CheckboxCards.Item>
       </CheckboxCards>,
     );
 
@@ -21,6 +24,7 @@ describe('CheckboxCards', () => {
     expect(screen.getByRole('checkbox', { name: 'Cheese' })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'Eggs' })).toBeChecked();
     expect(onValueChange).toHaveBeenLastCalledWith(['cheese', 'eggs']);
+    expect(onPress).toHaveBeenCalledTimes(1);
 
     await fireEvent.press(screen.getByText('Cheese'));
     expect(screen.getByRole('checkbox', { name: 'Cheese' })).not.toBeChecked();

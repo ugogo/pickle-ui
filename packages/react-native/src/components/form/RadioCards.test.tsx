@@ -30,11 +30,14 @@ describe('RadioCards', () => {
   });
 
   it('checks the card the user presses and unchecks the others', async () => {
+    const onPress = jest.fn();
     const onValueChange = jest.fn();
     await render(
       <RadioCards defaultValue="cat" onValueChange={(value: 'cat' | 'dog') => onValueChange(value)}>
         <RadioCards.Item value="cat">Cat</RadioCards.Item>
-        <RadioCards.Item value="dog">Dog</RadioCards.Item>
+        <RadioCards.Item onPress={onPress} value="dog">
+          Dog
+        </RadioCards.Item>
       </RadioCards>,
     );
 
@@ -43,6 +46,7 @@ describe('RadioCards', () => {
     expect(screen.getByRole('radio', { name: 'Dog' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'Cat' })).not.toBeChecked();
     expect(onValueChange).toHaveBeenCalledWith('dog');
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 
   it('ignores a press on a disabled card or in a disabled group', async () => {

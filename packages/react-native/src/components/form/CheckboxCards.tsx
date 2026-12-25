@@ -67,6 +67,7 @@ function CheckboxCardsItem({
   children,
   className,
   invalid = false,
+  onPress,
   value,
   ...props
 }: CheckboxCardsItemProps) {
@@ -82,7 +83,10 @@ function CheckboxCardsItem({
         aria-checked={checked}
         className={styles.item({ checked, className, invalid: invalid || group.invalid })}
         hitSlop={optionCardHitSlop}
-        onPress={() => group.onToggle(value)}
+        onPress={(event) => {
+          onPress?.(event);
+          group.onToggle(value);
+        }}
         role="checkbox"
         {...props}
         // After the spread, so the group's `disabled` reaches the item.

@@ -28,7 +28,7 @@ export type TextareaProps = Omit<React.ComponentProps<typeof TextInput>, 'multil
 
 /**
  * A multi-line text field that grows with its content from three lines, like
- * `Textarea` in @pickle-ui/react. Set a `min-h-*` class to change the minimum.
+ * the web `Textarea`. Set a `min-h-*` class to change the minimum.
  */
 export function Textarea({
   className,

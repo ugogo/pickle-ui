@@ -1,14 +1,17 @@
 import { render, screen } from '@testing-library/react-native';
 
+import { Button } from '../Button';
 import { Input } from './Input';
 
 describe('Input', () => {
-  it.each([
-    ['sm', 'h-7'],
-    ['md', 'h-8'],
-    ['lg', 'h-9'],
-  ] as const)('matches the Button height at size %s', async (size, height) => {
-    await render(<Input accessibilityLabel="Email" size={size} />);
+  it.each(['sm', 'md', 'lg'] as const)('matches the Button height at size %s', async (size) => {
+    await render(
+      <>
+        <Input accessibilityLabel="Email" size={size} />
+        <Button size={size}>Submit</Button>
+      </>,
+    );
+    const [height] = screen.getByRole('button').props.className.match(/\bh-\S+/);
 
     expect(screen.getByLabelText('Email')).toHaveProp('className', expect.stringContaining(height));
   });
@@ -34,7 +37,7 @@ describe('Input', () => {
 
     expect(screen.getByLabelText('Search')).toHaveProp(
       'className',
-      expect.stringMatching(/h-8.*x$/),
+      expect.not.stringMatching(/border|focus:/),
     );
   });
 });
