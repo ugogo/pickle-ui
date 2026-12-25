@@ -2,16 +2,15 @@
 
 import { Field } from '@base-ui/react/field';
 import { Radio as RadioPrimitive } from '@base-ui/react/radio';
-import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { optionCard } from '../styles/optionCard';
+import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 
 const radioCards = tv({
   slots: {
-    base: 'grid gap-2',
     // Centered on the card's first line of `text-sm`, with the card's timing. The dot grows from
     // half its size, as native's `Pop` does.
     indicator: [
@@ -36,10 +35,7 @@ type RadioCardsIndicatorProps = React.ComponentProps<typeof RadioPrimitive.Indic
 
 type RadioCardsItemProps = React.ComponentProps<typeof RadioPrimitive.Root>;
 
-// `null` checks no radio; a radio never unchecks, so `onValueChange` never hands it back.
-type RadioCardsProps<Value = unknown> = Omit<RadioGroupPrimitive.Props<Value>, 'value'> & {
-  value?: null | Value;
-};
+type RadioCardsProps<Value = unknown> = RadioGroupProps<Value>;
 
 function RadioCardsIndicator({
   className,
@@ -74,19 +70,8 @@ function RadioCardsItemControl({ className, ...props }: RadioCardsItemProps) {
   );
 }
 
-function RadioCardsRoot<Value>({ className, onValueChange, ...props }: RadioCardsProps<Value>) {
-  return (
-    <RadioGroupPrimitive<null | Value>
-      className={cn(styles.base(), className)}
-      data-slot="radio-cards"
-      onValueChange={(value, eventDetails) => {
-        if (value !== null) onValueChange?.(value, eventDetails);
-      }}
-      // Base UI names the group after the fieldset's legend, which would win over `aria-label`.
-      {...(props['aria-label'] && { 'aria-labelledby': undefined })}
-      {...props}
-    />
-  );
+function RadioCardsRoot<Value>(props: RadioCardsProps<Value>) {
+  return <RadioGroup data-slot="radio-cards" {...props} />;
 }
 
 /**
