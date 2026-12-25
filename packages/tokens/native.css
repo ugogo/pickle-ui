@@ -72,6 +72,12 @@
 
   :root,
   .dark {
+    /*
+     * Read by nothing. Without a declaration of its own next to the `:root` rule above, Uniwind's
+     * Metro build drops both themes, and every color is empty in an app. Storybook doesn't show it.
+     */
+    --pickle-themed: 1;
+
     @variant light {
       --background: var(--color-white);
       --foreground: var(--color-neutral-800);
