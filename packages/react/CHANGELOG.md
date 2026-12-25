@@ -1,5 +1,69 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.26
+
+### Minor Changes
+
+- 8d48563: `base.css` and `styles.css` no longer bring `tw-animate-css`, nor the `data-open` variant, which Tailwind has built in. If your app uses `animate-in` and similar classes, install and import `tw-animate-css` itself.
+  
+  `data-closed`, `data-checked` and `data-unchecked` no longer match a `data-state` attribute. No component here sets one: this only affects your own markup, such as components copied from an older shadcn/ui.
+- 8d48563: - React 19 is now the minimum. React 18 never worked fully: it drops the refs that components take as plain props.
+  - The package no longer ships its test setup file.
+  - The agent skill's guides cover overlays in dark mode, `text-caption` in a `tailwind-merge` config, labels outside a `Form` and `disablePointerDismissal` on `AlertDialog`.
+- 8d48563: Form controls keep the props you pass them, and show every error.
+  
+  - `Form.Input`, `Form.Textarea` and their `Form.InputGroup` versions run your `onChange` and `onBlur`, and fill your `ref`.
+  - `Form.Checkbox`, `Form.Switch`, `Form.RadioGroup`, `Form.RadioCards`, `Form.Select` and `Form.Autocomplete` fill your `inputRef`.
+  - `disabled` works on `Form.Select.Trigger` and `Form.Autocomplete.Input`.
+  - `Form.Select`, `Form.RadioGroup` and `Form.RadioCards` show a value set after they render in a form without default values.
+  - `Form.Fieldset` shows the error of an array whose rows are registered.
+  - An `error` of `false` or `''` no longer hides the form's own message.
+  - The items of a `Form` group outside a `Form.Field` turn invalid with it.
+  - `CheckboxCards.Indicator` draws a minus on an indeterminate card. Its type no longer accepts `children`, which it ignored.
+  - `CheckboxCards` and `RadioCards` parts work from React Server Components.
+- 8d48563: Fix the form inputs. What changes for an app:
+  
+  - `InputGroup.Button` puts its `className` on the button, not on the addon around it.
+  - `ColorPicker` with a `name` submits an 8-digit hex when the color is not opaque: `#ff000080`.
+  - `ColorPicker.Input` puts its `id`, `aria-label` and `aria-labelledby` on the group of fields, no longer on every field. The hex field still gets them when it is alone.
+  - `ColorPicker.HueSlider` and `AlphaSlider` follow their own `disabled` and call `onValueChange`. Their types drop the props they ignored: `defaultValue`, `indicator`, `max`, `min`, `step`, `trackStyle` and `value`.
+  - `ColorPicker.HueSlider` and `AlphaSlider` draw their track from the right in right-to-left layouts, as their thumb moves.
+  - `ColorPicker` keeps the hue of a grey, and the saturation of white and black, in its HSL fields. The `hsl()` text of a grey holds that hue.
+  - `ColorPicker.EyeDropper` has a default name, runs your `onClick`, follows `variant`, hydrates without a mismatch and stays quiet when the user cancels.
+  - `ColorPicker.Swatch` keeps your `style`, and an inline `ColorPicker.Content` no longer writes popover props to the DOM.
+  - `Select.Item` puts an icon on the same row as its label, in the list and in the trigger.
+  - `Select`'s parts and a `Slider` with an `aria-label` render from Server Components.
+  - `Slider.Marks` takes the props of a `div` and handles a fractional `step`: no `0.30000000000000004`, no missing last tick.
+  - `InputGroup.Addon` runs your `onMouseDown` along with its own, and follows a `sm` control wherever it sits in the group.
+  - New slots: `color-picker`, `color-picker-input` (was `input-group`), `input-group-text` and `slider-marks`.
+
+### Patch Changes
+
+- a9fc1ea: Add `motion.css`: the durations (`--duration-short`, `--duration-normal`, `--duration-long`), the `--ease-out-strong` curve and `--scale-enter` that the transitions of both component packages now share. A `transition-*` utility without a duration uses `--duration-normal`. Dialogs grow from 96%, as popups do, instead of 95%. Checkboxes, radios, option cards and `Switch` ease with `--ease-out-strong`, and a radio's dot grows from half its size instead of from nothing. On React Native, dialogs keep their fade when the system asks for less motion, as on the web.
+- 8d48563: Drop the manifest fields that `exports` already covers: the `import` conditions, and the top-level `style` (with `main` and `types` in `@pickle-ui/tokens`).
+- 6d3f1c5: `Popover.Title` uses weight 500, like the other overlay titles.
+- 8d48563: `Select.Content` sits `sideOffset` away from its trigger, 4px closer than before.
+- 8d48563: Fix the web components. What changes for an app:
+  
+  - Every part built on Base UI applies a `className` function. `cn` takes one too, and then returns a function.
+  - A disabled or loading `Button` rendered as another element runs no `onClick`.
+  - `Card.Title` follows `truncate` and `weight`, `Alert.Title` follows `weight`, and `Alert.Description` cuts with an ellipsis.
+  - `Text` with `truncate` cuts the `small` and `code` variants, and any `span`, at the width of a block parent.
+  - A `Card` inside a `Card` keeps its own padding.
+  - `Drawer` opens on the edge `side` names in right-to-left pages.
+  - `BottomSheet` scrolls to the end of its panel when its top snap point is below 1, and scrolls with a `null` snap point.
+  - `Group.Separator` moves onto the focused field in vertical and right-to-left groups.
+  - `Tabs.List` shows the start of a tab wider than itself in right-to-left pages.
+  - `Tooltip`'s arrow sits on the edge for `side="inline-start"` and `side="inline-end"`.
+  - F6 outlines the front toast, and the highlighted row of a menu or list has an outline in forced-colors mode.
+  - With reduced motion, a dialog no longer shrinks when another opens on top.
+  - `Menu` mutes every icon without a `text-*` class of its own, such as `IconTextColor`.
+  - `code`, `kbd`, `samp` and `pre` stay monospace in an app that sets no `--font-mono`, and the focus outline follows `--duration-normal`.
+- Updated dependencies [a9fc1ea]
+- Updated dependencies [8d48563]
+- Updated dependencies [8d48563]
+  - @pickle-ui/tokens@1.0.0-beta.11
+
 ## 1.0.0-beta.25
 
 ### Minor Changes
