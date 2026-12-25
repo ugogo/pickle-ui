@@ -68,7 +68,7 @@ describe('rgb <-> hsl', () => {
   });
 
   it('converts hsl green back to rgb', () => {
-    expect(hslToRgb({ h: 120, l: 50, s: 100 })).toEqual({
+    expect(hslToRgb({ h: 120, l: 50, s: 100 }, 1)).toEqual({
       a: 1,
       b: 0,
       g: 255,
@@ -110,10 +110,6 @@ describe('colorToString', () => {
     expect(colorToString(rgbToHsv({ a: 0.5, b: 0, g: 0, r: 255 }), 'rgb')).toBe(
       'rgba(255, 0, 0, 0.5)',
     );
-  });
-
-  it('defaults to hex', () => {
-    expect(colorToString(rgbToHsv({ a: 1, b: 0, g: 0, r: 0 }))).toBe('#000000');
   });
 });
 

@@ -29,7 +29,7 @@ function FormSelectRoot<Value, Multiple extends boolean | undefined = false>({
 
   return (
     <FormControlContext.Provider value={field}>
-      <Select<Value, Multiple>
+      <Select
         {...props}
         disabled={disabled}
         inputRef={field.ref}

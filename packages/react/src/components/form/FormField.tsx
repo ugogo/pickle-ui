@@ -56,9 +56,7 @@ function FormField({
       <FormFieldContext.Provider value={fieldState}>{children}</FormFieldContext.Provider>
       {description ? <FormDescription>{description}</FormDescription> : null}
       {lastError ? (
-        <FormError match={Boolean(fieldState.errorMessage)}>
-          {fieldState.errorMessage || lastError}
-        </FormError>
+        <FormError match={Boolean(fieldState.errorMessage)}>{lastError}</FormError>
       ) : null}
     </Field.Root>
   );

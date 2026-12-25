@@ -33,8 +33,7 @@ import { Slider } from './Slider';
 const colorPicker = tv({
   slots: {
     area: 'relative h-40 w-full cursor-crosshair touch-none rounded-sm border',
-    areaClip: 'absolute inset-0 overflow-hidden rounded-sm',
-    areaLayer: 'absolute inset-0',
+    areaLayer: 'absolute inset-0 rounded-sm',
     areaThumb: [
       'absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2',
       'border-white shadow-sm',
@@ -183,7 +182,7 @@ function ColorPicker({
   );
 }
 
-function ColorPickerAlphaSlider({ className, ...props }: React.ComponentProps<typeof Slider>) {
+function ColorPickerAlphaSlider(props: React.ComponentProps<typeof Slider>) {
   const { color, disabled, hsv, setHsv } = useColorPickerContext();
 
   const gradientColor = colorToString({ ...hsv, a: 1 }, 'rgb');
@@ -193,7 +192,6 @@ function ColorPickerAlphaSlider({ className, ...props }: React.ComponentProps<ty
       aria-label="Alpha"
       data-slot="color-picker-alpha-slider"
       {...props}
-      className={className}
       disabled={disabled}
       indicator={false}
       max={100}
@@ -259,24 +257,12 @@ function ColorPickerArea({
       ...props,
       children: (
         <>
-          <div className={styles.areaClip()}>
-            <div
-              className={styles.areaLayer()}
-              style={{ backgroundColor: colorToString({ a: 1, h: hsv.h, s: 100, v: 100 }, 'rgb') }}
-            />
-            <div
-              className={styles.areaLayer()}
-              style={{
-                background: 'linear-gradient(to right, #fff, transparent)',
-              }}
-            />
-            <div
-              className={styles.areaLayer()}
-              style={{
-                background: 'linear-gradient(to bottom, transparent, #000)',
-              }}
-            />
-          </div>
+          <div
+            className={styles.areaLayer()}
+            style={{
+              background: `linear-gradient(to bottom, transparent, #000), linear-gradient(to right, #fff, transparent), hsl(${hsv.h} 100% 50%)`,
+            }}
+          />
           {/* One thumb for two values: the arrows move the saturation across and the brightness up. */}
           <div
             aria-disabled={disabled || undefined}
@@ -367,12 +353,13 @@ function ColorPickerContent({
 function ColorPickerEyeDropper({ children, ...props }: React.ComponentProps<typeof Button>) {
   const context = useColorPickerContext();
 
-  const onEyeDropper = async () => {
-    if (!window.EyeDropper) return;
+  const EyeDropper = typeof window === 'undefined' ? undefined : window.EyeDropper;
 
+  if (!EyeDropper) return null;
+
+  const onEyeDropper = async () => {
     try {
-      const eyeDropper = new window.EyeDropper();
-      const result = await eyeDropper.open();
+      const result = await new EyeDropper().open();
       const pickedColor = parseColorString(result.sRGBHex);
 
       if (pickedColor) {
@@ -382,10 +369,6 @@ function ColorPickerEyeDropper({ children, ...props }: React.ComponentProps<type
       console.warn('EyeDropper error:', error);
     }
   };
-
-  const hasEyeDropper = typeof window !== 'undefined' && !!window.EyeDropper;
-
-  if (!hasEyeDropper) return null;
 
   return (
     <Button
@@ -410,7 +393,6 @@ function ColorPickerFormatSelect({
 
   return (
     <Select
-      data-slot="color-picker-format-select"
       {...props}
       disabled={disabled || context.disabled}
       onValueChange={(value) => context.setFormat(value as ColorFormat)}
@@ -436,7 +418,7 @@ function ColorPickerFormatSelect({
   );
 }
 
-function ColorPickerHueSlider({ className, ...props }: React.ComponentProps<typeof Slider>) {
+function ColorPickerHueSlider(props: React.ComponentProps<typeof Slider>) {
   const { disabled, hsv, setHsv } = useColorPickerContext();
 
   return (
@@ -444,7 +426,6 @@ function ColorPickerHueSlider({ className, ...props }: React.ComponentProps<type
       aria-label="Hue"
       data-slot="color-picker-hue-slider"
       {...props}
-      className={className}
       disabled={disabled}
       indicator={false}
       max={360}

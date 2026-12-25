@@ -9,24 +9,11 @@ import {
   useFormState,
 } from 'react-hook-form';
 
-type FieldControlOptions = {
-  /** The control's own `disabled`. */
-  disabled?: boolean;
-  /** The form value whose errors mark the control invalid. Defaults to the field's. */
-  name?: string;
-};
-
 type FieldStateOptions = {
   /** The field's or control's own `disabled`. */
   disabled?: boolean;
   /** A message that replaces React Hook Form's. */
   error?: React.ReactNode;
-  name?: string;
-};
-
-/** What a `Form.Field` publishes for the control inside it. */
-type FormFieldContextValue = {
-  disabled?: boolean;
   name?: string;
 };
 
@@ -40,7 +27,8 @@ type WithoutAriaInvalid<Props> = Omit<Props, 'aria-invalid'> & {
  */
 const FormControlContext = React.createContext<null | { name: string; onBlur: () => void }>(null);
 
-const FormFieldContext = React.createContext<FormFieldContextValue | null>(null);
+/** What a `Form.Field` publishes for the control inside it. */
+const FormFieldContext = React.createContext<null | { disabled?: boolean; name?: string }>(null);
 
 /** What a `Form.Fieldset` publishes for the fields and controls inside it. */
 const FormFieldsetContext = React.createContext<null | { disabled: boolean }>(null);
@@ -63,12 +51,8 @@ function getErrorMessage(error: unknown): React.ReactNode {
  * The `aria-invalid` and `disabled` of a field's control. React Hook Form tracks field state but
  * attaches neither to a custom control.
  */
-function useFieldControl(props: FieldControlOptions = {}) {
-  const field = React.useContext(FormFieldContext);
-  const { disabled, invalid } = useFieldState({
-    disabled: props.disabled,
-    name: props.name ?? field?.name,
-  });
+function useFieldControl(props: Pick<FieldStateOptions, 'disabled' | 'name'>) {
+  const { disabled, invalid } = useFieldState(props);
 
   return {
     // Left out rather than `undefined`, which would erase the field's own `aria-invalid`.
@@ -174,6 +158,5 @@ export {
   useFieldState,
   useFieldToggle,
   useFieldValue,
-  useFormMethods,
 };
-export type { FormFieldContextValue, WithoutAriaInvalid };
+export type { WithoutAriaInvalid };

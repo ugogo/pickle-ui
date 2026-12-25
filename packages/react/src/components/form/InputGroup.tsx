@@ -10,7 +10,6 @@ import { Input, type InputProps } from './Input';
 import { Textarea, type TextareaProps } from './Textarea';
 
 const inputGroup = tv({
-  defaultVariants: { align: 'inline-start' },
   slots: {
     addon: [
       'flex h-auto cursor-text select-none items-center justify-center gap-2',
@@ -176,14 +175,7 @@ const InputGroup = Object.assign(InputGroupRoot, {
   Textarea: InputGroupTextarea,
 });
 
-export {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupText,
-  InputGroupTextarea,
-};
+export { InputGroup, InputGroupInput };
 export type {
   InputGroupAddonProps,
   InputGroupButtonProps,

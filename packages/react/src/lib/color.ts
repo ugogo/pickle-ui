@@ -129,7 +129,7 @@ export function rgbToHsl(color: ColorValue) {
   };
 }
 
-export function hslToRgb(hsl: { h: number; s: number; l: number }, alpha = 1): ColorValue {
+export function hslToRgb(hsl: { h: number; s: number; l: number }, alpha: number): ColorValue {
   return fromCuloriRgb(
     toRgb({
       mode: 'hsl',
@@ -142,7 +142,7 @@ export function hslToRgb(hsl: { h: number; s: number; l: number }, alpha = 1): C
 }
 
 /** Takes HSV, so that the `hsb()` text matches it: going through RGB can move the hue by 1. */
-export function colorToString(hsv: HSVColorValue, format: ColorFormat = 'hex'): string {
+export function colorToString(hsv: HSVColorValue, format: ColorFormat): string {
   const color = hsvToRgb(hsv);
 
   switch (format) {
