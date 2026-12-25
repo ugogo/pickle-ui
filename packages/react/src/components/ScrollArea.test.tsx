@@ -13,7 +13,7 @@ describe('ScrollArea', () => {
   });
 
   it('keeps low-level parts available for custom composition', () => {
-    render(
+    const { container } = render(
       <ScrollArea.Root>
         <ScrollArea.Viewport data-testid="custom-viewport">
           <ScrollArea.Content>Custom content</ScrollArea.Content>
@@ -22,6 +22,7 @@ describe('ScrollArea', () => {
     );
 
     expect(screen.getByTestId('custom-viewport')).toHaveTextContent('Custom content');
+    expect(container.querySelectorAll('[data-slot="scroll-area-viewport"]')).toHaveLength(1);
   });
 
   it('keeps the content as wide as the viewport, so long text wraps', () => {

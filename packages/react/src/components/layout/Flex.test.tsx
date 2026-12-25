@@ -46,7 +46,7 @@ describe('Flex', () => {
     const element = screen.getByLabelText('navigation');
     expect(element.tagName.toLowerCase()).toBe('nav');
     expect(element).toHaveAttribute('data-slot', 'flex');
-    expect(element).toHaveClass('flex-row', 'custom-class');
+    expect(element).toHaveClass('flex', 'flex-row', 'custom-class');
     expect(element).not.toHaveClass('flex-col');
     expect(ref.current).toBe(element);
   });
