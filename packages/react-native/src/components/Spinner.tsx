@@ -66,7 +66,7 @@ export function Spinner({
       <View
         className={styles.ring()}
         style={{
-          borderColor: typeof color === 'string' ? color : undefined,
+          borderColor: color,
           borderTopColor: 'transparent',
           borderWidth: strokeWidth,
         }}

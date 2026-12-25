@@ -54,7 +54,11 @@ export type TextProps = Omit<VariantProps<typeof textVariants>, 'nested'> &
     truncate?: boolean;
   };
 
-/** Every text of an app: headings, body, small print and inline code. */
+/**
+ * Every text of an app: headings, body, small print and inline code. A Text in a `View` inside
+ * another Text inherits nothing on iOS and Android: give it a `variant` and
+ * `className="text-foreground font-sans"`.
+ */
 export function Text({ className, style, tone, truncate, variant, weight, ...props }: TextProps) {
   const nested = use(TextNestingContext);
   // Only a top-level Text defaults to `body`; a nested one keeps its parent's.
