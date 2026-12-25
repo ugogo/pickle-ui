@@ -45,6 +45,14 @@ const PATTERN_ROWS = [
   { description: 'align="block-start"', key: 'block-start', label: 'Block start' },
 ];
 
+const SIZE_COLUMNS = [
+  { key: 'sm', label: 'sm' },
+  { key: 'md', label: 'md' },
+  { key: 'lg', label: 'lg' },
+];
+
+const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];
+
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const inputProps = {
     disabled: column.key === 'disabled',
@@ -110,6 +118,19 @@ function sendFocus(input: unknown) {
   const node = input as null | { dispatchEvent: (event: Event) => void };
 
   node?.dispatchEvent(new Event('focusin', { bubbles: true }));
+}
+
+function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
+  const size = column.key as 'lg' | 'md' | 'sm';
+
+  return (
+    <InputGroup>
+      <InputGroup.Addon>
+        <Story.Icon icon={IconSearch} />
+      </InputGroup.Addon>
+      <InputGroup.Input accessibilityLabel={`Search, ${size}`} placeholder="Search…" size={size} />
+    </InputGroup>
+  );
 }
 
 export const Default: StoryDefinition = {
@@ -198,6 +219,14 @@ export const Review: StoryDefinition = {
           cellClassName="items-stretch"
           columns={STATE_COLUMNS}
           rows={PATTERN_ROWS}
+        />
+      </Story.Section>
+      <Story.Section title="Sizes">
+        <Story.Matrix
+          Cell={SizeMatrixCell}
+          cellClassName="items-stretch"
+          columns={SIZE_COLUMNS}
+          rows={SIZE_ROWS}
         />
       </Story.Section>
     </Story.Layout>
