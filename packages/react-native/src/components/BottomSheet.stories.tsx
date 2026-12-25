@@ -99,13 +99,26 @@ export const WithForm: StoryDefinition = {
       ),
     });
 
+    // Closing without saving drops the edits.
+    const handleOpenChange = (next: boolean) => {
+      setOpen(next);
+      if (!next) form.reset();
+    };
+
     return (
-      <BottomSheet onOpenChange={setOpen} open={open}>
+      <BottomSheet onOpenChange={handleOpenChange} open={open}>
         <BottomSheet.Trigger className="self-start" variant="outline">
           Edit profile
         </BottomSheet.Trigger>
         <BottomSheet.Content>
-          <Form className="shrink gap-0" form={form} onSubmit={() => setOpen(false)}>
+          <Form
+            className="shrink gap-0"
+            form={form}
+            onSubmit={(values) => {
+              form.reset(values);
+              setOpen(false);
+            }}
+          >
             <BottomSheet.Header>
               <BottomSheet.Title>Edit profile</BottomSheet.Title>
               <BottomSheet.Description>
