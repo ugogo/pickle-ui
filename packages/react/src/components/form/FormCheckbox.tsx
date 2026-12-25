@@ -1,35 +1,12 @@
 'use client';
 
 import { Checkbox, type CheckboxProps } from './Checkbox';
-import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
+import { useFieldToggle, type WithoutAriaInvalid } from './Form.context';
 
 type FormCheckboxProps = WithoutAriaInvalid<CheckboxProps>;
 
-function FormCheckbox({ name, ...props }: FormCheckboxProps) {
-  const field = useFieldValue({
-    defaultValue: props.defaultChecked ?? false,
-    name,
-  });
-
-  const controlProps = useFieldControl({ disabled: props.disabled, name: field.name });
-
-  return (
-    <Checkbox
-      {...props}
-      {...controlProps}
-      checked={Boolean(field.value)}
-      inputRef={field.ref}
-      name={field.name}
-      onBlur={(event) => {
-        field.onBlur();
-        props.onBlur?.(event);
-      }}
-      onCheckedChange={(checked, eventDetails) => {
-        field.onChange(checked);
-        props.onCheckedChange?.(checked, eventDetails);
-      }}
-    />
-  );
+function FormCheckbox(props: FormCheckboxProps) {
+  return <Checkbox {...props} {...useFieldToggle(props)} />;
 }
 
 export { FormCheckbox };

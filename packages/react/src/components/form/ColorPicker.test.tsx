@@ -165,6 +165,12 @@ describe('ColorPicker value', () => {
     expect(fieldValues()).toEqual(['#16a34a', '50']);
   });
 
+  it('falls back to black for a value that is not a color', () => {
+    render(<ControlledPicker value="not-a-color" />);
+
+    expect(fieldValues()).toEqual(['#000000', '100']);
+  });
+
   it('shows the value the app gives, not the edit it ignored', () => {
     const { rerender } = render(
       <ColorPicker inline value="#3b82f6">

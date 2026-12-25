@@ -131,8 +131,6 @@ function SliderRoot({
   getAriaLabel,
   getAriaValueText,
   indicator = true,
-  max = 100,
-  min = 0,
   ref,
   trackStyle,
   value,
@@ -155,8 +153,6 @@ function SliderRoot({
       className={cn(styles.base(), className)}
       data-slot="slider"
       defaultValue={defaultValue}
-      max={max}
-      min={min}
       ref={ref}
       thumbAlignment="edge"
       value={value}

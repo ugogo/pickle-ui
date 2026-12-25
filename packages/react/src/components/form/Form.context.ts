@@ -1,3 +1,5 @@
+import type { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
+
 import * as React from 'react';
 import {
   get,
@@ -107,6 +109,27 @@ function useFieldState({ disabled, error, name }: FieldStateOptions) {
   };
 }
 
+/** The props that bind a `Checkbox` or a `Switch` to the form value under its name. */
+function useFieldToggle({ name, ...props }: CheckboxPrimitive.Root.Props) {
+  const field = useFieldValue({ defaultValue: props.defaultChecked ?? false, name });
+  const controlProps = useFieldControl({ disabled: props.disabled, name: field.name });
+
+  return {
+    ...controlProps,
+    checked: Boolean(field.value),
+    inputRef: field.ref,
+    name: field.name,
+    onBlur: (event) => {
+      field.onBlur();
+      props.onBlur?.(event);
+    },
+    onCheckedChange: (checked, eventDetails) => {
+      field.onChange(checked);
+      props.onCheckedChange?.(checked, eventDetails);
+    },
+  } satisfies CheckboxPrimitive.Root.Props;
+}
+
 /** The form value behind a controlled control, under the field's name. */
 function useFieldValue(props: { defaultValue?: unknown; name?: string }) {
   const { control } = useFormMethods();
@@ -149,6 +172,7 @@ export {
   useFieldControl,
   useFieldRegistration,
   useFieldState,
+  useFieldToggle,
   useFieldValue,
   useFormMethods,
 };

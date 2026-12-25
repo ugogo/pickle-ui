@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
   colorToString,
-  hexToRgb,
   hslToRgb,
   hsvToRgb,
   parseColorString,
@@ -12,18 +11,6 @@ import {
 } from './color';
 
 describe('hex <-> rgb', () => {
-  it('parses a primary hex to rgb', () => {
-    expect(hexToRgb('#ff0000')).toEqual({ a: 1, b: 0, g: 0, r: 255 });
-  });
-
-  it('applies an explicit alpha', () => {
-    expect(hexToRgb('#ff0000', 0.5)).toEqual({ a: 0.5, b: 0, g: 0, r: 255 });
-  });
-
-  it('falls back to black for an unparseable string', () => {
-    expect(hexToRgb('not-a-color')).toEqual({ a: 1, b: 0, g: 0, r: 0 });
-  });
-
   it('serializes rgb back to hex', () => {
     expect(rgbToHex({ a: 1, b: 0, g: 0, r: 255 })).toBe('#ff0000');
   });

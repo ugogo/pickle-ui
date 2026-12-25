@@ -11,9 +11,7 @@ import {
   type ColorFormat,
   colorFormats,
   colorToString,
-  hexToRgb,
   hslToRgb,
-  hsvToRgb,
   parseColorString,
   rgbToHex,
   rgbToHsl,
@@ -188,7 +186,7 @@ function ColorPicker({
 function ColorPickerAlphaSlider({ className, ...props }: React.ComponentProps<typeof Slider>) {
   const { color, disabled, hsv, setHsv } = useColorPickerContext();
 
-  const gradientColor = `rgb(${color.r}, ${color.g}, ${color.b})`;
+  const gradientColor = colorToString({ ...hsv, a: 1 }, 'rgb');
 
   return (
     <Slider
@@ -254,8 +252,6 @@ function ColorPickerArea({
     setHsv({ ...hsv, s: Math.round(x * 100), v: Math.round(y * 100) });
   }
 
-  const backgroundHue = hsvToRgb({ a: 1, h: hsv.h, s: 100, v: 100 });
-
   return useRender({
     defaultTagName: 'div',
     props: {
@@ -266,9 +262,7 @@ function ColorPickerArea({
           <div className={styles.areaClip()}>
             <div
               className={styles.areaLayer()}
-              style={{
-                backgroundColor: `rgb(${backgroundHue.r}, ${backgroundHue.g}, ${backgroundHue.b})`,
-              }}
+              style={{ backgroundColor: colorToString({ a: 1, h: hsv.h, s: 100, v: 100 }, 'rgb') }}
             />
             <div
               className={styles.areaLayer()}
@@ -379,9 +373,10 @@ function ColorPickerEyeDropper({ children, ...props }: React.ComponentProps<type
     try {
       const eyeDropper = new window.EyeDropper();
       const result = await eyeDropper.open();
+      const pickedColor = parseColorString(result.sRGBHex);
 
-      if (result.sRGBHex) {
-        context.setColor(hexToRgb(result.sRGBHex, context.color.a));
+      if (pickedColor) {
+        context.setColor({ ...pickedColor, a: context.color.a });
       }
     } catch (error) {
       console.warn('EyeDropper error:', error);
@@ -600,7 +595,7 @@ function ColorPickerInput({ className, withoutAlpha, ...props }: ColorPickerInpu
 function ColorPickerSwatch({ className, render, ...props }: DivProps) {
   const { color, disabled, format, hsv } = useColorPickerContext();
 
-  const colorString = `rgba(${color.r}, ${color.g}, ${color.b}, ${color.a})`;
+  const colorString = colorToString(hsv, 'rgb');
 
   return useRender({
     defaultTagName: 'div',

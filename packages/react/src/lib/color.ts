@@ -87,13 +87,6 @@ function parseHsbString(value: string): Hsv | null {
   };
 }
 
-export function hexToRgb(hex: string, alpha?: number): ColorValue {
-  const color = parse(hex);
-  const rgb = color ? toRgb(color) : undefined;
-
-  return rgb ? { ...fromCuloriRgb(rgb), a: alpha ?? 1 } : { r: 0, g: 0, b: 0, a: alpha ?? 1 };
-}
-
 export function isColorEqual(a: ColorValue, b: ColorValue) {
   return a.r === b.r && a.g === b.g && a.b === b.b && a.a === b.a;
 }

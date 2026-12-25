@@ -4,7 +4,6 @@ import {
   type ColorFormat,
   colorToString,
   type ColorValue,
-  hexToRgb,
   type HSVColorValue,
   hsvToRgb,
   isColorEqual,
@@ -33,7 +32,7 @@ interface ColorPickerStateProps {
 }
 
 function parseHsv(text: string, fallbackHue?: number) {
-  return rgbToHsv(parseColorString(text) ?? hexToRgb(text), fallbackHue);
+  return rgbToHsv(parseColorString(text) ?? { a: 1, b: 0, g: 0, r: 0 }, fallbackHue);
 }
 
 /** The color as HSV, which every other notation is computed from, and the ways to edit it. */
