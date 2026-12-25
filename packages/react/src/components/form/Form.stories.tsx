@@ -242,6 +242,7 @@ export const Fieldsets: StoryDefinition = {
   render: () => {
     const form = useForm({
       defaultValues: {
+        billingEmail: 'ada@example.com',
         email: '',
         list: ['eggs'],
         pantry: { butter: false, eggs: true, flour: false },
@@ -279,6 +280,12 @@ export const Fieldsets: StoryDefinition = {
           {groceries.map((item) => (
             <Form.Checkbox key={item.value} label={item.label} name={`pantry.${item.value}`} />
           ))}
+        </Form.Fieldset>
+
+        <Form.Fieldset description="Only the owner can edit it." disabled legend="Billing">
+          <Form.Field label="Email" name="billingEmail">
+            <Form.Input inputMode="email" />
+          </Form.Field>
         </Form.Fieldset>
       </Form>
     );
