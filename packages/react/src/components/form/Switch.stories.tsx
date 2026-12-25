@@ -77,7 +77,7 @@ export const InForm: StoryDefinition = {
     const form = useForm({ defaultValues: { productUpdates: true } });
 
     return (
-      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field description="About one email a month." name="productUpdates">
           <Form.Switch label="Email me about new features" />
         </Form.Field>

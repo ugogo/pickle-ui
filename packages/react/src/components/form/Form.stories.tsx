@@ -14,6 +14,7 @@ const meta = {
     'Form.Autocomplete': Form.Autocomplete,
     'Form.Button': Form.Button,
     'Form.Checkbox': Form.Checkbox,
+    'Form.CheckboxCards': Form.CheckboxCards,
     'Form.CheckboxGroup': Form.CheckboxGroup,
     'Form.Description': Form.Description,
     'Form.Error': Form.Error,
@@ -22,6 +23,7 @@ const meta = {
     'Form.Input': Form.Input,
     'Form.InputGroup': Form.InputGroup,
     'Form.Label': Form.Label,
+    'Form.RadioCards': Form.RadioCards,
     'Form.RadioGroup': Form.RadioGroup,
     'Form.Select': Form.Select,
     'Form.Switch': Form.Switch,
@@ -192,7 +194,7 @@ export const Default: StoryDefinition = {
 
         <Form.Field description="Pick a suggestion or type any city." label="City" name="city">
           <Form.Autocomplete items={['Amsterdam', 'Berlin', 'Lisbon', 'London', 'Paris', 'Rome']}>
-            <Form.Autocomplete.Input autoComplete="off" />
+            <Form.Autocomplete.Input />
             <Form.Autocomplete.Content>
               <Form.Autocomplete.List>
                 {(city: string) => (
@@ -238,8 +240,13 @@ export const Default: StoryDefinition = {
 /** `Form.CheckboxGroup` holds one array. `Form.Fieldset` groups several fields under a legend. */
 export const Fieldsets: StoryDefinition = {
   render: () => {
-    const form = useForm<{ email: string; list: string[]; pantry: string[]; phone: string }>({
-      defaultValues: { email: '', list: ['eggs'], pantry: [], phone: '' },
+    const form = useForm({
+      defaultValues: {
+        email: '',
+        list: ['eggs'],
+        pantry: { butter: false, eggs: true, flour: false },
+        phone: '',
+      },
     });
 
     const groceries = [
@@ -268,14 +275,9 @@ export const Fieldsets: StoryDefinition = {
           </Form.Field>
         </Form.Fieldset>
 
-        <Form.Fieldset
-          description="Controls with their own label need no field."
-          error="Pick at least one."
-          legend="Pantry"
-          name="pantry"
-        >
+        <Form.Fieldset description="Controls with their own label need no field." legend="Pantry">
           {groceries.map((item) => (
-            <Checkbox key={item.value} label={item.label} />
+            <Form.Checkbox key={item.value} label={item.label} name={`pantry.${item.value}`} />
           ))}
         </Form.Fieldset>
       </Form>

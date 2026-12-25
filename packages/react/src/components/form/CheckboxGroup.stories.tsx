@@ -123,7 +123,7 @@ export const InForm: StoryDefinition = {
     });
 
     return (
-      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field description="For account alerts." label="Notify me by" name="channels">
           <Form.CheckboxGroup>
             <Checkbox label="Email" value="email" />
