@@ -257,6 +257,7 @@ function ColorPickerAlphaSlider(props: ColorPickerChannelSliderProps) {
 
 function ColorPickerArea({
   'aria-label': ariaLabel = 'Saturation and brightness',
+  'aria-roledescription': ariaRoleDescription = '2D color area',
   className,
   getAriaValueText = (saturation, brightness) =>
     `Saturation ${saturation}%, brightness ${brightness}%`,
@@ -316,6 +317,7 @@ function ColorPickerArea({
             aria-disabled={disabled || undefined}
             aria-label={ariaLabel}
             aria-readonly={readOnly || undefined}
+            aria-roledescription={ariaRoleDescription}
             aria-valuemax={100}
             aria-valuemin={0}
             aria-valuenow={saturation}
