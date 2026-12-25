@@ -16,7 +16,6 @@ const textarea = tv({
     ],
   },
   variants: {
-    // First, so the size's padding comes after the frame's classes.
     framed: {
       false: { base: 'outline-none' },
       true: { base: field.frame },

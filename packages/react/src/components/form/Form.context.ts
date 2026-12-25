@@ -10,7 +10,6 @@ import {
 } from 'react-hook-form';
 
 type FieldStateOptions = {
-  /** The field's or control's own `disabled`. */
   disabled?: boolean;
   /** A message that replaces React Hook Form's. */
   error?: React.ReactNode;

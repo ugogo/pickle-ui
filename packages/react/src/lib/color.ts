@@ -1,14 +1,9 @@
 /**
- * Color helpers for the color picker.
- *
- * culori performs every color-space conversion and string parse. The functions
- * here are thin adapters that translate between culori's normalized shape
- * (`{ mode, r/g/b: 0–1, alpha: 0–1 }`) and the integer/percentage shape the UI
- * works in (`ColorValue` with 0–255 channels, HSL/HSV in degrees/percent), plus
- * rounding and null-hue handling for greys.
+ * culori's channels go from 0 to 1. The picker's are 0–255 for RGB, and degrees and percent for
+ * HSL and HSV.
  */
 
-/* eslint-disable perfectionist/sort-objects, perfectionist/sort-object-types, perfectionist/sort-interfaces, perfectionist/sort-modules, perfectionist/sort-switch-case -- color values read best in their conventional order (RGBA/HSVA channels, culori's mode-first shape, rgb↔x conversion pairs, format precedence) rather than alphabetically. */
+/* eslint-disable perfectionist/sort-objects, perfectionist/sort-object-types, perfectionist/sort-interfaces, perfectionist/sort-modules, perfectionist/sort-switch-case -- color channels read best in their usual order. */
 
 import { converter, formatHex, type Hsv, parse, type Rgb } from 'culori';
 

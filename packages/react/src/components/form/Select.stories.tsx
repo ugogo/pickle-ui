@@ -196,7 +196,8 @@ function RoleItem({ label, value }: { label: string; value: string }) {
 
 /**
  * `Select` reads the trigger's labels from the `Select.Item`s among its children. It can't
- * see the ones inside a component of your own, here `RoleItem`: pass them as `items`.
+ * see the ones inside a component of your own, here `RoleItem`: pass them as `items`, as for a
+ * long list.
  */
 export const CustomItems: StoryDefinition = {
   render: () => (

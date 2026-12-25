@@ -245,11 +245,7 @@ function SelectValue({ className, ...props }: SelectValueProps) {
   );
 }
 
-/**
- * The trigger shows an item's label from `items`, which defaults to the `Select.Item`s found
- * among the children. Pass `items` when the items sit in a component of your own, or when the
- * list is long.
- */
+/** Picks one value from a list that opens from a button. */
 const Select = Object.assign(SelectRoot, {
   Content: SelectContent,
   Group: SelectGroup,

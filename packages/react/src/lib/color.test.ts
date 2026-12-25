@@ -47,7 +47,6 @@ describe('rgb <-> hsv', () => {
     }
   });
 
-  // Without a fallback hue, an achromatic color reports hue 0.
   it('reports hue 0 for white (achromatic)', () => {
     expect(rgbToHsv({ a: 1, b: 255, g: 255, r: 255 })).toEqual({
       a: 1,
@@ -115,7 +114,6 @@ describe('colorToString', () => {
 
 describe('rgbToHsv hue preservation', () => {
   it('uses the fallback hue for an achromatic color', () => {
-    // White has no intrinsic hue; without a fallback it reports 0.
     expect(rgbToHsv({ a: 1, b: 255, g: 255, r: 255 }, 200)).toEqual({
       a: 1,
       h: 200,

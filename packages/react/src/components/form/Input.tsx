@@ -17,7 +17,7 @@ const input = tv({
   // Unlike coss, one element: an inset shadow draws the highlight a wrapper held.
   slots: {
     base: [
-      'w-full min-w-0',
+      'w-full min-w-0 leading-none',
       'placeholder:text-muted-foreground/72',
       // The browser's autofill colors are `!important`, so clip its background and repaint the text.
       'autofill:bg-clip-text',
@@ -25,11 +25,10 @@ const input = tv({
     ],
   },
   variants: {
-    // First, so the file input's color replaces the frame's. `leading-none` comes after the frame,
-    // whose `text-sm` would drop it.
+    // First, so the file input's color replaces the frame's.
     framed: {
-      false: { base: 'leading-none outline-none' },
-      true: { base: [field.frame, 'leading-none'] },
+      false: { base: 'outline-none' },
+      true: { base: field.frame },
     },
     // Matches the `Button` height for the same size, so they line up side by side.
     size: {

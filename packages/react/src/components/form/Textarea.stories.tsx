@@ -56,7 +56,6 @@ function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
-/** Grows with its content from three lines, and takes the width of its container. */
 export const Default: StoryDefinition = {
   args: { 'aria-label': 'Message', placeholder: 'Write a message' },
 };
