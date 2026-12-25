@@ -66,7 +66,7 @@ The table covers the choices that are easy to get wrong. `references/components.
 - **Position a popup on `Content`** with `side`, `align`, `sideOffset` or `alignOffset` (`Popover`, `Menu`, `Tooltip`, `Select`, `Autocomplete`). `Drawer` takes `side` on the root. Render any overlay into your own container with `portalProps={{ container }}`.
 - **A long body goes in `Panel`** (`Dialog`, `Drawer`, `BottomSheet`), which scrolls between the header and the footer.
 - **`Toast` renders nothing in place**: mount one `Toast.Provider` near the root, then call `Toast.useToast().add({ title, description, type })`.
-- **`BottomSheet` closes on a swipe down.** A swipe in its `Footer` never closes it. Before you set `snapPoints`, read the comments in `src/components/BottomSheet.tsx`: list them from the lowest to the highest, and put `data-base-ui-swipe-ignore` on content outside the `Panel` that holds a field.
+- **`BottomSheet` closes on a swipe down.** A swipe in its `Footer` never closes it. Before you set `snapPoints`, read the `SnapPoints` story in `src/components/BottomSheet.stories.tsx`: list them from the lowest to the highest, and put `data-base-ui-swipe-ignore` on content outside the `Panel` that holds a field.
 
 ### Forms
 

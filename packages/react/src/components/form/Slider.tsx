@@ -65,7 +65,7 @@ type SliderProps = SliderPrimitive.Root.Props & {
   classNames?: Partial<Record<'control' | 'indicator' | 'thumb' | 'track', string>>;
   getAriaLabel?: SliderPrimitive.Thumb.Props['getAriaLabel'];
   getAriaValueText?: SliderPrimitive.Thumb.Props['getAriaValueText'];
-  /** Draws the filled track. `false` for a custom track, as in the color picker. Defaults to `true`. */
+  /** Draws the filled track. `false` for a custom one, as in the color picker. Defaults to `true`. */
   indicator?: boolean;
   trackStyle?: CSSProperties;
 };

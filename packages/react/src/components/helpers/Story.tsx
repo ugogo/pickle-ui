@@ -100,7 +100,7 @@ function Layout({
   title: string;
 }) {
   return (
-    <div className="bg-background text-foreground min-h-screen font-sans" data-story-review="">
+    <div data-story-review="">
       <div className={cn('mx-auto px-8 py-12', className)}>
         <header className="mb-12">
           <Text as="h1" variant="h1">
@@ -167,7 +167,7 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
                   {row.label}
                 </Text>
                 {row.description ? (
-                  <Text as="div" className="mt-1 max-w-40" tone="muted" variant="small">
+                  <Text as="div" className="mt-1" tone="muted" variant="small">
                     {row.description}
                   </Text>
                 ) : null}
