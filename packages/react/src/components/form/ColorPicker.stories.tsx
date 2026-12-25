@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import * as React from 'react';
 
+import { colorFormats } from '../../lib/color';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { ColorPicker } from './ColorPicker';
 
@@ -24,77 +25,55 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const FORMAT_ROWS = [
+const PICKER_ROWS = [
   { key: 'hex', label: 'HEX' },
   { key: 'rgb', label: 'RGB' },
   { key: 'hsl', label: 'HSL' },
   { key: 'hsb', label: 'HSB' },
   { description: 'Keyboard focus on the area thumb, in HEX', key: 'focus', label: 'Focus' },
-];
-
-const PICKER_COLUMNS = [
-  { description: 'Controlled by value', key: 'popover', label: 'Popover' },
-  { description: 'inline', key: 'inline', label: 'Inline' },
-];
-
-const TRIGGER_COLUMNS = [
-  { description: 'Opens, but edits nothing', key: 'readOnly', label: 'Read-only' },
+  { key: 'readOnly', label: 'Read-only' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
-const TRIGGER_ROWS = [{ key: 'hex', label: 'Trigger' }];
-
-type ColorFormat = 'hex' | 'hsb' | 'hsl' | 'rgb';
+const PICKER_COLUMNS = [
+  { key: 'popover', label: 'Popover' },
+  { description: 'inline', key: 'inline', label: 'Inline' },
+];
 
 function ColorPickerMatrixCell({ column, row }: ComponentMatrixCellProps) {
+  const pickerProps = {
+    defaultFormat: colorFormats.find((format) => format === row.key),
+    defaultValue: '#3b82f6',
+    disabled: row.key === 'disabled',
+    readOnly: row.key === 'readOnly',
+  };
+
   return (
     // Targeted by `Review`'s pseudo-states parameter.
     <div data-pseudo-focus={row.key === 'focus' || undefined}>
-      <PickerPreview format={row.key === 'focus' ? 'hex' : row.key} mode={column.key} />
+      {column.key === 'inline' ? (
+        <ColorPicker {...pickerProps} inline>
+          <ColorPicker.Content className="border-border rounded-md border">
+            <PickerControls />
+          </ColorPicker.Content>
+        </ColorPicker>
+      ) : (
+        <Story.Frame className="flex h-96 items-start justify-center pt-4">
+          {(container) => (
+            <ColorPicker {...pickerProps} modal={false} open>
+              <ColorPicker.Trigger className="w-52 justify-start gap-2" variant="outline">
+                <ColorPicker.Swatch className="size-5" />
+                Pick a color
+              </ColorPicker.Trigger>
+              <ColorPicker.Content initialFocus={false} portalProps={{ container }}>
+                <PickerControls />
+              </ColorPicker.Content>
+            </ColorPicker>
+          )}
+        </Story.Frame>
+      )}
     </div>
   );
-}
-
-function formatColor(hex: string, format: ColorFormat) {
-  const [r, g, b] =
-    hex
-      .replace('#', '')
-      .match(/.{2}/g)
-      ?.map((channel) => Number.parseInt(channel, 16)) ?? [];
-
-  if (r === undefined || g === undefined || b === undefined) {
-    return hex;
-  }
-
-  if (format === 'rgb') {
-    return `rgb(${r}, ${g}, ${b})`;
-  }
-
-  const max = Math.max(r, g, b) / 255;
-  const min = Math.min(r, g, b) / 255;
-  const diff = max - min;
-  const lightness = (max + min) / 2;
-  const saturation =
-    diff === 0 ? 0 : diff / (format === 'hsl' ? 1 - Math.abs(2 * lightness - 1) : max);
-  const hue =
-    diff === 0
-      ? 0
-      : max === r / 255
-        ? ((g / 255 - b / 255) / diff) % 6
-        : max === g / 255
-          ? (b / 255 - r / 255) / diff + 2
-          : (r / 255 - g / 255) / diff + 4;
-  const degrees = Math.round((hue < 0 ? hue + 6 : hue) * 60);
-
-  if (format === 'hsl') {
-    return `hsl(${degrees}, ${Math.round(saturation * 100)}%, ${Math.round(lightness * 100)}%)`;
-  }
-
-  if (format === 'hsb') {
-    return `hsb(${degrees}, ${Math.round(saturation * 100)}%, ${Math.round(max * 100)}%)`;
-  }
-
-  return hex;
 }
 
 function PickerControls() {
@@ -113,71 +92,6 @@ function PickerControls() {
         <ColorPicker.Input />
       </div>
     </>
-  );
-}
-
-function PickerPreview({ format, mode }: { format: string; mode: string }) {
-  const initialColor = mode === 'disabled' ? '#94a3b8' : '#3b82f6';
-  const colorFormat = format as ColorFormat;
-  const [color, setColor] = React.useState(() => formatColor(initialColor, colorFormat));
-
-  if (mode === 'inline') {
-    return (
-      <div className="flex flex-col gap-3">
-        <ColorPicker
-          defaultFormat={colorFormat}
-          defaultValue={initialColor}
-          inline
-          onValueChange={setColor}
-        >
-          <ColorPicker.Content className="border-border rounded-md border">
-            <PickerControls />
-          </ColorPicker.Content>
-        </ColorPicker>
-      </div>
-    );
-  }
-
-  if (mode === 'popover') {
-    return (
-      <Story.Frame className="flex h-96 items-start justify-center pt-4">
-        {(container) => (
-          <ColorPicker
-            defaultFormat={colorFormat}
-            modal={false}
-            onValueChange={setColor}
-            open
-            value={color}
-          >
-            <ColorPicker.Trigger className="w-52 justify-start gap-2" variant="outline">
-              <ColorPicker.Swatch className="size-5" />
-              <span className="font-mono">{color}</span>
-            </ColorPicker.Trigger>
-            <ColorPicker.Content initialFocus={false} portalProps={{ container }}>
-              <PickerControls />
-            </ColorPicker.Content>
-          </ColorPicker>
-        )}
-      </Story.Frame>
-    );
-  }
-
-  return (
-    <ColorPicker
-      defaultFormat={colorFormat}
-      disabled={mode === 'disabled'}
-      onValueChange={setColor}
-      readOnly={mode === 'readOnly'}
-      value={color}
-    >
-      <ColorPicker.Trigger className="w-52 justify-start gap-2" variant="outline">
-        <ColorPicker.Swatch className="size-5" />
-        <span className="font-mono">{color}</span>
-      </ColorPicker.Trigger>
-      <ColorPicker.Content>
-        <PickerControls />
-      </ColorPicker.Content>
-    </ColorPicker>
   );
 }
 
@@ -251,18 +165,7 @@ export const Review: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-6xl" title="ColorPicker">
       <Story.Section title="Variants and states">
-        <Story.Matrix
-          Cell={ColorPickerMatrixCell}
-          columns={PICKER_COLUMNS}
-          rows={FORMAT_ROWS}
-          title="Picker"
-        />
-        <Story.Matrix
-          Cell={ColorPickerMatrixCell}
-          columns={TRIGGER_COLUMNS}
-          rows={TRIGGER_ROWS}
-          title="Trigger"
-        />
+        <Story.Matrix Cell={ColorPickerMatrixCell} columns={PICKER_COLUMNS} rows={PICKER_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

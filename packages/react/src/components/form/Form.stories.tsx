@@ -9,7 +9,6 @@ import { Checkbox } from './Checkbox';
 import { Form, type FormFieldProps } from './Form';
 
 const meta = {
-  args: {},
   component: Form,
   subcomponents: {
     'Form.Autocomplete': Form.Autocomplete,
@@ -76,9 +75,7 @@ const FIELDS: Record<string, { label: string; value: string | string[] }> = {
   textarea: { label: 'Bio', value: 'Mathematician.' },
 };
 
-const CASE_PROPS = Object.fromEntries(
-  CASE_COLUMNS.map((column) => [column.key, column.props]),
-) as Record<string, Partial<FormFieldProps>>;
+const CASE_PROPS = Object.fromEntries(CASE_COLUMNS.map(({ key, props }) => [key, props]));
 
 function FieldControl({ control }: { control: string }) {
   if (control === 'textarea') {
@@ -282,12 +279,6 @@ export const Fieldsets: StoryDefinition = {
           {groceries.map((item) => (
             <Checkbox key={item.value} label={item.label} />
           ))}
-        </Form.Fieldset>
-
-        <Form.Fieldset disabled legend="Disabled">
-          <Form.Field label="Email" name="email">
-            <Form.Input inputMode="email" />
-          </Form.Field>
         </Form.Fieldset>
       </Form>
     );

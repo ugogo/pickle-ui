@@ -4,7 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { cn } from '../../lib/utils';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Text } from '../Text';
 import { Form } from './Form';
@@ -148,10 +147,7 @@ function ThemeSelect({ disabled, invalid, triggerClassName, value }: ThemeSelect
   return (
     <Select defaultValue={value} disabled={disabled}>
       <Select.Label className="sr-only">Theme</Select.Label>
-      <Select.Trigger
-        aria-invalid={invalid || undefined}
-        className={cn('w-full', triggerClassName)}
-      >
+      <Select.Trigger aria-invalid={invalid || undefined} className={triggerClassName}>
         <Select.Value placeholder="Theme" />
       </Select.Trigger>
       <Select.Content>
@@ -269,7 +265,6 @@ export const Review: StoryDefinition = {
       <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={SelectMatrixCell}
-          cellClassName="*:w-full"
           columns={STATE_COLUMNS}
           rows={SELECT_ROWS}
           title="Trigger"

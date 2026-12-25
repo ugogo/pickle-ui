@@ -6,7 +6,6 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { cn } from '../../lib/utils';
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Form } from './Form';
@@ -72,7 +71,7 @@ const SIZE_COLUMNS = [
 const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];
 
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const className = cn('w-full', column.key === 'hover' && 'pseudo-hover');
+  const className = column.key === 'hover' ? 'pseudo-hover' : undefined;
   const inputProps = {
     'aria-invalid': row.key === 'invalid' || undefined,
     className: column.key === 'focus' ? 'pseudo-focus-visible' : undefined,
@@ -118,27 +117,23 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     );
   }
 
-  if (row.key === 'textarea') {
-    return (
-      <InputGroup className={className}>
-        <InputGroup.Textarea aria-label="Message" placeholder="Write a message…" {...inputProps} />
-        <InputGroup.Addon align="block-end">
-          <InputGroup.Text>Draft</InputGroup.Text>
-          <Button className="ms-auto" disabled={inputProps.disabled} size="sm">
-            Send
-          </Button>
-        </InputGroup.Addon>
-      </InputGroup>
-    );
-  }
-
-  return null;
+  return (
+    <InputGroup className={className}>
+      <InputGroup.Textarea aria-label="Message" placeholder="Write a message…" {...inputProps} />
+      <InputGroup.Addon align="block-end">
+        <InputGroup.Text>Draft</InputGroup.Text>
+        <Button className="ms-auto" disabled={inputProps.disabled} size="sm">
+          Send
+        </Button>
+      </InputGroup.Addon>
+    </InputGroup>
+  );
 }
 
 function PasswordInputGroupCell({
   groupClassName,
   ...inputProps
-}: InputGroupInputProps & { groupClassName: string }) {
+}: InputGroupInputProps & { groupClassName: string | undefined }) {
   const [showPassword, setShowPassword] = React.useState(false);
 
   return (
@@ -169,7 +164,7 @@ function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
   const size = column.key as 'lg' | 'md' | 'sm';
 
   return (
-    <InputGroup className="w-full">
+    <InputGroup>
       <InputGroup.Input aria-label={`Search, ${size}`} placeholder="Search…" size={size} />
       <InputGroup.Addon>
         <IconSearch aria-hidden size={16} />
