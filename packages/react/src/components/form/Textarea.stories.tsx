@@ -72,7 +72,7 @@ export const InForm: StoryDefinition = {
     });
 
     return (
-      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
           <Form.Textarea placeholder="Tell us about yourself" />
         </Form.Field>
