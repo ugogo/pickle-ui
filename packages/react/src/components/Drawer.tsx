@@ -114,9 +114,7 @@ type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
   closeLabel?: string;
   /** Props for Base UI's `Drawer.Portal`, such as `container` or `keepMounted`. */
   portalProps?: DrawerPrimitive.Portal.Props;
-  /**
-   * Renders a close icon button in the top-right corner. Defaults to `false`.
-   */
+  /** Renders a close icon button in the top-right corner. Defaults to `false`. */
   showCloseButton?: boolean;
   /** Maximum width of the drawer. Defaults to `md`. */
   size?: DrawerSize;
@@ -270,7 +268,6 @@ const Drawer = Object.assign(DrawerRoot, {
   Trigger: DrawerTrigger,
 });
 
-// The parts `BottomSheet` builds on; `entries/drawer.ts` exports only `Drawer`.
 export { Drawer, DrawerBackdrop, DrawerCloseButton };
 export type {
   DrawerCloseProps,

@@ -86,8 +86,8 @@ function AlertCell({ column, row }: ComponentMatrixCellProps) {
 }
 
 /**
- * `role="alert"` announces a failure that follows a user action. A notice that
- * is on the page from the start takes no role.
+ * `role="alert"` announces a failure that follows a user action, `role="status"`
+ * a confirmation. A notice that is on the page from the start takes no role.
  */
 export const Default: StoryDefinition = {
   render: () => (

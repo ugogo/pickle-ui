@@ -95,11 +95,6 @@ function ContentCell({ row }: ComponentMatrixCellProps) {
   );
 }
 
-/**
- * A `Form` around the header, panel and footer, so `Form.Button` in the footer
- * submits it. `contents` (and no `space-y`) keeps the three parts laid out
- * by the dialog.
- */
 function FormContent() {
   const form = useForm<z.infer<typeof profileSchema>>({
     defaultValues: { name: 'Ada Lovelace', username: 'ada' },

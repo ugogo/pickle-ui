@@ -180,7 +180,6 @@ function ToastProvider({
   );
 }
 
-/** A single toast; `Toast.Provider` renders one per queued toast. */
 function ToastRoot({
   closeLabel,
   swipeDirection,
@@ -240,10 +239,7 @@ function useToast() {
   return ToastPrimitive.useToastManager();
 }
 
-/**
- * Toasts are added imperatively, so `Toast` groups the provider and the two
- * ways to reach its manager rather than rendering a toast itself.
- */
+/** A short message that reports a result, stacked in a corner of the window. */
 const Toast = {
   manager: toastManager,
   Provider: ToastProvider,
