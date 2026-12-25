@@ -1,5 +1,3 @@
-'use client';
-
 import { Field } from '@base-ui/react/field';
 import { Radio as RadioPrimitive } from '@base-ui/react/radio';
 import * as React from 'react';
@@ -19,7 +17,7 @@ const radioCards = tv({
       'transition-[border-color] duration-(--duration-normal) ease-out-strong',
       'dark:not-data-checked:bg-input/32',
       'data-checked:border-primary',
-      'after:bg-primary after:size-2 after:rounded-full after:content-[""]',
+      'after:bg-primary after:size-2 after:rounded-full',
       'after:transition-[scale,opacity] after:duration-(--duration-normal)',
       'after:ease-out-strong',
       'motion-reduce:transition-none motion-reduce:after:transition-none',
@@ -59,7 +57,6 @@ function RadioCardsItem(props: RadioCardsItemProps) {
   return <Field.Root render={<RadioCardsItemControl {...props} />} />;
 }
 
-// Unlike other items, 400 rather than `font-medium`: the card holds running text as well as a name.
 function RadioCardsItemControl({ className, ...props }: RadioCardsItemProps) {
   return (
     <RadioPrimitive.Root

@@ -12,7 +12,7 @@ const toggle = tv({
     base: [
       field.control,
       'h-[calc(var(--thumb-size)+4px)] w-[calc(var(--thumb-size)*2)] rounded-full p-0.5',
-      'transition-[background-color,box-shadow] duration-(--duration-normal)',
+      'transition-[background-color] duration-(--duration-normal)',
       '[--thumb-size:--spacing(4)]',
       'data-checked:bg-primary',
       'data-unchecked:bg-input',

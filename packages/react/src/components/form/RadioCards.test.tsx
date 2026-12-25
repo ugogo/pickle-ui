@@ -70,7 +70,7 @@ describe('RadioCards', () => {
   it('renders its parts with their slots, the card being the radio', () => {
     const { container } = render(
       <RadioCards className="grid-cols-2" defaultValue="pro">
-        <RadioCards.Item className="items-start" value="pro">
+        <RadioCards.Item className="items-center" value="pro">
           <RadioCards.Indicator />
           Pro
         </RadioCards.Item>
@@ -80,7 +80,7 @@ describe('RadioCards', () => {
 
     expect(container.querySelector('[data-slot=radio-cards]')).toHaveClass('grid', 'grid-cols-2');
     expect(card).toHaveAttribute('data-slot', 'radio-card');
-    expect(card).toHaveClass('items-start');
+    expect(card).toHaveClass('items-center');
     expect(card.querySelector('[data-slot=radio-card-indicator]')).toHaveAttribute('data-checked');
   });
 
