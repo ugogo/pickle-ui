@@ -1,5 +1,17 @@
 # @pickle-ui/react-native
 
+## 1.0.0-beta.20
+
+### Minor Changes
+
+- 001ee11: Add `Autocomplete` and `Form.Autocomplete`, with the web's parts: a text input that lists suggestions as the user types. The list follows its input while the screen scrolls or the keyboard opens, and a pick keeps the keyboard up.
+
+### Patch Changes
+
+- 001ee11: Draw the close icon of `Dialog` and `BottomSheet` at the web's size: it was a quarter larger.
+- Updated dependencies [001ee11]
+  - @pickle-ui/tokens@1.0.0-beta.12
+
 ## 1.0.0-beta.19
 
 ### Minor Changes
