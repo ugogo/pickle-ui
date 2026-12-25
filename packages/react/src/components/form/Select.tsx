@@ -1,11 +1,9 @@
-'use client';
-
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
-import { cn } from '../../lib/utils';
+import { cnState } from '../../lib/utils';
 import { field } from '../styles/field';
 import { popup } from '../styles/popup';
 import { touch } from '../styles/touch';
@@ -15,6 +13,7 @@ const select = tv({
     // The list scrolls, not the popup, as in coss: Base UI shows the scroll arrows from the list.
     content: [popup.surface, 'relative min-w-36 overflow-hidden'],
     item: [popup.item, 'pe-8'],
+    itemText: 'flex items-center gap-2',
     list: 'max-h-(--available-height) scroll-py-6 overflow-y-auto p-1',
     positioner: 'z-50',
     scrollDownButton: [
@@ -39,7 +38,11 @@ const select = tv({
       "[&_svg:not([class*='size-'])]:size-4",
     ],
     triggerIcon: 'text-muted-foreground',
-    value: 'min-w-0 flex-1 truncate text-start',
+    value: [
+      'min-w-0 flex-1 truncate text-start',
+      // The label of an item with an icon: inline, since a flex box draws no ellipsis.
+      '*:[svg]:me-1.5 *:[svg]:inline',
+    ],
   },
   variants: {
     position: {
@@ -118,7 +121,7 @@ function SelectContent({
         sideOffset={sideOffset}
       >
         <SelectPrimitive.Popup
-          className={cn(styles.content({ position }), className)}
+          className={cnState(styles.content({ position }), className)}
           data-slot="select-content"
           {...props}
         >
@@ -150,7 +153,7 @@ function SelectGroup(props: SelectGroupProps) {
 function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
   return (
     <SelectPrimitive.GroupLabel
-      className={cn(popup.groupLabel, className)}
+      className={cnState(popup.groupLabel, className)}
       data-slot="select-group-label"
       {...props}
     />
@@ -160,7 +163,7 @@ function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
 function SelectItem({ children, className, ...props }: SelectItemProps) {
   return (
     <SelectPrimitive.Item
-      className={cn(styles.item(), className)}
+      className={cnState(styles.item(), className)}
       data-slot="select-item"
       {...props}
     >
@@ -169,7 +172,7 @@ function SelectItem({ children, className, ...props }: SelectItemProps) {
           <IconCheck />
         </SelectPrimitive.ItemIndicator>
       </span>
-      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemText className={styles.itemText()}>{children}</SelectPrimitive.ItemText>
     </SelectPrimitive.Item>
   );
 }
@@ -177,7 +180,7 @@ function SelectItem({ children, className, ...props }: SelectItemProps) {
 function SelectLabel({ className, ...props }: SelectLabelProps) {
   return (
     <SelectPrimitive.Label
-      className={cn(field.label, className)}
+      className={cnState(field.label, className)}
       data-slot="select-label"
       {...props}
     />
@@ -199,7 +202,7 @@ function SelectRoot<Value, Multiple extends boolean | undefined = false>({
 function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   return (
     <SelectPrimitive.Separator
-      className={cn(popup.separator, className)}
+      className={cnState(popup.separator, className)}
       data-slot="select-separator"
       {...props}
     />
@@ -209,7 +212,7 @@ function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
 function SelectTrigger({ children, className, ...props }: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
-      className={cn(styles.trigger(), className)}
+      className={cnState(styles.trigger(), className)}
       data-slot="select-trigger"
       {...props}
     >
@@ -224,7 +227,7 @@ function SelectTrigger({ children, className, ...props }: SelectTriggerProps) {
 function SelectValue({ className, ...props }: SelectValueProps) {
   return (
     <SelectPrimitive.Value
-      className={cn(styles.value(), className)}
+      className={cnState(styles.value(), className)}
       data-slot="select-value"
       {...props}
     />

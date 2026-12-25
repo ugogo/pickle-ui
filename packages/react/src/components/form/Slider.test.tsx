@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 
 import { Slider } from './Slider';
@@ -28,5 +29,44 @@ describe('Slider', () => {
 
     expect(screen.getByLabelText('Price minimum')).toBeInTheDocument();
     expect(screen.getByLabelText('Price maximum')).toBeInTheDocument();
+  });
+
+  it('renders from a Server Component, which can pass no function to Base UI', () => {
+    const functionProps = (node: React.ReactNode): string[] =>
+      React.Children.toArray(node).flatMap((child) => {
+        if (!React.isValidElement<{ children?: React.ReactNode }>(child)) return [];
+
+        return [
+          ...Object.entries(child.props)
+            .filter(([, value]) => typeof value === 'function')
+            .map(([name]) => name),
+          ...functionProps(child.props.children),
+        ];
+      });
+
+    // Called, not rendered: a Server Component hands Base UI the tree it returns.
+    expect(functionProps(Slider({ 'aria-label': 'Volume', defaultValue: 40 }))).toEqual([]);
+  });
+});
+
+describe('Slider.Marks', () => {
+  const labels = (container: HTMLElement) =>
+    [...container.querySelectorAll('[data-slot=slider-marks] > span')].map(
+      (mark) => mark.textContent,
+    );
+
+  it('draws every tick of a fractional step, without float noise', () => {
+    const { container, rerender } = render(<Slider.Marks max={0.3} step={0.1} />);
+
+    expect(labels(container)).toEqual(['0', '0.1', '0.2', '0.3']);
+
+    rerender(<Slider.Marks max={0.3} min={-0.3} step={0.1} />);
+    expect(labels(container)).toEqual(['-0.3', '-0.2', '-0.1', '0', '0.1', '0.2', '0.3']);
+  });
+
+  it('takes the props of its element', () => {
+    render(<Slider.Marks data-testid="marks" id="scale" max={2} />);
+
+    expect(screen.getByTestId('marks')).toHaveAttribute('id', 'scale');
   });
 });

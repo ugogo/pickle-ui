@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { IconMoon, IconSun } from '@tabler/icons-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
@@ -70,6 +71,7 @@ const SELECT_ROWS = [
 const POPUP_COLUMNS = [
   { description: 'Every state of an item', key: 'items', label: 'Items' },
   { description: 'Select.GroupLabel and Select.Separator', key: 'groups', label: 'Groups' },
+  { description: 'An icon in Select.Item', key: 'icons', label: 'Icons' },
 ];
 
 const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
@@ -104,7 +106,7 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
             <Select.Value />
           </Select.Trigger>
           <Select.Content portalProps={{ container }}>
-            {column.key === 'items' ? (
+            {column.key === 'items' && (
               <>
                 <Select.Item value="light">Light, selected</Select.Item>
                 <Select.Item data-highlighted="" value="dark">
@@ -114,7 +116,8 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
                   System, disabled
                 </Select.Item>
               </>
-            ) : (
+            )}
+            {column.key === 'groups' && (
               <>
                 <Select.Group>
                   <Select.GroupLabel>Theme</Select.GroupLabel>
@@ -126,6 +129,18 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
                   <Select.GroupLabel>Automatic</Select.GroupLabel>
                   <Select.Item value="system">System</Select.Item>
                 </Select.Group>
+              </>
+            )}
+            {column.key === 'icons' && (
+              <>
+                <Select.Item value="light">
+                  <IconSun />
+                  Light
+                </Select.Item>
+                <Select.Item value="dark">
+                  <IconMoon />
+                  Dark
+                </Select.Item>
               </>
             )}
           </Select.Content>

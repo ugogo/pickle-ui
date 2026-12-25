@@ -1,9 +1,9 @@
-import type { CSSProperties } from 'react';
+import type { ComponentProps, CSSProperties } from 'react';
 
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 
 import { tv } from '../../lib/tv';
-import { cn } from '../../lib/utils';
+import { cnState } from '../../lib/utils';
 
 const slider = tv({
   slots: {
@@ -52,8 +52,7 @@ const styles = slider();
 
 type SliderLabelProps = SliderPrimitive.Label.Props;
 
-type SliderMarksProps = {
-  className?: string;
+type SliderMarksProps = ComponentProps<'div'> & {
   labelInterval?: number;
   max?: number;
   min?: number;
@@ -72,10 +71,16 @@ type SliderProps = SliderPrimitive.Root.Props & {
 
 type SliderValueProps = SliderPrimitive.Value.Props;
 
+function getThumbLabel(label: string, index: number, count: number) {
+  if (count === 1) return label;
+
+  return `${label} ${index === 0 ? 'minimum' : index === count - 1 ? 'maximum' : index + 1}`;
+}
+
 function SliderLabel({ className, ...props }: SliderLabelProps) {
   return (
     <SliderPrimitive.Label
-      className={cn(styles.label(), className)}
+      className={cnState(styles.label(), className)}
       data-slot="slider-label"
       {...props}
     />
@@ -88,12 +93,13 @@ function SliderMarks({
   max = 100,
   min = 0,
   step = 1,
+  ...props
 }: SliderMarksProps) {
-  const tickCount = Math.floor((max - min) / step) + 1;
-  const ticks = Array.from({ length: tickCount }, (_, index) => min + index * step);
+  const tickCount = Math.floor(trimFloat((max - min) / step)) + 1;
+  const ticks = Array.from({ length: tickCount }, (_, index) => trimFloat(min + index * step));
 
   return (
-    <div aria-hidden className={styles.marks({ className })}>
+    <div aria-hidden className={styles.marks({ className })} data-slot="slider-marks" {...props}>
       {ticks.map((tick, index) => {
         const showLabel = index % labelInterval === 0;
 
@@ -125,19 +131,11 @@ function SliderRoot({
 }: SliderProps) {
   const resolved = value ?? defaultValue;
   const thumbCount = Array.isArray(resolved) ? resolved.length : 1;
-  const getThumbAriaLabel =
-    getAriaLabel ??
-    (typeof ariaLabel === 'string'
-      ? (index: number) =>
-          thumbCount > 1
-            ? `${ariaLabel} ${index === 0 ? 'minimum' : index === thumbCount - 1 ? 'maximum' : index + 1}`
-            : ariaLabel
-      : undefined);
 
   return (
     <SliderPrimitive.Root
       aria-labelledby={ariaLabelledBy}
-      className={cn(styles.base(), className)}
+      className={cnState(styles.base(), className)}
       data-slot="slider"
       defaultValue={defaultValue}
       thumbAlignment="edge"
@@ -163,10 +161,12 @@ function SliderRoot({
           {Array.from({ length: thumbCount }, (_, index) => (
             <SliderPrimitive.Thumb
               aria-describedby={ariaDescribedBy}
+              // A string, not a function: a Server Component can't pass one to Base UI.
+              aria-label={ariaLabel && getThumbLabel(ariaLabel, index, thumbCount)}
               aria-labelledby={ariaLabelledBy}
               className={styles.thumb({ className: classNames?.thumb })}
               data-slot="slider-thumb"
-              getAriaLabel={getThumbAriaLabel}
+              getAriaLabel={getAriaLabel}
               getAriaValueText={getAriaValueText}
               index={index}
               key={String(index)}
@@ -181,11 +181,16 @@ function SliderRoot({
 function SliderValue({ className, ...props }: SliderValueProps) {
   return (
     <SliderPrimitive.Value
-      className={cn(styles.value(), className)}
+      className={cnState(styles.value(), className)}
       data-slot="slider-value"
       {...props}
     />
   );
+}
+
+/** Drops the noise of float math: `3 * 0.1` is 0.30000000000000004. */
+function trimFloat(value: number) {
+  return Number(value.toFixed(10));
 }
 
 /** Picks a number, or a range, along a track. */

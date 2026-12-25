@@ -114,7 +114,7 @@ export const Review: StoryDefinition = {
             {
               description: (
                 <>
-                  The <code>Slider.Control</code> padding. The visible track stays thin, but the
+                  The <code>slider-control</code> padding. The visible track stays thin, but the
                   grabbable region extends above and below it.
                 </>
               ),
