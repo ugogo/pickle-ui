@@ -22,7 +22,7 @@ const popover = tv({
   slots: {
     content: [
       'border-border bg-popover w-72 gap-4 rounded-lg border p-4',
-      'shadow-lg shadow-black/5',
+      'shadow-lg',
       // Tall content scrolls inside the room Radix leaves, as on the web.
       // shortcut: on native it overflows the screen; scroll tall content yourself (see the skill's
       // overlay notes on `ScrollView`).

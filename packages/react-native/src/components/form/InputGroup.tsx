@@ -13,6 +13,7 @@ import { Pressable, Text, type TextInputInstance, View } from 'react-native';
 import { cn } from '../../lib/cn';
 import { composeRefs } from '../../lib/compose-refs';
 import { tv } from '../../lib/tv';
+import { Badge } from '../Badge';
 import { Button, type ButtonProps } from '../Button';
 import { field } from '../helpers/field';
 import { flattenChildren } from '../helpers/flattenChildren';
@@ -21,21 +22,29 @@ import { Input, type InputProps } from './Input';
 
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
 
-// The web's addon paddings. Addons holding a button sit
-// closer to the edge, like the web's `has-[>button]` margins.
 const inputGroup = tv({
   compoundVariants: [
     {
-      className: { base: 'border-destructive/64 outline-destructive/16' },
+      className: { base: 'border-destructive/64 outline-destructive' },
       focused: true,
       invalid: true,
     },
+    // Like the web's `has-[>button]` and `has-[>:last-child[data-slot=badge]]` margins.
+    { align: 'inline-end', className: { addon: '-me-2' }, holds: 'button' },
+    { align: 'inline-end', className: { addon: '-me-1.5' }, holds: 'badge' },
+    { align: 'inline-start', className: { addon: '-ms-2' }, holds: 'button' },
+    { align: 'inline-start', className: { addon: '-ms-1.5' }, holds: 'badge' },
+    { align: ['block-end', 'block-start'], className: { addon: 'px-2.5' }, isSmall: true },
+    { align: 'inline-end', className: { addon: 'pe-2.5' }, isSmall: true },
+    { align: 'inline-start', className: { addon: 'ps-2.5' }, isSmall: true },
+    { className: { input: 'pe-1.5' }, hasInlineEnd: true, size: 'sm' },
+    { className: { input: 'ps-1.5' }, hasInlineStart: true, size: 'sm' },
   ],
   slots: {
     addon: 'flex-row items-center justify-center gap-2',
     addonText: 'text-foreground font-sans text-[14px]',
     base: '',
-    buttonAddon: '',
+    icon: '-mx-0.5 opacity-80',
     input: '',
     row: 'flex-row items-center',
     text: 'text-muted-foreground font-sans text-[14px]',
@@ -44,14 +53,14 @@ const inputGroup = tv({
     align: {
       'block-end': { addon: 'w-full justify-start px-3 pb-3' },
       'block-start': { addon: 'w-full justify-start px-3 pt-3' },
-      'inline-end': { addon: 'pe-3', buttonAddon: 'pe-1' },
-      'inline-start': { addon: 'ps-3', buttonAddon: 'ps-1' },
+      'inline-end': { addon: 'pe-3' },
+      'inline-start': { addon: 'ps-3' },
     },
     divided: {
       true: { input: 'border-input border-s' },
     },
     focused: {
-      true: { base: 'border-ring outline-ring/24 outline-3' },
+      true: { base: 'border-ring outline-ring outline-2' },
     },
     hasBlock: {
       false: { base: 'flex-row items-center' },
@@ -63,7 +72,13 @@ const inputGroup = tv({
     hasInlineStart: {
       true: { input: 'ps-2' },
     },
+    holds: {
+      badge: {},
+      // The button dims its own icons, and the web leaves those beside it whole.
+      button: { icon: 'opacity-100' },
+    },
     invalid: { true: {} },
+    isSmall: { true: {} },
     // 2pt shorter than a framed `Input`: the group's border adds them back.
     size: {
       lg: { input: 'h-8.5' },
@@ -83,11 +98,13 @@ type InputGroupContextValue = {
    * detaches leaves `null`, so a re-render keeps its place.
    */
   inputs: Map<string, null | TextInputInstance>;
+  /** Whether an input is `sm`: the addons then sit closer to the edges. */
+  isSmall: boolean;
   setInputStates: React.Dispatch<React.SetStateAction<InputStates>>;
 };
 
 /** Each input's state, `null` once it unmounts. */
-type InputStates = Map<string, null | Pick<InputProps, 'disabled' | 'invalid'>>;
+type InputStates = Map<string, null | Pick<InputProps, 'disabled' | 'invalid' | 'size'>>;
 
 const InputGroupContext = createContext<InputGroupContextValue | null>(null);
 
@@ -96,7 +113,7 @@ const DividedContext = createContext(false);
 
 export type InputGroupAddonProps = React.ComponentProps<typeof Pressable> & {
   align?: InputGroupAlign;
-  /** Text is wrapped in a label; other children, such as icons, render as they are. */
+  /** Text is wrapped in a label, and icons are dimmed. */
   children?: ReactNode;
 };
 
@@ -108,6 +125,16 @@ export type InputGroupProps = React.ComponentProps<typeof View>;
 
 export type InputGroupTextProps = React.ComponentProps<typeof Text>;
 
+/** The part an addon holds that moves it closer to the edge: a button, or a badge at its end. */
+function getHeldPart(children: ReactNode) {
+  const items = flattenChildren(children);
+  const isPart = (item: ReactNode, part: unknown) => isValidElement(item) && item.type === part;
+
+  if (items.some((item) => isPart(item, Button))) return 'button';
+
+  return isPart(items[items.length - 1], Badge) ? 'badge' : undefined;
+}
+
 /** Pressing an addon focuses the first input, like clicking it on the web. */
 function InputGroupAddon({
   align = 'inline-start',
@@ -117,32 +144,32 @@ function InputGroupAddon({
   ...props
 }: InputGroupAddonProps) {
   const group = useInputGroup('Addon');
+  const holds = getHeldPart(children);
 
   return (
     <Pressable
       accessible={false}
-      className={styles.addon({ align, className })}
+      className={styles.addon({ align, className, holds, isSmall: group.isSmall })}
       onPress={(event) => {
         onPress?.(event);
         [...group.inputs.values()].find(Boolean)?.focus();
       }}
       {...props}
     >
-      {labelText(children, styles.addonText())}
+      {labelText(children, styles.addonText(), styles.icon({ holds }))}
     </Pressable>
   );
 }
 
 function InputGroupButton({
   align = 'inline-end',
-  className,
   size = 'icon-xs',
   variant = 'ghost',
   ...props
 }: InputGroupButtonProps) {
   return (
-    <InputGroupAddon align={align} className={styles.buttonAddon({ align })}>
-      <Button className={className} size={size} variant={variant} {...props} />
+    <InputGroupAddon align={align}>
+      <Button size={size} variant={variant} {...props} />
     </InputGroupAddon>
   );
 }
@@ -164,9 +191,9 @@ function InputGroupInput({
   // Uniwind has no `has-*` on native, so each input tells the group its state,
   // in a layout effect so the frame never paints without it.
   useLayoutEffect(() => {
-    setInputStates((states) => new Map(states).set(id, { disabled, invalid }));
+    setInputStates((states) => new Map(states).set(id, { disabled, invalid, size }));
     return () => setInputStates((states) => new Map(states).set(id, null));
-  }, [disabled, id, invalid, setInputStates]);
+  }, [disabled, id, invalid, setInputStates, size]);
 
   return (
     <Input
@@ -196,17 +223,21 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
   const parts = sortChildren(children);
   const hasInlineEnd = parts['inline-end'].length > 0;
   const hasInlineStart = parts['inline-start'].length > 0;
+  const states = [...inputStates.values()];
+  const isSmall = states.some((state) => state?.size === 'sm');
+
   const context = useMemo(
     () => ({
       hasInlineEnd,
       hasInlineStart,
       inputs,
+      isSmall,
       setInputStates,
     }),
-    [hasInlineEnd, hasInlineStart, inputs],
+    [hasInlineEnd, hasInlineStart, inputs, isSmall],
   );
+
   const hasBlock = parts['block-start'].length > 0 || parts['block-end'].length > 0;
-  const states = [...inputStates.values()];
   const disabled = states.some((state) => state?.disabled);
   const invalid = states.some((state) => state?.invalid);
   const fields = parts.field.filter((child) => isValidElement(child));

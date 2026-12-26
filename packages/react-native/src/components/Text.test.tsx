@@ -60,7 +60,7 @@ describe('Text', () => {
       </Text>,
     );
 
-    expect(screen.getByText('pnpm test')).toHaveProp('className', 'text-code bg-muted');
+    expect(screen.getByText('pnpm test')).toHaveProp('className', 'font-mono text-code bg-muted');
   });
 
   it('does not announce or truncate a nested Text', async () => {

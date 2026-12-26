@@ -42,7 +42,7 @@ const menu = tv({
     chevron: 'border-muted-foreground ms-auto size-1.5 border-e-[1.5px] border-b-[1.5px]',
     content: [
       'bg-popover border-border min-w-36 rounded-lg border p-1',
-      'shadow-lg shadow-black/5',
+      'shadow-lg',
       'web:max-h-(--radix-dropdown-menu-content-available-height) web:overflow-y-auto',
     ],
     groupLabel: 'text-muted-foreground font-sans px-2 py-1.5 text-xs font-medium',
@@ -57,7 +57,7 @@ const menu = tv({
     overlay: 'native:absolute native:inset-0',
     radioDot: 'bg-foreground size-2 rounded-full',
     separator: 'bg-border/50 -mx-1 my-1 h-px',
-    shortcut: 'ms-auto text-xs tracking-widest',
+    shortcut: 'ms-auto text-xs font-medium tracking-widest',
     // On native, the submenu opens in place, under its trigger.
     subContent: 'ps-4',
   },
@@ -70,7 +70,7 @@ const menu = tv({
     variant: {
       default: {},
       destructive: {
-        item: 'active:bg-destructive/10',
+        item: 'active:bg-destructive/10 dark:active:bg-destructive/20',
         label: 'text-destructive',
       },
     },

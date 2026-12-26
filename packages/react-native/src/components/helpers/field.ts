@@ -4,7 +4,7 @@ import { tv } from '../../lib/tv';
 export const field = tv({
   slots: {
     /** The focus look of a framed `TextInput`: Uniwind's `focus:` follows its focus by itself. */
-    focus: 'outline-0 focus:border-ring focus:outline-3 focus:outline-ring/24',
+    focus: 'outline-0 focus:border-ring focus:outline-2 focus:outline-ring',
     /** The border, fill and shadow. */
     frame: [
       'border-input bg-background dark:bg-input/32 w-full rounded-lg border',
@@ -17,7 +17,7 @@ export const field = tv({
     },
     invalid: {
       true: {
-        focus: 'focus:border-destructive/64 focus:outline-destructive/16',
+        focus: 'focus:border-destructive/64 focus:outline-destructive',
         frame: 'border-destructive/36',
       },
     },

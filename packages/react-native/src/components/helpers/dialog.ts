@@ -19,7 +19,8 @@ export const dialog = tv({
       // On the web, Radix wraps the popup in an unstyled `div`: it takes the width the popup fills.
       'web:*:flex web:*:max-h-full web:*:w-full web:*:justify-center',
     ],
-    panel: '-mx-6 shrink grow-0',
+    // Padded back by `panelContent`, so a focus ring at an edge isn't clipped by the scroll view.
+    panel: '-mx-6 -my-1 shrink grow-0',
     panelContent: 'px-6 py-1',
     popup: [
       'bg-popover border-border w-full max-h-full gap-4 rounded-2xl border p-6',

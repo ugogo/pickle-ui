@@ -32,10 +32,7 @@ import { Input, type InputProps } from './Input';
 const autocomplete = tv({
   slots: {
     clear: 'absolute inset-e-1',
-    content: [
-      'bg-popover border-border shrink overflow-hidden rounded-lg border',
-      'shadow-lg shadow-black/5',
-    ],
+    content: ['bg-popover border-border shrink overflow-hidden rounded-lg border', 'shadow-lg'],
     empty: 'px-3 py-6 text-center text-sm',
     groupLabel: 'text-muted-foreground px-2 py-1.5 text-xs font-medium',
     input: '',
@@ -250,7 +247,10 @@ function AutocompleteInput({
           size="icon-xs"
           variant="ghost"
         >
-          <CloseIcon muted />
+          {/* In a `View`, so the button doesn't dim it like its icons. */}
+          <View>
+            <CloseIcon muted />
+          </View>
         </Button>
       ) : null}
     </View>

@@ -83,7 +83,7 @@ function Icon({
   icon: TablerIconComponent;
   size?: number;
 }) {
-  const style = useResolveClassNames(cn('text-foreground -mx-0.5 opacity-80', className));
+  const style = useResolveClassNames(cn('text-foreground', className));
 
   return (
     <TablerIcon

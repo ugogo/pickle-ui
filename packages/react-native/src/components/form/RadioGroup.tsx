@@ -22,7 +22,7 @@ const radioGroup = tv({
       true: { control: 'border-primary' },
     },
     invalid: {
-      true: { control: 'border-destructive' },
+      true: { control: 'border-destructive dark:border-destructive/50' },
     },
     labelled: {
       false: { item: 'self-start' },

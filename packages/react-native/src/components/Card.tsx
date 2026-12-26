@@ -1,4 +1,4 @@
-import { isValidElement } from 'react';
+import { createContext, isValidElement, use } from 'react';
 import { View } from 'react-native';
 
 import { tv } from '../lib/tv';
@@ -6,6 +6,20 @@ import { flattenChildren } from './helpers/flattenChildren';
 import { Text, type TextProps } from './Text';
 
 const card = tv({
+  // A line on a part splits the gap around it, as the web's padding does: 24pt on the outer side,
+  // and on the inner side 16pt, or 24pt without content.
+  compoundVariants: [
+    {
+      className: { footer: 'mt-2 pt-4', header: 'mb-2 pb-4', headerWithAction: 'mb-2 pb-4' },
+      hasLine: true,
+      withoutContent: false,
+    },
+    {
+      className: { footer: '-mt-6 pt-6', header: '-mb-6 pb-6', headerWithAction: '-mb-6 pb-6' },
+      hasLine: true,
+      withoutContent: true,
+    },
+  ],
   slots: {
     action: 'self-start',
     base: 'border-border bg-card gap-4 rounded-2xl border py-6 shadow-xs shadow-black/5',
@@ -17,9 +31,18 @@ const card = tv({
     headerWithAction: 'flex-row items-start gap-4 px-6',
     title: 'text-card-foreground font-heading',
   },
+  variants: {
+    hasLine: { true: {} },
+    withoutContent: {
+      true: { base: 'gap-12' },
+    },
+  },
 });
 
 const styles = card();
+
+/** Whether the card holds only a header and a footer, which then sit further apart. */
+const WithoutContentContext = createContext(false);
 
 export type CardActionProps = React.ComponentProps<typeof View>;
 export type CardContentProps = React.ComponentProps<typeof View>;
@@ -48,7 +71,10 @@ function CardDescription({ className, ...props }: CardDescriptionProps) {
 }
 
 function CardFooter({ className, ...props }: CardFooterProps) {
-  return <View className={styles.footer({ className })} {...props} />;
+  const withoutContent = use(WithoutContentContext);
+  const hasLine = hasClass(className, 'border-t');
+
+  return <View className={styles.footer({ className, hasLine, withoutContent })} {...props} />;
 }
 
 /**
@@ -56,6 +82,8 @@ function CardFooter({ className, ...props }: CardFooterProps) {
  * like the web header's grid.
  */
 function CardHeader({ children, className, ...props }: CardHeaderProps) {
+  const withoutContent = use(WithoutContentContext);
+  const hasLine = hasClass(className, 'border-b');
   const actions: React.ReactNode[] = [];
   const rest: React.ReactNode[] = [];
   for (const child of flattenChildren(children)) {
@@ -64,22 +92,32 @@ function CardHeader({ children, className, ...props }: CardHeaderProps) {
 
   if (actions.length === 0) {
     return (
-      <View className={styles.header({ className })} {...props}>
+      <View className={styles.header({ className, hasLine, withoutContent })} {...props}>
         {children}
       </View>
     );
   }
 
   return (
-    <View className={styles.headerWithAction({ className })} {...props}>
+    <View className={styles.headerWithAction({ className, hasLine, withoutContent })} {...props}>
       <View className={styles.headerText()}>{rest}</View>
       {actions}
     </View>
   );
 }
 
-function CardRoot({ className, ...props }: CardProps) {
-  return <View className={styles.base({ className })} {...props} />;
+function CardRoot({ children, className, ...props }: CardProps) {
+  const withoutContent = flattenChildren(children).every(
+    (child) => isValidElement(child) && (child.type === CardFooter || child.type === CardHeader),
+  );
+
+  return (
+    <WithoutContentContext value={withoutContent}>
+      <View className={styles.base({ className, withoutContent })} {...props}>
+        {children}
+      </View>
+    </WithoutContentContext>
+  );
 }
 
 // Keeps the type scale's line height where the web sets `leading-none`: iOS
@@ -87,6 +125,10 @@ function CardRoot({ className, ...props }: CardProps) {
 // above a line as tall as its font size.
 function CardTitle({ className, ...props }: CardTitleProps) {
   return <Text className={styles.title({ className })} variant="h3" {...props} />;
+}
+
+function hasClass(className: string | undefined, name: string) {
+  return className?.split(/\s+/).includes(name);
 }
 
 /** A framed surface for one subject: a title, its content and its actions. */

@@ -1,9 +1,9 @@
-import { Children, isValidElement } from 'react';
+import { Children } from 'react';
 import { type Insets, Pressable, Text, View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
-import { joinText } from './helpers/labelText';
+import { isIcon, joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
 
 const button = tv({
@@ -13,6 +13,8 @@ const button = tv({
     // The web's 1px inner highlight on solid buttons. Uniwind draws
     // `inset-shadow` outside the view, so a top border on an overlay stands in.
     highlight: 'absolute inset-0 rounded-lg border-t',
+    // The web's `[&_svg]:-mx-0.5` and `[&_svg]:opacity-80`.
+    icon: '-mx-0.5 opacity-80',
     label: 'font-sans font-medium',
     // Sized and dimmed like the web button's icons, in the label's color.
     spinner: 'size-4 opacity-80',
@@ -134,9 +136,8 @@ const HIT_SLOP: Record<ButtonSize, Insets | number> = {
 export type ButtonProps = ButtonVariants &
   Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
     /**
-     * Text is wrapped in the label; other children, such as icons, render as
-     * they are. Icon-only buttons need an `icon*` size and an
-     * `accessibilityLabel`.
+     * Text is wrapped in the label, and icons are dimmed. Icon-only buttons need
+     * an `icon*` size and an `accessibilityLabel`.
      */
     children: React.ReactNode;
     labelClassName?: string;
@@ -209,6 +210,8 @@ export function Button({
               >
                 {child}
               </Text>
+            ) : isIcon(child) ? (
+              <View className={styles.icon({ className: loading && 'opacity-0' })}>{child}</View>
             ) : loading ? (
               <View className="opacity-0">{child}</View>
             ) : (
@@ -226,11 +229,9 @@ export function Button({
   );
 }
 
-/** Which ends hold an icon (an element without children) next to a label. */
+/** Which ends hold an icon next to a label. */
 function getIconSides(children: React.ReactNode) {
   const items = Children.toArray(children);
-  const isIcon = (item: React.ReactNode) =>
-    isValidElement<{ children?: React.ReactNode }>(item) && item.props.children == null;
   const hasLabel = (rest: React.ReactNode[]) => rest.some((item) => !isIcon(item));
 
   return {

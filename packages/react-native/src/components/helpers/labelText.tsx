@@ -1,5 +1,10 @@
-import { Children, type ReactNode } from 'react';
-import { Text } from 'react-native';
+import { Children, isValidElement, type ReactNode } from 'react';
+import { Text, View } from 'react-native';
+
+/** An icon is an element without children (`<IconPlus />`), unlike one that wraps a label. */
+export function isIcon(child: ReactNode) {
+  return isValidElement<{ children?: ReactNode }>(child) && child.props.children == null;
+}
 
 /**
  * The children, with adjacent text as one string: React gives `{count} items` as several, which
@@ -19,9 +24,15 @@ export function joinText(children: ReactNode) {
   return items;
 }
 
-/** Wraps text in the label, so it takes the item's look; icons and shortcuts render as they are. */
-export function labelText(children: ReactNode, className: string) {
-  return Children.map(joinText(children), (child) =>
-    typeof child === 'string' ? <Text className={className}>{child}</Text> : child,
-  );
+/**
+ * Wraps text in the label, so it takes the item's look, and icons in a view with `iconClassName`,
+ * if there is one. Other children, such as shortcuts, render as they are.
+ */
+export function labelText(children: ReactNode, className: string, iconClassName?: string) {
+  return Children.map(joinText(children), (child) => {
+    if (typeof child === 'string') return <Text className={className}>{child}</Text>;
+    if (iconClassName && isIcon(child)) return <View className={iconClassName}>{child}</View>;
+
+    return child;
+  });
 }

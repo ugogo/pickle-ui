@@ -23,7 +23,7 @@ const bottomSheet = tv({
     grabberBar: 'bg-foreground/25 h-[5px] w-9 rounded-full',
     // A shorter top than the web's: the sheet's grabber sits above it.
     header: 'gap-1.5 px-6 pt-1 pb-6',
-    // Pulled 4pt into the header's padding and padded back, so a field's 3pt
+    // Pulled 4pt into the header's padding and padded back, so a field's 2pt
     // focus ring at the top isn't clipped by the scroll view.
     panel: '-mt-1 shrink',
     panelContent: 'px-6 pt-1 pb-6',

@@ -2,6 +2,8 @@ import { fireEvent, render, screen, userEvent } from '@testing-library/react-nat
 import { createRef } from 'react';
 import { Text, type TextInputInstance } from 'react-native';
 
+import { Badge } from '../Badge';
+import { Button } from '../Button';
 import { InputGroup, type InputGroupInputProps } from './InputGroup';
 
 /** An app's own input, built on `InputGroup.Input`. */
@@ -189,5 +191,34 @@ describe('InputGroup', () => {
 
     await userEvent.press(button);
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('sits closer to the edges at `sm`', async () => {
+    await render(
+      <InputGroup>
+        <InputGroup.Addon testID="addon">$</InputGroup.Addon>
+        <InputGroup.Input accessibilityLabel="Amount" size="sm" />
+      </InputGroup>,
+    );
+
+    expect(screen.getByTestId('addon').props.className).toContain('ps-2.5');
+    expect(screen.getByLabelText('Amount').props.className).toContain('ps-1.5');
+  });
+
+  it('pulls a badge or a button closer to the edge', async () => {
+    await render(
+      <InputGroup>
+        <InputGroup.Addon testID="button">
+          <Button>Go</Button>
+        </InputGroup.Addon>
+        <InputGroup.Input accessibilityLabel="Name" />
+        <InputGroup.Addon align="inline-end" testID="badge">
+          <Badge>New</Badge>
+        </InputGroup.Addon>
+      </InputGroup>,
+    );
+
+    expect(screen.getByTestId('button').props.className).toContain('-ms-2');
+    expect(screen.getByTestId('badge').props.className).toContain('-me-1.5');
   });
 });
