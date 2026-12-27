@@ -23,9 +23,6 @@ it('takes the size of its parent, and its own classes win', async () => {
 
   const hidden = { includeHiddenElements: true };
 
-  expect(screen.getByTestId('button', hidden)).toHaveProp(
-    'className',
-    '-mx-0.5 opacity-80 size-3.5',
-  );
+  expect(screen.getByTestId('button', hidden)).toHaveProp('className', 'opacity-80 size-3.5');
   expect(screen.getByTestId('badge', hidden)).toHaveProp('className', 'size-4 opacity-100');
 });

@@ -65,8 +65,8 @@ describe('Button', () => {
       </>,
     );
 
-    expect(screen.getByTestId('trimmed').props.className).toContain('ps-2.5');
-    expect(screen.getByTestId('custom').props.className).not.toContain('ps-2.5');
+    expect(screen.getByTestId('trimmed').props.className).toContain('ps-2');
+    expect(screen.getByTestId('custom').props.className).not.toContain('ps-2');
   });
 
   it('names an icon-only button with accessibilityLabel', async () => {

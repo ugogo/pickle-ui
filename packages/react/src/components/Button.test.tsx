@@ -69,9 +69,9 @@ describe('Button', () => {
 
     const [wrapped, custom] = screen.getAllByRole('button');
     expect(wrapped).toHaveAttribute('data-icon-start', '');
-    expect(wrapped).toHaveClass('ps-2.5');
+    expect(wrapped).toHaveClass('ps-2');
     expect(custom).toHaveClass('px-6');
-    expect(custom).not.toHaveClass('ps-2.5');
+    expect(custom).not.toHaveClass('ps-2');
   });
 
   it('exposes its variant and size as data attributes, defaults included', () => {

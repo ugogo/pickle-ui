@@ -24,7 +24,7 @@ Every component follows these rules:
   works. Use `InputGroup.Icon` inside `InputGroup.Button`.
   - These components leave a plain SVG child as it is. Use one in a Server
     Component, where `icon` can't be passed, with its classes:
-    `<IconPlus className="-mx-0.5 size-4 opacity-80" />`.
+    `<IconPlus className="size-4 opacity-80" />`.
   - Other components (`Select.Item`, `Tabs.Tab`, `Alert.Icon`, …) size a plain
     SVG child.
   - A button holding only an icon needs an `icon` size and an `aria-label`.
