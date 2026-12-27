@@ -1,3 +1,4 @@
+import { badgeStyles } from '@pickle-ui/core/styles/badge';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,10 +58,10 @@ describe('agent skill', () => {
 
   it('lists every value of the public variants in the references', () => {
     const readme = components();
-    const { badgeVariants, buttonVariants, textVariants } = publicApi;
+    const { buttonVariants, textVariants } = publicApi;
 
     const missing = Object.entries({
-      badge: badgeVariants,
+      badge: badgeStyles,
       button: buttonVariants,
       text: textVariants,
     }).flatMap(([entry, { variants }]) =>

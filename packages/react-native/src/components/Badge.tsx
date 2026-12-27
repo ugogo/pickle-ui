@@ -1,45 +1,32 @@
+import { badgeStyles } from '@pickle-ui/core/styles/badge';
 import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
-import { labelText } from './helpers/labelText';
+import { Icon, IconLook, type IconProps } from './helpers/Icon';
 
 const badge = tv({
+  extend: badgeStyles,
   slots: {
-    base: [
-      'flex-row items-center justify-center gap-1 self-start rounded-sm border',
-      'border-transparent',
-    ],
-    label: 'font-sans font-medium',
-  },
-  variants: {
-    size: {
-      lg: { base: 'h-7 min-w-7 px-2', label: 'text-sm' },
-      md: { base: 'h-6 min-w-6 px-1.5', label: 'text-xs' },
-      sm: { base: 'h-5 min-w-5 px-1.5', label: 'text-caption' },
-    },
-    variant: {
-      default: { base: 'bg-primary', label: 'text-primary-foreground' },
-      destructive: { base: 'bg-destructive', label: 'text-destructive-foreground' },
-      error: { base: 'bg-destructive-subtle', label: 'text-destructive-subtle-foreground' },
-      info: { base: 'bg-info-subtle', label: 'text-info-subtle-foreground' },
-      outline: { base: 'border-input bg-background dark:bg-input/32', label: 'text-foreground' },
-      secondary: { base: 'bg-secondary', label: 'text-secondary-foreground' },
-      success: { base: 'bg-success-subtle', label: 'text-success-subtle-foreground' },
-      warning: { base: 'bg-warning-subtle', label: 'text-warning-subtle-foreground' },
-    },
+    base: 'self-start',
+    label: 'font-sans',
   },
 });
 
+export type BadgeIconProps = IconProps;
+
 export type BadgeProps = React.ComponentProps<typeof View> &
   VariantProps<typeof badge> & {
-    /** Text is wrapped in the label; other children, such as icons, render as they are. */
+    /** Text is wrapped in the label, and `Badge.Icon` takes its color. */
     children: React.ReactNode;
     labelClassName?: string;
   };
 
-/** A short label that tells a status, a count or a category. */
-export function Badge({
+function BadgeIcon(props: BadgeIconProps) {
+  return <Icon {...props} />;
+}
+
+function BadgeRoot({
   children,
   className,
   labelClassName,
@@ -51,7 +38,14 @@ export function Badge({
 
   return (
     <View className={styles.base({ className })} {...props}>
-      {labelText(children, styles.label({ className: labelClassName }))}
+      <IconLook icon={styles.icon()} label={styles.label({ className: labelClassName })}>
+        {children}
+      </IconLook>
     </View>
   );
 }
+
+/** A short label that tells a status, a count or a category. */
+const Badge = Object.assign(BadgeRoot, { Icon: BadgeIcon });
+
+export { Badge };

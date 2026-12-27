@@ -9,10 +9,7 @@ const webComponents = join(components, '../../../react/src/components');
 
 /** The examples one platform has and the other doesn't, and why. */
 const EXCEPTIONS: Record<string, Record<string, string>> = {
-  Badge: {
-    AsLink: 'Native has no `render`.',
-    WithIcon: "A native icon doesn't inherit the label's color.",
-  },
+  Badge: { AsLink: 'Native has no `render`.' },
   BottomSheet: {
     Review: 'Expo UI portals its web sheet to `body`, so no frame can draw one open.',
   },

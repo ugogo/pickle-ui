@@ -1,2 +1,2 @@
-export { Badge, badgeVariants } from '../components/Badge';
-export type { BadgeProps } from '../components/Badge';
+export { Badge } from '../components/Badge';
+export type { BadgeIconProps, BadgeProps } from '../components/Badge';

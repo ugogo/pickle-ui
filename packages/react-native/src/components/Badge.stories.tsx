@@ -1,8 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { IconCheck } from '@tabler/icons-react-native';
+import {
+  IconAlertTriangle,
+  IconCheck,
+  IconCircleCheck,
+  IconCircleX,
+  IconInfoCircle,
+  IconStar,
+  IconTag,
+  IconTrash,
+} from '@tabler/icons-react-native';
 
-import { useColorToken } from '../hooks/useColorToken';
 import { Badge, type BadgeProps } from './Badge';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
@@ -10,6 +18,7 @@ const meta = {
   // `children` is required, so stories written with `render` need a value.
   args: { children: 'Badge' },
   component: Badge,
+  subcomponents: { 'Badge.Icon': Badge.Icon },
   title: 'Content/Badge',
 } satisfies Meta<typeof Badge>;
 
@@ -17,6 +26,17 @@ export default meta;
 type BadgeSize = NonNullable<BadgeProps['size']>;
 type BadgeVariant = NonNullable<BadgeProps['variant']>;
 type StoryDefinition = StoryObj<typeof meta>;
+
+const ICONS: Record<BadgeVariant, typeof IconTag> = {
+  default: IconStar,
+  destructive: IconTrash,
+  error: IconCircleX,
+  info: IconInfoCircle,
+  outline: IconTag,
+  secondary: IconTag,
+  success: IconCircleCheck,
+  warning: IconAlertTriangle,
+};
 
 const VARIANT_ROWS: { key: BadgeVariant; label: string }[] = [
   { key: 'default', label: 'Default' },
@@ -35,10 +55,10 @@ const SIZE_COLUMNS: { description: string; key: BadgeSize; label: string }[] = [
   { description: '28px, 14px text', key: 'lg', label: 'Large' },
 ];
 
-/** No icon, unlike the web's cell: one needs a color token per variant here. `WithIcon` shows it. */
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Badge size={column.key as BadgeSize} variant={row.key as BadgeVariant}>
+      <Badge.Icon icon={ICONS[row.key as BadgeVariant]} />
       {row.label}
     </Badge>
   );
@@ -48,18 +68,14 @@ export const Default: StoryDefinition = {
   args: { children: 'New' },
 };
 
-/** Icons don't inherit the label's color on native: pass it with `useColorToken`. */
+/** `Badge.Icon` takes the label's color. */
 export const WithIcon: StoryDefinition = {
-  render: () => {
-    const color = useColorToken('success-subtle-foreground');
-
-    return (
-      <Badge variant="success">
-        <IconCheck color={color} size={12} strokeWidth={2} />
-        Shipped
-      </Badge>
-    );
-  },
+  render: () => (
+    <Badge variant="success">
+      <Badge.Icon icon={IconCheck} />
+      Shipped
+    </Badge>
+  ),
 };
 
 export const Review: StoryDefinition = {

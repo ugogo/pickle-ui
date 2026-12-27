@@ -10,6 +10,11 @@
   body {
     @apply bg-background;
   }
+
+  /* As in the web Storybook: macOS browsers draw text bolder by default. */
+  html {
+    @apply antialiased;
+  }
 }
 
 /* A `Review` draws modal dialogs open, whose lock would stop the page from scrolling and taking
