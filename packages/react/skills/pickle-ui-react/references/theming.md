@@ -189,9 +189,9 @@ it:
 
 ## 3. Reuse the variant functions
 
-`Button`, `Badge` and `Text` export their `tailwind-variants` function
-(`buttonVariants`, `badgeVariants`, `textVariants`). Apply Pickle's styling to
-any element, or extend a variant without wrapping the component:
+`buttonVariants`, `badgeVariants` and `textVariants` return a component's classes
+as one string. Apply Pickle's styling to any element, or add to a variant without
+wrapping the component:
 
 ```tsx
 import { buttonVariants } from '@pickle-ui/react/button';

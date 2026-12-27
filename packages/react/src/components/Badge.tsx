@@ -14,24 +14,9 @@ const badge = tv({
   extend: badgeStyles,
   slots: {
     base: [
-      'relative inline-flex shrink-0 whitespace-nowrap tabular-nums',
+      'inline-flex shrink-0 whitespace-nowrap tabular-nums',
       'disabled:pointer-events-none disabled:opacity-64',
-      '[button&,a&]:cursor-pointer [button&,a&]:select-none',
-      '[button&,a&]:touch-manipulation [button&,a&]:pointer-coarse:after:absolute',
-      '[button&,a&]:pointer-coarse:after:size-full',
-      '[button&,a&]:pointer-coarse:after:min-h-11',
-      '[button&,a&]:pointer-coarse:after:min-w-11',
     ],
-  },
-  variants: {
-    variant: {
-      default: { base: '[button&,a&]:hover:bg-primary/90' },
-      destructive: { base: '[button&,a&]:hover:bg-destructive/90' },
-      outline: {
-        base: ['[button&,a&]:hover:bg-accent/50', 'dark:[button&,a&]:hover:bg-input/48'],
-      },
-      secondary: { base: '[button&,a&]:hover:bg-secondary/90' },
-    },
   },
 });
 
