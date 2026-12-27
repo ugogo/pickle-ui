@@ -158,9 +158,6 @@ importers:
         specifier: ^4.0.2
         version: 4.0.2
     devDependencies:
-      '@tailwindcss/node':
-        specifier: ^4.3.5
-        version: 4.3.5
       '@types/culori':
         specifier: ^4.0.1
         version: 4.0.1
@@ -216,6 +213,9 @@ importers:
       '@storybook/react-vite':
         specifier: ^11.0.6
         version: 11.0.6(@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-docgen@8.0.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.6(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      '@tailwindcss/node':
+        specifier: ^4.3.5
+        version: 4.3.5
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5

@@ -73,6 +73,7 @@
     "@hookform/resolvers": "^7.0.20",
     "@storybook/addon-docs": "^11.0.6",
     "@storybook/react-vite": "^11.0.6",
+    "@tailwindcss/node": "^4.3.5",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",

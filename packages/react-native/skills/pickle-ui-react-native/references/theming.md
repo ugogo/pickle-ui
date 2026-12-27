@@ -2,9 +2,29 @@
 
 The tokens are Uniwind themes. Override them in `global.css` inside
 `@variant light` and `@variant dark` blocks, declaring each variable in both
-themes, or at runtime with Uniwind's `ScopedVariables` and
-`Uniwind.updateCSSVariables`. See the
-[`@pickle-ui/core` README](https://github.com/ugogo/pickle-ui/blob/main/packages/core/README.md#react-native).
+themes:
+
+```css
+@import '@pickle-ui/react-native/styles.css';
+
+@layer theme {
+  :root {
+    --radius: 0.75rem;
+
+    @variant light {
+      --primary: oklch(0.58 0.15 140);
+      --primary-foreground: oklch(0.99 0 0);
+    }
+
+    @variant dark {
+      --primary: oklch(0.78 0.17 135);
+      --primary-foreground: oklch(0.2 0.04 140);
+    }
+  }
+}
+```
+
+At runtime, use Uniwind's `ScopedVariables` and `Uniwind.updateCSSVariables`.
 
 To brand an app at runtime, derive the tokens from one color with
 `createTheme` and apply the set for the active theme:

@@ -1,1 +1,17 @@
-@import '@pickle-ui/core/theme.css';
+/**
+ * Pickle design tokens for the web. Import it alone to use the tokens without
+ * the components.
+ *
+ * It maps the `light` theme of `native.css` to `:root` and its `dark` theme to
+ * any `.dark` element, as shadcn/ui does.
+ */
+
+@import '@pickle-ui/core/native.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:not(:where(.dark, .dark *)));
+
+/* Headings follow `--font-sans` until the app declares `--font-heading`. */
+@theme inline {
+  --font-heading: var(--font-heading, var(--font-sans));
+}

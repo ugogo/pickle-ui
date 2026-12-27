@@ -1,7 +1,7 @@
 import { wcagContrast } from 'culori';
 import { describe, expect, it } from 'vitest';
 
-import { createTheme, themeToCss } from './theme';
+import { createTheme } from './theme';
 
 describe('createTheme', () => {
   it('derives primary tokens for both schemes', () => {
@@ -46,25 +46,5 @@ describe('createTheme', () => {
 
   it('rejects colors it cannot parse', () => {
     expect(() => createTheme({ primary: 'not-a-color' })).toThrow(/not a valid CSS color/);
-  });
-});
-
-describe('themeToCss', () => {
-  it('serializes both schemes under their selectors', () => {
-    const css = themeToCss(createTheme({ primary: '#000', radius: '4px' }));
-
-    expect(css).toMatch(/^:root \{\n {2}--radius: 4px;\n/);
-    expect(css).toContain('\n.dark {\n');
-    expect(css).toContain('--primary-foreground: oklch(1 0 0);');
-  });
-
-  it('accepts custom selectors', () => {
-    const css = themeToCss(createTheme({ primary: '#000' }), {
-      darkSelector: '[data-theme="dark"]',
-      lightSelector: 'html',
-    });
-
-    expect(css.startsWith('html {')).toBe(true);
-    expect(css).toContain('[data-theme="dark"] {');
   });
 });
