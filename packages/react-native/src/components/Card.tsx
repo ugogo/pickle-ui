@@ -6,35 +6,28 @@ import { flattenChildren } from './helpers/flattenChildren';
 import { Text, type TextProps } from './Text';
 
 const card = tv({
-  // A line on a part splits the gap around it, as the web's padding does: 24pt on the outer side,
-  // and on the inner side 16pt, or 24pt without content.
-  compoundVariants: [
-    {
-      className: { footer: 'mt-2 pt-4', header: 'mb-2 pb-4', headerWithAction: 'mb-2 pb-4' },
-      hasLine: true,
-      withoutContent: false,
-    },
-    {
-      className: { footer: '-mt-6 pt-6', header: '-mb-6 pb-6', headerWithAction: '-mb-6 pb-6' },
-      hasLine: true,
-      withoutContent: true,
-    },
-  ],
   slots: {
     action: 'self-start',
     base: 'border-border bg-card gap-4 rounded-2xl border py-6 shadow-xs shadow-black/5',
     content: 'px-6',
     description: 'text-sm',
     footer: 'flex-row items-center px-6',
-    header: 'gap-1.5 px-6',
+    header: 'px-6',
     headerText: 'flex-1 gap-1.5',
-    headerWithAction: 'flex-row items-start gap-4 px-6',
     title: 'text-card-foreground font-heading',
   },
   variants: {
-    hasLine: { true: {} },
+    hasAction: {
+      false: { header: 'gap-1.5' },
+      true: { header: 'flex-row items-start gap-4' },
+    },
+    // The line splits the gap, as the web's padding does: 16pt inside the part, 24pt outside.
+    hasLine: {
+      true: { footer: 'mt-2 pt-4', header: 'mb-2 pb-4' },
+    },
+    // 24pt inside each part, which the negative margin takes back from the root's gap and padding.
     withoutContent: {
-      true: { base: 'gap-12' },
+      true: { base: 'gap-12', footer: '-mt-6 pt-6', header: '-mb-6 pb-6' },
     },
   },
 });
@@ -90,18 +83,18 @@ function CardHeader({ children, className, ...props }: CardHeaderProps) {
     (isValidElement(child) && child.type === CardAction ? actions : rest).push(child);
   }
 
-  if (actions.length === 0) {
-    return (
-      <View className={styles.header({ className, hasLine, withoutContent })} {...props}>
-        {children}
-      </View>
-    );
-  }
+  const hasAction = actions.length > 0;
 
   return (
-    <View className={styles.headerWithAction({ className, hasLine, withoutContent })} {...props}>
-      <View className={styles.headerText()}>{rest}</View>
-      {actions}
+    <View className={styles.header({ className, hasAction, hasLine, withoutContent })} {...props}>
+      {hasAction ? (
+        <>
+          <View className={styles.headerText()}>{rest}</View>
+          {actions}
+        </>
+      ) : (
+        children
+      )}
     </View>
   );
 }

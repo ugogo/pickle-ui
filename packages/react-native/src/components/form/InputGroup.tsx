@@ -24,11 +24,6 @@ type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-star
 
 const inputGroup = tv({
   compoundVariants: [
-    {
-      className: { base: 'border-destructive/64 outline-destructive' },
-      focused: true,
-      invalid: true,
-    },
     // Like the web's `has-[>button]` and `has-[>:last-child[data-slot=badge]]` margins.
     { align: 'inline-end', className: { addon: '-me-2' }, holds: 'button' },
     { align: 'inline-end', className: { addon: '-me-1.5' }, holds: 'badge' },
@@ -59,9 +54,6 @@ const inputGroup = tv({
     divided: {
       true: { input: 'border-input border-s' },
     },
-    focused: {
-      true: { base: 'border-ring outline-ring outline-2' },
-    },
     hasBlock: {
       false: { base: 'flex-row items-center' },
       true: { base: 'flex-col' },
@@ -77,7 +69,6 @@ const inputGroup = tv({
       // The button dims its own icons, and the web leaves those beside it whole.
       button: { icon: 'opacity-100' },
     },
-    invalid: { true: {} },
     isSmall: { true: {} },
     // 2pt shorter than a framed `Input`: the group's border adds them back.
     size: {
@@ -113,7 +104,7 @@ const DividedContext = createContext(false);
 
 export type InputGroupAddonProps = React.ComponentProps<typeof Pressable> & {
   align?: InputGroupAlign;
-  /** Text is wrapped in a label, and icons are dimmed. */
+  /** Text is wrapped in a label, and icons with a `color` prop are dimmed. */
   children?: ReactNode;
 };
 
@@ -256,8 +247,8 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
     <InputGroupContext value={context}>
       <View
         className={cn(
-          field({ disabled, invalid }).frame(),
-          styles.base({ focused, hasBlock, invalid }),
+          field({ disabled, focused, invalid }).frame(),
+          styles.base({ hasBlock }),
           className,
         )}
         onBlur={(event) => {

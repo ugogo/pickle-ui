@@ -1,9 +1,17 @@
-import { Children, isValidElement, type ReactNode } from 'react';
+import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
-/** An icon is an element without children (`<IconPlus />`), unlike one that wraps a label. */
-export function isIcon(child: ReactNode) {
+/** An element without children: an icon, an avatar, a dot. */
+export function isGraphic(child: ReactNode): child is ReactElement<object> {
   return isValidElement<{ children?: ReactNode }>(child) && child.props.children == null;
+}
+
+/**
+ * Native icons don't inherit a color, so their `color` prop tells them from an avatar, a dot or a
+ * component that draws text.
+ */
+export function isIcon(child: ReactNode) {
+  return isGraphic(child) && 'color' in child.props;
 }
 
 /**

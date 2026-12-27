@@ -3,7 +3,7 @@ import { type Insets, Pressable, Text, View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
-import { isIcon, joinText } from './helpers/labelText';
+import { isGraphic, isIcon, joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
 
 const button = tv({
@@ -20,6 +20,7 @@ const button = tv({
     spinner: 'size-4 opacity-80',
   },
   variants: {
+    loading: { true: { icon: 'opacity-0', label: 'opacity-0' } },
     pressed: {
       false: { highlight: 'border-white/16' },
       true: { highlight: 'border-black/8' },
@@ -115,8 +116,8 @@ const button = tv({
 });
 
 type ButtonSize = NonNullable<ButtonVariants['size']>;
-// `pressed` is the button's own state, not a prop.
-type ButtonVariants = Omit<VariantProps<typeof button>, 'pressed'>;
+// `loading` is documented below, and `pressed` is the button's own state, not a prop.
+type ButtonVariants = Omit<VariantProps<typeof button>, 'loading' | 'pressed'>;
 
 // Half the gap between each size and a 44pt touch target, vertical only for
 // buttons with a label, whose width already reaches it.
@@ -136,8 +137,8 @@ const HIT_SLOP: Record<ButtonSize, Insets | number> = {
 export type ButtonProps = ButtonVariants &
   Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
     /**
-     * Text is wrapped in the label, and icons are dimmed. Icon-only buttons need
-     * an `icon*` size and an `accessibilityLabel`.
+     * Text is wrapped in the label, and icons with a `color` prop are dimmed.
+     * Icon-only buttons need an `icon*` size and an `accessibilityLabel`.
      */
     children: React.ReactNode;
     labelClassName?: string;
@@ -175,7 +176,7 @@ export function Button({
   const isDisabled = Boolean(disabled || loading);
   const isSolid = variant === 'default' || variant === 'destructive';
   const iconSides = getIconSides(children);
-  const styles = button({ size, variant });
+  const styles = button({ loading, size, variant });
 
   return (
     <Pressable
@@ -200,24 +201,19 @@ export function Button({
           ) : null}
           {/* While loading, the content stays in place, invisible, so the
               button keeps its width under the spinner. */}
-          {Children.map(joinText(children), (child) =>
-            typeof child === 'string' ? (
-              <Text
-                className={styles.label({
-                  className: [loading && 'opacity-0', labelClassName],
-                  pressed,
-                })}
-              >
-                {child}
-              </Text>
-            ) : isIcon(child) ? (
-              <View className={styles.icon({ className: loading && 'opacity-0' })}>{child}</View>
-            ) : loading ? (
-              <View className="opacity-0">{child}</View>
-            ) : (
-              child
-            ),
-          )}
+          {Children.map(joinText(children), (child) => {
+            if (typeof child === 'string') {
+              return (
+                <Text className={styles.label({ className: labelClassName, pressed })}>
+                  {child}
+                </Text>
+              );
+            }
+
+            if (isIcon(child)) return <View className={styles.icon()}>{child}</View>;
+
+            return loading ? <View className="opacity-0">{child}</View> : child;
+          })}
           {loading ? (
             <View className="absolute">
               <Spinner aria-hidden className={styles.spinner()} />
@@ -229,13 +225,13 @@ export function Button({
   );
 }
 
-/** Which ends hold an icon next to a label. */
+/** Which ends hold an icon, or another element without children, next to a label. */
 function getIconSides(children: React.ReactNode) {
   const items = Children.toArray(children);
-  const hasLabel = (rest: React.ReactNode[]) => rest.some((item) => !isIcon(item));
+  const hasLabel = (rest: React.ReactNode[]) => rest.some((item) => !isGraphic(item));
 
   return {
-    end: isIcon(items[items.length - 1]) && hasLabel(items.slice(0, -1)),
-    start: isIcon(items[0]) && hasLabel(items.slice(1)),
+    end: isGraphic(items[items.length - 1]) && hasLabel(items.slice(0, -1)),
+    start: isGraphic(items[0]) && hasLabel(items.slice(1)),
   };
 }

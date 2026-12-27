@@ -34,7 +34,7 @@ const badge = tv({
 
 export type BadgeProps = React.ComponentProps<typeof View> &
   VariantProps<typeof badge> & {
-    /** Text is wrapped in the label, and icons are dimmed. */
+    /** Text is wrapped in the label, and icons with a `color` prop are dimmed. */
     children: React.ReactNode;
     labelClassName?: string;
   };

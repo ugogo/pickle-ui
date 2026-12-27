@@ -77,14 +77,8 @@ const CONTENT_ROWS = [
 ];
 
 function ButtonSizeCell({ column, row }: ComponentMatrixCellProps<typeof SIZE_COLUMNS>) {
-  // Icons don't inherit the label's color on native; pass it to the icon.
-  const icon = (
-    <Story.Icon
-      className="text-primary-foreground"
-      icon={IconPlus}
-      size={ICON_PIXELS[column.key]}
-    />
-  );
+  const color = useColorToken('primary-foreground');
+  const icon = <IconPlus color={color} size={ICON_PIXELS[column.key] ?? 16} strokeWidth={2} />;
 
   if (row.key === 'icon') {
     return (

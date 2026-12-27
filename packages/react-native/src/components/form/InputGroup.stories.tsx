@@ -54,6 +54,7 @@ const SIZE_COLUMNS = [
 const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];
 
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
+  const color = useColorToken('foreground');
   const inputProps = {
     disabled: column.key === 'disabled',
     invalid: column.key === 'invalid',
@@ -64,7 +65,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     return (
       <InputGroup>
         <InputGroup.Addon>
-          <Story.Icon icon={IconSearch} />
+          <IconSearch color={color} size={16} strokeWidth={2} />
         </InputGroup.Addon>
         <InputGroup.Input
           accessibilityLabel="Search"
@@ -86,7 +87,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
           {...inputProps}
         />
         <InputGroup.Button accessibilityLabel="Show password" disabled={inputProps.disabled}>
-          <Story.Icon icon={IconEye} />
+          <IconEye color={color} size={16} strokeWidth={2} />
         </InputGroup.Button>
       </InputGroup>
     );
@@ -121,12 +122,13 @@ function sendFocus(input: unknown) {
 }
 
 function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
+  const color = useColorToken('foreground');
   const size = column.key as 'lg' | 'md' | 'sm';
 
   return (
     <InputGroup>
       <InputGroup.Addon>
-        <Story.Icon icon={IconSearch} />
+        <IconSearch color={color} size={16} strokeWidth={2} />
       </InputGroup.Addon>
       <InputGroup.Input accessibilityLabel={`Search, ${size}`} placeholder="Search…" size={size} />
     </InputGroup>

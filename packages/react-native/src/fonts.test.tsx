@@ -211,6 +211,13 @@ describe('fonts', () => {
 
       expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Fira Code');
     });
+
+    it("keeps the platform's font for a stack, which native can't read", async () => {
+      loadStyles("@theme { --font-mono: 'Fira Code', monospace; }");
+      await render(<Text variant="code">pnpm test</Text>);
+
+      expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Menlo');
+    }, 60_000);
   });
 
   describe('when the app sets --font-sans in a :root rule', () => {

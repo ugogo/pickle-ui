@@ -33,29 +33,27 @@ it('keeps interpolated text in one label in the option cards and addons', async 
 });
 
 it('dims the icons of buttons, badges and addons, and leaves other children whole', async () => {
-  const Icon = (props: { testID: string }) => <View {...props} />;
+  const Icon = (props: { color: string; testID: string }) => <View testID={props.testID} />;
 
   await render(
     <>
       <Button>
-        <Icon testID="button" />
+        <Icon color="red" testID="button" />
         Add
       </Button>
       <Badge>
-        <Icon testID="badge" />
+        <Icon color="red" testID="badge" />
         New
       </Badge>
       <InputGroup>
         <InputGroup.Addon>
-          <Icon testID="addon" />
+          <Icon color="red" testID="addon" />
         </InputGroup.Addon>
         <InputGroup.Input accessibilityLabel="Search" />
       </InputGroup>
-      <Button>
-        <View testID="whole">
-          <Icon testID="wrapped" />
-        </View>
-        Ana
+      <Button testID="host">
+        Inbox
+        <View className="absolute inset-e-1 top-1" testID="dot" />
       </Button>
     </>,
   );
@@ -66,6 +64,5 @@ it('dims the icons of buttons, badges and addons, and leaves other children whol
     expect(screen.getByTestId(name).parent).toHaveProp('className', dimmed);
   }
 
-  expect(screen.getByTestId('wrapped').parent).toBe(screen.getByTestId('whole'));
-  expect(screen.getByTestId('whole').parent).not.toHaveProp('className', dimmed);
+  expect(screen.getByTestId('dot').parent).toBe(screen.getByTestId('host'));
 });

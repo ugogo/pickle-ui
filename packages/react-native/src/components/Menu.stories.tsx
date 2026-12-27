@@ -66,6 +66,8 @@ const ITEM_ROWS = [{ description: 'Every kind of item', key: 'items', label: 'It
 // The cells ignore presses and focus outside, or each menu that opens closes the one before it.
 function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>) {
   const { props } = column;
+  const icon = useColorToken('foreground');
+  const destructive = useColorToken('destructive');
 
   return (
     <Story.Frame className="h-84 items-center pt-4">
@@ -82,13 +84,13 @@ function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>
             <Menu.Group>
               <Menu.GroupLabel>Account</Menu.GroupLabel>
               <Menu.Item {...props}>
-                <Story.Icon icon={IconUser} />
+                <IconUser color={icon} size={16} />
                 Profile
                 <Menu.Shortcut>⇧⌘P</Menu.Shortcut>
               </Menu.Item>
               <Menu.Sub>
                 <Menu.SubTrigger {...props}>
-                  <Story.Icon icon={IconUserPlus} />
+                  <IconUserPlus color={icon} size={16} />
                   Invite users
                 </Menu.SubTrigger>
               </Menu.Sub>
@@ -108,7 +110,7 @@ function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>
             </Menu.RadioGroup>
             <Menu.Separator />
             <Menu.Item variant="destructive" {...props}>
-              <Story.Icon className="text-destructive" icon={IconLogout} />
+              <IconLogout color={destructive} size={16} />
               Log out
             </Menu.Item>
           </Menu.Content>

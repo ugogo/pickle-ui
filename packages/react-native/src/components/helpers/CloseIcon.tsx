@@ -10,7 +10,7 @@ const closeIcon = tv({
   },
   variants: {
     muted: {
-      false: { bar: 'bg-foreground' },
+      false: { bar: 'bg-foreground', base: 'opacity-80' },
       true: { bar: 'bg-muted-foreground' },
     },
   },
@@ -21,7 +21,7 @@ const styles = closeIcon();
 /** The web's `IconX`, drawn with two bars: the package ships no icon set. */
 export function CloseIcon({ muted = false }: { muted?: boolean }) {
   return (
-    <View className={styles.base()}>
+    <View className={styles.base({ muted })}>
       <View className={styles.bar({ className: 'rotate-45', muted })} />
       <View className={styles.bar({ className: '-rotate-45', muted })} />
     </View>

@@ -1,5 +1,5 @@
 import { createContext, use } from 'react';
-import { Text as NativeText, Platform, StyleSheet } from 'react-native';
+import { Text as NativeText, Platform } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 import { useResolveClassNames } from 'uniwind';
 
@@ -26,7 +26,7 @@ const textVariants = tv({
     },
     variant: {
       body: 'text-body',
-      code: 'font-mono text-code bg-muted',
+      code: 'text-code bg-muted',
       h1: 'font-heading text-h1 font-semibold tracking-tight',
       h2: 'font-heading text-h2 font-semibold tracking-tight',
       h3: 'text-h3 font-semibold tracking-tight',
@@ -44,11 +44,6 @@ const textVariants = tv({
 const HEADINGS = new Set(['h1', 'h2', 'h3', 'h4']);
 
 const TextNestingContext = createContext(false);
-
-const styles = StyleSheet.create({
-  // Until the app declares `--font-mono`.
-  code: { fontFamily: Platform.select({ default: 'monospace', ios: 'Menlo' }) },
-});
 
 export type TextProps = Omit<VariantProps<typeof textVariants>, 'nested'> &
   React.ComponentProps<typeof NativeText> & {
@@ -83,11 +78,17 @@ export function Text({ className, style, tone, truncate, variant, weight, ...pro
   return nested ? text : <TextNestingContext value>{text}</TextNestingContext>;
 }
 
-/** A `style` wins over a class, so the platform's font only applies when no class sets one. */
-function CodeText({ className = '', style, ...props }: React.ComponentProps<typeof NativeText>) {
-  const { fontFamily } = useResolveClassNames(className);
+function CodeText({ style, ...props }: React.ComponentProps<typeof NativeText>) {
+  const { fontFamily } = useResolveClassNames('font-mono');
 
-  return (
-    <NativeText className={className} style={[!fontFamily && styles.code, style]} {...props} />
-  );
+  return <NativeText style={[{ fontFamily: monoFamily(fontFamily) }, style]} {...props} />;
+}
+
+/** `--font-mono` when it names one family: native reads a stack as a single, unknown name. */
+function monoFamily(declared: string | undefined) {
+  // The browser reads stacks, and Uniwind returns the inherited family there when none is declared.
+  if (Platform.OS === 'web') return 'var(--font-mono, monospace)';
+  if (declared && !declared.includes(',')) return declared;
+
+  return Platform.OS === 'ios' ? 'Menlo' : 'monospace';
 }

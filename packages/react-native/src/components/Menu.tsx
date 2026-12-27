@@ -27,6 +27,7 @@ import { Button, type ButtonProps } from './Button';
 import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
 import { labelText } from './helpers/labelText';
 import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
+import { popup } from './helpers/popup';
 import { PortalHostNameContext } from './helpers/portal';
 import { useControllableState } from './helpers/useControllableState';
 import { Text, type TextProps } from './Text';
@@ -41,8 +42,8 @@ const menu = tv({
     ],
     chevron: 'border-muted-foreground ms-auto size-1.5 border-e-[1.5px] border-b-[1.5px]',
     content: [
-      'bg-popover border-border min-w-36 rounded-lg border p-1',
-      'shadow-lg',
+      popup.surface,
+      'min-w-36 p-1',
       'web:max-h-(--radix-dropdown-menu-content-available-height) web:overflow-y-auto',
     ],
     groupLabel: 'text-muted-foreground font-sans px-2 py-1.5 text-xs font-medium',

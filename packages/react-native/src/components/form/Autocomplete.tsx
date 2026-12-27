@@ -24,6 +24,7 @@ import { AnchoredPopup } from '../helpers/AnchoredPopup';
 import { CloseIcon } from '../helpers/CloseIcon';
 import { joinText, labelText } from '../helpers/labelText';
 import { type OpenProps } from '../helpers/open';
+import { popup } from '../helpers/popup';
 import { PortalHostNameContext } from '../helpers/portal';
 import { useControllableState } from '../helpers/useControllableState';
 import { Text, type TextProps } from '../Text';
@@ -32,7 +33,7 @@ import { Input, type InputProps } from './Input';
 const autocomplete = tv({
   slots: {
     clear: 'absolute inset-e-1',
-    content: ['bg-popover border-border shrink overflow-hidden rounded-lg border', 'shadow-lg'],
+    content: [popup.surface, 'shrink overflow-hidden'],
     empty: 'px-3 py-6 text-center text-sm',
     groupLabel: 'text-muted-foreground px-2 py-1.5 text-xs font-medium',
     input: '',
@@ -247,10 +248,7 @@ function AutocompleteInput({
           size="icon-xs"
           variant="ghost"
         >
-          {/* In a `View`, so the button doesn't dim it like its icons. */}
-          <View>
-            <CloseIcon muted />
-          </View>
+          <CloseIcon muted />
         </Button>
       ) : null}
     </View>

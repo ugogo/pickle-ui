@@ -15,14 +15,15 @@ import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
 import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
+import { popup } from './helpers/popup';
 import { PortalHostNameContext } from './helpers/portal';
 import { Text, type TextProps } from './Text';
 
 const popover = tv({
   slots: {
     content: [
-      'border-border bg-popover w-72 gap-4 rounded-lg border p-4',
-      'shadow-lg',
+      popup.surface,
+      'w-72 gap-4 p-4',
       // Tall content scrolls inside the room Radix leaves, as on the web.
       // shortcut: on native it overflows the screen; scroll tall content yourself (see the skill's
       // overlay notes on `ScrollView`).

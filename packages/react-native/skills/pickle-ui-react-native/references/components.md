@@ -82,10 +82,10 @@ from the web:
   the web. Give `Form.Button` an `onPress` for another action. A `Form.Field`
   label names its control and focuses the field's first input when pressed.
 - **`Button` and `Badge`** wrap text children in their label and render other
-  children as they are. An element without children counts as an icon and is
-  dimmed to 80%, like the web's: wrap it in a `View` to keep it whole. Icons
-  don't inherit the label's color on native: pass it to the icon, for example
-  with `useColorToken`. An icon-only button needs an `icon*` size and an `accessibilityLabel`.
+  children as they are. Icons don't inherit the label's color on native: pass
+  it as `color`, for example with `useColorToken`. An icon with a `color` prop
+  is dimmed to 80%, like the web's. An icon-only button needs an `icon*` size
+  and an `accessibilityLabel`.
 - **Touch targets**: buttons keep the web's dimensions and text sizes
   (14px at `md`), and a `hitSlop` stretches each size to a
   44pt touch target, as the web's `pointer-coarse` hit area does.
@@ -96,4 +96,5 @@ from the web:
   `className="text-foreground font-sans"`.
 - **Fonts**: every component's text uses `--font-sans`, and `h1`, `h2`,
   `Card.Title` and the overlay titles use `--font-heading`, like the web; `code`
-  uses `--font-mono`, and the platform's monospace font until the app sets it.
+  uses `--font-mono` when it names one family, and the platform's monospace
+  font otherwise.
