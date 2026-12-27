@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { createTheme } from '@pickle-ui/core/theme';
 import { compile } from '@tailwindcss/node';
 import { expect, it } from 'vitest';
