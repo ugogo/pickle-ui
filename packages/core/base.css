@@ -1,0 +1,9 @@
+/**
+ * What both component packages' `base.css` share: the type scale, the motion
+ * tokens and the classes of the components' shared styles.
+ */
+
+@import './typography.css';
+@import './motion.css';
+
+@source './src/styles/*.ts';

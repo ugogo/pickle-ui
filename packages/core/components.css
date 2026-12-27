@@ -1,6 +1,0 @@
-/**
- * The classes of the components' shared styles, for Tailwind and Uniwind to
- * generate. Both component packages import this file from their `base.css`.
- */
-
-@source './src/styles/*.ts';

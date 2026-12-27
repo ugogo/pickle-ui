@@ -41,7 +41,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 - **Icons:** the `Icon` part of `Button`, `Badge`, `Menu` and `InputGroup` has the web's API and look. With no `currentColor` on native, it reads the label's color from its parent, through `helpers/Icon.tsx`.
 - **Fonts:** every component that renders text sets `font-sans` (`font-heading` where the web component does), so an app's `--font-sans` reaches it. With none set, the defaults read an undeclared variable and text keeps the system font.
 
-`@pickle-ui/core` is the source of truth for color and radius values (`packages/core/native.css`), for the type scale behind `Text` (`packages/core/typography.css`) and for motion (`packages/core/motion.css`), both imported by both packages' `base.css`.
+`@pickle-ui/core` is the source of truth for color and radius values (`packages/core/native.css`), for the type scale behind `Text` (`packages/core/typography.css`) and for motion (`packages/core/motion.css`). Both packages' `base.css` import `packages/core/base.css`, which brings the last two and the shared styles' classes: a stylesheet both platforms need goes there.
 
 - Its values are Uniwind themes (`@variant light` / `@variant dark`), and every theme must declare the same variables.
 - `packages/react/src/theme.css` imports it and defines the `light` and `dark` variants for the web. Never define those variants in `native.css`: Uniwind owns them.

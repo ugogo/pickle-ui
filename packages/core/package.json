@@ -15,8 +15,7 @@
     "access": "public"
   },
   "exports": {
-    "./components.css": "./components.css",
-    "./motion.css": "./motion.css",
+    "./base.css": "./base.css",
     "./native.css": "./native.css",
     "./styles/*": {
       "@pickle-ui/source": "./src/styles/*.ts",
@@ -32,11 +31,10 @@
       "@pickle-ui/source": "./src/tv.ts",
       "types": "./dist/tv.d.ts",
       "default": "./dist/tv.js"
-    },
-    "./typography.css": "./typography.css"
+    }
   },
   "files": [
-    "components.css",
+    "base.css",
     "dist",
     "motion.css",
     "native.css",
