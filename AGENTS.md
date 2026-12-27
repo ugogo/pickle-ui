@@ -98,7 +98,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 `src/index.ts` and `src/entries/*.ts` are the public API. Everything they export is a promise kept until the next major, so they stay small and uniform.
 
 - **One value per component**: the compound itself (`Popover`, `Card`, `InputGroup`). Parts are reached through it (`Popover.Trigger`) and never exported under parallel names (`PopoverTrigger`, `GroupRoot`). Component modules may export parts for reuse inside the library; the public files do not re-export them.
-- **Variants**: export `<name>Variants` only where consumers need the look on an element the component does not render, today `buttonVariants`, `badgeVariants` and `textVariants`. Other `tv` definitions stay private. A public one has no slots, so it returns a string.
+- **Variants**: export `<name>Variants` only where consumers need the look on an element the component does not render, today `buttonVariants`, `badgeVariants` and `textVariants`. Other `tv` definitions stay private. A public one returns a string: where the `tv` has slots, it is a function that joins those the web puts on the element, and keeps `variants`.
 - **Types**: export `<Name>Props` for the root and `<Name><Part>Props` for each part (`PopoverTriggerProps`), nothing else. The root type is always `<Name>Props`, never `<Name>RootProps`; `<Name>RootProps` is reserved for an explicit `.Root` part (`ScrollArea.Root`).
 - **No primitive re-exports**: do not re-export Base UI primitives or a lower-level copy of a component (no `SliderPrimitive`, no `ColorPickerPrimitive`). Consumers who need the headless layer import Base UI directly.
 - **Entries are the source of truth**: a component's public names are written once, in its entry; `src/index.ts` re-exports each entry and nothing else. Keep exports sorted alphabetically.
@@ -126,7 +126,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
   - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native, with a slot per part, even for a single one. The outer one is `base`, the name `tv` gives it. Only one or two classes on an unnamed element stay inline.
     - Call it once at the top of the module (`const styles = card()`), then `styles.header({ className })` in each part, with the variants that part reads: `styles.popup({ size })`.
-    - Without slots, `tv` returns a string. Only the public `<name>Variants`, native `Text` and the layout components (`Flex`, web `Grid`, which extend `layout`) do.
+    - Without slots, `tv` returns a string. Only `textVariants`, native `Text` and the layout components (`Flex`, web `Grid`, which extend `layout`) do.
     - On a Base UI part, `className` can be a function, which `tv` rejects: use `cn(styles.title(), className)`.
     - A class a prop or state turns on is a variant, not a condition in `cn`. An omitted boolean variant gets its `false` classes.
     - Later variants win, in the order oxlint sorts their names. `className` wins over all of them.

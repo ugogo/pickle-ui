@@ -1,20 +1,5 @@
-import { type ClassNameValue, extendTailwindMerge } from 'tailwind-merge';
-
-/**
- * Teaches tailwind-merge Pickle's type scale: `text-body`, `text-h1`, … are
- * font sizes, so they must not be mistaken for text colors and dropped next
- * to one. A font size keeps an earlier `leading-*`, as in Tailwind CSS v4.
- */
-export const twMerge = extendTailwindMerge({
-  extend: {
-    theme: {
-      text: ['body', 'caption', 'code', 'h1', 'h2', 'h3', 'h4', 'lead', 'small'],
-    },
-  },
-  override: {
-    conflictingClassGroups: { 'font-size': [] },
-  },
-});
+import { twMerge } from '@pickle-ui/core/tv';
+import { type ClassNameValue } from 'tailwind-merge';
 
 /** Joins class names; later classes win, like `@pickle-ui/react/cn`. */
 export function cn(...classes: ClassNameValue[]) {

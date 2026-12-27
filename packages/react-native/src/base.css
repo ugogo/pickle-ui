@@ -8,6 +8,7 @@
  */
 @import '@pickle-ui/core/typography.css';
 @import '@pickle-ui/core/motion.css';
+@import '@pickle-ui/core/components.css';
 
 @source './components/**/*.{ts,tsx}';
 /* Stories and tests ship in `src` but are no part of an app's CSS. */

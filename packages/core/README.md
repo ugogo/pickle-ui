@@ -10,9 +10,12 @@ To change the tokens, read the theming guide for
 or
 [React Native](https://github.com/ugogo/pickle-ui/blob/main/packages/react-native/skills/pickle-ui-react-native/references/theming.md).
 
-| File             | Contents                                                   |
-| ---------------- | ---------------------------------------------------------- |
-| `native.css`     | Colors and radii, as Uniwind's `light` and `dark` themes.  |
-| `typography.css` | The type scale behind `Text`.                              |
-| `motion.css`     | Durations, easing and the enter scale of the transitions.  |
-| `src/theme.ts`   | `createTheme`, which derives a theme from one brand color. |
+| File             | Contents                                                        |
+| ---------------- | --------------------------------------------------------------- |
+| `native.css`     | Colors and radii, as Uniwind's `light` and `dark` themes.       |
+| `typography.css` | The type scale behind `Text`.                                   |
+| `motion.css`     | Durations, easing and the enter scale of the transitions.       |
+| `src/theme.ts`   | `createTheme`, which derives a theme from one brand color.      |
+| `components.css` | Makes Tailwind and Uniwind generate the shared styles' classes. |
+| `src/styles`     | The look each component shares on both platforms.               |
+| `src/tv.ts`      | `tv` and `twMerge`, set up for the type scale.                  |

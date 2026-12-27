@@ -10,6 +10,9 @@
 /* Durations, easing and the enter scale of the transitions, shared with React Native. */
 @import '@pickle-ui/core/motion.css';
 
+/* The styles shared with React Native. */
+@import '@pickle-ui/core/components.css';
+
 @source './components/**/*.{ts,tsx}';
 /* Stories ship in `src`, and tests sit beside them; neither is part of an app's CSS. */
 @source not './components/**/*.{stories,test}.tsx';

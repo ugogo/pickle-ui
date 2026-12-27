@@ -157,6 +157,12 @@ importers:
       culori:
         specifier: ^4.0.2
         version: 4.0.2
+      tailwind-merge:
+        specifier: ^3.6.0
+        version: 3.7.3
+      tailwind-variants:
+        specifier: ^4.1.0
+        version: 4.1.0
     devDependencies:
       '@types/culori':
         specifier: ^4.0.1
@@ -167,6 +173,9 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      tsc-alias:
+        specifier: ^1.9.12
+        version: 1.9.12
       typescript:
         specifier: ^7.0.2
         version: 7.0.2

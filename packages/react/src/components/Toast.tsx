@@ -1,6 +1,7 @@
 'use client';
 
 import { Toast as ToastPrimitive } from '@base-ui/react/toast';
+import { button } from '@pickle-ui/core/styles/button';
 import {
   IconAlertCircle,
   IconAlertTriangle,
@@ -11,7 +12,7 @@ import {
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { button, buttonVariants } from './Button';
+import { buttonVariants } from './Button';
 import { Spinner } from './Spinner';
 import { Text } from './Text';
 

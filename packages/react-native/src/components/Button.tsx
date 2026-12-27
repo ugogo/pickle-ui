@@ -1,24 +1,23 @@
+import { button as sharedButton } from '@pickle-ui/core/styles/button';
 import { Children, isValidElement } from 'react';
 import { type Insets, Pressable, Text, View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
+import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
 
+/** What only native draws; the rest is in the shared styles. */
 const button = tv({
   compoundVariants: [{ className: { label: 'underline' }, pressed: true, variant: 'link' }],
+  extend: sharedButton,
   slots: {
-    base: 'flex-row items-center justify-center gap-2 rounded-lg border disabled:opacity-64',
-    // The web's 1px inner highlight on solid buttons. Uniwind draws
-    // `inset-shadow` outside the view, so a top border on an overlay stands in.
+    // The web's 1px inner highlight on solid buttons. Uniwind draws `inset-shadow` outside the
+    // view, so a top border on an overlay stands in.
     highlight: 'absolute inset-0 rounded-lg border-t',
-    // The web's `[&_svg]` classes.
-    icon: '-mx-0.5 size-4 opacity-80',
-    label: 'font-sans font-medium',
-    // Sized and dimmed like the web button's icons, in the label's color.
-    spinner: 'size-4 opacity-80',
+    label: 'font-sans',
   },
   variants: {
     pressed: {
@@ -26,93 +25,8 @@ const button = tv({
       true: { highlight: 'border-black/8' },
     },
     size: {
-      icon: { base: 'size-8', label: 'text-sm' },
-      'icon-lg': { base: 'size-9', label: 'text-sm' },
-      'icon-sm': { base: 'size-7', label: 'text-sm' },
-      'icon-xl': { base: 'size-10', icon: 'size-4.5', label: 'text-sm', spinner: 'size-4.5' },
-      'icon-xs': {
-        base: 'size-6 rounded-md',
-        highlight: 'rounded-md',
-        icon: 'size-3.5',
-        label: 'text-sm',
-        spinner: 'size-3.5',
-      },
-      lg: { base: 'h-9 px-3.5', label: 'text-sm' },
-      md: { base: 'h-8 px-3', label: 'text-sm' },
-      sm: { base: 'h-7 gap-1.5 px-2.5', label: 'text-sm' },
-      xl: { base: 'h-10 px-4', icon: 'size-4.5', label: 'text-base', spinner: 'size-4.5' },
-      xs: {
-        base: 'h-6 gap-1 rounded-md px-2',
-        highlight: 'rounded-md',
-        icon: 'size-3.5',
-        label: 'text-xs',
-        spinner: 'size-3.5',
-      },
-    },
-    variant: {
-      default: {
-        base: [
-          'border-primary bg-primary shadow-primary/24 shadow-xs',
-          'active:bg-primary/90',
-          'disabled:shadow-none',
-        ],
-        label: 'text-primary-foreground',
-        spinner: 'text-primary-foreground',
-      },
-      destructive: {
-        base: [
-          'border-destructive bg-destructive shadow-destructive/24 shadow-xs',
-          'active:bg-destructive/90',
-          'disabled:shadow-none',
-        ],
-        label: 'text-destructive-foreground',
-        spinner: 'text-destructive-foreground',
-      },
-      ghost: {
-        base: 'active:bg-accent border-transparent',
-        label: 'text-foreground',
-        spinner: 'text-foreground',
-      },
-      'ghost-destructive': {
-        base: 'active:bg-accent border-transparent',
-        label: 'text-destructive-subtle-foreground',
-        spinner: 'text-destructive-subtle-foreground',
-      },
-      link: {
-        base: 'border-transparent',
-        label: 'text-foreground',
-        spinner: 'text-foreground',
-      },
-      outline: {
-        base: [
-          'border-input bg-popover shadow-xs shadow-black/5',
-          'active:bg-accent/50',
-          'dark:bg-input/32 dark:active:bg-input/64',
-          'disabled:shadow-none',
-        ],
-        label: 'text-foreground',
-        spinner: 'text-foreground',
-      },
-      'outline-destructive': {
-        base: [
-          'border-input bg-popover shadow-xs shadow-black/5',
-          'active:border-destructive/32 active:bg-destructive/4',
-          'dark:bg-input/32',
-          'disabled:shadow-none',
-        ],
-        label: 'text-destructive-subtle-foreground',
-        spinner: 'text-foreground',
-      },
-      secondary: {
-        base: 'bg-secondary active:bg-secondary/80 border-transparent',
-        label: 'text-secondary-foreground',
-        spinner: 'text-secondary-foreground',
-      },
-      'secondary-destructive': {
-        base: 'bg-destructive-subtle active:bg-destructive-subtle/80 border-transparent',
-        label: 'text-destructive-subtle-foreground',
-        spinner: 'text-destructive-subtle-foreground',
-      },
+      'icon-xs': { highlight: 'rounded-md' },
+      xs: { highlight: 'rounded-md' },
     },
   },
 });
@@ -151,22 +65,6 @@ export type ButtonProps = ButtonVariants &
     loading?: boolean;
   };
 
-// 2px less than the size's padding on the side holding an icon, like the web.
-const iconStartPadding: Partial<Record<string, string>> = {
-  lg: 'ps-3',
-  md: 'ps-2.5',
-  sm: 'ps-2',
-  xl: 'ps-3.5',
-  xs: 'ps-1.5',
-};
-const iconEndPadding: Partial<Record<string, string>> = {
-  lg: 'pe-3',
-  md: 'pe-2.5',
-  sm: 'pe-2',
-  xl: 'pe-3.5',
-  xs: 'pe-1.5',
-};
-
 function ButtonRoot({
   children,
   className,
@@ -189,8 +87,8 @@ function ButtonRoot({
       // Before `className`, so a consumer's padding replaces the trim.
       className={styles.base({
         className: [
-          iconSides.start && iconStartPadding[size],
-          iconSides.end && iconEndPadding[size],
+          iconSides.start && styles.iconStart(),
+          iconSides.end && styles.iconEnd(),
           className,
         ],
       })}
@@ -225,7 +123,10 @@ function ButtonRoot({
           </IconLook>
           {loading ? (
             <View className="absolute">
-              <Spinner aria-hidden className={styles.spinner()} />
+              <Spinner
+                aria-hidden
+                className={cn(styles.label(), styles.icon(), styles.spinner())}
+              />
             </View>
           ) : null}
         </>
