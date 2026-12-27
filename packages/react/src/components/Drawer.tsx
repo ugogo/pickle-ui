@@ -1,11 +1,11 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
-import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { Button } from './Button';
+import { CloseIcon } from './helpers/CloseIcon';
 import { dialog } from './styles/dialog';
 import { drawer } from './styles/drawer';
 
@@ -172,7 +172,7 @@ function DrawerCloseButton(props: DrawerCloseProps) {
       render={<Button size="icon-sm" variant="ghost" />}
       {...props}
     >
-      <Button.Icon icon={IconX} />
+      <CloseIcon />
     </DrawerPrimitive.Close>
   );
 }

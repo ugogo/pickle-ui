@@ -1,18 +1,17 @@
 'use client';
 
 import { Toast as ToastPrimitive } from '@base-ui/react/toast';
-import { button } from '@pickle-ui/core/styles/button';
 import {
   IconAlertCircle,
   IconAlertTriangle,
   IconCircleCheck,
   IconInfoCircle,
-  IconX,
 } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { buttonVariants } from './Button';
+import { Button } from './Button';
+import { CloseIcon } from './helpers/CloseIcon';
 import { Spinner } from './Spinner';
 import { Text } from './Text';
 
@@ -58,7 +57,6 @@ const swipeDirections: Record<ToastPosition, SwipeDirection[]> = {
 
 const toast = tv({
   slots: {
-    action: buttonVariants({ size: 'xs', variant: 'outline' }),
     actions: 'flex shrink-0 items-center gap-1',
     base: [
       // Stack geometry, driven by Base UI's --toast-* variables and the
@@ -100,11 +98,7 @@ const toast = tv({
       'shadow-lg/5',
     ],
     body: 'flex min-w-0 flex-1 flex-col gap-0.5',
-    close: [
-      buttonVariants({ size: 'icon-xs', variant: 'ghost' }),
-      'text-muted-foreground hover:text-foreground -me-1',
-    ],
-    closeIcon: button({ size: 'icon-xs' }).icon(),
+    close: 'text-muted-foreground hover:text-foreground -me-1',
     content: [
       'flex items-start gap-2.5 overflow-hidden px-3.5 py-3 transition-opacity',
       // Half the stack's move, so the text is in before the toast settles.
@@ -224,13 +218,17 @@ function ToastRoot({
           />
         </div>
         <div className={styles.actions()}>
-          <ToastPrimitive.Action className={styles.action()} data-slot="toast-action" />
+          <ToastPrimitive.Action
+            data-slot="toast-action"
+            render={<Button size="xs" variant="outline" />}
+          />
           <ToastPrimitive.Close
             aria-label={closeLabel}
             className={styles.close()}
             data-slot="toast-close"
+            render={<Button size="icon-xs" variant="ghost" />}
           >
-            <IconX className={styles.closeIcon()} />
+            <CloseIcon />
           </ToastPrimitive.Close>
         </div>
       </ToastPrimitive.Content>
