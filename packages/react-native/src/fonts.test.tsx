@@ -291,6 +291,66 @@ describe('theme colors', () => {
   );
 });
 
+// Not fonts, but the same compiled stylesheet: native icons inherit no color, so a part reads it.
+describe('icons', () => {
+  beforeAll(() => loadStyles("@source inline('size-5');"), 60_000);
+
+  it("take their label's color and their parent's size", async () => {
+    const Glyph = jest.fn((_props: { color?: string; size?: number }) => null);
+
+    const drawn = async (element: React.ReactElement) => {
+      Glyph.mockClear();
+      await render(element);
+
+      return Glyph.mock.lastCall?.[0];
+    };
+
+    const { result } = await renderHook(() =>
+      ['text-primary-foreground', 'text-foreground', 'text-destructive'].map(
+        (name) => useResolveClassNames(name).color,
+      ),
+    );
+
+    const [primaryForeground, foreground, destructive] = result.current;
+
+    expect(new Set(result.current).size).toBe(3);
+
+    expect(
+      await drawn(
+        <Button size="xs">
+          <Button.Icon icon={Glyph} />
+        </Button>,
+      ),
+    ).toEqual({ color: primaryForeground, size: 14 });
+
+    expect(
+      await drawn(
+        <Badge variant="outline">
+          <Badge.Icon icon={Glyph} />
+        </Badge>,
+      ),
+    ).toEqual({ color: foreground, size: 12 });
+
+    expect(
+      await drawn(
+        <Button labelClassName="text-destructive">
+          <Button.Icon className="size-5" icon={Glyph} />
+        </Button>,
+      ),
+    ).toEqual({ color: destructive, size: 20 });
+
+    expect(
+      await drawn(
+        <InputGroup>
+          <InputGroup.Button accessibilityLabel="Clear">
+            <InputGroup.Icon icon={Glyph} />
+          </InputGroup.Button>
+        </InputGroup>,
+      ),
+    ).toEqual({ color: foreground, size: 16 });
+  });
+});
+
 // Not fonts, but the same compiled stylesheet: the motion tokens must reach Uniwind's runtime, or
 // every native animation jumps. Jest's setup falls back to `motion.css`, so read the real hook.
 describe('motion tokens', () => {

@@ -6,7 +6,6 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { useColorToken } from '../../hooks/useColorToken';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
@@ -18,6 +17,7 @@ const meta = {
   subcomponents: {
     'InputGroup.Addon': InputGroup.Addon,
     'InputGroup.Button': InputGroup.Button,
+    'InputGroup.Icon': InputGroup.Icon,
     'InputGroup.Input': InputGroup.Input,
     'InputGroup.Text': InputGroup.Text,
   },
@@ -54,7 +54,6 @@ const SIZE_COLUMNS = [
 const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];
 
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const color = useColorToken('foreground');
   const inputProps = {
     disabled: column.key === 'disabled',
     invalid: column.key === 'invalid',
@@ -65,7 +64,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     return (
       <InputGroup>
         <InputGroup.Addon>
-          <IconSearch color={color} size={16} strokeWidth={2} />
+          <InputGroup.Icon icon={IconSearch} />
         </InputGroup.Addon>
         <InputGroup.Input
           accessibilityLabel="Search"
@@ -87,7 +86,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
           {...inputProps}
         />
         <InputGroup.Button accessibilityLabel="Show password" disabled={inputProps.disabled}>
-          <IconEye color={color} size={16} strokeWidth={2} />
+          <InputGroup.Icon icon={IconEye} />
         </InputGroup.Button>
       </InputGroup>
     );
@@ -122,13 +121,12 @@ function sendFocus(input: unknown) {
 }
 
 function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
-  const color = useColorToken('foreground');
   const size = column.key as 'lg' | 'md' | 'sm';
 
   return (
     <InputGroup>
       <InputGroup.Addon>
-        <IconSearch color={color} size={16} strokeWidth={2} />
+        <InputGroup.Icon icon={IconSearch} />
       </InputGroup.Addon>
       <InputGroup.Input accessibilityLabel={`Search, ${size}`} placeholder="Search…" size={size} />
     </InputGroup>
@@ -137,12 +135,10 @@ function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
 
 export const Default: StoryDefinition = {
   render: () => {
-    const color = useColorToken('foreground');
-
     return (
       <InputGroup className="max-w-sm">
         <InputGroup.Addon>
-          <IconSearch color={color} size={16} strokeWidth={2} />
+          <InputGroup.Icon icon={IconSearch} />
         </InputGroup.Addon>
         <InputGroup.Input accessibilityLabel="Search" inputMode="search" placeholder="Search…" />
       </InputGroup>
@@ -158,8 +154,6 @@ export const WithButton: StoryDefinition = {
   render: () => {
     const [password, setPassword] = React.useState('');
     const [visible, setVisible] = React.useState(false);
-    const color = useColorToken('foreground');
-    const Icon = visible ? IconEyeOff : IconEye;
 
     return (
       <YStack className="max-w-sm" gap={2}>
@@ -176,7 +170,7 @@ export const WithButton: StoryDefinition = {
             accessibilityLabel={visible ? 'Hide password' : 'Show password'}
             onPress={() => setVisible(!visible)}
           >
-            <Icon color={color} size={16} strokeWidth={2} />
+            <InputGroup.Icon icon={visible ? IconEyeOff : IconEye} />
           </InputGroup.Button>
         </InputGroup>
         <Text tone="muted">{password.length} of 12 characters.</Text>

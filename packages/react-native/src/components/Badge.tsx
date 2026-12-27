@@ -2,6 +2,7 @@ import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { labelText } from './helpers/labelText';
 
 const badge = tv({
@@ -10,6 +11,7 @@ const badge = tv({
       'flex-row items-center justify-center gap-1 self-start rounded-sm border',
       'border-transparent',
     ],
+    icon: 'size-3 opacity-80',
     label: 'font-sans font-medium',
   },
   variants: {
@@ -31,15 +33,16 @@ const badge = tv({
   },
 });
 
+export type BadgeIconProps = IconProps;
+
 export type BadgeProps = React.ComponentProps<typeof View> &
   VariantProps<typeof badge> & {
-    /** Text is wrapped in the label; other children, such as icons, render as they are. */
+    /** Text is wrapped in the label, and `Badge.Icon` takes its color. */
     children: React.ReactNode;
     labelClassName?: string;
   };
 
-/** A short label that tells a status, a count or a category. */
-export function Badge({
+function BadgeRoot({
   children,
   className,
   labelClassName,
@@ -48,10 +51,18 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const styles = badge({ size, variant });
+  const label = styles.label({ className: labelClassName });
 
   return (
     <View className={styles.base({ className })} {...props}>
-      {labelText(children, styles.label({ className: labelClassName }))}
+      <IconLook icon={styles.icon()} label={label}>
+        {labelText(children, label)}
+      </IconLook>
     </View>
   );
 }
+
+/** A short label that tells a status, a count or a category. */
+const Badge = Object.assign(BadgeRoot, { Icon });
+
+export { Badge };

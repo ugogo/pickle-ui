@@ -17,6 +17,7 @@ import { Badge } from '../Badge';
 import { Button, type ButtonProps } from '../Button';
 import { field } from '../helpers/field';
 import { flattenChildren } from '../helpers/flattenChildren';
+import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { labelText } from '../helpers/labelText';
 import { Input, type InputProps } from './Input';
 
@@ -39,6 +40,7 @@ const inputGroup = tv({
     addon: 'flex-row items-center justify-center gap-2',
     addonText: 'text-foreground font-sans text-[14px]',
     base: '',
+    icon: '-mx-0.5 size-4 opacity-80',
     input: '',
     row: 'flex-row items-center',
     text: 'text-muted-foreground font-sans text-[14px]',
@@ -65,7 +67,8 @@ const inputGroup = tv({
     },
     holds: {
       badge: {},
-      button: {},
+      // The button dims its own icons, and the web leaves those beside it whole.
+      button: { icon: 'opacity-100' },
     },
     isSmall: { true: {} },
     // 2pt shorter than a framed `Input`: the group's border adds them back.
@@ -102,11 +105,13 @@ const DividedContext = createContext(false);
 
 export type InputGroupAddonProps = React.ComponentProps<typeof Pressable> & {
   align?: InputGroupAlign;
-  /** Text is wrapped in a label; other children, such as icons, render as they are. */
+  /** Text is wrapped in a label, and `InputGroup.Icon` takes its color. */
   children?: ReactNode;
 };
 
 export type InputGroupButtonProps = ButtonProps & { align?: InputGroupAlign };
+
+export type InputGroupIconProps = IconProps;
 
 export type InputGroupInputProps = Omit<InputProps, 'unstyled'>;
 
@@ -134,6 +139,7 @@ function InputGroupAddon({
 }: InputGroupAddonProps) {
   const group = useInputGroup('Addon');
   const holds = getHeldPart(children);
+  const label = styles.addonText();
 
   return (
     <Pressable
@@ -145,7 +151,9 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      {labelText(children, styles.addonText())}
+      <IconLook icon={styles.icon({ holds })} label={label}>
+        {labelText(children, label)}
+      </IconLook>
     </Pressable>
   );
 }
@@ -161,6 +169,11 @@ function InputGroupButton({
       <Button size={size} variant={variant} {...props} />
     </InputGroupAddon>
   );
+}
+
+/** 16px in `InputGroup.Button` too, where an `icon-xs` button alone has 14px icons. */
+function InputGroupIcon({ className, ...props }: InputGroupIconProps) {
+  return <Icon className={cn('size-4', className)} {...props} />;
 }
 
 function InputGroupInput({
@@ -316,6 +329,7 @@ function useInputGroup(part: string) {
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,
+  Icon: InputGroupIcon,
   Input: InputGroupInput,
   Text: InputGroupText,
 });
