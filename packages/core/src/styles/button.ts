@@ -9,12 +9,10 @@ export const buttonStyles = tv({
   slots: {
     base: ['flex-row items-center justify-center gap-2 rounded-lg border', 'disabled:opacity-64'],
     icon: 'size-4 opacity-80',
-    // Next to a label, an icon looks spaced evenly with 4px less padding and a 2px smaller gap.
+    // 4px less than the size's padding, on the side holding an icon.
     iconEnd: '',
     iconStart: '',
     label: 'text-sm font-medium',
-    // Added to `label` and `icon`.
-    spinner: '',
   },
   variants: {
     size: {
@@ -23,21 +21,21 @@ export const buttonStyles = tv({
       'icon-sm': { base: 'size-7' },
       'icon-xl': { base: 'size-10', icon: 'size-4.5' },
       'icon-xs': { base: 'size-6 rounded-md', icon: 'size-3.5' },
-      lg: { base: 'h-9 px-3.5', iconEnd: 'gap-1.5 pe-2.5', iconStart: 'gap-1.5 ps-2.5' },
-      md: { base: 'h-8 px-3', iconEnd: 'gap-1.5 pe-2', iconStart: 'gap-1.5 ps-2' },
-      sm: { base: 'h-7 gap-1.5 px-2.5', iconEnd: 'gap-1 pe-1.5', iconStart: 'gap-1 ps-1.5' },
+      lg: { base: 'h-9 px-3.5', iconEnd: 'pe-2.5', iconStart: 'ps-2.5' },
+      md: { base: 'h-8 px-3', iconEnd: 'pe-2', iconStart: 'ps-2' },
+      sm: { base: 'h-7 gap-1.5 px-2.5', iconEnd: 'pe-1.5', iconStart: 'ps-1.5' },
       xl: {
         base: 'h-10 px-4',
         icon: 'size-4.5',
-        iconEnd: 'gap-1.5 pe-3',
-        iconStart: 'gap-1.5 ps-3',
+        iconEnd: 'pe-3',
+        iconStart: 'ps-3',
         label: 'text-base',
       },
       xs: {
         base: 'h-6 gap-1 rounded-md px-2',
         icon: 'size-3.5',
-        iconEnd: 'gap-0.5 pe-1',
-        iconStart: 'gap-0.5 ps-1',
+        iconEnd: 'pe-1',
+        iconStart: 'ps-1',
         label: 'text-xs',
       },
     },
@@ -81,7 +79,6 @@ export const buttonStyles = tv({
           'disabled:shadow-none',
         ],
         label: 'text-destructive-subtle-foreground',
-        spinner: 'text-foreground',
       },
       secondary: {
         base: 'bg-secondary active:bg-secondary/80 border-transparent',

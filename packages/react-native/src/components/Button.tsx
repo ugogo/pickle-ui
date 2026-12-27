@@ -122,10 +122,7 @@ function ButtonRoot({
           </IconLook>
           {loading ? (
             <View className="absolute">
-              <Spinner
-                aria-hidden
-                className={cn(styles.label(), styles.icon(), styles.spinner())}
-              />
+              <Spinner aria-hidden className={cn(styles.label(), styles.icon())} />
             </View>
           ) : null}
         </>

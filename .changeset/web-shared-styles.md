@@ -6,5 +6,6 @@
 
 - **Breaking:** `buttonVariants` and `badgeVariants` are plain functions, so `tv({ extend: buttonVariants })` no longer works. Call them for their classes instead: `buttonVariants({ variant: 'outline', className })`.
 - A `Button` pressed without a hover, by touch or keyboard, now fills like a hovered one.
-- A `Button` spaces its icon with its padding and gap, not with a negative margin on the icon. What follows the label, such as a `Badge`, sits 2px closer to it, and so does the swatch of `ColorPicker.Trigger` to the edge.
+- A `Button` icon sits 2px further from the label, on the button's own gap. The swatch of `ColorPicker.Trigger` sits 2px closer to the edge.
+- The loading spinner of an `outline-destructive` `Button` takes the label's color, like the other variants'.
 - `ColorPicker.EyeDropper` is square, like the other buttons that hold only an icon.

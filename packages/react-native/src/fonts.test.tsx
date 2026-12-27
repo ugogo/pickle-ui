@@ -304,7 +304,7 @@ describe('icons', () => {
           </InputGroup.Button>
         </InputGroup>,
       ),
-    ).toEqual({ color: foreground, size: 16 });
+    ).toEqual({ color: foreground, size: 14 });
   });
 });
 

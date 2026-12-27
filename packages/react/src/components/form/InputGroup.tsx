@@ -17,7 +17,6 @@ const inputGroup = tv({
       'leading-none',
       '[&>kbd]:rounded-[calc(var(--radius)-5px)]',
     ],
-    addonIcon: 'opacity-80',
     base: [
       // Divide adjacent inputs, like Group.Separator does between Inputs.
       '[&>[data-slot=input]~[data-slot=input]]:border-input',
@@ -38,8 +37,7 @@ const inputGroup = tv({
       '[--addon-padding:--spacing(3)]',
       'has-[:is(input,textarea)[data-size=sm]]:[--addon-padding:--spacing(2.5)]',
     ],
-    // Set on the icon itself: in `InputGroup.Button`, the `icon-xs` button would make it 14px.
-    icon: 'size-4',
+    icon: 'size-4 opacity-80',
     text: [
       'text-muted-foreground overflow-hidden flex items-center gap-2 leading-none',
       'whitespace-nowrap',
@@ -134,7 +132,7 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      <IconLook className={styles.addonIcon()}>{children}</IconLook>
+      <IconLook className={styles.icon()}>{children}</IconLook>
     </div>
   );
 }
@@ -152,8 +150,8 @@ function InputGroupButton({
   );
 }
 
-function InputGroupIcon({ className, ...props }: InputGroupIconProps) {
-  return <Icon className={styles.icon({ className })} data-slot="input-group-icon" {...props} />;
+function InputGroupIcon(props: InputGroupIconProps) {
+  return <Icon data-slot="input-group-icon" {...props} />;
 }
 
 function InputGroupInput(props: InputGroupInputProps) {

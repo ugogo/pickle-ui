@@ -141,7 +141,7 @@ function ButtonRoot({
         {loading ? (
           <Spinner
             aria-hidden
-            className={cn(styles.label(), styles.icon(), styles.spinner(), 'absolute')}
+            className={cn(styles.label(), styles.icon(), 'absolute')}
             data-slot="button-loading-indicator"
           />
         ) : null}

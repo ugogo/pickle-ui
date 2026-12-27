@@ -33,12 +33,10 @@ const inputGroup = tv({
   ],
   slots: {
     addon: 'flex-row items-center justify-center gap-2',
-    addonIcon: 'opacity-80',
     addonText: 'text-foreground font-sans text-[14px]',
     base: '',
     buttonAddon: '',
-    // Set on the icon itself: in `InputGroup.Button`, the `icon-xs` button would make it 14px.
-    icon: 'size-4',
+    icon: 'size-4 opacity-80',
     input: '',
     row: 'flex-row items-center',
     text: 'text-muted-foreground font-sans text-[14px]',
@@ -133,7 +131,7 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      <IconLook icon={styles.addonIcon()} label={styles.addonText()}>
+      <IconLook icon={styles.icon()} label={styles.addonText()}>
         {children}
       </IconLook>
     </Pressable>
@@ -152,10 +150,6 @@ function InputGroupButton({
       <Button className={className} size={size} variant={variant} {...props} />
     </InputGroupAddon>
   );
-}
-
-function InputGroupIcon({ className, ...props }: InputGroupIconProps) {
-  return <Icon className={styles.icon({ className })} {...props} />;
 }
 
 function InputGroupInput({
@@ -307,7 +301,7 @@ function useInputGroup(part: string) {
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,
-  Icon: InputGroupIcon,
+  Icon,
   Input: InputGroupInput,
   Text: InputGroupText,
 });
