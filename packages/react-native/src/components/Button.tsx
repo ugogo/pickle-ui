@@ -79,7 +79,7 @@ function ButtonRoot({
   ...props
 }: ButtonProps) {
   const isDisabled = Boolean(disabled || loading);
-  const isSolid = variant === 'default' || variant === 'destructive';
+  const isHighlighted = !isDisabled && (variant === 'default' || variant === 'destructive');
   const iconSides = getIconSides(Children.toArray(children));
   const styles = button({ size, variant });
 
@@ -101,7 +101,7 @@ function ButtonRoot({
     >
       {({ pressed }) => (
         <>
-          {isSolid && !isDisabled ? (
+          {isHighlighted ? (
             <View className={styles.highlight({ pressed })} pointerEvents="none" />
           ) : null}
           <IconLook
