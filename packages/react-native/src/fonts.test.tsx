@@ -274,6 +274,16 @@ describe('icons', () => {
       ),
     ],
     [
+      "take a `Button`'s look",
+      'text-primary-foreground',
+      14,
+      (Glyph: BadgeIconProps['icon']) => (
+        <Button size="xs">
+          <Button.Icon icon={Glyph} />
+        </Button>
+      ),
+    ],
+    [
       "take the look of an `InputGroup`'s button",
       'text-foreground',
       14,
