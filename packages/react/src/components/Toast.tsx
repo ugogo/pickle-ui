@@ -11,7 +11,7 @@ import {
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
-import { buttonVariants } from './Button';
+import { button, buttonVariants } from './Button';
 import { Spinner } from './Spinner';
 import { Text } from './Text';
 
@@ -103,6 +103,7 @@ const toast = tv({
       buttonVariants({ size: 'icon-xs', variant: 'ghost' }),
       'text-muted-foreground hover:text-foreground -me-1',
     ],
+    closeIcon: button({ size: 'icon-xs' }).icon(),
     content: [
       'flex items-start gap-2.5 overflow-hidden px-3.5 py-3 transition-opacity',
       // Half the stack's move, so the text is in before the toast settles.
@@ -228,7 +229,7 @@ function ToastRoot({
             className={styles.close()}
             data-slot="toast-close"
           >
-            <IconX />
+            <IconX className={styles.closeIcon()} />
           </ToastPrimitive.Close>
         </div>
       </ToastPrimitive.Content>

@@ -455,7 +455,7 @@ function ColorPickerEyeDropper({
       }}
       variant={variant}
     >
-      {children ?? <IconColorPicker />}
+      {children ?? <Button.Icon icon={IconColorPicker} />}
     </Button>
   );
 }

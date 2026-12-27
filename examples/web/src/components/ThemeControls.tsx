@@ -78,7 +78,7 @@ export function ThemeControls() {
               />
             }
           >
-            <IconRefresh />
+            <Button.Icon icon={IconRefresh} />
           </Tooltip.Trigger>
           <Tooltip.Content>Back to the app.css tokens</Tooltip.Content>
         </Tooltip>

@@ -172,7 +172,7 @@ function DrawerCloseButton(props: DrawerCloseProps) {
       render={<Button size="icon-sm" variant="ghost" />}
       {...props}
     >
-      <IconX />
+      <Button.Icon icon={IconX} />
     </DrawerPrimitive.Close>
   );
 }

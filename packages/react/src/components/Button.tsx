@@ -6,6 +6,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { Spinner } from './Spinner';
 import { touch } from './styles/touch';
 
@@ -19,10 +20,6 @@ const buttonVariants = tv({
     'disabled:pointer-events-none disabled:opacity-64',
     'aria-disabled:pointer-events-none aria-disabled:opacity-64',
     'data-loading:text-transparent',
-    "[&_svg:not([class*='opacity-'])]:opacity-80",
-    "[&_svg:not([class*='size-'])]:size-4",
-    '[&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0',
-    '[&_svg]:[shape-rendering:geometricPrecision]',
   ],
   defaultVariants: { size: 'md', variant: 'default' },
   variants: {
@@ -30,21 +27,13 @@ const buttonVariants = tv({
       icon: 'size-8',
       'icon-lg': 'size-9',
       'icon-sm': 'size-7',
-      'icon-xl': "size-10 [&_svg:not([class*='size-'])]:size-4.5",
-      'icon-xs': [
-        'size-6 rounded-md',
-        'in-data-[slot=input-group]:rounded-sm',
-        "not-in-data-[slot=input-group]:[&_svg:not([class*='size-'])]:size-3.5",
-      ],
+      'icon-xl': 'size-10',
+      'icon-xs': 'size-6 rounded-md in-data-[slot=input-group]:rounded-sm',
       lg: 'h-9 px-3.5',
       md: 'h-8 px-3',
       sm: 'h-7 gap-1.5 px-2.5',
-      xl: "h-10 px-4 text-base [&_svg:not([class*='size-'])]:size-4.5",
-      xs: [
-        'h-6 gap-1 rounded-md px-2 text-xs',
-        'in-data-[slot=input-group]:rounded-sm',
-        "[&_svg:not([class*='size-'])]:size-3.5",
-      ],
+      xl: 'h-10 px-4 text-base',
+      xs: 'h-6 gap-1 rounded-md px-2 text-xs in-data-[slot=input-group]:rounded-sm',
     },
     variant: {
       default: [
@@ -125,13 +114,39 @@ const buttonVariants = tv({
   },
 });
 
+/** What `buttonVariants` can't hold, since it returns one string: the look of the icons and spinner. */
+const button = tv({
+  slots: {
+    icon: '-mx-0.5 opacity-80 [shape-rendering:geometricPrecision]',
+  },
+  variants: {
+    size: {
+      icon: { icon: 'size-4' },
+      'icon-lg': { icon: 'size-4' },
+      'icon-sm': { icon: 'size-4' },
+      'icon-xl': { icon: 'size-4.5' },
+      'icon-xs': { icon: 'size-3.5' },
+      lg: { icon: 'size-4' },
+      md: { icon: 'size-4' },
+      sm: { icon: 'size-4' },
+      xl: { icon: 'size-4.5' },
+      xs: { icon: 'size-3.5' },
+    },
+  },
+});
+
+export type ButtonIconProps = IconProps;
+
 export interface ButtonProps
   extends useRender.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
   loading?: boolean;
 }
 
-/** Runs an action, or links to a page through `render`. */
-function Button({
+function ButtonIcon(props: ButtonIconProps) {
+  return <Icon data-slot="button-icon" {...props} />;
+}
+
+function ButtonRoot({
   children,
   className,
   disabled,
@@ -150,13 +165,18 @@ function Button({
   const isDisabled = Boolean(loading || disabled);
   const isBlocked = isDisabled && !isNativeButton;
   const iconSides = getIconSides(children);
+  const styles = button({ size });
   const defaultProps = {
     'aria-disabled': (isNativeButton ? loading : isDisabled) || undefined,
     children: (
       <>
-        {children}
+        <IconLook className={styles.icon()}>{children}</IconLook>
         {loading ? (
-          <Spinner aria-hidden className="absolute" data-slot="button-loading-indicator" />
+          <Spinner
+            aria-hidden
+            className={styles.icon({ className: 'absolute' })}
+            data-slot="button-loading-indicator"
+          />
         ) : null}
       </>
     ),
@@ -208,8 +228,8 @@ const iconEndPadding: Partial<Record<string, string>> = {
 
 /**
  * Which ends hold an icon next to a label. An icon is an element without
- * children (`<IconPlus />`); text, or an element wrapping it (`<span>Add</span>`),
- * is a label.
+ * children (`<Button.Icon icon={IconPlus} />`); text, or an element wrapping it
+ * (`<span>Add</span>`), is a label.
  */
 function getIconSides(children: React.ReactNode) {
   const items = React.Children.toArray(children);
@@ -229,4 +249,7 @@ function preventClick(event: React.MouseEvent) {
   event.stopPropagation();
 }
 
-export { Button, buttonVariants };
+/** Runs an action, or links to a page through `render`. */
+const Button = Object.assign(ButtonRoot, { Icon: ButtonIcon });
+
+export { Button, button, buttonVariants };

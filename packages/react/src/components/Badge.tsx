@@ -5,15 +5,13 @@ import { useRender } from '@base-ui/react/use-render';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { Icon, IconLook, type IconProps } from './helpers/Icon';
 
 const badgeVariants = tv({
   base: [
     'relative inline-flex shrink-0 items-center justify-center gap-1',
     'whitespace-nowrap rounded-sm tabular-nums border border-transparent font-medium',
     'disabled:pointer-events-none disabled:opacity-64',
-    "[&_svg:not([class*='opacity-'])]:opacity-80",
-    "[&_svg:not([class*='size-'])]:size-3",
-    '[&_svg]:pointer-events-none [&_svg]:shrink-0',
     '[button&,a&]:cursor-pointer [button&,a&]:select-none',
     '[button&,a&]:touch-manipulation [button&,a&]:pointer-coarse:after:absolute',
     '[button&,a&]:pointer-coarse:after:size-full',
@@ -45,11 +43,34 @@ const badgeVariants = tv({
   },
 });
 
+/** What `badgeVariants` can't hold, since it returns one string: the look of the icons. */
+const badge = tv({
+  slots: {
+    icon: 'size-3 opacity-80',
+  },
+});
+
+const styles = badge();
+
+type BadgeIconProps = IconProps;
+
 interface BadgeProps extends useRender.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
 
-/** A short label that tells a status, a count or a category. */
-function Badge({ className, ref, render, size = 'md', variant = 'default', ...props }: BadgeProps) {
+function BadgeIcon(props: BadgeIconProps) {
+  return <Icon data-slot="badge-icon" {...props} />;
+}
+
+function BadgeRoot({
+  children,
+  className,
+  ref,
+  render,
+  size = 'md',
+  variant = 'default',
+  ...props
+}: BadgeProps) {
   const defaultProps = {
+    children: <IconLook className={styles.icon()}>{children}</IconLook>,
     className: badgeVariants({ className, size, variant }),
     'data-size': size,
     'data-slot': 'badge',
@@ -64,5 +85,8 @@ function Badge({ className, ref, render, size = 'md', variant = 'default', ...pr
   });
 }
 
+/** A short label that tells a status, a count or a category. */
+const Badge = Object.assign(BadgeRoot, { Icon: BadgeIcon });
+
 export { Badge, badgeVariants };
-export type { BadgeProps };
+export type { BadgeIconProps, BadgeProps };

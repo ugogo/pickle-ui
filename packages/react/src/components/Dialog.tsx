@@ -58,7 +58,7 @@ function DialogContent({
               data-slot="dialog-close"
               render={<Button size="icon-sm" variant="ghost" />}
             >
-              <IconX />
+              <Button.Icon icon={IconX} />
             </DialogPrimitive.Close>
           ) : null}
         </DialogPrimitive.Popup>

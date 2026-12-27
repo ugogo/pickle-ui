@@ -5,6 +5,7 @@ import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
+import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { popup } from './styles/popup';
 import { Text, type TextProps } from './Text';
 
@@ -19,6 +20,7 @@ type MenuContentProps = Pick<
   };
 type MenuGroupLabelProps = React.ComponentProps<typeof MenuPrimitive.GroupLabel>;
 type MenuGroupProps = React.ComponentProps<typeof MenuPrimitive.Group>;
+type MenuIconProps = IconProps;
 type MenuItemProps = React.ComponentProps<typeof MenuPrimitive.Item> & VariantProps<typeof menu>;
 type MenuProps = React.ComponentProps<typeof MenuPrimitive.Root>;
 type MenuRadioGroupProps = React.ComponentProps<typeof MenuPrimitive.RadioGroup>;
@@ -32,28 +34,24 @@ type MenuTriggerProps = React.ComponentProps<typeof MenuPrimitive.Trigger>;
 
 const menu = tv({
   slots: {
+    check: 'size-4',
     checkableItem: [popup.item, 'pe-8'],
     content: [
       popup.surface,
       'max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto',
       'p-1 outline-none',
     ],
+    icon: 'size-4',
     item: popup.item,
     positioner: 'z-50',
     radioDot: 'size-2',
     shortcut: 'ms-auto text-xs tracking-widest',
-    subTrigger: [
-      popup.item,
-      'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
-      "[&_svg:not([class^='text-'],[class*='_text-'],[class*=':text-'])]:text-muted-foreground",
-    ],
-    subTriggerIcon: 'ms-auto rtl:rotate-180',
+    subTrigger: [popup.item, 'data-popup-open:bg-accent data-popup-open:text-accent-foreground'],
+    subTriggerIcon: 'text-muted-foreground ms-auto size-4 shrink-0 rtl:rotate-180',
   },
   variants: {
     variant: {
-      default: {
-        item: "[&_svg:not([class^='text-'],[class*='_text-'],[class*=':text-'])]:text-muted-foreground",
-      },
+      default: { icon: 'text-muted-foreground' },
       destructive: {
         item: [
           'text-destructive',
@@ -76,10 +74,10 @@ function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemPro
     >
       <span className={popup.indicator} data-slot="menu-checkbox-item-indicator">
         <MenuPrimitive.CheckboxItemIndicator>
-          <IconCheck />
+          <IconCheck className={styles.check()} />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
-      {children}
+      <IconLook className={styles.icon()}>{children}</IconLook>
     </MenuPrimitive.CheckboxItem>
   );
 }
@@ -128,14 +126,20 @@ function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
   );
 }
 
-function MenuItem({ className, variant = 'default', ...props }: MenuItemProps) {
+function MenuIcon(props: MenuIconProps) {
+  return <Icon data-slot="menu-icon" {...props} />;
+}
+
+function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
   return (
     <MenuPrimitive.Item
       className={cn(styles.item({ variant }), className)}
       data-slot="menu-item"
       data-variant={variant}
       {...props}
-    />
+    >
+      <IconLook className={styles.icon({ variant })}>{children}</IconLook>
+    </MenuPrimitive.Item>
   );
 }
 
@@ -155,7 +159,7 @@ function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
           <IconCircleFilled className={styles.radioDot()} />
         </MenuPrimitive.RadioItemIndicator>
       </span>
-      {children}
+      <IconLook className={styles.icon()}>{children}</IconLook>
     </MenuPrimitive.RadioItem>
   );
 }
@@ -216,7 +220,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
       data-slot="menu-sub-trigger"
       {...props}
     >
-      {children}
+      <IconLook className={styles.icon({ variant: 'default' })}>{children}</IconLook>
       <IconChevronRight className={styles.subTriggerIcon()} />
     </MenuPrimitive.SubmenuTrigger>
   );
@@ -232,6 +236,7 @@ const Menu = Object.assign(MenuRoot, {
   Content: MenuContent,
   Group: MenuGroup,
   GroupLabel: MenuGroupLabel,
+  Icon: MenuIcon,
   Item: MenuItem,
   RadioGroup: MenuRadioGroup,
   RadioItem: MenuRadioItem,
@@ -249,6 +254,7 @@ export type {
   MenuContentProps,
   MenuGroupLabelProps,
   MenuGroupProps,
+  MenuIconProps,
   MenuItemProps,
   MenuProps,
   MenuRadioGroupProps,

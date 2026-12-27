@@ -64,7 +64,7 @@ export function ProjectTable({ onRemove, projects }: ProjectTableProps) {
                       size="icon-sm"
                       variant="ghost"
                     >
-                      <IconTrash />
+                      <Button.Icon icon={IconTrash} />
                     </Button>
                   </Table.Cell>
                 </Table.Row>

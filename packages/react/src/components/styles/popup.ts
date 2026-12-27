@@ -31,6 +31,9 @@ const popup = {
     'forced-colors:data-highlighted:outline-2',
     'forced-colors:data-highlighted:outline-solid',
     'data-disabled:pointer-events-none data-disabled:opacity-50',
+  ),
+  /** The icons of a row whose component has no `Icon` part. */
+  itemIcons: cn(
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
     "[&_svg:not([class*='size-'])]:size-4",
   ),
