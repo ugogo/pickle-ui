@@ -162,57 +162,55 @@ export const Default: StoryDefinition = {
  * On a phone, the submenu opens in place, under its trigger.
  */
 export const WithGroupsAndSubmenu: StoryDefinition = {
-  render: () => {
-    return (
-      <Menu>
-        <Menu.Trigger className="self-start" variant="outline">
-          My account
-        </Menu.Trigger>
-        <Menu.Content className="w-56">
-          <Menu.Group>
-            <Menu.GroupLabel>Account</Menu.GroupLabel>
-            <Menu.Item>
-              <Menu.Icon icon={IconUser} />
-              Profile
-              <Menu.Shortcut>⇧⌘P</Menu.Shortcut>
-            </Menu.Item>
-            <Menu.Item>
-              <Menu.Icon icon={IconCreditCard} />
-              Billing
-              <Menu.Shortcut>⌘B</Menu.Shortcut>
-            </Menu.Item>
-            <Menu.Item>
-              <Menu.Icon icon={IconSettings} />
-              Settings
-              <Menu.Shortcut>⌘,</Menu.Shortcut>
-            </Menu.Item>
-            <Menu.Sub>
-              <Menu.SubTrigger>
-                <Menu.Icon icon={IconUserPlus} />
-                Invite users
-              </Menu.SubTrigger>
-              <Menu.SubContent>
-                <Menu.Item>
-                  <Menu.Icon icon={IconMail} />
-                  Email
-                </Menu.Item>
-                <Menu.Item>
-                  <Menu.Icon icon={IconMessage} />
-                  Message
-                </Menu.Item>
-              </Menu.SubContent>
-            </Menu.Sub>
-          </Menu.Group>
-          <Menu.Separator />
-          <Menu.Item variant="destructive">
-            <Menu.Icon icon={IconLogout} />
-            Log out
-            <Menu.Shortcut>⇧⌘Q</Menu.Shortcut>
+  render: () => (
+    <Menu>
+      <Menu.Trigger className="self-start" variant="outline">
+        My account
+      </Menu.Trigger>
+      <Menu.Content className="w-56">
+        <Menu.Group>
+          <Menu.GroupLabel>Account</Menu.GroupLabel>
+          <Menu.Item>
+            <Menu.Icon icon={IconUser} />
+            Profile
+            <Menu.Shortcut>⇧⌘P</Menu.Shortcut>
           </Menu.Item>
-        </Menu.Content>
-      </Menu>
-    );
-  },
+          <Menu.Item>
+            <Menu.Icon icon={IconCreditCard} />
+            Billing
+            <Menu.Shortcut>⌘B</Menu.Shortcut>
+          </Menu.Item>
+          <Menu.Item>
+            <Menu.Icon icon={IconSettings} />
+            Settings
+            <Menu.Shortcut>⌘,</Menu.Shortcut>
+          </Menu.Item>
+          <Menu.Sub>
+            <Menu.SubTrigger>
+              <Menu.Icon icon={IconUserPlus} />
+              Invite users
+            </Menu.SubTrigger>
+            <Menu.SubContent>
+              <Menu.Item>
+                <Menu.Icon icon={IconMail} />
+                Email
+              </Menu.Item>
+              <Menu.Item>
+                <Menu.Icon icon={IconMessage} />
+                Message
+              </Menu.Item>
+            </Menu.SubContent>
+          </Menu.Sub>
+        </Menu.Group>
+        <Menu.Separator />
+        <Menu.Item variant="destructive">
+          <Menu.Icon icon={IconLogout} />
+          Log out
+          <Menu.Shortcut>⇧⌘Q</Menu.Shortcut>
+        </Menu.Item>
+      </Menu.Content>
+    </Menu>
+  ),
 };
 
 export const WithCheckboxAndRadioItems: StoryDefinition = {

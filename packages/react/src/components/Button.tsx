@@ -148,15 +148,13 @@ function ButtonRoot({
       </>
     ),
     // Before `className`, so a consumer's padding replaces the trim.
-    className: buttonVariants({
-      className: [
-        iconSides.start && styles.iconStart(),
-        iconSides.end && styles.iconEnd(),
-        className,
-      ],
-      size,
-      variant,
-    }),
+    className: cn(
+      styles.base(),
+      styles.label(),
+      iconSides.start && styles.iconStart(),
+      iconSides.end && styles.iconEnd(),
+      className,
+    ),
     'data-icon-end': iconSides.end ? '' : undefined,
     'data-icon-start': iconSides.start ? '' : undefined,
     'data-loading': loading ? '' : undefined,

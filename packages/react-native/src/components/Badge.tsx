@@ -4,7 +4,6 @@ import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
-import { labelText } from './helpers/labelText';
 
 const badge = tv({
   extend: sharedBadge,
@@ -32,12 +31,11 @@ function BadgeRoot({
   ...props
 }: BadgeProps) {
   const styles = badge({ size, variant });
-  const label = styles.label({ className: labelClassName });
 
   return (
     <View className={styles.base({ className })} {...props}>
-      <IconLook icon={styles.icon()} label={label}>
-        {labelText(children, label)}
+      <IconLook icon={styles.icon()} label={styles.label({ className: labelClassName })}>
+        {children}
       </IconLook>
     </View>
   );

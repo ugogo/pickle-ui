@@ -17,7 +17,6 @@ import { Button, type ButtonProps } from '../Button';
 import { field } from '../helpers/field';
 import { flattenChildren } from '../helpers/flattenChildren';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
-import { labelText } from '../helpers/labelText';
 import { Input, type InputProps } from './Input';
 
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
@@ -37,7 +36,7 @@ const inputGroup = tv({
     addonText: 'text-foreground font-sans text-[14px]',
     base: '',
     buttonAddon: '',
-    icon: '-mx-0.5 size-4 opacity-80',
+    icon: 'size-4 opacity-80',
     input: '',
     row: 'flex-row items-center',
     text: 'text-muted-foreground font-sans text-[14px]',
@@ -121,7 +120,6 @@ function InputGroupAddon({
   ...props
 }: InputGroupAddonProps) {
   const group = useInputGroup('Addon');
-  const label = styles.addonText();
 
   return (
     <Pressable
@@ -133,8 +131,8 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      <IconLook icon={styles.icon()} label={label}>
-        {labelText(children, label)}
+      <IconLook icon={styles.icon()} label={styles.addonText()}>
+        {children}
       </IconLook>
     </Pressable>
   );

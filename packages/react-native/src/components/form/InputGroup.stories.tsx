@@ -134,16 +134,14 @@ function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
 }
 
 export const Default: StoryDefinition = {
-  render: () => {
-    return (
-      <InputGroup className="max-w-sm">
-        <InputGroup.Addon>
-          <InputGroup.Icon icon={IconSearch} />
-        </InputGroup.Addon>
-        <InputGroup.Input accessibilityLabel="Search" inputMode="search" placeholder="Search…" />
-      </InputGroup>
-    );
-  },
+  render: () => (
+    <InputGroup className="max-w-sm">
+      <InputGroup.Addon>
+        <InputGroup.Icon icon={IconSearch} />
+      </InputGroup.Addon>
+      <InputGroup.Input accessibilityLabel="Search" inputMode="search" placeholder="Search…" />
+    </InputGroup>
+  ),
 };
 
 /**

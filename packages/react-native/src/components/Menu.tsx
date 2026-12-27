@@ -26,7 +26,6 @@ import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
-import { labelText } from './helpers/labelText';
 import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
 import { PortalHostNameContext } from './helpers/portal';
 import { useControllableState } from './helpers/useControllableState';
@@ -222,11 +221,9 @@ function MenuItem({ children, className, variant = 'default', ...props }: MenuIt
 
 /** As on the web, a checkable row's icons aren't muted. */
 function MenuItemLabel({ children, variant }: Pick<MenuItemProps, 'children' | 'variant'>) {
-  const label = styles.label({ variant });
-
   return (
-    <IconLook icon={styles.icon({ variant })} label={label}>
-      {labelText(children, label)}
+    <IconLook icon={styles.icon({ variant })} label={styles.label({ variant })}>
+      {children}
     </IconLook>
   );
 }

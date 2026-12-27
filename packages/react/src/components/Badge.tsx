@@ -68,7 +68,7 @@ function BadgeRoot({
 
   const defaultProps = {
     children: <IconLook className={styles.icon()}>{children}</IconLook>,
-    className: badgeVariants({ className, size, variant }),
+    className: cn(styles.base(), styles.label(), className),
     'data-size': size,
     'data-slot': 'badge',
     'data-variant': variant,

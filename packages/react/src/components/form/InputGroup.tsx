@@ -38,7 +38,7 @@ const inputGroup = tv({
       '[--addon-padding:--spacing(3)]',
       'has-[:is(input,textarea)[data-size=sm]]:[--addon-padding:--spacing(2.5)]',
     ],
-    icon: '-mx-0.5 size-4 opacity-80',
+    icon: 'size-4 opacity-80',
     text: [
       'text-muted-foreground overflow-hidden flex items-center gap-2 leading-none',
       'whitespace-nowrap',

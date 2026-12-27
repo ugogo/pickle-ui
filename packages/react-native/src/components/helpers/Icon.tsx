@@ -10,6 +10,7 @@ import { View } from 'react-native';
 import { useResolveClassNames } from 'uniwind';
 
 import { cn } from '../../lib/cn';
+import { labelText } from './labelText';
 
 type IconLookValue = {
   /** The icon's size, opacity and margins, and its color when it isn't the label's. */
@@ -39,8 +40,9 @@ export function Icon({ className, icon: IconComponent, ...props }: IconProps) {
   );
 }
 
+/** Wraps text in the label, and gives the icons beside it their look. */
 export function IconLook({ children, icon, label }: IconLookValue & { children: ReactNode }) {
   const look = useMemo(() => ({ icon, label }), [icon, label]);
 
-  return <IconLookContext value={look}>{children}</IconLookContext>;
+  return <IconLookContext value={look}>{labelText(children, label)}</IconLookContext>;
 }
