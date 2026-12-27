@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   IconAlertTriangle,
+  IconCheck,
   IconCircleCheck,
   IconCircleX,
   IconInfoCircle,
@@ -16,6 +17,7 @@ import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helper
 
 const meta = {
   component: Badge,
+  subcomponents: { 'Badge.Icon': Badge.Icon },
   title: 'Content/Badge',
 } satisfies Meta<typeof Badge>;
 
@@ -50,16 +52,13 @@ const VARIANT_ROWS = [
   { key: 'destructive', label: 'Destructive' },
 ];
 
-/** A leading svg takes the badge's size. */
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
-  const Icon = ICONS[row.key];
-
   return (
     <Badge
       size={column.key as NonNullable<BadgeProps['size']>}
       variant={row.key as NonNullable<BadgeProps['variant']>}
     >
-      <Icon aria-hidden />
+      <Badge.Icon icon={ICONS[row.key]} />
       {row.label}
     </Badge>
   );
@@ -98,6 +97,16 @@ function BadgeLinkCell({ column, row }: ComponentMatrixCellProps) {
 
 export const Default: StoryDefinition = {
   args: { children: 'New' },
+};
+
+/** `Badge.Icon` takes the label's color. */
+export const WithIcon: StoryDefinition = {
+  render: () => (
+    <Badge variant="success">
+      <Badge.Icon icon={IconCheck} />
+      Shipped
+    </Badge>
+  ),
 };
 
 /** `render` swaps the element. A link or a button gets a hover and the touch hit area. */

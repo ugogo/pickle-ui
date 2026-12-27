@@ -82,9 +82,9 @@ from the web:
   the web. Give `Form.Button` an `onPress` for another action. A `Form.Field`
   label names its control and focuses the field's first input when pressed.
 - **Icons** go in `Button.Icon`, `Badge.Icon`, `Menu.Icon` or
-  `InputGroup.Icon`: `<Button.Icon icon={IconPlus} />`. Nothing inherits a color
-  on native, so these parts, which the web lacks, give the icon the color, size
-  and opacity it has there: its label's color, muted in a plain menu item.
+  `InputGroup.Icon`: `<Button.Icon icon={IconPlus} />`. They work like
+  the web's and give the icon its label's color, muted in a plain menu item.
+  Nothing inherits a color on native, so a plain icon child doesn't get it.
   Change them with `text-*`, `size-*` and `opacity-*` in `className`. They take
   any icon component with `color` and `size` props. Use `InputGroup.Icon` inside
   `InputGroup.Button`. Elsewhere, pass the icon a color from `useColorToken`.

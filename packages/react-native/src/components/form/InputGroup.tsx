@@ -67,8 +67,7 @@ const inputGroup = tv({
     },
     holds: {
       badge: {},
-      // The button dims its own icons, and the web leaves those beside it whole.
-      button: { icon: 'opacity-100' },
+      button: {},
     },
     isSmall: { true: {} },
     // 2pt shorter than a framed `Input`: the group's border adds them back.
@@ -151,7 +150,7 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      <IconLook icon={styles.icon({ holds })} label={label}>
+      <IconLook icon={styles.icon()} label={label}>
         {labelText(children, label)}
       </IconLook>
     </Pressable>

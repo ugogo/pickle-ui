@@ -184,7 +184,7 @@ function AutocompleteInput({
 function AutocompleteItem({ className, ...props }: AutocompleteItemProps) {
   return (
     <AutocompletePrimitive.Item
-      className={cn(popup.item, className)}
+      className={cn(popup.item, popup.itemIcons, className)}
       data-slot="autocomplete-item"
       {...props}
     />
