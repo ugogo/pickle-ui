@@ -26,6 +26,7 @@ The package documents its installed version. Paths below start at `node_modules/
 - **Props are React Native's**: each component takes the props of the element it renders (`onPress`, `accessibilityLabel`, …) plus `className`, merged last. The web's `render` prop and `data-*` attributes don't exist here.
 - **Text goes in Pickle's `Text`** with a `variant`, in place of React Native's `Text`, so the type scale and `--font-sans` apply.
 - **A button holding only an icon** takes an `icon*` size and an `accessibilityLabel`. Icons don't inherit the label's color: pass one with `useColorToken`.
+- **Icons in a `Badge` go in `Badge.Icon`**: `<Badge.Icon icon={IconCheck} />`. It gives them the label's color.
 - **`Checkbox` and `RadioGroup.Item`** take a `label` prop.
 - **Bind forms with `Form`**: pass `useForm()`'s return to `<Form form={form} onSubmit={…}>`, wrap each control in `Form.Field`, and use the bound controls (`Form.Input`, `Form.Checkbox`, …). `Form.Button` submits. Fields take `invalid` and `disabled` props.
 - **Style with token classes** such as `bg-primary`. Token values are `oklch()`, which a `style` prop can't read.

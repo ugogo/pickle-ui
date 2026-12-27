@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native';
 import { ScopedVariables, useResolveClassNames } from 'uniwind';
 
-import { Badge } from './components/Badge';
+import { Badge, type BadgeIconProps } from './components/Badge';
 import { Button } from './components/Button';
 import { Card } from './components/Card';
 import { Dialog } from './components/Dialog';
@@ -246,6 +246,41 @@ describe('theme colors', () => {
     },
     60_000,
   );
+});
+
+// Not fonts, but the same compiled stylesheet: native icons inherit no color, so a part reads it.
+describe('icons', () => {
+  beforeAll(() => loadStyles("@source inline('size-5');"), 60_000);
+
+  it.each([
+    [
+      "take their label's color and their parent's size",
+      'text-foreground',
+      12,
+      (Glyph: BadgeIconProps['icon']) => (
+        <Badge variant="outline">
+          <Badge.Icon icon={Glyph} />
+        </Badge>
+      ),
+    ],
+    [
+      'take the color of `labelClassName` and their own size',
+      'text-destructive',
+      20,
+      (Glyph: BadgeIconProps['icon']) => (
+        <Badge labelClassName="text-destructive">
+          <Badge.Icon className="size-5" icon={Glyph} />
+        </Badge>
+      ),
+    ],
+  ])('%s', async (_name, colorClassName, size, draw) => {
+    const Glyph = jest.fn((_props: { color?: string; size?: number }) => null);
+    await render(draw(Glyph));
+    const { result } = await renderHook(() => useResolveClassNames(colorClassName));
+
+    expect(result.current.color).toBeTruthy();
+    expect(Glyph.mock.lastCall?.[0]).toEqual({ color: result.current.color, size });
+  });
 });
 
 // Not fonts, but the same compiled stylesheet: the motion tokens must reach Uniwind's runtime, or

@@ -17,7 +17,13 @@ Every component follows these rules:
   positioner, and the popup. It takes `side`, `align`, `sideOffset` and
   `alignOffset` on a popup, and `portalProps={{ container }}` to render
   elsewhere than `body`.
-- **Icons** are plain SVG children. Any icon library works, and buttons,
-  badges and input addons size and space the SVG. A button holding only an
-  icon needs an `icon` size and an `aria-label`.
+- **Icons** are plain SVG children. Any icon library works, and buttons and
+  input addons size and space the SVG. A button holding only an icon needs an
+  `icon` size and an `aria-label`.
+  - In a `Badge`, icons go in `Badge.Icon`: `<Badge.Icon icon={IconCheck} />`.
+    The part gives the icon its size and opacity, and hides it from screen
+    readers. Change them with `size-*`, `text-*` and `opacity-*` in `className`.
+  - A `Badge` leaves a plain SVG child as it is. Use one in a Server Component,
+    where `icon` can't be passed, with its classes:
+    `<IconCheck className="size-3 opacity-80" />`.
 - **`Button`** is `type="button"` unless you pass `type="submit"`.

@@ -189,8 +189,8 @@ it:
 
 ## 3. Reuse the variant functions
 
-`Button`, `Badge` and `Text` export their `tailwind-variants` function
-(`buttonVariants`, `badgeVariants`, `textVariants`). Apply Pickle's styling to
+`Button` and `Text` export their `tailwind-variants` function
+(`buttonVariants`, `textVariants`). Apply Pickle's styling to
 any element, or extend a variant without wrapping the component:
 
 ```tsx
@@ -207,9 +207,8 @@ import { cn } from '@pickle-ui/react/cn';
 ```
 
 Merge them with `@pickle-ui/react/cn`. A stock `tailwind-merge` reads `text-h1` …
-`text-code` from `textVariants` and `text-caption` from `badgeVariants` as
-colors and drops them next to one, so a `cn` of your own must declare them as
-font sizes:
+`text-code` from `textVariants` as colors and drops them next to one, so a `cn`
+of your own must declare them as font sizes:
 
 ```ts
 const twMerge = extendTailwindMerge({
