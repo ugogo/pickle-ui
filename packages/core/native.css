@@ -1,22 +1,12 @@
 /**
  * Pickle design tokens: the Tailwind theme mapping, then the light and dark values as Uniwind
- * themes, which must all declare the same variables. React Native apps import it after `uniwind`;
- * web apps import `theme.css`, which adds the `light` and `dark` variants.
+ * themes, which must all declare the same variables. `@pickle-ui/react-native/styles.css` imports it
+ * after `uniwind`; `@pickle-ui/react/theme.css` adds the `light` and `dark` variants for the web.
  *
  * Not shadcn/ui's `.dark { … }` block: Uniwind reads themes only from `@variant` blocks. Never
  * define `light` or `dark` here: Uniwind owns them, and redefining them empties every theme color
  * on native. `.dark` is targeted for web elements below `<html>`; Uniwind ignores it.
  */
-
-/*
- * No font until the app declares one: `--pickle-no-font` is never set, so text keeps the system
- * font. `theme.css` replaces these with the web's font stacks.
- */
-@theme default {
-  --font-sans: var(--pickle-no-font);
-  --font-heading: var(--font-sans);
-  --font-mono: var(--pickle-no-font);
-}
 
 @theme inline {
   --color-background: var(--background);
@@ -52,11 +42,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -113,11 +98,6 @@
       --input: --alpha(var(--color-black) / 10%);
       /* 4.7:1 on the background: focus outlines need 3:1. */
       --ring: var(--color-neutral-500);
-      --chart-1: var(--color-blue-600);
-      --chart-2: var(--color-emerald-600);
-      --chart-3: var(--color-amber-600);
-      --chart-4: var(--color-purple-600);
-      --chart-5: var(--color-rose-600);
     }
 
     @variant dark {
@@ -154,11 +134,6 @@
       --border: --alpha(var(--color-white) / 6%);
       --input: --alpha(var(--color-white) / 8%);
       --ring: var(--color-neutral-500);
-      --chart-1: var(--color-blue-500);
-      --chart-2: var(--color-emerald-500);
-      --chart-3: var(--color-amber-500);
-      --chart-4: var(--color-purple-500);
-      --chart-5: var(--color-rose-500);
     }
   }
 }

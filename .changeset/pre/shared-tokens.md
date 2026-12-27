@@ -1,5 +1,5 @@
 ---
-'@pickle-ui/tokens': patch
+'@pickle-ui/core': patch
 ---
 
 - With Uniwind, `native.css` alone no longer overflows the call stack on `font-sans`, `font-heading` and `font-mono`: text keeps the system font until you set `--font-sans`.

@@ -58,12 +58,10 @@ own:
 
 - `@pickle-ui/react/theme.css` holds the tokens only: the Tailwind theme mapping and
   the light and dark values. Import it to share Pickle's palette in a project
-  that does not use the components. It re-exports `@pickle-ui/tokens/theme.css`,
-  which `@pickle-ui/react` installs as a dependency.
+  that does not use the components.
 - `@pickle-ui/react/base.css` holds everything else: variant plugins,
-  the `.dark` variant, the `Text` type scale (from
-  `@pickle-ui/tokens/typography.css`), the motion tokens (from
-  `@pickle-ui/tokens/motion.css`), shared utilities, and element resets.
+  the `.dark` variant, the `Text` type scale, the motion tokens,
+  shared utilities, and element resets.
   Import it with a token set of your own instead of `theme.css`.
 
 Tokens follow one naming rule: `--x` is a fill and `--x-foreground` is the text
@@ -84,7 +82,6 @@ text on it, which also works as colored text on a neutral surface.
 | `--destructive`, `--info`, `--success`, `--warning` | Solid status fills, borders, and rings. Each has a `-foreground` for the text on the fill. |
 | `--destructive-subtle`, `--info-subtle`, …          | Tinted status surfaces. Each has a `-subtle-foreground` for the text on the tint.          |
 | `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                        |
-| `--chart-1` … `--chart-5`                           | Categorical chart colors.                                                                  |
 | `--radius`                                          | Base radius. `rounded-sm` through `rounded-2xl` derive from it.                            |
 | `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.    |
 | `--font-sans`, `--font-heading`, `--font-mono`      | Font stacks. Declare them in your `@theme` block.                                          |
@@ -104,7 +101,7 @@ and `Card.Description` keeps `text-sm`.
 `--primary-foreground` and `--ring`) for both
 schemes from one color, picking a readable foreground automatically. Radius
 and fonts pass through. Everything else keeps the defaults from `theme.css`.
-It comes from `@pickle-ui/tokens/theme`, so React Native apps derive the same
+`@pickle-ui/react-native/theme` has the same function, so both derive the same
 theme from the same color.
 
 ```ts

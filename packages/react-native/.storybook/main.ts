@@ -74,7 +74,7 @@ const config: StorybookConfig = {
         dtsFile: './src/uniwind-types.d.ts',
       }),
     ],
-    // Read @pickle-ui/tokens from its sources, so Storybook runs without
+    // Read @pickle-ui/core from its sources, so Storybook runs without
     // building it first.
     resolve: {
       ...viteConfig.resolve,

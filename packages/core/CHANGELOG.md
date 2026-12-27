@@ -1,4 +1,6 @@
-# @pickle-ui/tokens
+# @pickle-ui/core
+
+Published as `@pickle-ui/tokens` up to 1.0.0-beta.11.
 
 ## 1.0.0-beta.11
 

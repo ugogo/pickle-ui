@@ -1,13 +1,8 @@
-import { clampChroma, converter, formatCss, type Oklch, parse, wcagContrast } from 'culori';
+import { clampChroma, converter, formatCss, type Oklch, wcagContrast } from 'culori';
 
 type Theme = {
   dark: ThemeVariables;
   light: ThemeVariables;
-};
-
-type ThemeCssOptions = {
-  darkSelector?: string;
-  lightSelector?: string;
 };
 
 type ThemeFonts = {
@@ -54,19 +49,6 @@ export function createTheme(options: ThemeOptions): Theme {
   };
 }
 
-/** Serialize a theme as CSS rules for the light and dark selectors. */
-export function themeToCss(
-  theme: Theme,
-  { darkSelector = '.dark', lightSelector = ':root' }: ThemeCssOptions = {},
-): string {
-  const block = (selector: string, variables: ThemeVariables) =>
-    `${selector} {\n${Object.entries(variables)
-      .map(([name, value]) => `  ${name}: ${value};`)
-      .join('\n')}\n}`;
-
-  return `${block(lightSelector, theme.light)}\n\n${block(darkSelector, theme.dark)}\n`;
-}
-
 function brandVariables(primary: Oklch): ThemeVariables {
   const foreground = foregroundFor(primary);
 
@@ -108,13 +90,13 @@ function lightRing(primary: Oklch) {
 }
 
 function parseColor(value: string, name: string): Oklch {
-  const color = parse(value);
+  const color = toOklch(value);
 
   if (!color) {
     throw new Error(`createTheme: ${name} is not a valid CSS color: ${value}`);
   }
 
-  return toOklch(color);
+  return color;
 }
 
 function sharedVariables({ fonts, radius }: ThemeOptions): ThemeVariables {
@@ -132,4 +114,4 @@ function soften(color: Oklch): Oklch {
   return clampChroma({ ...color, c: color.c * 0.6 }, 'oklch');
 }
 
-export type { Theme, ThemeCssOptions, ThemeFonts, ThemeOptions, ThemeVariables };
+export type { Theme, ThemeFonts, ThemeOptions, ThemeVariables };

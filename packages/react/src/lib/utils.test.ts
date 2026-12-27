@@ -8,7 +8,7 @@ const { resolve } = createRequire(import.meta.url);
 
 describe('cn', () => {
   it('keeps every size of the type scale next to a text color', () => {
-    const typographyCss = readFileSync(resolve('@pickle-ui/tokens/typography.css'), 'utf8');
+    const typographyCss = readFileSync(resolve('@pickle-ui/core/typography.css'), 'utf8');
     const sizes = [...typographyCss.matchAll(/--text-(\w+(?:-\w+)*):/g)].map(
       ([, name]) => `text-${name}`,
     );

@@ -63,7 +63,7 @@ Three more patterns have no number:
 
 ## What carries over to native
 
-`@pickle-ui/tokens` carries the colors, the radius scale and the `Text` type
+`@pickle-ui/core` carries the colors, the radius scale and the `Text` type
 scale (`--text-h1` … `--text-code`), so `bg-primary`, `text-muted-foreground`,
 `border-border`, `rounded-xl` and `text-h1` mean the same on both platforms.
 `@pickle-ui/react-native` ships the components in

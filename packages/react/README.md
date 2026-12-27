@@ -152,9 +152,8 @@ under **Breaking**.
   `text-destructive-subtle-foreground`, and tinted backgrounds like
   `bg-destructive/8` become `bg-destructive-subtle`, which already adapts to
   dark mode.
-- **Chart palette.** The light `--chart-1` … `--chart-5` values changed to
-  match the dark hues (blue, emerald, amber, purple, rose). Override them if
-  your charts relied on the previous colors.
+- **Chart colors.** `--chart-1` … `--chart-5` are gone. If your charts use them,
+  declare them in your own stylesheet.
 - **Slot class props.** `thumbClassName` and `trackClassName` on `Slider`
   become `classNames={{ thumb, track }}`. `labelClassName` on `Checkbox`,
   `Switch` and `RadioGroup.Item`, and `classNames` everywhere but on `Slider`,

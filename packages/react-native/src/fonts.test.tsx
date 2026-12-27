@@ -53,16 +53,14 @@ function FormFields() {
   );
 }
 
-const STYLES = `@import '${join(__dirname, 'styles.css')}';`;
-
-/** Compiles `imports` and `css` as an app's `global.css` and loads them. */
-function loadStyles(css: string, imports = STYLES) {
+/** Compiles `styles.css` and `css` as an app's `global.css` and loads them. */
+function loadStyles(css: string) {
   // Inside the package, so the compiled module's `require('uniwind')` resolves.
   const cache = join(__dirname, '../node_modules/.cache');
   mkdirSync(cache, { recursive: true });
   const dir = mkdtempSync(join(cache, 'pickle-fonts-'));
   const file = join(dir, 'global.css');
-  writeFileSync(file, `${imports}\n${css}`);
+  writeFileSync(file, `@import '${join(__dirname, 'styles.css')}';\n${css}`);
   try {
     const code = execFileSync(
       process.execPath,
@@ -228,30 +226,6 @@ describe('fonts', () => {
       ).toEqual(every(ALL, 'Nunito'));
     });
   });
-});
-
-// The setup in the tokens' README, without this package's stylesheet.
-describe('fonts of the tokens alone', () => {
-  const TOKENS =
-    "@import 'tailwindcss'; @import 'uniwind'; @import '@pickle-ui/tokens/native.css'; @source inline('font-sans font-heading font-mono');";
-
-  async function families() {
-    const { result } = await renderHook(() =>
-      ['font-sans', 'font-heading', 'font-mono'].map(
-        (name) => useResolveClassNames(name).fontFamily,
-      ),
-    );
-
-    return result.current;
-  }
-
-  it('keep the system font until the app sets --font-sans', async () => {
-    loadStyles('', TOKENS);
-    expect(await families()).toEqual([undefined, undefined, undefined]);
-
-    loadStyles("@theme { --font-sans: 'Nunito'; }", TOKENS);
-    expect(await families()).toEqual(['Nunito', 'Nunito', undefined]);
-  }, 60_000);
 });
 
 // Not fonts, but the same compiled stylesheet: without its themes, every color is empty.
