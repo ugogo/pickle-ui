@@ -25,11 +25,7 @@ export type IconProps = Omit<ComponentProps<typeof View>, 'children'> & {
   icon: ComponentType<{ color?: string; size?: number }>;
 };
 
-/**
- * The part behind `Button.Icon`, `Badge.Icon`, `Menu.Icon` and `InputGroup.Icon`. React Native has
- * no `currentColor`, so it reads its color from its parent. `className` changes the color
- * (`text-*`) or the size (`size-*`).
- */
+/** Takes its look from the `IconLook` around it: React Native has no `currentColor` to inherit. */
 export function Icon({ className, icon: IconComponent, ...props }: IconProps) {
   const look = use(IconLookContext);
   const { color, width } = useResolveClassNames(cn(look.label, look.icon, className));
@@ -43,7 +39,6 @@ export function Icon({ className, icon: IconComponent, ...props }: IconProps) {
   );
 }
 
-/** Gives the icons inside a component their look, like the web's `[&_svg]` classes. */
 export function IconLook({ children, icon, label }: IconLookValue & { children: ReactNode }) {
   const look = useMemo(() => ({ icon, label }), [icon, label]);
 

@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { Badge } from '../Badge';
 import { Button } from '../Button';
 
-// The colors the classes resolve to are checked in `src/fonts.test.tsx`, on the compiled stylesheet.
+// `src/fonts.test.tsx` checks the colors, on the compiled stylesheet.
 const Glyph = () => <View testID="glyph" />;
 
 it('takes the size of its parent, and its own classes win', async () => {

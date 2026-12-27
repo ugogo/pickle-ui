@@ -6,7 +6,6 @@ import { tv } from '../lib/tv';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { labelText } from './helpers/labelText';
 
-/** What only native draws; the rest is in the shared styles. */
 const badge = tv({
   extend: sharedBadge,
   slots: {

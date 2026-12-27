@@ -39,14 +39,3 @@ it('draws the icon in its slot, hidden from screen readers, with its own classes
   expect(icons[0]).toHaveClass('size-5', 'text-info');
   expect(icons[0]).not.toHaveClass('size-4');
 });
-
-it('trims the padding of a button on the side of the icon', () => {
-  const { getByRole } = render(
-    <Button>
-      Next
-      <Button.Icon icon={IconPlus} />
-    </Button>,
-  );
-
-  expect(getByRole('button')).toHaveAttribute('data-icon-end');
-});

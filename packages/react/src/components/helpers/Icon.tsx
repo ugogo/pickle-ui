@@ -11,10 +11,7 @@ export type IconProps = Omit<React.ComponentProps<'svg'>, 'children'> & {
   icon: React.ComponentType<React.ComponentProps<'svg'>>;
 };
 
-/**
- * The part behind `Button.Icon`, `Badge.Icon`, `Menu.Icon` and `InputGroup.Icon`. The component
- * around it gives it its look, and `className` changes it.
- */
+/** Takes its look from the `IconLook` around it. */
 export function Icon({ className, icon: IconComponent, ...props }: IconProps) {
   const look = React.use(IconLookContext);
 
@@ -27,7 +24,6 @@ export function Icon({ className, icon: IconComponent, ...props }: IconProps) {
   );
 }
 
-/** Gives the icons inside a component their size, opacity, margins and color. */
 export function IconLook({
   children,
   className,

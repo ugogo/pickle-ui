@@ -9,7 +9,6 @@ import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
 
-/** What only native draws; the rest is in the shared styles. */
 const button = tv({
   compoundVariants: [{ className: { label: 'underline' }, pressed: true, variant: 'link' }],
   extend: sharedButton,

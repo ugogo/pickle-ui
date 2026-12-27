@@ -13,7 +13,6 @@ import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { Spinner } from './Spinner';
 import { touch } from './styles/touch';
 
-/** What only the web draws: hover, inner shadows, transitions. The rest is in the shared styles. */
 const button = tv({
   extend: sharedButton,
   slots: {

@@ -220,7 +220,7 @@ function MenuItem({ children, className, variant = 'default', ...props }: MenuIt
   );
 }
 
-/** The text and icons of a row. As on the web, a checkable row's icons aren't muted. */
+/** As on the web, a checkable row's icons aren't muted. */
 function MenuItemLabel({ children, variant }: Pick<MenuItemProps, 'children' | 'variant'>) {
   const label = styles.label({ variant });
 

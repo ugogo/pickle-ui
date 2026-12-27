@@ -1,6 +1,6 @@
 import { tv } from '../tv';
 
-/** The look of `Badge` on both platforms. Each package adds what only it can draw with `extend`. */
+/** Both packages extend it: ADR 0002. */
 export const badge = tv({
   defaultVariants: { size: 'md', variant: 'default' },
   slots: {

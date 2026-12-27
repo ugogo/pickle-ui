@@ -105,7 +105,7 @@ export const Default: StoryDefinition = {
   args: { children: 'Save changes' },
 };
 
-/** `Button.Icon` takes the label's color. An icon alone needs an `icon` size and an `accessibilityLabel`. */
+/** An icon alone needs an `icon` size and an `accessibilityLabel`. */
 export const WithIcon: StoryDefinition = {
   render: () => (
     <XStack gap={2}>

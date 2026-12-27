@@ -1,9 +1,8 @@
 import { tv } from '../tv';
 
 /**
- * The look of `Button` on both platforms. Each package adds what only it can draw with `extend`.
- * The web puts `base` and `label` on one element; React Native puts `label` on the text, since a
- * view passes no text style down.
+ * Both packages extend it: ADR 0002. The web joins `base` and `label` on one element; React Native
+ * puts `label` on the text, since a view passes no text style down.
  */
 export const button = tv({
   defaultVariants: { size: 'md', variant: 'default' },
@@ -14,7 +13,7 @@ export const button = tv({
     iconEnd: '',
     iconStart: '',
     label: 'text-sm font-medium',
-    // Over `label` and `icon`.
+    // Added to `label` and `icon`.
     spinner: '',
   },
   variants: {
@@ -23,10 +22,7 @@ export const button = tv({
       'icon-lg': { base: 'size-9' },
       'icon-sm': { base: 'size-7' },
       'icon-xl': { base: 'size-10', icon: 'size-4.5' },
-      'icon-xs': {
-        base: 'size-6 rounded-md',
-        icon: 'size-3.5',
-      },
+      'icon-xs': { base: 'size-6 rounded-md', icon: 'size-3.5' },
       lg: { base: 'h-9 px-3.5', iconEnd: 'pe-3', iconStart: 'ps-3' },
       md: { base: 'h-8 px-3', iconEnd: 'pe-2.5', iconStart: 'ps-2.5' },
       sm: { base: 'h-7 gap-1.5 px-2.5', iconEnd: 'pe-2', iconStart: 'ps-2' },
@@ -62,18 +58,12 @@ export const button = tv({
         ],
         label: 'text-destructive-foreground',
       },
-      ghost: {
-        base: 'active:bg-accent border-transparent',
-        label: 'text-foreground',
-      },
+      ghost: { base: 'active:bg-accent border-transparent', label: 'text-foreground' },
       'ghost-destructive': {
         base: 'active:bg-accent border-transparent',
         label: 'text-destructive-subtle-foreground',
       },
-      link: {
-        base: 'border-transparent',
-        label: 'text-foreground',
-      },
+      link: { base: 'border-transparent', label: 'text-foreground' },
       outline: {
         base: [
           'border-input bg-popover shadow-xs shadow-black/5',

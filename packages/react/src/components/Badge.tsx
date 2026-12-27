@@ -10,7 +10,6 @@ import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 
-/** What only the web draws, mostly for a badge that is a link or a button. */
 const badge = tv({
   extend: sharedBadge,
   slots: {

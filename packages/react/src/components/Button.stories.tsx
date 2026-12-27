@@ -119,7 +119,7 @@ export const Default: StoryDefinition = {
   args: { children: 'Save changes' },
 };
 
-/** `Button.Icon` takes the label's color. An icon alone needs an `icon` size and an `aria-label`. */
+/** An icon alone needs an `icon` size and an `aria-label`. */
 export const WithIcon: StoryDefinition = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
