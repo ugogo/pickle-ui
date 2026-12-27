@@ -11,7 +11,7 @@ const webComponents = join(components, '../../../react/src/components');
 const EXCEPTIONS: Record<string, Record<string, string>> = {
   Badge: {
     AsLink: 'Native has no `render`.',
-    WithIcon: "A native icon doesn't inherit the label's color.",
+    WithIcon: 'A web icon is a plain child, with no part to show.',
   },
   BottomSheet: {
     Review: 'Expo UI portals its web sheet to `body`, so no frame can draw one open.',

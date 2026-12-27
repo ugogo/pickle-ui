@@ -3,6 +3,7 @@ import { type Insets, Pressable, Text, View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
 
@@ -13,6 +14,8 @@ const button = tv({
     // The web's 1px inner highlight on solid buttons. Uniwind draws
     // `inset-shadow` outside the view, so a top border on an overlay stands in.
     highlight: 'absolute inset-0 rounded-lg border-t',
+    // The web's `[&_svg]` classes.
+    icon: '-mx-0.5 size-4 opacity-80',
     label: 'font-sans font-medium',
     // Sized and dimmed like the web button's icons, in the label's color.
     spinner: 'size-4 opacity-80',
@@ -26,20 +29,22 @@ const button = tv({
       icon: { base: 'size-8', label: 'text-sm' },
       'icon-lg': { base: 'size-9', label: 'text-sm' },
       'icon-sm': { base: 'size-7', label: 'text-sm' },
-      'icon-xl': { base: 'size-10', label: 'text-sm', spinner: 'size-4.5' },
+      'icon-xl': { base: 'size-10', icon: 'size-4.5', label: 'text-sm', spinner: 'size-4.5' },
       'icon-xs': {
         base: 'size-6 rounded-md',
         highlight: 'rounded-md',
+        icon: 'size-3.5',
         label: 'text-sm',
         spinner: 'size-3.5',
       },
       lg: { base: 'h-9 px-3.5', label: 'text-sm' },
       md: { base: 'h-8 px-3', label: 'text-sm' },
       sm: { base: 'h-7 gap-1.5 px-2.5', label: 'text-sm' },
-      xl: { base: 'h-10 px-4', label: 'text-base', spinner: 'size-4.5' },
+      xl: { base: 'h-10 px-4', icon: 'size-4.5', label: 'text-base', spinner: 'size-4.5' },
       xs: {
         base: 'h-6 gap-1 rounded-md px-2',
         highlight: 'rounded-md',
+        icon: 'size-3.5',
         label: 'text-xs',
         spinner: 'size-3.5',
       },
@@ -131,12 +136,14 @@ const HIT_SLOP: Record<ButtonSize, Insets | number> = {
   xs: { bottom: 10, top: 10 },
 };
 
+export type ButtonIconProps = IconProps;
+
 export type ButtonProps = ButtonVariants &
   Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
     /**
-     * Text is wrapped in the label; other children, such as icons, render as
-     * they are. Icon-only buttons need an `icon*` size and an
-     * `accessibilityLabel`.
+     * Text is wrapped in the label, and `Button.Icon` takes its color. Other
+     * children render as they are. Icon-only buttons need an `icon*` size and
+     * an `accessibilityLabel`.
      */
     children: React.ReactNode;
     labelClassName?: string;
@@ -160,8 +167,7 @@ const iconEndPadding: Partial<Record<string, string>> = {
   xs: 'pe-1.5',
 };
 
-/** Runs an action when pressed. */
-export function Button({
+function ButtonRoot({
   children,
   className,
   disabled,
@@ -199,22 +205,24 @@ export function Button({
           ) : null}
           {/* While loading, the content stays in place, invisible, so the
               button keeps its width under the spinner. */}
-          {Children.map(joinText(children), (child) =>
-            typeof child === 'string' ? (
-              <Text
-                className={styles.label({
-                  className: [loading && 'opacity-0', labelClassName],
-                  pressed,
-                })}
-              >
-                {child}
-              </Text>
-            ) : loading ? (
-              <View className="opacity-0">{child}</View>
-            ) : (
-              child
-            ),
-          )}
+          <IconLook icon={styles.icon()} label={styles.label({ className: labelClassName })}>
+            {Children.map(joinText(children), (child) =>
+              typeof child === 'string' ? (
+                <Text
+                  className={styles.label({
+                    className: [loading && 'opacity-0', labelClassName],
+                    pressed,
+                  })}
+                >
+                  {child}
+                </Text>
+              ) : loading ? (
+                <View className="opacity-0">{child}</View>
+              ) : (
+                child
+              ),
+            )}
+          </IconLook>
           {loading ? (
             <View className="absolute">
               <Spinner aria-hidden className={styles.spinner()} />
@@ -238,3 +246,8 @@ function getIconSides(children: React.ReactNode) {
     start: isIcon(items[0]) && hasLabel(items.slice(1)),
   };
 }
+
+/** Runs an action when pressed. */
+const Button = Object.assign(ButtonRoot, { Icon });
+
+export { Button };

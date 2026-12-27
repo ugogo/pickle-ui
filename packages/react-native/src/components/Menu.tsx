@@ -25,6 +25,7 @@ import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
+import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { labelText } from './helpers/labelText';
 import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
 import { PortalHostNameContext } from './helpers/portal';
@@ -46,6 +47,7 @@ const menu = tv({
       'web:max-h-(--radix-dropdown-menu-content-available-height) web:overflow-y-auto',
     ],
     groupLabel: 'text-muted-foreground font-sans px-2 py-1.5 text-xs font-medium',
+    icon: 'size-4 shrink-0',
     indicator: 'absolute inset-e-2 size-4 items-center justify-center',
     // 32pt rows, as on the web: the exception to the 44pt target (AGENTS.md, Touch targets).
     item: [
@@ -68,7 +70,7 @@ const menu = tv({
       true: { chevron: 'rotate-45 rtl:-rotate-45' },
     },
     variant: {
-      default: {},
+      default: { icon: 'text-muted-foreground' },
       destructive: {
         item: 'active:bg-destructive/10',
         label: 'text-destructive',
@@ -102,6 +104,7 @@ export type MenuContentProps = Omit<
 
 export type MenuGroupLabelProps = Omit<React.ComponentProps<typeof Label>, 'asChild'>;
 export type MenuGroupProps = Omit<React.ComponentProps<typeof Group>, 'asChild'>;
+export type MenuIconProps = IconProps;
 export type MenuItemProps = Omit<React.ComponentProps<typeof Item>, 'asChild' | 'children'> & {
   children?: ReactNode;
   variant?: 'default' | 'destructive';
@@ -159,7 +162,7 @@ function MenuCheckboxItem({
       onCheckedChange={setChecked}
       {...props}
     >
-      {labelText(children, styles.label())}
+      <MenuItemLabel>{children}</MenuItemLabel>
       <View className={styles.indicator()}>
         <ItemIndicator>
           <View className={styles.check()} />
@@ -212,8 +215,19 @@ function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
 function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
   return (
     <Item className={styles.item({ className, variant })} {...props}>
-      {labelText(children, styles.label({ variant }))}
+      <MenuItemLabel variant={variant}>{children}</MenuItemLabel>
     </Item>
+  );
+}
+
+/** The text and icons of a row. As on the web, a checkable row's icons aren't muted. */
+function MenuItemLabel({ children, variant }: Pick<MenuItemProps, 'children' | 'variant'>) {
+  const label = styles.label({ variant });
+
+  return (
+    <IconLook icon={styles.icon({ variant })} label={label}>
+      {labelText(children, label)}
+    </IconLook>
   );
 }
 
@@ -235,7 +249,7 @@ function MenuRadioItem({
       closeOnPress={closeOnPress}
       {...props}
     >
-      {labelText(children, styles.label())}
+      <MenuItemLabel>{children}</MenuItemLabel>
       <View className={styles.indicator()}>
         <ItemIndicator>
           <View className={styles.radioDot()} />
@@ -284,7 +298,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
 
   return (
     <SubTrigger className={styles.item({ className })} {...props}>
-      {labelText(children, styles.label())}
+      <MenuItemLabel variant="default">{children}</MenuItemLabel>
       <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
     </SubTrigger>
   );
@@ -306,6 +320,7 @@ const Menu = Object.assign(MenuRoot, {
   Content: MenuContent,
   Group: MenuGroup,
   GroupLabel: MenuGroupLabel,
+  Icon,
   Item: MenuItem,
   RadioGroup: MenuRadioGroup,
   RadioItem: MenuRadioItem,

@@ -16,6 +16,7 @@ import { tv } from '../../lib/tv';
 import { Button, type ButtonProps } from '../Button';
 import { field } from '../helpers/field';
 import { flattenChildren } from '../helpers/flattenChildren';
+import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { labelText } from '../helpers/labelText';
 import { Input, type InputProps } from './Input';
 
@@ -36,6 +37,7 @@ const inputGroup = tv({
     addonText: 'text-foreground font-sans text-[14px]',
     base: '',
     buttonAddon: '',
+    icon: '-mx-0.5 size-4 opacity-80',
     input: '',
     row: 'flex-row items-center',
     text: 'text-muted-foreground font-sans text-[14px]',
@@ -96,11 +98,13 @@ const DividedContext = createContext(false);
 
 export type InputGroupAddonProps = React.ComponentProps<typeof Pressable> & {
   align?: InputGroupAlign;
-  /** Text is wrapped in a label; other children, such as icons, render as they are. */
+  /** Text is wrapped in a label, and `InputGroup.Icon` takes its color. */
   children?: ReactNode;
 };
 
 export type InputGroupButtonProps = ButtonProps & { align?: InputGroupAlign };
+
+export type InputGroupIconProps = IconProps;
 
 export type InputGroupInputProps = Omit<InputProps, 'unstyled'>;
 
@@ -117,6 +121,7 @@ function InputGroupAddon({
   ...props
 }: InputGroupAddonProps) {
   const group = useInputGroup('Addon');
+  const label = styles.addonText();
 
   return (
     <Pressable
@@ -128,7 +133,9 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      {labelText(children, styles.addonText())}
+      <IconLook icon={styles.icon()} label={label}>
+        {labelText(children, label)}
+      </IconLook>
     </Pressable>
   );
 }
@@ -145,6 +152,11 @@ function InputGroupButton({
       <Button className={className} size={size} variant={variant} {...props} />
     </InputGroupAddon>
   );
+}
+
+/** 16px in `InputGroup.Button` too, where an `icon-xs` button alone has 14px icons. */
+function InputGroupIcon({ className, ...props }: InputGroupIconProps) {
+  return <Icon className={cn('size-4', className)} {...props} />;
 }
 
 function InputGroupInput({
@@ -296,6 +308,7 @@ function useInputGroup(part: string) {
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,
+  Icon: InputGroupIcon,
   Input: InputGroupInput,
   Text: InputGroupText,
 });

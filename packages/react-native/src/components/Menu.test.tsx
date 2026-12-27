@@ -4,6 +4,8 @@ import * as React from 'react';
 
 import { Menu } from './Menu';
 
+const Glyph = () => null;
+
 /** `@rn-primitives` shows the menu once it has measured it: the layout a device would report. */
 async function layOut() {
   let element = screen.getByText('Rename', { includeHiddenElements: true }).parent;
@@ -30,7 +32,12 @@ function ViewMenu({ onRename = () => {} }: { onRename?: () => void }) {
         <Menu.Trigger variant="outline">Actions</Menu.Trigger>
         <Menu.Content>
           <Menu.Item onPress={onRename}>Rename</Menu.Item>
+          <Menu.Item variant="destructive">
+            <Menu.Icon icon={Glyph} testID="destructive-icon" />
+            Delete
+          </Menu.Item>
           <Menu.CheckboxItem checked={statusBar} onCheckedChange={setStatusBar}>
+            <Menu.Icon icon={Glyph} testID="checkbox-icon" />
             Status bar
           </Menu.CheckboxItem>
           <Menu.RadioGroup onValueChange={setTheme} value={theme}>
@@ -38,7 +45,10 @@ function ViewMenu({ onRename = () => {} }: { onRename?: () => void }) {
             <Menu.RadioItem value="dark">Dark</Menu.RadioItem>
           </Menu.RadioGroup>
           <Menu.Sub>
-            <Menu.SubTrigger>Invite users</Menu.SubTrigger>
+            <Menu.SubTrigger>
+              <Menu.Icon icon={Glyph} testID="submenu-icon" />
+              Invite users
+            </Menu.SubTrigger>
             <Menu.SubContent>
               <Menu.Item>Email</Menu.Item>
             </Menu.SubContent>
@@ -59,6 +69,17 @@ describe('Menu', () => {
 
     expect(onRename).toHaveBeenCalledTimes(1);
     expect(screen.queryByText('Rename', { includeHiddenElements: true })).toBeNull();
+  });
+
+  it('mutes the icons of plain rows only', async () => {
+    await openMenu();
+
+    const classOf = (id: string) =>
+      screen.getByTestId(id, { includeHiddenElements: true }).props.className;
+
+    expect(classOf('submenu-icon')).toContain('text-muted-foreground');
+    expect(classOf('destructive-icon')).not.toContain('text-');
+    expect(classOf('checkbox-icon')).not.toContain('text-');
   });
 
   it('toggles a checkbox item and stays open', async () => {
