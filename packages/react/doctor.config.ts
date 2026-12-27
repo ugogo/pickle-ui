@@ -7,7 +7,7 @@ export default defineConfig({
     files: ['dist/**', 'storybook-static/**'],
   },
   rules: {
-    // `buttonVariants` lives next to `Button`, as in shadcn/ui; Fast Refresh
+    // `textVariants` lives next to `Text`, as in shadcn/ui; Fast Refresh
     // doesn't matter in a library.
     'react-doctor/only-export-components': 'off',
   },

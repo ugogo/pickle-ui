@@ -98,11 +98,11 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 `src/index.ts` and `src/entries/*.ts` are the public API. Everything they export is a promise kept until the next major, so they stay small and uniform.
 
 - **One value per component**: the compound itself (`Popover`, `Card`, `InputGroup`). Parts are reached through it (`Popover.Trigger`) and never exported under parallel names (`PopoverTrigger`, `GroupRoot`). Component modules may export parts for reuse inside the library; the public files do not re-export them.
-- **Variants**: export `<name>Variants` only where consumers need the look on an element the component does not render, today `buttonVariants`, `badgeVariants` and `textVariants`. Other `tv` definitions stay private. A public one returns a string. Where the `tv` has slots, it is a function that joins the root element's slots and keeps `variants`.
+- **Variants**: `tv` definitions stay private, except `textVariants`. To put a component's look on another element, use its `render` prop.
 - **Types**: export `<Name>Props` for the root and `<Name><Part>Props` for each part (`PopoverTriggerProps`), nothing else. The root type is always `<Name>Props`, never `<Name>RootProps`; `<Name>RootProps` is reserved for an explicit `.Root` part (`ScrollArea.Root`).
 - **No primitive re-exports**: do not re-export Base UI primitives or a lower-level copy of a component (no `SliderPrimitive`, no `ColorPickerPrimitive`). Consumers who need the headless layer import Base UI directly.
 - **Entries are the source of truth**: a component's public names are written once, in its entry; `src/index.ts` re-exports each entry and nothing else. Keep exports sorted alphabetically.
-- `src/public-api.test.ts` checks these rules; extend its allowlist only for a new `<name>Variants` or library helper.
+- `src/public-api.test.ts` checks these rules; extend its allowlist only for a new library helper.
 
 ## Component API
 

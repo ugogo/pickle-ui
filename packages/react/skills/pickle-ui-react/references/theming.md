@@ -187,29 +187,20 @@ it:
 />
 ```
 
-## 3. Reuse the variant functions
+## 3. Render another element
 
-`buttonVariants`, `badgeVariants` and `textVariants` return a component's classes
-as one string. Apply Pickle's styling to any element, or add to a variant without
-wrapping the component:
+Give a link the look of a `Button` or a `Badge` with `render`:
 
 ```tsx
-import { buttonVariants } from '@pickle-ui/react/button';
-import { cn } from '@pickle-ui/react/cn';
-
-<a className={buttonVariants({ variant: 'outline', size: 'sm' })} href="/docs">
+<Button render={<a href="/docs" />} size="sm" variant="outline">
   Docs
-</a>;
-
-<button className={cn(buttonVariants({ variant: 'ghost' }), 'text-info-subtle-foreground')}>
-  Info
-</button>;
+</Button>
 ```
 
-Merge them with `@pickle-ui/react/cn`. A stock `tailwind-merge` reads `text-h1` …
-`text-code` from `textVariants` and `text-caption` from `badgeVariants` as
-colors and drops them next to one, so a `cn` of your own must declare them as
-font sizes:
+For text, `textVariants` returns the classes of a `Text` as one string. Merge
+them with `@pickle-ui/react/cn`. A stock `tailwind-merge` reads `text-h1` …
+`text-code` as colors and drops them next to one, so a `cn` of your own must
+declare them as font sizes:
 
 ```ts
 const twMerge = extendTailwindMerge({

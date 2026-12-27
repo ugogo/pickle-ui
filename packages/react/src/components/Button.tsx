@@ -3,7 +3,6 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { buttonStyles } from '@pickle-ui/core/styles/button';
-import { type ClassValue } from 'clsx';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -91,21 +90,10 @@ const button = tv({
   },
 });
 
-type ButtonVariants = VariantProps<typeof button>;
-
-/** The classes of a button as one string, for an element `Button` doesn't render. */
-const buttonVariants = Object.assign(
-  ({ className, size, variant }: ButtonVariants & { className?: ClassValue } = {}) => {
-    const styles = button({ size, variant });
-
-    return cn(styles.base(), styles.label(), className);
-  },
-  { variants: button.variants },
-);
-
 export type ButtonIconProps = IconProps;
 
-export interface ButtonProps extends ButtonVariants, useRender.ComponentProps<'button'> {
+export interface ButtonProps
+  extends useRender.ComponentProps<'button'>, VariantProps<typeof button> {
   loading?: boolean;
 }
 
@@ -201,4 +189,4 @@ function preventClick(event: React.MouseEvent) {
 /** Runs an action, or links to a page through `render`. */
 const Button = Object.assign(ButtonRoot, { Icon: ButtonIcon });
 
-export { Button, buttonVariants };
+export { Button };

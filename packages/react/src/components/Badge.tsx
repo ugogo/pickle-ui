@@ -3,7 +3,6 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { badgeStyles } from '@pickle-ui/core/styles/badge';
-import { type ClassValue } from 'clsx';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
@@ -20,21 +19,9 @@ const badge = tv({
   },
 });
 
-type BadgeVariants = VariantProps<typeof badge>;
-
-/** The classes of a badge as one string, for an element `Badge` doesn't render. */
-const badgeVariants = Object.assign(
-  ({ className, size, variant }: BadgeVariants & { className?: ClassValue } = {}) => {
-    const styles = badge({ size, variant });
-
-    return cn(styles.base(), styles.label(), className);
-  },
-  { variants: badge.variants },
-);
-
 type BadgeIconProps = IconProps;
 
-interface BadgeProps extends BadgeVariants, useRender.ComponentProps<'span'> {}
+interface BadgeProps extends useRender.ComponentProps<'span'>, VariantProps<typeof badge> {}
 
 function BadgeIcon(props: BadgeIconProps) {
   return <Icon data-slot="badge-icon" {...props} />;
@@ -70,5 +57,5 @@ function BadgeRoot({
 /** A short label that tells a status, a count or a category. */
 const Badge = Object.assign(BadgeRoot, { Icon: BadgeIcon });
 
-export { Badge, badgeVariants };
+export { Badge };
 export type { BadgeIconProps, BadgeProps };
