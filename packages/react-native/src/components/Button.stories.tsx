@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
-import { IconDots, IconPlus } from '@tabler/icons-react-native';
+import { IconArrowRight, IconPlus } from '@tabler/icons-react-native';
 
-import { useColorToken } from '../hooks/useColorToken';
 import { Button, type ButtonProps } from './Button';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { XStack } from './layout/XStack';
@@ -11,6 +10,7 @@ const meta = {
   // `children` is required, so stories written with `render` need a value.
   args: { children: 'Button' },
   component: Button,
+  subcomponents: { 'Button.Icon': Button.Icon },
   title: 'Actions/Button',
 } satisfies Meta<typeof Button>;
 
@@ -63,12 +63,14 @@ const SIZE_COLUMNS: {
   { description: 'h-10', icon: 'icon-xl', key: 'xl', label: 'Extra large' },
 ];
 
-// The web's `[&_svg]:size-*` per button size, in points.
-const ICON_PIXELS: Record<string, number> = { xl: 18, xs: 14 };
-
 const CONTENT_ROWS = [
   { key: 'text', label: 'Text' },
-  { key: 'with-icon', label: 'Icon and text' },
+  { description: 'The icon side loses 4px of padding', key: 'with-icon', label: 'Icon and text' },
+  {
+    description: 'The icon side loses 4px of padding',
+    key: 'trailing-icon',
+    label: 'Text and icon',
+  },
   {
     description: 'Use an icon size with accessibilityLabel',
     key: 'icon',
@@ -77,27 +79,19 @@ const CONTENT_ROWS = [
 ];
 
 function ButtonSizeCell({ column, row }: ComponentMatrixCellProps<typeof SIZE_COLUMNS>) {
-  // Icons don't inherit the label's color on native; pass it to the icon.
-  const icon = (
-    <Story.Icon
-      className="text-primary-foreground"
-      icon={IconPlus}
-      size={ICON_PIXELS[column.key]}
-    />
-  );
-
   if (row.key === 'icon') {
     return (
       <Button accessibilityLabel="Add" size={column.icon}>
-        {icon}
+        <Button.Icon icon={IconPlus} />
       </Button>
     );
   }
 
   return (
     <Button size={column.key}>
-      {row.key === 'with-icon' ? icon : null}
-      Add
+      {row.key === 'with-icon' ? <Button.Icon icon={IconPlus} /> : null}
+      {row.key === 'trailing-icon' ? 'Next' : 'Add'}
+      {row.key === 'trailing-icon' ? <Button.Icon icon={IconArrowRight} /> : null}
     </Button>
   );
 }
@@ -117,27 +111,23 @@ export const Default: StoryDefinition = {
   args: { children: 'Save changes' },
 };
 
-/**
- * Icons don't inherit the label's color on native: pass it with `useColorToken`.
- * An icon alone takes an `icon` size and an `accessibilityLabel`.
- */
+/** An icon alone needs an `icon` size and an `accessibilityLabel`. */
 export const WithIcon: StoryDefinition = {
-  render: () => {
-    const primaryForeground = useColorToken('primary-foreground');
-    const foreground = useColorToken('foreground');
-
-    return (
-      <XStack gap={2}>
-        <Button>
-          <IconPlus color={primaryForeground} size={16} strokeWidth={2} />
-          Add member
-        </Button>
-        <Button accessibilityLabel="More actions" size="icon" variant="outline">
-          <IconDots color={foreground} size={16} strokeWidth={2} />
-        </Button>
-      </XStack>
-    );
-  },
+  render: () => (
+    <XStack gap={2}>
+      <Button>
+        <Button.Icon icon={IconPlus} />
+        Add member
+      </Button>
+      <Button variant="outline">
+        Next
+        <Button.Icon icon={IconArrowRight} />
+      </Button>
+      <Button accessibilityLabel="Add member" size="icon" variant="outline">
+        <Button.Icon icon={IconPlus} />
+      </Button>
+    </XStack>
+  ),
 };
 
 export const Review: StoryDefinition = {

@@ -11,7 +11,6 @@ import {
 } from '@tabler/icons-react-native';
 import * as React from 'react';
 
-import { useColorToken } from '../hooks/useColorToken';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Menu, type MenuContentProps, type MenuItemProps } from './Menu';
 
@@ -22,6 +21,7 @@ const meta = {
     'Menu.Content': Menu.Content,
     'Menu.Group': Menu.Group,
     'Menu.GroupLabel': Menu.GroupLabel,
+    'Menu.Icon': Menu.Icon,
     'Menu.Item': Menu.Item,
     'Menu.RadioGroup': Menu.RadioGroup,
     'Menu.RadioItem': Menu.RadioItem,
@@ -82,13 +82,13 @@ function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>
             <Menu.Group>
               <Menu.GroupLabel>Account</Menu.GroupLabel>
               <Menu.Item {...props}>
-                <Story.Icon icon={IconUser} />
+                <Menu.Icon icon={IconUser} />
                 Profile
                 <Menu.Shortcut>⇧⌘P</Menu.Shortcut>
               </Menu.Item>
               <Menu.Sub>
                 <Menu.SubTrigger {...props}>
-                  <Story.Icon icon={IconUserPlus} />
+                  <Menu.Icon icon={IconUserPlus} />
                   Invite users
                 </Menu.SubTrigger>
               </Menu.Sub>
@@ -108,7 +108,7 @@ function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>
             </Menu.RadioGroup>
             <Menu.Separator />
             <Menu.Item variant="destructive" {...props}>
-              <Story.Icon className="text-destructive" icon={IconLogout} />
+              <Menu.Icon icon={IconLogout} />
               Log out
             </Menu.Item>
           </Menu.Content>
@@ -158,64 +158,59 @@ export const Default: StoryDefinition = {
 };
 
 /**
- * Icons don't inherit the label's color on native: pass it with `useColorToken`.
+ * `Menu.Icon` colors the icon for its row, and a `text-*` class changes it.
  * On a phone, the submenu opens in place, under its trigger.
  */
 export const WithGroupsAndSubmenu: StoryDefinition = {
-  render: () => {
-    const icon = useColorToken('muted-foreground');
-    const destructive = useColorToken('destructive');
-
-    return (
-      <Menu>
-        <Menu.Trigger className="self-start" variant="outline">
-          My account
-        </Menu.Trigger>
-        <Menu.Content className="w-56">
-          <Menu.Group>
-            <Menu.GroupLabel>Account</Menu.GroupLabel>
-            <Menu.Item>
-              <IconUser color={icon} size={16} />
-              Profile
-              <Menu.Shortcut>⇧⌘P</Menu.Shortcut>
-            </Menu.Item>
-            <Menu.Item>
-              <IconCreditCard color={icon} size={16} />
-              Billing
-              <Menu.Shortcut>⌘B</Menu.Shortcut>
-            </Menu.Item>
-            <Menu.Item>
-              <IconSettings color={icon} size={16} />
-              Settings
-              <Menu.Shortcut>⌘,</Menu.Shortcut>
-            </Menu.Item>
-            <Menu.Sub>
-              <Menu.SubTrigger>
-                <IconUserPlus color={icon} size={16} />
-                Invite users
-              </Menu.SubTrigger>
-              <Menu.SubContent>
-                <Menu.Item>
-                  <IconMail color={icon} size={16} />
-                  Email
-                </Menu.Item>
-                <Menu.Item>
-                  <IconMessage color={icon} size={16} />
-                  Message
-                </Menu.Item>
-              </Menu.SubContent>
-            </Menu.Sub>
-          </Menu.Group>
-          <Menu.Separator />
-          <Menu.Item variant="destructive">
-            <IconLogout color={destructive} size={16} />
-            Log out
-            <Menu.Shortcut>⇧⌘Q</Menu.Shortcut>
+  render: () => (
+    <Menu>
+      <Menu.Trigger className="self-start" variant="outline">
+        My account
+      </Menu.Trigger>
+      <Menu.Content className="w-56">
+        <Menu.Group>
+          <Menu.GroupLabel>Account</Menu.GroupLabel>
+          <Menu.Item>
+            <Menu.Icon icon={IconUser} />
+            Profile
+            <Menu.Shortcut>⇧⌘P</Menu.Shortcut>
           </Menu.Item>
-        </Menu.Content>
-      </Menu>
-    );
-  },
+          <Menu.Item>
+            <Menu.Icon icon={IconCreditCard} />
+            Billing
+            <Menu.Shortcut>⌘B</Menu.Shortcut>
+          </Menu.Item>
+          <Menu.Item>
+            <Menu.Icon icon={IconSettings} />
+            Settings
+            <Menu.Shortcut>⌘,</Menu.Shortcut>
+          </Menu.Item>
+          <Menu.Sub>
+            <Menu.SubTrigger>
+              <Menu.Icon icon={IconUserPlus} />
+              Invite users
+            </Menu.SubTrigger>
+            <Menu.SubContent>
+              <Menu.Item>
+                <Menu.Icon icon={IconMail} />
+                Email
+              </Menu.Item>
+              <Menu.Item>
+                <Menu.Icon icon={IconMessage} />
+                Message
+              </Menu.Item>
+            </Menu.SubContent>
+          </Menu.Sub>
+        </Menu.Group>
+        <Menu.Separator />
+        <Menu.Item variant="destructive">
+          <Menu.Icon icon={IconLogout} />
+          Log out
+          <Menu.Shortcut>⇧⌘Q</Menu.Shortcut>
+        </Menu.Item>
+      </Menu.Content>
+    </Menu>
+  ),
 };
 
 export const WithCheckboxAndRadioItems: StoryDefinition = {

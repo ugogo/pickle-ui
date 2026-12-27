@@ -1,4 +1,4 @@
-import { buttonVariants } from '@pickle-ui/react/button';
+import { Button } from '@pickle-ui/react/button';
 import { Text } from '@pickle-ui/react/text';
 import { Toast } from '@pickle-ui/react/toast';
 import { useState } from 'react';
@@ -34,15 +34,15 @@ export function App() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <ThemeControls />
-            {/* Customization 3: reuse `buttonVariants` on an element Pickle does not render. */}
-            <a
-              className={buttonVariants({ variant: 'ghost' })}
-              href="https://ugogo.github.io/pickle-ui/"
-              rel="noreferrer"
-              target="_blank"
+            {/* Customization 3: give a link the look of a `Button`. */}
+            <Button
+              render={
+                <a href="https://ugogo.github.io/pickle-ui/" rel="noreferrer" target="_blank" />
+              }
+              variant="ghost"
             >
               Storybook
-            </a>
+            </Button>
           </div>
         </header>
 

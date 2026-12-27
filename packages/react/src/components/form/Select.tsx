@@ -12,7 +12,7 @@ const select = tv({
   slots: {
     // The list scrolls, not the popup, as in coss: Base UI shows the scroll arrows from the list.
     content: [popup.surface, 'relative min-w-36 overflow-hidden'],
-    item: [popup.item, 'pe-8'],
+    item: [popup.item, popup.itemIcons, 'pe-8'],
     itemText: 'has-[>svg]:flex has-[>svg]:items-center has-[>svg]:gap-2',
     list: 'max-h-(--available-height) scroll-py-6 overflow-y-auto p-1',
     positioner: 'z-50',

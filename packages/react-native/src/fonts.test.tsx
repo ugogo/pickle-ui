@@ -273,6 +273,28 @@ describe('icons', () => {
         </Badge>
       ),
     ],
+    [
+      "take a `Button`'s look",
+      'text-primary-foreground',
+      14,
+      (Glyph: BadgeIconProps['icon']) => (
+        <Button size="xs">
+          <Button.Icon icon={Glyph} />
+        </Button>
+      ),
+    ],
+    [
+      "take the look of an `InputGroup`'s button",
+      'text-foreground',
+      14,
+      (Glyph: BadgeIconProps['icon']) => (
+        <InputGroup>
+          <InputGroup.Button accessibilityLabel="Clear">
+            <InputGroup.Icon icon={Glyph} />
+          </InputGroup.Button>
+        </InputGroup>
+      ),
+    ],
   ])('%s', async (_name, colorClassName, size, draw) => {
     const Glyph = jest.fn((_props: { color?: string; size?: number }) => null);
     await render(draw(Glyph));

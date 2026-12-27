@@ -17,13 +17,15 @@ Every component follows these rules:
   positioner, and the popup. It takes `side`, `align`, `sideOffset` and
   `alignOffset` on a popup, and `portalProps={{ container }}` to render
   elsewhere than `body`.
-- **Icons** are plain SVG children. Any icon library works, and buttons and
-  input addons size and space the SVG. A button holding only an icon needs an
-  `icon` size and an `aria-label`.
-  - In a `Badge`, icons go in `Badge.Icon`: `<Badge.Icon icon={IconCheck} />`.
-    The part gives the icon its size and opacity, and hides it from screen
-    readers. Change them with `size-*`, `text-*` and `opacity-*` in `className`.
-  - A `Badge` leaves a plain SVG child as it is. Use one in a Server Component,
-    where `icon` can't be passed, with its classes:
-    `<IconCheck className="size-3 opacity-80" />`.
+- **Icons** go in `Button.Icon`, `Badge.Icon`, `Menu.Icon` or
+  `InputGroup.Icon`: `<Button.Icon icon={IconPlus} />`. The part gives the icon
+  its size, color and spacing, and hides it from screen readers. Change them
+  with `size-*`, `text-*` and `opacity-*` in `className`. Any icon library
+  works. Use `InputGroup.Icon` inside `InputGroup.Button`.
+  - These components leave a plain SVG child as it is. Use one in a Server
+    Component, where `icon` can't be passed, with its classes:
+    `<IconPlus className="size-4 opacity-80" />`.
+  - Other components (`Select.Item`, `Tabs.Tab`, `Alert.Icon`, …) size a plain
+    SVG child.
+  - A button holding only an icon needs an `icon` size and an `aria-label`.
 - **`Button`** is `type="button"` unless you pass `type="submit"`.

@@ -30,7 +30,7 @@ export const Default: StoryDefinition = {
         <Card.Description>Billed monthly, renews on March 1.</Card.Description>
         <Card.Action>
           <Button aria-label="More options" size="icon" variant="ghost">
-            <IconDots aria-hidden="true" stroke={2} />
+            <Button.Icon icon={IconDots} />
           </Button>
         </Card.Action>
       </Card.Header>

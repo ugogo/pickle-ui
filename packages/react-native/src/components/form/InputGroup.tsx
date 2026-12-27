@@ -16,7 +16,7 @@ import { tv } from '../../lib/tv';
 import { Button, type ButtonProps } from '../Button';
 import { field } from '../helpers/field';
 import { flattenChildren } from '../helpers/flattenChildren';
-import { labelText } from '../helpers/labelText';
+import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { Input, type InputProps } from './Input';
 
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
@@ -36,6 +36,7 @@ const inputGroup = tv({
     addonText: 'text-foreground font-sans text-[14px]',
     base: '',
     buttonAddon: '',
+    icon: 'size-4 opacity-80',
     input: '',
     row: 'flex-row items-center',
     text: 'text-muted-foreground font-sans text-[14px]',
@@ -96,11 +97,13 @@ const DividedContext = createContext(false);
 
 export type InputGroupAddonProps = React.ComponentProps<typeof Pressable> & {
   align?: InputGroupAlign;
-  /** Text is wrapped in a label; other children, such as icons, render as they are. */
+  /** Text is wrapped in a label, and `InputGroup.Icon` takes its color. */
   children?: ReactNode;
 };
 
 export type InputGroupButtonProps = ButtonProps & { align?: InputGroupAlign };
+
+export type InputGroupIconProps = IconProps;
 
 export type InputGroupInputProps = Omit<InputProps, 'unstyled'>;
 
@@ -128,7 +131,9 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      {labelText(children, styles.addonText())}
+      <IconLook icon={styles.icon()} label={styles.addonText()}>
+        {children}
+      </IconLook>
     </Pressable>
   );
 }
@@ -145,6 +150,10 @@ function InputGroupButton({
       <Button className={className} size={size} variant={variant} {...props} />
     </InputGroupAddon>
   );
+}
+
+function InputGroupIcon(props: InputGroupIconProps) {
+  return <Icon {...props} />;
 }
 
 function InputGroupInput({
@@ -296,6 +305,7 @@ function useInputGroup(part: string) {
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,
+  Icon: InputGroupIcon,
   Input: InputGroupInput,
   Text: InputGroupText,
 });

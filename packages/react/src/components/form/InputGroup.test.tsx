@@ -1,3 +1,4 @@
+import { IconSearch } from '@tabler/icons-react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createPortal } from 'react-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -9,6 +10,24 @@ import { Select } from './Select';
 import { Switch } from './Switch';
 
 describe('InputGroup', () => {
+  it("gives an icon the addon's size, or the button's inside one", () => {
+    const { container } = render(
+      <InputGroup>
+        <InputGroup.Addon>
+          <InputGroup.Icon icon={IconSearch} />
+        </InputGroup.Addon>
+        <InputGroup.Input aria-label="Search" />
+        <InputGroup.Button aria-label="Search">
+          <InputGroup.Icon icon={IconSearch} />
+        </InputGroup.Button>
+      </InputGroup>,
+    );
+
+    const [inAddon, inButton] = container.querySelectorAll('[data-slot=input-group-icon]');
+    expect(inAddon).toHaveClass('size-4', 'opacity-80');
+    expect(inButton).toHaveClass('size-3.5', 'opacity-80');
+  });
+
   it('focuses the input when an addon is pressed', () => {
     render(
       <InputGroup>

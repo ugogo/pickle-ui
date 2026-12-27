@@ -16,7 +16,7 @@ pnpm example:web   # from the repository root, then open http://localhost:5173
 | `vite.config.ts`                    | The Tailwind Vite plugin                                              |
 | `src/main.tsx`                      | Loading the fonts and the stylesheet                                  |
 | `src/app.css`                       | Setup, token overrides, `data-slot` rules                             |
-| `src/App.tsx`                       | Subpath imports, `Toast.Provider`, `buttonVariants` on a link         |
+| `src/App.tsx`                       | Subpath imports, `Toast.Provider`, a link as a `Button`               |
 | `src/components/ThemeControls.tsx`  | Color scheme `Menu`, `ColorPicker`, `createTheme` and `themeToCss`    |
 | `src/components/ProjectTable.tsx`   | `Card`, `Table`, `Badge` variants, `AlertDialog`, `Toast.useToast`    |
 | `src/components/NewProjectForm.tsx` | `Form` with React Hook Form and Zod, `Form.Select`, `className` merge |
