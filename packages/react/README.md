@@ -63,30 +63,17 @@ Toasts need one `Toast.Provider` near the root of the app, as in the
 
 ### Fonts
 
-Fonts are optional: without them, Pickle uses Tailwind's system font stacks.
-To match the Storybook typography, install Geist and JetBrains Mono:
-
-```bash
-pnpm add @fontsource-variable/geist @fontsource/jetbrains-mono
-```
-
-Load them before your stylesheet, from the application entry point:
-
-```tsx
-import '@fontsource-variable/geist/wght.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
-import './app.css';
-```
-
-Then name them in `app.css`:
+Pickle uses Tailwind's system font stacks, as its Storybook does. To use your
+own font, load its weights 400, 500 and 600, then name it in `app.css`:
 
 ```css
 @theme {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Your Font', ui-sans-serif, system-ui, sans-serif;
 }
 ```
+
+Headings follow `--font-sans` until you set `--font-heading`. Inline code uses
+`--font-mono`.
 
 ### Viewport on iOS
 

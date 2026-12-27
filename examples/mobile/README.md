@@ -19,16 +19,16 @@ utilities. See
 
 ## Files
 
-| File                                | Shows                                                     |
-| ----------------------------------- | --------------------------------------------------------- |
-| `metro.config.js`                   | `withUniwindConfig` pointing at the CSS entry             |
-| `src/global.css`                    | Setup, token overrides as Uniwind themes, the app's font  |
-| `src/app/_layout.tsx`               | Loading the CSS and the font, header colors, `PortalHost` |
-| `src/app/index.tsx`                 | `ScopedVariables` applying a brand to part of the screen  |
-| `src/brands.ts`                     | Runtime brands derived with `createTheme`                 |
-| `src/components/ThemeControls.tsx`  | `Uniwind.setTheme`, brand swatches                        |
-| `src/components/ProjectList.tsx`    | A controlled `BottomSheet`, an `AlertDialog` for deletes  |
-| `src/components/NewProjectForm.tsx` | `Input`, tokens on a native `Switch`, `className` merge   |
+| File                                | Shows                                                    |
+| ----------------------------------- | -------------------------------------------------------- |
+| `metro.config.js`                   | `withUniwindConfig` pointing at the CSS entry            |
+| `src/global.css`                    | Setup, token overrides as Uniwind themes                 |
+| `src/app/_layout.tsx`               | Loading the CSS, header colors, `PortalHost`             |
+| `src/app/index.tsx`                 | `ScopedVariables` applying a brand to part of the screen |
+| `src/brands.ts`                     | Runtime brands derived with `createTheme`                |
+| `src/components/ThemeControls.tsx`  | `Uniwind.setTheme`, brand swatches                       |
+| `src/components/ProjectList.tsx`    | A controlled `BottomSheet`, an `AlertDialog` for deletes |
+| `src/components/NewProjectForm.tsx` | `Input`, tokens on a native `Switch`, `className` merge  |
 
 ## Setup in your own app
 
@@ -79,9 +79,7 @@ utilities. See
    content differs, so a formatter would dirty it on every start.
 
 9. Copy `src/brands.ts`, `src/projects.ts`, `src/components` and `src/app`
-   for the full screen. Its text uses Nunito: run
-   `npx expo install @expo-google-fonts/nunito`, and add the `@theme` block of
-   this folder's `src/global.css` to yours.
+   for the full screen.
 
 ## Things that differ from the web
 
@@ -93,10 +91,9 @@ utilities. See
   whole app, or call `Uniwind.updateCSSVariables(theme, vars)` to change a
   theme globally. Its `oklch()` values only resolve through utilities such as
   `bg-primary`, not in a `style` prop, so the swatches draw with the tokens.
-- **Fonts**: `--font-sans` names one family, not a stack, and expo-font
-  loads its faces under that name (`useFonts` in `src/app/_layout.tsx`, or
-  its config plugin in a development build). Each text's weight then picks
-  its face. See `src/global.css`.
+- **Fonts**: `--font-sans` names one family, not a stack. This app keeps the
+  system font. To load yours, see the
+  [package README](../../packages/react-native/README.md).
 - **Props that take a color**, not a className, read the token with
   `useColorToken('primary')` from `@pickle-ui/react-native`, which returns
   `undefined` instead of the string `"undefined"` when a token doesn't exist.

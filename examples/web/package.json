@@ -11,8 +11,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "5.3.1",
-    "@fontsource/jetbrains-mono": "5.3.1",
     "@hookform/resolvers": "^7.0.20",
     "@pickle-ui/react": "workspace:*",
     "@tabler/icons-react": "^3.59.0",

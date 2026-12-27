@@ -47,7 +47,7 @@ numbers follow the [theming guide](../packages/react/skills/pickle-ui-react/refe
 | 3   | Render another element      | `web/src/App.tsx` (a link as a `Button`)               | none: React Native components have no `render` prop |
 | 4   | Target `data-slot` in CSS   | `web/src/app.css`                                      | none: React Native has no CSS selectors             |
 
-Three more patterns have no number:
+Two more patterns have no number:
 
 - **Color scheme.** Web: a `dark` class on `<html>`, set before the first paint
   by `web/index.html` and kept in sync by `ThemeControls.tsx`, with light, dark
@@ -56,10 +56,6 @@ Three more patterns have no number:
   (navigation header, `Switch`): `useColorToken` from
   `@pickle-ui/react-native`, used in `mobile/src/app/_layout.tsx`. The web
   never needs it.
-- **Fonts.** Web: `@fontsource` imports in `web/src/main.tsx` and a `@theme`
-  block in `web/src/app.css`. Mobile: `--font-sans` names one family in
-  `mobile/src/global.css`, and `mobile/src/app/_layout.tsx` loads its faces
-  with expo-font.
 
 ## What carries over to native
 
