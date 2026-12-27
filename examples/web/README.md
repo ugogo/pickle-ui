@@ -14,7 +14,7 @@ pnpm example:web   # from the repository root, then open http://localhost:5173
 | ----------------------------------- | --------------------------------------------------------------------- |
 | `index.html`                        | Setting the `dark` class before the first paint                       |
 | `vite.config.ts`                    | The Tailwind Vite plugin                                              |
-| `src/main.tsx`                      | Loading the fonts and the stylesheet                                  |
+| `src/main.tsx`                      | Loading the stylesheet                                                |
 | `src/app.css`                       | Setup, token overrides, `data-slot` rules                             |
 | `src/App.tsx`                       | Subpath imports, `Toast.Provider`, a link as a `Button`               |
 | `src/components/ThemeControls.tsx`  | Color scheme `Menu`, `ColorPicker`, `createTheme` and `themeToCss`    |
@@ -32,11 +32,9 @@ pnpm example:web   # from the repository root, then open http://localhost:5173
    pnpm add -D tailwindcss @tailwindcss/vite
    ```
 
-2. Add what the example's files import. The fonts are optional; any icon
-   library works.
+2. Add what the example's files import. Any icon library works.
 
    ```bash
-   pnpm add @fontsource-variable/geist @fontsource/jetbrains-mono
    pnpm add @tabler/icons-react zod @hookform/resolvers
    ```
 
@@ -62,6 +60,5 @@ pnpm example:web   # from the repository root, then open http://localhost:5173
    nothing because the root `tsconfig.json` only holds references; the build
    runs `tsc -b`.
 
-Without the font packages, drop the font imports from `main.tsx` and the
-`@theme` block from `app.css`. The full theming guide is in
+The full theming guide is in
 [`theming.md`](../../packages/react/skills/pickle-ui-react/references/theming.md).

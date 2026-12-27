@@ -6,12 +6,6 @@
 @source '../src/components/helpers/Story*.tsx';
 @source '../src/recipes/*.stories.tsx';
 
-@theme {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-}
-
 @layer base {
   body {
     @apply bg-background text-foreground;

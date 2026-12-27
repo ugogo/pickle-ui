@@ -67,8 +67,6 @@
     "tailwind-variants": "^4.1.0"
   },
   "devDependencies": {
-    "@fontsource-variable/geist": "5.3.1",
-    "@fontsource/jetbrains-mono": "5.3.1",
     "@hookform/resolvers": "^7.0.20",
     "@storybook/addon-docs": "^11.0.6",
     "@storybook/react-vite": "^11.0.6",
