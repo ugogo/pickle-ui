@@ -1,4 +1,4 @@
-import { createContext, isValidElement, use } from 'react';
+import { isValidElement } from 'react';
 import { View } from 'react-native';
 
 import { tv } from '../lib/tv';
@@ -12,30 +12,14 @@ const card = tv({
     content: 'px-6',
     description: 'text-sm',
     footer: 'flex-row items-center px-6',
-    header: 'px-6',
+    header: 'gap-1.5 px-6',
     headerText: 'flex-1 gap-1.5',
+    headerWithAction: 'flex-row items-start gap-4 px-6',
     title: 'text-card-foreground font-heading',
-  },
-  variants: {
-    hasAction: {
-      false: { header: 'gap-1.5' },
-      true: { header: 'flex-row items-start gap-4' },
-    },
-    // The line splits the gap, as the web's padding does: 16pt inside the part, 24pt outside.
-    hasLine: {
-      true: { footer: 'mt-2 pt-4', header: 'mb-2 pb-4' },
-    },
-    // 24pt inside each part, which the negative margin takes back from the root's gap and padding.
-    withoutContent: {
-      true: { base: 'gap-12', footer: '-mt-6 pt-6', header: '-mb-6 pb-6' },
-    },
   },
 });
 
 const styles = card();
-
-/** Whether the card holds only a header and a footer, which then sit further apart. */
-const WithoutContentContext = createContext(false);
 
 export type CardActionProps = React.ComponentProps<typeof View>;
 export type CardContentProps = React.ComponentProps<typeof View>;
@@ -64,10 +48,7 @@ function CardDescription({ className, ...props }: CardDescriptionProps) {
 }
 
 function CardFooter({ className, ...props }: CardFooterProps) {
-  const withoutContent = use(WithoutContentContext);
-  const hasLine = hasClass(className, 'border-t');
-
-  return <View className={styles.footer({ className, hasLine, withoutContent })} {...props} />;
+  return <View className={styles.footer({ className })} {...props} />;
 }
 
 /**
@@ -75,42 +56,30 @@ function CardFooter({ className, ...props }: CardFooterProps) {
  * like the web header's grid.
  */
 function CardHeader({ children, className, ...props }: CardHeaderProps) {
-  const withoutContent = use(WithoutContentContext);
-  const hasLine = hasClass(className, 'border-b');
   const actions: React.ReactNode[] = [];
   const rest: React.ReactNode[] = [];
   for (const child of flattenChildren(children)) {
     (isValidElement(child) && child.type === CardAction ? actions : rest).push(child);
   }
 
-  const hasAction = actions.length > 0;
+  if (actions.length === 0) {
+    return (
+      <View className={styles.header({ className })} {...props}>
+        {children}
+      </View>
+    );
+  }
 
   return (
-    <View className={styles.header({ className, hasAction, hasLine, withoutContent })} {...props}>
-      {hasAction ? (
-        <>
-          <View className={styles.headerText()}>{rest}</View>
-          {actions}
-        </>
-      ) : (
-        children
-      )}
+    <View className={styles.headerWithAction({ className })} {...props}>
+      <View className={styles.headerText()}>{rest}</View>
+      {actions}
     </View>
   );
 }
 
-function CardRoot({ children, className, ...props }: CardProps) {
-  const withoutContent = flattenChildren(children).every(
-    (child) => isValidElement(child) && (child.type === CardFooter || child.type === CardHeader),
-  );
-
-  return (
-    <WithoutContentContext value={withoutContent}>
-      <View className={styles.base({ className, withoutContent })} {...props}>
-        {children}
-      </View>
-    </WithoutContentContext>
-  );
+function CardRoot({ className, ...props }: CardProps) {
+  return <View className={styles.base({ className })} {...props} />;
 }
 
 // Keeps the type scale's line height where the web sets `leading-none`: iOS
@@ -118,10 +87,6 @@ function CardRoot({ children, className, ...props }: CardProps) {
 // above a line as tall as its font size.
 function CardTitle({ className, ...props }: CardTitleProps) {
   return <Text className={styles.title({ className })} variant="h3" {...props} />;
-}
-
-function hasClass(className: string | undefined, name: string) {
-  return className?.split(/\s+/).includes(name);
 }
 
 /** A framed surface for one subject: a title, its content and its actions. */

@@ -39,7 +39,6 @@ const inputGroup = tv({
     addon: 'flex-row items-center justify-center gap-2',
     addonText: 'text-foreground font-sans text-[14px]',
     base: '',
-    icon: '-mx-0.5 opacity-80',
     input: '',
     row: 'flex-row items-center',
     text: 'text-muted-foreground font-sans text-[14px]',
@@ -66,8 +65,7 @@ const inputGroup = tv({
     },
     holds: {
       badge: {},
-      // The button dims its own icons, and the web leaves those beside it whole.
-      button: { icon: 'opacity-100' },
+      button: {},
     },
     isSmall: { true: {} },
     // 2pt shorter than a framed `Input`: the group's border adds them back.
@@ -104,7 +102,7 @@ const DividedContext = createContext(false);
 
 export type InputGroupAddonProps = React.ComponentProps<typeof Pressable> & {
   align?: InputGroupAlign;
-  /** Text is wrapped in a label, and icons with a `color` prop are dimmed. */
+  /** Text is wrapped in a label; other children, such as icons, render as they are. */
   children?: ReactNode;
 };
 
@@ -147,7 +145,7 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      {labelText(children, styles.addonText(), styles.icon({ holds }))}
+      {labelText(children, styles.addonText())}
     </Pressable>
   );
 }

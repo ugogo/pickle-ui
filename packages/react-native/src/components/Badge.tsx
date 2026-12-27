@@ -10,7 +10,6 @@ const badge = tv({
       'flex-row items-center justify-center gap-1 self-start rounded-sm border',
       'border-transparent',
     ],
-    icon: 'opacity-80',
     label: 'font-sans font-medium',
   },
   variants: {
@@ -34,7 +33,7 @@ const badge = tv({
 
 export type BadgeProps = React.ComponentProps<typeof View> &
   VariantProps<typeof badge> & {
-    /** Text is wrapped in the label, and icons with a `color` prop are dimmed. */
+    /** Text is wrapped in the label; other children, such as icons, render as they are. */
     children: React.ReactNode;
     labelClassName?: string;
   };
@@ -52,7 +51,7 @@ export function Badge({
 
   return (
     <View className={styles.base({ className })} {...props}>
-      {labelText(children, styles.label({ className: labelClassName }), styles.icon())}
+      {labelText(children, styles.label({ className: labelClassName }))}
     </View>
   );
 }

@@ -69,43 +69,4 @@ describe('Card', () => {
     expect(screen.queryByText('Beta')).not.toBeOnTheScreen();
     expect(screen.getAllByText('Projects')).toHaveLength(1);
   });
-
-  it('sets a header and footer further apart when nothing sits between them', async () => {
-    const card = (content: React.ReactNode) => (
-      <Card testID="card">
-        <Card.Header>
-          <Card.Title>Projects</Card.Title>
-        </Card.Header>
-        {content}
-        <Card.Footer />
-      </Card>
-    );
-    const apart = expect.stringContaining('gap-12');
-
-    const { rerender } = await render(card(null));
-    expect(screen.getByTestId('card')).toHaveProp('className', apart);
-
-    await rerender(card(<Card.Content />));
-    expect(screen.getByTestId('card')).not.toHaveProp('className', apart);
-  });
-
-  it('keeps space on both sides of a line on the header or footer', async () => {
-    const card = (content: React.ReactNode) => (
-      <Card>
-        <Card.Header className="border-border border-b" testID="header">
-          <Card.Title>Projects</Card.Title>
-        </Card.Header>
-        {content}
-        <Card.Footer className="border-border border-t" testID="footer" />
-      </Card>
-    );
-
-    const { rerender } = await render(card(<Card.Content />));
-    expect(screen.getByTestId('header').props.className).toContain('mb-2 pb-4');
-    expect(screen.getByTestId('footer').props.className).toContain('mt-2 pt-4');
-
-    await rerender(card(null));
-    expect(screen.getByTestId('header').props.className).toContain('-mb-6 pb-6');
-    expect(screen.getByTestId('footer').props.className).toContain('-mt-6 pt-6');
-  });
 });
