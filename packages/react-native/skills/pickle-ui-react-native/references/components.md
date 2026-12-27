@@ -89,7 +89,7 @@ from the web:
   (14px at `md`), and a `hitSlop` stretches each size to a
   44pt touch target, as the web's `pointer-coarse` hit area does.
 - **`Text`** sizes come from the shared type scale (`--text-h1` … `--text-code`
-  in `@pickle-ui/tokens/typography.css`); override them like any token.
+  in `@pickle-ui/core/typography.css`); override them like any token.
   Headings (`h1` … `h4`) are announced as headers. A `Text` in a `View` inside
   another `Text` inherits nothing on iOS and Android: give it a `variant` and
   `className="text-foreground font-sans"`.

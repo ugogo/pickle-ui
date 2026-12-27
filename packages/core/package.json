@@ -1,15 +1,15 @@
 {
-  "name": "@pickle-ui/tokens",
+  "name": "@pickle-ui/core",
   "version": "1.0.0-beta.11",
   "type": "module",
-  "description": "Pickle UI design tokens: colors, radii and the type scale as Tailwind CSS v4 theme variables, and createTheme to derive a theme from a brand color.",
+  "description": "What Pickle UI's web and React Native packages share: the design tokens as Tailwind CSS v4 theme variables, and createTheme to derive a theme from a brand color.",
   "sideEffects": [
     "**/*.css"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ugogo/pickle-ui.git",
-    "directory": "packages/tokens"
+    "directory": "packages/core"
   },
   "publishConfig": {
     "access": "public"

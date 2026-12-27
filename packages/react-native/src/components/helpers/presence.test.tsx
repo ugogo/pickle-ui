@@ -34,7 +34,7 @@ it('stays mounted while it animates out, then unmounts', async () => {
 });
 
 it('eases with the curve `motion.css` declares', () => {
-  const css = readFileSync(join(__dirname, '../../../../tokens/motion.css'), 'utf8');
+  const css = readFileSync(join(__dirname, '../../../../core/motion.css'), 'utf8');
   const points = /--ease-out-strong:\s*cubic-bezier\(([^)]+)\)/
     .exec(css)?.[1]
     .split(',')

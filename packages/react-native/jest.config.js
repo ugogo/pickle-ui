@@ -6,7 +6,7 @@ const [modules, ...ignorePatterns] = expoPreset.transformIgnorePatterns;
 export default {
   // The tokens' source, as the `@pickle-ui/source` condition gives the other tools: the
   // preset's environment fixes Jest's conditions, and tests run before any build.
-  moduleNameMapper: { '^@pickle-ui/tokens/theme$': '<rootDir>/../tokens/src/theme.ts' },
+  moduleNameMapper: { '^@pickle-ui/core/theme$': '<rootDir>/../core/src/theme.ts' },
   preset: 'jest-expo',
   setupFiles: ['./jest.setup.js'],
   // Uniwind ships TypeScript sources and @rn-primitives JSX, so Babel compiles them like React Native.

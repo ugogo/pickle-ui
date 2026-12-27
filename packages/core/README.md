@@ -1,10 +1,9 @@
-# @pickle-ui/tokens
+# @pickle-ui/core
 
-Pickle UI's design tokens as Tailwind CSS v4 theme variables: the light and
-dark colors, the radius scale and the type scale. It also ships
-`createTheme`, which derives a theme from a brand color for both platforms.
-`@pickle-ui/react` imports them, so web apps using the components already
-have them. So do React Native apps importing
+What Pickle UI's web and React Native packages share: the design tokens as
+Tailwind CSS v4 theme variables (light and dark colors, radius scale, type
+scale) and `createTheme`, which derives a theme from a brand color. Web apps
+using `@pickle-ui/react` already have them. So do React Native apps importing
 `@pickle-ui/react-native/styles.css`.
 
 ## Web
@@ -13,7 +12,7 @@ To use the tokens without the components, import them after Tailwind:
 
 ```css
 @import 'tailwindcss';
-@import '@pickle-ui/tokens/theme.css';
+@import '@pickle-ui/core/theme.css';
 ```
 
 Every token becomes a utility (`bg-primary`, `text-muted-foreground`,
@@ -30,7 +29,7 @@ With [Uniwind](https://uniwind.dev), import `native.css` after Uniwind:
 ```css
 @import 'tailwindcss';
 @import 'uniwind';
-@import '@pickle-ui/tokens/native.css';
+@import '@pickle-ui/core/native.css';
 ```
 
 The values are Uniwind's `light` and `dark` themes, so they follow the system
@@ -49,7 +48,7 @@ whatever color tokens you use. Import it after Tailwind to get the
 `text-h1` … `text-code` utilities without the components:
 
 ```css
-@import '@pickle-ui/tokens/typography.css';
+@import '@pickle-ui/core/typography.css';
 ```
 
 ## Motion
@@ -63,7 +62,7 @@ curve.
 
 ## Theme
 
-`@pickle-ui/tokens/theme` exports `createTheme`, which derives the
+`@pickle-ui/core/theme` exports `createTheme`, which derives the
 brand-dependent tokens (`--primary`, `--primary-foreground` and `--ring`)
 for the light and dark themes from one color,
 and `themeToCss`, which writes the result as CSS rules for the web. In an app,
@@ -71,7 +70,7 @@ import them from `@pickle-ui/react/theme`, or `createTheme` alone from
 `@pickle-ui/react-native/theme`.
 
 ```ts
-import { createTheme } from '@pickle-ui/tokens/theme';
+import { createTheme } from '@pickle-ui/core/theme';
 
 const theme = createTheme({ primary: '#16a34a', radius: '0.5rem' });
 // theme.light['--primary'] === 'oklch(…)', theme.dark['--primary'] === 'oklch(…)'

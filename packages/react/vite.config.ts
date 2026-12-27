@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
-  // Read @pickle-ui/tokens from its sources, so tests and Storybook run
+  // Read @pickle-ui/core from its sources, so tests and Storybook run
   // without building it first.
   resolve: {
     conditions: ['@pickle-ui/source', ...defaultClientConditions],

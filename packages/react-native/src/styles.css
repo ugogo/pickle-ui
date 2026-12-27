@@ -8,5 +8,5 @@
  */
 @import 'tailwindcss';
 @import 'uniwind';
-@import '@pickle-ui/tokens/native.css';
+@import '@pickle-ui/core/native.css';
 @import './base.css';

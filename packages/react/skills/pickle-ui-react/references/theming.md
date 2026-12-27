@@ -58,12 +58,12 @@ own:
 
 - `@pickle-ui/react/theme.css` holds the tokens only: the Tailwind theme mapping and
   the light and dark values. Import it to share Pickle's palette in a project
-  that does not use the components. It re-exports `@pickle-ui/tokens/theme.css`,
+  that does not use the components. It re-exports `@pickle-ui/core/theme.css`,
   which `@pickle-ui/react` installs as a dependency.
 - `@pickle-ui/react/base.css` holds everything else: variant plugins,
   the `.dark` variant, the `Text` type scale (from
-  `@pickle-ui/tokens/typography.css`), the motion tokens (from
-  `@pickle-ui/tokens/motion.css`), shared utilities, and element resets.
+  `@pickle-ui/core/typography.css`), the motion tokens (from
+  `@pickle-ui/core/motion.css`), shared utilities, and element resets.
   Import it with a token set of your own instead of `theme.css`.
 
 Tokens follow one naming rule: `--x` is a fill and `--x-foreground` is the text
@@ -104,7 +104,7 @@ and `Card.Description` keeps `text-sm`.
 `--primary-foreground` and `--ring`) for both
 schemes from one color, picking a readable foreground automatically. Radius
 and fonts pass through. Everything else keeps the defaults from `theme.css`.
-It comes from `@pickle-ui/tokens/theme`, so React Native apps derive the same
+It comes from `@pickle-ui/core/theme`, so React Native apps derive the same
 theme from the same color.
 
 ```ts

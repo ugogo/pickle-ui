@@ -60,7 +60,7 @@
   "license": "MIT",
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@pickle-ui/tokens": "workspace:*",
+    "@pickle-ui/core": "workspace:*",
     "@tabler/icons-react": "^3.44.0",
     "clsx": "^2.1.1",
     "culori": "^4.0.2",

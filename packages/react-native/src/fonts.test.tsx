@@ -233,7 +233,7 @@ describe('fonts', () => {
 // The setup in the tokens' README, without this package's stylesheet.
 describe('fonts of the tokens alone', () => {
   const TOKENS =
-    "@import 'tailwindcss'; @import 'uniwind'; @import '@pickle-ui/tokens/native.css'; @source inline('font-sans font-heading font-mono');";
+    "@import 'tailwindcss'; @import 'uniwind'; @import '@pickle-ui/core/native.css'; @source inline('font-sans font-heading font-mono');";
 
   async function families() {
     const { result } = await renderHook(() =>

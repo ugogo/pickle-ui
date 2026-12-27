@@ -1,5 +1,5 @@
 ---
-'@pickle-ui/tokens': patch
+'@pickle-ui/core': patch
 '@pickle-ui/react': patch
 '@pickle-ui/react-native': patch
 ---

@@ -152,14 +152,39 @@ importers:
         specifier: ^8.4.4
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
+  packages/core:
+    dependencies:
+      culori:
+        specifier: ^4.0.2
+        version: 4.0.2
+    devDependencies:
+      '@tailwindcss/node':
+        specifier: ^4.3.5
+        version: 4.3.5
+      '@types/culori':
+        specifier: ^4.0.1
+        version: 4.0.1
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@1.8.0))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+
   packages/react:
     dependencies:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@pickle-ui/tokens':
+      '@pickle-ui/core':
         specifier: workspace:*
-        version: link:../tokens
+        version: link:../core
       '@tabler/icons-react':
         specifier: ^3.44.0
         version: 3.59.0(react@19.3.1)
@@ -263,9 +288,9 @@ importers:
 
   packages/react-native:
     dependencies:
-      '@pickle-ui/tokens':
+      '@pickle-ui/core':
         specifier: workspace:*
-        version: link:../tokens
+        version: link:../core
       '@rn-primitives/dialog':
         specifier: ^1.5.2
         version: 1.5.2(@rn-primitives/portal@1.5.3(@types/react@19.3.4)(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.20)(@react-native/metro-config@0.88.0(@babel/core@7.29.20))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)(use-sync-external-store@1.7.0(react@19.3.0)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.20)(@react-native/metro-config@0.88.0(@babel/core@7.29.20))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
@@ -378,31 +403,6 @@ importers:
       zod:
         specifier: 4.6.7
         version: 4.6.7
-
-  packages/tokens:
-    dependencies:
-      culori:
-        specifier: ^4.0.2
-        version: 4.0.2
-    devDependencies:
-      '@tailwindcss/node':
-        specifier: ^4.3.5
-        version: 4.3.5
-      '@types/culori':
-        specifier: ^4.0.1
-        version: 4.0.1
-      '@types/node':
-        specifier: ^26.6.12
-        version: 26.6.12
-      tailwindcss:
-        specifier: ^4.3.5
-        version: 4.3.5
-      typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
-      vitest:
-        specifier: ^5.1.2
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@1.8.0))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
 packages:
 

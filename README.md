@@ -30,7 +30,7 @@ import { Dialog } from '@pickle-ui/react/dialog';
 | ---------------------------------------------------- | -------------------------------------------------- |
 | [`@pickle-ui/react`](./packages/react)               | React components for the web, built on Base UI.    |
 | [`@pickle-ui/react-native`](./packages/react-native) | React Native components for Expo, through Uniwind. |
-| [`@pickle-ui/tokens`](./packages/tokens)             | Design tokens as Tailwind CSS v4 theme variables.  |
+| [`@pickle-ui/core`](./packages/core)                 | The design tokens and code both packages share.    |
 
 See each package's README for installation and usage. Both component packages
 also ship an [agent skill](./packages/react/README.md#use-with-ai-agents) for

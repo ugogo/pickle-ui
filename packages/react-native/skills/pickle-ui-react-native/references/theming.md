@@ -4,7 +4,7 @@ The tokens are Uniwind themes. Override them in `global.css` inside
 `@variant light` and `@variant dark` blocks, declaring each variable in both
 themes, or at runtime with Uniwind's `ScopedVariables` and
 `Uniwind.updateCSSVariables`. See the
-[`@pickle-ui/tokens` README](https://github.com/ugogo/pickle-ui/blob/main/packages/tokens/README.md#react-native).
+[`@pickle-ui/core` README](https://github.com/ugogo/pickle-ui/blob/main/packages/core/README.md#react-native).
 
 To brand an app at runtime, derive the tokens from one color with
 `createTheme` and apply the set for the active theme:

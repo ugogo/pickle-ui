@@ -57,7 +57,7 @@
   "author": "Ugo Onali",
   "license": "MIT",
   "dependencies": {
-    "@pickle-ui/tokens": "workspace:*",
+    "@pickle-ui/core": "workspace:*",
     "@rn-primitives/dialog": "^1.5.2",
     "@rn-primitives/dropdown-menu": "^1.5.2",
     "@rn-primitives/popover": "^1.5.2",

@@ -5,10 +5,10 @@
  */
 
 /* Type scale, shared with React Native; here so it comes with any token set. */
-@import '@pickle-ui/tokens/typography.css';
+@import '@pickle-ui/core/typography.css';
 
 /* Durations, easing and the enter scale of the transitions, shared with React Native. */
-@import '@pickle-ui/tokens/motion.css';
+@import '@pickle-ui/core/motion.css';
 
 @source './components/**/*.{ts,tsx}';
 /* Stories ship in `src`, and tests sit beside them; neither is part of an app's CSS. */
