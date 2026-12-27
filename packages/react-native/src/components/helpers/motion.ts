@@ -4,11 +4,11 @@ import { useCSSVariable } from 'uniwind';
 
 let reduceMotion: boolean | undefined;
 
-/** A duration of `@pickle-ui/core/motion.css`: `--duration-short`, `-normal` or `-long`. */
+/** A duration of `packages/core/motion.css`: `--duration-short`, `-normal` or `-long`. */
 export type Duration = 'long' | 'normal' | 'short';
 
 /**
- * `--ease-out-strong` of `@pickle-ui/core/motion.css`. Uniwind can't read a `cubic-bezier()` at
+ * `--ease-out-strong` of `packages/core/motion.css`. Uniwind can't read a `cubic-bezier()` at
  * runtime, so its points live here too; `presence.test.tsx` checks they match.
  */
 export const EASE_OUT_STRONG = [0.23, 1, 0.32, 1] as const;

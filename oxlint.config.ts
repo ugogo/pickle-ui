@@ -155,6 +155,7 @@ export default defineConfig({
         { files: 'examples/web/**', use: 'examples/web/src/app.css' },
         { files: 'packages/react-native/**', use: 'packages/react-native/src/styles.css' },
         { files: 'packages/react/**', use: 'packages/react/.storybook/storybook.css' },
+        { files: 'packages/core/**', use: 'packages/react/.storybook/storybook.css' },
       ],
     },
   },

@@ -1,0 +1,6 @@
+/* What both component packages' `base.css` share. */
+
+@import './typography.css';
+@import './motion.css';
+
+@source './src/styles/*.ts';
