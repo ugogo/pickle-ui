@@ -6,11 +6,11 @@ Guidance for AI agents (and humans) working in this repository.
 
 **pickle-ui** is a design system published as a pnpm monorepo. Each package lives in `packages/<name>`; the workspace root only holds shared tooling (oxlint, oxfmt, Husky, lint-staged) and CI.
 
-| Folder                  | npm package               | Contents                                                                                                                                                                                                                                                                                               |
-| ----------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `packages/react`        | `@pickle-ui/react`        | React components for the web, built with [Base UI](https://base-ui.com), [shadcn/ui](https://ui.shadcn.com), [Tailwind CSS](https://tailwindcss.com) (v4), and [reui](https://github.com/reui/reui).                                                                                                   |
-| `packages/react-native` | `@pickle-ui/react-native` | React Native components for Expo apps, styled with the tokens through [Uniwind](https://uniwind.dev).                                                                                                                                                                                                  |
-| `packages/tokens`       | `@pickle-ui/tokens`       | Design tokens (colors, radii, type scale) as Tailwind CSS v4 theme variables: `native.css` for Uniwind, `theme.css` for the web, `typography.css` and `motion.css` for both. `@pickle-ui/react` imports `theme.css`. Also the platform-free code both packages share: `createTheme` in `src/theme.ts`. |
+| Folder                  | npm package               | Contents                                                                                                                                                                                                                                                                                                                             |
+| ----------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/react`        | `@pickle-ui/react`        | React components for the web, built with [Base UI](https://base-ui.com), [shadcn/ui](https://ui.shadcn.com), [Tailwind CSS](https://tailwindcss.com) (v4), and [reui](https://github.com/reui/reui).                                                                                                                                 |
+| `packages/react-native` | `@pickle-ui/react-native` | React Native components for Expo apps, styled with the tokens through [Uniwind](https://uniwind.dev).                                                                                                                                                                                                                                |
+| `packages/tokens`       | `@pickle-ui/tokens`       | Design tokens (colors, radii, type scale) as Tailwind CSS v4 theme variables: `native.css` for Uniwind, `theme.css` for the web, `typography.css` and `motion.css` for both. `@pickle-ui/react` imports `theme.css`. Also what both packages share as code: `createTheme` in `src/theme.ts`, the components' styles in `src/styles`. |
 
 `examples/` holds private workspace apps that consume the packages like a user would: `examples/web` (Vite, `@pickle-ui/react`) and `examples/mobile` (Expo, Uniwind, `@pickle-ui/react-native`).
 
@@ -27,7 +27,10 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 - **Platform:** Expo only, built on React Native primitives, styled with token utilities through Uniwind's `className`. No `.web.tsx` bridges to `@pickle-ui/react`; each package exports its own components.
 - **Overlays** (`Dialog`, `AlertDialog`, `Popover`, `Menu`) wrap [`@rn-primitives`](https://rnprimitives.com), the native counterpart of Base UI, and render in the app's `PortalHost`. Their `Trigger` and `Close` are our `Button`, through `asChild`, which stays internal. Its web build runs on Radix, which only Storybook uses. `Autocomplete` renders in the same host through `helpers/AnchoredPopup.tsx`: their popups measure their trigger once and lay a press catcher over the screen, where a list under a text input has to follow it and leave the keyboard up.
 - **A feature for one package:** before adding a component, part, prop or variant to `@pickle-ui/react` or `@pickle-ui/react-native`, ask the user whether the other package gets it in the same PR, also when the other package lacks the whole component.
-- **Parity with the web:** reuse the web component's name, part names, `variant` / `size` / `tone` values, phone dimensions (heights, padding, radii) and text sizes (14px for fields and `md` buttons).
+- **Same parts:** a component has the same parts on both platforms, and the same `tv` slots, named after them. The more parts match, the more styling the [shared `tv`](#shared-styling) holds.
+  - When the platforms draw a part differently, keep its slot and adapt the markup: the web joins `Button`'s `base` and `label` slots on one element, React Native puts `label` on the text.
+  - Only one platform has a part when the other can't draw it (`Button`'s `highlight` overlay) or lacks the component behind it (`Form.Select`).
+- **Parity with the web:** reuse the web component's name, `variant` / `size` / `tone` values, phone dimensions (heights, padding, radii) and text sizes (14px for fields and `md` buttons).
   - Check a port against the web example at 402px and the iOS simulator side by side.
   - List its props that take names in `test/web-parity.ts`, in `packages/react-native`: the typecheck then fails when a name exists on one platform only.
 - **Touch targets:** a control smaller than 44pt reaches 44pt with `hitSlop`, as the web does with its `pointer-coarse` hit area. Two exceptions, where `hitSlop` would overlap the next row: menu and `Autocomplete` rows stay 32pt, as on the web, and labelled radios stop at 28pt, halfway to the next one.
@@ -42,7 +45,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 - Its values are Uniwind themes (`@variant light` / `@variant dark`), and every theme must declare the same variables.
 - `packages/tokens/theme.css` imports it and defines the `light` and `dark` variants for the web. Never define those variants in `native.css`: Uniwind owns them.
 - `packages/react/src/theme.css` only imports `@pickle-ui/tokens/theme.css`, so `@pickle-ui/react/theme.css` keeps working for consumers.
-- Platform-free code both component packages need (names, values, pure functions, never class strings) lives in `packages/tokens/src`. It is built to `dist` and read from `src` through the `@pickle-ui/source` condition by the packages' tests, typecheck and Storybooks. Each package re-exports what apps import (`@pickle-ui/react/theme`, `@pickle-ui/react-native/theme`). See [ADR 0001](docs/adr/0001-shared-code-lives-in-tokens.md).
+- Platform-free code both component packages need (names, values, pure functions, the [shared styles](#shared-styling)) lives in `packages/tokens/src`. It is built to `dist` and read from `src` through the `@pickle-ui/source` condition by the packages' tests, typecheck and Storybooks. Each package re-exports what apps import (`@pickle-ui/react/theme`, `@pickle-ui/react-native/theme`). See [ADR 0001](docs/adr/0001-shared-code-lives-in-tokens.md) and [ADR 0002](docs/adr/0002-components-share-their-styles.md).
 - `src/tokens.test.ts` compiles the stylesheets and checks that light and dark declare the same variables and that every variable `createTheme` writes is declared and read by a utility.
 - A transition uses the motion tokens (`duration-(--duration-normal)`, `ease-out-strong`, `scale-enter`), on native through `helpers/motion.ts`. Add a token only when several components share the new value.
 
@@ -64,6 +67,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - A change to `@pickle-ui/tokens` also releases `@pickle-ui/react` and `@pickle-ui/react-native` with a patch bump, because they pin the exact tokens version they were published with (`updateInternalDependencies` in `.changeset/config.json`).
   - A change to `@pickle-ui/react` or `@pickle-ui/react-native` alone leaves the other packages untouched.
   - Add the changeset to the package you changed; Changesets bumps the dependents.
+  - A shared style that changes how a component looks also gets a changeset line for `@pickle-ui/react` and `@pickle-ui/react-native`: apps read those changelogs, not the tokens' one.
 - **The repo is in `beta` pre-release mode** (`.changeset/pre.json`), so every release is `x.y.z-beta.n` on the `beta` dist-tag. Leave it with `pnpm changeset pre exit` only when the user asks for a stable release.
 - **On `main`, the workflow opens or updates a "Version Packages" PR** while changesets are pending. When a user asks for a release, merge that PR (`gh pr merge <n>`) and monitor the run with `gh run watch --exit-status`. Merging it publishes the packages, pushes the tags (`@pickle-ui/react@<version>`) and creates the GitHub Releases.
 - **Never publish or version locally**: no `changeset publish`, `changeset version`, `npm publish` or `pnpm publish`.
@@ -80,7 +84,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Helpers**: private components, functions and Storybook-only utilities belong in `src/components/helpers` (e.g. `separate.tsx`, `layout.ts`). Name a Storybook-only file `Story*.tsx`: the build leaves those out. oxlint stops `src/index.ts` and the entries from importing `helpers` or `styles`.
 - **Implementation modules**: a large component may keep its implementation in a separate file next to its facade (e.g. `form/ColorPickerPrimitive.tsx` behind `form/ColorPicker.tsx`). Only the facade is public; the implementation module is never exported from `src/index.ts` or an entry.
 - **Shared parts**: a part one component owns and another builds on stays in the owner's module as a named export, never in its entry (`Drawer` → `BottomSheet`, `Popover` → `ColorPicker`). Share components within a family built on one Base UI primitive; across primitives, share styles.
-- **Shared styles** (web): a look several components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
+- **Shared styles** (web): a look several web components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
   - Each file exports one object named after the family, its keys named after parts (`field.label`, `popup.item`, `touch.target`).
   - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props pick classes is a `tv` itself (`dialog`, React Native's `field`).
   - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant. One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
@@ -143,6 +147,15 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Accessibility**: icon-only controls require an accessible name (`aria-label`); text visible only to screen readers is part of the component, not left to the consumer. Built-in strings are English defaults that a prop can replace (a `closeLabel` prop, the `aria-label` of a status), so apps in other languages never fork a component.
 - Use the shared `Text` component for headings and text content in exported components and Storybook stories instead of raw typography elements such as `h1`–`h6`, `p`, and `span`.
 
+### Shared styling
+
+A component on both platforms declares its look once, in `packages/tokens/src/styles/<kebab-name>.ts`. Components move there one at a time, starting with `Button` and `Badge`.
+
+- A class goes in the shared `tv` unless one platform can't draw it: `hover:`, `data-*`, transitions and inner shadows on the web, `font-sans` on native labels.
+- Each package extends it: `const button = tv({ extend: sharedButton, slots: { … }, variants: { … } })`. An extension only adds: it never overrides or repeats a shared class.
+- Keep web-only classes out of the shared file. Uniwind compiles every class in it, so they would grow the stylesheet of every native app.
+- `@pickle-ui/tokens/styles/*` is internal: no entry re-exports it.
+
 ## Stories
 
 Storybook is the documentation for people: each component's docs page is generated from its JSDoc and its stories. A story file holds two kinds of story, for two readers. `src/stories.test.ts` checks their titles, number, order, and the shape of `Review`.
@@ -188,7 +201,7 @@ Models to copy: `Alert` (one example, one matrix), `Dialog` (an overlay drawn op
 
 ## Adding a component
 
-1. `src/components/<Name>.tsx` (`src/components/form/<Name>.tsx` for a form control, `src/components/layout/<Name>.tsx` for a layout component) following the Component API above, with a one-line JSDoc on the exported component.
+1. `src/components/<Name>.tsx` (`src/components/form/<Name>.tsx` for a form control, `src/components/layout/<Name>.tsx` for a layout component) following the Component API above, with a one-line JSDoc on the exported component. A component on both platforms starts from its [shared styles](#shared-styling).
 2. `<Name>.stories.tsx` following [Stories](#stories), copied from the closest model named there or from a sibling (`Drawer` for a sheet, `Popover` for a popup). Start with `Default` and one matrix, and add an example or a section only for what the table there sends to one; and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
 3. Export the compound and its prop types from `src/entries/<kebab-name>.ts`, and add `export * from './entries/<kebab-name>'` to `src/index.ts`.
 4. A form control that React Hook Form should drive also gets a `Form<Name>.tsx` binding attached to `Form`.
