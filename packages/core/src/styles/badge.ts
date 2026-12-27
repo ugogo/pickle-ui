@@ -1,7 +1,7 @@
 import { tv } from '../tv';
 
 /** Both packages extend it: ADR 0002. */
-export const badge = tv({
+export const badgeStyles = tv({
   defaultVariants: { size: 'md', variant: 'default' },
   slots: {
     base: ['flex-row items-center justify-center gap-1 rounded-sm border', 'border-transparent'],

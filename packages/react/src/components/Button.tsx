@@ -2,7 +2,7 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { button as sharedButton } from '@pickle-ui/core/styles/button';
+import { buttonStyles } from '@pickle-ui/core/styles/button';
 import { type ClassValue } from 'clsx';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
@@ -14,7 +14,7 @@ import { Spinner } from './Spinner';
 import { touch } from './styles/touch';
 
 const button = tv({
-  extend: sharedButton,
+  extend: buttonStyles,
   slots: {
     base: [
       'relative inline-flex shrink-0 cursor-pointer whitespace-nowrap',

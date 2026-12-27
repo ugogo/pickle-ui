@@ -4,7 +4,6 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
-import { cn } from '../../lib/utils';
 import { Button, type ButtonProps } from '../Button';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { field } from '../styles/field';
@@ -18,6 +17,7 @@ const inputGroup = tv({
       'leading-none',
       '[&>kbd]:rounded-[calc(var(--radius)-5px)]',
     ],
+    addonIcon: 'opacity-80',
     base: [
       // Divide adjacent inputs, like Group.Separator does between Inputs.
       '[&>[data-slot=input]~[data-slot=input]]:border-input',
@@ -38,7 +38,8 @@ const inputGroup = tv({
       '[--addon-padding:--spacing(3)]',
       'has-[:is(input,textarea)[data-size=sm]]:[--addon-padding:--spacing(2.5)]',
     ],
-    icon: 'size-4 opacity-80',
+    // Set on the icon itself: in `InputGroup.Button`, the `icon-xs` button would make it 14px.
+    icon: 'size-4',
     text: [
       'text-muted-foreground overflow-hidden flex items-center gap-2 leading-none',
       'whitespace-nowrap',
@@ -133,7 +134,7 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      <IconLook className={styles.icon()}>{children}</IconLook>
+      <IconLook className={styles.addonIcon()}>{children}</IconLook>
     </div>
   );
 }
@@ -151,9 +152,8 @@ function InputGroupButton({
   );
 }
 
-/** 16px in `InputGroup.Button` too, where an `icon-xs` button alone has 14px icons. */
 function InputGroupIcon({ className, ...props }: InputGroupIconProps) {
-  return <Icon className={cn('size-4', className)} data-slot="input-group-icon" {...props} />;
+  return <Icon className={styles.icon({ className })} data-slot="input-group-icon" {...props} />;
 }
 
 function InputGroupInput(props: InputGroupInputProps) {

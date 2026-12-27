@@ -2,7 +2,7 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { badge as sharedBadge } from '@pickle-ui/core/styles/badge';
+import { badgeStyles } from '@pickle-ui/core/styles/badge';
 import { type ClassValue } from 'clsx';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -11,7 +11,7 @@ import { cn } from '../lib/utils';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 
 const badge = tv({
-  extend: sharedBadge,
+  extend: badgeStyles,
   slots: {
     base: [
       'relative inline-flex shrink-0 whitespace-nowrap tabular-nums',

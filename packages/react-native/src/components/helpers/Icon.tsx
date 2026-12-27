@@ -13,7 +13,7 @@ import { cn } from '../../lib/cn';
 import { labelText } from './labelText';
 
 type IconLookValue = {
-  /** The icon's size, opacity and margins, and its color when it isn't the label's. */
+  /** The icon's size and opacity, and its color when it isn't the label's. */
   icon: string;
   /** The label's classes, for the color the icon takes from them. */
   label: string;

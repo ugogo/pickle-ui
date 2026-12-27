@@ -4,7 +4,7 @@ import { tv } from '../tv';
  * Both packages extend it: ADR 0002. The web joins `base` and `label` on one element; React Native
  * puts `label` on the text, since a view passes no text style down.
  */
-export const button = tv({
+export const buttonStyles = tv({
   defaultVariants: { size: 'md', variant: 'default' },
   slots: {
     base: ['flex-row items-center justify-center gap-2 rounded-lg border', 'disabled:opacity-64'],

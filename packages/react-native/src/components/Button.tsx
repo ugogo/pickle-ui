@@ -1,4 +1,4 @@
-import { button as sharedButton } from '@pickle-ui/core/styles/button';
+import { buttonStyles } from '@pickle-ui/core/styles/button';
 import { Children, isValidElement } from 'react';
 import { type Insets, Pressable, Text, View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
@@ -11,7 +11,7 @@ import { Spinner } from './Spinner';
 
 const button = tv({
   compoundVariants: [{ className: { label: 'underline' }, pressed: true, variant: 'link' }],
-  extend: sharedButton,
+  extend: buttonStyles,
   slots: {
     // The web's 1px inner highlight on solid buttons. Uniwind draws `inset-shadow` outside the
     // view, so a top border on an overlay stands in.

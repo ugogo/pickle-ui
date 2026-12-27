@@ -1,4 +1,4 @@
-import { badge as sharedBadge } from '@pickle-ui/core/styles/badge';
+import { badgeStyles } from '@pickle-ui/core/styles/badge';
 import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -6,7 +6,7 @@ import { tv } from '../lib/tv';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 
 const badge = tv({
-  extend: sharedBadge,
+  extend: badgeStyles,
   slots: {
     base: 'self-start',
     label: 'font-sans',
