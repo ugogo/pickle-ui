@@ -56,11 +56,11 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     return (
       <Group aria-label="Zoom controls" orientation="vertical">
         <Button aria-label="Zoom in" size="icon" variant="outline">
-          <IconZoomIn aria-hidden="true" stroke={2} />
+          <Button.Icon icon={IconZoomIn} />
         </Button>
         <Group.Separator orientation="horizontal" />
         <Button aria-label="Zoom out" disabled={disabled} size="icon" variant="outline">
-          <IconZoomOut aria-hidden="true" stroke={2} />
+          <Button.Icon icon={IconZoomOut} />
         </Button>
       </Group>
     );
@@ -70,13 +70,13 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     return (
       <Group aria-label="Repository actions">
         <Button disabled={disabled} variant="outline">
-          <IconGitFork aria-hidden="true" stroke={2} />
+          <Button.Icon icon={IconGitFork} />
           Fork
           <Badge variant="secondary">48</Badge>
         </Button>
         <Group.Separator />
         <Button aria-label="Fork options" size="icon" variant="outline">
-          <IconChevronDown aria-hidden="true" stroke={2} />
+          <Button.Icon icon={IconChevronDown} />
         </Button>
       </Group>
     );
@@ -162,10 +162,10 @@ export const Review: StoryDefinition = {
             )}
           >
             <Button aria-label="Zoom out" size="icon-sm" variant="outline">
-              <IconZoomOut aria-hidden="true" stroke={2} />
+              <Button.Icon icon={IconZoomOut} />
             </Button>
             <Button aria-label="Zoom in" size="icon-sm" variant="outline">
-              <IconZoomIn aria-hidden="true" stroke={2} />
+              <Button.Icon icon={IconZoomIn} />
             </Button>
           </Group>
           <Group
@@ -178,10 +178,10 @@ export const Review: StoryDefinition = {
             orientation="vertical"
           >
             <Button aria-label="Zoom in" size="icon-sm" variant="outline">
-              <IconZoomIn aria-hidden="true" stroke={2} />
+              <Button.Icon icon={IconZoomIn} />
             </Button>
             <Button aria-label="Zoom out" size="icon-sm" variant="outline">
-              <IconZoomOut aria-hidden="true" stroke={2} />
+              <Button.Icon icon={IconZoomOut} />
             </Button>
           </Group>
         </Story.Anatomy>

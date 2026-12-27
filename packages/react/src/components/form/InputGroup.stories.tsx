@@ -16,6 +16,7 @@ const meta = {
   subcomponents: {
     'InputGroup.Addon': InputGroup.Addon,
     'InputGroup.Button': InputGroup.Button,
+    'InputGroup.Icon': InputGroup.Icon,
     'InputGroup.Input': InputGroup.Input,
     'InputGroup.Text': InputGroup.Text,
     'InputGroup.Textarea': InputGroup.Textarea,
@@ -83,7 +84,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
       <InputGroup className={className}>
         <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" {...inputProps} />
         <InputGroup.Addon>
-          <IconSearch aria-hidden size={16} />
+          <InputGroup.Icon icon={IconSearch} />
         </InputGroup.Addon>
       </InputGroup>
     );
@@ -99,7 +100,7 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
           {...inputProps}
         />
         <InputGroup.Button aria-label="Show password" disabled={inputProps.disabled}>
-          <IconEye aria-hidden size={16} />
+          <InputGroup.Icon icon={IconEye} />
         </InputGroup.Button>
       </InputGroup>
     );
@@ -149,7 +150,7 @@ function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
     <InputGroup>
       <InputGroup.Input aria-label={`Search, ${size}`} placeholder="Search…" size={size} />
       <InputGroup.Addon>
-        <IconSearch aria-hidden size={16} />
+        <InputGroup.Icon icon={IconSearch} />
       </InputGroup.Addon>
     </InputGroup>
   );
@@ -160,7 +161,7 @@ export const Default: StoryDefinition = {
     <InputGroup className="max-w-sm">
       <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" />
       <InputGroup.Addon>
-        <IconSearch aria-hidden size={16} />
+        <InputGroup.Icon icon={IconSearch} />
       </InputGroup.Addon>
     </InputGroup>
   ),
@@ -207,7 +208,7 @@ export const InForm: StoryDefinition = {
               aria-label={visible ? 'Hide password' : 'Show password'}
               onClick={() => setVisible(!visible)}
             >
-              {visible ? <IconEyeOff aria-hidden size={16} /> : <IconEye aria-hidden size={16} />}
+              <Form.InputGroup.Icon icon={visible ? IconEyeOff : IconEye} />
             </Form.InputGroup.Button>
           </Form.InputGroup>
         </Form.Field>

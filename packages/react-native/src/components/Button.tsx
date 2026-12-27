@@ -1,124 +1,42 @@
-import { Children, isValidElement } from 'react';
-import { type Insets, Pressable, Text, View } from 'react-native';
+import { buttonStyles, getIconSides } from '@pickle-ui/core/styles/button';
+import { Children } from 'react';
+import { type Insets, Pressable, View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
+import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
-import { joinText } from './helpers/labelText';
+import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { Spinner } from './Spinner';
 
 const button = tv({
   compoundVariants: [{ className: { label: 'underline' }, pressed: true, variant: 'link' }],
+  extend: buttonStyles,
   slots: {
-    base: 'flex-row items-center justify-center gap-2 rounded-lg border disabled:opacity-64',
-    // The web's 1px inner highlight on solid buttons. Uniwind draws
-    // `inset-shadow` outside the view, so a top border on an overlay stands in.
+    // The web's 1px inner highlight on solid buttons. Uniwind draws `inset-shadow` outside the
+    // view, so a top border on an overlay stands in.
     highlight: 'absolute inset-0 rounded-lg border-t',
-    label: 'font-sans font-medium',
-    // Sized and dimmed like the web button's icons, in the label's color.
-    spinner: 'size-4 opacity-80',
+    label: 'font-sans',
   },
   variants: {
+    // The content keeps its place, so the button keeps its width under the spinner.
+    loading: { true: { icon: 'opacity-0', label: 'opacity-0' } },
     pressed: {
       false: { highlight: 'border-white/16' },
       true: { highlight: 'border-black/8' },
     },
     size: {
-      icon: { base: 'size-8', label: 'text-sm' },
-      'icon-lg': { base: 'size-9', label: 'text-sm' },
-      'icon-sm': { base: 'size-7', label: 'text-sm' },
-      'icon-xl': { base: 'size-10', label: 'text-sm', spinner: 'size-4.5' },
-      'icon-xs': {
-        base: 'size-6 rounded-md',
-        highlight: 'rounded-md',
-        label: 'text-sm',
-        spinner: 'size-3.5',
-      },
-      lg: { base: 'h-9 px-3.5', label: 'text-sm' },
-      md: { base: 'h-8 px-3', label: 'text-sm' },
-      sm: { base: 'h-7 gap-1.5 px-2.5', label: 'text-sm' },
-      xl: { base: 'h-10 px-4', label: 'text-base', spinner: 'size-4.5' },
-      xs: {
-        base: 'h-6 gap-1 rounded-md px-2',
-        highlight: 'rounded-md',
-        label: 'text-xs',
-        spinner: 'size-3.5',
-      },
-    },
-    variant: {
-      default: {
-        base: [
-          'border-primary bg-primary shadow-primary/24 shadow-xs',
-          'active:bg-primary/90',
-          'disabled:shadow-none',
-        ],
-        label: 'text-primary-foreground',
-        spinner: 'text-primary-foreground',
-      },
-      destructive: {
-        base: [
-          'border-destructive bg-destructive shadow-destructive/24 shadow-xs',
-          'active:bg-destructive/90',
-          'disabled:shadow-none',
-        ],
-        label: 'text-destructive-foreground',
-        spinner: 'text-destructive-foreground',
-      },
-      ghost: {
-        base: 'active:bg-accent border-transparent',
-        label: 'text-foreground',
-        spinner: 'text-foreground',
-      },
-      'ghost-destructive': {
-        base: 'active:bg-accent border-transparent',
-        label: 'text-destructive-subtle-foreground',
-        spinner: 'text-destructive-subtle-foreground',
-      },
-      link: {
-        base: 'border-transparent',
-        label: 'text-foreground',
-        spinner: 'text-foreground',
-      },
-      outline: {
-        base: [
-          'border-input bg-popover shadow-xs shadow-black/5',
-          'active:bg-accent/50',
-          'dark:bg-input/32 dark:active:bg-input/64',
-          'disabled:shadow-none',
-        ],
-        label: 'text-foreground',
-        spinner: 'text-foreground',
-      },
-      'outline-destructive': {
-        base: [
-          'border-input bg-popover shadow-xs shadow-black/5',
-          'active:border-destructive/32 active:bg-destructive/4',
-          'dark:bg-input/32',
-          'disabled:shadow-none',
-        ],
-        label: 'text-destructive-subtle-foreground',
-        spinner: 'text-foreground',
-      },
-      secondary: {
-        base: 'bg-secondary active:bg-secondary/80 border-transparent',
-        label: 'text-secondary-foreground',
-        spinner: 'text-secondary-foreground',
-      },
-      'secondary-destructive': {
-        base: 'bg-destructive-subtle active:bg-destructive-subtle/80 border-transparent',
-        label: 'text-destructive-subtle-foreground',
-        spinner: 'text-destructive-subtle-foreground',
-      },
+      'icon-xs': { highlight: 'rounded-md' },
+      xs: { highlight: 'rounded-md' },
     },
   },
 });
 
-type ButtonSize = NonNullable<ButtonVariants['size']>;
 // `pressed` is the button's own state, not a prop.
 type ButtonVariants = Omit<VariantProps<typeof button>, 'pressed'>;
 
 // Half the gap between each size and a 44pt touch target, vertical only for
 // buttons with a label, whose width already reaches it.
-const HIT_SLOP: Record<ButtonSize, Insets | number> = {
+const HIT_SLOP: Record<NonNullable<ButtonVariants['size']>, Insets | number> = {
   icon: 6,
   'icon-lg': 4,
   'icon-sm': 8,
@@ -131,12 +49,14 @@ const HIT_SLOP: Record<ButtonSize, Insets | number> = {
   xs: { bottom: 10, top: 10 },
 };
 
+export type ButtonIconProps = IconProps;
+
 export type ButtonProps = ButtonVariants &
   Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
     /**
-     * Text is wrapped in the label; other children, such as icons, render as
-     * they are. Icon-only buttons need an `icon*` size and an
-     * `accessibilityLabel`.
+     * Text is wrapped in the label, and `Button.Icon` takes its color. Other
+     * children render as they are. Icon-only buttons need an `icon*` size and
+     * an `accessibilityLabel`.
      */
     children: React.ReactNode;
     labelClassName?: string;
@@ -144,24 +64,11 @@ export type ButtonProps = ButtonVariants &
     loading?: boolean;
   };
 
-// 2px less than the size's padding on the side holding an icon, like the web.
-const iconStartPadding: Partial<Record<string, string>> = {
-  lg: 'ps-3',
-  md: 'ps-2.5',
-  sm: 'ps-2',
-  xl: 'ps-3.5',
-  xs: 'ps-1.5',
-};
-const iconEndPadding: Partial<Record<string, string>> = {
-  lg: 'pe-3',
-  md: 'pe-2.5',
-  sm: 'pe-2',
-  xl: 'pe-3.5',
-  xs: 'pe-1.5',
-};
+function ButtonIcon(props: ButtonIconProps) {
+  return <Icon {...props} />;
+}
 
-/** Runs an action when pressed. */
-export function Button({
+function ButtonRoot({
   children,
   className,
   disabled,
@@ -173,7 +80,7 @@ export function Button({
 }: ButtonProps) {
   const isDisabled = Boolean(disabled || loading);
   const isSolid = variant === 'default' || variant === 'destructive';
-  const iconSides = getIconSides(children);
+  const iconSides = getIconSides(Children.toArray(children));
   const styles = button({ size, variant });
 
   return (
@@ -183,8 +90,8 @@ export function Button({
       // Before `className`, so a consumer's padding replaces the trim.
       className={styles.base({
         className: [
-          iconSides.start && iconStartPadding[size],
-          iconSides.end && iconEndPadding[size],
+          iconSides.start && styles.iconStart(),
+          iconSides.end && styles.iconEnd(),
           className,
         ],
       })}
@@ -197,28 +104,14 @@ export function Button({
           {isSolid && !isDisabled ? (
             <View className={styles.highlight({ pressed })} pointerEvents="none" />
           ) : null}
-          {/* While loading, the content stays in place, invisible, so the
-              button keeps its width under the spinner. */}
-          {Children.map(joinText(children), (child) =>
-            typeof child === 'string' ? (
-              <Text
-                className={styles.label({
-                  className: [loading && 'opacity-0', labelClassName],
-                  pressed,
-                })}
-              >
-                {child}
-              </Text>
-            ) : loading ? (
-              <View className="opacity-0">{child}</View>
-            ) : (
-              child
-            ),
-          )}
+          <IconLook
+            icon={styles.icon({ loading })}
+            label={styles.label({ className: labelClassName, loading, pressed })}
+          >
+            {children}
+          </IconLook>
           {loading ? (
-            <View className="absolute">
-              <Spinner aria-hidden className={styles.spinner()} />
-            </View>
+            <Spinner aria-hidden className={cn(styles.label(), styles.icon(), 'absolute')} />
           ) : null}
         </>
       )}
@@ -226,15 +119,7 @@ export function Button({
   );
 }
 
-/** Which ends hold an icon (an element without children) next to a label. */
-function getIconSides(children: React.ReactNode) {
-  const items = Children.toArray(children);
-  const isIcon = (item: React.ReactNode) =>
-    isValidElement<{ children?: React.ReactNode }>(item) && item.props.children == null;
-  const hasLabel = (rest: React.ReactNode[]) => rest.some((item) => !isIcon(item));
+/** Runs an action when pressed. */
+const Button = Object.assign(ButtonRoot, { Icon: ButtonIcon });
 
-  return {
-    end: isIcon(items[items.length - 1]) && hasLabel(items.slice(0, -1)),
-    start: isIcon(items[0]) && hasLabel(items.slice(1)),
-  };
-}
+export { Button };

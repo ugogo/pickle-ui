@@ -7,6 +7,7 @@ import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helper
 
 const meta = {
   component: Button,
+  subcomponents: { 'Button.Icon': Button.Icon },
   title: 'Actions/Button',
 } satisfies Meta<typeof Button>;
 
@@ -56,9 +57,9 @@ const SIZE_COLUMNS = [
 
 const CONTENT_ROWS = [
   { key: 'text', label: 'Text' },
-  { description: 'The icon side loses 2px of padding', key: 'with-icon', label: 'Icon and text' },
+  { description: 'The icon side loses 4px of padding', key: 'with-icon', label: 'Icon and text' },
   {
-    description: 'The icon side loses 2px of padding',
+    description: 'The icon side loses 4px of padding',
     key: 'trailing-icon',
     label: 'Text and icon',
   },
@@ -89,16 +90,16 @@ function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
   if (row.key === 'icon') {
     return (
       <Button aria-label="Add" size={ICON_SIZES[size]}>
-        <IconPlus aria-hidden="true" stroke={2} />
+        <Button.Icon icon={IconPlus} />
       </Button>
     );
   }
 
   return (
     <Button size={size}>
-      {row.key === 'with-icon' ? <IconPlus aria-hidden="true" stroke={2} /> : null}
+      {row.key === 'with-icon' ? <Button.Icon icon={IconPlus} /> : null}
       {row.key === 'trailing-icon' ? 'Next' : 'Add'}
-      {row.key === 'trailing-icon' ? <IconArrowRight aria-hidden="true" stroke={2} /> : null}
+      {row.key === 'trailing-icon' ? <Button.Icon icon={IconArrowRight} /> : null}
     </Button>
   );
 }
@@ -118,20 +119,20 @@ export const Default: StoryDefinition = {
   args: { children: 'Save changes' },
 };
 
-/** An icon alone takes an `icon` size and an `aria-label`. */
+/** An icon alone needs an `icon` size and an `aria-label`. */
 export const WithIcon: StoryDefinition = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Button>
-        <IconPlus aria-hidden="true" stroke={2} />
+        <Button.Icon icon={IconPlus} />
         Add member
       </Button>
       <Button variant="outline">
         Next
-        <IconArrowRight aria-hidden="true" stroke={2} />
+        <Button.Icon icon={IconArrowRight} />
       </Button>
       <Button aria-label="Add member" size="icon" variant="outline">
-        <IconPlus aria-hidden="true" stroke={2} />
+        <Button.Icon icon={IconPlus} />
       </Button>
     </div>
   ),
@@ -182,10 +183,10 @@ export const Review: StoryDefinition = {
             Small
           </Button>
           <Button aria-label="Add" className={SHOW_HIT_AREA} size="icon-xs" variant="outline">
-            <IconPlus aria-hidden="true" stroke={2} />
+            <Button.Icon icon={IconPlus} />
           </Button>
           <Button aria-label="Add" className={SHOW_HIT_AREA} size="icon-sm" variant="outline">
-            <IconPlus aria-hidden="true" stroke={2} />
+            <Button.Icon icon={IconPlus} />
           </Button>
         </Story.Anatomy>
       </Story.Section>

@@ -413,6 +413,7 @@ function ColorPickerContent({
 function ColorPickerEyeDropper({
   children,
   onClick,
+  size = children ? 'md' : 'icon',
   variant = 'outline',
   ...props
 }: React.ComponentProps<typeof Button>) {
@@ -453,9 +454,10 @@ function ColorPickerEyeDropper({
 
         if (!event.defaultPrevented) void pickFromScreen();
       }}
+      size={size}
       variant={variant}
     >
-      {children ?? <IconColorPicker />}
+      {children ?? <Button.Icon icon={IconColorPicker} />}
     </Button>
   );
 }

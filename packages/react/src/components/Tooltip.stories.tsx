@@ -37,7 +37,7 @@ function TooltipMatrixCell({ column }: ComponentMatrixCellProps) {
       {(container) => (
         <Tooltip open>
           <Tooltip.Trigger render={<Button aria-label="Copy link" size="icon" variant="outline" />}>
-            <IconCopy />
+            <Button.Icon icon={IconCopy} />
           </Tooltip.Trigger>
           <Tooltip.Content
             portalProps={{ container }}
@@ -55,7 +55,7 @@ export const Default: StoryDefinition = {
   render: () => (
     <Tooltip>
       <Tooltip.Trigger render={<Button aria-label="Copy link" size="icon" variant="outline" />}>
-        <IconCopy />
+        <Button.Icon icon={IconCopy} />
       </Tooltip.Trigger>
       <Tooltip.Content>Copy link</Tooltip.Content>
     </Tooltip>
@@ -72,19 +72,19 @@ export const SharedDelay: StoryDefinition = {
       <div className="flex gap-2">
         <Tooltip>
           <Tooltip.Trigger render={<Button aria-label="Edit" size="icon" variant="outline" />}>
-            <IconEdit />
+            <Button.Icon icon={IconEdit} />
           </Tooltip.Trigger>
           <Tooltip.Content>Edit</Tooltip.Content>
         </Tooltip>
         <Tooltip>
           <Tooltip.Trigger render={<Button aria-label="Duplicate" size="icon" variant="outline" />}>
-            <IconCopy />
+            <Button.Icon icon={IconCopy} />
           </Tooltip.Trigger>
           <Tooltip.Content>Duplicate</Tooltip.Content>
         </Tooltip>
         <Tooltip>
           <Tooltip.Trigger render={<Button aria-label="Delete" size="icon" variant="outline" />}>
-            <IconTrash />
+            <Button.Icon icon={IconTrash} />
           </Tooltip.Trigger>
           <Tooltip.Content>Delete</Tooltip.Content>
         </Tooltip>

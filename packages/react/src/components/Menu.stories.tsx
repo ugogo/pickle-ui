@@ -24,6 +24,7 @@ const meta = {
     'Menu.Content': Menu.Content,
     'Menu.Group': Menu.Group,
     'Menu.GroupLabel': Menu.GroupLabel,
+    'Menu.Icon': Menu.Icon,
     'Menu.Item': Menu.Item,
     'Menu.RadioGroup': Menu.RadioGroup,
     'Menu.RadioItem': Menu.RadioItem,
@@ -74,13 +75,13 @@ function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>
             <Menu.Group>
               <Menu.GroupLabel>Account</Menu.GroupLabel>
               <Menu.Item {...props}>
-                <IconUser />
+                <Menu.Icon icon={IconUser} />
                 Profile
                 <Menu.Shortcut>⇧⌘P</Menu.Shortcut>
               </Menu.Item>
               <Menu.Sub>
                 <Menu.SubTrigger {...props}>
-                  <IconUserPlus />
+                  <Menu.Icon icon={IconUserPlus} />
                   Invite users
                 </Menu.SubTrigger>
               </Menu.Sub>
@@ -100,7 +101,7 @@ function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>
             </Menu.RadioGroup>
             <Menu.Separator />
             <Menu.Item variant="destructive" {...props}>
-              <IconLogout />
+              <Menu.Icon icon={IconLogout} />
               Log out
             </Menu.Item>
           </Menu.Content>
@@ -141,13 +142,13 @@ function RightToLeftMenu() {
               <Menu.Trigger render={<Button variant="outline" />}>حسابي</Menu.Trigger>
               <Menu.Content className="w-44" portalProps={{ container }}>
                 <Menu.Item>
-                  <IconUser />
+                  <Menu.Icon icon={IconUser} />
                   الملف الشخصي
                 </Menu.Item>
                 <Menu.CheckboxItem checked>شريط الحالة</Menu.CheckboxItem>
                 <Menu.Sub open>
                   <Menu.SubTrigger>
-                    <IconUserPlus />
+                    <Menu.Icon icon={IconUserPlus} />
                     دعوة
                   </Menu.SubTrigger>
                   <Menu.SubContent portalProps={{ container }}>
@@ -187,32 +188,32 @@ export const WithGroupsAndSubmenu: StoryDefinition = {
         <Menu.Group>
           <Menu.GroupLabel>Account</Menu.GroupLabel>
           <Menu.Item>
-            <IconUser />
+            <Menu.Icon icon={IconUser} />
             Profile
             <Menu.Shortcut>⇧⌘P</Menu.Shortcut>
           </Menu.Item>
           <Menu.Item>
-            <IconCreditCard />
+            <Menu.Icon icon={IconCreditCard} />
             Billing
             <Menu.Shortcut>⌘B</Menu.Shortcut>
           </Menu.Item>
           <Menu.Item>
-            <IconSettings />
+            <Menu.Icon icon={IconSettings} />
             Settings
             <Menu.Shortcut>⌘,</Menu.Shortcut>
           </Menu.Item>
           <Menu.Sub>
             <Menu.SubTrigger>
-              <IconUserPlus />
+              <Menu.Icon icon={IconUserPlus} />
               Invite users
             </Menu.SubTrigger>
             <Menu.SubContent>
               <Menu.Item>
-                <IconMail />
+                <Menu.Icon icon={IconMail} />
                 Email
               </Menu.Item>
               <Menu.Item>
-                <IconMessage />
+                <Menu.Icon icon={IconMessage} />
                 Message
               </Menu.Item>
             </Menu.SubContent>
@@ -220,7 +221,7 @@ export const WithGroupsAndSubmenu: StoryDefinition = {
         </Menu.Group>
         <Menu.Separator />
         <Menu.Item variant="destructive">
-          <IconLogout />
+          <Menu.Icon icon={IconLogout} />
           Log out
           <Menu.Shortcut>⇧⌘Q</Menu.Shortcut>
         </Menu.Item>

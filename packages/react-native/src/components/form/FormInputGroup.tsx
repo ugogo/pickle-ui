@@ -15,6 +15,7 @@ function FormInputGroupRoot(props: FormInputGroupProps) {
 const FormInputGroup = Object.assign(FormInputGroupRoot, {
   Addon: InputGroup.Addon,
   Button: InputGroup.Button,
+  Icon: InputGroup.Icon,
   Input: FormInputGroupInput,
   Text: InputGroup.Text,
 });

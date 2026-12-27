@@ -6,7 +6,7 @@ So a component on both platforms declares its look once, in one `tv` that both p
 
 ```ts
 const button = tv({
-  extend: sharedButton,
+  extend: buttonStyles,
   slots: { base: 'cursor-pointer …' },
   variants: { variant: { ghost: { base: 'hover:bg-accent …' } } },
 });

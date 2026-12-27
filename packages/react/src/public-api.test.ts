@@ -8,7 +8,7 @@ import * as publicApi from './index';
 // Guards the rules of "Public API" in AGENTS.md: one value per component,
 // parts reached through the compound, and entries that mirror the index.
 
-const NON_COMPONENT_EXPORTS = ['buttonVariants', 'cn', 'createTheme', 'textVariants', 'themeToCss'];
+const NON_COMPONENT_EXPORTS = ['cn', 'createTheme', 'textVariants', 'themeToCss'];
 
 const entriesDir = join(dirname(fileURLToPath(import.meta.url)), 'entries');
 const entryNames = readdirSync(entriesDir)
@@ -60,7 +60,6 @@ describe('public API', () => {
         "Tooltip",
         "XStack",
         "YStack",
-        "buttonVariants",
         "cn",
         "createTheme",
         "textVariants",

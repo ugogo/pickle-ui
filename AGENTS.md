@@ -98,11 +98,11 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 `src/index.ts` and `src/entries/*.ts` are the public API. Everything they export is a promise kept until the next major, so they stay small and uniform.
 
 - **One value per component**: the compound itself (`Popover`, `Card`, `InputGroup`). Parts are reached through it (`Popover.Trigger`) and never exported under parallel names (`PopoverTrigger`, `GroupRoot`). Component modules may export parts for reuse inside the library; the public files do not re-export them.
-- **Variants**: export `<name>Variants` only where consumers need the look on an element the component does not render, today `buttonVariants` and `textVariants`. Other `tv` definitions stay private. A public one has no slots, so it returns a string.
+- **Variants**: `tv` definitions stay private, except `textVariants`. To put a component's look on another element, use its `render` prop.
 - **Types**: export `<Name>Props` for the root and `<Name><Part>Props` for each part (`PopoverTriggerProps`), nothing else. The root type is always `<Name>Props`, never `<Name>RootProps`; `<Name>RootProps` is reserved for an explicit `.Root` part (`ScrollArea.Root`).
 - **No primitive re-exports**: do not re-export Base UI primitives or a lower-level copy of a component (no `SliderPrimitive`, no `ColorPickerPrimitive`). Consumers who need the headless layer import Base UI directly.
 - **Entries are the source of truth**: a component's public names are written once, in its entry; `src/index.ts` re-exports each entry and nothing else. Keep exports sorted alphabetically.
-- `src/public-api.test.ts` checks these rules; extend its allowlist only for a new `<name>Variants` or library helper.
+- `src/public-api.test.ts` checks these rules; extend its allowlist only for a new library helper.
 
 ## Component API
 
@@ -126,14 +126,14 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
   - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native, with a slot per part, even for a single one. The outer one is `base`, the name `tv` gives it. Only one or two classes on an unnamed element stay inline.
     - Call it once at the top of the module (`const styles = card()`), then `styles.header({ className })` in each part, with the variants that part reads: `styles.popup({ size })`.
-    - Without slots, `tv` returns a string. Only the public `<name>Variants`, native `Text` and the layout components (`Flex`, web `Grid`, which extend `layout`) do.
+    - Without slots, `tv` returns a string. Only `textVariants`, native `Text` and the layout components (`Flex`, web `Grid`, which extend `layout`) do.
     - On a Base UI part, `className` can be a function, which `tv` rejects: use `cn(styles.title(), className)`.
     - A class a prop or state turns on is a variant, not a condition in `cn`. An omitted boolean variant gets its `false` classes.
     - Later variants win, in the order oxlint sorts their names. `className` wins over all of them.
     - oxlint doesn't check the classes of a slot in `compoundVariants`.
   - Style states through Base UI's data attributes (`data-open`, `data-disabled`, `data-side`), not props.
   - Keyboard focus is the one outline `base.css` draws on every `:focus-visible`, red on `aria-invalid`. A part whose focus sits on an input inside it draws it with `has-focus-visible:focus-outline` (`field-focus:` for a field frame). Add no other focus style, and no `outline-none` on a part that takes focus.
-  - `Badge` styles icons through its `Icon` part, never through `[&_svg]` classes. The other components style a plain SVG child.
+  - `Button`, `Badge`, `Menu` and `InputGroup` style icons through their `Icon` part, never through `[&_svg]` classes. The other components style a plain SVG child.
   - A class string stays under 80 characters. Split a longer one into an array (`tv` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.
   - Visual variants are `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
   - Set the default in the destructured props (`size = 'md'`) so the classes and the attribute agree. `null` is not a variant value.
@@ -154,7 +154,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 A component on both platforms declares its look once, in `packages/core/src/styles/<kebab-name>.ts`. Components move there one at a time, starting with `Button` and `Badge`.
 
 - A class goes in the shared `tv` unless one platform can't draw it: `hover:`, `data-*`, transitions and inner shadows on the web, `font-sans` on native labels.
-- Each package extends it: `const button = tv({ extend: sharedButton, slots: { … }, variants: { … } })`. An extension only adds: it never overrides or repeats a shared class.
+- Each package extends it: `const button = tv({ extend: buttonStyles, slots: { … }, variants: { … } })`. An extension only adds: it never overrides or repeats a shared class.
 - Keep web-only classes out of the shared file. Uniwind compiles every class in it, so they would grow the stylesheet of every native app.
 - `@pickle-ui/core/styles/*` is internal: no entry re-exports it.
 

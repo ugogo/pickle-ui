@@ -1,3 +1,4 @@
+import { IconPlus } from '@tabler/icons-react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -23,6 +24,22 @@ describe('Button', () => {
 
     expect(classes).toContain(height);
     expect(classes.filter((name) => /^sm:(h|size|min-[hw])-/.test(name))).toEqual([]);
+  });
+
+  it('draws its icon hidden from screen readers, in its size or its own', () => {
+    const { container } = render(
+      <Button size="xs">
+        <Button.Icon icon={IconPlus} />
+        <Button.Icon className="text-info size-5" icon={IconPlus} />
+        Add
+      </Button>,
+    );
+
+    const [icon, custom] = container.querySelectorAll('[data-slot=button-icon]');
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(icon).toHaveClass('size-3.5', 'opacity-80');
+    expect(custom).toHaveClass('size-5', 'text-info');
+    expect(custom).not.toHaveClass('size-3.5');
   });
 
   it('marks the side that holds an icon next to a label', () => {
@@ -69,9 +86,9 @@ describe('Button', () => {
 
     const [wrapped, custom] = screen.getAllByRole('button');
     expect(wrapped).toHaveAttribute('data-icon-start', '');
-    expect(wrapped).toHaveClass('ps-2.5');
+    expect(wrapped).toHaveClass('ps-2');
     expect(custom).toHaveClass('px-6');
-    expect(custom).not.toHaveClass('ps-2.5');
+    expect(custom).not.toHaveClass('ps-2');
   });
 
   it('exposes its variant and size as data attributes, defaults included', () => {

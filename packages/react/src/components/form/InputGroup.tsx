@@ -5,6 +5,7 @@ import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
 import { Button, type ButtonProps } from '../Button';
+import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { field } from '../styles/field';
 import { Input, type InputProps } from './Input';
 import { Textarea, type TextareaProps } from './Textarea';
@@ -15,8 +16,6 @@ const inputGroup = tv({
       'flex h-auto cursor-text select-none items-center justify-center gap-2',
       'leading-none',
       '[&>kbd]:rounded-[calc(var(--radius)-5px)]',
-      "[&_svg]:-mx-0.5 [&_svg:not([class*='size-'])]:size-4",
-      "not-has-[button]:**:[svg:not([class*='opacity-'])]:opacity-80",
     ],
     base: [
       // Divide adjacent inputs, like Group.Separator does between Inputs.
@@ -38,11 +37,10 @@ const inputGroup = tv({
       '[--addon-padding:--spacing(3)]',
       'has-[:is(input,textarea)[data-size=sm]]:[--addon-padding:--spacing(2.5)]',
     ],
+    icon: 'size-4 opacity-80',
     text: [
       'text-muted-foreground overflow-hidden flex items-center gap-2 leading-none',
       'whitespace-nowrap',
-      '[&_svg]:pointer-events-none [&_svg]:-mx-0.5',
-      "[&_svg:not([class*='size-'])]:size-4",
     ],
   },
   variants: {
@@ -80,6 +78,8 @@ type InputGroupAddonProps = Pick<VariantProps<typeof inputGroup>, 'align'> &
 
 type InputGroupButtonProps = ButtonProps & Pick<VariantProps<typeof inputGroup>, 'align'>;
 
+type InputGroupIconProps = IconProps;
+
 type InputGroupInputProps = InputProps;
 
 type InputGroupProps = React.ComponentProps<'div'>;
@@ -90,6 +90,7 @@ type InputGroupTextProps = React.ComponentProps<'span'>;
 
 function InputGroupAddon({
   align = 'inline-start',
+  children,
   className,
   onMouseDown,
   ...props
@@ -130,7 +131,9 @@ function InputGroupAddon({
         }
       }}
       {...props}
-    />
+    >
+      <IconLook icon={styles.icon()}>{children}</IconLook>
+    </div>
   );
 }
 
@@ -145,6 +148,10 @@ function InputGroupButton({
       <Button size={size} variant={variant} {...props} />
     </InputGroupAddon>
   );
+}
+
+function InputGroupIcon(props: InputGroupIconProps) {
+  return <Icon data-slot="input-group-icon" {...props} />;
 }
 
 function InputGroupInput(props: InputGroupInputProps) {
@@ -169,6 +176,7 @@ function InputGroupTextarea(props: InputGroupTextareaProps) {
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,
+  Icon: InputGroupIcon,
   Input: InputGroupInput,
   Text: InputGroupText,
   Textarea: InputGroupTextarea,
@@ -178,6 +186,7 @@ export { InputGroup, InputGroupInput };
 export type {
   InputGroupAddonProps,
   InputGroupButtonProps,
+  InputGroupIconProps,
   InputGroupInputProps,
   InputGroupProps,
   InputGroupTextareaProps,

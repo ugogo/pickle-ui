@@ -1,9 +1,7 @@
 import type { PortalProps } from '@rn-primitives/dialog';
 
-import { type Icon as TablerIconComponent } from '@tabler/icons-react-native';
 import { type ComponentType, type ReactNode, useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import { useResolveClassNames } from 'uniwind';
 
 import { cn } from '../../lib/cn';
 import { Text } from '../Text';
@@ -65,35 +63,6 @@ function Frame({
     >
       {container ? children({ container }) : null}
     </View>
-  );
-}
-
-/**
- * A Tabler icon, the library the web stories use, dimmed and pulled in like
- * the web `Button` styles its `svg`s. React Native has no `currentColor`, so
- * `className` sets its color with the label's class (`text-primary-foreground`,
- * …) and `size` follows the button's (14 for `xs`, 18 for `xl`).
- */
-function Icon({
-  className,
-  icon: TablerIcon,
-  size = 16,
-}: {
-  className?: string;
-  icon: TablerIconComponent;
-  size?: number;
-}) {
-  const style = useResolveClassNames(cn('text-foreground -mx-0.5 opacity-80', className));
-
-  return (
-    <TablerIcon
-      accessibilityElementsHidden
-      color={style.color}
-      importantForAccessibility="no-hide-descendants"
-      size={size}
-      strokeWidth={2}
-      style={style}
-    />
   );
 }
 
@@ -240,7 +209,6 @@ function Section({ children, title }: { children: ReactNode; title: SectionTitle
 
 const Story = Object.assign(Layout, {
   Frame,
-  Icon,
   Item,
   Layout,
   Matrix,

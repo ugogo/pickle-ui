@@ -1,9 +1,9 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
-import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { cn } from '../lib/utils';
 import { Button } from './Button';
+import { CloseIcon } from './helpers/CloseIcon';
 import { dialog, type DialogSize } from './styles/dialog';
 
 const styles = dialog();
@@ -58,7 +58,7 @@ function DialogContent({
               data-slot="dialog-close"
               render={<Button size="icon-sm" variant="ghost" />}
             >
-              <IconX />
+              <CloseIcon />
             </DialogPrimitive.Close>
           ) : null}
         </DialogPrimitive.Popup>
