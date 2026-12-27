@@ -24,12 +24,7 @@ export function Icon({ className, icon: IconComponent, ...props }: IconProps) {
   );
 }
 
-export function IconLook({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className: string;
-}) {
-  return <IconLookContext value={className}>{children}</IconLookContext>;
+/** Gives the icons inside it their look. */
+export function IconLook({ children, icon }: { children: React.ReactNode; icon: string }) {
+  return <IconLookContext value={icon}>{children}</IconLookContext>;
 }

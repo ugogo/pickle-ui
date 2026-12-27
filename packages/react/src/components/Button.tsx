@@ -2,8 +2,8 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { buttonStyles } from '@pickle-ui/core/styles/button';
-import * as React from 'react';
+import { buttonStyles, getIconSides } from '@pickle-ui/core/styles/button';
+import { Children } from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
@@ -92,10 +92,11 @@ const button = tv({
 
 export type ButtonIconProps = IconProps;
 
-export interface ButtonProps
-  extends useRender.ComponentProps<'button'>, VariantProps<typeof button> {
-  loading?: boolean;
-}
+export type ButtonProps = useRender.ComponentProps<'button'> &
+  VariantProps<typeof button> & {
+    /** Shows a spinner in place of the content and disables the button. */
+    loading?: boolean;
+  };
 
 function ButtonIcon(props: ButtonIconProps) {
   return <Icon data-slot="button-icon" {...props} />;
@@ -117,15 +118,15 @@ function ButtonRoot({
   // tab order and ignores clicks. It also gets `disabled`, which a component
   // such as `Dialog.Trigger` reads and a link ignores.
   const isNativeButton = render === undefined;
-  const isDisabled = Boolean(loading || disabled);
+  const isDisabled = Boolean(disabled || loading);
   const isBlocked = isDisabled && !isNativeButton;
-  const iconSides = getIconSides(children);
+  const iconSides = getIconSides(Children.toArray(children));
   const styles = button({ size, variant });
   const defaultProps = {
     'aria-disabled': (isNativeButton ? loading : isDisabled) || undefined,
     children: (
       <>
-        <IconLook className={styles.icon()}>{children}</IconLook>
+        <IconLook icon={styles.icon()}>{children}</IconLook>
         {loading ? (
           <Spinner
             aria-hidden
@@ -136,13 +137,14 @@ function ButtonRoot({
       </>
     ),
     // Before `className`, so a consumer's padding replaces the trim.
-    className: cn(
-      styles.base(),
-      styles.label(),
-      iconSides.start && styles.iconStart(),
-      iconSides.end && styles.iconEnd(),
-      className,
-    ),
+    className: styles.base({
+      className: [
+        styles.label(),
+        iconSides.start && styles.iconStart(),
+        iconSides.end && styles.iconEnd(),
+        className,
+      ],
+    }),
     'data-icon-end': iconSides.end ? '' : undefined,
     'data-icon-start': iconSides.start ? '' : undefined,
     'data-loading': loading ? '' : undefined,
@@ -161,23 +163,6 @@ function ButtonRoot({
     ref,
     render,
   });
-}
-
-/**
- * Which ends hold an icon next to a label. An icon is an element without
- * children (`<Button.Icon icon={IconPlus} />`); text, or an element wrapping it
- * (`<span>Add</span>`), is a label.
- */
-function getIconSides(children: React.ReactNode) {
-  const items = React.Children.toArray(children);
-  const isIcon = (item: React.ReactNode) =>
-    React.isValidElement<{ children?: React.ReactNode }>(item) && item.props.children == null;
-  const hasLabel = (rest: React.ReactNode[]) => rest.some((item) => !isIcon(item));
-
-  return {
-    end: isIcon(items[items.length - 1]) && hasLabel(items.slice(0, -1)),
-    start: isIcon(items[0]) && hasLabel(items.slice(1)),
-  };
 }
 
 // In the capture phase, so no `onClick` runs: not the button's, the rendered element's or a parent's.

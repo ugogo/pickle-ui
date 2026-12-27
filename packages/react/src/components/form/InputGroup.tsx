@@ -132,7 +132,7 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      <IconLook className={styles.icon()}>{children}</IconLook>
+      <IconLook icon={styles.icon()}>{children}</IconLook>
     </div>
   );
 }

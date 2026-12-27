@@ -94,6 +94,12 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
+  it('hides its label under the spinner while loading', async () => {
+    await render(<Button loading>Save</Button>);
+
+    expect(screen.getByText('Save').props.className).toContain('opacity-0');
+  });
+
   it('stretches every size to a 44pt touch target', async () => {
     await render(
       <>

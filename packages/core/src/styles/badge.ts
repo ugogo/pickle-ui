@@ -6,7 +6,7 @@ export const badgeStyles = tv({
   slots: {
     base: ['flex-row items-center justify-center gap-1 rounded-sm border', 'border-transparent'],
     icon: 'size-3 opacity-80',
-    label: 'font-medium',
+    label: 'font-medium tabular-nums',
   },
   variants: {
     size: {

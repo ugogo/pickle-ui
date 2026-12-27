@@ -77,7 +77,7 @@ function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemPro
           <IconCheck className={styles.check()} />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
-      <IconLook className={styles.icon()}>{children}</IconLook>
+      <IconLook icon={styles.icon()}>{children}</IconLook>
     </MenuPrimitive.CheckboxItem>
   );
 }
@@ -138,7 +138,7 @@ function MenuItem({ children, className, variant = 'default', ...props }: MenuIt
       data-variant={variant}
       {...props}
     >
-      <IconLook className={styles.icon({ variant })}>{children}</IconLook>
+      <IconLook icon={styles.icon({ variant })}>{children}</IconLook>
     </MenuPrimitive.Item>
   );
 }
@@ -159,7 +159,7 @@ function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
           <IconCircleFilled className={styles.radioDot()} />
         </MenuPrimitive.RadioItemIndicator>
       </span>
-      <IconLook className={styles.icon()}>{children}</IconLook>
+      <IconLook icon={styles.icon()}>{children}</IconLook>
     </MenuPrimitive.RadioItem>
   );
 }
@@ -220,7 +220,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
       data-slot="menu-sub-trigger"
       {...props}
     >
-      <IconLook className={styles.icon({ variant: 'default' })}>{children}</IconLook>
+      <IconLook icon={styles.icon({ variant: 'default' })}>{children}</IconLook>
       <IconChevronRight className={styles.subTriggerIcon()} />
     </MenuPrimitive.SubmenuTrigger>
   );

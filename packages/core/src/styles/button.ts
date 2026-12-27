@@ -91,3 +91,23 @@ export const buttonStyles = tv({
     },
   },
 });
+
+/**
+ * Which ends of a button hold an icon next to a label, from `Children.toArray(children)`. An icon
+ * is an element without children (`<Button.Icon icon={IconPlus} />`); text, or an element wrapping
+ * it (`<Text>Add</Text>`), is a label.
+ */
+export function getIconSides(items: unknown[]) {
+  const hasLabel = (rest: unknown[]) => rest.some((item) => !isIcon(item));
+
+  return {
+    end: isIcon(items[items.length - 1]) && hasLabel(items.slice(0, -1)),
+    start: isIcon(items[0]) && hasLabel(items.slice(1)),
+  };
+}
+
+function isIcon(item: unknown) {
+  if (typeof item !== 'object' || item === null) return false;
+
+  return (item as { props?: { children?: unknown } }).props?.children == null;
+}

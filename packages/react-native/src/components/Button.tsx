@@ -1,12 +1,11 @@
-import { buttonStyles } from '@pickle-ui/core/styles/button';
-import { Children, isValidElement } from 'react';
-import { type Insets, Pressable, Text, View } from 'react-native';
+import { buttonStyles, getIconSides } from '@pickle-ui/core/styles/button';
+import { Children } from 'react';
+import { type Insets, Pressable, View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
-import { joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
 
 const button = tv({
@@ -19,6 +18,8 @@ const button = tv({
     label: 'font-sans',
   },
   variants: {
+    // The content keeps its place, so the button keeps its width under the spinner.
+    loading: { true: { icon: 'opacity-0', label: 'opacity-0' } },
     pressed: {
       false: { highlight: 'border-white/16' },
       true: { highlight: 'border-black/8' },
@@ -30,13 +31,12 @@ const button = tv({
   },
 });
 
-type ButtonSize = NonNullable<ButtonVariants['size']>;
 // `pressed` is the button's own state, not a prop.
 type ButtonVariants = Omit<VariantProps<typeof button>, 'pressed'>;
 
 // Half the gap between each size and a 44pt touch target, vertical only for
 // buttons with a label, whose width already reaches it.
-const HIT_SLOP: Record<ButtonSize, Insets | number> = {
+const HIT_SLOP: Record<NonNullable<ButtonVariants['size']>, Insets | number> = {
   icon: 6,
   'icon-lg': 4,
   'icon-sm': 8,
@@ -76,7 +76,7 @@ function ButtonRoot({
 }: ButtonProps) {
   const isDisabled = Boolean(disabled || loading);
   const isSolid = variant === 'default' || variant === 'destructive';
-  const iconSides = getIconSides(children);
+  const iconSides = getIconSides(Children.toArray(children));
   const styles = button({ size, variant });
 
   return (
@@ -100,48 +100,19 @@ function ButtonRoot({
           {isSolid && !isDisabled ? (
             <View className={styles.highlight({ pressed })} pointerEvents="none" />
           ) : null}
-          {/* While loading, the content stays in place, invisible, so the
-              button keeps its width under the spinner. */}
-          <IconLook icon={styles.icon()} label={styles.label({ className: labelClassName })}>
-            {Children.map(joinText(children), (child) =>
-              typeof child === 'string' ? (
-                <Text
-                  className={styles.label({
-                    className: [loading && 'opacity-0', labelClassName],
-                    pressed,
-                  })}
-                >
-                  {child}
-                </Text>
-              ) : loading ? (
-                <View className="opacity-0">{child}</View>
-              ) : (
-                child
-              ),
-            )}
+          <IconLook
+            icon={styles.icon({ loading })}
+            label={styles.label({ className: labelClassName, loading, pressed })}
+          >
+            {children}
           </IconLook>
           {loading ? (
-            <View className="absolute">
-              <Spinner aria-hidden className={cn(styles.label(), styles.icon())} />
-            </View>
+            <Spinner aria-hidden className={cn(styles.label(), styles.icon(), 'absolute')} />
           ) : null}
         </>
       )}
     </Pressable>
   );
-}
-
-/** Which ends hold an icon (an element without children) next to a label. */
-function getIconSides(children: React.ReactNode) {
-  const items = Children.toArray(children);
-  const isIcon = (item: React.ReactNode) =>
-    isValidElement<{ children?: React.ReactNode }>(item) && item.props.children == null;
-  const hasLabel = (rest: React.ReactNode[]) => rest.some((item) => !isIcon(item));
-
-  return {
-    end: isIcon(items[items.length - 1]) && hasLabel(items.slice(0, -1)),
-    start: isIcon(items[0]) && hasLabel(items.slice(1)),
-  };
 }
 
 /** Runs an action when pressed. */
