@@ -1,6 +1,8 @@
 'use client';
 
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
+import { useRender } from '@base-ui/react/use-render';
+import { tabsStyles } from '@pickle-ui/core/styles/tabs';
 import * as React from 'react';
 
 import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect';
@@ -10,48 +12,46 @@ import { cn } from '../lib/utils';
 import { touch } from './styles/touch';
 
 const tabs = tv({
+  extend: tabsStyles,
   slots: {
-    // Inverted on the active tab, whose primary fill would hide a muted pill.
-    count: [
-      'bg-background/70 text-muted-foreground grid h-5 min-w-5 place-items-center',
-      'rounded-sm px-1.5 text-caption font-medium tabular-nums',
-      'in-aria-selected:bg-primary-foreground in-aria-selected:text-primary',
-    ],
     list: [
       // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
-      'scroll-fade-x -m-1 flex scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain',
-      'p-1 scrollbar-none',
-      // Room for the tabs' 44px touch targets, which the list would clip.
-      'pointer-coarse:-my-1.5 pointer-coarse:py-1.5',
-      'data-[orientation=vertical]:flex-col',
-      '[&::-webkit-scrollbar]:hidden',
+      'scroll-fade-x scroll-px-6 overflow-x-auto overscroll-x-contain',
+      'scrollbar-none [&::-webkit-scrollbar]:hidden',
     ],
-    panel: 'rounded-lg',
     tab: [
-      'bg-muted text-foreground relative inline-flex h-8 shrink-0 cursor-pointer',
-      'items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium',
-      'whitespace-nowrap transition-[color,background-color,scale]',
-      'ease-out-strong motion-safe:active:scale-[0.96]',
-      'not-data-active:hover:bg-accent',
-      // Unlike coss, the active tab fills itself: a sliding indicator puts a label on the wrong fill.
-      'data-active:bg-primary data-active:text-primary-foreground',
+      'relative cursor-pointer whitespace-nowrap',
+      // No color transition: switching fast, the tab left behind would still look selected.
+      'transition-[scale] ease-out-strong motion-safe:active:scale-[0.96]',
       touch.target,
-      // The count sits as far from the end as from the top and bottom.
-      'has-data-[slot=tabs-count]:pe-1.5',
-      'data-disabled:pointer-events-none data-disabled:opacity-64',
+      'data-disabled:pointer-events-none',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
     ],
+  },
+  variants: {
+    selected: {
+      false: {
+        tab: [
+          // The hover fades on its own layer, so the selected fill doesn't.
+          'isolate before:absolute before:inset-0 before:-z-1 before:rounded-[inherit]',
+          'before:bg-accent before:opacity-0 before:transition-opacity',
+          'hover:before:opacity-100',
+        ],
+      },
+    },
   },
 });
 
 const styles = tabs();
 
-type TabsCountProps = React.ComponentProps<'span'>;
-type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
-type TabsPanelProps = React.ComponentProps<typeof TabsPrimitive.Panel>;
-type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>;
-type TabsTabProps = React.ComponentProps<typeof TabsPrimitive.Tab>;
+const TabSelectedContext = React.createContext(false);
+
+export type TabsCountProps = React.ComponentProps<'span'>;
+export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
+export type TabsPanelProps = React.ComponentProps<typeof TabsPrimitive.Panel>;
+export type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>;
+export type TabsTabProps = React.ComponentProps<typeof TabsPrimitive.Tab>;
 
 function findActiveTab(list: HTMLElement) {
   return list.querySelector<HTMLElement>('[role="tab"][data-active]');
@@ -81,7 +81,15 @@ function revealActiveTab(list: HTMLElement) {
 
 /** A number beside a tab's label, such as the items its panel lists. */
 function TabsCount({ className, ...props }: TabsCountProps) {
-  return <span className={styles.count({ className })} data-slot="tabs-count" {...props} />;
+  const selected = React.use(TabSelectedContext);
+
+  return (
+    <span
+      className={cn(styles.count({ selected }), styles.countLabel({ selected }), className)}
+      data-slot="tabs-count"
+      {...props}
+    />
+  );
 }
 
 /**
@@ -122,7 +130,11 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
 
   return (
     <TabsPrimitive.List
-      className={cn(styles.list(), className)}
+      className={cn(
+        ({ orientation }: TabsPrimitive.List.State) =>
+          cn(styles.list(), styles.listContent({ orientation })),
+        className,
+      )}
       data-slot="tabs-list"
       ref={composeRefs(ref, setList)}
       {...props}
@@ -145,10 +157,39 @@ function TabsRoot(props: TabsProps) {
   return <TabsPrimitive.Root data-slot="tabs" {...props} />;
 }
 
-function TabsTab({ className, ...props }: TabsTabProps) {
+function TabsTab({ className, render, ...props }: TabsTabProps) {
   return (
-    <TabsPrimitive.Tab className={cn(styles.tab(), className)} data-slot="tabs-tab" {...props} />
+    <TabsPrimitive.Tab
+      className={cn(
+        ({ active, disabled }: TabsPrimitive.Tab.State) =>
+          cn(styles.tab({ disabled, selected: active }), styles.tabLabel({ selected: active })),
+        className,
+      )}
+      data-slot="tabs-tab"
+      render={(tabProps, state) => (
+        <TabsTabElement render={render} state={state} tabProps={tabProps} />
+      )}
+      {...props}
+    />
   );
+}
+
+/** Base UI gives a tab's state to `render` only: this passes it on to `Tabs.Count`. */
+function TabsTabElement({
+  render,
+  state,
+  tabProps,
+}: Pick<TabsTabProps, 'render'> & {
+  state: TabsPrimitive.Tab.State;
+  tabProps: React.ComponentPropsWithRef<'button'>;
+}) {
+  const element = useRender({
+    defaultTagName: 'button',
+    props: { ...tabProps },
+    render: typeof render === 'function' ? (elementProps) => render(elementProps, state) : render,
+  });
+
+  return <TabSelectedContext value={state.active}>{element}</TabSelectedContext>;
 }
 
 /** Switches between panels that share one place. */
@@ -160,4 +201,3 @@ const Tabs = Object.assign(TabsRoot, {
 });
 
 export { Tabs };
-export type { TabsCountProps, TabsListProps, TabsPanelProps, TabsProps, TabsTabProps };

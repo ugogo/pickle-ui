@@ -26,6 +26,7 @@ export type WebParity = [
   None<Differences<Web.PopoverContentProps, Native.PopoverContentProps, 'align'>>,
   None<Differences<Web.RadioGroupItemProps, Native.RadioGroupItemProps, 'size'>>,
   None<Differences<Web.SeparatorProps, Native.SeparatorProps, 'orientation'>>,
+  None<Differences<Web.TabsProps, Native.TabsProps, 'orientation'>>,
   None<Differences<Web.TextareaProps, Native.TextareaProps, 'size'>>,
   None<Differences<Web.TextProps, Native.TextProps, 'tone' | 'variant' | 'weight'>>,
 ];

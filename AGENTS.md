@@ -22,7 +22,7 @@ Guidance for AI agents (and humans) working in this repository.
 
 In `@pickle-ui/react`, exported components live in `src/components`, private helpers in `src/components/helpers`, shared styles in `src/components/styles`, `cn` and other utilities in `src/lib`, and each exported component ships a `*.stories.tsx` for Storybook. Paths in the sections below are relative to `packages/react`.
 
-`@pickle-ui/react-native` follows the same layout (`src/components`, `src/entries`, `src/index.ts`, a `*.test.tsx` per component) and the Public API and Component API rules below where React Native allows: no Base UI, no `render` prop and no `data-*` attributes.
+`@pickle-ui/react-native` follows the same layout (`src/components`, `src/entries`, `src/index.ts`, a `*.test.tsx` per component) and the Public API and Component API rules below where React Native allows: no Base UI, no `render` prop, and no `data-*` attributes but the states a [shared variant](#shared-styling) draws.
 
 - **Platform:** Expo only, built on React Native primitives, styled with token utilities through Uniwind's `className`. No `.web.tsx` bridges to `@pickle-ui/react`; each package exports its own components.
 - **Overlays** (`Dialog`, `AlertDialog`, `Popover`, `Menu`) wrap [`@rn-primitives`](https://rnprimitives.com), the native counterpart of Base UI, and render in the app's `PortalHost`. Their `Trigger` and `Close` are our `Button`, through `asChild`, which stays internal. Its web build runs on Radix, which only Storybook uses. `Autocomplete` renders in the same host through `helpers/AnchoredPopup.tsx`: their popups measure their trigger once and lay a press catcher over the screen, where a list under a text input has to follow it and leave the keyboard up.
@@ -88,7 +88,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Shared styles** (web): a look several web components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
   - Each file exports one object named after the family, its keys named after parts (`field.label`, `popup.item`, `touch.target`).
   - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props pick classes is a `tv` itself (`dialog`, React Native's `field`).
-  - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant. One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
+  - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant, except in the [shared `tv`](#shared-styling). One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
   - Keep a look with one user in its component, and repeat one or two classes rather than share them.
 - Stories and components import helpers from `./helpers/…` (`../helpers/…` from `src/components/form` and `src/components/layout`).
 - Imports inside `src` are relative, never the `@/` alias: the examples compile `src` directly, where the alias doesn't resolve. oxlint rejects `@/` imports there; convert the ones the `shadcn` CLI writes (its `components.json` aliases still read `paths` in `tsconfig.json`).
@@ -127,11 +127,12 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native, with a slot per part, even for a single one. The outer one is `base`, the name `tv` gives it. Only one or two classes on an unnamed element stay inline.
     - Call it once at the top of the module (`const styles = card()`), then `styles.header({ className })` in each part, with the variants that part reads: `styles.popup({ size })`.
     - Without slots, `tv` returns a string. Only `textVariants`, native `Text` and the layout components (`Flex`, web `Grid`, which extend `layout`) do.
+    - Join two slots on one element with `cn`: `cn(styles.base(), styles.label(), className)`.
     - On a Base UI part, `className` can be a function, which `tv` rejects: use `cn(styles.title(), className)`.
     - A class a prop or state turns on is a variant, not a condition in `cn`. An omitted boolean variant gets its `false` classes.
     - Later variants win, in the order oxlint sorts their names. `className` wins over all of them.
     - oxlint doesn't check the classes of a slot in `compoundVariants`.
-  - Style states through Base UI's data attributes (`data-open`, `data-disabled`, `data-side`), not props.
+  - Style states through Base UI's data attributes (`data-open`, `data-disabled`, `data-side`), not props, unless the [shared `tv`](#shared-styling) holds them.
   - Keyboard focus is the one outline `base.css` draws on every `:focus-visible`, red on `aria-invalid`. A part whose focus sits on an input inside it draws it with `has-focus-visible:focus-outline` (`field-focus:` for a field frame). Add no other focus style, and no `outline-none` on a part that takes focus.
   - `Button`, `Badge`, `Menu` and `InputGroup` style icons through their `Icon` part, never through `[&_svg]` classes. The other components style a plain SVG child.
   - A class string stays under 80 characters. Split a longer one into an array (`tv` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.
@@ -154,6 +155,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 A component on both platforms declares its look once, in `packages/core/src/styles/<kebab-name>.ts`. Components move there one at a time, starting with `Button` and `Badge`.
 
 - A class goes in the shared `tv` unless one platform can't draw it: `hover:`, `data-*`, transitions and inner shadows on the web, `font-sans` on native labels.
+- A state both platforms draw is a variant (`Tabs`' `selected`, `disabled`), not a `data-*` class. The elements keep the attributes, for inspection: native sets the ones Base UI does. The web reads it in Base UI's `className` function: `className={cn(({ active }: TabsPrimitive.Tab.State) => styles.tab({ selected: active }), className)}`.
 - Each package extends it: `const button = tv({ extend: buttonStyles, slots: { … }, variants: { … } })`. An extension only adds: it never overrides or repeats a shared class.
 - Keep web-only classes out of the shared file. Uniwind compiles every class in it, so they would grow the stylesheet of every native app.
 - `@pickle-ui/core/styles/*` is internal: no entry re-exports it.
