@@ -10,6 +10,9 @@ export const fieldStyles = tv({
     /** The row of a `Checkbox` or a `RadioGroup.Item` and its label. */
     controlLabel: 'flex flex-row items-center gap-2',
     /** The border, fill and shadow of the text fields. */
-    frame: 'border-input bg-background dark:bg-input/32 rounded-lg border shadow-xs',
+    frame: [
+      'border-input bg-background text-foreground dark:bg-input/32',
+      'rounded-lg border shadow-xs',
+    ],
   },
 });

@@ -14,13 +14,13 @@ const checkbox = tv({
   slots: {
     base: [
       field.control,
-      'group/checkbox relative cursor-pointer transition-shadow',
+      'group/checkbox cursor-pointer transition-shadow',
       'aria-invalid:border-destructive/36',
       'aria-invalid:focus-visible:border-destructive/64',
       'not-dark:bg-clip-padding',
       'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
       'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
-      '[[data-disabled],[data-checked],[aria-invalid=true]]:shadow-none',
+      'aria-invalid:shadow-none',
       '[[data-disabled],[data-checked],[aria-invalid=true]]:inset-shadow-transparent',
     ],
     check: [
@@ -38,7 +38,6 @@ const checkbox = tv({
       'transition-[opacity,background-color]',
       'duration-(--duration-short) ease-out-strong',
       'data-indeterminate:text-foreground',
-      'not-data-indeterminate:bg-primary',
       'motion-reduce:transition-none',
       'data-ending-style:opacity-0',
       'data-starting-style:opacity-0',
@@ -80,15 +79,18 @@ function CheckboxControl({ className, size = 'md', ...props }: Omit<CheckboxProp
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        ({ checked, indeterminate }: CheckboxPrimitive.Root.State) =>
-          styles.base({ checked: checked && !indeterminate, size }),
+        ({ checked, disabled, indeterminate }: CheckboxPrimitive.Root.State) =>
+          styles.base({ checked: checked && !indeterminate, disabled, size }),
         className,
       )}
       data-size={size}
       data-slot="checkbox"
       {...props}
     >
-      <CheckboxPrimitive.Indicator className={styles.indicator()} data-slot="checkbox-indicator">
+      <CheckboxPrimitive.Indicator
+        className={({ indeterminate }) => styles.indicator({ indeterminate })}
+        data-slot="checkbox-indicator"
+      >
         {/* Tabler's check path is 21.2 units long: a 24-unit dash offset by 25 hides it, round cap
             included, and easing the offset to 0 draws it from its start. */}
         <IconCheck className={styles.check()} />

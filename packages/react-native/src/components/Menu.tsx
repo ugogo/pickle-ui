@@ -22,6 +22,7 @@ import {
 import { type ReactNode, type Ref, use } from 'react';
 import { Platform, View } from 'react-native';
 
+import { cn } from '../lib/cn';
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
@@ -47,7 +48,6 @@ const menu = tv({
       popup.content(),
       'web:max-h-(--radix-dropdown-menu-content-available-height) web:overflow-y-auto',
     ],
-    item: popup.item(),
     itemLabel: popup.itemLabel(),
     // Native only: catches the presses outside the menu. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
@@ -141,7 +141,10 @@ function MenuCheckboxItem({
   return (
     <CheckboxItem
       checked={isChecked}
-      className={styles.item({ checkable: true, className })}
+      className={cn(
+        popup.item({ disabled: Boolean(props.disabled) }),
+        styles.item({ checkable: true, className }),
+      )}
       closeOnPress={closeOnPress}
       onCheckedChange={setChecked}
       {...props}
@@ -202,7 +205,13 @@ function MenuIcon(props: MenuIconProps) {
 
 function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
   return (
-    <Item className={styles.item({ className, variant })} {...props}>
+    <Item
+      className={cn(
+        popup.item({ disabled: Boolean(props.disabled) }),
+        styles.item({ className, variant }),
+      )}
+      {...props}
+    >
       <MenuItemLabel variant={variant}>{children}</MenuItemLabel>
     </Item>
   );
@@ -231,7 +240,10 @@ function MenuRadioItem({
 }: MenuRadioItemProps) {
   return (
     <RadioItem
-      className={styles.item({ checkable: true, className })}
+      className={cn(
+        popup.item({ disabled: Boolean(props.disabled) }),
+        styles.item({ checkable: true, className }),
+      )}
       closeOnPress={closeOnPress}
       {...props}
     >
@@ -283,7 +295,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
   const { open } = useSubContext();
 
   return (
-    <SubTrigger className={styles.item({ className })} {...props}>
+    <SubTrigger className={popup.item({ className, disabled: Boolean(props.disabled) })} {...props}>
       <MenuItemLabel variant="default">{children}</MenuItemLabel>
       <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
     </SubTrigger>

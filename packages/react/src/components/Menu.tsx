@@ -1,3 +1,5 @@
+'use client';
+
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { menuStyles } from '@pickle-ui/core/styles/menu';
 import { IconCheck, IconChevronRight, IconCircleFilled } from '@tabler/icons-react';
@@ -40,10 +42,9 @@ const menu = tv({
     check: 'size-4',
     chevron: 'text-muted-foreground size-4 shrink-0 rtl:rotate-180',
     content: [
-      popup.surface,
+      popup.content(),
       'max-h-(--available-height) overflow-x-hidden overflow-y-auto outline-none',
     ],
-    item: popup.item,
     positioner: 'z-50',
     subTrigger: 'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
   },
@@ -64,11 +65,15 @@ const styles = menu();
 function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
-      className={cn(styles.item({ checkable: true }), className)}
+      className={cn(
+        ({ disabled }: MenuPrimitive.CheckboxItem.State) =>
+          cn(popup.item({ disabled }), styles.item({ checkable: true })),
+        className,
+      )}
       data-slot="menu-checkbox-item"
       {...props}
     >
-      <span className={popup.indicator} data-slot="menu-checkbox-item-indicator">
+      <span className={popup.indicator()} data-slot="menu-checkbox-item-indicator">
         <MenuPrimitive.CheckboxItemIndicator>
           <IconCheck className={styles.check()} />
         </MenuPrimitive.CheckboxItemIndicator>
@@ -115,7 +120,7 @@ function MenuGroup({ ...props }: MenuGroupProps) {
 function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
   return (
     <MenuPrimitive.GroupLabel
-      className={cn(popup.groupLabel, className)}
+      className={cn(popup.groupLabel(), className)}
       data-slot="menu-group-label"
       {...props}
     />
@@ -129,7 +134,11 @@ function MenuIcon(props: MenuIconProps) {
 function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
   return (
     <MenuPrimitive.Item
-      className={cn(styles.item({ variant }), styles.itemLabel({ variant }), className)}
+      className={cn(
+        ({ disabled }: MenuPrimitive.Item.State) =>
+          cn(popup.item({ disabled }), styles.item({ variant }), styles.itemLabel({ variant })),
+        className,
+      )}
       data-slot="menu-item"
       data-variant={variant}
       {...props}
@@ -146,11 +155,15 @@ function MenuRadioGroup({ ...props }: MenuRadioGroupProps) {
 function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
   return (
     <MenuPrimitive.RadioItem
-      className={cn(styles.item({ checkable: true }), className)}
+      className={cn(
+        ({ disabled }: MenuPrimitive.RadioItem.State) =>
+          cn(popup.item({ disabled }), styles.item({ checkable: true })),
+        className,
+      )}
       data-slot="menu-radio-item"
       {...props}
     >
-      <span className={popup.indicator} data-slot="menu-radio-item-indicator">
+      <span className={popup.indicator()} data-slot="menu-radio-item-indicator">
         <MenuPrimitive.RadioItemIndicator>
           <IconCircleFilled className={styles.radioDot()} />
         </MenuPrimitive.RadioItemIndicator>
@@ -167,7 +180,7 @@ function MenuRoot({ ...props }: MenuProps) {
 function MenuSeparator({ className, ...props }: MenuSeparatorProps) {
   return (
     <MenuPrimitive.Separator
-      className={cn(popup.separator, className)}
+      className={cn(popup.separator(), className)}
       data-slot="menu-separator"
       {...props}
     />
@@ -212,7 +225,11 @@ function MenuSubContent({
 function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) {
   return (
     <MenuPrimitive.SubmenuTrigger
-      className={cn(styles.item(), styles.subTrigger(), className)}
+      className={cn(
+        ({ disabled }: MenuPrimitive.SubmenuTrigger.State) =>
+          cn(popup.item({ disabled }), styles.subTrigger()),
+        className,
+      )}
       data-slot="menu-sub-trigger"
       {...props}
     >

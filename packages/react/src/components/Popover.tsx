@@ -11,7 +11,7 @@ const popover = tv({
   extend: popoverStyles,
   slots: {
     content: [
-      popup.surface,
+      popup.content(),
       'text-sm outline-none',
       // Tall content scrolls inside the room the viewport leaves, as in coss.
       'max-h-(--available-height) overflow-y-auto',

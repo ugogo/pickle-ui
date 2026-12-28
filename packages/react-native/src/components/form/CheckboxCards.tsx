@@ -81,7 +81,7 @@ function CheckboxCardsItem({
     <CheckboxCardsItemContext value={checked}>
       <Pressable
         aria-checked={checked}
-        className={styles.item({ checked, className, invalid: invalid || group.invalid })}
+        className={styles.item({ checked, className, disabled, invalid: invalid || group.invalid })}
         hitSlop={optionCardHitSlop}
         onPress={(event) => {
           onPress?.(event);

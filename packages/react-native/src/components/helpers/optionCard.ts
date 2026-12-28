@@ -4,18 +4,13 @@ import { tv } from '../../lib/tv';
 
 /**
  * Shared look for the cards of `RadioCards` and `CheckboxCards`, like the web's `optionCard`.
- * `checked` and `invalid` stand in for `data-checked` and `aria-invalid`, and `active:` for
- * `hover:`.
+ * `invalid` stands in for `aria-invalid`.
  */
 export const optionCard = tv({
   extend: optionCardStyles,
   slots: {
-    item: ['active:bg-accent dark:active:bg-input/64', 'disabled:opacity-64'],
-    /**
-     * The checked border and tint, over the card. Native can't ease a color, so it fades in, in
-     * the web's 150ms.
-     */
-    itemChecked: 'border-primary bg-accent absolute -inset-px rounded-lg border',
+    /** Over the card. Native can't ease a color, so it fades in, in the web's 150ms. */
+    itemChecked: 'absolute -inset-px rounded-lg border',
     /**
      * Holds an element child on the card's first line of `text-sm`, as the web's `[&>svg]:my-0.5`
      * and the indicators' margins do. Taller content is untouched.

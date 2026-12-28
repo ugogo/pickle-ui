@@ -15,7 +15,7 @@ import { Text, type TextProps } from './Text';
 const bottomSheet = tv({
   extend: bottomSheetStyles,
   slots: {
-    closeButton: 'absolute inset-e-3 top-1',
+    closeButton: 'top-1',
     content: '',
     grabber: 'web:cursor-grab h-5 shrink-0 items-center pt-1.5',
     grabberBar: 'bg-foreground/25 h-[5px] w-9 rounded-full',
@@ -33,9 +33,6 @@ const bottomSheet = tv({
       content: { content: 'shrink' },
       points: {},
       sheet: { content: 'h-0 grow' },
-    },
-    showCloseButton: {
-      true: { header: 'pe-12' },
     },
   },
 });

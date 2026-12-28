@@ -5,12 +5,12 @@ export const autocompleteStyles = tv({
   slots: {
     clear: 'absolute inset-e-1',
     content: 'flex flex-col overflow-hidden',
-    empty: 'px-3 py-6 text-center text-sm',
+    empty: 'text-muted-foreground px-3 py-6 text-center text-sm',
     input: '',
-    inputGroup: 'w-full',
+    inputGroup: 'relative w-full',
     // The web joins it with its `list`, which scrolls by itself.
     listContent: 'p-1',
-    status: 'px-3 py-2 text-sm',
+    status: 'text-muted-foreground px-3 py-2 text-sm',
   },
   variants: {
     showClear: {

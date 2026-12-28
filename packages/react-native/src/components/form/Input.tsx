@@ -9,12 +9,12 @@ const input = tv({
   slots: {
     // `text-[14px]` sets the size without `text-sm`'s line height, which
     // pushes a single-line field's text off center on iOS.
-    base: 'text-foreground font-sans text-[14px]',
+    base: 'font-sans text-[14px]',
   },
   variants: {
     unstyled: {
       // A browser's input keeps a minimum width, which would push a trailing addon out.
-      true: { base: 'web:min-w-0 flex-1 outline-0' },
+      true: { base: 'text-foreground web:min-w-0 flex-1 outline-0' },
     },
   },
 });

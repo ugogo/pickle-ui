@@ -1,5 +1,6 @@
 import { popupStyles } from '@pickle-ui/core/styles/popup';
 
+import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 
 // Transitions, not keyframes, so a popup closed while it opens turns back from where it is.
@@ -15,37 +16,38 @@ const motion = cn(
   'motion-safe:data-ending-style:scale-enter',
 );
 
-const shared = popupStyles();
-
 /**
  * Shared look for the popups of `Autocomplete`, `Menu`, `Popover` and `Select`,
  * and for the lists in all but `Popover`; not part of the public API.
  * `Tooltip` shares only the motion.
  */
-const popup = {
-  groupLabel: shared.groupLabel(),
-  /** The slot at the end of a row that holds its check or dot. */
-  indicator: cn(shared.indicator(), 'pointer-events-none'),
-  /** A row of a list. One with an indicator adds `pe-8` to make room for it. */
-  item: cn(
-    shared.item(),
-    shared.itemLabel(),
-    'relative w-full cursor-default outline-none select-none',
-    'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
-    // Forced colors drop the highlight's fill.
-    'forced-colors:data-highlighted:outline-2',
-    'forced-colors:data-highlighted:outline-solid',
-    'data-disabled:pointer-events-none data-disabled:opacity-50',
-  ),
-  /** The icons of a row whose component has no `Icon` part. */
-  itemIcons: cn(
-    '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-    "[&_svg:not([class*='size-'])]:size-4",
-  ),
-  motion,
-  separator: cn(shared.separator(), 'pointer-events-none'),
-  /** The popup's surface and motion. `z-50` goes on its positioner: on the popup it does nothing. */
-  surface: cn(shared.content(), 'text-popover-foreground', motion),
-};
+const popupVariants = tv({
+  extend: popupStyles,
+  slots: {
+    /** The popup's surface and motion. `z-50` goes on its positioner: on the popup it does nothing. */
+    content: motion,
+    /** The slot at the end of a row that holds its check or dot. */
+    indicator: 'pointer-events-none',
+    /** A row of a list. One with an indicator adds `pe-8` to make room for it. */
+    item: [
+      popupStyles().itemLabel(),
+      'w-full cursor-default outline-none select-none',
+      'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
+      // Forced colors drop the highlight's fill.
+      'forced-colors:data-highlighted:outline-2',
+      'forced-colors:data-highlighted:outline-solid',
+      'data-disabled:pointer-events-none',
+    ],
+    /** The icons of a row whose component has no `Icon` part. */
+    itemIcons: [
+      '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+      "[&_svg:not([class*='size-'])]:size-4",
+    ],
+    motion,
+    separator: 'pointer-events-none',
+  },
+});
+
+const popup = popupVariants();
 
 export { popup };

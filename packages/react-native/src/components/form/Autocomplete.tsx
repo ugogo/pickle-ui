@@ -250,7 +250,7 @@ function AutocompleteItem({
 
   return (
     <Pressable
-      className={popup.item({ className })}
+      className={popup.item({ className, disabled: Boolean(props.disabled) })}
       onPress={(event) => {
         setText(toText(value));
         setOpen(false);
@@ -352,7 +352,7 @@ function LiveText({ children, ...props }: TextProps) {
   }, [announcement]);
 
   return (
-    <Text aria-live="polite" tone="muted" {...props}>
+    <Text aria-live="polite" {...props}>
       {children}
     </Text>
   );

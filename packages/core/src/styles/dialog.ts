@@ -14,13 +14,18 @@ export const dialogStyles = tv({
     panel: '-mx-6 -my-1',
     panelContent: 'px-6 py-1',
     popup: [
-      'border-border bg-popover flex w-full flex-col gap-4',
+      'border-border bg-popover text-popover-foreground flex w-full flex-col gap-4',
       'rounded-2xl border p-6 shadow-lg/5',
     ],
-    title: 'font-heading leading-snug font-medium',
+    // Repeats the popup's color: a React Native view passes none down.
+    title: 'text-popover-foreground font-heading leading-snug font-medium',
     viewport: 'inset-0 flex flex-col items-center',
   },
   variants: {
+    // Keeps the title clear of the close button.
+    showCloseButton: {
+      true: { header: 'pe-6' },
+    },
     size: {
       lg: { popup: 'max-w-2xl' },
       md: { popup: 'max-w-lg' },

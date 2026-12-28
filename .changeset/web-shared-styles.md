@@ -4,8 +4,11 @@
 
 The components that also exist on React Native take the styles both packages share from `@pickle-ui/core`. They look the same, except:
 
-- Rows of `Menu`, `Select` and `Autocomplete` fill while pressed, on touch screens too.
+- Rows of `Menu`, `Select` and `Autocomplete`, and the items of `RadioCards` and `CheckboxCards`, fill while pressed, on touch screens too.
+- A checked item that is invalid keeps its error border in light mode, in `RadioGroup`, `RadioCards` and `CheckboxCards`.
 - `Autocomplete.Empty` has 12px of side padding, so a long message no longer touches the edges.
-- **Breaking:** rows of `Menu`, `Select` and `Autocomplete` set `text-popover-foreground` themselves, and the items of `RadioCards` and `CheckboxCards` set `text-foreground`. A text color set on the popup or the group no longer reaches them: set it on each item.
-- **Breaking:** `RadioCards` and `CheckboxCards` are client components. A Server Component can no longer render their parts, such as `RadioCards.Item`.
+- **Breaking:** rows of `Menu`, `Select` and `Autocomplete` set `text-popover-foreground` themselves, and the items of `RadioCards` and `CheckboxCards` set `text-foreground`. A text color set on the popup or the group no longer reaches them: set it on each item. The titles of `Dialog`, `AlertDialog`, `Drawer`, `BottomSheet` and `Popover` set `text-popover-foreground` too.
+- **Breaking:** `Dialog`, `Drawer`, `Menu`, `Select`, `RadioCards` and `CheckboxCards` are client components. A Server Component can no longer render their parts, such as `Dialog.Content`.
+- **Breaking:** `RadioCards.Indicator` draws its dot as an element and takes no `children`, like `CheckboxCards.Indicator`.
+- Right to left, the close button of `Drawer` and `BottomSheet` sits at the end of the header, on the left, as in `Dialog`.
 - A plain size class on `Separator`, such as `h-0.5` or `w-24`, replaces its own size.

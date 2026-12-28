@@ -16,18 +16,14 @@ const checkbox = tv({
   slots: {
     check: 'border-primary-foreground -mt-px rotate-45 [direction:ltr]',
     field: 'disabled:opacity-64',
-    indicator: 'bg-primary',
     // The label is measured at the row's full width unless it shrinks.
     label: 'shrink',
     minus: 'bg-foreground rounded-full',
     tick: 'items-center justify-center',
   },
   variants: {
-    flat: {
-      true: { base: 'shadow-none' },
-    },
     invalid: {
-      true: { base: 'border-destructive/36' },
+      true: { base: 'border-destructive/36 shadow-none' },
     },
     labelled: {
       false: { field: 'self-start' },
@@ -167,7 +163,7 @@ export function CheckboxBox({
       className={styles.base({
         checked: filled,
         className,
-        flat: checked || indeterminate || invalid || disabled,
+        disabled,
         invalid,
         size,
       })}

@@ -17,8 +17,7 @@ const label = cn(
 const field = {
   /** The box, track or circle of `Checkbox`, `Switch` and `RadioGroup.Item`. */
   control: cn(
-    'inline-flex shrink-0 items-center',
-    'data-disabled:cursor-not-allowed',
+    'inline-flex data-disabled:cursor-not-allowed',
     // A label around the control already fades both.
     'not-in-[label[data-slot]:has(>input:disabled)]:data-disabled:opacity-64',
   ),
@@ -29,7 +28,7 @@ const field = {
   frame: cn(
     shared.frame(),
     // Unlike coss, 14px at every width, as on phones: no `sm:` step.
-    'text-foreground text-sm',
+    'text-sm',
     'not-dark:bg-clip-padding',
     'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
     'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',

@@ -20,7 +20,7 @@ const dialog = tv({
     header: 'text-center sm:text-start',
     panel: 'min-h-0 overflow-y-auto overscroll-contain',
     popup: [
-      'text-popover-foreground relative my-auto min-w-0 outline-none',
+      'relative my-auto min-w-0 outline-none',
       'not-dark:bg-clip-padding',
       'before:pointer-events-none before:absolute before:inset-0',
       'before:rounded-[calc(var(--radius-2xl)-1px)]',
@@ -41,13 +41,6 @@ const dialog = tv({
       'has-data-[slot=dialog-panel]:max-h-full',
     ],
     viewport: 'fixed z-50 overflow-y-auto p-4 sm:p-6',
-  },
-  variants: {
-    // Keeps the title clear of the close button.
-    showCloseButton: {
-      // Any depth: a `Form` may wrap the header, as in `Drawer` and `BottomSheet`.
-      true: { popup: '**:data-[slot=dialog-header]:pe-6' },
-    },
   },
 });
 

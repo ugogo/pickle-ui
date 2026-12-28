@@ -6,7 +6,6 @@ const popupVariants = tv({
   extend: popupStyles,
   slots: {
     groupLabel: 'font-sans',
-    item: 'disabled:opacity-50',
     itemLabel: 'shrink font-sans',
   },
 });

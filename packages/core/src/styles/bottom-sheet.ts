@@ -9,6 +9,7 @@ const dialog = dialogStyles();
  */
 export const bottomSheetStyles = tv({
   slots: {
+    closeButton: 'absolute inset-e-3',
     footer: [dialog.footer(), 'border-border bg-muted/72 border-t px-6 py-4'],
     header: [dialog.header(), 'px-6 pb-6'],
     // Pulled into the header's padding and padded back, so the panel doesn't clip the focus
@@ -16,5 +17,11 @@ export const bottomSheetStyles = tv({
     panel: '-mt-1',
     panelContent: 'px-6 pt-1 pb-6',
     title: dialog.title(),
+  },
+  variants: {
+    // Keeps the title clear of the close button.
+    showCloseButton: {
+      true: { header: 'pe-12' },
+    },
   },
 });

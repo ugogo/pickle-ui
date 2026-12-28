@@ -22,18 +22,17 @@ const autocomplete = tv({
       "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
     ],
     content: [
-      popup.surface,
+      popup.content(),
       'relative max-h-(--available-height) w-(--anchor-width) min-w-36',
       // Text that matches nothing is fine here: without an Empty or a Status, show no popup.
       'not-has-[:not(:empty)]:hidden',
       // Picking changes the text, so the items: a fade-out would show the list change.
       'data-closed:hidden',
     ],
-    empty: 'text-muted-foreground empty:hidden',
-    inputGroup: 'relative',
+    empty: 'empty:hidden',
     list: 'max-h-92 scroll-py-1 overflow-y-auto overscroll-contain data-empty:hidden',
     positioner: 'z-50',
-    status: 'text-muted-foreground empty:hidden',
+    status: 'empty:hidden',
   },
 });
 
@@ -126,7 +125,7 @@ function AutocompleteGroup(props: AutocompleteGroupProps) {
 function AutocompleteGroupLabel({ className, ...props }: AutocompleteGroupLabelProps) {
   return (
     <AutocompletePrimitive.GroupLabel
-      className={cn(popup.groupLabel, className)}
+      className={cn(popup.groupLabel(), className)}
       data-slot="autocomplete-group-label"
       {...props}
     />
@@ -179,7 +178,11 @@ function AutocompleteInput({
 function AutocompleteItem({ className, ...props }: AutocompleteItemProps) {
   return (
     <AutocompletePrimitive.Item
-      className={cn(popup.item, popup.itemIcons, className)}
+      className={cn(
+        ({ disabled }: AutocompletePrimitive.Item.State) =>
+          cn(popup.item({ disabled }), popup.itemIcons()),
+        className,
+      )}
       data-slot="autocomplete-item"
       {...props}
     />
@@ -220,7 +223,7 @@ function AutocompleteRoot<Item>({
 function AutocompleteSeparator({ className, ...props }: AutocompleteSeparatorProps) {
   return (
     <AutocompletePrimitive.Separator
-      className={cn(popup.separator, className)}
+      className={cn(popup.separator(), className)}
       data-slot="autocomplete-separator"
       {...props}
     />

@@ -9,6 +9,7 @@ import {
   Drawer,
   DrawerBackdrop,
   DrawerCloseButton,
+  DrawerCloseButtonContext,
   type DrawerCloseProps,
   type DrawerDescriptionProps,
   type DrawerFooterProps,
@@ -69,10 +70,6 @@ const bottomSheet = tv({
     ],
   },
   variants: {
-    showCloseButton: {
-      // Keeps the title clear of the close button.
-      true: { popup: '**:data-[slot=bottom-sheet-header]:pr-12' },
-    },
     // Where the sheet rests, as `SnapPointsContext` holds it. Base UI's progress hides the backdrop
     // at a lower snap point; keep it whole. The panel scrolls once the sheet is at its top snap
     // point, so a drag below it moves the sheet. Unlike coss: the content is reached by raising it.
@@ -92,7 +89,7 @@ type BottomSheetContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup
   closeLabel?: string;
   /** Props for Base UI's `Drawer.Portal`, such as `container` or `keepMounted`. */
   portalProps?: DrawerPrimitive.Portal.Props;
-  /** Renders a close icon button in the top-right corner. Defaults to `false`. */
+  /** Renders a close icon button in the top corner, at the end of the header. Defaults to `false`. */
   showCloseButton?: boolean;
 };
 type BottomSheetDescriptionProps = DrawerDescriptionProps;
@@ -132,11 +129,11 @@ function BottomSheetContent({
         />
         <DrawerPrimitive.Viewport className={styles.viewport()}>
           <DrawerPrimitive.Popup
-            className={cn(styles.popup({ showCloseButton }), className)}
+            className={cn(styles.popup(), className)}
             data-slot="bottom-sheet-content"
             {...props}
           >
-            {children}
+            <DrawerCloseButtonContext value={showCloseButton}>{children}</DrawerCloseButtonContext>
             <div aria-hidden className={styles.bar()} data-slot="bottom-sheet-bar" />
             {showCloseButton ? (
               <DrawerCloseButton aria-label={closeLabel} data-slot="bottom-sheet-close" />

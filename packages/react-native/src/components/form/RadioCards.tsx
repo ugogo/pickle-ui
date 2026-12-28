@@ -2,8 +2,6 @@ import { radioGroupStyles } from '@pickle-ui/core/styles/radio-group';
 import { createContext, use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { cn } from '../../lib/cn';
-import { tv } from '../../lib/tv';
 import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
 import { Pop } from '../helpers/Pop';
@@ -14,16 +12,9 @@ import {
   type RadioGroupProps,
 } from './RadioGroup';
 
-const radioCards = tv({
-  extend: optionCard,
-  slots: {
-    indicator: 'shrink-0',
-  },
-});
-
-/** The circle of a `RadioGroup.Item`. Native has no `::after`, so its dot stands in for the web's. */
+/** The circle and dot of a `RadioGroup.Item`. */
 const radio = radioGroupStyles();
-const styles = radioCards();
+const styles = optionCard();
 
 const RadioCardsItemContext = createContext(false);
 
@@ -46,10 +37,7 @@ function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) 
   const checked = use(RadioCardsItemContext);
 
   return (
-    <View
-      className={cn(radio.item({ checked, size: 'md' }), styles.indicator(), className)}
-      {...props}
-    >
+    <View className={radio.item({ checked, className, size: 'md' })} {...props}>
       <Pop visible={checked}>
         <View className={radio.indicator({ size: 'md' })} />
       </Pop>
@@ -77,7 +65,7 @@ function RadioCardsItem({
     <RadioCardsItemContext value={checked}>
       <Pressable
         aria-checked={checked}
-        className={styles.item({ checked, className, invalid: invalid || groupInvalid })}
+        className={styles.item({ checked, className, disabled, invalid: invalid || groupInvalid })}
         hitSlop={optionCardHitSlop}
         onPress={(event) => {
           onPress?.(event);

@@ -23,12 +23,6 @@ export const dialog = tv({
       'web:*:flex web:*:max-h-full web:*:w-full web:*:justify-center',
     ],
   },
-  variants: {
-    // Keeps the title clear of the close button.
-    showCloseButton: {
-      true: { header: 'pe-6' },
-    },
-  },
 });
 
 export type DialogSize = NonNullable<VariantProps<typeof dialog>['size']>;

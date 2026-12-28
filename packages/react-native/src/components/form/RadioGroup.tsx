@@ -10,7 +10,9 @@ import { FormLabel } from './FormLabel';
 
 const radioGroup = tv({
   // Not a variant: the shared ones come after it, so a picked item would keep its primary border.
-  compoundVariants: [{ className: { item: 'border-destructive' }, invalid: true }],
+  compoundVariants: [
+    { className: { item: 'border-destructive dark:border-destructive/50' }, invalid: true },
+  ],
   extend: radioGroupStyles,
   slots: {
     field: 'disabled:opacity-64',

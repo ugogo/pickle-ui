@@ -5,6 +5,7 @@ export const popoverStyles = tv({
   slots: {
     content: 'flex w-72 flex-col gap-4 p-4',
     header: 'flex flex-col gap-1',
-    title: 'font-heading text-base font-medium',
+    // Repeats the popup's color: a React Native view passes none down.
+    title: 'text-popover-foreground font-heading text-base font-medium',
   },
 });

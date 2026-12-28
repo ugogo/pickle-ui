@@ -1,5 +1,8 @@
+'use client';
+
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 import { bottomSheetStyles } from '@pickle-ui/core/styles/bottom-sheet';
+import { dialogStyles } from '@pickle-ui/core/styles/dialog';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -22,7 +25,8 @@ const drawerVariants = tv({
   extend: bottomSheetStyles,
   slots: {
     backdrop: [
-      'fixed inset-0 z-50 bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress,0))]',
+      dialogStyles().backdrop(),
+      'fixed z-50 opacity-[calc(1-var(--drawer-swipe-progress,0))]',
       'backdrop-blur-sm transition-opacity',
       // iOS 26 Safari leaves a gap under a fixed backdrop; coss positions it on the `relative` body.
       'supports-[-webkit-touch-callout:none]:absolute',
@@ -31,7 +35,7 @@ const drawerVariants = tv({
       'data-swiping:duration-0',
       drawer.motion,
     ],
-    closeButton: 'absolute top-3 right-3',
+    closeButton: 'top-3',
     description: textVariants({ tone: 'muted', variant: 'body' }),
     footer: 'mt-auto',
     header: 'pt-6',
@@ -55,10 +59,6 @@ const drawerVariants = tv({
     ],
   },
   variants: {
-    showCloseButton: {
-      // Keeps the title clear of the close button.
-      true: { popup: '**:data-[slot=drawer-header]:pr-12' },
-    },
     size: {
       lg: { popup: 'max-w-xl' },
       md: { popup: 'max-w-md' },
@@ -100,6 +100,9 @@ const drawerVariants = tv({
 
 const styles = drawerVariants();
 
+/** Whether the content shows its close button, which the header keeps clear of. */
+const DrawerCloseButtonContext = React.createContext(false);
+
 type DrawerBackdropProps = Omit<
   React.ComponentProps<typeof DrawerPrimitive.Backdrop>,
   'className'
@@ -111,7 +114,7 @@ type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
   closeLabel?: string;
   /** Props for Base UI's `Drawer.Portal`, such as `container` or `keepMounted`. */
   portalProps?: DrawerPrimitive.Portal.Props;
-  /** Renders a close icon button in the top-right corner. Defaults to `false`. */
+  /** Renders a close icon button in the top corner, at the end of the header. Defaults to `false`. */
   showCloseButton?: boolean;
   /** Maximum width of the drawer. Defaults to `md`. */
   size?: DrawerSize;
@@ -160,7 +163,7 @@ function DrawerClose({ ...props }: DrawerCloseProps) {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />;
 }
 
-/** The close icon button in the popup's top-right corner; `BottomSheet` shares it. */
+/** The close icon button in the popup's top corner; `BottomSheet` shares it. */
 function DrawerCloseButton(props: DrawerCloseProps) {
   return (
     <DrawerPrimitive.Close
@@ -189,13 +192,13 @@ function DrawerContent({
       <DrawerBackdrop />
       <DrawerPrimitive.Viewport className={styles.viewport()}>
         <DrawerPrimitive.Popup
-          className={cn(styles.popup({ showCloseButton, size, variant }), className)}
+          className={cn(styles.popup({ size, variant }), className)}
           data-size={size}
           data-slot="drawer-content"
           data-variant={variant}
           {...props}
         >
-          {children}
+          <DrawerCloseButtonContext value={showCloseButton}>{children}</DrawerCloseButtonContext>
           {showCloseButton ? <DrawerCloseButton aria-label={closeLabel} /> : null}
         </DrawerPrimitive.Popup>
       </DrawerPrimitive.Viewport>
@@ -218,7 +221,15 @@ function DrawerFooter({ className, ...props }: DrawerFooterProps) {
 }
 
 function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
-  return <div className={styles.header({ className })} data-slot="drawer-header" {...props} />;
+  const showCloseButton = React.use(DrawerCloseButtonContext);
+
+  return (
+    <div
+      className={styles.header({ className, showCloseButton })}
+      data-slot="drawer-header"
+      {...props}
+    />
+  );
 }
 
 /**
@@ -265,7 +276,7 @@ const Drawer = Object.assign(DrawerRoot, {
   Trigger: DrawerTrigger,
 });
 
-export { Drawer, DrawerBackdrop, DrawerCloseButton };
+export { Drawer, DrawerBackdrop, DrawerCloseButton, DrawerCloseButtonContext };
 export type {
   DrawerCloseProps,
   DrawerContentProps,

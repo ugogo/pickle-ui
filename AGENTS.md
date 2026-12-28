@@ -88,7 +88,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Shared styles** (web): a look several web components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
   - What native draws too comes from the family's [shared `tv`](#shared-styling) (`popupStyles`, `fieldStyles`, `dialogStyles`, `optionCardStyles`). The web file adds the rest, as native's `src/components/helpers/<family>.ts` does.
   - Each file exports one object named after the family, its keys named after parts (`field.label`, `popup.item`, `touch.target`).
-  - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props pick classes is a `tv` itself (`dialog`, React Native's `field`).
+  - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props or state pick classes is a `tv` itself (`popup`, `dialog`, `optionCard`, React Native's `field`).
   - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant, except in the [shared `tv`](#shared-styling). One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
   - Keep a look with one user in its component, and repeat one or two classes rather than share them.
 - Stories and components import helpers from `./helpers/…` (`../helpers/…` from `src/components/form` and `src/components/layout`).
@@ -157,6 +157,7 @@ A component on both platforms declares its look once, in `packages/core/src/styl
 
 - A class goes in the shared `tv` unless one platform can't draw it: `hover:`, `data-*`, transitions and inner shadows on the web, `font-sans` on native labels.
 - A state both platforms draw is a variant (`Tabs`' `selected`, `disabled`), not a `data-*` class. The elements keep the attributes, for inspection: native sets the ones Base UI does. The web reads it in Base UI's `className` function: `className={cn(({ active }: TabsPrimitive.Tab.State) => styles.tab({ selected: active }), className)}`.
+- `aria-invalid`, and the states of a text field's frame, stay selectors on the web: an app sets the first as an attribute, and the frame reads its input with `:has()`. React Native repeats those looks as variants.
 - Each package extends it: `const button = tv({ extend: buttonStyles, slots: { … }, variants: { … } })`. An extension only adds: it never overrides or repeats a shared class.
 - Variants only the shared `tv` has come after the extension's own, so they win over them. A state that must win, such as native `RadioGroup`'s `invalid` over `checked`, goes in `compoundVariants`, which come last.
 - Keep web-only classes out of the shared file. Uniwind compiles every class in it, so they would grow the stylesheet of every native app.

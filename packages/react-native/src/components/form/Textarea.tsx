@@ -7,7 +7,7 @@ import { field } from '../helpers/field';
 const textarea = tv({
   extend: textareaStyles,
   slots: {
-    base: ['text-foreground font-sans text-sm', 'web:field-sizing-content web:resize-none'],
+    base: ['font-sans text-sm', 'web:field-sizing-content web:resize-none'],
   },
 });
 
