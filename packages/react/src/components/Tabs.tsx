@@ -1,6 +1,7 @@
 'use client';
 
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
+import { useRender } from '@base-ui/react/use-render';
 import { tabsStyles } from '@pickle-ui/core/styles/tabs';
 import * as React from 'react';
 
@@ -13,15 +14,10 @@ import { touch } from './styles/touch';
 const tabs = tv({
   extend: tabsStyles,
   slots: {
-    // The `selected` variant's look: a count doesn't know its tab's state.
-    count: 'in-aria-selected:bg-primary-foreground',
-    countLabel: 'in-aria-selected:text-primary',
     list: [
       // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
-      'scroll-fade-x -mx-1 scroll-px-6 overflow-x-auto overscroll-x-contain',
-      'px-1 scrollbar-none',
-      'data-[orientation=vertical]:flex-col',
-      '[&::-webkit-scrollbar]:hidden',
+      'scroll-fade-x scroll-px-6 overflow-x-auto overscroll-x-contain',
+      'scrollbar-none [&::-webkit-scrollbar]:hidden',
     ],
     tab: [
       'relative cursor-pointer whitespace-nowrap',
@@ -48,6 +44,8 @@ const tabs = tv({
 });
 
 const styles = tabs();
+
+const TabSelectedContext = React.createContext(false);
 
 export type TabsCountProps = React.ComponentProps<'span'>;
 export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
@@ -83,9 +81,14 @@ function revealActiveTab(list: HTMLElement) {
 
 /** A number beside a tab's label, such as the items its panel lists. */
 function TabsCount({ className, ...props }: TabsCountProps) {
+  const selected = React.use(TabSelectedContext);
+
   return (
     <span
-      className={styles.count({ className: [styles.countLabel(), className] })}
+      className={styles.count({
+        className: [styles.countLabel({ selected }), className],
+        selected,
+      })}
       data-slot="tabs-count"
       {...props}
     />
@@ -130,7 +133,11 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
 
   return (
     <TabsPrimitive.List
-      className={cn(styles.list(), styles.listContent(), className)}
+      className={cn(
+        ({ orientation }: TabsPrimitive.List.State) =>
+          styles.list({ className: styles.listContent({ orientation }) }),
+        className,
+      )}
       data-slot="tabs-list"
       ref={composeRefs(ref, setList)}
       {...props}
@@ -153,7 +160,7 @@ function TabsRoot(props: TabsProps) {
   return <TabsPrimitive.Root data-slot="tabs" {...props} />;
 }
 
-function TabsTab({ className, ...props }: TabsTabProps) {
+function TabsTab({ className, render, ...props }: TabsTabProps) {
   return (
     <TabsPrimitive.Tab
       className={cn(
@@ -166,9 +173,30 @@ function TabsTab({ className, ...props }: TabsTabProps) {
         className,
       )}
       data-slot="tabs-tab"
+      render={(tabProps, state) => (
+        <TabsTabElement render={render} state={state} tabProps={tabProps} />
+      )}
       {...props}
     />
   );
+}
+
+/** Base UI gives a tab's state to `render` only: this passes it on to `Tabs.Count`. */
+function TabsTabElement({
+  render,
+  state,
+  tabProps,
+}: Pick<TabsTabProps, 'render'> & {
+  state: TabsPrimitive.Tab.State;
+  tabProps: React.ComponentPropsWithRef<'button'>;
+}) {
+  const element = useRender({
+    defaultTagName: 'button',
+    props: { ...tabProps },
+    render: typeof render === 'function' ? (elementProps) => render(elementProps, state) : render,
+  });
+
+  return <TabSelectedContext value={state.active}>{element}</TabSelectedContext>;
 }
 
 /** Switches between panels that share one place. */

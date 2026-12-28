@@ -112,6 +112,33 @@ export const Controlled: StoryDefinition = {
   },
 };
 
+export const Vertical: StoryDefinition = {
+  render: () => (
+    <Tabs className="flex-row gap-4" defaultValue="activity" orientation="vertical">
+      <Tabs.List className="w-40">
+        <Tabs.Tab className="justify-start" value="overview">
+          Overview
+        </Tabs.Tab>
+        <Tabs.Tab className="justify-start" value="activity">
+          Activity
+        </Tabs.Tab>
+        <Tabs.Tab className="justify-start" value="members">
+          Members
+        </Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel value="overview">
+        <Text tone="muted">The overview panel.</Text>
+      </Tabs.Panel>
+      <Tabs.Panel value="activity">
+        <Text tone="muted">The activity panel.</Text>
+      </Tabs.Panel>
+      <Tabs.Panel value="members">
+        <Text tone="muted">The members panel.</Text>
+      </Tabs.Panel>
+    </Tabs>
+  ),
+};
+
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (

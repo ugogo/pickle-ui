@@ -72,6 +72,15 @@ describe('Tabs', () => {
     expect(screen.getByRole('tab', { name: 'Settings' })).toHaveProp('data-disabled', true);
   });
 
+  it('lays its tabs out in a column when vertical', async () => {
+    await render(<ProjectTabs defaultValue="overview" orientation="vertical" />);
+
+    const list = screen.getByLabelText('Project');
+    expect(list).toHaveProp('horizontal', false);
+    expect(list).toHaveProp('contentContainerClassName', expect.stringContaining('flex-col'));
+    expect(list).not.toHaveProp('contentContainerClassName', expect.stringContaining('flex-row'));
+  });
+
   it('follows the value prop when controlled', async () => {
     const onValueChange = jest.fn();
     await render(<ProjectTabs onValueChange={onValueChange} value="overview" />);

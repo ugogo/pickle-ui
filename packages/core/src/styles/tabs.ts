@@ -12,9 +12,9 @@ export const tabsStyles = tv({
       'rounded-sm px-1.5',
     ],
     countLabel: 'text-muted-foreground text-caption font-medium tracking-tighter tabular-nums',
-    // Room for the tabs' 44px touch targets, which the scrolling list would clip.
-    list: '-my-1.5',
-    listContent: 'flex flex-row gap-2 py-1.5',
+    // Room for the focus outline and the tabs' 44px touch targets, which the list would clip.
+    list: '-mx-1 -my-1.5',
+    listContent: 'flex gap-2 px-1 py-1.5',
     panel: 'rounded-lg',
     tab: [
       'bg-muted flex h-8 shrink-0 flex-row items-center justify-center gap-2',
@@ -24,6 +24,10 @@ export const tabsStyles = tv({
   },
   variants: {
     disabled: { true: { tab: 'opacity-64' } },
+    orientation: {
+      horizontal: { listContent: 'flex-row' },
+      vertical: { listContent: 'flex-col' },
+    },
     // Base UI's `active`, renamed: Tailwind's `active:` is the press.
     selected: {
       // `accent` is `muted` in the default theme, so it would not show.

@@ -17,9 +17,12 @@ const tabs = tv({
 
 const styles = tabs();
 
+type Orientation = 'horizontal' | 'vertical';
+
 const TabsValueContext = createContext<string | undefined>(undefined);
 const TabsSelectContext = createContext<((value: string) => void) | null>(null);
-const TabActiveContext = createContext(false);
+const TabSelectedContext = createContext(false);
+const TabsOrientationContext = createContext<Orientation>('horizontal');
 
 // Half the gap between the 32pt tab and a 44pt touch target.
 const tabHitSlop = { bottom: 6, top: 6 };
@@ -40,6 +43,8 @@ export type TabsProps = React.ComponentProps<typeof View> & {
   /** The first active tab. Unlike on the web, none is active without it or `value`. */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  /** The direction the tabs are laid out and scroll in. */
+  orientation?: Orientation;
   value?: string;
 };
 
@@ -52,28 +57,33 @@ export type TabsTabProps = Omit<React.ComponentProps<typeof Pressable>, 'childre
 
 /** A number beside a tab's label, such as the items its panel lists. */
 function TabsCount({ children, className, labelClassName, ...props }: TabsCountProps) {
-  const active = use(TabActiveContext);
+  const selected = use(TabSelectedContext);
 
   return (
-    <View className={styles.count({ className, selected: active })} {...props}>
-      <Text className={styles.countLabel({ className: labelClassName, selected: active })}>
-        {children}
-      </Text>
+    <View className={styles.count({ className, selected })} {...props}>
+      <Text className={styles.countLabel({ className: labelClassName, selected })}>{children}</Text>
     </View>
   );
 }
 
-/** Scrolls sideways when its tabs overflow. */
+/** Scrolls when its tabs overflow. */
 // shortcut: doesn't scroll an active tab past the edge into view, as the web does; add it when a
 // strip outgrows a phone.
 function TabsList({ className, contentContainerClassName, ...props }: TabsListProps) {
+  const orientation = use(TabsOrientationContext);
+
   return (
     <ScrollView
       className={styles.list({ className })}
-      contentContainerClassName={styles.listContent({ className: contentContainerClassName })}
-      horizontal
+      contentContainerClassName={styles.listContent({
+        className: contentContainerClassName,
+        orientation,
+      })}
+      data-orientation={orientation}
+      horizontal={orientation === 'horizontal'}
       role="tablist"
       showsHorizontalScrollIndicator={false}
+      showsVerticalScrollIndicator={false}
       {...props}
     />
   );
@@ -86,13 +96,21 @@ function TabsPanel({ className, value, ...props }: TabsPanelProps) {
   return <View className={styles.panel({ className })} role="tabpanel" {...props} />;
 }
 
-function TabsRoot({ defaultValue, onValueChange, value, ...props }: TabsProps) {
+function TabsRoot({
+  defaultValue,
+  onValueChange,
+  orientation = 'horizontal',
+  value,
+  ...props
+}: TabsProps) {
   const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
 
   return (
     <TabsValueContext value={selected}>
       <TabsSelectContext value={setSelected}>
-        <View {...props} />
+        <TabsOrientationContext value={orientation}>
+          <View {...props} />
+        </TabsOrientationContext>
       </TabsSelectContext>
     </TabsValueContext>
   );
@@ -128,9 +146,9 @@ function TabsTab({
       role="tab"
       {...props}
     >
-      <TabActiveContext value={active}>
+      <TabSelectedContext value={active}>
         {labelText(children, styles.tabLabel({ className: labelClassName, selected: active }))}
-      </TabActiveContext>
+      </TabSelectedContext>
     </Pressable>
   );
 }

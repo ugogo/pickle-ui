@@ -47,6 +47,41 @@ describe('Tabs', () => {
     }
   });
 
+  it('inverts the count of the selected tab, whatever element the tab renders', () => {
+    const onRender = vi.fn();
+    render(
+      <Tabs defaultValue="a">
+        <Tabs.List>
+          <Tabs.Tab nativeButton={false} render={<a href="#a" />} value="a">
+            A<Tabs.Count>1</Tabs.Count>
+          </Tabs.Tab>
+          <Tabs.Tab
+            render={(props, state) => {
+              onRender(state.active);
+              return <button {...props} />;
+            }}
+            value="b"
+          >
+            B<Tabs.Count>2</Tabs.Count>
+          </Tabs.Tab>
+        </Tabs.List>
+      </Tabs>,
+    );
+
+    const link = screen.getByRole('tab', { name: 'A1' });
+    expect(link).toHaveAttribute('href', '#a');
+    expect(link).toHaveAttribute('data-active');
+    expect(screen.getByText('1')).toHaveClass('bg-primary-foreground', 'text-primary');
+    expect(screen.getByText('2')).not.toHaveClass('text-primary');
+    expect(onRender).toHaveBeenLastCalledWith(false);
+
+    fireEvent.click(screen.getByRole('tab', { name: 'B2' }));
+
+    expect(screen.getByText('1')).not.toHaveClass('text-primary');
+    expect(screen.getByText('2')).toHaveClass('bg-primary-foreground', 'text-primary');
+    expect(onRender).toHaveBeenLastCalledWith(true);
+  });
+
   it('activates a tab on focus only with activateOnFocus', async () => {
     renderTabs({ activateOnFocus: true });
 
