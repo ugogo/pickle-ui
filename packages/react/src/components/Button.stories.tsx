@@ -57,12 +57,8 @@ const SIZE_COLUMNS = [
 
 const CONTENT_ROWS = [
   { key: 'text', label: 'Text' },
-  { description: 'The icon side loses 4px of padding', key: 'with-icon', label: 'Icon and text' },
-  {
-    description: 'The icon side loses 4px of padding',
-    key: 'trailing-icon',
-    label: 'Text and icon',
-  },
+  { key: 'with-icon', label: 'Icon and text' },
+  { key: 'trailing-icon', label: 'Text and icon' },
   {
     description: 'Use size="icon" with aria-label',
     key: 'icon',

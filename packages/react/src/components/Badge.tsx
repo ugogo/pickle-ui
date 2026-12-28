@@ -11,7 +11,7 @@ import { Icon, IconLook, type IconProps } from './helpers/Icon';
 const badge = tv({
   extend: badgeStyles,
   slots: {
-    base: 'inline-flex shrink-0 whitespace-nowrap',
+    base: 'inline-flex whitespace-nowrap',
   },
 });
 

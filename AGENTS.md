@@ -29,7 +29,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 - **A feature for one package:** before adding a component, part, prop or variant to `@pickle-ui/react` or `@pickle-ui/react-native`, ask the user whether the other package gets it in the same PR, also when the other package lacks the whole component.
 - **Same parts:** a component has the same parts on both platforms, and the same `tv` slots, named after them. The more parts match, the more styling the [shared `tv`](#shared-styling) holds.
   - When the platforms draw a part differently, keep its slot and adapt the markup: the web joins `Button`'s `base` and `label` slots on one element, React Native puts `label` on the text.
-  - Only one platform has a part when the other can't draw it (`Button`'s `highlight` overlay) or lacks the component behind it (`Form.Select`).
+  - Only one platform has a part when the other lacks the component behind it (`Form.Select`).
 - **Parity with the web:** reuse the web component's name, `variant` / `size` / `tone` values, phone dimensions (heights, padding, radii) and text sizes (14px for fields and `md` buttons).
   - Check a port against the web example at 402px and the iOS simulator side by side.
   - List its props that take names in `test/web-parity.ts`, in `packages/react-native`: the typecheck then fails when a name exists on one platform only.
@@ -112,6 +112,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - A deviation has its reason in a one-line comment next to the code.
 - **Compound components**:
   - Build each part as a plain function (`PopoverTrigger`), then attach them with `const Popover = Object.assign(PopoverRoot, { Trigger: PopoverTrigger, … })`, parts sorted alphabetically.
+  - A part, a prop or a slot exists for a look, never for a place: the app lays its children out. A component doesn't inspect its children to place or trim them.
   - The root is callable (`<Popover>`), never `Popover.Root`. The exception is a facade that renders several parts itself (`ScrollArea`), where `.Root` exposes the bare root.
   - An imperative component with nothing to render in place (`Toast`) is a plain object grouping its `Provider` and the ways to reach it (`manager`, `useToast`).
 - **Part vocabulary**: reuse these names before inventing new ones: `Trigger`, `Content` (the popup, including its portal and positioner), `Header`, `Title`, `Description`, `Panel` (an overlay's scrolling body, between `Header` and `Footer`), `Footer`, `Close`, `Action`, `Item`, `Group`, `GroupLabel`, `Separator`, `Label`, `Value`, `Icon`, `Indicator`. Follow Base UI's part names when a part wraps a Base UI part of the same role.
