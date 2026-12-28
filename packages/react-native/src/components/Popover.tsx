@@ -52,7 +52,7 @@ export type PopoverDescriptionProps = Omit<TextProps, 'tone' | 'variant'>;
 export type PopoverHeaderProps = ViewProps;
 export type PopoverProps = Omit<React.ComponentProps<typeof Root>, 'asChild' | 'onOpenChange'> &
   OpenProps;
-export type PopoverTitleProps = Omit<TextProps, 'variant'>;
+export type PopoverTitleProps = Omit<TextProps, 'tone' | 'variant'>;
 export type PopoverTriggerProps = ButtonProps;
 
 function PopoverClose(props: PopoverCloseProps) {
@@ -95,8 +95,8 @@ function PopoverContent({
   );
 }
 
-function PopoverDescription(props: PopoverDescriptionProps) {
-  return <Text tone="muted" variant="body" {...props} />;
+function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
+  return <Text className={cn(styles.description(), className)} {...props} />;
 }
 
 function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
@@ -114,7 +114,7 @@ function PopoverRoot({ defaultOpen, onOpenChange, open, ...props }: PopoverProps
 }
 
 function PopoverTitle({ className, ...props }: PopoverTitleProps) {
-  return <Text className={cn(styles.title(), className)} variant="h4" {...props} />;
+  return <Text accessibilityRole="header" className={cn(styles.title(), className)} {...props} />;
 }
 
 function PopoverTrigger({ ref, ...props }: PopoverTriggerProps) {

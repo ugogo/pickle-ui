@@ -5,7 +5,6 @@ import * as React from 'react';
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { popup } from './styles/popup';
-import { Text } from './Text';
 
 const popover = tv({
   extend: popoverStyles,
@@ -16,8 +15,8 @@ const popover = tv({
       // Tall content scrolls inside the room the viewport leaves, as in coss.
       'max-h-(--available-height) overflow-y-auto',
     ],
-    description: 'text-muted-foreground',
     positioner: 'z-50 max-w-(--available-width)',
+    title: 'text-balance wrap-anywhere',
   },
 });
 
@@ -95,7 +94,6 @@ function PopoverTitle({ className, ...props }: PopoverTitleProps) {
     <PopoverPrimitive.Title
       className={cn(styles.title(), className)}
       data-slot="popover-title"
-      render={<Text as="h2" variant="h4" />}
       {...props}
     />
   );

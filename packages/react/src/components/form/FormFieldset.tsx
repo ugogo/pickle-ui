@@ -1,6 +1,7 @@
 'use client';
 
 import { Fieldset } from '@base-ui/react/fieldset';
+import { formStyles } from '@pickle-ui/core/styles/form';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
@@ -10,12 +11,11 @@ import { Text } from '../Text';
 import { FormFieldsetContext, useFieldState } from './Form.context';
 
 const formFieldset = tv({
+  extend: formStyles,
   slots: {
     // Browsers size a fieldset to its content at least. Rows sit as close to the legend as a
     // control to its label; whole fields need more room.
     base: 'grid min-w-0 gap-2 has-[>[data-slot=field]]:gap-4',
-    description: 'text-muted-foreground text-sm',
-    error: 'text-destructive text-sm',
     legend: field.label,
   },
 });

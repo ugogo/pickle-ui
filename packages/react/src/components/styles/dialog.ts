@@ -2,7 +2,6 @@ import { dialogStyles } from '@pickle-ui/core/styles/dialog';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
-import { textVariants } from '../Text';
 
 /** Shared look for `Dialog` and `AlertDialog`; not public. */
 const dialog = tv({
@@ -16,7 +15,7 @@ const dialog = tv({
       // iOS 26 Safari leaves a gap under a fixed backdrop; coss positions it on the `relative` body.
       'supports-[-webkit-touch-callout:none]:absolute',
     ],
-    description: textVariants({ tone: 'muted', variant: 'body' }),
+    description: 'text-pretty wrap-anywhere',
     header: 'text-center sm:text-start',
     panel: 'min-h-0 overflow-y-auto overscroll-contain',
     popup: [

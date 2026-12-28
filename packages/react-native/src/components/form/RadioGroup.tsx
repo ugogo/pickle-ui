@@ -1,10 +1,10 @@
-import { fieldStyles } from '@pickle-ui/core/styles/field';
 import { radioGroupStyles } from '@pickle-ui/core/styles/radio-group';
 import { createContext, use, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
+import { field } from '../helpers/field';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
 import { FormLabel } from './FormLabel';
@@ -15,21 +15,13 @@ const radioGroup = tv({
     { className: { item: 'border-destructive dark:border-destructive/50' }, invalid: true },
   ],
   extend: radioGroupStyles,
-  slots: {
-    field: 'disabled:opacity-disabled',
-    // The label is measured at the row's full width unless it shrinks.
-    label: 'shrink',
-  },
   variants: {
     invalid: { true: {} },
-    labelled: {
-      false: { field: 'self-start' },
-      true: { field: fieldStyles().controlLabel() },
-    },
   },
 });
 
 const styles = radioGroup();
+const fieldSlots = field();
 
 // Stretches the circle to a 44pt touch target.
 const controlHitSlop = { md: 14, sm: 15 } as const;
@@ -90,7 +82,7 @@ function RadioGroupItem({
   return (
     <Pressable
       aria-checked={checked}
-      className={cn(styles.field({ labelled }), labelled && classNames?.field)}
+      className={cn(fieldSlots.controlRow({ labelled }), labelled && classNames?.field)}
       hitSlop={labelled ? fieldHitSlop : controlHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
@@ -109,7 +101,9 @@ function RadioGroupItem({
         </Pop>
       </View>
       {labelled ? (
-        <FormLabel className={cn(styles.label(), classNames?.label)}>{label}</FormLabel>
+        <FormLabel className={cn(fieldSlots.controlRowLabel(), classNames?.label)}>
+          {label}
+        </FormLabel>
       ) : null}
     </Pressable>
   );

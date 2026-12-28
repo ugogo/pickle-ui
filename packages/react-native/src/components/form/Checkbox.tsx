@@ -1,9 +1,9 @@
 import { checkboxStyles } from '@pickle-ui/core/styles/checkbox';
-import { fieldStyles } from '@pickle-ui/core/styles/field';
 import { Animated, Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
+import { field } from '../helpers/field';
 import { useAnimatedTo } from '../helpers/motion';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
@@ -16,19 +16,12 @@ const checkbox = tv({
   extend: checkboxStyles,
   slots: {
     check: 'border-primary-foreground -mt-px rotate-45 [direction:ltr]',
-    field: 'disabled:opacity-disabled',
-    // The label is measured at the row's full width unless it shrinks.
-    label: 'shrink',
     minus: 'bg-foreground rounded-full',
     tick: 'items-center justify-center',
   },
   variants: {
     invalid: {
       true: { base: 'border-destructive/36 shadow-none' },
-    },
-    labelled: {
-      false: { field: 'self-start' },
-      true: { field: fieldStyles().controlLabel() },
     },
     size: {
       md: {
@@ -44,6 +37,7 @@ const checkbox = tv({
 });
 
 const styles = checkbox();
+const fieldSlots = field();
 
 // Stretches the box to a 44pt touch target, vertically only when a label already widens it.
 const boxHitSlop = { md: 13, sm: 15 } as const;
@@ -98,7 +92,7 @@ export function Checkbox({
   return (
     <Pressable
       aria-checked={indeterminate ? 'mixed' : isChecked}
-      className={cn(styles.field({ labelled }), labelled && classNames?.field)}
+      className={cn(fieldSlots.controlRow({ labelled }), labelled && classNames?.field)}
       disabled={disabled}
       hitSlop={labelled ? fieldHitSlop[size] : boxHitSlop[size]}
       onPress={(event) => {
@@ -118,7 +112,9 @@ export function Checkbox({
         size={size}
       />
       {labelled ? (
-        <FormLabel className={cn(styles.label(), classNames?.label)}>{label}</FormLabel>
+        <FormLabel className={cn(fieldSlots.controlRowLabel(), classNames?.label)}>
+          {label}
+        </FormLabel>
       ) : null}
     </Pressable>
   );

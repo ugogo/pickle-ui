@@ -18,4 +18,5 @@ The components that also exist on React Native take the styles both packages sha
 - **Breaking:** `rounded-xs` joins the radius scale, at `--radius` minus 6px: 4px by default, where Tailwind's was 2px.
 - Every disabled part fades to the same `--opacity-disabled`, 64%, which an app can change. Rows of `Menu`, `Select` and `Autocomplete`, `Slider` and `ColorPicker` faded to 50%.
 - The text of a `lg` `Textarea` starts 2px further from the edge, level with an `Input`.
+- `Popover.Title` no longer has a `data-variant` attribute: target its `data-slot`.
 - A plain size class on `Separator`, such as `h-0.5` or `w-24`, replaces its own size.

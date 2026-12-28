@@ -8,6 +8,7 @@ export const dialogStyles = tv({
   slots: {
     backdrop: 'inset-0 bg-black/32',
     closeButton: 'absolute inset-e-3 top-3',
+    description: 'text-muted-foreground text-body',
     footer: 'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
     header: 'flex flex-col gap-1.5',
     // Pulled out and padded back, so the panel doesn't clip the focus outline of a field in it.

@@ -11,7 +11,6 @@ import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
 import { drawer } from './styles/drawer';
-import { textVariants } from './Text';
 
 // Fills the gap past the screen edge when a drag pulls a docked drawer inwards.
 const edgeFill = cn(
@@ -36,7 +35,7 @@ const drawerVariants = tv({
       drawer.motion,
     ],
     closeButton: 'top-3',
-    description: textVariants({ tone: 'muted', variant: 'body' }),
+    description: 'text-pretty wrap-anywhere',
     footer: 'mt-auto',
     header: 'pt-6',
     panel: 'min-h-0 flex-1 overflow-y-auto overscroll-contain first:mt-0',

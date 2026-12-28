@@ -205,7 +205,7 @@ function BottomSheetContent({
 }
 
 function BottomSheetDescription({ className, ...props }: BottomSheetDescriptionProps) {
-  return <Text className={className} tone="muted" variant="body" {...props} />;
+  return <Text className={cn(styles.description(), className)} {...props} />;
 }
 
 /** The sheet keeps its content above the home indicator, so no bottom inset. */
@@ -255,7 +255,7 @@ function BottomSheetRoot({
 }
 
 function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
-  return <Text className={cn(styles.title(), className)} variant="h4" {...props} />;
+  return <Text accessibilityRole="header" className={cn(styles.title(), className)} {...props} />;
 }
 
 function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {
