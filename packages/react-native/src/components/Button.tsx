@@ -88,13 +88,12 @@ function ButtonRoot({
       accessibilityRole="button"
       aria-busy={loading}
       // Before `className`, so a consumer's padding replaces the trim.
-      className={styles.base({
-        className: [
-          iconSides.start && styles.iconStart(),
-          iconSides.end && styles.iconEnd(),
-          className,
-        ],
-      })}
+      className={cn(
+        styles.base(),
+        iconSides.start && styles.iconStart(),
+        iconSides.end && styles.iconEnd(),
+        className,
+      )}
       disabled={isDisabled}
       hitSlop={HIT_SLOP[size]}
       {...props}
