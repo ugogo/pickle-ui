@@ -16,7 +16,7 @@ describe('Textarea', () => {
 
     expect(screen.getByLabelText('Message')).toHaveProp(
       'className',
-      expect.stringMatching(/opacity-64.*border-destructive\/36/),
+      expect.stringMatching(/opacity-disabled.*border-destructive\/36/),
     );
   });
 });

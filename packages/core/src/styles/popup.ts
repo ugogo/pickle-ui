@@ -20,7 +20,7 @@ export const popupStyles = tv({
   variants: {
     disabled: {
       false: { item: 'active:bg-accent' },
-      true: { item: 'opacity-50' },
+      true: { item: 'opacity-disabled' },
     },
   },
 });

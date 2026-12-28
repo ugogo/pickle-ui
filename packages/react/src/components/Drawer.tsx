@@ -53,6 +53,7 @@ const drawerVariants = tv({
       'data-ending-style:[transform:translateX(var(--drawer-out))]',
       'data-starting-style:[transform:translateX(var(--drawer-out))]',
     ],
+    title: 'text-balance wrap-anywhere',
     viewport: [
       'fixed inset-0 z-50 flex [justify-content:right]',
       'has-data-[swipe-direction=left]:[justify-content:left]',
@@ -253,7 +254,7 @@ function DrawerRoot({ side = 'right', ...props }: DrawerProps) {
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
   return (
     <DrawerPrimitive.Title
-      className={cn(textVariants({ variant: 'h4' }), styles.title(), className)}
+      className={cn(styles.title(), className)}
       data-slot="drawer-title"
       {...props}
     />

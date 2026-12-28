@@ -40,6 +40,7 @@ const dialog = tv({
       // With a `Panel`, the popup fits the viewport and the panel scrolls.
       'has-data-[slot=dialog-panel]:max-h-full',
     ],
+    title: 'text-balance wrap-anywhere',
     viewport: 'fixed z-50 overflow-y-auto p-4 sm:p-6',
   },
 });

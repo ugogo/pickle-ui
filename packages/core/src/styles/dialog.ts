@@ -18,7 +18,10 @@ export const dialogStyles = tv({
       'rounded-2xl border p-6 shadow-lg/5',
     ],
     // Repeats the popup's color: a React Native view passes none down.
-    title: 'text-popover-foreground font-heading leading-snug font-medium',
+    title: [
+      'text-popover-foreground font-heading text-h4 leading-snug font-medium',
+      'tracking-tight',
+    ],
     viewport: 'inset-0 flex flex-col items-center',
   },
   variants: {

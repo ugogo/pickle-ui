@@ -7,7 +7,7 @@ const shared = fieldStyles();
 
 const label = cn(
   formStyles().label(),
-  'label-disabled:cursor-not-allowed label-disabled:opacity-64',
+  'label-disabled:cursor-not-allowed label-disabled:opacity-disabled',
 );
 
 /**
@@ -19,7 +19,7 @@ const field = {
   control: cn(
     'inline-flex data-disabled:cursor-not-allowed',
     // A label around the control already fades both.
-    'not-in-[label[data-slot]:has(>input:disabled)]:data-disabled:opacity-64',
+    'not-in-[label[data-slot]:has(>input:disabled)]:data-disabled:opacity-disabled',
   ),
   /** The label around a `control` and its text, which sits in a `span` so a link in it gets no gap. */
   // Unlike coss, the label wraps the control, so the control, the gap and the text all toggle it.
@@ -38,7 +38,7 @@ const field = {
     'field-invalid:border-destructive/36',
     'field-focus:field-invalid:border-destructive/64',
     'field-focus:field-invalid:outline-destructive',
-    'field-disabled:opacity-64',
+    'field-disabled:opacity-disabled',
   ),
   /** The label of a field. */
   label,

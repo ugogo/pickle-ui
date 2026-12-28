@@ -21,7 +21,7 @@ const button = tv({
       'motion-safe:active:scale-[0.96]',
       touch.target,
       'disabled:pointer-events-none',
-      'aria-disabled:pointer-events-none aria-disabled:opacity-64',
+      'aria-disabled:pointer-events-none aria-disabled:opacity-disabled',
       'data-loading:text-transparent',
     ],
   },

@@ -28,7 +28,7 @@ describe('Input', () => {
 
     expect(screen.getByLabelText('Email')).toHaveProp(
       'className',
-      expect.stringMatching(/opacity-64.*border-destructive\/36/),
+      expect.stringMatching(/opacity-disabled.*border-destructive\/36/),
     );
   });
 

@@ -8,6 +8,7 @@ export const textStyles = tv({
       muted: 'text-muted-foreground',
       primary: 'text-primary',
     },
+    // Each size brings its line height, from `typography.css`: no `leading-*` here.
     variant: {
       body: 'text-body',
       code: 'text-code bg-muted',

@@ -16,7 +16,7 @@ const checkbox = tv({
   extend: checkboxStyles,
   slots: {
     check: 'border-primary-foreground -mt-px rotate-45 [direction:ltr]',
-    field: 'disabled:opacity-64',
+    field: 'disabled:opacity-disabled',
     // The label is measured at the row's full width unless it shrinks.
     label: 'shrink',
     minus: 'bg-foreground rounded-full',

@@ -22,6 +22,12 @@ describe('twMerge', () => {
     expect(twMerge('leading-3', 'text-sm/6')).toBe('text-sm/6');
   });
 
+  it('replaces the disabled opacity with a later one', () => {
+    expect(twMerge('disabled:opacity-disabled', 'disabled:opacity-100')).toBe(
+      'disabled:opacity-100',
+    );
+  });
+
   it('drops a wrapping style before a later truncate', () => {
     expect(twMerge('text-balance', 'truncate')).toBe('truncate');
     expect(twMerge('truncate', 'text-pretty')).toBe('truncate text-pretty');

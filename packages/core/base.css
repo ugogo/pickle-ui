@@ -4,3 +4,8 @@
 @import './motion.css';
 
 @source './src/styles/*.ts';
+
+@theme {
+  /* How far a disabled part fades: `opacity-disabled`. */
+  --opacity-disabled: 0.64;
+}

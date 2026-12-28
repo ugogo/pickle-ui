@@ -60,7 +60,7 @@ own:
   the light and dark values. Import it to share Pickle's palette in a project
   that does not use the components.
 - `@pickle-ui/react/base.css` holds everything else: variant plugins,
-  the `.dark` variant, the `Text` type scale, the motion tokens,
+  the `.dark` variant, the `Text` type scale, the motion tokens, the disabled opacity,
   shared utilities, and element resets.
   Import it with a token set of your own instead of `theme.css`.
 
@@ -84,6 +84,7 @@ text on it, which also works as colored text on a neutral surface.
 | `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                        |
 | `--radius`                                          | Base radius. `rounded-xs` through `rounded-2xl` derive from it.                            |
 | `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.    |
+| `--opacity-disabled`                                | How far a disabled part fades: `0.64`.                                                     |
 | `--font-sans`, `--font-heading`, `--font-mono`      | Font stacks. Declare them in your `@theme` block.                                          |
 
 Pickle avoids raw Tailwind palette colors on themed surfaces, so changing

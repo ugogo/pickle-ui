@@ -16,7 +16,7 @@ const radioGroup = tv({
   ],
   extend: radioGroupStyles,
   slots: {
-    field: 'disabled:opacity-64',
+    field: 'disabled:opacity-disabled',
     // The label is measured at the row's full width unless it shrinks.
     label: 'shrink',
   },

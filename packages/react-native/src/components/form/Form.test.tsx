@@ -365,7 +365,7 @@ describe('Form', () => {
     expect(screen.getByLabelText('Handle')).toBeDisabled();
     expect(screen.getByTestId('handle-group')).toHaveProp(
       'className',
-      expect.stringMatching(/opacity-64.*border-destructive\/36/),
+      expect.stringMatching(/opacity-disabled.*border-destructive\/36/),
     );
   });
 

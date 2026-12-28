@@ -134,6 +134,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
     - Later variants win, in the order oxlint sorts their names. `className` wins over all of them.
     - oxlint doesn't check the classes of a slot in `compoundVariants`.
   - Style states through Base UI's data attributes (`data-open`, `data-disabled`, `data-side`), not props, unless the [shared `tv`](#shared-styling) holds them.
+  - A disabled part fades with `opacity-disabled`, on web and native, behind the selector or variant that fits it (`disabled:`, `data-disabled:`, `field-disabled:`). Never write the number: `packages/core/base.css` holds it.
   - Keyboard focus is the one outline `base.css` draws on every `:focus-visible`, red on `aria-invalid`. A part whose focus sits on an input inside it draws it with `has-focus-visible:focus-outline` (`field-focus:` for a field frame). Add no other focus style, and no `outline-none` on a part that takes focus.
   - `Button`, `Badge`, `Menu` and `InputGroup` style icons through their `Icon` part, never through `[&_svg]` classes. The other components style a plain SVG child.
   - A class string stays under 80 characters. Split a longer one into an array (`tv` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.

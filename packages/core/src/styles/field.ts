@@ -1,5 +1,19 @@
 import { tv } from '../tv';
 
+/** What `inputStyles` and `textareaStyles` extend: they differ only in height. */
+export const textFieldStyles = tv({
+  slots: {
+    base: 'w-full',
+  },
+  variants: {
+    size: {
+      lg: { base: 'px-3.5' },
+      md: { base: 'px-3' },
+      sm: { base: 'px-2.5' },
+    },
+  },
+});
+
 /**
  * The look the form controls share. Each package adds its own classes to it, for its controls:
  * ADR 0002. The frame's states stay in each package: the web reads them from the input inside

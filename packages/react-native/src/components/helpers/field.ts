@@ -11,7 +11,7 @@ export const field = tv({
   },
   variants: {
     disabled: {
-      true: { frame: 'opacity-64' },
+      true: { frame: 'opacity-disabled' },
     },
     invalid: {
       true: {

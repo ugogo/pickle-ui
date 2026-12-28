@@ -7,7 +7,6 @@ import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
 import { dialog, type DialogSize } from './styles/dialog';
-import { textVariants } from './Text';
 
 const styles = dialog();
 
@@ -120,7 +119,7 @@ function DialogRoot({ ...props }: DialogProps) {
 function DialogTitle({ className, ...props }: DialogTitleProps) {
   return (
     <DialogPrimitive.Title
-      className={cn(textVariants({ variant: 'h4' }), styles.title(), className)}
+      className={cn(styles.title(), className)}
       data-slot="dialog-title"
       {...props}
     />

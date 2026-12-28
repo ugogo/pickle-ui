@@ -18,7 +18,7 @@ export const optionCardStyles = tv({
     },
     disabled: {
       false: { item: 'active:bg-accent dark:active:bg-input/64' },
-      true: { item: 'opacity-64' },
+      true: { item: 'opacity-disabled' },
     },
   },
 });

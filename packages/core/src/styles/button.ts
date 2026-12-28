@@ -9,7 +9,7 @@ export const buttonStyles = tv({
   slots: {
     base: [
       'shrink-0 flex-row items-center justify-center gap-2 rounded-lg border',
-      'disabled:opacity-64',
+      'disabled:opacity-disabled',
     ],
     icon: 'size-4 opacity-80',
     // 4px less than the size's padding, on the side holding an icon.

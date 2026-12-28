@@ -4,7 +4,6 @@ import * as React from 'react';
 
 import { cn } from '../lib/utils';
 import { dialog, type DialogSize } from './styles/dialog';
-import { textVariants } from './Text';
 
 const styles = dialog();
 
@@ -93,7 +92,7 @@ function AlertDialogRoot({ disablePointerDismissal = false, ...props }: AlertDia
 function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps) {
   return (
     <AlertDialogPrimitive.Title
-      className={cn(textVariants({ variant: 'h4' }), styles.title(), className)}
+      className={cn(styles.title(), className)}
       data-slot="alert-dialog-title"
       {...props}
     />

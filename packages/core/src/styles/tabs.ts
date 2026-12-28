@@ -23,7 +23,7 @@ export const tabsStyles = tv({
     tabLabel: 'text-foreground text-sm font-medium',
   },
   variants: {
-    disabled: { true: { tab: 'opacity-64' } },
+    disabled: { true: { tab: 'opacity-disabled' } },
     orientation: {
       horizontal: { listContent: 'flex-row' },
       vertical: { listContent: 'flex-col' },

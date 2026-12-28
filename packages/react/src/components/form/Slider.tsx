@@ -10,7 +10,7 @@ const slider = tv({
     base: 'data-[orientation=horizontal]:w-full',
     control: [
       'flex touch-none items-center select-none',
-      'data-disabled:pointer-events-none data-disabled:opacity-50',
+      'data-disabled:pointer-events-none data-disabled:opacity-disabled',
       'data-[orientation=horizontal]:w-full data-[orientation=horizontal]:min-w-44',
       'data-[orientation=horizontal]:py-3',
       'data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44',
