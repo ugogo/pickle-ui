@@ -23,6 +23,7 @@ export const dialogStyles = tv({
       'text-popover-foreground font-heading text-h4 leading-snug font-medium',
       'tracking-tight',
     ],
+    // Base UI's name for the layer that centers the popup, over the `backdrop` that dims the page.
     viewport: 'inset-0 flex flex-col items-center',
   },
   variants: {

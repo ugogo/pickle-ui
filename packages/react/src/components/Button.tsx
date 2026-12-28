@@ -26,10 +26,6 @@ const button = tv({
     ],
   },
   variants: {
-    size: {
-      'icon-xs': { base: 'in-data-[slot=input-group]:rounded-sm' },
-      xs: { base: 'in-data-[slot=input-group]:rounded-sm' },
-    },
     variant: {
       default: {
         base: [

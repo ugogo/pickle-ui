@@ -56,7 +56,7 @@ type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputEleme
    * what only Base UI reads: `onValueChange`, `render`, a function `className` or `style`.
    */
   nativeInput?: boolean;
-  size?: 'lg' | 'md' | 'sm' | number;
+  size?: 'lg' | 'md' | 'sm';
   unstyled?: boolean;
 };
 
@@ -69,20 +69,14 @@ function Input({
   unstyled = false,
   ...props
 }: InputProps) {
-  const isNativeSize = typeof size === 'number';
-  const resolvedSize = isNativeSize ? 'md' : size;
   const base = styles.base({
     framed: !unstyled,
-    size: resolvedSize,
+    size,
     // Any other type adds no class.
     type: props.type as 'file' | 'search' | undefined,
   });
 
-  const inputProps = {
-    'data-size': resolvedSize,
-    'data-slot': 'input',
-    size: isNativeSize ? size : undefined,
-  };
+  const inputProps = { 'data-size': size, 'data-slot': 'input' };
 
   return nativeInput ? (
     <input

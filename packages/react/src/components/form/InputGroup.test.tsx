@@ -92,6 +92,19 @@ describe('InputGroup', () => {
     expect(input).toHaveFocus();
   });
 
+  it('sets a button closer to the edge than text', () => {
+    render(
+      <InputGroup>
+        <InputGroup.Input aria-label="Search" />
+        <InputGroup.Button>Clear</InputGroup.Button>
+        <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
+      </InputGroup>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Clear' }).parentElement).toHaveClass('pe-1');
+    expect(screen.getByText('.dev')).toHaveClass('pe-3');
+  });
+
   it('styles the button, not its addon, with the className of InputGroup.Button', () => {
     render(
       <InputGroup>

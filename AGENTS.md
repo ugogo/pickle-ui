@@ -141,7 +141,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - A class string stays under 80 characters. Split a longer one into an array (`tv` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.
   - Visual variants are `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
   - Set the default in the destructured props (`size = 'md'`) so the classes and the attribute agree. `null` is not a variant value.
-  - `data-size` only holds a name from the size scale (`xs`, `sm`, `md`, `lg`, `xl`; default `md`), never a number. A prop that also accepts a number (`Input`'s native `size`) writes the scale size it renders.
+  - `data-size` only holds a name from the size scale (`xs`, `sm`, `md`, `lg`, `xl`; default `md`), never a number.
   - Font weight follows what the text does, on web and native:
     - **400** (the default, no class): text you read: body, descriptions, values, table cells, error messages, tooltips.
     - **500** (`font-medium`): text you act on or that names something: buttons, tabs, items, chips, badges, labels, group labels, table headers, a compact part's or an overlay's title (`Alert.Title`, `Toast.Title`, `Dialog.Title`, `Drawer.Title`).

@@ -12,6 +12,9 @@ The components that also exist on React Native take the styles both packages sha
 - **Breaking:** `RadioCards.Indicator` draws its dot as an element and takes no `children`, like `CheckboxCards.Indicator`.
 - Right to left, the close button of `Drawer` and `BottomSheet` sits at the end of the header, on the left, as in `Dialog`.
 - Beside an inline addon, the text of a `lg` `InputGroup.Input` starts 2px further from it. A height or padding class on `InputGroup.Input` now applies.
-- **Breaking:** `InputGroup` no longer sizes an `<Input unstyled>` inside it: use `InputGroup.Input`. Beside a `sm` control, a padding class on `InputGroup.Addon` needs `!` to replace its own.
+- **Breaking:** `InputGroup` no longer sizes an `<Input unstyled>` inside it: use `InputGroup.Input`.
+- **Breaking:** `Input` and `InputGroup.Input` no longer take a number as `size`. Set the width in `className`, such as `w-20`.
+- **Breaking:** `InputGroup.Addon` keeps one padding whatever is in it. Use `InputGroup.Button` for a button at an edge: a `Button` in an `Addon` no longer moves closer to it. For a badge or a `kbd`, set the padding in `className`, such as `pe-1.5`.
+- Beside a `sm` control, an addon sits 2px further from the edge, as in the other sizes.
 - `Popover.Title` no longer has a `data-variant` attribute: target its `data-slot`.
 - A plain size class on `Separator`, such as `h-0.5` or `w-24`, replaces its own size.

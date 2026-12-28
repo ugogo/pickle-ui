@@ -15,51 +15,23 @@ import { Textarea, type TextareaProps } from './Textarea';
 const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
-    addon: ['h-auto cursor-text leading-none select-none', '[&>kbd]:rounded-xs'],
+    addon: 'cursor-text leading-none select-none',
     base: [
-      // Divide adjacent inputs, like Group.Separator does between Inputs.
-      '[&>[data-slot=input]~[data-slot=input]]:border-input',
-      '[&>[data-slot=input]~[data-slot=input]]:border-s',
       field.frame,
-      // The control sets the height, so its `size` sizes the group.
-      'group/input-group isolate inline-flex min-w-0 items-center',
-      'has-data-[align=block-end]:flex-col has-data-[align=block-start]:flex-col',
+      'isolate inline-flex min-w-0 items-center',
+      'has-[>[data-align^=block]]:flex-col',
     ],
-    text: 'flex items-center gap-2 overflow-hidden leading-none whitespace-nowrap',
+    // Divides adjacent inputs.
+    input: 'not-first-of-type:border-input not-first-of-type:border-s',
+    text: 'flex items-center gap-2 overflow-hidden whitespace-nowrap',
   },
   variants: {
-    // Beside a `sm` control, wherever it sits in the group, an addon takes the control's padding.
+    // An addon goes to its side wherever it is in the DOM.
     align: {
-      'block-end': {
-        addon: [
-          'order-last [.border-t]:pt-3',
-          'group-has-[:is(input,textarea)[data-size=sm]]/input-group:px-2.5',
-        ],
-      },
-      'block-start': {
-        addon: [
-          'order-first [.border-b]:pb-3',
-          'group-has-[:is(input,textarea)[data-size=sm]]/input-group:px-2.5',
-        ],
-      },
-      'inline-end': {
-        addon: [
-          'order-last',
-          'group-has-[:is(input,textarea)[data-size=sm]]/input-group:pe-2.5',
-          'has-[>:last-child[data-slot=badge]]:-me-1.5',
-          'has-[>button]:-me-2',
-          'has-[>kbd:last-child]:-me-1.5',
-        ],
-      },
-      'inline-start': {
-        addon: [
-          'order-first',
-          'group-has-[:is(input,textarea)[data-size=sm]]/input-group:ps-2.5',
-          'has-[>:last-child[data-slot=badge]]:-ms-1.5',
-          'has-[>button]:-ms-2',
-          'has-[>kbd:last-child]:-ms-1.5',
-        ],
-      },
+      'block-end': { addon: 'order-last' },
+      'block-start': { addon: 'order-first' },
+      'inline-end': { addon: 'order-last' },
+      'inline-start': { addon: 'order-first' },
     },
   },
 });
@@ -132,13 +104,14 @@ function InputGroupAddon({
 
 function InputGroupButton({
   align = 'inline-end',
+  className,
   size = 'icon-xs',
   variant = 'ghost',
   ...props
 }: InputGroupButtonProps) {
   return (
-    <InputGroupAddon align={align}>
-      <Button size={size} variant={variant} {...props} />
+    <InputGroupAddon align={align} className={styles.buttonAddon({ align })}>
+      <Button className={cn(styles.button(), className)} size={size} variant={variant} {...props} />
     </InputGroupAddon>
   );
 }
@@ -149,12 +122,7 @@ function InputGroupIcon(props: InputGroupIconProps) {
 
 function InputGroupInput({ className, size = 'md', ...props }: InputGroupInputProps) {
   return (
-    <Input
-      className={cn(styles.input({ size: typeof size === 'number' ? 'md' : size }), className)}
-      size={size}
-      unstyled
-      {...props}
-    />
+    <Input className={cn(styles.input({ size }), className)} size={size} unstyled {...props} />
   );
 }
 

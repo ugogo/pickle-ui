@@ -33,16 +33,10 @@ const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
     addonText: 'text-foreground font-sans text-[14px]',
-    /** Sits closer to the edge, like the web's `has-[>button]` margins. */
-    buttonAddon: '',
     row: 'flex-row items-center',
     text: 'font-sans text-[14px]',
   },
   variants: {
-    align: {
-      'inline-end': { buttonAddon: 'pe-1' },
-      'inline-start': { buttonAddon: 'ps-1' },
-    },
     divided: {
       true: { input: 'border-input border-s' },
     },
@@ -128,7 +122,7 @@ function InputGroupButton({
 }: InputGroupButtonProps) {
   return (
     <InputGroupAddon align={align} className={styles.buttonAddon({ align })}>
-      <Button className={className} size={size} variant={variant} {...props} />
+      <Button className={cn(styles.button(), className)} size={size} variant={variant} {...props} />
     </InputGroupAddon>
   );
 }
