@@ -2,20 +2,9 @@ import { Separator as SeparatorPrimitive } from '@base-ui/react/separator';
 import { separatorStyles } from '@pickle-ui/core/styles/separator';
 import * as React from 'react';
 
-import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 
-const separator = tv({
-  extend: separatorStyles,
-  variants: {
-    orientation: {
-      // Unless `className` sets a height, which `items-*` on the parent then places.
-      vertical: { base: 'not-[[class^="h-"]]:not-[[class*="_h-"]]:self-stretch' },
-    },
-  },
-});
-
-const styles = separator();
+const styles = separatorStyles();
 
 type SeparatorProps = React.ComponentProps<typeof SeparatorPrimitive>;
 

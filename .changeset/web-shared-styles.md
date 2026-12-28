@@ -21,3 +21,6 @@ The components that also exist on React Native take the styles both packages sha
 - Beside a `sm` control, every addon sits 2px further from the edge, as in the other sizes.
 - `Popover.Title` no longer has a `data-variant` attribute: target its `data-slot`.
 - A plain size class on `Separator`, such as `h-0.5` or `w-24`, replaces its own size.
+- **Breaking:** a vertical `Separator` always stretches. One with its own height, such as `h-4`, needs `self-center` too, as on React Native.
+- A `Dialog` or `AlertDialog` taller than the window scrolls inside itself. Without a `Dialog.Panel`, it used to scroll as a whole, past the edges of the window.
+- At a lower snap point, a `BottomSheet` without a footer keeps a focused field on screen. A short one with a footer keeps its height.

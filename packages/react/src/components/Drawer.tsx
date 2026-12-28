@@ -36,7 +36,8 @@ const drawerVariants = tv({
     ],
     closeButton: 'top-3',
     description: 'text-pretty wrap-anywhere',
-    footer: 'mt-auto',
+    // The popup's inner corners, which its variant sets.
+    footer: ['mt-auto rounded-br-(--drawer-corner-right) rounded-bl-(--drawer-corner-left)'],
     header: 'pt-6',
     panel: 'min-h-0 flex-1 overflow-y-auto overscroll-contain first:mt-0',
     panelContent: 'first:pt-6',
@@ -69,13 +70,12 @@ const drawerVariants = tv({
       attached: {
         popup: [
           edgeFill,
-          'rounded-l-2xl border-l [--corner:calc(var(--radius-2xl)-1px)]',
+          'rounded-l-2xl border-l [--drawer-corner-left:calc(var(--radius-2xl)-1px)]',
           'data-[swipe-direction=left]:rounded-l-none',
           'data-[swipe-direction=left]:rounded-r-2xl',
           'data-[swipe-direction=left]:border-l-0 data-[swipe-direction=left]:border-r',
-          '**:data-[slot=drawer-footer]:rounded-bl-(--corner)',
-          'data-[swipe-direction=left]:**:data-[slot=drawer-footer]:rounded-bl-none',
-          'data-[swipe-direction=left]:**:data-[slot=drawer-footer]:rounded-br-(--corner)',
+          'data-[swipe-direction=left]:[--drawer-corner-left:0px]',
+          'data-[swipe-direction=left]:[--drawer-corner-right:calc(var(--radius-2xl)-1px)]',
         ],
       },
       // Floats inside the viewport, `--inset` away from its edges.
@@ -84,7 +84,8 @@ const drawerVariants = tv({
           drawer.inset,
           'my-(--inset) mr-(--inset) rounded-2xl border',
           'data-[swipe-direction=left]:mr-0 data-[swipe-direction=left]:ml-(--inset)',
-          '**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]',
+          '[--drawer-corner-left:calc(var(--radius-2xl)-1px)]',
+          '[--drawer-corner-right:calc(var(--radius-2xl)-1px)]',
         ],
       },
       straight: {

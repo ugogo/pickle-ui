@@ -2,18 +2,8 @@ import { separatorStyles } from '@pickle-ui/core/styles/separator';
 import { View } from 'react-native';
 
 import { cn } from '../lib/cn';
-import { tv } from '../lib/tv';
 
-const separator = tv({
-  extend: separatorStyles,
-  variants: {
-    orientation: {
-      vertical: { base: 'self-stretch' },
-    },
-  },
-});
-
-const styles = separator();
+const styles = separatorStyles();
 
 export type SeparatorProps = React.ComponentProps<typeof View> & {
   orientation?: 'horizontal' | 'vertical';

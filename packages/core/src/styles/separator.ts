@@ -8,7 +8,7 @@ export const separatorStyles = tv({
   variants: {
     orientation: {
       horizontal: { base: 'h-px w-full' },
-      vertical: { base: 'w-px' },
+      vertical: { base: 'w-px self-stretch' },
     },
   },
 });
