@@ -258,7 +258,7 @@ export const Default: StoryDefinition = {
  */
 export const WithForm: StoryDefinition = {
   render: () => {
-    const [open, setOpen] = React.useState(false);
+    const [isOpen, setOpen] = React.useState(false);
     const form = useForm({
       defaultValues: { name: 'Ada Lovelace', username: 'ada' },
       resolver: zodResolver(
@@ -276,7 +276,7 @@ export const WithForm: StoryDefinition = {
     };
 
     return (
-      <Dialog onOpenChange={handleOpenChange} open={open}>
+      <Dialog onOpenChange={handleOpenChange} open={isOpen}>
         <Dialog.Trigger className="self-start" variant="outline">
           Edit profile
         </Dialog.Trigger>

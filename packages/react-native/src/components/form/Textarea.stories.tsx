@@ -74,7 +74,7 @@ export const InForm: StoryDefinition = {
         }),
       ),
     });
-    const [saved, setSaved] = React.useState(false);
+    const [isSaved, setSaved] = React.useState(false);
 
     return (
       <Form className="max-w-md" form={form} onSubmit={() => setSaved(true)}>
@@ -82,7 +82,7 @@ export const InForm: StoryDefinition = {
           <Form.Textarea placeholder="Tell us about yourself" />
         </Form.Field>
         <Form.Button>Save bio</Form.Button>
-        {saved ? <Text tone="muted">Bio saved.</Text> : null}
+        {isSaved ? <Text tone="muted">Bio saved.</Text> : null}
       </Form>
     );
   },

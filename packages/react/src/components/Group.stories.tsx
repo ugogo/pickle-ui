@@ -50,7 +50,7 @@ const PATTERN_ROWS = [
 ];
 
 function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const disabled = column.key === 'disabled';
+  const isDisabled = column.key === 'disabled';
 
   if (row.key === 'vertical') {
     return (
@@ -59,7 +59,7 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
           <Button.Icon icon={IconZoomIn} />
         </Button>
         <Group.Separator orientation="horizontal" />
-        <Button aria-label="Zoom out" disabled={disabled} size="icon" variant="outline">
+        <Button aria-label="Zoom out" disabled={isDisabled} size="icon" variant="outline">
           <Button.Icon icon={IconZoomOut} />
         </Button>
       </Group>
@@ -69,7 +69,7 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   if (row.key === 'split') {
     return (
       <Group aria-label="Repository actions">
-        <Button disabled={disabled} variant="outline">
+        <Button disabled={isDisabled} variant="outline">
           <Button.Icon icon={IconGitFork} />
           Fork
           <Badge variant="secondary">48</Badge>
@@ -87,9 +87,9 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
       <Group aria-label="Website" className="w-full max-w-xs">
         <Group.Text>https://</Group.Text>
         <Group.Separator />
-        <Input aria-label="Domain" disabled={disabled} placeholder="example.com" />
+        <Input aria-label="Domain" disabled={isDisabled} placeholder="example.com" />
         <Group.Separator />
-        <Button disabled={disabled} variant="outline">
+        <Button disabled={isDisabled} variant="outline">
           Visit
         </Button>
       </Group>
@@ -100,7 +100,7 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     <Group aria-label="Full name" className="w-full max-w-xs">
       <Input aria-label="First name" placeholder="First name" />
       <Group.Separator />
-      <Input aria-label="Last name" disabled={disabled} placeholder="Last name" />
+      <Input aria-label="Last name" disabled={isDisabled} placeholder="Last name" />
     </Group>
   );
 }

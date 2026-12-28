@@ -83,7 +83,7 @@ export const Default: StoryDefinition = {
 /** `open` and `onOpenChange` control the popover, here to close it once the name is saved. */
 export const Controlled: StoryDefinition = {
   render: () => {
-    const [open, setOpen] = React.useState(false);
+    const [isOpen, setOpen] = React.useState(false);
     const [name, setName] = React.useState('Weeknights');
     const [draft, setDraft] = React.useState(name);
 
@@ -93,7 +93,7 @@ export const Controlled: StoryDefinition = {
           setOpen(next);
           if (next) setDraft(name);
         }}
-        open={open}
+        open={isOpen}
       >
         <Popover.Trigger className="self-start" variant="outline">
           {name}

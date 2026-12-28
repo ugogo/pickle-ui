@@ -102,13 +102,13 @@ describe('stories', () => {
       const sections = [...review.matchAll(/<Story\.Section[^>]*title="([^"]+)"/g)].map(
         ([, title]) => title,
       );
-      const valid =
+      const isValid =
         review.includes("tags: ['!autodocs']") &&
         review.includes('<Story.Matrix') &&
         // Each title once, in the order of `SECTIONS`.
         sections.join() === SECTIONS.filter((title) => sections.includes(title)).join();
 
-      return valid ? [] : [`${file}: ${sections.join(', ') || 'no section'}`];
+      return isValid ? [] : [`${file}: ${sections.join(', ') || 'no section'}`];
     });
 
     expect(broken).toEqual([]);

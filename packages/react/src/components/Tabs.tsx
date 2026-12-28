@@ -81,11 +81,15 @@ function revealActiveTab(list: HTMLElement) {
 
 /** A number beside a tab's label, such as the items its panel lists. */
 function TabsCount({ className, ...props }: TabsCountProps) {
-  const selected = React.use(TabSelectedContext);
+  const isSelected = React.use(TabSelectedContext);
 
   return (
     <span
-      className={cn(styles.count({ selected }), styles.countLabel({ selected }), className)}
+      className={cn(
+        styles.count({ selected: isSelected }),
+        styles.countLabel({ selected: isSelected }),
+        className,
+      )}
       data-slot="tabs-count"
       {...props}
     />

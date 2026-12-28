@@ -121,7 +121,8 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - Parts built on Base UI get `render` for free. Plain parts that need it use `useRender` with `mergeProps` from `@base-ui/react`.
 - **Props**: each part takes the props of the element or Base UI part it renders (`React.ComponentProps<'div'>`, `React.ComponentProps<typeof PopoverPrimitive.Trigger>`) plus its own, and spreads the rest onto it. `ref` is a regular prop; never use `forwardRef`. State props follow Base UI's names: `open` / `defaultOpen` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `disabled`.
 - **Prop names**: destructure props in the declaration, never into a new variable, and never rename one to `<name>Prop`. A prop whose name the part gives to a derived value stays in the rest, `props`, and is read as `props.<name>`; a hook takes `props` and reads it the same way. A prop that must stay out of the spread keeps its name, and the derived value gets another (`isChecked`).
-- **Conditions**: name a condition in a `const` when the part tests it twice, or converts it with `Boolean` and tests it again (`const labelled = Boolean(label)`).
+- **Conditions**: name a condition in a `const` when the part tests it twice, or converts it with `Boolean` and tests it again (`const isLabelled = Boolean(label)`).
+- **Booleans**: a boolean variable starts with `is` or `has` (`isDisabled`, `hasCloseButton`), whether it holds a condition, a context or a state. A state's setter leaves the prefix out: `const [isOpen, setOpen] = useState(false)`. Props, `tv` variants and the fields of an object keep their names (`open`, `disabled`).
 - **Context**: read each context with `use` into its own `const` at the top of the part (`const hostName = use(PortalHostNameContext)`), never inline in JSX, a condition or another call.
 - **Styling**:
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
@@ -147,7 +148,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
     - Never set 500 on running text: a font without that weight falls back to 400 or 700 on Android.
   - `className` styles the element a part renders. An element it renders inside, which has no part of its own, is styled through `classNames`, keyed by slot (`classNames={{ label: '…' }}`). Never add a `<slot>ClassName` prop.
     - On the web, `classNames` is only for a facade that renders several nested parts from one set of props (`Slider`, `ScrollArea`, `Table`). Elsewhere consumers reach a part from `className`, through its `data-slot` (`*:data-[slot=switch-thumb]:bg-info`). React Native has no such selector, so every component there takes `classNames`.
-    - React Native's own props keep their names: `contentContainerClassName` on a part that scrolls.
+    - Uniwind's own props keep their names: `contentContainerClassName` on a part that scrolls.
 - **Overlays** (Popover, Dialog, Menu, Tooltip…): `Content` owns the portal, the positioner or backdrop, and the popup, so consumers write `<X.Content>` and nothing else. It accepts the positioner's `side`, `align`, `sideOffset` and `alignOffset` with the library's defaults.
 - **`'use client'`**: add it only to modules that call hooks, create context, or attach event handlers themselves. Base UI parts carry their own directive, so thin wrappers stay server-safe and their compound parts work from React Server Components.
 - **Accessibility**: icon-only controls require an accessible name (`aria-label`); text visible only to screen readers is part of the component, not left to the consumer. Built-in strings are English defaults that a prop can replace (a `closeLabel` prop, the `aria-label` of a status), so apps in other languages never fork a component.
@@ -192,7 +193,7 @@ Models to copy: `Alert` (one example, one matrix), `Dialog` (an overlay drawn op
   - They are the examples of record: `src` ships, and the agent skills send consumers to them.
   - Write the JSX out in `render`, with the public API only and realistic content. No `Story.*`, no helper component, no module-level data: the example reads on its own.
   - The exception is an example about a component of the consumer's own (`Select`'s `CustomItems`): that component sits right above it.
-  - State lives in the render function: `render: () => { const [open, setOpen] = React.useState(false); … }`.
+  - State lives in the render function: `render: () => { const [isOpen, setOpen] = React.useState(false); … }`.
   - A component without parts writes `Default` with `args`, so Controls drive it.
 - **`Review`** comes last, with `tags: ['!autodocs']` so the docs page leaves it out. It is the page for visual review and visual regression, and has one shape in every file.
   - It is a `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width, and sets `parameters: { layout: 'fullscreen' }`. The meta sets no layout.

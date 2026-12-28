@@ -101,12 +101,12 @@ function SliderMarks({
   return (
     <div aria-hidden className={cn(styles.marks(), className)} data-slot="slider-marks" {...props}>
       {ticks.map((tick, index) => {
-        const showLabel = index % labelInterval === 0;
+        const hasLabel = index % labelInterval === 0;
 
         return (
           <span className={styles.mark()} key={tick}>
-            <span className={styles.markTick({ showLabel })} />
-            <span className={styles.markLabel({ showLabel })}>{tick}</span>
+            <span className={styles.markTick({ showLabel: hasLabel })} />
+            <span className={styles.markLabel({ showLabel: hasLabel })}>{tick}</span>
           </span>
         );
       })}

@@ -97,7 +97,7 @@ export const InForm: StoryDefinition = {
         }),
       ),
     });
-    const [accepted, setAccepted] = React.useState(false);
+    const [isAccepted, setAccepted] = React.useState(false);
 
     return (
       <Form className="max-w-md" form={form} onSubmit={() => setAccepted(true)}>
@@ -105,7 +105,7 @@ export const InForm: StoryDefinition = {
           <Form.Checkbox label="I agree to the terms of service" />
         </Form.Field>
         <Form.Button>Continue</Form.Button>
-        {accepted ? <Text tone="muted">Terms accepted.</Text> : null}
+        {isAccepted ? <Text tone="muted">Terms accepted.</Text> : null}
       </Form>
     );
   },

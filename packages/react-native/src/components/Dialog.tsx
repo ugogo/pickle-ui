@@ -77,7 +77,7 @@ function DialogContent({
   size = 'md',
   ...props
 }: DialogContentProps) {
-  const disablePointerDismissal = use(PointerDismissalContext);
+  const isPointerDismissalDisabled = use(PointerDismissalContext);
   const hostName = use(PortalHostNameContext);
   const { forceMount, open, progress } = useDialogMotion();
 
@@ -85,7 +85,7 @@ function DialogContent({
     <Portal forceMount={forceMount} hostName={hostName} {...portalProps}>
       <Overlay
         className={styles.overlay()}
-        closeOnPress={!disablePointerDismissal}
+        closeOnPress={!isPointerDismissalDisabled}
         forceMount={forceMount}
         // Lets presses through while it animates out.
         style={open ? undefined : { pointerEvents: 'none' }}
@@ -98,7 +98,7 @@ function DialogContent({
             // The web's outside press, which `closeOnPress` doesn't reach. A DOM event, which the
             // native build's types leave out.
             onInteractOutside={(event) => {
-              if (disablePointerDismissal)
+              if (isPointerDismissalDisabled)
                 (event as { preventDefault: () => void }).preventDefault();
               onInteractOutside?.(event);
             }}
@@ -143,9 +143,14 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
 }
 
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
-  const showCloseButton = use(DialogCloseButtonContext);
+  const hasCloseButton = use(DialogCloseButtonContext);
 
-  return <View className={cn(styles.header({ showCloseButton }), className)} {...props} />;
+  return (
+    <View
+      className={cn(styles.header({ showCloseButton: hasCloseButton }), className)}
+      {...props}
+    />
+  );
 }
 
 /**

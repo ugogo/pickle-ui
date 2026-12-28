@@ -165,7 +165,7 @@ function InputGroupInput({
   ...props
 }: InputGroupInputProps) {
   const group = useInputGroup('Input');
-  const divided = use(DividedContext);
+  const isDivided = use(DividedContext);
   const { inputs, setInputStates } = group;
   const id = useId();
 
@@ -181,7 +181,7 @@ function InputGroupInput({
     <Input
       className={cn(
         styles.input({
-          divided,
+          divided: isDivided,
           hasInlineEnd: group.hasInlineEnd,
           hasInlineStart: group.hasInlineStart,
           size,
@@ -201,7 +201,7 @@ function InputGroupInput({
 }
 
 function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: InputGroupProps) {
-  const [focused, setFocused] = useState(false);
+  const [isFocused, setFocused] = useState(false);
   const [inputStates, setInputStates] = useState<InputStates>(() => new Map());
   const [inputs] = useState<InputGroupContextValue['inputs']>(() => new Map());
   const parts = sortChildren(children);
@@ -218,8 +218,8 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
   );
   const hasBlock = parts['block-start'].length > 0 || parts['block-end'].length > 0;
   const states = [...inputStates.values()];
-  const disabled = states.some((state) => state?.disabled);
-  const invalid = states.some((state) => state?.invalid);
+  const isDisabled = states.some((state) => state?.disabled);
+  const isInvalid = states.some((state) => state?.invalid);
   const fields = parts.field.filter((child) => isValidElement(child));
   const firstInput = fields.find((child) => child.type !== InputGroupText);
   const row = [
@@ -236,8 +236,8 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
     <InputGroupContext value={context}>
       <View
         className={cn(
-          field({ disabled, invalid }).frame(),
-          styles.base({ focused, hasBlock, invalid }),
+          field({ disabled: isDisabled, invalid: isInvalid }).frame(),
+          styles.base({ focused: isFocused, hasBlock, invalid: isInvalid }),
           className,
         )}
         onBlur={(event) => {

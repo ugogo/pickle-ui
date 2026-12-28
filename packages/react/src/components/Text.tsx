@@ -76,11 +76,11 @@ export type TextProps = Omit<VariantProps<typeof textVariants>, 'inline'> &
 /** Every text of an app: headings, body, small print and inline code. */
 function Text({ as, className, tone, truncate, variant = 'body', weight, ...props }: TextProps) {
   const Component = as ?? variantElement[variant];
-  const inline = Component === 'code' || Component === 'span';
+  const isInline = Component === 'code' || Component === 'span';
 
   return (
     <Component
-      className={cn(textVariants({ inline, tone, truncate, variant, weight }), className)}
+      className={cn(textVariants({ inline: isInline, tone, truncate, variant, weight }), className)}
       data-slot="text"
       data-tone={tone}
       data-truncate={truncate ? '' : undefined}
