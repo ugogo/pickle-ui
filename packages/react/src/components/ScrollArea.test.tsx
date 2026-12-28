@@ -12,6 +12,15 @@ describe('ScrollArea', () => {
     );
   });
 
+  it('styles its viewport and content through classNames', () => {
+    const { container } = render(
+      <ScrollArea classNames={{ content: 'p-4', viewport: 'max-h-40' }}>Versions</ScrollArea>,
+    );
+
+    expect(container.querySelector('[data-slot="scroll-area-content"]')).toHaveClass('p-4');
+    expect(container.querySelector('[data-slot="scroll-area-viewport"]')).toHaveClass('max-h-40');
+  });
+
   it('keeps low-level parts available for custom composition', () => {
     const { container } = render(
       <ScrollArea.Root>

@@ -59,7 +59,7 @@ export type ButtonProps = ButtonVariants &
      * an `accessibilityLabel`.
      */
     children: React.ReactNode;
-    labelClassName?: string;
+    classNames?: Partial<Record<'label', string>>;
     /** Shows a spinner in place of the content and disables the button. */
     loading?: boolean;
   };
@@ -71,8 +71,8 @@ function ButtonIcon(props: ButtonIconProps) {
 function ButtonRoot({
   children,
   className,
+  classNames,
   disabled,
-  labelClassName,
   loading = false,
   size = 'md',
   variant = 'default',
@@ -105,7 +105,7 @@ function ButtonRoot({
           ) : null}
           <IconLook
             icon={styles.icon({ loading })}
-            label={cn(styles.label({ loading, pressed }), labelClassName)}
+            label={cn(styles.label({ loading, pressed }), classNames?.label)}
           >
             {children}
           </IconLook>

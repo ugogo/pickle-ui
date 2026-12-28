@@ -9,6 +9,9 @@ The components that also exist on the web take the styles both packages share fr
 - A pressed destructive `Menu.Item` is darker in dark mode.
 - Rows of `Menu` and `Autocomplete`, and the titles of `Dialog`, `AlertDialog`, `BottomSheet` and `Popover`, use the `popover-foreground` color, not `foreground`.
 - Beside an inline addon, the text of an `InputGroup.Input` starts 2px closer to it in `sm` and 2px further in `lg`.
+- **Breaking:** every inner part is styled through `classNames`. `labelClassName` on `Button`, `Badge`, `Tabs.Tab` and `Tabs.Count` becomes `classNames={{ label }}`.
+- `Checkbox` takes its corners from the radius scale, so they follow an app's `--radius`. They stay 4px by default.
+- **Breaking:** `rounded-xs` joins the radius scale, at `--radius` minus 6px: 4px by default, where Tailwind's was 2px.
 - An indeterminate `Checkbox` keeps the shadow of an unchecked one.
 - The error border of a `RadioGroup.Item` is softer in dark mode.
 - In a browser, every disabled `Menu` row fades. Only some did.

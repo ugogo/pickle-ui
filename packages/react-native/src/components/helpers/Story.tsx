@@ -126,6 +126,9 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
   rows,
   title,
 }: ComponentMatrixProps<Column, Row>) {
+  const lastColumn = columns.length - 1;
+  const lastRow = rows.length - 1;
+
   return (
     <View>
       {title ? (
@@ -145,7 +148,7 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
               <View
                 className={cn(
                   'border-border bg-muted/30 min-w-32 flex-1 border-b p-3',
-                  columnIndex < columns.length - 1 && 'border-r',
+                  columnIndex < lastColumn && 'border-r',
                 )}
                 key={column.key}
               >
@@ -164,7 +167,7 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
               <View
                 className={cn(
                   'border-border bg-background/80 w-40 border-r p-3',
-                  rowIndex < rows.length - 1 && 'border-b',
+                  rowIndex < lastRow && 'border-b',
                 )}
               >
                 <Text className="text-sm font-medium">{row.label}</Text>
@@ -179,8 +182,8 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
                   className={cn(
                     'border-border bg-background/55 min-h-24 min-w-32 flex-1 items-center',
                     'justify-center p-4',
-                    rowIndex < rows.length - 1 && 'border-b',
-                    columnIndex < columns.length - 1 && 'border-r',
+                    rowIndex < lastRow && 'border-b',
+                    columnIndex < lastColumn && 'border-r',
                     cellClassName,
                   )}
                   key={`${row.key}-${column.key}`}

@@ -42,7 +42,7 @@ const tabHitSlop = { bottom: 6, top: 6 };
 
 export type TabsCountProps = React.ComponentProps<typeof View> & {
   children: React.ReactNode;
-  labelClassName?: string;
+  classNames?: Partial<Record<'label', string>>;
 };
 
 export type TabsListProps = React.ComponentProps<typeof ScrollView>;
@@ -64,17 +64,17 @@ export type TabsProps = React.ComponentProps<typeof View> & {
 export type TabsTabProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
   /** Text is wrapped in the label; other children, such as a `Tabs.Count`, render as they are. */
   children: React.ReactNode;
-  labelClassName?: string;
+  classNames?: Partial<Record<'label', string>>;
   value: string;
 };
 
 /** A number beside a tab's label, such as the items its panel lists. */
-function TabsCount({ children, className, labelClassName, ...props }: TabsCountProps) {
+function TabsCount({ children, className, classNames, ...props }: TabsCountProps) {
   const selected = use(TabSelectedContext);
 
   return (
     <View className={cn(styles.count({ selected }), className)} {...props}>
-      <Text className={cn(styles.countLabel({ selected }), labelClassName)}>{children}</Text>
+      <Text className={cn(styles.countLabel({ selected }), classNames?.label)}>{children}</Text>
     </View>
   );
 }
@@ -144,8 +144,8 @@ function TabsRoot({
 function TabsTab({
   children,
   className,
+  classNames,
   disabled,
-  labelClassName,
   onPress,
   ref,
   value,
@@ -155,6 +155,7 @@ function TabsTab({
   if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
 
   const active = use(TabsValueContext) === value;
+  const isDisabled = Boolean(disabled);
   const strip = use(TabStripContext);
   const tab = useRef<ViewInstance>(null);
 
@@ -166,11 +167,11 @@ function TabsTab({
   return (
     <Pressable
       aria-selected={active}
-      className={cn(styles.tab({ disabled: Boolean(disabled), selected: active }), className)}
+      className={cn(styles.tab({ disabled: isDisabled, selected: active }), className)}
       // For inspection, as Base UI sets them on the web.
       data-active={active || undefined}
-      data-disabled={disabled || undefined}
-      disabled={disabled}
+      data-disabled={isDisabled || undefined}
+      disabled={isDisabled}
       hitSlop={tabHitSlop}
       onPress={(event) => {
         onPress?.(event);
@@ -181,7 +182,7 @@ function TabsTab({
       {...props}
     >
       <TabSelectedContext value={active}>
-        {labelText(children, cn(styles.tabLabel({ selected: active }), labelClassName))}
+        {labelText(children, cn(styles.tabLabel({ selected: active }), classNames?.label))}
       </TabSelectedContext>
     </Pressable>
   );

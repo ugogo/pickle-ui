@@ -148,23 +148,24 @@ export function hslToHsv(hsl: HSLValue, alpha: number): HSVColorValue {
 /** Takes HSV, so that the `hsl()` and `hsb()` texts match it. */
 export function colorToString(hsv: HSVColorValue, format: ColorFormat): string {
   const color = hsvToRgb(hsv);
+  const isTranslucent = color.a < 1;
 
   switch (format) {
     case 'hex':
       return rgbToHex(color);
     case 'rgb':
-      return color.a < 1
+      return isTranslucent
         ? `rgba(${color.r}, ${color.g}, ${color.b}, ${color.a})`
         : `rgb(${color.r}, ${color.g}, ${color.b})`;
     case 'hsl': {
       const hsl = hsvToHsl(hsv);
-      return color.a < 1
+      return isTranslucent
         ? `hsla(${hsl.h}, ${hsl.s}%, ${hsl.l}%, ${color.a})`
         : `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
     }
     case 'hsb': {
       const channels = `${Math.round(hsv.h)}, ${Math.round(hsv.s)}%, ${Math.round(hsv.v)}%`;
-      return color.a < 1 ? `hsba(${channels}, ${color.a})` : `hsb(${channels})`;
+      return isTranslucent ? `hsba(${channels}, ${color.a})` : `hsb(${channels})`;
     }
     default:
       return rgbToHex(color);

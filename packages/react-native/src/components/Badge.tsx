@@ -20,7 +20,7 @@ export type BadgeProps = React.ComponentProps<typeof View> &
   VariantProps<typeof badge> & {
     /** Text is wrapped in the label, and `Badge.Icon` takes its color. */
     children: React.ReactNode;
-    labelClassName?: string;
+    classNames?: Partial<Record<'label', string>>;
   };
 
 function BadgeIcon(props: BadgeIconProps) {
@@ -30,7 +30,7 @@ function BadgeIcon(props: BadgeIconProps) {
 function BadgeRoot({
   children,
   className,
-  labelClassName,
+  classNames,
   size = 'md',
   variant = 'default',
   ...props
@@ -39,7 +39,7 @@ function BadgeRoot({
 
   return (
     <View className={cn(styles.base(), className)} {...props}>
-      <IconLook icon={styles.icon()} label={cn(styles.label(), labelClassName)}>
+      <IconLook icon={styles.icon()} label={cn(styles.label(), classNames?.label)}>
         {children}
       </IconLook>
     </View>

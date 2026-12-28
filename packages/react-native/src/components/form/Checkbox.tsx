@@ -61,7 +61,7 @@ export type CheckboxProps = Omit<
 > & {
   checked?: boolean;
   /** Class overrides for the row around the box and label, the check and the label. */
-  classNames?: { field?: string; indicator?: string; label?: string };
+  classNames?: Partial<Record<'field' | 'indicator' | 'label', string>>;
   defaultChecked?: boolean;
   disabled?: boolean;
   /** Shows a minus instead of the check, for a partly selected group. */
@@ -93,15 +93,14 @@ export function Checkbox({
   ...props
 }: CheckboxProps) {
   const [isChecked, setChecked] = useControllableState(checked, defaultChecked, onCheckedChange);
+  const labelled = Boolean(label);
+
   return (
     <Pressable
       aria-checked={indeterminate ? 'mixed' : isChecked}
-      className={cn(
-        styles.field({ labelled: Boolean(label) }),
-        label ? classNames?.field : undefined,
-      )}
+      className={cn(styles.field({ labelled }), labelled && classNames?.field)}
       disabled={disabled}
-      hitSlop={label ? fieldHitSlop[size] : boxHitSlop[size]}
+      hitSlop={labelled ? fieldHitSlop[size] : boxHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
         setChecked(!isChecked);
@@ -112,13 +111,13 @@ export function Checkbox({
       <CheckboxBox
         checked={isChecked}
         className={className}
+        classNames={classNames}
         disabled={disabled}
         indeterminate={indeterminate}
-        indicatorClassName={classNames?.indicator}
         invalid={invalid}
         size={size}
       />
-      {label ? (
+      {labelled ? (
         <FormLabel className={cn(styles.label(), classNames?.label)}>{label}</FormLabel>
       ) : null}
     </Pressable>
@@ -129,17 +128,17 @@ export function Checkbox({
 export function CheckboxBox({
   checked,
   className,
+  classNames,
   disabled,
   indeterminate,
-  indicatorClassName,
   invalid,
   size,
   ...props
 }: Omit<React.ComponentProps<typeof View>, 'children'> & {
   checked: boolean;
+  classNames?: Partial<Record<'indicator', string>>;
   disabled: boolean;
   indeterminate: boolean;
-  indicatorClassName?: string;
   invalid: boolean;
   size: 'md' | 'sm';
 }) {
@@ -183,12 +182,12 @@ export function CheckboxBox({
             className={styles.tick()}
             style={{ height: side, transform: [{ translateX: contentX }], width: side }}
           >
-            <View className={cn(styles.check({ size }), indicatorClassName)} />
+            <View className={cn(styles.check({ size }), classNames?.indicator)} />
           </Animated.View>
         </Animated.View>
       </Animated.View>
       <Pop visible={indeterminate}>
-        <View className={cn(styles.minus({ size }), indicatorClassName)} />
+        <View className={cn(styles.minus({ size }), classNames?.indicator)} />
       </Pop>
     </View>
   );

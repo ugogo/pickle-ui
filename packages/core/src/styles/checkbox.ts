@@ -5,9 +5,9 @@ export const checkboxStyles = tv({
   slots: {
     base: [
       'border-input bg-background relative shrink-0 items-center justify-center',
-      'rounded-[.25rem] border shadow-xs',
+      'rounded-xs border shadow-xs',
     ],
-    indicator: 'absolute -inset-px flex items-center justify-center rounded-[.25rem]',
+    indicator: 'absolute -inset-px flex items-center justify-center rounded-xs',
   },
   variants: {
     checked: {

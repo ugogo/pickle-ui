@@ -82,7 +82,7 @@ text on it, which also works as colored text on a neutral surface.
 | `--destructive`, `--info`, `--success`, `--warning` | Solid status fills, borders, and rings. Each has a `-foreground` for the text on the fill. |
 | `--destructive-subtle`, `--info-subtle`, …          | Tinted status surfaces. Each has a `-subtle-foreground` for the text on the tint.          |
 | `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                        |
-| `--radius`                                          | Base radius. `rounded-sm` through `rounded-2xl` derive from it.                            |
+| `--radius`                                          | Base radius. `rounded-xs` through `rounded-2xl` derive from it.                            |
 | `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.    |
 | `--font-sans`, `--font-heading`, `--font-mono`      | Font stacks. Declare them in your `@theme` block.                                          |
 
@@ -177,8 +177,9 @@ it:
 </div>
 ```
 
-`Slider` renders four nested parts, so it takes a `classNames` object with
-`control`, `indicator`, `thumb` and `track`:
+Three components render nested parts from one set of props, so they take a
+`classNames` object: `Slider` (`control`, `indicator`, `thumb`, `track`),
+`ScrollArea` (`content`, `viewport`) and `Table` (`container`):
 
 ```tsx
 <Slider

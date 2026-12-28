@@ -143,8 +143,11 @@ under **Breaking**.
   declare them in your own stylesheet.
 - **Slot class props.** `thumbClassName` and `trackClassName` on `Slider`
   become `classNames={{ thumb, track }}`. `labelClassName` on `Checkbox`,
-  `Switch` and `RadioGroup.Item`, and `classNames` everywhere but on `Slider`,
-  become [`data-slot` classes](skills/pickle-ui-react/references/theming.md#2-pass-classname).
+  `Switch` and `RadioGroup.Item`, and `classNames` on `Button`, `Checkbox`,
+  `RadioGroup.Item`, `Select` and `Switch`, become [`data-slot` classes](skills/pickle-ui-react/references/theming.md#2-pass-classname).
+  `contentClassName` and `viewportClassName` on `ScrollArea` become
+  `classNames={{ content, viewport }}`, and `containerClassName` on `Table`
+  becomes `classNames={{ container }}`.
 - **Input and Textarea.** Each renders one element, without a wrapper.
   `className` and `data-size` sit on the `input` or the `textarea`.
   `[data-slot='input-control']` becomes `[data-slot='input']`, and
