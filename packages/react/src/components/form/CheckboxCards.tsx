@@ -1,3 +1,5 @@
+'use client';
+
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
 import { Field } from '@base-ui/react/field';
 import { checkboxStyles } from '@pickle-ui/core/styles/checkbox';
@@ -13,16 +15,14 @@ import { CheckboxGroup, type CheckboxGroupProps } from './CheckboxGroup';
 const checkboxCards = tv({
   extend: optionCardStyles,
   slots: {
-    // The box of a `Checkbox`, centered on the card's first line of `text-sm`. It fills as
-    // `Checkbox` does, then its check draws from its start.
+    // Centered on the card's first line of `text-sm`. It fills as `Checkbox` does, then its check
+    // draws from its start.
     indicator: [
-      checkboxStyles().base({ checked: false, size: 'md' }),
       'text-primary-foreground mt-px inline-flex shrink-0',
       'transition-[background-color,border-color]',
       'duration-(--duration-short) ease-out-strong',
       'motion-reduce:transition-none',
       'data-checked:border-primary data-checked:bg-primary data-checked:shadow-none',
-      'dark:data-checked:bg-primary',
       'data-indeterminate:text-foreground',
     ],
     // Tabler's check path is 21.2 units long: a 24-unit dash offset by 25 hides it. Unchecking
@@ -41,6 +41,8 @@ const checkboxCards = tv({
   },
 });
 
+/** The box of a `Checkbox`. */
+const checkbox = checkboxStyles();
 const styles = checkboxCards();
 
 type CheckboxCardsIndicatorProps = Omit<
@@ -59,7 +61,11 @@ function CheckboxCardsIndicator({
 }: CheckboxCardsIndicatorProps) {
   return (
     <CheckboxPrimitive.Indicator
-      className={cn(styles.indicator(), className)}
+      className={cn(
+        ({ checked, indeterminate }: CheckboxPrimitive.Indicator.State) =>
+          cn(checkbox.base({ checked: checked && !indeterminate, size: 'md' }), styles.indicator()),
+        className,
+      )}
       data-slot="checkbox-card-indicator"
       // Mounted while unchecked, so the empty box shows.
       keepMounted={keepMounted}

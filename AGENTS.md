@@ -147,7 +147,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
     - Never set 500 on running text: a font without that weight falls back to 400 or 700 on Android.
   - `classNames` is only for a facade that renders several nested parts from one set of props (`Slider`). Elsewhere consumers reach a part from `className`, through its `data-slot` (`*:data-[slot=switch-thumb]:bg-info`). React Native has no such selector, so its components keep `classNames`.
 - **Overlays** (Popover, Dialog, Menu, Tooltip…): `Content` owns the portal, the positioner or backdrop, and the popup, so consumers write `<X.Content>` and nothing else. It accepts the positioner's `side`, `align`, `sideOffset` and `alignOffset` with the library's defaults.
-- **`'use client'`**: add it only to modules that call hooks, create context, or attach event handlers themselves. Base UI parts carry their own directive, so thin wrappers stay server-safe and their compound parts work from React Server Components.
+- **`'use client'`**: add it only to modules that call hooks, create context, attach event handlers, or pass Base UI a `className` function. Server Components are not a constraint for now: never keep a state out of the [shared `tv`](#shared-styling) to stay server-safe.
 - **Accessibility**: icon-only controls require an accessible name (`aria-label`); text visible only to screen readers is part of the component, not left to the consumer. Built-in strings are English defaults that a prop can replace (a `closeLabel` prop, the `aria-label` of a status), so apps in other languages never fork a component.
 - Use the shared `Text` component for headings and text content in exported components and Storybook stories instead of raw typography elements such as `h1`–`h6`, `p`, and `span`.
 
@@ -157,7 +157,6 @@ A component on both platforms declares its look once, in `packages/core/src/styl
 
 - A class goes in the shared `tv` unless one platform can't draw it: `hover:`, `data-*`, transitions and inner shadows on the web, `font-sans` on native labels.
 - A state both platforms draw is a variant (`Tabs`' `selected`, `disabled`), not a `data-*` class. The elements keep the attributes, for inspection: native sets the ones Base UI does. The web reads it in Base UI's `className` function: `className={cn(({ active }: TabsPrimitive.Tab.State) => styles.tab({ selected: active }), className)}`.
-- A module without `'use client'` (`Menu`, `Separator`, `RadioCards`) can't pass Base UI a `className` function: it renders in Server Components. There the web draws the state with a selector, and passes the shared variant a fixed value (`checked: false`). An omitted one also gets its `false` classes.
 - Each package extends it: `const button = tv({ extend: buttonStyles, slots: { … }, variants: { … } })`. An extension only adds: it never overrides or repeats a shared class.
 - Variants only the shared `tv` has come after the extension's own, so they win over them. A state that must win, such as native `RadioGroup`'s `invalid` over `checked`, goes in `compoundVariants`, which come last.
 - Keep web-only classes out of the shared file. Uniwind compiles every class in it, so they would grow the stylesheet of every native app.
