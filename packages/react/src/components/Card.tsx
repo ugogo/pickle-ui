@@ -12,32 +12,9 @@ import { type TextProps, textVariants } from './Text';
 const card = tv({
   extend: cardStyles,
   slots: {
-    action: 'col-start-2 row-span-2 row-start-1 inline-flex justify-self-end',
-    base: [
-      'text-card-foreground relative flex flex-col',
-      // Not the native `shadow-black/5`, which would also fade a `shadow-md` from `className`.
-      'shadow-xs/5',
-      'not-dark:bg-clip-padding',
-      'before:pointer-events-none before:absolute before:inset-0',
-      'before:rounded-[calc(var(--radius-2xl)-1px)]',
-      'before:shadow-[0_1px_--theme(--color-black/4%)]',
-      'dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
-      // The parts sit closer together. Each card sets all three, so a nested one keeps its own.
-      '[--card-inner:--spacing(6)]',
-      'has-[>[data-slot=card-content]]:[--card-inner:--spacing(4)]',
-      '[--card-top:--spacing(6)]',
-      'has-[>[data-slot=card-header]:not(.border-b)]:[--card-top:0px]',
-      '[--card-bottom:--spacing(6)]',
-      'has-[>[data-slot=card-footer]:not(.border-t)]:[--card-bottom:0px]',
-    ],
-    content: 'flex-1 pt-(--card-top) pb-(--card-bottom)',
-    footer: 'flex pt-(--card-inner) pb-6',
-    header: [
-      'grid auto-rows-min grid-rows-[auto_auto] items-start',
-      'pt-6 pb-(--card-inner)',
-      'has-data-[slot=card-action]:grid-cols-[1fr_auto]',
-    ],
-    title: 'leading-none',
+    action: 'col-start-2 row-span-2 row-start-1',
+    base: 'text-card-foreground',
+    header: 'grid items-start has-data-[slot=card-action]:grid-cols-[1fr_auto]',
   },
 });
 

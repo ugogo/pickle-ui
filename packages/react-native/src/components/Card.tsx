@@ -9,9 +9,7 @@ import { Text, type TextProps } from './Text';
 const card = tv({
   extend: cardStyles,
   slots: {
-    // The web's spacing around a `Card.Content`.
-    base: 'gap-4 py-6 shadow-xs shadow-black/5',
-    // Set here, not on the root: a view passes no text color down.
+    // On the root on the web: a view passes no text color down.
     title: 'text-card-foreground',
   },
   variants: {
@@ -75,9 +73,6 @@ function CardRoot({ className, ...props }: CardProps) {
   return <View className={styles.base({ className })} {...props} />;
 }
 
-// Keeps the type scale's line height where the web sets `leading-none`: iOS
-// clips a text's glyphs to its line box, and a heading font's ascenders rise
-// above a line as tall as its font size.
 function CardTitle({ className, ...props }: CardTitleProps) {
   return <Text className={styles.title({ className })} variant="h3" {...props} />;
 }
