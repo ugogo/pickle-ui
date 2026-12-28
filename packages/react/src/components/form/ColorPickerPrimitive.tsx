@@ -43,7 +43,7 @@ const colorPicker = tv({
     channelTrack: '[--track-end:right] rtl:[--track-end:left]',
     content: 'flex w-[340px] flex-col gap-4 p-4',
     hexInput: 'font-mono',
-    input: 'tabular-nums *:data-[slot=input]:not-first:border-s',
+    input: 'tabular-nums',
     swatch: 'box-border size-8 shrink-0 rounded-sm border shadow-sm',
   },
   variants: {
@@ -563,6 +563,7 @@ function ColorPickerInput({
           <NumberInput
             aria-label="Green color component (0-255)"
             {...fieldProps}
+            className="border-s"
             max={255}
             onValueChange={(g) => setColor({ ...color, g })}
             value={color.g}
@@ -570,6 +571,7 @@ function ColorPickerInput({
           <NumberInput
             aria-label="Blue color component (0-255)"
             {...fieldProps}
+            className="border-s"
             max={255}
             onValueChange={(b) => setColor({ ...color, b })}
             value={color.b}
@@ -588,6 +590,7 @@ function ColorPickerInput({
           <NumberInput
             aria-label="Saturation percentage (0-100)"
             {...fieldProps}
+            className="border-s"
             max={100}
             onValueChange={(s) => setHsl({ ...hsl, s })}
             value={hsl.s}
@@ -595,6 +598,7 @@ function ColorPickerInput({
           <NumberInput
             aria-label="Lightness percentage (0-100)"
             {...fieldProps}
+            className="border-s"
             max={100}
             onValueChange={(l) => setHsl({ ...hsl, l })}
             value={hsl.l}
@@ -613,6 +617,7 @@ function ColorPickerInput({
           <NumberInput
             aria-label="Saturation percentage (0-100)"
             {...fieldProps}
+            className="border-s"
             max={100}
             onValueChange={(s) => setHsv({ ...hsv, s })}
             value={hsv.s}
@@ -620,6 +625,7 @@ function ColorPickerInput({
           <NumberInput
             aria-label="Brightness percentage (0-100)"
             {...fieldProps}
+            className="border-s"
             max={100}
             onValueChange={(v) => setHsv({ ...hsv, v })}
             value={hsv.v}
@@ -630,6 +636,7 @@ function ColorPickerInput({
         <NumberInput
           aria-label="Alpha transparency percentage"
           {...fieldProps}
+          className="border-s"
           max={100}
           onValueChange={(alpha) => setHsv({ ...hsv, a: alpha / 100 })}
           placeholder="100"

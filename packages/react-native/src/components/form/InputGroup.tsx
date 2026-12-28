@@ -58,6 +58,9 @@ type InputStates = Map<string, null | Pick<InputProps, 'disabled' | 'invalid'>>;
 const InputGroupContext = createContext<InputGroupContextValue | null>(null);
 
 export type InputGroupAddonProps = React.ComponentProps<typeof Pressable> & {
+  /**
+   * Its side of the input, which sets its padding. After the input, set `inline-end` or `block-end`.
+   */
   align?: InputGroupAlign;
   /** Text is wrapped in a label, and `InputGroup.Icon` takes its color. */
   children?: ReactNode;

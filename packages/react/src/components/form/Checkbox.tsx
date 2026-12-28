@@ -14,7 +14,7 @@ const checkbox = tv({
   slots: {
     base: [
       field.control,
-      'group/checkbox cursor-pointer transition-shadow',
+      'cursor-pointer transition-shadow',
       'aria-invalid:border-destructive/36',
       'aria-invalid:focus-visible:border-destructive/64',
       'not-dark:bg-clip-padding',
@@ -28,8 +28,6 @@ const checkbox = tv({
       'ease-out-strong',
       '[stroke-dasharray:24]',
       'group-data-starting-style/checkbox-indicator:[stroke-dashoffset:25]',
-      'group-data-[size=md]/checkbox:size-3',
-      'group-data-[size=sm]/checkbox:size-2.5',
       'motion-reduce:transition-none',
       '[[data-indeterminate]_&]:hidden',
     ],
@@ -42,12 +40,13 @@ const checkbox = tv({
       'data-ending-style:opacity-0',
       'data-starting-style:opacity-0',
     ],
-    minus: [
-      'hidden',
-      'group-data-[size=md]/checkbox:size-3',
-      'group-data-[size=sm]/checkbox:size-2.5',
-      '[[data-indeterminate]_&]:block',
-    ],
+    minus: ['hidden', '[[data-indeterminate]_&]:block'],
+  },
+  variants: {
+    size: {
+      md: { check: 'size-3', minus: 'size-3' },
+      sm: { check: 'size-2.5', minus: 'size-2.5' },
+    },
   },
 });
 
@@ -93,8 +92,8 @@ function CheckboxControl({ className, size = 'md', ...props }: Omit<CheckboxProp
       >
         {/* Tabler's check path is 21.2 units long: a 24-unit dash offset by 25 hides it, round cap
             included, and easing the offset to 0 draws it from its start. */}
-        <IconCheck className={styles.check()} />
-        <IconMinus className={styles.minus()} />
+        <IconCheck className={styles.check({ size })} />
+        <IconMinus className={styles.minus({ size })} />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

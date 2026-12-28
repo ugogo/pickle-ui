@@ -9,7 +9,7 @@ import { InputGroup } from './InputGroup';
 
 type FormInputGroupProps = React.ComponentProps<typeof InputGroup>;
 
-function FormInputGroupInput(props: FormInputProps) {
+function FormInputGroupInput(props: Omit<FormInputProps, 'unstyled'>) {
   return <InputGroup.Input {...props} {...useFieldInput(props)} />;
 }
 
@@ -17,7 +17,7 @@ function FormInputGroupRoot(props: FormInputGroupProps) {
   return <InputGroup {...props} />;
 }
 
-function FormInputGroupTextarea(props: FormTextareaProps) {
+function FormInputGroupTextarea(props: Omit<FormTextareaProps, 'unstyled'>) {
   return <InputGroup.Textarea {...props} {...useFieldInput(props)} />;
 }
 

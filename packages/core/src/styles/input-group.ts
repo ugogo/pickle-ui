@@ -5,7 +5,7 @@ export const inputGroupStyles = tv({
   slots: {
     addon: 'flex flex-row items-center justify-center gap-2',
     // Unlike coss, the parts show in the order they are written. A block addon fills a line.
-    base: 'flex w-full flex-row flex-wrap items-center',
+    base: 'flex w-full flex-row flex-wrap content-center items-center',
     // Follows the frame's corner, 4px away.
     button: 'rounded-sm',
     icon: 'size-4 opacity-80',

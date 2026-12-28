@@ -24,8 +24,12 @@ const inputGroup = tv({
 
 const styles = inputGroup();
 
-type InputGroupAddonProps = Pick<VariantProps<typeof inputGroup>, 'align'> &
-  React.ComponentProps<'div'>;
+type InputGroupAddonProps = React.ComponentProps<'div'> & {
+  /**
+   * Its side of the input, which sets its padding. After the input, set `inline-end` or `block-end`.
+   */
+  align?: VariantProps<typeof inputGroup>['align'];
+};
 
 type InputGroupButtonProps = ButtonProps & {
   /** The side of the input it sits on. For a button above or below, use `InputGroup.Addon`. */
@@ -34,11 +38,11 @@ type InputGroupButtonProps = ButtonProps & {
 
 type InputGroupIconProps = IconProps;
 
-type InputGroupInputProps = InputProps;
+type InputGroupInputProps = Omit<InputProps, 'unstyled'>;
 
 type InputGroupProps = React.ComponentProps<'div'>;
 
-type InputGroupTextareaProps = TextareaProps;
+type InputGroupTextareaProps = Omit<TextareaProps, 'unstyled'>;
 
 type InputGroupTextProps = React.ComponentProps<'span'>;
 
@@ -101,7 +105,6 @@ function InputGroupButton({
   return (
     <Button
       className={cn(styles.button({ align }), className)}
-      data-align={align}
       size={size}
       variant={variant}
       {...props}
