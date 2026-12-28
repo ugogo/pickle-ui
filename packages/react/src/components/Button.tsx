@@ -16,7 +16,7 @@ const button = tv({
   extend: buttonStyles,
   slots: {
     base: [
-      'relative inline-flex shrink-0 cursor-pointer whitespace-nowrap',
+      'relative inline-flex cursor-pointer whitespace-nowrap',
       'transition-[box-shadow,scale] ease-out-strong',
       'motion-safe:active:scale-[0.96]',
       touch.target,
@@ -137,14 +137,13 @@ function ButtonRoot({
       </>
     ),
     // Before `className`, so a consumer's padding replaces the trim.
-    className: styles.base({
-      className: [
-        styles.label(),
-        iconSides.start && styles.iconStart(),
-        iconSides.end && styles.iconEnd(),
-        className,
-      ],
-    }),
+    className: cn(
+      styles.base(),
+      styles.label(),
+      iconSides.start && styles.iconStart(),
+      iconSides.end && styles.iconEnd(),
+      className,
+    ),
     'data-icon-end': iconSides.end ? '' : undefined,
     'data-icon-start': iconSides.start ? '' : undefined,
     'data-loading': loading ? '' : undefined,

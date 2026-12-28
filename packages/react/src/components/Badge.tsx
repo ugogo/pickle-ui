@@ -6,12 +6,13 @@ import { badgeStyles } from '@pickle-ui/core/styles/badge';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { cn } from '../lib/utils';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 
 const badge = tv({
   extend: badgeStyles,
   slots: {
-    base: 'inline-flex shrink-0 whitespace-nowrap',
+    base: 'inline-flex whitespace-nowrap',
   },
 });
 
@@ -35,7 +36,7 @@ function BadgeRoot({
   const styles = badge({ size, variant });
   const defaultProps = {
     children: <IconLook icon={styles.icon()}>{children}</IconLook>,
-    className: styles.base({ className: [styles.label(), className] }),
+    className: cn(styles.base(), styles.label(), className),
     'data-size': size,
     'data-slot': 'badge',
     'data-variant': variant,

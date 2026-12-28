@@ -7,7 +7,10 @@ import { tv } from '../tv';
 export const buttonStyles = tv({
   defaultVariants: { size: 'md', variant: 'default' },
   slots: {
-    base: ['flex-row items-center justify-center gap-2 rounded-lg border', 'disabled:opacity-64'],
+    base: [
+      'shrink-0 flex-row items-center justify-center gap-2 rounded-lg border',
+      'disabled:opacity-64',
+    ],
     icon: 'size-4 opacity-80',
     // 4px less than the size's padding, on the side holding an icon.
     iconEnd: '',
@@ -64,7 +67,7 @@ export const buttonStyles = tv({
       link: { base: 'border-transparent', label: 'text-foreground' },
       outline: {
         base: [
-          'border-input bg-popover shadow-xs shadow-black/5',
+          'border-input bg-popover shadow-xs',
           'active:bg-accent/50',
           'dark:bg-input/32 dark:active:bg-input/64',
           'disabled:shadow-none',
@@ -73,7 +76,7 @@ export const buttonStyles = tv({
       },
       'outline-destructive': {
         base: [
-          'border-input bg-popover shadow-xs shadow-black/5',
+          'border-input bg-popover shadow-xs',
           'active:border-destructive/32 active:bg-destructive/4',
           'dark:bg-input/32',
           'disabled:shadow-none',
