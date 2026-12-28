@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Text } from './Text';
+import { Text, textVariants } from './Text';
 
 describe('Text', () => {
   it('renders default body variant as a <p> with body classes', () => {
@@ -68,10 +68,11 @@ describe('Text', () => {
       'max-w-full',
       'overflow-clip',
       'text-ellipsis',
-      'text-nowrap',
+      'whitespace-nowrap',
     );
     expect(screen.getByText('Span')).not.toHaveClass('line-clamp-1');
     expect(screen.getByText('Paragraph')).not.toHaveClass('inline-block');
+    expect(textVariants({ truncate: true })).toContain('line-clamp-1');
   });
 
   it('keeps the body size next to a tone color', () => {

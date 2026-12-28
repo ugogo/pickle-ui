@@ -136,7 +136,7 @@ function BottomSheetContent({
     <View
       aria-modal
       className={cn(styles.content({ height }), className)}
-      style={[isSizedToPoints && { height: androidHeight }, style]}
+      style={[height === 'points' && { height: androidHeight }, style]}
       {...props}
     >
       <BottomSheetCloseButtonContext value={showCloseButton}>
@@ -181,9 +181,7 @@ function BottomSheetContent({
       ) : (
         // SwiftUI and Compose lay out what they host: the content takes the
         // sheet's width, and its height from itself or from the snap point.
-        <RNHostView
-          matchContents={snapPoints && androidHeight === undefined ? false : { vertical: true }}
-        >
+        <RNHostView matchContents={height === 'sheet' ? false : { vertical: true }}>
           {content}
         </RNHostView>
       )}

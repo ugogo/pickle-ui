@@ -28,17 +28,14 @@ describe('createTheme', () => {
     expect(contrast('#ffffff')).toBeGreaterThanOrEqual(3);
   });
 
-  it('uses primaryDark as given and passes radius and fonts through', () => {
+  it('uses primaryDark as given and passes fonts through', () => {
     const theme = createTheme({
       fonts: { mono: 'Menlo', sans: 'Inter' },
       primary: 'rebeccapurple',
       primaryDark: 'oklch(0.8 0.1 300)',
-      radius: '1rem',
     });
 
     expect(theme.dark['--primary']).toBe('oklch(0.8 0.1 300)');
-    expect(theme.light['--radius']).toBe('1rem');
-    expect(theme.dark['--radius']).toBe('1rem');
     expect(theme.light['--font-sans']).toBe('Inter');
     expect(theme.light['--font-mono']).toBe('Menlo');
     expect(theme.light['--font-heading']).toBeUndefined();

@@ -6,11 +6,11 @@ Guidance for AI agents (and humans) working in this repository.
 
 **pickle-ui** is a design system published as a pnpm monorepo. Each package lives in `packages/<name>`; the workspace root only holds shared tooling (oxlint, oxfmt, Husky, lint-staged) and CI.
 
-| Folder                  | npm package               | Contents                                                                                                                                                                                                                                                                |
-| ----------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/react`        | `@pickle-ui/react`        | React components for the web, built with [Base UI](https://base-ui.com), [shadcn/ui](https://ui.shadcn.com), [Tailwind CSS](https://tailwindcss.com) (v4), and [reui](https://github.com/reui/reui).                                                                    |
-| `packages/react-native` | `@pickle-ui/react-native` | React Native components for Expo apps, styled with the tokens through [Uniwind](https://uniwind.dev).                                                                                                                                                                   |
-| `packages/core`         | `@pickle-ui/core`         | What both component packages share. Design tokens (colors, radii, type scale) as Tailwind CSS v4 theme variables: `native.css`, `typography.css` and `motion.css`. Apps never import it. Code: `createTheme` in `src/theme.ts`, the components' styles in `src/styles`. |
+| Folder                  | npm package               | Contents                                                                                                                                                                                                                                                                              |
+| ----------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/react`        | `@pickle-ui/react`        | React components for the web, built with [Base UI](https://base-ui.com), [shadcn/ui](https://ui.shadcn.com), [Tailwind CSS](https://tailwindcss.com) (v4), and [reui](https://github.com/reui/reui).                                                                                  |
+| `packages/react-native` | `@pickle-ui/react-native` | React Native components for Expo apps, styled with the tokens through [Uniwind](https://uniwind.dev).                                                                                                                                                                                 |
+| `packages/core`         | `@pickle-ui/core`         | What both component packages share. Design tokens (colors, radii, type scale) as Tailwind CSS v4 theme variables: `native.css`, `radius.css`, `typography.css` and `motion.css`. Apps never import it. Code: `createTheme` in `src/theme.ts`, the components' styles in `src/styles`. |
 
 `examples/` holds private workspace apps that consume the packages like a user would: `examples/web` (Vite, `@pickle-ui/react`) and `examples/mobile` (Expo, Uniwind, `@pickle-ui/react-native`).
 
@@ -41,7 +41,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 - **Icons:** React Native has no `currentColor`, so an `Icon` part reads the label's color from its parent, through `helpers/Icon.tsx`.
 - **Fonts:** every component that renders text sets `font-sans` (`font-heading` where the web component does), so an app's `--font-sans` reaches it. With none set, the defaults read an undeclared variable and text keeps the system font.
 
-`@pickle-ui/core` is the source of truth for color and radius values (`packages/core/native.css`), for the type scale behind `Text` (`packages/core/typography.css`) and for motion (`packages/core/motion.css`). Both packages' `base.css` import `packages/core/base.css`, which brings the last two and the shared styles' classes. A stylesheet both platforms need goes there.
+`@pickle-ui/core` is the source of truth for color values (`packages/core/native.css`), for the radius scale (`packages/core/radius.css`), for the type scale behind `Text` (`packages/core/typography.css`) and for motion (`packages/core/motion.css`). Both packages' `base.css` import `packages/core/base.css`, which brings the last three and the shared styles' classes. A stylesheet both platforms need goes there.
 
 - Its values are Uniwind themes (`@variant light` / `@variant dark`), and every theme must declare the same variables.
 - `packages/react/src/theme.css` imports it and defines the `light` and `dark` variants for the web. Never define those variants in `native.css`: Uniwind owns them.
@@ -122,7 +122,8 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - Parts built on Base UI get `render` for free. Plain parts that need it use `useRender` with `mergeProps` from `@base-ui/react`.
 - **Props**: each part takes the props of the element or Base UI part it renders (`React.ComponentProps<'div'>`, `React.ComponentProps<typeof PopoverPrimitive.Trigger>`) plus its own, and spreads the rest onto it. `ref` is a regular prop; never use `forwardRef`. State props follow Base UI's names: `open` / `defaultOpen` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `disabled`.
 - **Prop names**: destructure props in the declaration, never into a new variable, and never rename one to `<name>Prop`. A prop whose name the part gives to a derived value stays in the rest, `props`, and is read as `props.<name>`; a hook takes `props` and reads it the same way. A prop that must stay out of the spread keeps its name, and the derived value gets another (`isChecked`).
-- **Conditions**: name a condition in a `const` when the part tests it twice, or converts it with `Boolean` and tests it again (`const labelled = Boolean(label)`).
+- **Conditions**: name a condition in a `const` when the part tests it twice, or converts it with `Boolean` and tests it again (`const isLabelled = Boolean(label)`).
+- **Booleans**: a boolean variable starts with `is` or `has` (`isDisabled`, `hasCloseButton`), whether it holds a condition, a context or a state. A state's setter leaves the prefix out: `const [isOpen, setOpen] = useState(false)`. Props, `tv` variants and the fields of an object keep their names (`open`, `disabled`).
 - **Context**: read each context with `use` into its own `const` at the top of the part (`const hostName = use(PortalHostNameContext)`), never inline in JSX, a condition or another call.
 - **Styling**:
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
@@ -148,7 +149,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
     - Never set 500 on running text: a font without that weight falls back to 400 or 700 on Android.
   - `className` styles the element a part renders. An element it renders inside, which has no part of its own, is styled through `classNames`, keyed by slot (`classNames={{ label: '…' }}`). Never add a `<slot>ClassName` prop.
     - On the web, `classNames` is only for a facade that renders several nested parts from one set of props (`Slider`, `ScrollArea`, `Table`). Elsewhere consumers reach a part from `className`, through its `data-slot` (`*:data-[slot=switch-thumb]:bg-info`). React Native has no such selector, so every component there takes `classNames`.
-    - React Native's own props keep their names: `contentContainerClassName` on a part that scrolls.
+    - Uniwind's own props keep their names: `contentContainerClassName` on a part that scrolls.
 - **Overlays** (Popover, Dialog, Menu, Tooltip…): `Content` owns the portal, the positioner or backdrop, and the popup, so consumers write `<X.Content>` and nothing else. It accepts the positioner's `side`, `align`, `sideOffset` and `alignOffset` with the library's defaults.
 - **`'use client'`**: add it only to modules that call hooks, create context, attach event handlers, or pass Base UI a `className` function. Server Components are not a constraint for now: never keep a state out of the [shared `tv`](#shared-styling) to stay server-safe.
 - **Accessibility**: icon-only controls require an accessible name (`aria-label`); text visible only to screen readers is part of the component, not left to the consumer. Built-in strings are English defaults that a prop can replace (a `closeLabel` prop, the `aria-label` of a status), so apps in other languages never fork a component.
@@ -196,7 +197,7 @@ Models to copy: `Alert` (one example, one matrix), `Dialog` (an overlay drawn op
   - They are the examples of record: `src` ships, and the agent skills send consumers to them.
   - Write the JSX out in `render`, with the public API only and realistic content. No `Story.*`, no helper component, no module-level data: the example reads on its own.
   - The exception is an example about a component of the consumer's own (`Select`'s `CustomItems`): that component sits right above it.
-  - State lives in the render function: `render: () => { const [open, setOpen] = React.useState(false); … }`.
+  - State lives in the render function: `render: () => { const [isOpen, setOpen] = React.useState(false); … }`.
   - A component without parts writes `Default` with `args`, so Controls drive it.
 - **`Review`** comes last, with `tags: ['!autodocs']` so the docs page leaves it out. It is the page for visual review and visual regression, and has one shape in every file.
   - It is a `Story.Layout` with a `max-w-5xl` or `max-w-6xl` width, and sets `parameters: { layout: 'fullscreen' }`. The meta sets no layout.

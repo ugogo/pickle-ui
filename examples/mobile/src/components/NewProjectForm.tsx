@@ -10,7 +10,7 @@ type NewProjectFormProps = {
 
 export function NewProjectForm({ onCreate }: NewProjectFormProps) {
   const [name, setName] = useState('');
-  const [shipped, setShipped] = useState(false);
+  const [isShipped, setShipped] = useState(false);
   const primary = useColorToken('primary');
   const muted = useColorToken('muted');
 
@@ -19,7 +19,7 @@ export function NewProjectForm({ onCreate }: NewProjectFormProps) {
     onCreate({
       name: name.trim(),
       owner: 'You',
-      status: shipped ? 'success' : 'inProgress',
+      status: isShipped ? 'success' : 'inProgress',
     });
     setName('');
     setShipped(false);
@@ -47,7 +47,7 @@ export function NewProjectForm({ onCreate }: NewProjectFormProps) {
               accessibilityLabel="Already shipped"
               onValueChange={setShipped}
               trackColor={{ false: muted, true: primary }}
-              value={shipped}
+              value={isShipped}
             />
           </XStack>
           {/* Customization 2: `className` is merged last, so it wins over the variant. */}

@@ -42,20 +42,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-xs: calc(var(--radius) - 6px);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
 }
 
 @layer theme {
-  /* Not on `.dark`, where it would win over an app's `:root` radius. */
-  :root {
-    --radius: 0.625rem;
-  }
-
   :root,
   .dark {
     /*

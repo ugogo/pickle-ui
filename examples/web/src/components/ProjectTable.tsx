@@ -18,7 +18,7 @@ type ProjectTableProps = {
 export function ProjectTable({ onRemove, projects }: ProjectTableProps) {
   const toast = Toast.useToast();
   // One dialog for every row, so it outlives the row it deletes.
-  const [open, setOpen] = useState(false);
+  const [isOpen, setOpen] = useState(false);
   const [target, setTarget] = useState<null | Project>(null);
   const deleted = useRef(false);
   const titleRef = useRef<HTMLDivElement>(null);
@@ -74,7 +74,7 @@ export function ProjectTable({ onRemove, projects }: ProjectTableProps) {
         )}
       </Card.Content>
 
-      <AlertDialog onOpenChange={setOpen} open={open}>
+      <AlertDialog onOpenChange={setOpen} open={isOpen}>
         <AlertDialog.Content
           // Cancel returns focus to the row's button; after a delete that
           // button is gone, so focus the table title instead.

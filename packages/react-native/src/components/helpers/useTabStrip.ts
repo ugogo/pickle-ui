@@ -91,14 +91,7 @@ export function useTabStrip(events: StripEvents): Pick<TabStrip, 'list' | 'scrol
     },
   };
 
-  return {
-    hasHiddenEnd,
-    hasHiddenStart,
-    list,
-    scroll,
-    scrollProps,
-    strip,
-  };
+  return { hasHiddenEnd, hasHiddenStart, list, scroll, scrollProps, strip };
 }
 
 /** Android counts a right-to-left offset from the left, iOS from the start. Converts either way. */

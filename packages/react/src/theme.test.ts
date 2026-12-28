@@ -16,7 +16,6 @@ async function compileTheme(appCss = '') {
     'font-heading',
     'font-mono',
     'font-sans',
-    'rounded-lg',
   ]);
 }
 
@@ -27,7 +26,6 @@ it('reads every variable createTheme writes from a utility', async () => {
   const written = createTheme({
     fonts: { heading: 'Heading', mono: 'Mono', sans: 'Sans' },
     primary: '#16a34a',
-    radius: '1rem',
   });
 
   expect(
@@ -45,4 +43,20 @@ it('draws headings in the font of the app, unless it sets a heading font', async
   const both = await compileTheme("@theme { --font-heading: 'Lora'; }");
   expect(both).toMatch(/--font-heading: 'Lora';/);
   expect(both.match(headingFont)?.[1]).toBe('var(--font-heading)');
+});
+
+it('keeps the radius scale of the app, wherever it is imported', async () => {
+  const compiler = await compile(
+    [
+      "@import 'tailwindcss/theme';",
+      "@import 'tailwindcss/utilities';",
+      '@theme { --radius-lg: 12px; }',
+      "@import './theme.css';",
+    ].join('\n'),
+    { base: import.meta.dirname, onDependency: () => {} },
+  );
+  const css = compiler.build(['rounded-lg', 'rounded-xs']);
+
+  expect(css).toContain('--radius-lg: 12px;');
+  expect(css).toContain('--radius-xs: 0.25rem;');
 });

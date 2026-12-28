@@ -15,10 +15,7 @@ import { Textarea, type TextareaProps } from './Textarea';
 const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
-    addon: [
-      'h-auto cursor-text leading-none select-none',
-      '[&>kbd]:rounded-[calc(var(--radius)-5px)]',
-    ],
+    addon: ['h-auto cursor-text leading-none select-none', '[&>kbd]:rounded-xs'],
     base: [
       // Divide adjacent inputs, like Group.Separator does between Inputs.
       '[&>[data-slot=input]~[data-slot=input]]:border-input',

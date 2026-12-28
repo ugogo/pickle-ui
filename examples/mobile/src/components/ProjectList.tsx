@@ -20,12 +20,12 @@ type ProjectListProps = {
 };
 
 export function ProjectList({ onRemove, onShip, projects }: ProjectListProps) {
-  const [open, setOpen] = useState(false);
+  const [isOpen, setOpen] = useState(false);
   // Kept after closing, so the sheet keeps its content while it slides away.
   const [selectedId, setSelectedId] = useState<null | string>(null);
   const selected = projects.find((project) => project.id === selectedId);
   // One dialog for every row, so it outlives the row it deletes.
-  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [target, setTarget] = useState<null | Project>(null);
 
   return (
@@ -79,7 +79,7 @@ export function ProjectList({ onRemove, onShip, projects }: ProjectListProps) {
       </Card.Content>
 
       {/* A controlled BottomSheet: the rows open it, so it needs no BottomSheet.Trigger. */}
-      <BottomSheet onOpenChange={setOpen} open={open}>
+      <BottomSheet onOpenChange={setOpen} open={isOpen}>
         <BottomSheet.Content>
           {selected ? (
             <>
@@ -111,7 +111,7 @@ export function ProjectList({ onRemove, onShip, projects }: ProjectListProps) {
 
       {/* Renders in the root layout's PortalHost, outside ScopedVariables: a brand set there
           doesn't reach it. */}
-      <AlertDialog onOpenChange={setDeleteOpen} open={deleteOpen}>
+      <AlertDialog onOpenChange={setDeleteOpen} open={isDeleteOpen}>
         <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>Delete {target?.name}?</AlertDialog.Title>

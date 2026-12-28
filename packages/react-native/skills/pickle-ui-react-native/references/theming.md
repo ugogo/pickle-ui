@@ -9,7 +9,7 @@ themes:
 
 @layer theme {
   :root {
-    --radius: 0.75rem;
+    --radius-lg: 0.75rem;
 
     @variant light {
       --primary: oklch(0.58 0.15 140);

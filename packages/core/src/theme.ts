@@ -18,8 +18,6 @@ type ThemeOptions = {
   primary: string;
   /** Brand color for the dark scheme. Defaults to a lighter version of `primary`. */
   primaryDark?: string;
-  /** Base radius, e.g. `'0.5rem'`. Every `rounded-*` scale derives from it. */
-  radius?: string;
 };
 
 type ThemeVariables = Record<`--${string}`, string>;
@@ -99,10 +97,9 @@ function parseColor(value: string, name: string): Oklch {
   return color;
 }
 
-function sharedVariables({ fonts, radius }: ThemeOptions): ThemeVariables {
+function sharedVariables({ fonts }: ThemeOptions): ThemeVariables {
   const variables: ThemeVariables = {};
 
-  if (radius) variables['--radius'] = radius;
   if (fonts?.sans) variables['--font-sans'] = fonts.sans;
   if (fonts?.heading) variables['--font-heading'] = fonts.heading;
   if (fonts?.mono) variables['--font-mono'] = fonts.mono;
