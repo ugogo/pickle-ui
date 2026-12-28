@@ -37,8 +37,18 @@ const nativeMethods = jest.requireActual<{ default: { measureInWindow: jest.Mock
   }),
 );
 
-/** Lays out 600pt of tabs in a 300pt list, the selected one at `tab`, as a device would report. */
-async function layOut(tab: { width: number; x: number }) {
+/** Lays out the tabs in their list, the selected one at `tab`, as a device would report. */
+async function layOut(
+  tab: { width: number; x: number },
+  { content = 600, list: width = 300 } = {},
+) {
+  placeSelectedTab(tab);
+  const list = screen.getByLabelText('Project');
+  await fireEvent(list, 'layout', { nativeEvent: { layout: { width } } });
+  await fireEvent(list, 'contentSizeChange', content, 44);
+}
+
+function placeSelectedTab(tab: { width: number; x: number }) {
   nativeMethods.default.measureInWindow.mockImplementation(function measure(
     this: { props: { role?: string } },
     callback: (x: number, y: number, width: number, height: number) => void,
@@ -46,9 +56,22 @@ async function layOut(tab: { width: number; x: number }) {
     if (this.props.role === 'tab') callback(tab.x, 0, tab.width, 32);
     else callback(0, 0, 300, 44);
   });
-  const list = screen.getByLabelText('Project');
-  await fireEvent(list, 'layout', { nativeEvent: { layout: { width: 300 } } });
-  await fireEvent(list, 'contentSizeChange', 600, 44);
+}
+
+async function renderStrip(selected: string) {
+  const ref = createRef<React.ComponentRef<typeof ScrollView>>();
+  const strip = (value: string) => (
+    <Tabs value={value}>
+      <Tabs.List accessibilityLabel="Project" ref={ref}>
+        <Tabs.Tab value="overview">Overview</Tabs.Tab>
+        <Tabs.Tab value="activity">Activity</Tabs.Tab>
+      </Tabs.List>
+    </Tabs>
+  );
+  await render(strip(selected));
+  const scrollTo = jest.mocked(ref.current!.scrollTo);
+  scrollTo.mockClear();
+  return { scrollTo, strip };
 }
 
 const fades = () => JSON.stringify(screen.toJSON()).match(/inset-[se]-0/g);
@@ -74,16 +97,7 @@ describe('Tabs', () => {
 
   it('counts from the right in a right-to-left app', async () => {
     const isRTL = jest.replaceProperty(I18nManager, 'isRTL', true);
-    const ref = createRef<React.ComponentRef<typeof ScrollView>>();
-    await render(
-      <Tabs value="activity">
-        <Tabs.List accessibilityLabel="Project" ref={ref}>
-          <Tabs.Tab value="activity">Activity</Tabs.Tab>
-        </Tabs.List>
-      </Tabs>,
-    );
-    const scrollTo = jest.mocked(ref.current!.scrollTo);
-    scrollTo.mockClear();
+    const { scrollTo } = await renderStrip('activity');
 
     // 60pt past the left edge, plus the fade.
     await layOut({ width: 80, x: -60 });
@@ -93,18 +107,7 @@ describe('Tabs', () => {
   });
 
   it('scrolls a selected tab past the edge into view', async () => {
-    const ref = createRef<React.ComponentRef<typeof ScrollView>>();
-    const strip = (value: string) => (
-      <Tabs value={value}>
-        <Tabs.List accessibilityLabel="Project" ref={ref}>
-          <Tabs.Tab value="overview">Overview</Tabs.Tab>
-          <Tabs.Tab value="activity">Activity</Tabs.Tab>
-        </Tabs.List>
-      </Tabs>
-    );
-    await render(strip('activity'));
-    const scrollTo = jest.mocked(ref.current!.scrollTo);
-    scrollTo.mockClear();
+    const { scrollTo, strip } = await renderStrip('activity');
 
     await layOut({ width: 80, x: 280 });
     // Past the fade, and at once: the strip has just appeared.
@@ -116,6 +119,36 @@ describe('Tabs', () => {
 
     await screen.rerender(strip('overview'));
     expect(scrollTo).toHaveBeenLastCalledWith({ animated: true, x: 204 });
+  });
+
+  it('reveals a tab added and selected at once, when the content has grown', async () => {
+    const { scrollTo, strip } = await renderStrip('overview');
+    await layOut({ width: 80, x: 4 }, { content: 300 });
+
+    placeSelectedTab({ width: 80, x: 304 });
+    await screen.rerender(strip('activity'));
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    await fireEvent(screen.getByLabelText('Project'), 'contentSizeChange', 388, 44);
+    expect(scrollTo.mock.calls).toEqual([[{ animated: false, x: 88 }]]);
+  });
+
+  it('reveals the selected tab again when the list narrows', async () => {
+    const { scrollTo } = await renderStrip('activity');
+    await layOut({ width: 80, x: 500 }, { list: 700 });
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    await layOut({ width: 80, x: 500 });
+    expect(scrollTo).toHaveBeenLastCalledWith({ animated: false, x: 300 });
+  });
+
+  it('leaves the strip alone once no tab is selected', async () => {
+    const { scrollTo, strip } = await renderStrip('activity');
+    await layOut({ width: 80, x: 4 });
+    await screen.rerender(strip('none'));
+
+    await layOut({ width: 90, x: 400 });
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 
   it('renders a tab list whose active tab shows its panel', async () => {

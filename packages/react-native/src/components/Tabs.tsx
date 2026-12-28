@@ -83,22 +83,9 @@ function TabsCount({ children, className, labelClassName, ...props }: TabsCountP
  * past which tabs hide.
  * Bleed it into a page's gutter with `className="-mx-4"` and `contentContainerClassName="px-4"`.
  */
-function TabsList({
-  className,
-  contentContainerClassName,
-  onContentSizeChange,
-  onLayout,
-  onScroll,
-  ref,
-  style,
-  ...props
-}: TabsListProps) {
+function TabsList({ className, contentContainerClassName, ref, style, ...props }: TabsListProps) {
   const orientation = use(TabsOrientationContext);
-  const { hidesEnd, hidesStart, list, scroll, scrollProps, strip } = useTabStrip({
-    onContentSizeChange,
-    onLayout,
-    onScroll,
-  });
+  const { hidesEnd, hidesStart, list, scroll, scrollProps, strip } = useTabStrip(props);
   const horizontal = orientation === 'horizontal';
 
   return (
@@ -116,8 +103,8 @@ function TabsList({
           scrollEventThrottle={16}
           showsHorizontalScrollIndicator={false}
           showsVerticalScrollIndicator={false}
-          {...scrollProps}
           {...props}
+          {...scrollProps}
         />
         {horizontal && hidesStart ? <View className={styles.fade({ side: 'start' })} /> : null}
         {horizontal && hidesEnd ? <View className={styles.fade({ side: 'end' })} /> : null}
@@ -172,7 +159,7 @@ function TabsTab({
 
   useEffect(() => {
     if (!active || !strip) return;
-    selectTab(strip.current, tab.current);
+    return selectTab(strip.current, tab.current);
   }, [active, strip]);
 
   return (

@@ -1,4 +1,4 @@
-import { type RefObject, useRef, useState } from 'react';
+import { type RefObject, useEffect, useRef, useState } from 'react';
 import {
   I18nManager,
   Platform,
@@ -27,10 +27,14 @@ export type TabStrip = {
 
 type StripEvents = Pick<ScrollViewProps, 'onContentSizeChange' | 'onLayout' | 'onScroll'>;
 
-/** Makes `tab` the one the strip keeps in view. */
+/** Makes `tab` the one the strip keeps in view, until the returned cleanup runs. */
 export function selectTab(strip: TabStrip, tab: null | ViewInstance) {
   strip.tab = tab;
   revealTab(strip);
+
+  return () => {
+    strip.tab = null;
+  };
 }
 
 /** Keeps the selected tab of a sideways strip in view, and says past which ends tabs hide. */
@@ -53,6 +57,9 @@ export function useTabStrip(events: StripEvents): Pick<TabStrip, 'list' | 'scrol
   const [hidesStart, setHidesStart] = useState(false);
   const [hidesEnd, setHidesEnd] = useState(false);
 
+  // Its first answer comes late, and the first selection needs it.
+  useEffect(() => void prefersReducedMotion(), []);
+
   function update(changes: Partial<TabStrip>) {
     const current = Object.assign(strip.current, changes);
     if (!current.contentWidth || !current.width) return;
@@ -72,7 +79,10 @@ export function useTabStrip(events: StripEvents): Pick<TabStrip, 'list' | 'scrol
     },
     onLayout: (event) => {
       events.onLayout?.(event);
-      update({ width: event.nativeEvent.layout.width });
+      const { width } = event.nativeEvent.layout;
+      // A rotation can push the tab past the edge: forget its width, so it is revealed again.
+      if (width !== strip.current.width) strip.current.tabWidth = undefined;
+      update({ width });
       revealTab(strip.current, true);
     },
     onScroll: (event) => {
@@ -97,21 +107,23 @@ function revealTab(strip: TabStrip, onlyResized = false) {
   strip.list.current?.measureInWindow((listX) => {
     strip.tab?.measureInWindow((tabX, _y, tabWidth) => {
       if (onlyResized && tabWidth === strip.tabWidth) return;
-      const animated = !onlyResized && !prefersReducedMotion();
-      strip.tabWidth = tabWidth;
-
-      const max = strip.contentWidth - strip.width;
+      const max = Math.max(0, strip.contentWidth - strip.width);
+      const offset = fromStart(strip.offset, max);
       const left = tabX - listX;
       const right = listX + strip.width - (tabX + tabWidth);
-      const pastStart = (I18nManager.isRTL ? right : left) - FADE;
-      const pastEnd = FADE - (I18nManager.isRTL ? left : right);
-      const distance = Math.min(pastStart, Math.max(0, pastEnd));
-      if (max <= 0 || distance === 0) return;
+      const start = I18nManager.isRTL ? right : left;
+      const end = I18nManager.isRTL ? left : right;
+      // A tab just added can end past the last known content: `onContentSizeChange` then finishes.
+      const isPastContent = offset + start + tabWidth > strip.contentWidth + 1;
+      strip.tabWidth = isPastContent ? undefined : tabWidth;
 
-      const target = fromStart(strip.offset, max) + distance;
+      const distance = Math.min(start - FADE, Math.max(0, FADE - end));
+      const target = Math.min(max, Math.max(0, offset + distance));
+      if (target === offset) return;
+
       strip.scroll.current?.scrollTo({
-        animated,
-        x: fromStart(Math.min(max, Math.max(0, target)), max),
+        animated: !onlyResized && !prefersReducedMotion(),
+        x: fromStart(target, max),
       });
     });
   });
