@@ -27,7 +27,7 @@ export const dialogStyles = tv({
   },
   variants: {
     // Keeps the title clear of the close button.
-    showCloseButton: {
+    hasCloseButton: {
       true: { header: 'pe-6' },
     },
     size: {

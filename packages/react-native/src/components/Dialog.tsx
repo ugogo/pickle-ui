@@ -143,12 +143,7 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
   const hasCloseButton = use(DialogCloseButtonContext);
 
-  return (
-    <View
-      className={cn(styles.header({ showCloseButton: hasCloseButton }), className)}
-      {...props}
-    />
-  );
+  return <View className={cn(styles.header({ hasCloseButton }), className)} {...props} />;
 }
 
 /**

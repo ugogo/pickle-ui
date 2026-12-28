@@ -214,12 +214,7 @@ function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
 function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
   const hasCloseButton = use(BottomSheetCloseButtonContext);
 
-  return (
-    <View
-      className={cn(styles.header({ showCloseButton: hasCloseButton }), className)}
-      {...props}
-    />
-  );
+  return <View className={cn(styles.header({ hasCloseButton }), className)} {...props} />;
 }
 
 /**

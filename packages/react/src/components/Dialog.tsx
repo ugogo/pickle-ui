@@ -91,7 +91,7 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
 
   return (
     <div
-      className={cn(styles.header({ showCloseButton: hasCloseButton }), className)}
+      className={cn(styles.header({ hasCloseButton }), className)}
       data-slot="dialog-header"
       {...props}
     />

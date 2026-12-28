@@ -225,7 +225,7 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
 
   return (
     <div
-      className={cn(styles.header({ showCloseButton: hasCloseButton }), className)}
+      className={cn(styles.header({ hasCloseButton }), className)}
       data-slot="drawer-header"
       {...props}
     />

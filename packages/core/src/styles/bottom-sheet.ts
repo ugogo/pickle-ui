@@ -21,7 +21,7 @@ export const bottomSheetStyles = tv({
   },
   variants: {
     // Keeps the title clear of the close button.
-    showCloseButton: {
+    hasCloseButton: {
       true: { header: 'pe-12' },
     },
   },
