@@ -104,7 +104,10 @@ async function renderComponents() {
       </RadioGroup>
       <Tabs defaultValue="a">
         <Tabs.List>
-          <Tabs.Tab value="a">Tab label</Tabs.Tab>
+          <Tabs.Tab value="a">
+            Tab label
+            <Tabs.Count>7</Tabs.Count>
+          </Tabs.Tab>
         </Tabs.List>
       </Tabs>
       <FormFields />
@@ -130,6 +133,7 @@ const SANS_TEXT = [
   'Checkbox label',
   'Radio label',
   'Tab label',
+  '7',
   'Field label',
   'Field description',
   'Field error',

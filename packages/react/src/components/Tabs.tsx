@@ -13,16 +13,21 @@ import { touch } from './styles/touch';
 const tabs = tv({
   extend: tabsStyles,
   slots: {
+    // Inverted on the active tab, whose primary fill would hide a muted pill.
+    count: 'in-aria-selected:bg-primary-foreground',
+    countLabel: 'in-aria-selected:text-primary',
     list: [
       // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
       'scroll-fade-x -mx-1 scroll-px-6 overflow-x-auto overscroll-x-contain',
-      'px-1 scrollbar-none [&::-webkit-scrollbar]:hidden',
+      'px-1 scrollbar-none',
       'data-[orientation=vertical]:flex-col',
+      '[&::-webkit-scrollbar]:hidden',
     ],
     tab: [
       'relative cursor-pointer whitespace-nowrap',
       'transition-[color,background-color,scale]',
       'ease-out-strong motion-safe:active:scale-[0.96]',
+      'not-data-active:hover:bg-accent',
       touch.target,
       'data-disabled:pointer-events-none',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
@@ -33,6 +38,7 @@ const tabs = tv({
 
 const styles = tabs();
 
+export type TabsCountProps = React.ComponentProps<'span'>;
 export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
 export type TabsPanelProps = React.ComponentProps<typeof TabsPrimitive.Panel>;
 export type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>;
@@ -62,6 +68,17 @@ function revealActiveTab(list: HTMLElement) {
     direction === 'rtl'
       ? Math.max(pastRight, Math.min(0, pastLeft))
       : Math.min(pastLeft, Math.max(0, pastRight));
+}
+
+/** A number beside a tab's label, such as the items its panel lists. */
+function TabsCount({ className, ...props }: TabsCountProps) {
+  return (
+    <span
+      className={styles.count({ className: [styles.countLabel(), className] })}
+      data-slot="tabs-count"
+      {...props}
+    />
+  );
 }
 
 /**
@@ -137,6 +154,7 @@ function TabsTab({ className, ...props }: TabsTabProps) {
 
 /** Switches between panels that share one place. */
 const Tabs = Object.assign(TabsRoot, {
+  Count: TabsCount,
   List: TabsList,
   Panel: TabsPanel,
   Tab: TabsTab,

@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import * as React from 'react';
 
-import { Badge } from './Badge';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Tabs } from './Tabs';
 import { Text } from './Text';
@@ -10,6 +9,7 @@ import { Text } from './Text';
 const meta = {
   component: Tabs,
   subcomponents: {
+    'Tabs.Count': Tabs.Count,
     'Tabs.List': Tabs.List,
     'Tabs.Panel': Tabs.Panel,
     'Tabs.Tab': Tabs.Tab,
@@ -35,7 +35,7 @@ const STATE_COLUMNS: {
 
 const TAB_ROWS = [
   { key: 'tab', label: 'Tab' },
-  { key: 'badge', label: 'With a badge' },
+  { key: 'count', label: 'With a count' },
 ];
 
 function TabCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
@@ -44,11 +44,7 @@ function TabCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>
       <Tabs.List aria-label={column.label}>
         <Tabs.Tab value="overview" {...column.props}>
           Overview
-          {row.key === 'badge' && (
-            <Badge size="sm" variant="outline">
-              12
-            </Badge>
-          )}
+          {row.key === 'count' && <Tabs.Count>12</Tabs.Count>}
         </Tabs.Tab>
       </Tabs.List>
     </Tabs>
@@ -62,15 +58,11 @@ export const Default: StoryDefinition = {
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
         <Tabs.Tab value="activity">
           Activity
-          <Badge size="sm" variant="outline">
-            12
-          </Badge>
+          <Tabs.Count>12</Tabs.Count>
         </Tabs.Tab>
         <Tabs.Tab value="members">
           Members
-          <Badge size="sm" variant="outline">
-            4
-          </Badge>
+          <Tabs.Count>4</Tabs.Count>
         </Tabs.Tab>
         <Tabs.Tab disabled value="settings">
           Settings
