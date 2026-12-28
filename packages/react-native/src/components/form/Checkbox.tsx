@@ -14,12 +14,12 @@ const checkbox = tv({
   slots: {
     base: 'disabled:opacity-64',
     box: [
-      'border-input bg-background items-center justify-center rounded-[4px] border',
+      'border-input bg-background items-center justify-center rounded-xs border',
       'shadow-xs shadow-black/5',
       'dark:bg-input/32',
     ],
     check: 'border-primary-foreground -mt-px rotate-45 [direction:ltr]',
-    fill: 'bg-primary absolute -inset-px items-center justify-center rounded-[4px]',
+    fill: 'bg-primary absolute -inset-px items-center justify-center rounded-xs',
     // The label is measured at the row's full width unless it shrinks.
     label: 'shrink',
     minus: 'bg-foreground rounded-full',

@@ -13,7 +13,7 @@ const checkboxCards = tv({
     // The box of a `Checkbox`, centered on the card's first line of `text-sm`. It fills as
     // `Checkbox` does, then its check draws from its start.
     indicator: [
-      'border-input bg-background inline-flex size-4.5 shrink-0 rounded-[.25rem] border',
+      'border-input bg-background inline-flex size-4.5 shrink-0 rounded-xs border',
       'text-primary-foreground mt-px items-center justify-center',
       'shadow-xs/5 transition-[background-color,border-color]',
       'duration-(--duration-short) ease-out-strong',
