@@ -46,3 +46,14 @@ it('draws headings in the font of the app, unless it sets a heading font', async
   expect(both).toMatch(/--font-heading: 'Lora';/);
   expect(both.match(headingFont)?.[1]).toBe('var(--font-heading)');
 });
+
+it('gives an app with a token set of its own the corners of a checkbox', async () => {
+  const compiler = await compile(
+    "@import 'tailwindcss/theme';\n@import 'tailwindcss/utilities';\n@import './base.css';\n@theme { --color-border: #ddd; --color-ring: #999; --color-destructive: #f00; }",
+    { base: import.meta.dirname, onDependency: () => {} },
+  );
+
+  expect(compiler.build(['rounded-xs'])).toMatch(
+    /\.rounded-xs \{\s*border-radius: min\(calc\(var\(--radius\) - 6px\), 4px\);/,
+  );
+});

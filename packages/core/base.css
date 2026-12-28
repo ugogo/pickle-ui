@@ -9,3 +9,11 @@
   /* How far a disabled part fades: `opacity-disabled`. */
   --opacity-disabled: 0.64;
 }
+
+@theme inline {
+  /*
+   * The corners of a checkbox. Capped, so a large `--radius` never makes it as round as a radio, and
+   * here rather than in `native.css`, so they come with any token set.
+   */
+  --radius-xs: min(calc(var(--radius) - 6px), 4px);
+}

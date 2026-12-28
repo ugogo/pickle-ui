@@ -61,6 +61,7 @@ own:
   that does not use the components.
 - `@pickle-ui/react/base.css` holds everything else: variant plugins,
   the `.dark` variant, the `Text` type scale, the motion tokens, the disabled opacity,
+  the corners of a checkbox (`rounded-xs`),
   shared utilities, and element resets.
   Import it with a token set of your own instead of `theme.css`.
 
@@ -82,7 +83,7 @@ text on it, which also works as colored text on a neutral surface.
 | `--destructive`, `--info`, `--success`, `--warning` | Solid status fills, borders, and rings. Each has a `-foreground` for the text on the fill. |
 | `--destructive-subtle`, `--info-subtle`, …          | Tinted status surfaces. Each has a `-subtle-foreground` for the text on the tint.          |
 | `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                        |
-| `--radius`                                          | Base radius. `rounded-xs` through `rounded-2xl` derive from it.                            |
+| `--radius`                                          | Base radius. `rounded-xs` (4px at most) through `rounded-2xl` derive from it.              |
 | `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.    |
 | `--opacity-disabled`                                | How far a disabled part fades: `0.64`.                                                     |
 | `--font-sans`, `--font-heading`, `--font-mono`      | Font stacks. Declare them in your `@theme` block.                                          |
