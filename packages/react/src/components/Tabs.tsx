@@ -85,10 +85,7 @@ function TabsCount({ className, ...props }: TabsCountProps) {
 
   return (
     <span
-      className={styles.count({
-        className: [styles.countLabel({ selected }), className],
-        selected,
-      })}
+      className={cn(styles.count({ selected }), styles.countLabel({ selected }), className)}
       data-slot="tabs-count"
       {...props}
     />
@@ -135,7 +132,7 @@ function TabsList({ className, ref, ...props }: TabsListProps) {
     <TabsPrimitive.List
       className={cn(
         ({ orientation }: TabsPrimitive.List.State) =>
-          styles.list({ className: styles.listContent({ orientation }) }),
+          cn(styles.list(), styles.listContent({ orientation })),
         className,
       )}
       data-slot="tabs-list"
@@ -165,11 +162,7 @@ function TabsTab({ className, render, ...props }: TabsTabProps) {
     <TabsPrimitive.Tab
       className={cn(
         ({ active, disabled }: TabsPrimitive.Tab.State) =>
-          styles.tab({
-            className: styles.tabLabel({ selected: active }),
-            disabled,
-            selected: active,
-          }),
+          cn(styles.tab({ disabled, selected: active }), styles.tabLabel({ selected: active })),
         className,
       )}
       data-slot="tabs-tab"
