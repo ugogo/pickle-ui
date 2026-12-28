@@ -149,6 +149,18 @@ import { cn } from '@pickle-ui/react/cn';
 <Badge className={cn('uppercase', isNew && 'animate-pulse')}>New</Badge>;
 ```
 
+A `size` is a name (`sm`, `md`, `lg`), never a number. For another size, set a
+class. To reuse it, put the class in a component of your own:
+
+```tsx
+import { cn } from '@pickle-ui/react/cn';
+import { Input, type InputProps } from '@pickle-ui/react/input';
+
+export function CodeInput({ className, ...props }: InputProps) {
+  return <Input className={cn('h-12 w-20 text-center', className)} {...props} />;
+}
+```
+
 To style a part a component renders itself, target its `data-slot` from
 `className`:
 

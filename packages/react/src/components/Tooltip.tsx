@@ -17,7 +17,7 @@ const tooltip = tv({
       'data-[side=top]:-bottom-1',
     ],
     content: [
-      popup.motion,
+      popup.motion(),
       'bg-foreground text-background relative w-fit max-w-xs',
       'rounded-md px-2 py-1 text-xs text-balance',
     ],

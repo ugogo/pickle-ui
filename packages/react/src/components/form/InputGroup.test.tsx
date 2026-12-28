@@ -28,6 +28,32 @@ describe('InputGroup', () => {
     expect(inButton).toHaveClass('size-3.5', 'opacity-80');
   });
 
+  it.each([
+    ['sm', 'h-6.5'],
+    ['md', 'h-7.5'],
+    ['lg', 'h-8.5'],
+  ] as const)('leaves room for the border of the group around a %s input', (size, height) => {
+    render(
+      <InputGroup>
+        <InputGroup.Input aria-label="Search" size={size} />
+      </InputGroup>,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Search' })).toHaveClass(height);
+  });
+
+  it('lets the className of InputGroup.Input set its height', () => {
+    render(
+      <InputGroup>
+        <InputGroup.Input aria-label="Search" className="h-12" />
+      </InputGroup>,
+    );
+    const input = screen.getByRole('textbox', { name: 'Search' });
+
+    expect(input).toHaveClass('h-12');
+    expect(input).not.toHaveClass('h-7.5');
+  });
+
   it('focuses the input when an addon is pressed', () => {
     render(
       <InputGroup>
@@ -66,7 +92,20 @@ describe('InputGroup', () => {
     expect(input).toHaveFocus();
   });
 
-  it('styles the button, not its addon, with the className of InputGroup.Button', () => {
+  it('sets a button closer to the edge than text', () => {
+    render(
+      <InputGroup>
+        <InputGroup.Input aria-label="Search" />
+        <InputGroup.Button>Clear</InputGroup.Button>
+        <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
+      </InputGroup>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Clear' })).toHaveClass('me-1');
+    expect(screen.getByText('.dev')).toHaveClass('pe-3');
+  });
+
+  it('styles the button with the className of InputGroup.Button', () => {
     render(
       <InputGroup>
         <InputGroup.Input aria-label="Search" />
@@ -77,7 +116,6 @@ describe('InputGroup', () => {
 
     expect(button).toHaveClass('text-destructive');
     expect(button).not.toHaveClass('text-foreground');
-    expect(button.parentElement).not.toHaveClass('text-destructive');
   });
 
   it('leaves the focus alone when a control in an addon is pressed', () => {

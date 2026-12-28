@@ -1,5 +1,8 @@
+'use client';
+
 import { Field } from '@base-ui/react/field';
 import { Radio as RadioPrimitive } from '@base-ui/react/radio';
+import { radioGroupStyles } from '@pickle-ui/core/styles/radio-group';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
@@ -8,28 +11,31 @@ import { optionCard } from '../styles/optionCard';
 import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 
 const radioCards = tv({
+  extend: optionCard,
   slots: {
-    // Centered on the card's first line of `text-sm`, with the card's timing. The dot grows from
-    // half its size, as native's `Pop` does.
+    // Centered on the card's first line of `text-sm`, with the card's timing.
     indicator: [
-      'border-input bg-background inline-flex size-4 shrink-0 rounded-full border',
-      'mt-0.5 items-center justify-center',
+      'mt-0.5 inline-flex',
       'transition-[border-color] duration-(--duration-normal) ease-out-strong',
-      'dark:not-data-checked:bg-input/32',
-      'data-checked:border-primary',
-      'after:bg-primary after:size-2 after:rounded-full',
-      'after:transition-[scale,opacity] after:duration-(--duration-normal)',
-      'after:ease-out-strong',
-      'motion-reduce:transition-none motion-reduce:after:transition-none',
-      'data-unchecked:after:scale-50 data-unchecked:after:opacity-0',
+      'motion-reduce:transition-none',
     ],
-    item: optionCard.item,
+    // Grows from half its size, as native's `Pop` does.
+    indicatorDot: [
+      'transition-[scale,opacity] duration-(--duration-normal) ease-out-strong',
+      'motion-reduce:transition-none',
+      'in-data-unchecked:scale-50 in-data-unchecked:opacity-0',
+    ],
   },
 });
 
+/** The circle and dot of a `RadioGroup.Item`. */
+const radio = radioGroupStyles();
 const styles = radioCards();
 
-type RadioCardsIndicatorProps = React.ComponentProps<typeof RadioPrimitive.Indicator>;
+type RadioCardsIndicatorProps = Omit<
+  React.ComponentProps<typeof RadioPrimitive.Indicator>,
+  'children'
+>;
 
 type RadioCardsItemProps = React.ComponentProps<typeof RadioPrimitive.Root>;
 
@@ -42,12 +48,18 @@ function RadioCardsIndicator({
 }: RadioCardsIndicatorProps) {
   return (
     <RadioPrimitive.Indicator
-      className={cn(styles.indicator(), className)}
+      className={cn(
+        ({ checked }: RadioPrimitive.Indicator.State) =>
+          cn(radio.item({ checked, size: 'md' }), styles.indicator()),
+        className,
+      )}
       data-slot="radio-card-indicator"
       // Mounted while unchecked, so the empty circle shows.
       keepMounted={keepMounted}
       {...props}
-    />
+    >
+      <span className={cn(radio.indicator({ size: 'md' }), styles.indicatorDot())} />
+    </RadioPrimitive.Indicator>
   );
 }
 
@@ -60,7 +72,11 @@ function RadioCardsItem(props: RadioCardsItemProps) {
 function RadioCardsItemControl({ className, ...props }: RadioCardsItemProps) {
   return (
     <RadioPrimitive.Root
-      className={cn(styles.item(), className)}
+      className={cn(
+        ({ checked, disabled }: RadioPrimitive.Root.State) =>
+          cn(styles.item({ checked, disabled }), styles.itemChecked({ checked })),
+        className,
+      )}
       data-slot="radio-card"
       {...props}
     />

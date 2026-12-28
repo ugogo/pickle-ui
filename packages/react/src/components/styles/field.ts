@@ -1,7 +1,12 @@
+import { fieldStyles } from '@pickle-ui/core/styles/field';
+import { formStyles } from '@pickle-ui/core/styles/form';
+
 import { cn } from '../../lib/utils';
 
+const shared = fieldStyles();
+
 const label = cn(
-  'text-sm font-medium',
+  formStyles().label(),
   'label-disabled:cursor-not-allowed label-disabled:opacity-disabled',
 );
 
@@ -12,21 +17,20 @@ const label = cn(
 const field = {
   /** The box, track or circle of `Checkbox`, `Switch` and `RadioGroup.Item`. */
   control: cn(
-    'inline-flex shrink-0 items-center',
-    'data-disabled:cursor-not-allowed',
+    'inline-flex data-disabled:cursor-not-allowed',
     // A label around the control already fades both.
     'not-in-[label[data-slot]:has(>input:disabled)]:data-disabled:opacity-disabled',
   ),
   /** The label around a `control` and its text, which sits in a `span` so a link in it gets no gap. */
   // Unlike coss, the label wraps the control, so the control, the gap and the text all toggle it.
-  controlLabel: cn(label, 'flex w-fit cursor-pointer items-center gap-2'),
+  controlLabel: cn(label, shared.controlLabel(), 'w-fit cursor-pointer'),
   /** The frame of the text fields. */
   frame: cn(
-    'border-input bg-background text-foreground rounded-lg border',
+    shared.frame(),
     // Unlike coss, 14px at every width, as on phones: no `sm:` step.
     'text-sm',
-    'not-dark:bg-clip-padding dark:bg-input/32',
-    'shadow-xs/5 inset-shadow-[0_-1px_--theme(--color-black/4%)]',
+    'not-dark:bg-clip-padding',
+    'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
     'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
     'not-field-focus:not-field-invalid:not-field-disabled:hover:border-ring/50',
     // The input inside a frame draws no outline of its own: the frame draws it.

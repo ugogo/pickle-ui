@@ -1,23 +1,22 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
+import { popoverStyles } from '@pickle-ui/core/styles/popover';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { popup } from './styles/popup';
-import { Text } from './Text';
 
 const popover = tv({
+  extend: popoverStyles,
   slots: {
     content: [
-      popup.surface,
-      'flex w-72 flex-col gap-4 p-4 text-sm outline-none',
+      popup.content(),
+      'text-sm outline-none',
       // Tall content scrolls inside the room the viewport leaves, as in coss.
       'max-h-(--available-height) overflow-y-auto',
     ],
-    description: 'text-muted-foreground',
-    header: 'flex flex-col gap-1',
     positioner: 'z-50 max-w-(--available-width)',
-    title: 'font-heading text-base font-medium',
+    title: 'text-balance wrap-anywhere',
   },
 });
 
@@ -95,7 +94,6 @@ function PopoverTitle({ className, ...props }: PopoverTitleProps) {
     <PopoverPrimitive.Title
       className={cn(styles.title(), className)}
       data-slot="popover-title"
-      render={<Text as="h2" variant="h4" />}
       {...props}
     />
   );

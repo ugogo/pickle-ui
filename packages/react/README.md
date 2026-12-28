@@ -155,6 +155,7 @@ under **Breaking**.
   `[data-slot='input-control']` becomes `[data-slot='input']`, and
   `[data-slot='textarea-control']` becomes `[data-slot='textarea']`.
   `classNames.input` and `classNames.textarea` become `className`.
+  `size` takes no number: set a [class](skills/pickle-ui-react/references/theming.md#2-pass-classname), such as `w-20`.
 - **Checkbox, Switch and RadioGroup.** The label wraps the control.
   `Checkbox.Label`, `Switch.Label` and `RadioGroup.Item.Label` become the
   `label` prop. `[data-slot='checkbox-field']` and

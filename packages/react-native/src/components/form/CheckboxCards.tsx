@@ -83,7 +83,11 @@ function CheckboxCardsItem({
       <Pressable
         aria-checked={isChecked}
         className={cn(
-          styles.item({ checked: isChecked, invalid: invalid || group.invalid }),
+          styles.item({
+            checked: isChecked,
+            disabled: isDisabled,
+            invalid: invalid || group.invalid,
+          }),
           className,
         )}
         hitSlop={optionCardHitSlop}

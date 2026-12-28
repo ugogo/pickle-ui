@@ -1,9 +1,14 @@
+import {
+  type LayoutAlign,
+  type LayoutGap,
+  type LayoutJustify,
+  layoutStyles,
+} from '@pickle-ui/core/styles/layout';
 import { View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { flattenChildren } from '../helpers/flattenChildren';
-import { layout, type LayoutAlign, type LayoutGap, type LayoutJustify } from '../helpers/layout';
 
 // React Native has no CSS grid, so `Grid` places its children itself: one row
 // of equal `flex-1` cells per grid row, spaced by `gapX`, and the rows stacked
@@ -104,9 +109,12 @@ export function Grid({
   const vertical = align ?? placeItems;
 
   return (
-    <View className={cn(styles.base({ placeContent }), layout({ gapY }), className)} {...props}>
+    <View
+      className={cn(styles.base({ placeContent }), layoutStyles({ gapY }), className)}
+      {...props}
+    >
       {Array.from({ length: rowCount }, (_, row) => (
-        <View className={cn(styles.row({ placeContent }), layout({ gapX }))} key={row}>
+        <View className={cn(styles.row({ placeContent }), layoutStyles({ gapX }))} key={row}>
           {Array.from({ length: columnCount }, (_, column) => (
             <View className={styles.cell({ horizontal: placeItems, vertical })} key={column}>
               {items[isColumnFlow ? column * rowCount + row : row * columnCount + column]}

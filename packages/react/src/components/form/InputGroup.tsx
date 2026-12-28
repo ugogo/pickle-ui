@@ -1,5 +1,6 @@
 'use client';
 
+import { inputGroupStyles } from '@pickle-ui/core/styles/input-group';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -12,80 +13,36 @@ import { Input, type InputProps } from './Input';
 import { Textarea, type TextareaProps } from './Textarea';
 
 const inputGroup = tv({
+  extend: inputGroupStyles,
   slots: {
-    addon: [
-      'flex h-auto cursor-text select-none items-center justify-center gap-2',
-      'leading-none',
-      '[&>kbd]:rounded-xs',
-    ],
-    base: [
-      // Divide adjacent inputs, like Group.Separator does between Inputs.
-      '[&>[data-slot=input]~[data-slot=input]]:border-input',
-      '[&>[data-slot=input]~[data-slot=input]]:border-s',
-      field.frame,
-      // The control sets the height, so its `size` sizes the group.
-      'inline-flex w-full min-w-0 items-center',
-      'has-data-[align=block-end]:flex-col has-data-[align=block-start]:flex-col',
-      'has-data-[align=inline-end]:**:[input[data-size=sm]]:pe-1.5',
-      'has-data-[align=inline-end]:**:[input]:pe-2',
-      'has-data-[align=inline-start]:**:[input[data-size=sm]]:ps-1.5',
-      'has-data-[align=inline-start]:**:[input]:ps-2',
-      // 2px shorter than a framed `Input`: the group's border adds them back.
-      '**:[input[data-size=sm]]:h-6.5',
-      '**:[input[data-size=md]]:h-7.5',
-      '**:[input[data-size=lg]]:h-8.5',
-      // Read by the addons, wherever they sit around the control.
-      '[--addon-padding:--spacing(3)]',
-      'has-[:is(input,textarea)[data-size=sm]]:[--addon-padding:--spacing(2.5)]',
-    ],
-    icon: 'size-4 opacity-80',
-    text: [
-      'text-muted-foreground overflow-hidden flex items-center gap-2 leading-none',
-      'whitespace-nowrap',
-    ],
-  },
-  variants: {
-    align: {
-      'block-end': {
-        addon: ['order-last w-full justify-start px-(--addon-padding) pb-3', '[.border-t]:pt-3'],
-      },
-      'block-start': {
-        addon: ['order-first w-full justify-start px-(--addon-padding) pt-3', '[.border-b]:pb-3'],
-      },
-      'inline-end': {
-        addon: [
-          'order-last pe-(--addon-padding)',
-          'has-[>:last-child[data-slot=badge]]:-me-1.5',
-          'has-[>button]:-me-2',
-          'has-[>kbd:last-child]:-me-1.5',
-        ],
-      },
-      'inline-start': {
-        addon: [
-          'order-first ps-(--addon-padding)',
-          'has-[>:last-child[data-slot=badge]]:-ms-1.5',
-          'has-[>button]:-ms-2',
-          'has-[>kbd:last-child]:-ms-1.5',
-        ],
-      },
-    },
+    addon: 'cursor-text leading-none select-none',
+    base: [field.frame, 'isolate min-w-0'],
+    text: 'flex items-center gap-2 overflow-hidden whitespace-nowrap',
+    textarea: 'flex-1',
   },
 });
 
 const styles = inputGroup();
 
-type InputGroupAddonProps = Pick<VariantProps<typeof inputGroup>, 'align'> &
-  React.ComponentProps<'div'>;
+type InputGroupAddonProps = React.ComponentProps<'div'> & {
+  /**
+   * Its side of the input, which sets its padding. After the input, set `inline-end` or `block-end`.
+   */
+  align?: VariantProps<typeof inputGroup>['align'];
+};
 
-type InputGroupButtonProps = ButtonProps & Pick<VariantProps<typeof inputGroup>, 'align'>;
+type InputGroupButtonProps = ButtonProps & {
+  /** The side of the input it sits on. For a button above or below, use `InputGroup.Addon`. */
+  align?: 'inline-end' | 'inline-start';
+};
 
 type InputGroupIconProps = IconProps;
 
-type InputGroupInputProps = InputProps;
+type InputGroupInputProps = Omit<InputProps, 'unstyled'>;
 
 type InputGroupProps = React.ComponentProps<'div'>;
 
-type InputGroupTextareaProps = TextareaProps;
+type InputGroupTextareaProps = Omit<TextareaProps, 'unstyled'>;
 
 type InputGroupTextProps = React.ComponentProps<'span'>;
 
@@ -140,14 +97,18 @@ function InputGroupAddon({
 
 function InputGroupButton({
   align = 'inline-end',
+  className,
   size = 'icon-xs',
   variant = 'ghost',
   ...props
 }: InputGroupButtonProps) {
   return (
-    <InputGroupAddon align={align}>
-      <Button size={size} variant={variant} {...props} />
-    </InputGroupAddon>
+    <Button
+      className={cn(styles.button({ align }), className)}
+      size={size}
+      variant={variant}
+      {...props}
+    />
   );
 }
 
@@ -155,8 +116,10 @@ function InputGroupIcon(props: InputGroupIconProps) {
   return <Icon data-slot="input-group-icon" {...props} />;
 }
 
-function InputGroupInput(props: InputGroupInputProps) {
-  return <Input unstyled {...props} />;
+function InputGroupInput({ className, size = 'md', ...props }: InputGroupInputProps) {
+  return (
+    <Input className={cn(styles.input({ size }), className)} size={size} unstyled {...props} />
+  );
 }
 
 function InputGroupRoot({ className, ...props }: InputGroupProps) {
@@ -169,11 +132,11 @@ function InputGroupText({ className, ...props }: InputGroupTextProps) {
   return <span className={cn(styles.text(), className)} data-slot="input-group-text" {...props} />;
 }
 
-function InputGroupTextarea(props: InputGroupTextareaProps) {
-  return <Textarea unstyled {...props} />;
+function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
+  return <Textarea className={cn(styles.textarea(), className)} unstyled {...props} />;
 }
 
-/** Frames a text field with icons, text or buttons around it. */
+/** Frames a text field with icons, text or buttons around it, in the order they are written. */
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,

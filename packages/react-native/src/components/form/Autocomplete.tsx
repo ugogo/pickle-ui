@@ -1,3 +1,4 @@
+import { autocompleteStyles } from '@pickle-ui/core/styles/autocomplete';
 import { Portal } from '@rn-primitives/portal';
 import {
   createContext,
@@ -25,37 +26,18 @@ import { AnchoredPopup } from '../helpers/AnchoredPopup';
 import { CloseIcon } from '../helpers/CloseIcon';
 import { joinText, labelText } from '../helpers/labelText';
 import { type OpenProps } from '../helpers/open';
+import { popup } from '../helpers/popup';
 import { PortalHostNameContext } from '../helpers/portal';
 import { useControllableState } from '../helpers/useControllableState';
 import { Text, type TextProps } from '../Text';
 import { Input, type InputProps } from './Input';
 
 const autocomplete = tv({
+  extend: autocompleteStyles,
   slots: {
-    clear: 'absolute inset-e-1',
-    content: [
-      'bg-popover border-border shrink overflow-hidden rounded-lg border',
-      'shadow-lg shadow-black/5',
-    ],
-    empty: 'px-3 py-6 text-center text-sm',
-    groupLabel: 'text-muted-foreground px-2 py-1.5 text-xs font-medium',
-    input: '',
-    inputGroup: 'w-full justify-center',
-    // 32pt rows, as in `Menu`: the exception to the 44pt target (AGENTS.md, Touch targets).
-    item: [
-      'flex-row items-center gap-2 rounded-sm px-2 py-1.5',
-      'active:bg-accent disabled:opacity-disabled',
-    ],
-    itemLabel: 'text-foreground shrink font-sans text-sm font-medium',
+    content: [popup.content(), 'shrink'],
+    inputGroup: 'justify-center',
     list: 'shrink grow-0',
-    listContent: 'p-1',
-    separator: 'bg-border/50 -mx-1 my-1 h-px',
-    status: 'px-3 py-2 text-sm',
-  },
-  variants: {
-    showClear: {
-      true: { input: 'pe-8' },
-    },
   },
 });
 
@@ -190,7 +172,7 @@ function AutocompleteGroup({ items = NO_ITEMS, ...props }: AutocompleteGroupProp
 }
 
 function AutocompleteGroupLabel({ className, ...props }: AutocompleteGroupLabelProps) {
-  return <Text className={cn(styles.groupLabel(), className)} {...props} />;
+  return <Text className={cn(popup.groupLabel(), className)} {...props} />;
 }
 
 function AutocompleteInput({
@@ -269,7 +251,7 @@ function AutocompleteItem({
 
   return (
     <Pressable
-      className={cn(styles.item(), className)}
+      className={cn(popup.item({ disabled: Boolean(props.disabled) }), className)}
       onPress={(event) => {
         setText(toText(value));
         setOpen(false);
@@ -279,7 +261,7 @@ function AutocompleteItem({
       role="button"
       {...props}
     >
-      {labelText(children, styles.itemLabel())}
+      {labelText(children, popup.itemLabel())}
     </Pressable>
   );
 }
@@ -321,7 +303,7 @@ function AutocompleteRoot<Item>({ children, ...props }: AutocompleteProps<Item>)
 }
 
 function AutocompleteSeparator({ className, ...props }: AutocompleteSeparatorProps) {
-  return <View className={cn(styles.separator(), className)} role="separator" {...props} />;
+  return <View className={cn(popup.separator(), className)} role="separator" {...props} />;
 }
 
 function AutocompleteStatus({ children, className, ...props }: AutocompleteStatusProps) {
@@ -371,7 +353,7 @@ function LiveText({ children, ...props }: TextProps) {
   }, [announcement]);
 
   return (
-    <Text aria-live="polite" tone="muted" {...props}>
+    <Text aria-live="polite" {...props}>
       {children}
     </Text>
   );

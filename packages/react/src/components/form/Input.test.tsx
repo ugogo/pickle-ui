@@ -43,19 +43,14 @@ describe('Input', () => {
     expect(screen.getByRole('textbox')).toHaveClass('is-off', 'h-8');
   });
 
-  it('exposes the resolved size on the input', () => {
+  it('exposes the size on the input', () => {
     render(
       <>
         <Input aria-label="Default" />
         <Input aria-label="Small" size="sm" />
-        <Input aria-label="Numeric" size={20} />
       </>,
     );
 
-    expect(screen.getAllByRole('textbox').map((input) => input.dataset.size)).toEqual([
-      'md',
-      'sm',
-      'md',
-    ]);
+    expect(screen.getAllByRole('textbox').map((input) => input.dataset.size)).toEqual(['md', 'sm']);
   });
 });

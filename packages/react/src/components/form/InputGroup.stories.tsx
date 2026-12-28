@@ -82,10 +82,10 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   if (row.key === 'search' || row.key === 'invalid') {
     return (
       <InputGroup className={className}>
-        <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" {...inputProps} />
         <InputGroup.Addon>
           <InputGroup.Icon icon={IconSearch} />
         </InputGroup.Addon>
+        <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" {...inputProps} />
       </InputGroup>
     );
   }
@@ -122,10 +122,10 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   if (row.key === 'block-start') {
     return (
       <InputGroup className={className}>
-        <InputGroup.Input aria-label="Full name" placeholder="Ada Lovelace" {...inputProps} />
         <InputGroup.Addon align="block-start">
           <InputGroup.Text>Full name</InputGroup.Text>
         </InputGroup.Addon>
+        <InputGroup.Input aria-label="Full name" placeholder="Ada Lovelace" {...inputProps} />
       </InputGroup>
     );
   }
@@ -148,10 +148,10 @@ function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
 
   return (
     <InputGroup>
-      <InputGroup.Input aria-label={`Search, ${size}`} placeholder="Search…" size={size} />
       <InputGroup.Addon>
         <InputGroup.Icon icon={IconSearch} />
       </InputGroup.Addon>
+      <InputGroup.Input aria-label={`Search, ${size}`} placeholder="Search…" size={size} />
     </InputGroup>
   );
 }
@@ -159,10 +159,10 @@ function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
 export const Default: StoryDefinition = {
   render: () => (
     <InputGroup className="max-w-sm">
-      <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" />
       <InputGroup.Addon>
         <InputGroup.Icon icon={IconSearch} />
       </InputGroup.Addon>
+      <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" />
     </InputGroup>
   ),
 };

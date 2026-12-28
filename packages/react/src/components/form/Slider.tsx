@@ -42,7 +42,7 @@ const slider = tv({
     value: 'text-foreground text-sm tabular-nums',
   },
   variants: {
-    showLabel: {
+    hasLabel: {
       false: { markLabel: 'opacity-0', markTick: 'h-0.5' },
     },
   },
@@ -105,8 +105,8 @@ function SliderMarks({
 
         return (
           <span className={styles.mark()} key={tick}>
-            <span className={styles.markTick({ showLabel: hasLabel })} />
-            <span className={styles.markLabel({ showLabel: hasLabel })}>{tick}</span>
+            <span className={styles.markTick({ hasLabel })} />
+            <span className={styles.markLabel({ hasLabel })}>{tick}</span>
           </span>
         );
       })}

@@ -1,3 +1,5 @@
+'use client';
+
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler/icons-react';
 import * as React from 'react';
@@ -11,8 +13,8 @@ import { touch } from '../styles/touch';
 const select = tv({
   slots: {
     // The list scrolls, not the popup, as in coss: Base UI shows the scroll arrows from the list.
-    content: [popup.surface, 'relative min-w-36 overflow-hidden'],
-    item: [popup.item, popup.itemIcons, 'pe-8'],
+    content: [popup.content(), 'relative min-w-36 overflow-hidden'],
+    item: [popup.itemIcons(), 'pe-8'],
     itemText: 'has-[>svg]:flex has-[>svg]:items-center has-[>svg]:gap-2',
     list: 'max-h-(--available-height) scroll-py-6 overflow-y-auto p-1',
     positioner: 'z-50',
@@ -153,7 +155,7 @@ function SelectGroup(props: SelectGroupProps) {
 function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
   return (
     <SelectPrimitive.GroupLabel
-      className={cn(popup.groupLabel, className)}
+      className={cn(popup.groupLabel(), className)}
       data-slot="select-group-label"
       {...props}
     />
@@ -163,11 +165,14 @@ function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
 function SelectItem({ children, className, ...props }: SelectItemProps) {
   return (
     <SelectPrimitive.Item
-      className={cn(styles.item(), className)}
+      className={cn(
+        ({ disabled }: SelectPrimitive.Item.State) => cn(popup.item({ disabled }), styles.item()),
+        className,
+      )}
       data-slot="select-item"
       {...props}
     >
-      <span className={popup.indicator} data-slot="select-item-indicator">
+      <span className={popup.indicator()} data-slot="select-item-indicator">
         <SelectPrimitive.ItemIndicator>
           <IconCheck />
         </SelectPrimitive.ItemIndicator>
@@ -202,7 +207,7 @@ function SelectRoot<Value, Multiple extends boolean | undefined = false>({
 function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   return (
     <SelectPrimitive.Separator
-      className={cn(popup.separator, className)}
+      className={cn(popup.separator(), className)}
       data-slot="select-separator"
       {...props}
     />

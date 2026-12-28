@@ -9,6 +9,7 @@ import {
   Drawer,
   DrawerBackdrop,
   DrawerCloseButton,
+  DrawerCloseButtonContext,
   type DrawerCloseProps,
   type DrawerDescriptionProps,
   type DrawerFooterProps,
@@ -23,42 +24,42 @@ const bottomSheet = tv({
   slots: {
     backdrop: '',
     bar: 'bg-input absolute top-1.5 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full',
-    // At a lower snap point, the footer's padding lifts its buttons into view, as in coss.
-    footer: [
-      'pb-[calc(1rem+var(--sheet-inset)+var(--sheet-lift))] transition-[padding]',
+    // A screen's height longer than it looks: its fill covers what is below it at every snap point.
+    footer: 'pb-[calc(1rem+var(--sheet-inset)+100dvh)]',
+    // Raises the footer to the screen's edge, over the panel. Unlike coss, by a transform: Base UI
+    // measures the sheet's height, which a padding would change. The margin takes the footer's
+    // extra length and the sheet's own padding back.
+    footerLift: [
+      'bg-popover relative mt-auto -mb-[calc(var(--sheet-inset)+100dvh)] shrink-0',
+      '-translate-y-(--sheet-lift) transition-transform',
       drawer.motion,
     ],
-    // A top snap point below 1 leaves part of the sheet under the screen. An empty box past the
+    // A snap point below 1 leaves part of the sheet under the screen. An empty box past the
     // panel's end scrolls its content above it, out of flow: Base UI measures the sheet's height.
     panel: [
-      'relative touch-pan-y',
+      'relative touch-pan-y scroll-pb-[calc(1.5rem+var(--sheet-lift))]',
       'after:pointer-events-none after:absolute after:block after:w-px',
-      'after:h-[calc(1.5rem+var(--panel-lift))]',
+      'after:h-[calc(1.5rem+var(--sheet-lift))]',
     ],
     popup: [
       'bg-popover text-popover-foreground relative flex max-h-full w-full',
       'flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none',
       // Base UI's keyboard provider sets `--drawer-keyboard-inset`, so the keyboard lifts the
-      // sheet. A footer takes this padding instead, so its fill reaches the screen's edge.
+      // sheet.
       '[--sheet-keyboard:var(--drawer-keyboard-inset,0px)]',
       '[--sheet-inset:max(env(safe-area-inset-bottom,0px),var(--sheet-keyboard))]',
       // How far a lower snap point rests the sheet below the screen; the keyboard takes its share.
       '[--sheet-snap:var(--drawer-snap-point-offset,0px)]',
       '[--sheet-lift:max(0px,calc(var(--sheet-snap)-var(--sheet-keyboard)))]',
-      'pb-(--sheet-inset) has-data-[slot=bottom-sheet-footer]:pb-0',
-      '[--panel-lift:var(--sheet-lift)]',
-      'has-data-[slot=bottom-sheet-footer]:[--panel-lift:0px]',
+      'pb-(--sheet-inset)',
       drawer.swipe,
       '[transform:translateY(calc(var(--sheet-snap)+var(--drawer-swipe-movement-y,0px)))]',
       'data-ending-style:[transform:translateY(100%)]',
       'data-starting-style:[transform:translateY(100%)]',
-      // Fills the gap past the screen edge when a drag pulls the sheet up, in the footer's tint
-      // if it has one; opaque and 1px inside the edge, so a fractional drag leaves no seam.
+      // Fills the gap past the screen edge when a drag pulls the sheet up. It starts 1px inside the
+      // edge, so a fractional drag leaves no seam.
       'before:bg-popover before:pointer-events-none before:absolute before:inset-x-0',
       'before:top-[calc(100%-1px)] before:h-12',
-      'has-data-[slot=bottom-sheet-footer]:before:bg-linear-to-b',
-      'has-data-[slot=bottom-sheet-footer]:before:from-muted/72',
-      'has-data-[slot=bottom-sheet-footer]:before:to-muted/72',
     ],
     // The top padding leaves 3rem of the page above a sheet as tall as the viewport, and the sides
     // keep an inset `Drawer`'s gap. `touch-none` keeps the page from panning or pulling to refresh
@@ -69,15 +70,11 @@ const bottomSheet = tv({
     ],
   },
   variants: {
-    showCloseButton: {
-      // Keeps the title clear of the close button.
-      true: { popup: '**:data-[slot=bottom-sheet-header]:pr-12' },
-    },
     // Where the sheet rests, as `SnapPointsContext` holds it. Base UI's progress hides the backdrop
     // at a lower snap point; keep it whole. The panel scrolls once the sheet is at its top snap
     // point, so a drag below it moves the sheet. Unlike coss: the content is reached by raising it.
     snapState: {
-      lower: { backdrop: 'opacity-100', panel: 'overflow-hidden after:hidden' },
+      lower: { backdrop: 'opacity-100', panel: 'overflow-hidden' },
       none: {},
       top: { backdrop: 'opacity-100' },
     },
@@ -92,7 +89,7 @@ type BottomSheetContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup
   closeLabel?: string;
   /** Props for Base UI's `Drawer.Portal`, such as `container` or `keepMounted`. */
   portalProps?: DrawerPrimitive.Portal.Props;
-  /** Renders a close icon button in the top-right corner. Defaults to `false`. */
+  /** Renders a close icon button in the top corner, at the end of the header. Defaults to `false`. */
   showCloseButton?: boolean;
 };
 type BottomSheetDescriptionProps = DrawerDescriptionProps;
@@ -132,11 +129,11 @@ function BottomSheetContent({
         />
         <DrawerPrimitive.Viewport className={styles.viewport()}>
           <DrawerPrimitive.Popup
-            className={cn(styles.popup({ showCloseButton }), className)}
+            className={cn(styles.popup(), className)}
             data-slot="bottom-sheet-content"
             {...props}
           >
-            {children}
+            <DrawerCloseButtonContext value={showCloseButton}>{children}</DrawerCloseButtonContext>
             <div aria-hidden className={styles.bar()} data-slot="bottom-sheet-bar" />
             {showCloseButton ? (
               <DrawerCloseButton aria-label={closeLabel} data-slot="bottom-sheet-close" />
@@ -158,12 +155,14 @@ function BottomSheetDescription(props: BottomSheetDescriptionProps) {
  */
 function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
   return (
-    <Drawer.Footer
-      className={cn(styles.footer(), className)}
-      data-base-ui-swipe-ignore=""
-      data-slot="bottom-sheet-footer"
-      {...props}
-    />
+    <div className={styles.footerLift()}>
+      <Drawer.Footer
+        className={cn(styles.footer(), className)}
+        data-base-ui-swipe-ignore=""
+        data-slot="bottom-sheet-footer"
+        {...props}
+      />
+    </div>
   );
 }
 

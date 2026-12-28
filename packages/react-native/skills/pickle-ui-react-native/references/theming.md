@@ -45,3 +45,17 @@ The values are `oklch()` colors: Uniwind resolves them in `className`
 utilities (`bg-primary`), but React Native can't read them from a `style`
 prop, so draw with the tokens rather than the raw values. Fonts from
 `createTheme` apply too, but React Native reads one family name, not a stack.
+
+## Sizes
+
+A `size` is a name (`sm`, `md`, `lg`), never a number. For another size, set a
+class. To reuse it, put the class in a component of your own:
+
+```tsx
+import { cn } from '@pickle-ui/react-native/cn';
+import { Input, type InputProps } from '@pickle-ui/react-native/input';
+
+export function CodeInput({ className, ...props }: InputProps) {
+  return <Input className={cn('h-12 w-20 text-center', className)} {...props} />;
+}
+```

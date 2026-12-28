@@ -18,7 +18,7 @@ export function OptionCardContent({
   children?: React.ReactNode;
   invalid: boolean;
 }) {
-  const styles = optionCard({ invalid });
+  const styles = optionCard({ checked: true, invalid });
   const opacity = useAnimatedTo({ duration: 'normal', toValue: checked ? 1 : 0 });
 
   return (

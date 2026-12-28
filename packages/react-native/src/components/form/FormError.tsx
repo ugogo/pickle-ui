@@ -1,3 +1,4 @@
+import { formStyles } from '@pickle-ui/core/styles/form';
 import { Children, useEffect } from 'react';
 import { AccessibilityInfo, Platform, Text } from 'react-native';
 
@@ -5,8 +6,9 @@ import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 
 const formError = tv({
+  extend: formStyles,
   slots: {
-    base: 'text-destructive font-sans text-sm',
+    error: 'font-sans',
   },
 });
 
@@ -30,7 +32,7 @@ export function FormError({ className, ...props }: FormErrorProps) {
   return (
     <Text
       accessibilityLiveRegion="polite"
-      className={cn(styles.base(), className)}
+      className={cn(styles.error(), className)}
       role="alert"
       {...props}
     />

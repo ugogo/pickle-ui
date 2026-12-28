@@ -175,7 +175,12 @@ export const Default: StoryDefinition = {
         <Form.Fieldset legend="Full name">
           <Form.InputGroup>
             <Form.InputGroup.Input aria-label="First name" name="firstName" placeholder="First" />
-            <Form.InputGroup.Input aria-label="Last name" name="lastName" placeholder="Last" />
+            <Form.InputGroup.Input
+              aria-label="Last name"
+              className="border-s"
+              name="lastName"
+              placeholder="Last"
+            />
           </Form.InputGroup>
         </Form.Fieldset>
 

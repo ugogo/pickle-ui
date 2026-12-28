@@ -1,4 +1,5 @@
 import { Input as InputPrimitive } from '@base-ui/react/input';
+import { inputStyles } from '@pickle-ui/core/styles/input';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
@@ -12,10 +13,11 @@ const input = tv({
     { className: { base: 'leading-7.5' }, size: 'md', type: 'file' },
     { className: { base: 'leading-8.5' }, size: 'lg', type: 'file' },
   ],
+  extend: inputStyles,
   // Unlike coss, one element: an inset shadow draws the highlight a wrapper held.
   slots: {
     base: [
-      'w-full min-w-0 leading-none',
+      'min-w-0 leading-none',
       'placeholder:text-muted-foreground/72',
       // The browser's autofill colors are `!important`, so clip its background and repaint the text.
       'autofill:bg-clip-text',
@@ -27,12 +29,6 @@ const input = tv({
     framed: {
       false: { base: 'outline-none' },
       true: { base: field.frame },
-    },
-    // Matches the `Button` height for the same size, so they line up side by side.
-    size: {
-      lg: { base: 'h-9 px-3.5' },
-      md: { base: 'h-8 px-3' },
-      sm: { base: 'h-7 px-2.5' },
     },
     type: {
       file: {
@@ -60,7 +56,8 @@ type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputEleme
    * what only Base UI reads: `onValueChange`, `render`, a function `className` or `style`.
    */
   nativeInput?: boolean;
-  size?: 'lg' | 'md' | 'sm' | number;
+  /** Its height and padding. For another size, set a class, such as `w-20`. */
+  size?: 'lg' | 'md' | 'sm';
   unstyled?: boolean;
 };
 
@@ -73,20 +70,14 @@ function Input({
   unstyled = false,
   ...props
 }: InputProps) {
-  const isNativeSize = typeof size === 'number';
-  const resolvedSize = isNativeSize ? 'md' : size;
   const base = styles.base({
     framed: !unstyled,
-    size: resolvedSize,
+    size,
     // Any other type adds no class.
     type: props.type as 'file' | 'search' | undefined,
   });
 
-  const inputProps = {
-    'data-size': resolvedSize,
-    'data-slot': 'input',
-    size: isNativeSize ? size : undefined,
-  };
+  const inputProps = { 'data-size': size, 'data-slot': 'input' };
 
   return nativeInput ? (
     <input

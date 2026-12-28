@@ -56,7 +56,7 @@ export type DialogProps = Omit<React.ComponentProps<typeof Root>, 'asChild'> & {
    */
   disablePointerDismissal?: boolean;
 };
-export type DialogTitleProps = Omit<TextProps, 'variant'>;
+export type DialogTitleProps = Omit<TextProps, 'tone' | 'variant'>;
 export type DialogTriggerProps = ButtonProps;
 
 function DialogClose(props: DialogCloseProps) {
@@ -84,7 +84,7 @@ function DialogContent({
   return (
     <Portal forceMount={forceMount} hostName={hostName} {...portalProps}>
       <Overlay
-        className={styles.overlay()}
+        className={styles.viewport()}
         closeOnPress={!isPointerDismissalDisabled}
         forceMount={forceMount}
         // Lets presses through while it animates out.
@@ -131,9 +131,7 @@ function DialogContent({
 // Only Radix's `Title` and `Description` take `asChild`: the native ones wrap their child in a text
 // of their own, and a nested text ignores `numberOfLines`, margins and padding.
 function DialogDescription({ className, ...props }: DialogDescriptionProps) {
-  const description = (
-    <Text className={cn(styles.description(), className)} tone="muted" variant="body" {...props} />
-  );
+  const description = <Text className={cn(styles.description(), className)} {...props} />;
 
   return Platform.OS === 'web' ? <Description asChild>{description}</Description> : description;
 }
@@ -145,12 +143,7 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
   const hasCloseButton = use(DialogCloseButtonContext);
 
-  return (
-    <View
-      className={cn(styles.header({ showCloseButton: hasCloseButton }), className)}
-      {...props}
-    />
-  );
+  return <View className={cn(styles.header({ hasCloseButton }), className)} {...props} />;
 }
 
 /**
@@ -190,9 +183,7 @@ function DialogRoot({ disablePointerDismissal = false, ...props }: DialogProps) 
 }
 
 function DialogTitle({ className, ...props }: DialogTitleProps) {
-  const title = (
-    <Text className={cn(styles.title(), className)} role="heading" variant="h4" {...props} />
-  );
+  const title = <Text className={cn(styles.title(), className)} role="heading" {...props} />;
 
   return Platform.OS === 'web' ? <Title asChild>{title}</Title> : title;
 }

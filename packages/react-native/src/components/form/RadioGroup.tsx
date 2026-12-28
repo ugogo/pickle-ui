@@ -1,42 +1,27 @@
+import { radioGroupStyles } from '@pickle-ui/core/styles/radio-group';
 import { createContext, use, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
+import { field } from '../helpers/field';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
 import { FormLabel } from './FormLabel';
 
 const radioGroup = tv({
-  slots: {
-    base: 'gap-2',
-    control: 'border-input bg-background items-center justify-center rounded-full border',
-    indicator: 'bg-primary rounded-full',
-    item: 'disabled:opacity-disabled',
-    // The label is measured at the row's full width unless it shrinks.
-    label: 'shrink',
-  },
+  // Not a variant: the shared ones come after it, so a picked item would keep its primary border.
+  compoundVariants: [
+    { className: { item: 'border-destructive dark:border-destructive/50' }, invalid: true },
+  ],
+  extend: radioGroupStyles,
   variants: {
-    checked: {
-      // Same dark fill as an unchecked `Checkbox`.
-      false: { control: 'dark:bg-input/32' },
-      true: { control: 'border-primary' },
-    },
-    invalid: {
-      true: { control: 'border-destructive' },
-    },
-    labelled: {
-      false: { item: 'self-start' },
-      true: { item: 'flex-row items-center gap-2' },
-    },
-    size: {
-      md: { control: 'size-4', indicator: 'size-2' },
-      sm: { control: 'size-3.5', indicator: 'size-1.5' },
-    },
+    invalid: { true: {} },
   },
 });
 
 const styles = radioGroup();
+const fieldSlots = field();
 
 // Stretches the circle to a 44pt touch target.
 const controlHitSlop = { md: 14, sm: 15 } as const;
@@ -97,7 +82,10 @@ function RadioGroupItem({
   return (
     <Pressable
       aria-checked={isChecked}
-      className={cn(styles.item({ labelled: isLabelled }), isLabelled && classNames?.field)}
+      className={cn(
+        fieldSlots.controlRow({ labelled: isLabelled }),
+        isLabelled && classNames?.field,
+      )}
       hitSlop={isLabelled ? fieldHitSlop : controlHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
@@ -110,7 +98,7 @@ function RadioGroupItem({
     >
       <View
         className={cn(
-          styles.control({ checked: isChecked, invalid: invalid || isGroupInvalid, size }),
+          styles.item({ checked: isChecked, invalid: invalid || isGroupInvalid, size }),
           className,
         )}
       >
@@ -119,7 +107,9 @@ function RadioGroupItem({
         </Pop>
       </View>
       {isLabelled ? (
-        <FormLabel className={cn(styles.label(), classNames?.label)}>{label}</FormLabel>
+        <FormLabel className={cn(fieldSlots.controlRowLabel(), classNames?.label)}>
+          {label}
+        </FormLabel>
       ) : null}
     </Pressable>
   );

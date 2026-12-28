@@ -1,3 +1,4 @@
+import { textStyles } from '@pickle-ui/core/styles/text';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -25,31 +26,23 @@ const textVariants = tv({
     },
   ],
   defaultVariants: { inline: false, variant: 'body' },
+  extend: textStyles,
   variants: {
     inline: {
       true: '',
-    },
-    tone: {
-      destructive: 'text-destructive',
-      muted: 'text-muted-foreground',
-      primary: 'text-primary',
     },
     truncate: {
       true: '',
     },
     variant: {
-      body: 'text-body text-pretty',
-      code: 'font-mono text-code bg-muted rounded px-2 py-1',
-      h1: 'font-heading text-h1 font-semibold tracking-tight text-balance',
-      h2: 'font-heading text-h2 font-semibold tracking-tight text-balance',
-      h3: 'text-h3 font-semibold tracking-tight text-balance',
-      h4: 'text-h4 font-semibold tracking-tight text-balance',
-      lead: 'text-lead text-pretty',
-      small: 'text-small text-pretty',
-    },
-    weight: {
-      bold: 'font-semibold',
-      normal: 'font-normal',
+      body: 'text-pretty',
+      code: 'rounded px-2 py-1 font-mono',
+      h1: 'text-balance',
+      h2: 'text-balance',
+      h3: 'text-balance',
+      h4: 'text-balance',
+      lead: 'text-pretty',
+      small: 'text-pretty',
     },
   },
 });

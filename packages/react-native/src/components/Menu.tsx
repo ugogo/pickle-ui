@@ -1,3 +1,4 @@
+import { menuStyles } from '@pickle-ui/core/styles/menu';
 import {
   CheckboxItem,
   Content,
@@ -28,11 +29,13 @@ import { Button, type ButtonProps } from './Button';
 import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
+import { popup } from './helpers/popup';
 import { PortalHostNameContext } from './helpers/portal';
 import { useControllableState } from './helpers/useControllableState';
 import { Text, type TextProps } from './Text';
 
 const menu = tv({
+  extend: menuStyles,
   slots: {
     // Drawn like `Checkbox`'s: the bottom and right borders of a rotated box. Right-to-left swaps
     // the side borders but not the rotation, so the box stays `ltr`.
@@ -40,41 +43,22 @@ const menu = tv({
       'border-foreground -mt-px h-[9px] w-[5px] rotate-45 [direction:ltr]',
       'border-r-[1.5px] border-b-[1.5px]',
     ],
-    chevron: 'border-muted-foreground ms-auto size-1.5 border-e-[1.5px] border-b-[1.5px]',
+    chevron: 'border-muted-foreground size-1.5 border-e-[1.5px] border-b-[1.5px]',
     content: [
-      'bg-popover border-border min-w-36 rounded-lg border p-1',
-      'shadow-lg shadow-black/5',
+      popup.content(),
       'web:max-h-(--radix-dropdown-menu-content-available-height) web:overflow-y-auto',
     ],
-    groupLabel: 'text-muted-foreground font-sans px-2 py-1.5 text-xs font-medium',
-    icon: 'size-4',
-    indicator: 'absolute inset-e-2 size-4 items-center justify-center',
-    // 32pt rows, as on the web: the exception to the 44pt target (AGENTS.md, Touch targets).
-    item: [
-      'flex-row items-center gap-2 rounded-sm px-2 py-1.5',
-      'active:bg-accent disabled:opacity-disabled',
-    ],
-    label: 'text-foreground shrink font-sans text-sm font-medium',
+    itemLabel: popup.itemLabel(),
     // Native only: catches the presses outside the menu. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
-    radioDot: 'bg-foreground size-2 rounded-full',
-    separator: 'bg-border/50 -mx-1 my-1 h-px',
-    shortcut: 'ms-auto text-xs tracking-widest',
+    radioDot: 'bg-foreground rounded-full',
     // On native, the submenu opens in place, under its trigger.
     subContent: 'ps-4',
   },
   variants: {
-    checkable: { true: { item: 'pe-8' } },
     open: {
       false: { chevron: '-rotate-45 rtl:rotate-45' },
       true: { chevron: 'rotate-45 rtl:-rotate-45' },
-    },
-    variant: {
-      default: { icon: 'text-muted-foreground' },
-      destructive: {
-        item: 'active:bg-destructive/10',
-        label: 'text-destructive',
-      },
     },
   },
 });
@@ -157,13 +141,17 @@ function MenuCheckboxItem({
   return (
     <CheckboxItem
       checked={isChecked}
-      className={cn(styles.item({ checkable: true }), className)}
+      className={cn(
+        popup.item({ disabled: Boolean(props.disabled) }),
+        styles.item({ checkable: true }),
+        className,
+      )}
       closeOnPress={closeOnPress}
       onCheckedChange={setChecked}
       {...props}
     >
       <MenuItemLabel>{children}</MenuItemLabel>
-      <View className={styles.indicator()}>
+      <View className={popup.indicator()}>
         <ItemIndicator>
           <View className={styles.check()} />
         </ItemIndicator>
@@ -209,7 +197,7 @@ function MenuGroup(props: MenuGroupProps) {
 }
 
 function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
-  return <Label className={cn(styles.groupLabel(), className)} {...props} />;
+  return <Label className={cn(popup.groupLabel(), className)} {...props} />;
 }
 
 function MenuIcon(props: MenuIconProps) {
@@ -218,7 +206,14 @@ function MenuIcon(props: MenuIconProps) {
 
 function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
   return (
-    <Item className={cn(styles.item({ variant }), className)} {...props}>
+    <Item
+      className={cn(
+        popup.item({ disabled: Boolean(props.disabled) }),
+        styles.item({ variant }),
+        className,
+      )}
+      {...props}
+    >
       <MenuItemLabel variant={variant}>{children}</MenuItemLabel>
     </Item>
   );
@@ -227,7 +222,7 @@ function MenuItem({ children, className, variant = 'default', ...props }: MenuIt
 /** As on the web, a checkable row's icons aren't muted. */
 function MenuItemLabel({ children, variant }: Pick<MenuItemProps, 'children' | 'variant'>) {
   return (
-    <IconLook icon={styles.icon({ variant })} label={styles.label({ variant })}>
+    <IconLook icon={styles.icon({ variant })} label={styles.itemLabel({ variant })}>
       {children}
     </IconLook>
   );
@@ -247,12 +242,16 @@ function MenuRadioItem({
 }: MenuRadioItemProps) {
   return (
     <RadioItem
-      className={cn(styles.item({ checkable: true }), className)}
+      className={cn(
+        popup.item({ disabled: Boolean(props.disabled) }),
+        styles.item({ checkable: true }),
+        className,
+      )}
       closeOnPress={closeOnPress}
       {...props}
     >
       <MenuItemLabel>{children}</MenuItemLabel>
-      <View className={styles.indicator()}>
+      <View className={popup.indicator()}>
         <ItemIndicator>
           <View className={styles.radioDot()} />
         </ItemIndicator>
@@ -272,7 +271,7 @@ function MenuRoot({ defaultOpen, onOpenChange, open, ...props }: MenuProps) {
 }
 
 function MenuSeparator({ className, ...props }: MenuSeparatorProps) {
-  return <Separator className={cn(styles.separator(), className)} {...props} />;
+  return <Separator className={cn(popup.separator(), className)} {...props} />;
 }
 
 function MenuShortcut({ className, ...props }: MenuShortcutProps) {
@@ -297,7 +296,10 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
   const { open } = useSubContext();
 
   return (
-    <SubTrigger className={cn(styles.item(), className)} {...props}>
+    <SubTrigger
+      className={cn(popup.item({ disabled: Boolean(props.disabled) }), className)}
+      {...props}
+    >
       <MenuItemLabel variant="default">{children}</MenuItemLabel>
       <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
     </SubTrigger>

@@ -1,4 +1,8 @@
+'use client';
+
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
+import { bottomSheetStyles } from '@pickle-ui/core/styles/bottom-sheet';
+import { dialogStyles } from '@pickle-ui/core/styles/dialog';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -6,10 +10,7 @@ import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
-import { dialog } from './styles/dialog';
 import { drawer } from './styles/drawer';
-
-const dialogStyles = dialog();
 
 // Fills the gap past the screen edge when a drag pulls a docked drawer inwards.
 const edgeFill = cn(
@@ -20,9 +21,11 @@ const edgeFill = cn(
 );
 
 const drawerVariants = tv({
+  extend: bottomSheetStyles,
   slots: {
     backdrop: [
-      'fixed inset-0 z-50 bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress,0))]',
+      dialogStyles().backdrop(),
+      'fixed z-50 opacity-[calc(1-var(--drawer-swipe-progress,0))]',
       'backdrop-blur-sm transition-opacity',
       // iOS 26 Safari leaves a gap under a fixed backdrop; coss positions it on the `relative` body.
       'supports-[-webkit-touch-callout:none]:absolute',
@@ -31,15 +34,13 @@ const drawerVariants = tv({
       'data-swiping:duration-0',
       drawer.motion,
     ],
-    closeButton: 'absolute top-3 right-3',
-    footer: [dialogStyles.footer(), 'bg-muted/72 mt-auto border-t px-6 py-4'],
-    header: 'flex flex-col gap-1.5 p-6',
-    panel: [
-      // Pulled 4px into the header's padding and padded back, so the 2px focus
-      // outline of a field at its top isn't clipped by the scroll container.
-      '-mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-1 pb-6',
-      'first:mt-0 first:pt-6',
-    ],
+    closeButton: 'top-3',
+    description: 'text-pretty wrap-anywhere',
+    // The popup's inner corners, which its variant sets.
+    footer: ['mt-auto rounded-br-(--drawer-corner-right) rounded-bl-(--drawer-corner-left)'],
+    header: 'pt-6',
+    panel: 'min-h-0 flex-1 overflow-y-auto overscroll-contain first:mt-0',
+    panelContent: 'first:pt-6',
     popup: [
       'bg-popover text-popover-foreground relative flex w-[calc(100%-3rem)]',
       'min-w-0 flex-col shadow-lg/5 outline-none',
@@ -52,16 +53,13 @@ const drawerVariants = tv({
       'data-ending-style:[transform:translateX(var(--drawer-out))]',
       'data-starting-style:[transform:translateX(var(--drawer-out))]',
     ],
+    title: 'text-balance wrap-anywhere',
     viewport: [
       'fixed inset-0 z-50 flex [justify-content:right]',
       'has-data-[swipe-direction=left]:[justify-content:left]',
     ],
   },
   variants: {
-    showCloseButton: {
-      // Keeps the title clear of the close button.
-      true: { popup: '**:data-[slot=drawer-header]:pr-12' },
-    },
     size: {
       lg: { popup: 'max-w-xl' },
       md: { popup: 'max-w-md' },
@@ -72,13 +70,12 @@ const drawerVariants = tv({
       attached: {
         popup: [
           edgeFill,
-          'rounded-l-2xl border-l [--corner:calc(var(--radius-2xl)-1px)]',
+          'rounded-l-2xl border-l [--drawer-corner-left:calc(var(--radius-2xl)-1px)]',
           'data-[swipe-direction=left]:rounded-l-none',
           'data-[swipe-direction=left]:rounded-r-2xl',
           'data-[swipe-direction=left]:border-l-0 data-[swipe-direction=left]:border-r',
-          '**:data-[slot=drawer-footer]:rounded-bl-(--corner)',
-          'data-[swipe-direction=left]:**:data-[slot=drawer-footer]:rounded-bl-none',
-          'data-[swipe-direction=left]:**:data-[slot=drawer-footer]:rounded-br-(--corner)',
+          'data-[swipe-direction=left]:[--drawer-corner-left:0px]',
+          'data-[swipe-direction=left]:[--drawer-corner-right:calc(var(--radius-2xl)-1px)]',
         ],
       },
       // Floats inside the viewport, `--inset` away from its edges.
@@ -87,7 +84,8 @@ const drawerVariants = tv({
           drawer.inset,
           'my-(--inset) mr-(--inset) rounded-2xl border',
           'data-[swipe-direction=left]:mr-0 data-[swipe-direction=left]:ml-(--inset)',
-          '**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]',
+          '[--drawer-corner-left:calc(var(--radius-2xl)-1px)]',
+          '[--drawer-corner-right:calc(var(--radius-2xl)-1px)]',
         ],
       },
       straight: {
@@ -103,6 +101,9 @@ const drawerVariants = tv({
 
 const styles = drawerVariants();
 
+/** Whether the content shows its close button, which the header keeps clear of. */
+const DrawerCloseButtonContext = React.createContext(false);
+
 type DrawerBackdropProps = Omit<
   React.ComponentProps<typeof DrawerPrimitive.Backdrop>,
   'className'
@@ -114,7 +115,7 @@ type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Popup> & {
   closeLabel?: string;
   /** Props for Base UI's `Drawer.Portal`, such as `container` or `keepMounted`. */
   portalProps?: DrawerPrimitive.Portal.Props;
-  /** Renders a close icon button in the top-right corner. Defaults to `false`. */
+  /** Renders a close icon button in the top corner, at the end of the header. Defaults to `false`. */
   showCloseButton?: boolean;
   /** Maximum width of the drawer. Defaults to `md`. */
   size?: DrawerSize;
@@ -163,7 +164,7 @@ function DrawerClose({ ...props }: DrawerCloseProps) {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />;
 }
 
-/** The close icon button in the popup's top-right corner; `BottomSheet` shares it. */
+/** The close icon button in the popup's top corner; `BottomSheet` shares it. */
 function DrawerCloseButton(props: DrawerCloseProps) {
   return (
     <DrawerPrimitive.Close
@@ -192,13 +193,13 @@ function DrawerContent({
       <DrawerBackdrop />
       <DrawerPrimitive.Viewport className={styles.viewport()}>
         <DrawerPrimitive.Popup
-          className={cn(styles.popup({ showCloseButton, size, variant }), className)}
+          className={cn(styles.popup({ size, variant }), className)}
           data-size={size}
           data-slot="drawer-content"
           data-variant={variant}
           {...props}
         >
-          {children}
+          <DrawerCloseButtonContext value={showCloseButton}>{children}</DrawerCloseButtonContext>
           {showCloseButton ? <DrawerCloseButton aria-label={closeLabel} /> : null}
         </DrawerPrimitive.Popup>
       </DrawerPrimitive.Viewport>
@@ -209,7 +210,7 @@ function DrawerContent({
 function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
   return (
     <DrawerPrimitive.Description
-      className={cn(dialogStyles.description(), className)}
+      className={cn(styles.description(), className)}
       data-slot="drawer-description"
       {...props}
     />
@@ -221,7 +222,15 @@ function DrawerFooter({ className, ...props }: DrawerFooterProps) {
 }
 
 function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
-  return <div className={cn(styles.header(), className)} data-slot="drawer-header" {...props} />;
+  const hasCloseButton = React.use(DrawerCloseButtonContext);
+
+  return (
+    <div
+      className={cn(styles.header({ hasCloseButton }), className)}
+      data-slot="drawer-header"
+      {...props}
+    />
+  );
 }
 
 /**
@@ -231,7 +240,7 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
 function DrawerPanel({ className, ...props }: DrawerPanelProps) {
   return (
     <DrawerPrimitive.Content
-      className={cn(styles.panel(), className)}
+      className={cn(styles.panel(), styles.panelContent(), className)}
       data-slot="drawer-panel"
       {...props}
     />
@@ -245,7 +254,7 @@ function DrawerRoot({ side = 'right', ...props }: DrawerProps) {
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
   return (
     <DrawerPrimitive.Title
-      className={cn(dialogStyles.title(), className)}
+      className={cn(styles.title(), className)}
       data-slot="drawer-title"
       {...props}
     />
@@ -268,7 +277,7 @@ const Drawer = Object.assign(DrawerRoot, {
   Trigger: DrawerTrigger,
 });
 
-export { Drawer, DrawerBackdrop, DrawerCloseButton };
+export { Drawer, DrawerBackdrop, DrawerCloseButton, DrawerCloseButtonContext };
 export type {
   DrawerCloseProps,
   DrawerContentProps,

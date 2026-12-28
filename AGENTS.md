@@ -82,12 +82,13 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Form components**: form controls (e.g. `Input.tsx`, `Select.tsx`, `Checkbox.tsx`) and the React Hook Form bindings (`Form.tsx`, `FormInput.tsx`, …) live in `src/components/form`, with stories titled `Forms/<Name>`.
 - **Layout components**: `Flex`, `Grid`, `XStack` and `YStack` live in `src/components/layout`, with stories titled `Layout/<Name>`. Their subpaths don't change (`@pickle-ui/react/flex`).
 - **Subpath entries**: each exported component gets a `src/entries/<kebab-name>.ts` exporting it and its types, so consumers can import `@pickle-ui/react/<kebab-name>`. `src/index.ts` only re-exports every entry (`export * from './entries/<kebab-name>'`).
-- **Helpers**: private components, functions and Storybook-only utilities belong in `src/components/helpers` (e.g. `separate.tsx`, `layout.ts`). Name a Storybook-only file `Story*.tsx`: the build leaves those out. oxlint stops `src/index.ts` and the entries from importing `helpers` or `styles`.
+- **Helpers**: private components, functions and Storybook-only utilities belong in `src/components/helpers` (e.g. `separate.tsx`). Name a Storybook-only file `Story*.tsx`: the build leaves those out. oxlint stops `src/index.ts` and the entries from importing `helpers` or `styles`.
 - **Implementation modules**: a large component may keep its implementation in a separate file next to its facade (e.g. `form/ColorPickerPrimitive.tsx` behind `form/ColorPicker.tsx`). Only the facade is public; the implementation module is never exported from `src/index.ts` or an entry.
 - **Shared parts**: a part one component owns and another builds on stays in the owner's module as a named export, never in its entry (`Drawer` → `BottomSheet`, `Popover` → `ColorPicker`). Share components within a family built on one Base UI primitive; across primitives, share styles.
 - **Shared styles** (web): a look several web components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
+  - What native draws too comes from the family's [shared `tv`](#shared-styling) (`popupStyles`, `fieldStyles`, `dialogStyles`, `optionCardStyles`). The web file adds the rest, as native's `src/components/helpers/<family>.ts` does.
   - Each file exports one object named after the family, its keys named after parts (`field.label`, `popup.item`, `touch.target`).
-  - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props pick classes is a `tv` itself (`dialog`, React Native's `field`).
+  - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props or state pick classes is a `tv` itself (`popup`, `dialog`, `optionCard`, React Native's `field`).
   - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant, except in the [shared `tv`](#shared-styling). One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
   - Keep a look with one user in its component, and repeat one or two classes rather than share them.
 - Stories and components import helpers from `./helpers/…` (`../helpers/…` from `src/components/form` and `src/components/layout`).
@@ -122,7 +123,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Props**: each part takes the props of the element or Base UI part it renders (`React.ComponentProps<'div'>`, `React.ComponentProps<typeof PopoverPrimitive.Trigger>`) plus its own, and spreads the rest onto it. `ref` is a regular prop; never use `forwardRef`. State props follow Base UI's names: `open` / `defaultOpen` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `disabled`.
 - **Prop names**: destructure props in the declaration, never into a new variable, and never rename one to `<name>Prop`. A prop whose name the part gives to a derived value stays in the rest, `props`, and is read as `props.<name>`; a hook takes `props` and reads it the same way. A prop that must stay out of the spread keeps its name, and the derived value gets another (`isChecked`).
 - **Conditions**: name a condition in a `const` when the part tests it twice, or converts it with `Boolean` and tests it again (`const isLabelled = Boolean(label)`).
-- **Booleans**: a boolean variable starts with `is` or `has` (`isDisabled`, `hasCloseButton`), whether it holds a condition, a context or a state. A state's setter leaves the prefix out: `const [isOpen, setOpen] = useState(false)`. Props, `tv` variants and the fields of an object keep their names (`open`, `disabled`).
+- **Booleans**: a boolean variable starts with `is` or `has` (`isDisabled`, `hasCloseButton`), whether it holds a condition, a context or a state. A state's setter leaves the prefix out: `const [isOpen, setOpen] = useState(false)`. Props, `tv` variants and the fields of an object keep their names (`open`, `disabled`). A variant for something a part contains is named `has…` too: `styles.header({ hasCloseButton })`.
 - **Context**: read each context with `use` into its own `const` at the top of the part (`const hostName = use(PortalHostNameContext)`), never inline in JSX, a condition or another call.
 - **Styling**:
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
@@ -140,7 +141,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - A class string stays under 80 characters. Split a longer one into an array (`tv` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.
   - Visual variants are `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
   - Set the default in the destructured props (`size = 'md'`) so the classes and the attribute agree. `null` is not a variant value.
-  - `data-size` only holds a name from the size scale (`xs`, `sm`, `md`, `lg`, `xl`; default `md`), never a number. A prop that also accepts a number (`Input`'s native `size`) writes the scale size it renders.
+  - `data-size` only holds a name from the size scale (`xs`, `sm`, `md`, `lg`, `xl`; default `md`), never a number.
   - Font weight follows what the text does, on web and native:
     - **400** (the default, no class): text you read: body, descriptions, values, table cells, error messages, tooltips.
     - **500** (`font-medium`): text you act on or that names something: buttons, tabs, items, chips, badges, labels, group labels, table headers, a compact part's or an overlay's title (`Alert.Title`, `Toast.Title`, `Dialog.Title`, `Drawer.Title`).
@@ -150,17 +151,20 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
     - On the web, `classNames` is only for a facade that renders several nested parts from one set of props (`Slider`, `ScrollArea`, `Table`). Elsewhere consumers reach a part from `className`, through its `data-slot` (`*:data-[slot=switch-thumb]:bg-info`). React Native has no such selector, so every component there takes `classNames`.
     - Uniwind's own props keep their names: `contentContainerClassName` on a part that scrolls.
 - **Overlays** (Popover, Dialog, Menu, Tooltip…): `Content` owns the portal, the positioner or backdrop, and the popup, so consumers write `<X.Content>` and nothing else. It accepts the positioner's `side`, `align`, `sideOffset` and `alignOffset` with the library's defaults.
-- **`'use client'`**: add it only to modules that call hooks, create context, or attach event handlers themselves. Base UI parts carry their own directive, so thin wrappers stay server-safe and their compound parts work from React Server Components.
+- **`'use client'`**: add it only to modules that call hooks, create context, attach event handlers, or pass Base UI a `className` function. Server Components are not a constraint for now: never keep a state out of the [shared `tv`](#shared-styling) to stay server-safe.
 - **Accessibility**: icon-only controls require an accessible name (`aria-label`); text visible only to screen readers is part of the component, not left to the consumer. Built-in strings are English defaults that a prop can replace (a `closeLabel` prop, the `aria-label` of a status), so apps in other languages never fork a component.
 - Use the shared `Text` component for headings and text content in exported components and Storybook stories instead of raw typography elements such as `h1`–`h6`, `p`, and `span`.
 
 ### Shared styling
 
-A component on both platforms declares its look once, in `packages/core/src/styles/<kebab-name>.ts`. Components move there one at a time, starting with `Button` and `Badge`.
+A component on both platforms declares its look once, in `packages/core/src/styles/<kebab-name>.ts`. `Spinner` has no shared file: its two versions have no class in common.
 
 - A class goes in the shared `tv` unless one platform can't draw it: `hover:`, `data-*`, transitions and inner shadows on the web, `font-sans` on native labels.
 - A state both platforms draw is a variant (`Tabs`' `selected`, `disabled`), not a `data-*` class. The elements keep the attributes, for inspection: native sets the ones Base UI does. The web reads it in Base UI's `className` function: `className={cn(({ active }: TabsPrimitive.Tab.State) => styles.tab({ selected: active }), className)}`.
+- `aria-invalid`, and the states of a text field's frame, stay selectors on the web: an app sets the first as an attribute, and the frame reads its input with `:has()`. React Native repeats those looks as variants.
+- A `title` or `description` slot states its whole text style: size, weight, color. The part passes no `variant` or `tone` to `Text` for its look, so a native title sets its `header` role itself. `Card` is the exception: its parts take `Text`'s props.
 - Each package extends it: `const button = tv({ extend: buttonStyles, slots: { … }, variants: { … } })`. An extension only adds: it never overrides or repeats a shared class.
+- Variants only the shared `tv` has come after the extension's own, so they win over them. A state that must win, such as native `RadioGroup`'s `invalid` over `checked`, goes in `compoundVariants`, which come last.
 - Keep web-only classes out of the shared file. Uniwind compiles every class in it, so they would grow the stylesheet of every native app.
 - `@pickle-ui/core/styles/*` is internal: no entry re-exports it.
 

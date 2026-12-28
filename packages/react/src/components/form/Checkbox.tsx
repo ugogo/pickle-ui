@@ -1,6 +1,7 @@
 'use client';
 
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
+import { checkboxStyles } from '@pickle-ui/core/styles/checkbox';
 import { IconCheck, IconMinus } from '@tabler/icons-react';
 import * as React from 'react';
 
@@ -9,19 +10,17 @@ import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const checkbox = tv({
+  extend: checkboxStyles,
   slots: {
     base: [
       field.control,
-      'group/checkbox border-input bg-background relative',
-      'cursor-pointer justify-center rounded-xs border',
-      'shadow-xs/5 transition-shadow',
+      'cursor-pointer transition-shadow',
       'aria-invalid:border-destructive/36',
       'aria-invalid:focus-visible:border-destructive/64',
-      'dark:not-data-checked:bg-input/32',
       'not-dark:bg-clip-padding',
       'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
       'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
-      '[[data-disabled],[data-checked],[aria-invalid=true]]:shadow-none',
+      'aria-invalid:shadow-none',
       '[[data-disabled],[data-checked],[aria-invalid=true]]:inset-shadow-transparent',
     ],
     check: [
@@ -29,32 +28,24 @@ const checkbox = tv({
       'ease-out-strong',
       '[stroke-dasharray:24]',
       'group-data-starting-style/checkbox-indicator:[stroke-dashoffset:25]',
-      'group-data-[size=md]/checkbox:size-3',
-      'group-data-[size=sm]/checkbox:size-2.5',
       'motion-reduce:transition-none',
       '[[data-indeterminate]_&]:hidden',
     ],
     indicator: [
-      'text-primary-foreground absolute -inset-px flex items-center justify-center',
-      'group/checkbox-indicator rounded-xs transition-[opacity,background-color]',
+      'group/checkbox-indicator text-primary-foreground',
+      'transition-[opacity,background-color]',
       'duration-(--duration-short) ease-out-strong',
       'data-indeterminate:text-foreground',
-      'not-data-indeterminate:bg-primary',
       'motion-reduce:transition-none',
       'data-ending-style:opacity-0',
       'data-starting-style:opacity-0',
     ],
-    minus: [
-      'hidden',
-      'group-data-[size=md]/checkbox:size-3',
-      'group-data-[size=sm]/checkbox:size-2.5',
-      '[[data-indeterminate]_&]:block',
-    ],
+    minus: ['hidden', '[[data-indeterminate]_&]:block'],
   },
   variants: {
     size: {
-      md: { base: 'size-4.5' },
-      sm: { base: 'size-3.5' },
+      md: { check: 'size-3', minus: 'size-3' },
+      sm: { check: 'size-2.5', minus: 'size-2.5' },
     },
   },
 });
@@ -86,16 +77,23 @@ function Checkbox({ label, ...props }: CheckboxProps) {
 function CheckboxControl({ className, size = 'md', ...props }: Omit<CheckboxProps, 'label'>) {
   return (
     <CheckboxPrimitive.Root
-      className={cn(styles.base({ size }), className)}
+      className={cn(
+        ({ checked, disabled, indeterminate }: CheckboxPrimitive.Root.State) =>
+          styles.base({ checked: checked && !indeterminate, disabled, size }),
+        className,
+      )}
       data-size={size}
       data-slot="checkbox"
       {...props}
     >
-      <CheckboxPrimitive.Indicator className={styles.indicator()} data-slot="checkbox-indicator">
+      <CheckboxPrimitive.Indicator
+        className={({ indeterminate }) => styles.indicator({ indeterminate })}
+        data-slot="checkbox-indicator"
+      >
         {/* Tabler's check path is 21.2 units long: a 24-unit dash offset by 25 hides it, round cap
             included, and easing the offset to 0 draws it from its start. */}
-        <IconCheck className={styles.check()} />
-        <IconMinus className={styles.minus()} />
+        <IconCheck className={styles.check({ size })} />
+        <IconMinus className={styles.minus({ size })} />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

@@ -1,7 +1,9 @@
+import { checkboxStyles } from '@pickle-ui/core/styles/checkbox';
 import { Animated, Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
+import { field } from '../helpers/field';
 import { useAnimatedTo } from '../helpers/motion';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
@@ -11,39 +13,22 @@ import { FormLabel } from './FormLabel';
 // Without SVG, the check is the bottom and right borders of a rotated box, and the minus a bar.
 // Right-to-left swaps the side borders but not the rotation, so the check stays `ltr`.
 const checkbox = tv({
+  extend: checkboxStyles,
   slots: {
-    base: 'disabled:opacity-disabled',
-    box: [
-      'border-input bg-background items-center justify-center rounded-xs border',
-      'shadow-xs shadow-black/5',
-      'dark:bg-input/32',
-    ],
     check: 'border-primary-foreground -mt-px rotate-45 [direction:ltr]',
-    fill: 'bg-primary absolute -inset-px items-center justify-center rounded-xs',
-    // The label is measured at the row's full width unless it shrinks.
-    label: 'shrink',
     minus: 'bg-foreground rounded-full',
     tick: 'items-center justify-center',
   },
   variants: {
-    flat: {
-      true: { box: 'shadow-none' },
-    },
     invalid: {
-      true: { box: 'border-destructive/36' },
-    },
-    labelled: {
-      false: { base: 'self-start' },
-      true: { base: 'flex-row items-center gap-2' },
+      true: { base: 'border-destructive/36 shadow-none' },
     },
     size: {
       md: {
-        box: 'size-4.5',
         check: 'h-[9px] w-[5px] border-b-[1.5px] border-r-[1.5px]',
         minus: 'h-[1.5px] w-2',
       },
       sm: {
-        box: 'size-3.5',
         check: 'h-[7px] w-[4px] border-b-[1.25px] border-r-[1.25px]',
         minus: 'h-[1.25px] w-1.5',
       },
@@ -52,6 +37,7 @@ const checkbox = tv({
 });
 
 const styles = checkbox();
+const fieldSlots = field();
 
 // Stretches the box to a 44pt touch target, vertically only when a label already widens it.
 const boxHitSlop = { md: 13, sm: 15 } as const;
@@ -106,7 +92,10 @@ export function Checkbox({
   return (
     <Pressable
       aria-checked={indeterminate ? 'mixed' : isChecked}
-      className={cn(styles.base({ labelled: isLabelled }), isLabelled && classNames?.field)}
+      className={cn(
+        fieldSlots.controlRow({ labelled: isLabelled }),
+        isLabelled && classNames?.field,
+      )}
       disabled={disabled}
       hitSlop={isLabelled ? fieldHitSlop[size] : boxHitSlop[size]}
       onPress={(event) => {
@@ -126,7 +115,9 @@ export function Checkbox({
         size={size}
       />
       {isLabelled ? (
-        <FormLabel className={cn(styles.label(), classNames?.label)}>{label}</FormLabel>
+        <FormLabel className={cn(fieldSlots.controlRowLabel(), classNames?.label)}>
+          {label}
+        </FormLabel>
       ) : null}
     </Pressable>
   );
@@ -168,14 +159,11 @@ export function CheckboxBox({
 
   return (
     <View
-      className={cn(
-        styles.box({ flat: checked || indeterminate || invalid || disabled, invalid, size }),
-        className,
-      )}
+      className={cn(styles.base({ checked: isFilled, disabled, invalid, size }), className)}
       {...props}
     >
       <Animated.View
-        className={styles.fill()}
+        className={styles.indicator()}
         pointerEvents="none"
         style={{ opacity: fill }}
         testID="checkbox-fill"

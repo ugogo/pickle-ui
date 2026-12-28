@@ -1,13 +1,15 @@
 import { Field } from '@base-ui/react/field';
+import { formStyles } from '@pickle-ui/core/styles/form';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 
 const formError = tv({
+  extend: formStyles,
   slots: {
-    base: [
-      'overflow-hidden text-destructive text-sm',
+    error: [
+      'overflow-hidden',
       // The field's gap moves into the error, so it opens and closes with the message.
       '-mt-2 before:block before:h-2',
       // Browsers without `interpolate-size` show and hide the space at once.
@@ -31,7 +33,7 @@ type FormErrorProps = React.ComponentProps<typeof Field.Error>;
 
 function FormError({ className, ...props }: FormErrorProps) {
   return (
-    <Field.Error className={cn(styles.base(), className)} data-slot="field-error" {...props} />
+    <Field.Error className={cn(styles.error(), className)} data-slot="field-error" {...props} />
   );
 }
 

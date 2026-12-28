@@ -11,6 +11,7 @@ const toggle = tv({
   slots: {
     base: [
       field.control,
+      'shrink-0 items-center',
       'h-[calc(var(--thumb-size)+4px)] w-[calc(var(--thumb-size)*2)] rounded-full p-0.5',
       'transition-[background-color] duration-(--duration-normal)',
       '[--thumb-size:--spacing(4)]',

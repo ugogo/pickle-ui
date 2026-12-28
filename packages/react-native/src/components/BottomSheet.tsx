@@ -1,4 +1,5 @@
 import { BottomSheet as ExpoBottomSheet, Host, RNHostView, type SnapPoint } from '@expo/ui';
+import { bottomSheetStyles } from '@pickle-ui/core/styles/bottom-sheet';
 import { PortalHost } from '@rn-primitives/portal';
 import { createContext, use, useId } from 'react';
 import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
@@ -13,27 +14,17 @@ import { useControllableState } from './helpers/useControllableState';
 import { Text, type TextProps } from './Text';
 
 const bottomSheet = tv({
+  extend: bottomSheetStyles,
   slots: {
-    closeButton: 'absolute inset-e-3 top-1',
+    closeButton: 'top-1',
     content: '',
-    footer: [
-      'border-border bg-muted/72 flex-col-reverse gap-2 border-t px-6 py-4',
-      'sm:flex-row sm:justify-end',
-    ],
     grabber: 'web:cursor-grab h-5 shrink-0 items-center pt-1.5',
     grabberBar: 'bg-foreground/25 h-[5px] w-9 rounded-full',
     // A shorter top than the web's: the sheet's grabber sits above it.
-    header: 'gap-1.5 px-6 pt-1 pb-6',
-    // Pulled 4pt into the header's padding and padded back, so a field's 3pt
-    // focus ring at the top isn't clipped by the scroll view.
-    panel: '-mt-1 shrink',
-    panelContent: 'px-6 pt-1 pb-6',
-    title: 'font-heading leading-snug font-medium',
+    header: 'pt-1',
+    panel: 'shrink',
   },
   variants: {
-    hasCloseButton: {
-      true: { header: 'pe-12' },
-    },
     hasSnapPoints: {
       false: { panel: 'grow-0' },
       true: { panel: 'grow' },
@@ -138,7 +129,8 @@ function BottomSheetContent({
     Platform.OS === 'android' && snapPoints
       ? Math.max(...snapPoints.map((point) => toHeight(point, windowHeight)))
       : undefined;
-  const height = !snapPoints ? 'content' : androidHeight === undefined ? 'sheet' : 'points';
+  const isSizedToPoints = androidHeight !== undefined;
+  const height = !snapPoints ? 'content' : isSizedToPoints ? 'points' : 'sheet';
   const hostName = useId();
   const content = (
     <View
@@ -211,7 +203,7 @@ function BottomSheetContent({
 }
 
 function BottomSheetDescription({ className, ...props }: BottomSheetDescriptionProps) {
-  return <Text className={className} tone="muted" variant="body" {...props} />;
+  return <Text className={cn(styles.description(), className)} {...props} />;
 }
 
 /** The sheet keeps its content above the home indicator, so no bottom inset. */
@@ -261,7 +253,7 @@ function BottomSheetRoot({
 }
 
 function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
-  return <Text className={cn(styles.title(), className)} variant="h4" {...props} />;
+  return <Text accessibilityRole="header" className={cn(styles.title(), className)} {...props} />;
 }
 
 function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {

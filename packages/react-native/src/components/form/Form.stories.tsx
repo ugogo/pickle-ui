@@ -157,6 +157,7 @@ export const Default: StoryDefinition = {
             />
             <Form.InputGroup.Input
               accessibilityLabel="Last name"
+              className="border-s"
               name="lastName"
               placeholder="Last"
             />

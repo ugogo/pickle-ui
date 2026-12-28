@@ -1,8 +1,8 @@
+import { radioGroupStyles } from '@pickle-ui/core/styles/radio-group';
 import { createContext, use } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { tv } from '../../lib/tv';
 import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
 import { Pop } from '../helpers/Pop';
@@ -13,25 +13,9 @@ import {
   type RadioGroupProps,
 } from './RadioGroup';
 
-// Native has no `::after`, so `indicatorDot` draws the web's `after:` dot.
-const radioCards = tv({
-  extend: optionCard,
-  slots: {
-    indicator: [
-      'border-input bg-background size-4 shrink-0 rounded-full border',
-      'items-center justify-center',
-    ],
-    indicatorDot: 'bg-primary size-2 rounded-full',
-  },
-  variants: {
-    checked: {
-      false: { indicator: 'dark:bg-input/32' },
-      true: { indicator: 'border-primary' },
-    },
-  },
-});
-
-const styles = radioCards();
+/** The circle and dot of a `RadioGroup.Item`. */
+const radio = radioGroupStyles();
+const styles = optionCard();
 
 const RadioCardsItemContext = createContext(false);
 
@@ -54,9 +38,9 @@ function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) 
   const isChecked = use(RadioCardsItemContext);
 
   return (
-    <View className={cn(styles.indicator({ checked: isChecked }), className)} {...props}>
+    <View className={cn(radio.item({ checked: isChecked, size: 'md' }), className)} {...props}>
       <Pop visible={isChecked}>
-        <View className={styles.indicatorDot()} />
+        <View className={radio.indicator({ size: 'md' })} />
       </Pop>
     </View>
   );
@@ -83,7 +67,11 @@ function RadioCardsItem({
       <Pressable
         aria-checked={isChecked}
         className={cn(
-          styles.item({ checked: isChecked, invalid: invalid || isGroupInvalid }),
+          styles.item({
+            checked: isChecked,
+            disabled: isDisabled,
+            invalid: invalid || isGroupInvalid,
+          }),
           className,
         )}
         hitSlop={optionCardHitSlop}

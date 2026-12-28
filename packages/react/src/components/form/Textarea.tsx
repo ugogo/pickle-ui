@@ -2,6 +2,7 @@
 
 import { Field } from '@base-ui/react/field';
 import { mergeProps } from '@base-ui/react/merge-props';
+import { textareaStyles } from '@pickle-ui/core/styles/textarea';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
@@ -9,9 +10,10 @@ import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const textarea = tv({
+  extend: textareaStyles,
   slots: {
     base: [
-      'field-sizing-content block w-full resize-none py-2',
+      'field-sizing-content block resize-none',
       'contain-[inline-size]',
       'placeholder:text-muted-foreground/72',
     ],
@@ -20,11 +22,6 @@ const textarea = tv({
     framed: {
       false: { base: 'outline-none' },
       true: { base: field.frame },
-    },
-    size: {
-      lg: { base: 'min-h-18.5 px-3.5' },
-      md: { base: 'min-h-18 px-3' },
-      sm: { base: 'min-h-16.5 px-2.5' },
     },
   },
 });

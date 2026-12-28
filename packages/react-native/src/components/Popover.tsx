@@ -1,3 +1,4 @@
+import { popoverStyles } from '@pickle-ui/core/styles/popover';
 import {
   Close,
   Content,
@@ -16,23 +17,22 @@ import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
 import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
+import { popup } from './helpers/popup';
 import { PortalHostNameContext } from './helpers/portal';
 import { Text, type TextProps } from './Text';
 
 const popover = tv({
+  extend: popoverStyles,
   slots: {
     content: [
-      'border-border bg-popover w-72 gap-4 rounded-lg border p-4',
-      'shadow-lg shadow-black/5',
+      popup.content(),
       // Tall content scrolls inside the room Radix leaves, as on the web.
       // shortcut: on native it overflows the screen; scroll tall content yourself (see the skill's
       // overlay notes on `ScrollView`).
       'web:max-h-(--radix-popover-content-available-height) web:overflow-y-auto',
     ],
-    header: 'gap-1',
     // Native only: catches the presses outside the popover. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
-    title: 'font-heading text-base font-medium',
   },
 });
 
@@ -52,7 +52,7 @@ export type PopoverDescriptionProps = Omit<TextProps, 'tone' | 'variant'>;
 export type PopoverHeaderProps = ViewProps;
 export type PopoverProps = Omit<React.ComponentProps<typeof Root>, 'asChild' | 'onOpenChange'> &
   OpenProps;
-export type PopoverTitleProps = Omit<TextProps, 'variant'>;
+export type PopoverTitleProps = Omit<TextProps, 'tone' | 'variant'>;
 export type PopoverTriggerProps = ButtonProps;
 
 function PopoverClose(props: PopoverCloseProps) {
@@ -95,8 +95,8 @@ function PopoverContent({
   );
 }
 
-function PopoverDescription(props: PopoverDescriptionProps) {
-  return <Text tone="muted" variant="body" {...props} />;
+function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
+  return <Text className={cn(styles.description(), className)} {...props} />;
 }
 
 function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
@@ -114,7 +114,7 @@ function PopoverRoot({ defaultOpen, onOpenChange, open, ...props }: PopoverProps
 }
 
 function PopoverTitle({ className, ...props }: PopoverTitleProps) {
-  return <Text className={cn(styles.title(), className)} variant="h4" {...props} />;
+  return <Text accessibilityRole="header" className={cn(styles.title(), className)} {...props} />;
 }
 
 function PopoverTrigger({ ref, ...props }: PopoverTriggerProps) {

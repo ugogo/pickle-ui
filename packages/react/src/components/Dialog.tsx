@@ -1,3 +1,5 @@
+'use client';
+
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import * as React from 'react';
 
@@ -7,6 +9,9 @@ import { CloseIcon } from './helpers/CloseIcon';
 import { dialog, type DialogSize } from './styles/dialog';
 
 const styles = dialog();
+
+/** Whether the content shows its close button, which the header keeps clear of. */
+const DialogCloseButtonContext = React.createContext(false);
 
 type DialogCloseProps = React.ComponentProps<typeof DialogPrimitive.Close>;
 type DialogContentProps = React.ComponentProps<typeof DialogPrimitive.Popup> & {
@@ -45,16 +50,16 @@ function DialogContent({
       <DialogPrimitive.Backdrop className={styles.backdrop()} data-slot="dialog-backdrop" />
       <DialogPrimitive.Viewport className={styles.viewport()}>
         <DialogPrimitive.Popup
-          className={cn(styles.popup({ showCloseButton, size }), className)}
+          className={cn(styles.popup({ size }), className)}
           data-size={size}
           data-slot="dialog-content"
           {...props}
         >
-          {children}
+          <DialogCloseButtonContext value={showCloseButton}>{children}</DialogCloseButtonContext>
           {showCloseButton ? (
             <DialogPrimitive.Close
               aria-label={closeLabel}
-              className="absolute inset-e-3 top-3"
+              className={styles.closeButton()}
               data-slot="dialog-close"
               render={<Button size="icon-sm" variant="ghost" />}
             >
@@ -82,7 +87,15 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
 }
 
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
-  return <div className={cn(styles.header(), className)} data-slot="dialog-header" {...props} />;
+  const hasCloseButton = React.use(DialogCloseButtonContext);
+
+  return (
+    <div
+      className={cn(styles.header({ hasCloseButton }), className)}
+      data-slot="dialog-header"
+      {...props}
+    />
+  );
 }
 
 /**
@@ -90,7 +103,13 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
  * and footer in view and scrolls the panel.
  */
 function DialogPanel({ className, ...props }: DialogPanelProps) {
-  return <div className={cn(styles.panel(), className)} data-slot="dialog-panel" {...props} />;
+  return (
+    <div
+      className={cn(styles.panel(), styles.panelContent(), className)}
+      data-slot="dialog-panel"
+      {...props}
+    />
+  );
 }
 
 function DialogRoot({ ...props }: DialogProps) {

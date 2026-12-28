@@ -1,23 +1,17 @@
 import { Field } from '@base-ui/react/field';
+import { formStyles } from '@pickle-ui/core/styles/form';
 import * as React from 'react';
 
-import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 
-const formDescription = tv({
-  slots: {
-    base: 'text-muted-foreground text-sm',
-  },
-});
-
-const styles = formDescription();
+const styles = formStyles();
 
 type FormDescriptionProps = React.ComponentProps<typeof Field.Description>;
 
 function FormDescription({ className, ...props }: FormDescriptionProps) {
   return (
     <Field.Description
-      className={cn(styles.base(), className)}
+      className={cn(styles.description(), className)}
       data-slot="field-description"
       {...props}
     />

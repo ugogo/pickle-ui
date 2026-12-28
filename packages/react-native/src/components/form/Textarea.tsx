@@ -1,3 +1,4 @@
+import { textareaStyles } from '@pickle-ui/core/styles/textarea';
 import { TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
@@ -5,15 +6,9 @@ import { tv } from '../../lib/tv';
 import { field } from '../helpers/field';
 
 const textarea = tv({
+  extend: textareaStyles,
   slots: {
-    base: ['text-foreground py-2 font-sans text-sm', 'web:field-sizing-content web:resize-none'],
-  },
-  variants: {
-    size: {
-      lg: { base: 'min-h-18.5 px-3.5' },
-      md: { base: 'min-h-18 px-3' },
-      sm: { base: 'min-h-16.5 px-2.5' },
-    },
+    base: ['font-sans text-sm', 'web:field-sizing-content web:resize-none'],
   },
 });
 
