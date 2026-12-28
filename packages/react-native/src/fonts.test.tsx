@@ -173,6 +173,12 @@ describe('fonts', () => {
 
       expect(await fontFamilies(ALL)).toEqual(every(ALL, undefined));
     });
+
+    it("sets the code variant in the platform's monospace font", async () => {
+      await render(<Text variant="code">pnpm test</Text>);
+
+      expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Menlo');
+    });
   });
 
   describe('when the app sets --font-sans', () => {
@@ -210,12 +216,15 @@ describe('fonts', () => {
       expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Fira Code');
     });
 
-    it("keeps the platform's font for a stack, which native can't read", async () => {
-      loadStyles("@theme { --font-mono: 'Fira Code', monospace; }");
-      await render(<Text variant="code">pnpm test</Text>);
+    it('gives way to a font class', async () => {
+      await render(
+        <Text className="font-sans" variant="code">
+          pnpm test
+        </Text>,
+      );
 
-      expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Menlo');
-    }, 60_000);
+      expect(await fontFamily(screen.getByText('pnpm test'))).toBeUndefined();
+    });
   });
 
   describe('when the app sets --font-sans in a :root rule', () => {

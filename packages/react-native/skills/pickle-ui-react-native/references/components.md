@@ -102,5 +102,5 @@ from the web:
   `className="text-foreground font-sans"`.
 - **Fonts**: every component's text uses `--font-sans`, and `h1`, `h2`,
   `Card.Title` and the overlay titles use `--font-heading`, like the web; `code`
-  uses `--font-mono` when it names one family, and the platform's monospace
-  font otherwise.
+  uses `--font-mono`, by default the platform's monospace font. Each names one
+  family: native reads no font stack.
