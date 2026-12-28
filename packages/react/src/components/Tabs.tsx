@@ -13,7 +13,7 @@ import { touch } from './styles/touch';
 const tabs = tv({
   extend: tabsStyles,
   slots: {
-    // The `active` variant's look: a count doesn't know its tab's state.
+    // The `selected` variant's look: a count doesn't know its tab's state.
     count: 'in-aria-selected:bg-primary-foreground',
     countLabel: 'in-aria-selected:text-primary',
     list: [
@@ -25,7 +25,7 @@ const tabs = tv({
     ],
     tab: [
       'relative cursor-pointer whitespace-nowrap',
-      // No color transition: switching fast, the tab left behind would still look active.
+      // No color transition: switching fast, the tab left behind would still look selected.
       'transition-[scale] ease-out-strong motion-safe:active:scale-[0.96]',
       touch.target,
       'data-disabled:pointer-events-none',
@@ -34,7 +34,16 @@ const tabs = tv({
     ],
   },
   variants: {
-    active: { false: { tab: 'hover:bg-input' } },
+    selected: {
+      false: {
+        tab: [
+          // The hover fades on its own layer, so the selected fill doesn't.
+          'isolate before:absolute before:inset-0 before:-z-1 before:rounded-[inherit]',
+          'before:bg-accent before:opacity-0 before:transition-opacity',
+          'hover:before:opacity-100',
+        ],
+      },
+    },
   },
 });
 
@@ -149,7 +158,11 @@ function TabsTab({ className, ...props }: TabsTabProps) {
     <TabsPrimitive.Tab
       className={cn(
         ({ active, disabled }: TabsPrimitive.Tab.State) =>
-          styles.tab({ active, className: styles.tabLabel({ active }), disabled }),
+          styles.tab({
+            className: styles.tabLabel({ selected: active }),
+            disabled,
+            selected: active,
+          }),
         className,
       )}
       data-slot="tabs-tab"

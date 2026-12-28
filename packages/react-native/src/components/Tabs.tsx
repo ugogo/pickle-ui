@@ -55,8 +55,10 @@ function TabsCount({ children, className, labelClassName, ...props }: TabsCountP
   const active = use(TabActiveContext);
 
   return (
-    <View className={styles.count({ active, className })} {...props}>
-      <Text className={styles.countLabel({ active, className: labelClassName })}>{children}</Text>
+    <View className={styles.count({ className, selected: active })} {...props}>
+      <Text className={styles.countLabel({ className: labelClassName, selected: active })}>
+        {children}
+      </Text>
     </View>
   );
 }
@@ -113,7 +115,7 @@ function TabsTab({
   return (
     <Pressable
       aria-selected={active}
-      className={styles.tab({ active, className, disabled: Boolean(disabled) })}
+      className={styles.tab({ className, disabled: Boolean(disabled), selected: active })}
       // For inspection, as Base UI sets them on the web.
       data-active={active || undefined}
       data-disabled={disabled || undefined}
@@ -127,7 +129,7 @@ function TabsTab({
       {...props}
     >
       <TabActiveContext value={active}>
-        {labelText(children, styles.tabLabel({ active, className: labelClassName }))}
+        {labelText(children, styles.tabLabel({ className: labelClassName, selected: active }))}
       </TabActiveContext>
     </Pressable>
   );

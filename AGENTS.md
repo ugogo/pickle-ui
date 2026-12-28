@@ -154,7 +154,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 A component on both platforms declares its look once, in `packages/core/src/styles/<kebab-name>.ts`. Components move there one at a time, starting with `Button` and `Badge`.
 
 - A class goes in the shared `tv` unless one platform can't draw it: `hover:`, `data-*`, transitions and inner shadows on the web, `font-sans` on native labels.
-- A state both platforms draw is a variant (`Tabs`' `active`, `disabled`), not a `data-*` class. The elements keep the attributes, for inspection: native sets the ones Base UI does. The web reads it in Base UI's `className` function: `className={cn(({ active }: TabsPrimitive.Tab.State) => styles.tab({ active }), className)}`.
+- A state both platforms draw is a variant (`Tabs`' `selected`, `disabled`), not a `data-*` class. The elements keep the attributes, for inspection: native sets the ones Base UI does. The web reads it in Base UI's `className` function: `className={cn(({ active }: TabsPrimitive.Tab.State) => styles.tab({ selected: active }), className)}`.
 - Each package extends it: `const button = tv({ extend: buttonStyles, slots: { … }, variants: { … } })`. An extension only adds: it never overrides or repeats a shared class.
 - Keep web-only classes out of the shared file. Uniwind compiles every class in it, so they would grow the stylesheet of every native app.
 - `@pickle-ui/core/styles/*` is internal: no entry re-exports it.

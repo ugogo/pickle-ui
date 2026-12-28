@@ -23,7 +23,9 @@ export const tabsStyles = tv({
     tabLabel: 'text-foreground text-sm font-medium',
   },
   variants: {
-    active: {
+    disabled: { true: { tab: 'opacity-64' } },
+    // Base UI's `active`, renamed: Tailwind's `active:` is the press.
+    selected: {
       // `accent` is `muted` in the default theme, so it would not show.
       false: { tab: 'active:bg-input' },
       true: {
@@ -31,10 +33,9 @@ export const tabsStyles = tv({
         count: 'bg-primary-foreground',
         countLabel: 'text-primary',
         // Unlike coss, the tab fills itself: a sliding indicator puts a label on the wrong fill.
-        tab: 'bg-primary',
+        tab: 'bg-primary active:bg-primary/90',
         tabLabel: 'text-primary-foreground',
       },
     },
-    disabled: { true: { tab: 'opacity-64' } },
   },
 });

@@ -2,6 +2,6 @@
 '@pickle-ui/react-native': patch
 ---
 
-- `Tabs.Tab` darkens when pressed. It used `accent`, which is the tab's own color in the default theme.
+- `Tabs.Tab` changes its fill when pressed, selected or not. It used `accent`, which is the tab's own color in the default theme, and the selected tab had no pressed look.
 - The digits of `Tabs.Count` sit closer together.
 - `Tabs.Tab` sets `data-active` and `data-disabled`, as on the web.
