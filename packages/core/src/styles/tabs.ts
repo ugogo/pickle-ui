@@ -1,9 +1,8 @@
 import { tv } from '../tv';
 
 /**
- * Both packages extend it: ADR 0002. The web joins `list` and `listContent`, then `tab` and
- * `tabLabel`, on one element each. React Native sets `data-active` and `data-disabled` as Base UI
- * does.
+ * Both packages extend it: ADR 0002. The web joins `list` with `listContent` and `tab` with
+ * `tabLabel`. React Native sets the `data-*` attributes Base UI does.
  */
 export const tabsStyles = tv({
   slots: {
