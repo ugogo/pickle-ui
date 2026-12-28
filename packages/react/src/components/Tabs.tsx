@@ -13,7 +13,7 @@ import { touch } from './styles/touch';
 const tabs = tv({
   extend: tabsStyles,
   slots: {
-    // Inverted on the active tab, whose primary fill would hide a muted pill.
+    // The `active` variant's look: a count doesn't know its tab's state.
     count: 'in-aria-selected:bg-primary-foreground',
     countLabel: 'in-aria-selected:text-primary',
     list: [
@@ -27,12 +27,14 @@ const tabs = tv({
       'relative cursor-pointer whitespace-nowrap',
       'transition-[color,background-color,scale]',
       'ease-out-strong motion-safe:active:scale-[0.96]',
-      'not-data-active:hover:bg-accent',
       touch.target,
       'data-disabled:pointer-events-none',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
     ],
+  },
+  variants: {
+    active: { false: { tab: 'hover:bg-accent' } },
   },
 });
 
@@ -145,7 +147,11 @@ function TabsRoot(props: TabsProps) {
 function TabsTab({ className, ...props }: TabsTabProps) {
   return (
     <TabsPrimitive.Tab
-      className={cn(styles.tab(), styles.tabLabel(), className)}
+      className={cn(
+        ({ active, disabled }: TabsPrimitive.Tab.State) =>
+          styles.tab({ active, className: styles.tabLabel({ active }), disabled }),
+        className,
+      )}
       data-slot="tabs-tab"
       {...props}
     />

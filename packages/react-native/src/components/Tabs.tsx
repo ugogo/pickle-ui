@@ -9,14 +9,11 @@ import { useControllableState } from './helpers/useControllableState';
 const tabs = tv({
   extend: tabsStyles,
   slots: {
-    // Inverted on the active tab, whose primary fill would hide a muted count.
-    count: 'data-active:bg-primary-foreground',
-    countLabel: 'data-active:text-primary font-sans',
+    countLabel: 'font-sans',
     list: 'grow-0',
     tabLabel: 'font-sans',
   },
   variants: {
-    // The press a web tab shows on hover. Not a `data-*` class: Uniwind has no `not-data-active:`.
     active: { false: { tab: 'active:bg-accent' } },
   },
 });
@@ -58,14 +55,11 @@ export type TabsTabProps = Omit<React.ComponentProps<typeof Pressable>, 'childre
 
 /** A number beside a tab's label, such as the items its panel lists. */
 function TabsCount({ children, className, labelClassName, ...props }: TabsCountProps) {
-  // `undefined`, not `false`: the web build writes `data-active="false"`, which would match.
-  const active = use(TabActiveContext) || undefined;
+  const active = use(TabActiveContext);
 
   return (
-    <View className={styles.count({ className })} data-active={active} {...props}>
-      <Text className={styles.countLabel({ className: labelClassName })} data-active={active}>
-        {children}
-      </Text>
+    <View className={styles.count({ active, className })} {...props}>
+      <Text className={styles.countLabel({ active, className: labelClassName })}>{children}</Text>
     </View>
   );
 }
@@ -122,7 +116,8 @@ function TabsTab({
   return (
     <Pressable
       aria-selected={active}
-      className={styles.tab({ active, className })}
+      className={styles.tab({ active, className, disabled: Boolean(disabled) })}
+      // For inspection, as Base UI sets them on the web.
       data-active={active || undefined}
       data-disabled={disabled || undefined}
       disabled={disabled}
@@ -135,7 +130,7 @@ function TabsTab({
       {...props}
     >
       <TabActiveContext value={active}>
-        {labelText(children, styles.tabLabel({ className: labelClassName }), active)}
+        {labelText(children, styles.tabLabel({ active, className: labelClassName }))}
       </TabActiveContext>
     </Pressable>
   );

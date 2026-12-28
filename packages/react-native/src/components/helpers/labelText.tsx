@@ -19,18 +19,9 @@ export function joinText(children: ReactNode) {
   return items;
 }
 
-/**
- * Wraps text in the label, so it takes the item's look; icons and shortcuts render as they are.
- * `isActive` turns on the label's `data-active:` classes.
- */
-export function labelText(children: ReactNode, className: string, isActive = false) {
+/** Wraps text in the label, so it takes the item's look; icons and shortcuts render as they are. */
+export function labelText(children: ReactNode, className: string) {
   return Children.map(joinText(children), (child) =>
-    typeof child === 'string' ? (
-      <Text className={className} data-active={isActive || undefined}>
-        {child}
-      </Text>
-    ) : (
-      child
-    ),
+    typeof child === 'string' ? <Text className={className}>{child}</Text> : child,
   );
 }

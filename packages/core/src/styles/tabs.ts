@@ -2,7 +2,7 @@ import { tv } from '../tv';
 
 /**
  * Both packages extend it: ADR 0002. The web joins each `Label` or `Content` slot with its part on
- * one element. React Native sets the `data-*` attributes Base UI does.
+ * one element.
  */
 export const tabsStyles = tv({
   slots: {
@@ -19,9 +19,20 @@ export const tabsStyles = tv({
     tab: [
       'bg-muted flex h-8 shrink-0 flex-row items-center justify-center gap-2',
       'rounded-lg px-3',
-      // Unlike coss, the active tab fills itself: a sliding indicator puts a label on the wrong fill.
-      'data-active:bg-primary data-disabled:opacity-64',
     ],
-    tabLabel: 'text-foreground data-active:text-primary-foreground text-sm font-medium',
+    tabLabel: 'text-foreground text-sm font-medium',
+  },
+  variants: {
+    active: {
+      true: {
+        // Inverted, since the primary fill would hide a muted count.
+        count: 'bg-primary-foreground',
+        countLabel: 'text-primary',
+        // Unlike coss, the tab fills itself: a sliding indicator puts a label on the wrong fill.
+        tab: 'bg-primary',
+        tabLabel: 'text-primary-foreground',
+      },
+    },
+    disabled: { true: { tab: 'opacity-64' } },
   },
 });

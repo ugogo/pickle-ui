@@ -51,19 +51,25 @@ describe('Tabs', () => {
     expect(screen.getByRole('tab', { name: 'Activity 12' })).toBeOnTheScreen();
   });
 
-  it('marks the active tab, its label and its count for their data-active classes', async () => {
+  it('inverts the count on the active tab', async () => {
     await render(<ProjectTabs defaultValue="overview" />);
 
-    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveProp('data-active', true);
-    expect(screen.getByText('Overview')).toHaveProp('data-active', true);
-    expect(screen.getByText('Activity')).not.toHaveProp('data-active', true);
-    expect(screen.getByText('12')).not.toHaveProp('data-active', true);
+    expect(screen.getByText('12')).not.toHaveProp(
+      'className',
+      expect.stringContaining('text-primary'),
+    );
 
     await fireEvent.press(screen.getByRole('tab', { name: /^Activity/ }));
 
-    expect(screen.getByText('Activity')).toHaveProp('data-active', true);
-    expect(screen.getByText('12')).toHaveProp('data-active', true);
-    expect(screen.getByText('Overview')).not.toHaveProp('data-active', true);
+    expect(screen.getByText('12')).toHaveProp('className', expect.stringContaining('text-primary'));
+  });
+
+  it('marks the active and disabled tabs with data attributes', async () => {
+    await render(<ProjectTabs defaultValue="overview" />);
+
+    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveProp('data-active', true);
+    expect(screen.getByRole('tab', { name: /^Activity/ })).not.toHaveProp('data-active', true);
+    expect(screen.getByRole('tab', { name: 'Settings' })).toHaveProp('data-disabled', true);
   });
 
   it('follows the value prop when controlled', async () => {
