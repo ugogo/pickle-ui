@@ -141,6 +141,8 @@ under **Breaking**.
   dark mode.
 - **Chart colors.** `--chart-1` … `--chart-5` are gone. If your charts use them,
   declare them in your own stylesheet.
+- **Radius.** `--radius` is gone, and `createTheme` has no `radius` option. Set
+  the steps you need instead, from `--radius-xs` to `--radius-2xl`.
 - **Slot class props.** `thumbClassName` and `trackClassName` on `Slider`
   become `classNames={{ thumb, track }}`. `labelClassName` on `Checkbox`,
   `Switch` and `RadioGroup.Item`, and `classNames` on `Button`, `Checkbox`,

@@ -16,7 +16,6 @@ async function compileTheme(appCss = '') {
     'font-heading',
     'font-mono',
     'font-sans',
-    'rounded-lg',
   ]);
 }
 
@@ -27,7 +26,6 @@ it('reads every variable createTheme writes from a utility', async () => {
   const written = createTheme({
     fonts: { heading: 'Heading', mono: 'Mono', sans: 'Sans' },
     primary: '#16a34a',
-    radius: '1rem',
   });
 
   expect(
@@ -47,13 +45,18 @@ it('draws headings in the font of the app, unless it sets a heading font', async
   expect(both.match(headingFont)?.[1]).toBe('var(--font-heading)');
 });
 
-it('gives an app with a token set of its own the corners of a checkbox', async () => {
+it('keeps the radius scale of the app, wherever it is imported', async () => {
   const compiler = await compile(
-    "@import 'tailwindcss/theme';\n@import 'tailwindcss/utilities';\n@import './base.css';\n@theme { --color-border: #ddd; --color-ring: #999; --color-destructive: #f00; }",
+    [
+      "@import 'tailwindcss/theme';",
+      "@import 'tailwindcss/utilities';",
+      '@theme { --radius-lg: 12px; }',
+      "@import './theme.css';",
+    ].join('\n'),
     { base: import.meta.dirname, onDependency: () => {} },
   );
+  const css = compiler.build(['rounded-lg', 'rounded-xs']);
 
-  expect(compiler.build(['rounded-xs'])).toMatch(
-    /\.rounded-xs \{\s*border-radius: min\(calc\(var\(--radius\) - 6px\), 4px\);/,
-  );
+  expect(css).toContain('--radius-lg: 12px;');
+  expect(css).toContain('--radius-xs: 0.25rem;');
 });

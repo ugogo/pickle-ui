@@ -4,4 +4,4 @@
 '@pickle-ui/react-native': minor
 ---
 
-Every disabled part fades to the same `--opacity-disabled`, 64%, which an app can change. Some, such as `Menu` rows, faded to 50%.
+Every disabled part fades to the same `--opacity-disabled`, 60%, which an app can change. Most faded to 64%, and some, such as `Menu` rows, to 50%.

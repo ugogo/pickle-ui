@@ -16,7 +16,7 @@ const inputGroup = tv({
     addon: [
       'flex h-auto cursor-text select-none items-center justify-center gap-2',
       'leading-none',
-      '[&>kbd]:rounded-[calc(var(--radius)-5px)]',
+      '[&>kbd]:rounded-xs',
     ],
     base: [
       // Divide adjacent inputs, like Group.Separator does between Inputs.

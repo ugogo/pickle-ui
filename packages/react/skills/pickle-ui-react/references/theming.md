@@ -40,7 +40,7 @@ cascade does the rest, and `.dark` overrides work the same way:
 :root {
   --primary: oklch(0.55 0.18 145);
   --primary-foreground: white;
-  --radius: 0.75rem;
+  --radius-lg: 0.75rem;
 }
 
 .dark {
@@ -60,9 +60,8 @@ own:
   the light and dark values. Import it to share Pickle's palette in a project
   that does not use the components.
 - `@pickle-ui/react/base.css` holds everything else: variant plugins,
-  the `.dark` variant, the `Text` type scale, the motion tokens, the disabled opacity,
-  the corners of a checkbox (`rounded-xs`),
-  shared utilities, and element resets.
+  the `.dark` variant, the `Text` type scale, the radius scale, the motion tokens,
+  the disabled opacity, shared utilities, and element resets.
   Import it with a token set of your own instead of `theme.css`.
 
 Tokens follow one naming rule: `--x` is a fill and `--x-foreground` is the text
@@ -71,28 +70,28 @@ placed on that fill. Status colors (`destructive`, `info`, `success`,
 alerts: `--x-subtle` is the tint and `--x-subtle-foreground` is the readable
 text on it, which also works as colored text on a neutral surface.
 
-| Token                                               | Used for                                                                                   |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `--background`, `--foreground`                      | Page background and default text.                                                          |
-| `--card`, `--card-foreground`                       | `Card` surface and text.                                                                   |
-| `--popover`, `--popover-foreground`                 | Floating surfaces: `Popover`, `Select`, `Autocomplete`, outline buttons.                   |
-| `--primary`, `--primary-foreground`                 | Solid primary actions and the text on them.                                                |
-| `--secondary`, `--secondary-foreground`             | Secondary buttons and badges.                                                              |
-| `--muted`, `--muted-foreground`                     | Subdued backgrounds and secondary text.                                                    |
-| `--accent`, `--accent-foreground`                   | Hover and highlighted rows (menu items, ghost buttons).                                    |
-| `--destructive`, `--info`, `--success`, `--warning` | Solid status fills, borders, and rings. Each has a `-foreground` for the text on the fill. |
-| `--destructive-subtle`, `--info-subtle`, …          | Tinted status surfaces. Each has a `-subtle-foreground` for the text on the tint.          |
-| `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                        |
-| `--radius`                                          | Base radius. `rounded-xs` (4px at most) through `rounded-2xl` derive from it.              |
-| `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.    |
-| `--opacity-disabled`                                | How far a disabled part fades: `0.64`.                                                     |
-| `--font-sans`, `--font-heading`, `--font-mono`      | Font stacks. Declare them in your `@theme` block.                                          |
+| Token                                               | Used for                                                                                              |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `--background`, `--foreground`                      | Page background and default text.                                                                     |
+| `--card`, `--card-foreground`                       | `Card` surface and text.                                                                              |
+| `--popover`, `--popover-foreground`                 | Floating surfaces: `Popover`, `Select`, `Autocomplete`, outline buttons.                              |
+| `--primary`, `--primary-foreground`                 | Solid primary actions and the text on them.                                                           |
+| `--secondary`, `--secondary-foreground`             | Secondary buttons and badges.                                                                         |
+| `--muted`, `--muted-foreground`                     | Subdued backgrounds and secondary text.                                                               |
+| `--accent`, `--accent-foreground`                   | Hover and highlighted rows (menu items, ghost buttons).                                               |
+| `--destructive`, `--info`, `--success`, `--warning` | Solid status fills, borders, and rings. Each has a `-foreground` for the text on the fill.            |
+| `--destructive-subtle`, `--info-subtle`, …          | Tinted status surfaces. Each has a `-subtle-foreground` for the text on the tint.                     |
+| `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                                   |
+| `--radius-xs` … `--radius-2xl`                      | Corners, from a checkbox (`xs`) to a dialog (`2xl`), each with its own value. `rounded-*` reads them. |
+| `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.               |
+| `--opacity-disabled`                                | How far a disabled part fades: `0.6`.                                                                 |
+| `--font-sans`, `--font-heading`, `--font-mono`      | Font stacks. Declare them in your `@theme` block.                                                     |
 
 Pickle avoids raw Tailwind palette colors on themed surfaces, so changing
 a token updates every component that depends on it.
 
-The `--text-*` sizes are Tailwind theme variables, so you can set them from
-`:root` or from your own `@theme` block. Their line heights are ratios, so
+The `--text-*` and `--radius-*` sizes are Tailwind theme variables, so you can
+set them from `:root` or from your own `@theme` block. Text line heights are ratios, so
 `--text-h1: 2.25rem` scales the line height with it. `--text-body` also sizes
 `Dialog` and `AlertDialog` descriptions; the compact copy in `Alert`, `Toast`
 and `Card.Description` keeps `text-sm`.
@@ -101,8 +100,8 @@ and `Card.Description` keeps `text-sm`.
 
 `createTheme` derives the brand-dependent tokens (`--primary`,
 `--primary-foreground` and `--ring`) for both
-schemes from one color, picking a readable foreground automatically. Radius
-and fonts pass through. Everything else keeps the defaults from `theme.css`.
+schemes from one color, picking a readable foreground automatically. Fonts
+pass through. Everything else keeps the defaults from `theme.css`.
 `@pickle-ui/react-native/theme` has the same function, so both derive the same
 theme from the same color.
 
@@ -113,7 +112,6 @@ const theme = createTheme({
   fonts: { sans: 'Inter, sans-serif' },
   primary: '#16a34a',
   primaryDark: '#4ade80', // optional, defaults to a lighter primary
-  radius: '0.5rem',
 });
 
 themeToCss(theme);
