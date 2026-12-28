@@ -5,23 +5,11 @@ import type * as React from 'react';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cardStyles } from '@pickle-ui/core/styles/card';
-import { isValidElement } from 'react';
 
-import { tv } from '../lib/tv';
-import { flattenChildren } from './helpers/flattenChildren';
 import { type TextProps, textVariants } from './Text';
 
-const card = tv({
-  extend: cardStyles,
-  slots: {
-    // Not a flex column: a truncated title would widen a card that sits in a grid.
-    headerText: 'grid grid-cols-1',
-  },
-});
+const styles = cardStyles();
 
-const styles = card();
-
-export type CardActionProps = React.ComponentProps<'div'>;
 export type CardContentProps = React.ComponentProps<'div'>;
 export type CardDescriptionProps = Pick<TextProps, 'truncate' | 'weight'> &
   useRender.ComponentProps<'p'>;
@@ -30,11 +18,6 @@ export type CardHeaderProps = React.ComponentProps<'div'>;
 export type CardProps = useRender.ComponentProps<'div'>;
 export type CardTitleProps = Pick<TextProps, 'truncate' | 'weight'> &
   useRender.ComponentProps<'h3'>;
-
-/** Sits beside the title. Put it directly in `Card.Header`, not in a component of your own. */
-function CardAction({ className, ...props }: CardActionProps) {
-  return <div className={styles.action({ className })} data-slot="card-action" {...props} />;
-}
 
 function CardContent({ className, ...props }: CardContentProps) {
   return <div className={styles.content({ className })} data-slot="card-content" {...props} />;
@@ -71,19 +54,8 @@ function CardFooter({ className, ...props }: CardFooterProps) {
   return <div className={styles.footer({ className })} data-slot="card-footer" {...props} />;
 }
 
-function CardHeader({ children, className, ...props }: CardHeaderProps) {
-  const actions: React.ReactNode[] = [];
-  const text: React.ReactNode[] = [];
-  for (const child of flattenChildren(children)) {
-    (isValidElement(child) && child.type === CardAction ? actions : text).push(child);
-  }
-
-  return (
-    <div className={styles.header({ className })} data-slot="card-header" {...props}>
-      <div className={styles.headerText()}>{text}</div>
-      {actions}
-    </div>
-  );
+function CardHeader({ className, ...props }: CardHeaderProps) {
+  return <div className={styles.header({ className })} data-slot="card-header" {...props} />;
 }
 
 function CardRoot({ className, ref, render, ...props }: CardProps) {
@@ -128,9 +100,8 @@ function textProps({
   };
 }
 
-/** A framed surface for one subject: a title, its content and its actions. */
+/** A framed surface for one subject: a title, its content and a footer. */
 const Card = Object.assign(CardRoot, {
-  Action: CardAction,
   Content: CardContent,
   Description: CardDescription,
   Footer: CardFooter,

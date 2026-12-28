@@ -1,6 +1,5 @@
 export { Card } from '../components/Card';
 export type {
-  CardActionProps,
   CardContentProps,
   CardDescriptionProps,
   CardFooterProps,

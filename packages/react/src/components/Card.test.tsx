@@ -9,33 +9,14 @@ describe('Card', () => {
       <Card data-testid="card">
         <Card.Header>
           <Card.Title>Account</Card.Title>
-          <Card.Action>Edit</Card.Action>
         </Card.Header>
         <Card.Content>Ada Lovelace</Card.Content>
         <Card.Footer>Saved today</Card.Footer>
       </Card>,
     );
 
-    expect(screen.getByText('Edit')).toHaveAttribute('data-slot', 'card-action');
     expect(screen.getByText('Ada Lovelace')).toHaveAttribute('data-slot', 'card-content');
     expect(screen.getByText('Saved today')).toHaveAttribute('data-slot', 'card-footer');
-  });
-
-  it('places Card.Action beside the title and description, in a fragment too', () => {
-    render(
-      <Card.Header data-testid="header">
-        <Card.Title>Projects</Card.Title>
-        <>
-          <Card.Action>Edit</Card.Action>
-          <Card.Description>Four active</Card.Description>
-        </>
-      </Card.Header>,
-    );
-
-    const [text, action] = screen.getByTestId('header').children;
-
-    expect(text).toHaveTextContent('ProjectsFour active');
-    expect(action).toBe(screen.getByText('Edit'));
   });
 
   it('renders its root, title and description on the elements passed to render', () => {
