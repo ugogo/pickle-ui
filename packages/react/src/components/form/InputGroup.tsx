@@ -16,23 +16,9 @@ const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
     addon: 'cursor-text leading-none select-none',
-    base: [
-      field.frame,
-      'isolate inline-flex min-w-0 items-center',
-      'has-[>[data-align^=block]]:flex-col',
-    ],
-    // Divides adjacent inputs.
-    input: 'not-first-of-type:border-input not-first-of-type:border-s',
+    base: [field.frame, 'isolate min-w-0'],
     text: 'flex items-center gap-2 overflow-hidden whitespace-nowrap',
-  },
-  variants: {
-    // An addon goes to its side wherever it is in the DOM.
-    align: {
-      'block-end': { addon: 'order-last' },
-      'block-start': { addon: 'order-first' },
-      'inline-end': { addon: 'order-last' },
-      'inline-start': { addon: 'order-first' },
-    },
+    textarea: 'flex-1',
   },
 });
 
@@ -41,7 +27,10 @@ const styles = inputGroup();
 type InputGroupAddonProps = Pick<VariantProps<typeof inputGroup>, 'align'> &
   React.ComponentProps<'div'>;
 
-type InputGroupButtonProps = ButtonProps & Pick<VariantProps<typeof inputGroup>, 'align'>;
+type InputGroupButtonProps = ButtonProps & {
+  /** The side of the input it sits on. For a button above or below, use `InputGroup.Addon`. */
+  align?: 'inline-end' | 'inline-start';
+};
 
 type InputGroupIconProps = IconProps;
 
@@ -110,9 +99,13 @@ function InputGroupButton({
   ...props
 }: InputGroupButtonProps) {
   return (
-    <InputGroupAddon align={align} className={styles.buttonAddon({ align })}>
-      <Button className={cn(styles.button(), className)} size={size} variant={variant} {...props} />
-    </InputGroupAddon>
+    <Button
+      className={cn(styles.button({ align }), className)}
+      data-align={align}
+      size={size}
+      variant={variant}
+      {...props}
+    />
   );
 }
 
@@ -136,11 +129,11 @@ function InputGroupText({ className, ...props }: InputGroupTextProps) {
   return <span className={cn(styles.text(), className)} data-slot="input-group-text" {...props} />;
 }
 
-function InputGroupTextarea(props: InputGroupTextareaProps) {
-  return <Textarea unstyled {...props} />;
+function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
+  return <Textarea className={cn(styles.textarea(), className)} unstyled {...props} />;
 }
 
-/** Frames a text field with icons, text or buttons around it. */
+/** Frames a text field with icons, text or buttons around it, in the order they are written. */
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,

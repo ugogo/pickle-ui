@@ -101,11 +101,11 @@ describe('InputGroup', () => {
       </InputGroup>,
     );
 
-    expect(screen.getByRole('button', { name: 'Clear' }).parentElement).toHaveClass('pe-1');
+    expect(screen.getByRole('button', { name: 'Clear' })).toHaveClass('me-1');
     expect(screen.getByText('.dev')).toHaveClass('pe-3');
   });
 
-  it('styles the button, not its addon, with the className of InputGroup.Button', () => {
+  it('styles the button with the className of InputGroup.Button', () => {
     render(
       <InputGroup>
         <InputGroup.Input aria-label="Search" />
@@ -116,7 +116,6 @@ describe('InputGroup', () => {
 
     expect(button).toHaveClass('text-destructive');
     expect(button).not.toHaveClass('text-foreground');
-    expect(button.parentElement).not.toHaveClass('text-destructive');
   });
 
   it('leaves the focus alone when a control in an addon is pressed', () => {

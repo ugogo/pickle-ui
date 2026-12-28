@@ -10,30 +10,6 @@ function HandleInput(props: InputGroupInputProps) {
 }
 
 describe('InputGroup', () => {
-  it('places addons by align, whatever their order in the code', async () => {
-    await render(
-      <InputGroup testID="group">
-        <InputGroup.Addon align="inline-end">
-          <Text>.dev</Text>
-        </InputGroup.Addon>
-        <InputGroup.Input accessibilityLabel="Subdomain" />
-        <InputGroup.Addon>
-          <Text>https://</Text>
-        </InputGroup.Addon>
-      </InputGroup>,
-    );
-
-    const texts = screen
-      .getByTestId('group')
-      .children.map((child) =>
-        typeof child === 'string'
-          ? child
-          : (child.props.accessibilityLabel ??
-            child.children.map((c) => (typeof c === 'string' ? c : c.props.children)).join('')),
-      );
-    expect(texts).toEqual(['https://', 'Subdomain', '.dev']);
-  });
-
   it('brings an addon closer to the input on its side', async () => {
     await render(
       <InputGroup>
@@ -145,46 +121,23 @@ describe('InputGroup', () => {
     expect(screen.getByTestId('group')).not.toHaveProp('className', invalidFrame);
   });
 
-  it('divides its inputs, whatever the first one goes through', async () => {
-    const names = (props: InputGroupInputProps, hasFirst = true) => (
-      <InputGroup>
-        {hasFirst ? <InputGroup.Input accessibilityLabel="First name" {...props} /> : null}
-        <InputGroup.Input accessibilityLabel="Last name" />
-      </InputGroup>
-    );
-    const divider = expect.stringContaining('border-s');
-
-    const { rerender } = await render(names({}));
-    expect(screen.getByLabelText('First name')).not.toHaveProp('className', divider);
-    expect(screen.getByLabelText('Last name')).toHaveProp('className', divider);
-
-    await rerender(names({ invalid: true }));
-    expect(screen.getByLabelText('First name')).not.toHaveProp('className', divider);
-    expect(screen.getByLabelText('Last name')).toHaveProp('className', divider);
-
-    await rerender(names({}, false));
-    expect(screen.getByLabelText('Last name')).not.toHaveProp('className', divider);
-
-    await rerender(names({}));
-    expect(screen.getByLabelText('First name')).not.toHaveProp('className', divider);
-    expect(screen.getByLabelText('Last name')).toHaveProp('className', divider);
-  });
-
-  it('places InputGroup.Button after the input', async () => {
+  it('presses InputGroup.Button without focusing the input', async () => {
+    const onFocus = jest.fn();
     const onPress = jest.fn();
+    const ref = createRef<TextInputInstance>();
     await render(
-      <InputGroup testID="group">
+      <InputGroup>
+        <InputGroup.Input accessibilityLabel="Search" ref={ref} />
         <InputGroup.Button accessibilityLabel="Clear" onPress={onPress}>
           <Text>×</Text>
         </InputGroup.Button>
-        <InputGroup.Input accessibilityLabel="Search" />
       </InputGroup>,
     );
+    Object.assign(ref.current!, { focus: onFocus });
 
-    const button = screen.getByRole('button', { name: 'Clear' });
-    expect(screen.getByTestId('group').children[1]).toContainElement(button);
+    await userEvent.press(screen.getByRole('button', { name: 'Clear' }));
 
-    await userEvent.press(button);
     expect(onPress).toHaveBeenCalledTimes(1);
+    expect(onFocus).not.toHaveBeenCalled();
   });
 });

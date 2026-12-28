@@ -56,6 +56,7 @@ type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputEleme
    * what only Base UI reads: `onValueChange`, `render`, a function `className` or `style`.
    */
   nativeInput?: boolean;
+  /** Its height and padding. For another size, set a class, such as `w-20`. */
   size?: 'lg' | 'md' | 'sm';
   unstyled?: boolean;
 };

@@ -139,7 +139,8 @@ checkbox: its children are free, and `className` lays the cards out.
 ## Input group
 
 An input with an addon is a `Form.InputGroup`. Its `Input` and `Textarea` are
-bound like `Form.Input`, and the group draws their frame:
+bound like `Form.Input`, and the group draws their frame. Its parts show in the
+order you write them:
 
 ```tsx
 <Form.Field label="Website" name="website">
@@ -149,6 +150,12 @@ bound like `Form.Input`, and the group draws their frame:
   </Form.InputGroup>
 </Form.Field>
 ```
+
+- `align` on `Addon` sets its padding: `inline-start` (the default) before the
+  input, `inline-end` after it, `block-start` and `block-end` on a line of its own.
+- `Button` goes at either end of the input. Put a button above or below it in an
+  `Addon`.
+- Two inputs in one group have no line between them. Add `border-s` to the second.
 
 ## Fieldset
 

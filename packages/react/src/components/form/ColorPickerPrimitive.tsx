@@ -43,7 +43,7 @@ const colorPicker = tv({
     channelTrack: '[--track-end:right] rtl:[--track-end:left]',
     content: 'flex w-[340px] flex-col gap-4 p-4',
     hexInput: 'font-mono',
-    input: 'tabular-nums',
+    input: 'tabular-nums *:data-[slot=input]:not-first:border-s',
     swatch: 'box-border size-8 shrink-0 rounded-sm border shadow-sm',
   },
   variants: {

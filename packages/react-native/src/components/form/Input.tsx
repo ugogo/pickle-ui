@@ -27,6 +27,7 @@ export type InputProps = React.ComponentProps<typeof TextInput> & {
   disabled?: boolean;
   /** Marks the value as invalid, like the web's `aria-invalid`. */
   invalid?: boolean;
+  /** Its height and padding. For another size, set a class, such as `w-20`. */
   size?: 'lg' | 'md' | 'sm';
   /** Renders the bare `TextInput`, without the border and background. */
   unstyled?: boolean;

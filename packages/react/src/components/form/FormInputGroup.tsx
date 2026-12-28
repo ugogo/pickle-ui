@@ -4,7 +4,7 @@ import * as React from 'react';
 
 import { useFieldInput } from './Form.context';
 import { type FormInputProps } from './FormInput';
-import { FormTextarea, type FormTextareaProps } from './FormTextarea';
+import { type FormTextareaProps } from './FormTextarea';
 import { InputGroup } from './InputGroup';
 
 type FormInputGroupProps = React.ComponentProps<typeof InputGroup>;
@@ -18,7 +18,7 @@ function FormInputGroupRoot(props: FormInputGroupProps) {
 }
 
 function FormInputGroupTextarea(props: FormTextareaProps) {
-  return <FormTextarea unstyled {...props} />;
+  return <InputGroup.Textarea {...props} {...useFieldInput(props)} />;
 }
 
 /** With several inputs, put it in a `Form.Fieldset`: a `Form.Field` holds one control. */

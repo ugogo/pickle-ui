@@ -15,6 +15,9 @@ The components that also exist on React Native take the styles both packages sha
 - **Breaking:** `InputGroup` no longer sizes an `<Input unstyled>` inside it: use `InputGroup.Input`.
 - **Breaking:** `Input` and `InputGroup.Input` no longer take a number as `size`. Set the width in `className`, such as `w-20`.
 - **Breaking:** `InputGroup.Addon` keeps one padding whatever is in it. Use `InputGroup.Button` for a button at an edge: a `Button` in an `Addon` no longer moves closer to it. For a badge or a `kbd`, set the padding in `className`, such as `pe-1.5`.
+- **Breaking:** the parts of `InputGroup` show in the order they are written, whatever their `align`. Move a leading `InputGroup.Addon` before the input.
+- **Breaking:** `InputGroup` draws no line between two inputs. Add `border-s` to the second.
+- **Breaking:** `InputGroup.Button` takes `align` `inline-start` or `inline-end` only, and no longer renders an addon around it. Put a button above or below the input in an `InputGroup.Addon`.
 - Beside a `sm` control, an addon sits 2px further from the edge, as in the other sizes.
 - `Popover.Title` no longer has a `data-variant` attribute: target its `data-slot`.
 - A plain size class on `Separator`, such as `h-0.5` or `w-24`, replaces its own size.
