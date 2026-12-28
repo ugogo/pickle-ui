@@ -16,7 +16,7 @@ const optionCard = {
     'motion-safe:active:scale-[0.98]',
     'hover:bg-accent dark:bg-input/32 dark:hover:bg-input/64',
     'data-checked:border-primary data-checked:bg-accent',
-    'data-disabled:cursor-not-allowed data-disabled:opacity-64',
+    'data-disabled:cursor-not-allowed data-disabled:opacity-disabled',
     'data-disabled:hover:bg-background dark:data-disabled:hover:bg-input/32',
     'motion-safe:data-disabled:active:scale-100',
     'data-readonly:cursor-default motion-safe:data-readonly:active:scale-100',

@@ -1,6 +1,7 @@
 import { createContext, use } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
@@ -50,11 +51,11 @@ export type RadioCardsProps<Value extends string = string> = RadioGroupProps<Val
 };
 
 function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) {
-  const checked = use(RadioCardsItemContext);
+  const isChecked = use(RadioCardsItemContext);
 
   return (
-    <View className={styles.indicator({ checked, className })} {...props}>
-      <Pop visible={checked}>
+    <View className={cn(styles.indicator({ checked: isChecked }), className)} {...props}>
+      <Pop visible={isChecked}>
         <View className={styles.indicatorDot()} />
       </Pop>
     </View>
@@ -71,17 +72,20 @@ function RadioCardsItem({
   ...props
 }: RadioCardsItemProps) {
   const group = use(RadioGroupContext);
-  const groupInvalid = use(RadioGroupInvalidContext);
+  const isGroupInvalid = use(RadioGroupInvalidContext);
   if (!group) throw new Error('RadioCards.Item must be inside a RadioCards.');
 
-  const checked = group.value === value;
-  const disabled = group.disabled || Boolean(props.disabled);
+  const isChecked = group.value === value;
+  const isDisabled = group.disabled || Boolean(props.disabled);
 
   return (
-    <RadioCardsItemContext value={checked}>
+    <RadioCardsItemContext value={isChecked}>
       <Pressable
-        aria-checked={checked}
-        className={styles.item({ checked, className, invalid: invalid || groupInvalid })}
+        aria-checked={isChecked}
+        className={cn(
+          styles.item({ checked: isChecked, invalid: invalid || isGroupInvalid }),
+          className,
+        )}
         hitSlop={optionCardHitSlop}
         onPress={(event) => {
           onPress?.(event);
@@ -90,9 +94,9 @@ function RadioCardsItem({
         role="radio"
         {...props}
         // After the spread, so the group's `disabled` reaches the item.
-        disabled={disabled}
+        disabled={isDisabled}
       >
-        <OptionCardContent checked={checked} invalid={invalid || groupInvalid}>
+        <OptionCardContent checked={isChecked} invalid={invalid || isGroupInvalid}>
           {children}
         </OptionCardContent>
       </Pressable>

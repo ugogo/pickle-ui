@@ -151,7 +151,7 @@ export const Default: StoryDefinition = {
 export const WithButton: StoryDefinition = {
   render: () => {
     const [password, setPassword] = React.useState('');
-    const [visible, setVisible] = React.useState(false);
+    const [isVisible, setVisible] = React.useState(false);
 
     return (
       <YStack className="max-w-sm" gap={2}>
@@ -161,14 +161,14 @@ export const WithButton: StoryDefinition = {
             autoComplete="new-password"
             onChangeText={setPassword}
             placeholder="Choose a password"
-            secureTextEntry={!visible}
+            secureTextEntry={!isVisible}
             value={password}
           />
           <InputGroup.Button
-            accessibilityLabel={visible ? 'Hide password' : 'Show password'}
-            onPress={() => setVisible(!visible)}
+            accessibilityLabel={isVisible ? 'Hide password' : 'Show password'}
+            onPress={() => setVisible(!isVisible)}
           >
-            <InputGroup.Icon icon={visible ? IconEyeOff : IconEye} />
+            <InputGroup.Icon icon={isVisible ? IconEyeOff : IconEye} />
           </InputGroup.Button>
         </InputGroup>
         <Text tone="muted">{password.length} of 12 characters.</Text>

@@ -39,7 +39,7 @@ const request = () => new Promise((resolve) => setTimeout(resolve, 1000));
  */
 export const FormInDialog: StoryDefinition = {
   render: function InviteDialog() {
-    const [open, setOpen] = React.useState(false);
+    const [isOpen, setOpen] = React.useState(false);
     const toast = Toast.useToast();
     const form = useForm({
       defaultValues: { email: '', role: '' },
@@ -58,7 +58,7 @@ export const FormInDialog: StoryDefinition = {
           // Drops the edits a cancel left.
           if (nextOpen) form.reset();
         }}
-        open={open}
+        open={isOpen}
       >
         <Dialog.Trigger render={<Button />}>Invite</Dialog.Trigger>
         <Dialog.Content>
@@ -108,12 +108,12 @@ export const FormInDialog: StoryDefinition = {
  */
 export const ConfirmThenWait: StoryDefinition = {
   render: function DeleteProject() {
-    const [open, setOpen] = React.useState(false);
-    const [pending, setPending] = React.useState(false);
+    const [isOpen, setOpen] = React.useState(false);
+    const [isPending, setPending] = React.useState(false);
     const toast = Toast.useToast();
 
     return (
-      <AlertDialog onOpenChange={(next) => pending || setOpen(next)} open={open}>
+      <AlertDialog onOpenChange={(next) => isPending || setOpen(next)} open={isOpen}>
         <AlertDialog.Trigger render={<Button variant="destructive" />}>Delete</AlertDialog.Trigger>
         <AlertDialog.Content>
           <AlertDialog.Header>
@@ -121,11 +121,11 @@ export const ConfirmThenWait: StoryDefinition = {
             <AlertDialog.Description>Its pages and files go with it.</AlertDialog.Description>
           </AlertDialog.Header>
           <AlertDialog.Footer>
-            <AlertDialog.Close disabled={pending} render={<Button variant="outline" />}>
+            <AlertDialog.Close disabled={isPending} render={<Button variant="outline" />}>
               Cancel
             </AlertDialog.Close>
             <Button
-              loading={pending}
+              loading={isPending}
               onClick={async () => {
                 setPending(true);
 
@@ -155,7 +155,7 @@ export const ConfirmThenWait: StoryDefinition = {
  */
 export const EditFromMenu: StoryDefinition = {
   render: function MemberActions() {
-    const [editing, setEditing] = React.useState(false);
+    const [isEditing, setEditing] = React.useState(false);
     const toast = Toast.useToast();
     const form = useForm({ defaultValues: { name: 'Ada Lovelace', role: 'owner' } });
 
@@ -169,7 +169,7 @@ export const EditFromMenu: StoryDefinition = {
           </Menu.Content>
         </Menu>
 
-        <Drawer onOpenChange={setEditing} open={editing}>
+        <Drawer onOpenChange={setEditing} open={isEditing}>
           <Drawer.Content>
             <Form
               className="contents space-y-0"

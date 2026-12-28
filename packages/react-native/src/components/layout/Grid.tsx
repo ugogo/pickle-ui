@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { flattenChildren } from '../helpers/flattenChildren';
 import { layout, type LayoutAlign, type LayoutGap, type LayoutJustify } from '../helpers/layout';
@@ -93,25 +94,22 @@ export function Grid({
   ...props
 }: GridProps) {
   const items = flattenChildren(children);
-  const byColumn = flow === 'column' || flow === 'column-dense';
-  const rowCount = byColumn
+  const isColumnFlow = flow === 'column' || flow === 'column-dense';
+  const rowCount = isColumnFlow
     ? (rows ?? 1)
     : Math.max(rows ?? 0, Math.ceil(items.length / (columns ?? 1)));
-  const columnCount = byColumn
+  const columnCount = isColumnFlow
     ? Math.max(columns ?? 1, Math.ceil(items.length / rowCount))
     : (columns ?? 1);
   const vertical = align ?? placeItems;
 
   return (
-    <View
-      className={styles.base({ className: [layout({ gapY }), className], placeContent })}
-      {...props}
-    >
+    <View className={cn(styles.base({ placeContent }), layout({ gapY }), className)} {...props}>
       {Array.from({ length: rowCount }, (_, row) => (
-        <View className={styles.row({ className: layout({ gapX }), placeContent })} key={row}>
+        <View className={cn(styles.row({ placeContent }), layout({ gapX }))} key={row}>
           {Array.from({ length: columnCount }, (_, column) => (
             <View className={styles.cell({ horizontal: placeItems, vertical })} key={column}>
-              {items[byColumn ? column * rowCount + row : row * columnCount + column]}
+              {items[isColumnFlow ? column * rowCount + row : row * columnCount + column]}
             </View>
           ))}
         </View>

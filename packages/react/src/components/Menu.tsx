@@ -182,7 +182,7 @@ function MenuShortcut({ className, ...props }: MenuShortcutProps) {
   return (
     <Text
       as="span"
-      className={styles.shortcut({ className })}
+      className={cn(styles.shortcut(), className)}
       data-slot="menu-shortcut"
       tone="muted"
       {...props}

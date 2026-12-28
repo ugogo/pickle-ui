@@ -11,12 +11,12 @@ export function useControllableState<T, Default extends T | undefined>(
   onChange?: (value: T) => void,
 ) {
   const [uncontrolled, setUncontrolled] = useState<Default | T>(defaultValue);
-  const controlled = value !== undefined;
+  const isControlled = value !== undefined;
 
   function setValue(next: T) {
-    if (!controlled) setUncontrolled(next);
+    if (!isControlled) setUncontrolled(next);
     onChange?.(next);
   }
 
-  return [controlled ? value : uncontrolled, setValue] as const;
+  return [isControlled ? value : uncontrolled, setValue] as const;
 }

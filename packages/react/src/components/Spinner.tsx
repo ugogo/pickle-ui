@@ -2,6 +2,7 @@ import { IconLoader2 } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
+import { cn } from '../lib/utils';
 
 const spinner = tv({
   slots: {
@@ -16,14 +17,14 @@ type SpinnerProps = React.ComponentProps<typeof IconLoader2>;
 
 /** Shows that something is loading, announced as "Loading" unless `aria-hidden`. */
 function Spinner({ 'aria-hidden': ariaHidden, className, ...props }: SpinnerProps) {
-  const decorative = ariaHidden === true || ariaHidden === 'true';
+  const isDecorative = ariaHidden === true || ariaHidden === 'true';
 
   return (
     <IconLoader2
       aria-hidden={ariaHidden}
-      aria-label={decorative ? undefined : 'Loading'}
-      className={styles.base({ className })}
-      role={decorative ? undefined : 'status'}
+      aria-label={isDecorative ? undefined : 'Loading'}
+      className={cn(styles.base(), className)}
+      role={isDecorative ? undefined : 'status'}
       {...props}
     />
   );

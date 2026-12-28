@@ -73,7 +73,8 @@ function Input({
   unstyled = false,
   ...props
 }: InputProps) {
-  const resolvedSize = typeof size === 'number' ? 'md' : size;
+  const isNativeSize = typeof size === 'number';
+  const resolvedSize = isNativeSize ? 'md' : size;
   const base = styles.base({
     framed: !unstyled,
     size: resolvedSize,
@@ -84,7 +85,7 @@ function Input({
   const inputProps = {
     'data-size': resolvedSize,
     'data-slot': 'input',
-    size: typeof size === 'number' ? size : undefined,
+    size: isNativeSize ? size : undefined,
   };
 
   return nativeInput ? (

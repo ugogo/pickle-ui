@@ -2,6 +2,7 @@ import { tabsStyles } from '@pickle-ui/core/styles/tabs';
 import { createContext, type RefObject, use, useEffect, useRef } from 'react';
 import { Pressable, ScrollView, Text, View, type ViewInstance } from 'react-native';
 
+import { cn } from '../lib/cn';
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { labelText } from './helpers/labelText';
@@ -41,7 +42,7 @@ const tabHitSlop = { bottom: 6, top: 6 };
 
 export type TabsCountProps = React.ComponentProps<typeof View> & {
   children: React.ReactNode;
-  labelClassName?: string;
+  classNames?: Partial<Record<'label', string>>;
 };
 
 export type TabsListProps = React.ComponentProps<typeof ScrollView>;
@@ -63,17 +64,19 @@ export type TabsProps = React.ComponentProps<typeof View> & {
 export type TabsTabProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
   /** Text is wrapped in the label; other children, such as a `Tabs.Count`, render as they are. */
   children: React.ReactNode;
-  labelClassName?: string;
+  classNames?: Partial<Record<'label', string>>;
   value: string;
 };
 
 /** A number beside a tab's label, such as the items its panel lists. */
-function TabsCount({ children, className, labelClassName, ...props }: TabsCountProps) {
-  const selected = use(TabSelectedContext);
+function TabsCount({ children, className, classNames, ...props }: TabsCountProps) {
+  const isSelected = use(TabSelectedContext);
 
   return (
-    <View className={styles.count({ className, selected })} {...props}>
-      <Text className={styles.countLabel({ className: labelClassName, selected })}>{children}</Text>
+    <View className={cn(styles.count({ selected: isSelected }), className)} {...props}>
+      <Text className={cn(styles.countLabel({ selected: isSelected }), classNames?.label)}>
+        {children}
+      </Text>
     </View>
   );
 }
@@ -85,19 +88,19 @@ function TabsCount({ children, className, labelClassName, ...props }: TabsCountP
  */
 function TabsList({ className, contentContainerClassName, ref, style, ...props }: TabsListProps) {
   const orientation = use(TabsOrientationContext);
-  const { hidesEnd, hidesStart, list, scroll, scrollProps, strip } = useTabStrip(props);
-  const horizontal = orientation === 'horizontal';
+  const { hasHiddenEnd, hasHiddenStart, list, scroll, scrollProps, strip } = useTabStrip(props);
+  const isHorizontal = orientation === 'horizontal';
 
   return (
     <TabStripContext value={strip}>
-      <View className={styles.list({ className })} ref={list} style={style}>
+      <View className={cn(styles.list(), className)} ref={list} style={style}>
         <ScrollView
-          contentContainerClassName={styles.listContent({
-            className: contentContainerClassName,
-            orientation,
-          })}
+          contentContainerClassName={cn(
+            styles.listContent({ orientation }),
+            contentContainerClassName,
+          )}
           data-orientation={orientation}
-          horizontal={horizontal}
+          horizontal={isHorizontal}
           ref={composeRefs(ref, scroll)}
           role="tablist"
           scrollEventThrottle={16}
@@ -106,8 +109,10 @@ function TabsList({ className, contentContainerClassName, ref, style, ...props }
           {...props}
           {...scrollProps}
         />
-        {horizontal && hidesStart ? <View className={styles.fade({ side: 'start' })} /> : null}
-        {horizontal && hidesEnd ? <View className={styles.fade({ side: 'end' })} /> : null}
+        {isHorizontal && hasHiddenStart ? (
+          <View className={styles.fade({ side: 'start' })} />
+        ) : null}
+        {isHorizontal && hasHiddenEnd ? <View className={styles.fade({ side: 'end' })} /> : null}
       </View>
     </TabStripContext>
   );
@@ -117,7 +122,7 @@ function TabsPanel({ className, value, ...props }: TabsPanelProps) {
   const selected = use(TabsValueContext);
   if (selected !== value) return null;
 
-  return <View className={styles.panel({ className })} role="tabpanel" {...props} />;
+  return <View className={cn(styles.panel(), className)} role="tabpanel" {...props} />;
 }
 
 function TabsRoot({
@@ -143,8 +148,8 @@ function TabsRoot({
 function TabsTab({
   children,
   className,
+  classNames,
   disabled,
-  labelClassName,
   onPress,
   ref,
   value,
@@ -153,34 +158,35 @@ function TabsTab({
   const select = use(TabsSelectContext);
   if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
 
-  const active = use(TabsValueContext) === value;
+  const isActive = use(TabsValueContext) === value;
+  const isDisabled = Boolean(disabled);
   const strip = use(TabStripContext);
   const tab = useRef<ViewInstance>(null);
 
   useEffect(() => {
-    if (!active || !strip) return;
+    if (!isActive || !strip) return;
     return selectTab(strip.current, tab.current);
-  }, [active, strip]);
+  }, [isActive, strip]);
 
   return (
     <Pressable
-      aria-selected={active}
-      className={styles.tab({ className, disabled: Boolean(disabled), selected: active })}
+      aria-selected={isActive}
+      className={cn(styles.tab({ disabled: isDisabled, selected: isActive }), className)}
       // For inspection, as Base UI sets them on the web.
-      data-active={active || undefined}
-      data-disabled={disabled || undefined}
-      disabled={disabled}
+      data-active={isActive || undefined}
+      data-disabled={isDisabled || undefined}
+      disabled={isDisabled}
       hitSlop={tabHitSlop}
       onPress={(event) => {
         onPress?.(event);
-        if (!active) select(value);
+        if (!isActive) select(value);
       }}
       ref={composeRefs(ref, tab)}
       role="tab"
       {...props}
     >
-      <TabSelectedContext value={active}>
-        {labelText(children, styles.tabLabel({ className: labelClassName, selected: active }))}
+      <TabSelectedContext value={isActive}>
+        {labelText(children, cn(styles.tabLabel({ selected: isActive }), classNames?.label))}
       </TabSelectedContext>
     </Pressable>
   );

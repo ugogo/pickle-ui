@@ -12,6 +12,7 @@ import {
 import { createContext, use } from 'react';
 import { Platform, ScrollView, View } from 'react-native';
 
+import { cn } from '../lib/cn';
 import { Button, type ButtonProps } from './Button';
 import { AvoidKeyboard } from './helpers/AvoidKeyboard';
 import { CloseIcon } from './helpers/CloseIcon';
@@ -76,7 +77,7 @@ function DialogContent({
   size = 'md',
   ...props
 }: DialogContentProps) {
-  const disablePointerDismissal = use(PointerDismissalContext);
+  const isPointerDismissalDisabled = use(PointerDismissalContext);
   const hostName = use(PortalHostNameContext);
   const { forceMount, open, progress } = useDialogMotion();
 
@@ -84,7 +85,7 @@ function DialogContent({
     <Portal forceMount={forceMount} hostName={hostName} {...portalProps}>
       <Overlay
         className={styles.overlay()}
-        closeOnPress={!disablePointerDismissal}
+        closeOnPress={!isPointerDismissalDisabled}
         forceMount={forceMount}
         // Lets presses through while it animates out.
         style={open ? undefined : { pointerEvents: 'none' }}
@@ -97,13 +98,13 @@ function DialogContent({
             // The web's outside press, which `closeOnPress` doesn't reach. A DOM event, which the
             // native build's types leave out.
             onInteractOutside={(event) => {
-              if (disablePointerDismissal)
+              if (isPointerDismissalDisabled)
                 (event as { preventDefault: () => void }).preventDefault();
               onInteractOutside?.(event);
             }}
             {...props}
           >
-            <DialogPopup className={styles.popup({ className, size })} progress={progress}>
+            <DialogPopup className={cn(styles.popup({ size }), className)} progress={progress}>
               <DialogCloseButtonContext value={showCloseButton}>
                 {children}
               </DialogCloseButtonContext>
@@ -131,20 +132,25 @@ function DialogContent({
 // of their own, and a nested text ignores `numberOfLines`, margins and padding.
 function DialogDescription({ className, ...props }: DialogDescriptionProps) {
   const description = (
-    <Text className={styles.description({ className })} tone="muted" variant="body" {...props} />
+    <Text className={cn(styles.description(), className)} tone="muted" variant="body" {...props} />
   );
 
   return Platform.OS === 'web' ? <Description asChild>{description}</Description> : description;
 }
 
 function DialogFooter({ className, ...props }: DialogFooterProps) {
-  return <View className={styles.footer({ className })} {...props} />;
+  return <View className={cn(styles.footer(), className)} {...props} />;
 }
 
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
-  const showCloseButton = use(DialogCloseButtonContext);
+  const hasCloseButton = use(DialogCloseButtonContext);
 
-  return <View className={styles.header({ className, showCloseButton })} {...props} />;
+  return (
+    <View
+      className={cn(styles.header({ showCloseButton: hasCloseButton }), className)}
+      {...props}
+    />
+  );
 }
 
 /**
@@ -159,14 +165,14 @@ function DialogPanel({
 }: DialogPanelProps) {
   return (
     <ScrollView
-      className={styles.panel({ className })}
+      className={cn(styles.panel(), className)}
       keyboardShouldPersistTaps="handled"
       {...props}
     >
       {/* Takes the touch before the popup does: on iOS, a scroll view doesn't scroll while an
           ancestor holds it, and the popup takes every touch so a press inside doesn't close it. */}
       <View
-        className={styles.panelContent({ className: contentContainerClassName })}
+        className={cn(styles.panelContent(), contentContainerClassName)}
         onStartShouldSetResponder={() => true}
       >
         {children}
@@ -185,7 +191,7 @@ function DialogRoot({ disablePointerDismissal = false, ...props }: DialogProps) 
 
 function DialogTitle({ className, ...props }: DialogTitleProps) {
   const title = (
-    <Text className={styles.title({ className })} role="heading" variant="h4" {...props} />
+    <Text className={cn(styles.title(), className)} role="heading" variant="h4" {...props} />
   );
 
   return Platform.OS === 'web' ? <Title asChild>{title}</Title> : title;

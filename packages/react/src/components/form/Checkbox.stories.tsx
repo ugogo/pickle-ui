@@ -71,12 +71,12 @@ export const Default: StoryDefinition = {
 
 export const Controlled: StoryDefinition = {
   render: () => {
-    const [checked, setChecked] = React.useState(true);
+    const [isChecked, setChecked] = React.useState(true);
 
     return (
       <div className="grid gap-3">
-        <Checkbox checked={checked} label="Email me a receipt" onCheckedChange={setChecked} />
-        <Text variant="small">Receipt: {checked ? 'on' : 'off'}</Text>
+        <Checkbox checked={isChecked} label="Email me a receipt" onCheckedChange={setChecked} />
+        <Text variant="small">Receipt: {isChecked ? 'on' : 'off'}</Text>
       </div>
     );
   },

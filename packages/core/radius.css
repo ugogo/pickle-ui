@@ -1,0 +1,15 @@
+/**
+ * Pickle's radius scale, behind the `rounded-*` utilities on the web and on React Native.
+ *
+ * `default`, so a token set an app brings wins wherever it is imported. Not inlined, so an app can
+ * also change a step from `:root`.
+ */
+
+@theme default {
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+}

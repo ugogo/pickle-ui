@@ -10,7 +10,7 @@ const slider = tv({
     base: 'data-[orientation=horizontal]:w-full',
     control: [
       'flex touch-none items-center select-none',
-      'data-disabled:pointer-events-none data-disabled:opacity-50',
+      'data-disabled:pointer-events-none data-disabled:opacity-disabled',
       'data-[orientation=horizontal]:w-full data-[orientation=horizontal]:min-w-44',
       'data-[orientation=horizontal]:py-3',
       'data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44',
@@ -99,14 +99,14 @@ function SliderMarks({
   const ticks = Array.from({ length: tickCount }, (_, index) => trimFloat(min + index * step));
 
   return (
-    <div aria-hidden className={styles.marks({ className })} data-slot="slider-marks" {...props}>
+    <div aria-hidden className={cn(styles.marks(), className)} data-slot="slider-marks" {...props}>
       {ticks.map((tick, index) => {
-        const showLabel = index % labelInterval === 0;
+        const hasLabel = index % labelInterval === 0;
 
         return (
           <span className={styles.mark()} key={tick}>
-            <span className={styles.markTick({ showLabel })} />
-            <span className={styles.markLabel({ showLabel })}>{tick}</span>
+            <span className={styles.markTick({ showLabel: hasLabel })} />
+            <span className={styles.markLabel({ showLabel: hasLabel })}>{tick}</span>
           </span>
         );
       })}
@@ -144,17 +144,17 @@ function SliderRoot({
     >
       {children}
       <SliderPrimitive.Control
-        className={styles.control({ className: classNames?.control })}
+        className={cn(styles.control(), classNames?.control)}
         data-slot="slider-control"
       >
         <SliderPrimitive.Track
-          className={styles.track({ className: classNames?.track })}
+          className={cn(styles.track(), classNames?.track)}
           data-slot="slider-track"
           style={trackStyle}
         >
           {indicator ? (
             <SliderPrimitive.Indicator
-              className={styles.indicator({ className: classNames?.indicator })}
+              className={cn(styles.indicator(), classNames?.indicator)}
               data-slot="slider-indicator"
             />
           ) : null}
@@ -164,7 +164,7 @@ function SliderRoot({
               // A string, not a function: a Server Component can't pass one to Base UI.
               aria-label={ariaLabel && getThumbLabel(ariaLabel, index, thumbCount)}
               aria-labelledby={ariaLabelledBy}
-              className={styles.thumb({ className: classNames?.thumb })}
+              className={cn(styles.thumb(), classNames?.thumb)}
               data-slot="slider-thumb"
               getAriaLabel={getAriaLabel}
               getAriaValueText={getAriaValueText}

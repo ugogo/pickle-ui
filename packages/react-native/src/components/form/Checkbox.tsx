@@ -1,5 +1,6 @@
 import { Animated, Pressable, View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { useAnimatedTo } from '../helpers/motion';
 import { Pop } from '../helpers/Pop';
@@ -11,14 +12,14 @@ import { FormLabel } from './FormLabel';
 // Right-to-left swaps the side borders but not the rotation, so the check stays `ltr`.
 const checkbox = tv({
   slots: {
-    base: 'disabled:opacity-64',
+    base: 'disabled:opacity-disabled',
     box: [
-      'border-input bg-background items-center justify-center rounded-[4px] border',
+      'border-input bg-background items-center justify-center rounded-xs border',
       'shadow-xs shadow-black/5',
       'dark:bg-input/32',
     ],
     check: 'border-primary-foreground -mt-px rotate-45 [direction:ltr]',
-    fill: 'bg-primary absolute -inset-px items-center justify-center rounded-[4px]',
+    fill: 'bg-primary absolute -inset-px items-center justify-center rounded-xs',
     // The label is measured at the row's full width unless it shrinks.
     label: 'shrink',
     minus: 'bg-foreground rounded-full',
@@ -68,7 +69,7 @@ export type CheckboxProps = Omit<
 > & {
   checked?: boolean;
   /** Class overrides for the row around the box and label, the check and the label. */
-  classNames?: { field?: string; indicator?: string; label?: string };
+  classNames?: Partial<Record<'field' | 'indicator' | 'label', string>>;
   defaultChecked?: boolean;
   disabled?: boolean;
   /** Shows a minus instead of the check, for a partly selected group. */
@@ -100,15 +101,14 @@ export function Checkbox({
   ...props
 }: CheckboxProps) {
   const [isChecked, setChecked] = useControllableState(checked, defaultChecked, onCheckedChange);
+  const isLabelled = Boolean(label);
+
   return (
     <Pressable
       aria-checked={indeterminate ? 'mixed' : isChecked}
-      className={styles.base({
-        className: label ? classNames?.field : undefined,
-        labelled: Boolean(label),
-      })}
+      className={cn(styles.base({ labelled: isLabelled }), isLabelled && classNames?.field)}
       disabled={disabled}
-      hitSlop={label ? fieldHitSlop[size] : boxHitSlop[size]}
+      hitSlop={isLabelled ? fieldHitSlop[size] : boxHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
         setChecked(!isChecked);
@@ -119,14 +119,14 @@ export function Checkbox({
       <CheckboxBox
         checked={isChecked}
         className={className}
+        classNames={classNames}
         disabled={disabled}
         indeterminate={indeterminate}
-        indicatorClassName={classNames?.indicator}
         invalid={invalid}
         size={size}
       />
-      {label ? (
-        <FormLabel className={styles.label({ className: classNames?.label })}>{label}</FormLabel>
+      {isLabelled ? (
+        <FormLabel className={cn(styles.label(), classNames?.label)}>{label}</FormLabel>
       ) : null}
     </Pressable>
   );
@@ -136,26 +136,26 @@ export function Checkbox({
 export function CheckboxBox({
   checked,
   className,
+  classNames,
   disabled,
   indeterminate,
-  indicatorClassName,
   invalid,
   size,
   ...props
 }: Omit<React.ComponentProps<typeof View>, 'children'> & {
   checked: boolean;
+  classNames?: Partial<Record<'indicator', string>>;
   disabled: boolean;
   indeterminate: boolean;
-  indicatorClassName?: string;
   invalid: boolean;
   size: 'md' | 'sm';
 }) {
-  const filled = checked && !indeterminate;
+  const isFilled = checked && !indeterminate;
   // The fill fades like the web indicator, and the check is revealed once the fill shows. Once
   // the fill has faded out, the check hides again, so it draws on the next check.
-  const fill = useAnimatedTo({ duration: 'short', toValue: filled ? 1 : 0 });
+  const fill = useAnimatedTo({ duration: 'short', toValue: isFilled ? 1 : 0 });
   const tick = useAnimatedTo(
-    filled
+    isFilled
       ? { delay: 50, duration: 'normal', toValue: 1 }
       : { delay: 100, duration: 0, toValue: 0 },
   );
@@ -168,12 +168,10 @@ export function CheckboxBox({
 
   return (
     <View
-      className={styles.box({
+      className={cn(
+        styles.box({ flat: checked || indeterminate || invalid || disabled, invalid, size }),
         className,
-        flat: checked || indeterminate || invalid || disabled,
-        invalid,
-        size,
-      })}
+      )}
       {...props}
     >
       <Animated.View
@@ -195,12 +193,12 @@ export function CheckboxBox({
             className={styles.tick()}
             style={{ height: side, transform: [{ translateX: contentX }], width: side }}
           >
-            <View className={styles.check({ className: indicatorClassName, size })} />
+            <View className={cn(styles.check({ size }), classNames?.indicator)} />
           </Animated.View>
         </Animated.View>
       </Animated.View>
       <Pop visible={indeterminate}>
-        <View className={styles.minus({ className: indicatorClassName, size })} />
+        <View className={cn(styles.minus({ size }), classNames?.indicator)} />
       </Pop>
     </View>
   );

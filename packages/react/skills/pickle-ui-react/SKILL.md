@@ -78,7 +78,7 @@ The table covers the choices that are easy to get wrong. `references/components.
 ### Styling
 
 - **Style with tokens**: `bg-primary`, `text-muted-foreground`, `border-input`. A raw palette color such as `bg-blue-500` ignores the theme and dark mode.
-- **`className` merges last and wins.** Reach an inner part through its `data-slot`: `className="*:data-[slot=switch-thumb]:bg-info"`. Only `Slider` takes `classNames`.
+- **`className` merges last and wins.** Reach an inner part through its `data-slot`: `className="*:data-[slot=switch-thumb]:bg-info"`. `Slider`, `ScrollArea` and `Table` take `classNames` for theirs.
 - **Global rules** target `data-slot`, `data-variant` and `data-size` inside `@layer utilities`.
 - **Dark mode** is the `dark` class on `<html>`, so the overlays in `body` follow. Pickle never reads `prefers-color-scheme` on its own.
 - **Brand colors** come from `createTheme` in `@pickle-ui/react/theme`, which derives both schemes from one color.

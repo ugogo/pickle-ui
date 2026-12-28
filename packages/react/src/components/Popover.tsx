@@ -83,7 +83,7 @@ function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
 }
 
 function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
-  return <div className={styles.header({ className })} data-slot="popover-header" {...props} />;
+  return <div className={cn(styles.header(), className)} data-slot="popover-header" {...props} />;
 }
 
 function PopoverRoot({ ...props }: PopoverProps) {

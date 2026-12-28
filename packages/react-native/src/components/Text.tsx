@@ -2,6 +2,7 @@ import { createContext, use } from 'react';
 import { Text as NativeText, Platform, StyleSheet } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
+import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 
 const textVariants = tv({
@@ -60,21 +61,24 @@ export type TextProps = Omit<VariantProps<typeof textVariants>, 'nested'> &
  * `className="text-foreground font-sans"`.
  */
 export function Text({ className, style, tone, truncate, variant, weight, ...props }: TextProps) {
-  const nested = use(TextNestingContext);
+  const isNested = use(TextNestingContext);
   // Only a top-level Text defaults to `body`; a nested one keeps its parent's.
-  const resolvedVariant = variant === undefined && !nested ? 'body' : variant;
+  const resolvedVariant = variant === undefined && !isNested ? 'body' : variant;
 
   const text = (
     <NativeText
       accessibilityRole={
-        !nested && resolvedVariant && HEADINGS.has(resolvedVariant) ? 'header' : undefined
+        !isNested && resolvedVariant && HEADINGS.has(resolvedVariant) ? 'header' : undefined
       }
-      className={textVariants({ className, nested, tone, variant: resolvedVariant, weight })}
-      numberOfLines={truncate && !nested ? 1 : undefined}
+      className={cn(
+        textVariants({ nested: isNested, tone, variant: resolvedVariant, weight }),
+        className,
+      )}
+      numberOfLines={truncate && !isNested ? 1 : undefined}
       style={resolvedVariant === 'code' ? [styles.code, style] : style}
       {...props}
     />
   );
 
-  return nested ? text : <TextNestingContext value>{text}</TextNestingContext>;
+  return isNested ? text : <TextNestingContext value>{text}</TextNestingContext>;
 }

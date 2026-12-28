@@ -2,5 +2,11 @@
 
 @import './typography.css';
 @import './motion.css';
+@import './radius.css';
 
 @source './src/styles/*.ts';
+
+@theme {
+  /* How far a disabled part fades: `opacity-disabled`. */
+  --opacity-disabled: 0.6;
+}

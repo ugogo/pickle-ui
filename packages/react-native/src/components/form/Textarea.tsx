@@ -1,5 +1,6 @@
 import { TextInput } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { field } from '../helpers/field';
 
@@ -9,7 +10,7 @@ const textarea = tv({
   },
   variants: {
     size: {
-      lg: { base: 'min-h-18.5 px-3' },
+      lg: { base: 'min-h-18.5 px-3.5' },
       md: { base: 'min-h-18 px-3' },
       sm: { base: 'min-h-16.5 px-2.5' },
     },
@@ -43,7 +44,7 @@ export function Textarea({
   return (
     <TextInput
       accessibilityState={{ disabled }}
-      className={styles.base({ className: [frame(), focus(), className], size })}
+      className={cn(styles.base({ size }), frame(), focus(), className)}
       editable={editable && !disabled}
       multiline
       placeholderTextColorClassName="accent-muted-foreground/72"

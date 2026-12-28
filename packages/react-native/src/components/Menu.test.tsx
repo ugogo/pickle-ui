@@ -23,7 +23,7 @@ async function openMenu(onRename?: () => void) {
 }
 
 function ViewMenu({ onRename = () => {} }: { onRename?: () => void }) {
-  const [statusBar, setStatusBar] = React.useState(true);
+  const [hasStatusBar, setStatusBar] = React.useState(true);
   const [theme, setTheme] = React.useState('light');
 
   return (
@@ -36,7 +36,7 @@ function ViewMenu({ onRename = () => {} }: { onRename?: () => void }) {
             <Menu.Icon icon={Glyph} testID="destructive-icon" />
             Delete
           </Menu.Item>
-          <Menu.CheckboxItem checked={statusBar} onCheckedChange={setStatusBar}>
+          <Menu.CheckboxItem checked={hasStatusBar} onCheckedChange={setStatusBar}>
             <Menu.Icon icon={Glyph} testID="checkbox-icon" />
             Status bar
           </Menu.CheckboxItem>

@@ -2,15 +2,33 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { cn } from '../lib/utils';
 
 const textVariants = tv({
   // Breaks a word only when it is longer than the line: a long name, an email.
   base: 'wrap-anywhere',
-  // After the variants, so it replaces their `text-pretty` or `text-balance`. Not `truncate`: its
-  // `nowrap` asks for the text's full width, which widens a grid or a shrink-to-fit parent.
-  compoundVariants: [{ class: 'line-clamp-1 text-wrap break-all', truncate: true }],
-  defaultVariants: { variant: 'body' },
+  // After the variants, so they replace their `text-pretty` or `text-balance`.
+  compoundVariants: [
+    // Not `truncate`: its `nowrap` asks for the text's full width, which widens a grid or a
+    // shrink-to-fit parent.
+    { class: 'line-clamp-1 text-wrap break-all', inline: false, truncate: true },
+    // An inline box has no width to cut its text at, and a clamp would make it a block. `clip`
+    // keeps its baseline, unlike `hidden`.
+    {
+      // `whitespace-nowrap` too: Safari reads `text-wrap` from 17.4 only.
+      class: [
+        'inline-block max-w-full min-w-0',
+        'overflow-clip text-nowrap text-ellipsis whitespace-nowrap',
+      ],
+      inline: true,
+      truncate: true,
+    },
+  ],
+  defaultVariants: { inline: false, variant: 'body' },
   variants: {
+    inline: {
+      true: '',
+    },
     tone: {
       destructive: 'text-destructive',
       muted: 'text-muted-foreground',
@@ -50,8 +68,8 @@ const variantElement: Record<
   small: 'span',
 };
 
-export type TextProps = React.ComponentProps<'p'> &
-  VariantProps<typeof textVariants> & {
+export type TextProps = Omit<VariantProps<typeof textVariants>, 'inline'> &
+  React.ComponentProps<'p'> & {
     as?: React.ElementType;
   };
 
@@ -62,18 +80,7 @@ function Text({ as, className, tone, truncate, variant = 'body', weight, ...prop
 
   return (
     <Component
-      className={textVariants({
-        // An inline box has no width to cut its text at, and a clamp would make it a block. `clip`
-        // keeps its baseline, unlike `hidden`.
-        className: [
-          truncate && isInline && 'inline-block max-w-full min-w-0 truncate overflow-clip',
-          className,
-        ],
-        tone,
-        truncate: truncate && !isInline,
-        variant,
-        weight,
-      })}
+      className={cn(textVariants({ inline: isInline, tone, truncate, variant, weight }), className)}
       data-slot="text"
       data-tone={tone}
       data-truncate={truncate ? '' : undefined}

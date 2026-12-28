@@ -39,8 +39,8 @@ export function selectTab(strip: TabStrip, tab: null | ViewInstance) {
 
 /** Keeps the selected tab of a sideways strip in view, and says past which ends tabs hide. */
 export function useTabStrip(events: StripEvents): Pick<TabStrip, 'list' | 'scroll'> & {
-  hidesEnd: boolean;
-  hidesStart: boolean;
+  hasHiddenEnd: boolean;
+  hasHiddenStart: boolean;
   scrollProps: StripEvents;
   strip: RefObject<TabStrip>;
 } {
@@ -54,8 +54,8 @@ export function useTabStrip(events: StripEvents): Pick<TabStrip, 'list' | 'scrol
     tab: null,
     width: 0,
   });
-  const [hidesStart, setHidesStart] = useState(false);
-  const [hidesEnd, setHidesEnd] = useState(false);
+  const [hasHiddenStart, setHiddenStart] = useState(false);
+  const [hasHiddenEnd, setHiddenEnd] = useState(false);
 
   // Its first answer comes late, and the first selection needs it.
   useEffect(() => void prefersReducedMotion(), []);
@@ -66,8 +66,8 @@ export function useTabStrip(events: StripEvents): Pick<TabStrip, 'list' | 'scrol
     const max = current.contentWidth - current.width;
     const offset = fromStart(current.offset, max);
     // A pixel of slack: layouts round.
-    setHidesStart(max > 1 && offset > 1);
-    setHidesEnd(offset < max - 1);
+    setHiddenStart(max > 1 && offset > 1);
+    setHiddenEnd(offset < max - 1);
   }
 
   const scrollProps: StripEvents = {
@@ -91,7 +91,7 @@ export function useTabStrip(events: StripEvents): Pick<TabStrip, 'list' | 'scrol
     },
   };
 
-  return { hidesEnd, hidesStart, list, scroll, scrollProps, strip };
+  return { hasHiddenEnd, hasHiddenStart, list, scroll, scrollProps, strip };
 }
 
 /** Android counts a right-to-left offset from the left, iOS from the start. Converts either way. */

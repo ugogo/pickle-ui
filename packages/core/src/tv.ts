@@ -3,6 +3,8 @@ import { createTV } from 'tailwind-variants/lite';
 
 export const twMerge = extendTailwindMerge({
   extend: {
+    // Without it, `opacity-disabled` and a later `opacity-*` would both stay.
+    classGroups: { opacity: [{ opacity: ['disabled'] }] },
     // `text-pretty` and `text-balance` let text wrap again.
     conflictingClassGroups: { truncate: ['text-wrap'] },
     theme: {

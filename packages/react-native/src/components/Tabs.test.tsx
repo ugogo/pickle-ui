@@ -77,6 +77,25 @@ async function renderStrip(selected: string) {
 const fades = () => JSON.stringify(screen.toJSON()).match(/inset-[se]-0/g);
 
 describe('Tabs', () => {
+  it('styles the text of a tab and of its count through classNames', async () => {
+    await render(
+      <Tabs defaultValue="activity">
+        <Tabs.List accessibilityLabel="Project">
+          <Tabs.Tab classNames={{ label: 'uppercase' }} value="activity">
+            Activity
+            <Tabs.Count classNames={{ label: 'text-info' }}>12</Tabs.Count>
+          </Tabs.Tab>
+        </Tabs.List>
+      </Tabs>,
+    );
+
+    expect(screen.getByText('Activity')).toHaveProp(
+      'className',
+      expect.stringContaining('uppercase'),
+    );
+    expect(screen.getByText('12')).toHaveProp('className', expect.stringContaining('text-info'));
+  });
+
   it('fades the ends past which tabs hide', async () => {
     await render(<ProjectTabs defaultValue="overview" />);
     expect(fades()).toBeNull();

@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 
 const closeIcon = tv({
@@ -22,8 +23,8 @@ const styles = closeIcon();
 export function CloseIcon({ muted = false }: { muted?: boolean }) {
   return (
     <View className={styles.base({ muted })}>
-      <View className={styles.bar({ className: 'rotate-45', muted })} />
-      <View className={styles.bar({ className: '-rotate-45', muted })} />
+      <View className={cn(styles.bar({ muted }), 'rotate-45')} />
+      <View className={cn(styles.bar({ muted }), '-rotate-45')} />
     </View>
   );
 }

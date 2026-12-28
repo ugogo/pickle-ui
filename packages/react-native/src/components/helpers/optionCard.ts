@@ -11,7 +11,7 @@ export const optionCard = tv({
       'flex-row items-start gap-2',
       'border-input bg-background rounded-lg border p-3',
       'active:bg-accent dark:bg-input/32 dark:active:bg-input/64',
-      'disabled:opacity-64',
+      'disabled:opacity-disabled',
     ],
     /**
      * The checked border and tint, over the card. Native can't ease a color, so it fades in, in

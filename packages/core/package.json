@@ -17,6 +17,7 @@
   "exports": {
     "./base.css": "./base.css",
     "./native.css": "./native.css",
+    "./radius.css": "./radius.css",
     "./styles/*": {
       "@pickle-ui/source": "./src/styles/*.ts",
       "types": "./dist/styles/*.d.ts",
@@ -38,6 +39,7 @@
     "dist",
     "motion.css",
     "native.css",
+    "radius.css",
     "src",
     "!src/**/*.test.*",
     "typography.css"

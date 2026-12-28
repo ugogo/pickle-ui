@@ -2,6 +2,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
+import { cn } from '../../lib/utils';
 import { layout } from '../helpers/layout';
 
 const flex = tv({
@@ -44,7 +45,7 @@ function Flex({
 
   return (
     <Component
-      className={flex({ align, className, direction, gap, gapX, gapY, justify, wrap })}
+      className={cn(flex({ align, direction, gap, gapX, gapY, justify, wrap }), className)}
       data-slot="flex"
       {...props}
     />

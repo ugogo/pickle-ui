@@ -21,6 +21,7 @@ import {
 import { type ReactNode, type Ref, use } from 'react';
 import { Platform, View } from 'react-native';
 
+import { cn } from '../lib/cn';
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
@@ -51,7 +52,7 @@ const menu = tv({
     // 32pt rows, as on the web: the exception to the 44pt target (AGENTS.md, Touch targets).
     item: [
       'flex-row items-center gap-2 rounded-sm px-2 py-1.5',
-      'active:bg-accent disabled:opacity-50',
+      'active:bg-accent disabled:opacity-disabled',
     ],
     label: 'text-foreground shrink font-sans text-sm font-medium',
     // Native only: catches the presses outside the menu. On the web, Radix does.
@@ -156,7 +157,7 @@ function MenuCheckboxItem({
   return (
     <CheckboxItem
       checked={isChecked}
-      className={styles.item({ checkable: true, className })}
+      className={cn(styles.item({ checkable: true }), className)}
       closeOnPress={closeOnPress}
       onCheckedChange={setChecked}
       {...props}
@@ -194,7 +195,7 @@ function MenuContent({
           sideOffset={sideOffset}
           {...props}
         >
-          <DialogPopup className={styles.content({ className })} progress={progress} side={side}>
+          <DialogPopup className={cn(styles.content(), className)} progress={progress} side={side}>
             {children}
           </DialogPopup>
         </Content>
@@ -208,7 +209,7 @@ function MenuGroup(props: MenuGroupProps) {
 }
 
 function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
-  return <Label className={styles.groupLabel({ className })} {...props} />;
+  return <Label className={cn(styles.groupLabel(), className)} {...props} />;
 }
 
 function MenuIcon(props: MenuIconProps) {
@@ -217,7 +218,7 @@ function MenuIcon(props: MenuIconProps) {
 
 function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
   return (
-    <Item className={styles.item({ className, variant })} {...props}>
+    <Item className={cn(styles.item({ variant }), className)} {...props}>
       <MenuItemLabel variant={variant}>{children}</MenuItemLabel>
     </Item>
   );
@@ -246,7 +247,7 @@ function MenuRadioItem({
 }: MenuRadioItemProps) {
   return (
     <RadioItem
-      className={styles.item({ checkable: true, className })}
+      className={cn(styles.item({ checkable: true }), className)}
       closeOnPress={closeOnPress}
       {...props}
     >
@@ -271,11 +272,11 @@ function MenuRoot({ defaultOpen, onOpenChange, open, ...props }: MenuProps) {
 }
 
 function MenuSeparator({ className, ...props }: MenuSeparatorProps) {
-  return <Separator className={styles.separator({ className })} {...props} />;
+  return <Separator className={cn(styles.separator(), className)} {...props} />;
 }
 
 function MenuShortcut({ className, ...props }: MenuShortcutProps) {
-  return <Text className={styles.shortcut({ className })} tone="muted" {...props} />;
+  return <Text className={cn(styles.shortcut(), className)} tone="muted" {...props} />;
 }
 
 function MenuSub(props: MenuSubProps) {
@@ -286,9 +287,7 @@ function MenuSubContent({ className, ...props }: MenuSubContentProps) {
   return (
     <SubContent
       // On the web, the submenu is a popup beside its trigger.
-      className={
-        Platform.OS === 'web' ? styles.content({ className }) : styles.subContent({ className })
-      }
+      className={cn(Platform.OS === 'web' ? styles.content() : styles.subContent(), className)}
       {...props}
     />
   );
@@ -298,7 +297,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
   const { open } = useSubContext();
 
   return (
-    <SubTrigger className={styles.item({ className })} {...props}>
+    <SubTrigger className={cn(styles.item(), className)} {...props}>
       <MenuItemLabel variant="default">{children}</MenuItemLabel>
       <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
     </SubTrigger>

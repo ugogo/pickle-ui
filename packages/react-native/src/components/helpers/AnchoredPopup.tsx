@@ -48,10 +48,10 @@ export function AnchoredPopup({
 }) {
   const layerRef = useRef<ViewInstance>(null);
   const place = usePlace(anchorRef, layerRef);
-  const [filled, setFilled] = useState(false);
+  const [isFilled, setFilled] = useState(false);
   const keyboardTop = useKeyboardTop();
   const { height: windowHeight } = useWindowDimensions();
-  const { progress } = usePresence(place !== null && filled, { enter: 'normal', exit: 'short' });
+  const { progress } = usePresence(place !== null && isFilled, { enter: 'normal', exit: 'short' });
 
   const side = place && fit(place, Math.min(windowHeight, keyboardTop));
 
@@ -60,11 +60,11 @@ export function AnchoredPopup({
       {place && side ? (
         <View
           // Without items, an `Empty` or a `Status`, there is no popup to show.
-          pointerEvents={filled ? 'auto' : 'none'}
+          pointerEvents={isFilled ? 'auto' : 'none'}
           style={{
             left: place.left,
             maxHeight: side.maxHeight,
-            opacity: filled ? 1 : 0,
+            opacity: isFilled ? 1 : 0,
             position: 'absolute',
             width: place.width,
             ...(side.above ? { bottom: place.bottom + OFFSET } : { top: place.top + OFFSET }),
@@ -97,9 +97,12 @@ function fit(place: Place, screenEnd: number) {
   const roomAbove = place.height - place.bottom - OFFSET - INSET;
   const roomBelow =
     Math.min(place.height - place.top, screenEnd - place.screenBottom) - OFFSET - INSET;
-  const above = roomBelow < MIN_HEIGHT && roomAbove > roomBelow;
+  const isAbove = roomBelow < MIN_HEIGHT && roomAbove > roomBelow;
 
-  return { above, maxHeight: Math.min(MAX_HEIGHT, Math.max(0, above ? roomAbove : roomBelow)) };
+  return {
+    above: isAbove,
+    maxHeight: Math.min(MAX_HEIGHT, Math.max(0, isAbove ? roomAbove : roomBelow)),
+  };
 }
 
 function isSamePlace(a: Place, b: Place) {
@@ -138,12 +141,12 @@ function usePlace(
 
   useEffect(() => {
     let frame = 0;
-    let stopped = false;
+    let isStopped = false;
 
     function follow() {
       layerRef.current?.measureInWindow((layerX, layerY, _width, layerHeight) => {
         anchorRef.current?.measureInWindow((x, y, width, height) => {
-          if (stopped) return;
+          if (isStopped) return;
           const next: Place = {
             bottom: layerY + layerHeight - y,
             height: layerHeight,
@@ -160,7 +163,7 @@ function usePlace(
 
     follow();
     return () => {
-      stopped = true;
+      isStopped = true;
       cancelAnimationFrame(frame);
     };
   }, [anchorRef, layerRef]);

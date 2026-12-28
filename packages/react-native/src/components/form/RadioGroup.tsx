@@ -1,6 +1,7 @@
 import { createContext, use, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
@@ -11,7 +12,7 @@ const radioGroup = tv({
     base: 'gap-2',
     control: 'border-input bg-background items-center justify-center rounded-full border',
     indicator: 'bg-primary rounded-full',
-    item: 'disabled:opacity-64',
+    item: 'disabled:opacity-disabled',
     // The label is measured at the row's full width unless it shrinks.
     label: 'shrink',
   },
@@ -57,7 +58,7 @@ export type RadioGroupItemProps = Omit<
   'children' | 'disabled'
 > & {
   /** Class overrides for the row around the circle and label, the dot and the label. */
-  classNames?: { field?: string; indicator?: string; label?: string };
+  classNames?: Partial<Record<'field' | 'indicator' | 'label', string>>;
   disabled?: boolean;
   /** Marks the choice as invalid, like the web's `aria-invalid`. */
   invalid?: boolean;
@@ -86,20 +87,18 @@ function RadioGroupItem({
   ...props
 }: RadioGroupItemProps) {
   const group = use(RadioGroupContext);
-  const groupInvalid = use(RadioGroupInvalidContext);
+  const isGroupInvalid = use(RadioGroupInvalidContext);
   if (!group) throw new Error('RadioGroup.Item must be inside a RadioGroup.');
 
-  const checked = group.value === value;
-  const disabled = group.disabled || Boolean(props.disabled);
+  const isChecked = group.value === value;
+  const isDisabled = group.disabled || Boolean(props.disabled);
+  const isLabelled = Boolean(label);
 
   return (
     <Pressable
-      aria-checked={checked}
-      className={styles.item({
-        className: label ? classNames?.field : undefined,
-        labelled: Boolean(label),
-      })}
-      hitSlop={label ? fieldHitSlop : controlHitSlop[size]}
+      aria-checked={isChecked}
+      className={cn(styles.item({ labelled: isLabelled }), isLabelled && classNames?.field)}
+      hitSlop={isLabelled ? fieldHitSlop : controlHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
         group.onSelect(value);
@@ -107,17 +106,20 @@ function RadioGroupItem({
       role="radio"
       {...props}
       // After the spread, so the group's `disabled` reaches the item.
-      disabled={disabled}
+      disabled={isDisabled}
     >
       <View
-        className={styles.control({ checked, className, invalid: invalid || groupInvalid, size })}
+        className={cn(
+          styles.control({ checked: isChecked, invalid: invalid || isGroupInvalid, size }),
+          className,
+        )}
       >
-        <Pop visible={checked}>
-          <View className={styles.indicator({ className: classNames?.indicator, size })} />
+        <Pop visible={isChecked}>
+          <View className={cn(styles.indicator({ size }), classNames?.indicator)} />
         </Pop>
       </View>
-      {label ? (
-        <FormLabel className={styles.label({ className: classNames?.label })}>{label}</FormLabel>
+      {isLabelled ? (
+        <FormLabel className={cn(styles.label(), classNames?.label)}>{label}</FormLabel>
       ) : null}
     </Pressable>
   );
@@ -152,7 +154,7 @@ function RadioGroupRoot<Value extends string>({
 
   return (
     <RadioGroupContext value={context}>
-      <View className={styles.base({ className })} role="radiogroup" {...props} />
+      <View className={cn(styles.base(), className)} role="radiogroup" {...props} />
     </RadioGroupContext>
   );
 }

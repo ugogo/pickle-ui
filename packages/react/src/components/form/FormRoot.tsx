@@ -9,6 +9,7 @@ import {
 } from 'react-hook-form';
 
 import { tv } from '../../lib/tv';
+import { cn } from '../../lib/utils';
 
 const formRoot = tv({
   slots: {
@@ -36,7 +37,7 @@ function FormRoot<FormValues extends FieldValues = FieldValues, Output = FormVal
 }: FormProps<FormValues, Output>) {
   const content = (
     <form
-      className={styles.base({ className })}
+      className={cn(styles.base(), className)}
       data-slot="form"
       noValidate
       onSubmit={onSubmit ? form.handleSubmit(onSubmit) : undefined}

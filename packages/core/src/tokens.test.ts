@@ -14,7 +14,6 @@ const nativeCss = readFileSync(join(root, 'native.css'), 'utf8');
 const fullTheme = createTheme({
   fonts: { heading: 'Heading', mono: 'Mono', sans: 'Sans' },
   primary: '#16a34a',
-  radius: '1rem',
 });
 const writtenVariables = Object.keys(fullTheme.light);
 

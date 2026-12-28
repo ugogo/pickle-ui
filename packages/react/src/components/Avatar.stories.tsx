@@ -31,14 +31,14 @@ const SHAPE_COLUMNS = [
 ];
 
 function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const broken = row.key === 'broken';
+  const isBroken = row.key === 'broken';
 
   return (
     <Avatar className={column.key === 'square' ? 'rounded-lg' : undefined}>
       <Avatar.Image
         alt="Maya Chen"
-        keepMounted={broken}
-        src={broken ? '/missing-avatar.png' : 'maya-chen.svg'}
+        keepMounted={isBroken}
+        src={isBroken ? '/missing-avatar.png' : 'maya-chen.svg'}
       />
       <Avatar.Fallback>MC</Avatar.Fallback>
     </Avatar>

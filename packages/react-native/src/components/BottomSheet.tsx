@@ -4,6 +4,7 @@ import { createContext, use, useId } from 'react';
 import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { useColorToken } from '../hooks/useColorToken';
+import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
@@ -142,8 +143,8 @@ function BottomSheetContent({
   const content = (
     <View
       aria-modal
-      className={styles.content({ className, height })}
-      style={[androidHeight === undefined ? null : { height: androidHeight }, style]}
+      className={cn(styles.content({ height }), className)}
+      style={[height === 'points' && { height: androidHeight }, style]}
       {...props}
     >
       <BottomSheetCloseButtonContext value={showCloseButton}>
@@ -188,9 +189,7 @@ function BottomSheetContent({
       ) : (
         // SwiftUI and Compose lay out what they host: the content takes the
         // sheet's width, and its height from itself or from the snap point.
-        <RNHostView
-          matchContents={snapPoints && androidHeight === undefined ? false : { vertical: true }}
-        >
+        <RNHostView matchContents={height === 'sheet' ? false : { vertical: true }}>
           {content}
         </RNHostView>
       )}
@@ -217,13 +216,13 @@ function BottomSheetDescription({ className, ...props }: BottomSheetDescriptionP
 
 /** The sheet keeps its content above the home indicator, so no bottom inset. */
 function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
-  return <View className={styles.footer({ className })} {...props} />;
+  return <View className={cn(styles.footer(), className)} {...props} />;
 }
 
 function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
   const hasCloseButton = use(BottomSheetCloseButtonContext);
 
-  return <View className={styles.header({ className, hasCloseButton })} {...props} />;
+  return <View className={cn(styles.header({ hasCloseButton }), className)} {...props} />;
 }
 
 /**
@@ -239,8 +238,8 @@ function BottomSheetPanel({
 
   return (
     <ScrollView
-      className={styles.panel({ className, hasSnapPoints: Boolean(snapPoints) })}
-      contentContainerClassName={styles.panelContent({ className: contentContainerClassName })}
+      className={cn(styles.panel({ hasSnapPoints: Boolean(snapPoints) }), className)}
+      contentContainerClassName={cn(styles.panelContent(), contentContainerClassName)}
       keyboardShouldPersistTaps="handled"
       {...props}
     />
@@ -254,15 +253,15 @@ function BottomSheetRoot({
   snapPoints,
   ...props
 }: BottomSheetProps) {
-  const [open, setOpen] = useControllableState(props.open, defaultOpen, onOpenChange);
+  const [isOpen, setOpen] = useControllableState(props.open, defaultOpen, onOpenChange);
   // An empty list is no snap points, as Expo UI reads it.
-  const value = { open, setOpen, snapPoints: snapPoints?.length ? snapPoints : undefined };
+  const value = { open: isOpen, setOpen, snapPoints: snapPoints?.length ? snapPoints : undefined };
 
   return <BottomSheetContext value={value}>{children}</BottomSheetContext>;
 }
 
 function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
-  return <Text className={styles.title({ className })} variant="h4" {...props} />;
+  return <Text className={cn(styles.title(), className)} variant="h4" {...props} />;
 }
 
 function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {

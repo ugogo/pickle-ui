@@ -88,7 +88,7 @@ export const SnapPoints: StoryDefinition = {
  */
 export const WithForm: StoryDefinition = {
   render: () => {
-    const [open, setOpen] = React.useState(false);
+    const [isOpen, setOpen] = React.useState(false);
     const form = useForm({
       defaultValues: { name: 'Ada Lovelace', username: 'ada' },
       resolver: zodResolver(
@@ -106,7 +106,7 @@ export const WithForm: StoryDefinition = {
     };
 
     return (
-      <BottomSheet onOpenChange={handleOpenChange} open={open}>
+      <BottomSheet onOpenChange={handleOpenChange} open={isOpen}>
         <BottomSheet.Trigger className="self-start" variant="outline">
           Edit profile
         </BottomSheet.Trigger>

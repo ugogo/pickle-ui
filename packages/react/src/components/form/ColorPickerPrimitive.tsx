@@ -48,7 +48,7 @@ const colorPicker = tv({
   },
   variants: {
     disabled: {
-      true: { area: 'pointer-events-none opacity-50', swatch: 'opacity-50' },
+      true: { area: 'pointer-events-none opacity-disabled', swatch: 'opacity-disabled' },
     },
   },
 });
@@ -160,7 +160,7 @@ function ChannelSlider({
       {...props}
       classNames={{
         ...classNames,
-        track: styles.channelTrack({ className: classNames?.track }),
+        track: cn(styles.channelTrack(), classNames?.track),
       }}
       disabled={disabled || context.disabled}
       indicator={false}
@@ -334,7 +334,7 @@ function ColorPickerArea({
           />
         </>
       ),
-      className: styles.area({ className, disabled }),
+      className: cn(styles.area({ disabled }), className),
       onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
         if (disabled) return;
         onPointerDown?.(event);
@@ -374,19 +374,20 @@ function ColorPickerContent({
   ...props
 }: ColorPickerContentProps) {
   const context = useColorPickerContext();
+  const isInline = Boolean(context.inline);
   const inlineContent = useRender({
     defaultTagName: 'div',
-    enabled: Boolean(context.inline),
+    enabled: isInline,
     props: {
       'data-slot': 'color-picker-content',
       ...(props as React.ComponentProps<'div'>),
       children,
-      className: styles.content({ className }),
+      className: cn(styles.content(), className),
     },
     render: render as undefined | useRender.RenderProp,
   });
 
-  if (context.inline) {
+  if (isInline) {
     return inlineContent;
   }
 
@@ -403,7 +404,7 @@ function ColorPickerContent({
       side={side}
       sideOffset={sideOffset}
       {...props}
-      className={styles.content({ className })}
+      className={cn(styles.content(), className)}
     >
       {children}
     </PopoverContent>
@@ -536,7 +537,8 @@ function ColorPickerInput({
 
   // They name the group of fields, or the hex when it is alone.
   const nameProps = { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, id };
-  const isHexAlone = format === 'hex' && withoutAlpha;
+  const isHex = format === 'hex';
+  const isHexAlone = isHex && withoutAlpha;
 
   function setHsl(nextHsl: HSLValue) {
     setHsv(hslToHsv(nextHsl, hsv.a));
@@ -544,11 +546,11 @@ function ColorPickerInput({
 
   return (
     <InputGroup
-      className={styles.input({ className })}
+      className={cn(styles.input(), className)}
       data-slot="color-picker-input"
       {...(!isHexAlone && nameProps)}
     >
-      {format === 'hex' && <HexInput {...fieldProps} {...(isHexAlone && nameProps)} />}
+      {isHex && <HexInput {...fieldProps} {...(isHexAlone && nameProps)} />}
       {format === 'rgb' && (
         <>
           <NumberInput
@@ -650,7 +652,7 @@ function ColorPickerSwatch({ className, render, style, ...props }: DivProps) {
       'data-slot': 'color-picker-swatch',
       role: 'img',
       ...props,
-      className: styles.swatch({ className, disabled }),
+      className: cn(styles.swatch({ disabled }), className),
       style: {
         ...(color.a < 1
           ? {

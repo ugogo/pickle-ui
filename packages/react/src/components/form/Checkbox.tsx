@@ -13,7 +13,7 @@ const checkbox = tv({
     base: [
       field.control,
       'group/checkbox border-input bg-background relative',
-      'cursor-pointer justify-center rounded-[.25rem] border',
+      'cursor-pointer justify-center rounded-xs border',
       'shadow-xs/5 transition-shadow',
       'aria-invalid:border-destructive/36',
       'aria-invalid:focus-visible:border-destructive/64',
@@ -36,7 +36,7 @@ const checkbox = tv({
     ],
     indicator: [
       'text-primary-foreground absolute -inset-px flex items-center justify-center',
-      'group/checkbox-indicator rounded-[.25rem] transition-[opacity,background-color]',
+      'group/checkbox-indicator rounded-xs transition-[opacity,background-color]',
       'duration-(--duration-short) ease-out-strong',
       'data-indeterminate:text-foreground',
       'not-data-indeterminate:bg-primary',
