@@ -22,7 +22,7 @@ const textarea = tv({
       true: { base: field.frame },
     },
     size: {
-      lg: { base: 'min-h-18.5 px-3' },
+      lg: { base: 'min-h-18.5 px-3.5' },
       md: { base: 'min-h-18 px-3' },
       sm: { base: 'min-h-16.5 px-2.5' },
     },
