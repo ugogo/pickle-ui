@@ -8,7 +8,6 @@ import { Icon, IconLook, type IconProps } from './helpers/Icon';
 const badge = tv({
   extend: badgeStyles,
   slots: {
-    base: 'self-start',
     label: 'font-sans',
   },
 });

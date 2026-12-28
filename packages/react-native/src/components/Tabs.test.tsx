@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { Badge } from './Badge';
 import { Tabs } from './Tabs';
 import { Text } from './Text';
 
@@ -10,7 +11,9 @@ function ProjectTabs(props: React.ComponentProps<typeof Tabs>) {
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
         <Tabs.Tab value="activity">
           Activity
-          <Tabs.Count>12</Tabs.Count>
+          <Badge size="sm" variant="outline">
+            12
+          </Badge>
         </Tabs.Tab>
         <Tabs.Tab disabled value="settings">
           Settings
@@ -45,23 +48,23 @@ describe('Tabs', () => {
     expect(screen.queryByText('Overview panel')).toBeNull();
   });
 
-  it('names a tab with its count', async () => {
+  it('names a tab with its badge', async () => {
     await render(<ProjectTabs defaultValue="overview" />);
 
     expect(screen.getByRole('tab', { name: 'Activity 12' })).toBeOnTheScreen();
   });
 
-  it('inverts the count on the active tab', async () => {
+  it('marks the active tab and its label for their data-active classes', async () => {
     await render(<ProjectTabs defaultValue="overview" />);
 
-    expect(screen.getByText('12')).not.toHaveProp(
-      'className',
-      expect.stringContaining('text-primary'),
-    );
+    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveProp('data-active', true);
+    expect(screen.getByText('Overview')).toHaveProp('data-active', true);
+    expect(screen.getByText('Activity')).not.toHaveProp('data-active', true);
 
     await fireEvent.press(screen.getByRole('tab', { name: /^Activity/ }));
 
-    expect(screen.getByText('12')).toHaveProp('className', expect.stringContaining('text-primary'));
+    expect(screen.getByText('Activity')).toHaveProp('data-active', true);
+    expect(screen.getByText('Overview')).not.toHaveProp('data-active', true);
   });
 
   it('follows the value prop when controlled', async () => {

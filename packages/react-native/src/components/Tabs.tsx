@@ -1,6 +1,6 @@
 import { tabsStyles } from '@pickle-ui/core/styles/tabs';
 import { createContext, use } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { tv } from '../lib/tv';
 import { labelText } from './helpers/labelText';
@@ -9,26 +9,8 @@ import { useControllableState } from './helpers/useControllableState';
 const tabs = tv({
   extend: tabsStyles,
   slots: {
-    // Pulled into the tab's end padding, so it sits as far from the end as from the top and bottom.
-    count: '-me-1.5',
-    countLabel: 'font-sans',
-    // Room for the tabs' 44pt `hitSlop`, which the scroll view would clip.
-    list: '-my-1.5 grow-0',
-    listContent: 'py-1.5',
-    tab: 'disabled:opacity-64',
+    list: 'grow-0',
     tabLabel: 'font-sans',
-  },
-  variants: {
-    // Inverted on the active tab, whose primary fill would hide a muted count.
-    active: {
-      false: { tab: 'active:bg-accent' },
-      true: {
-        count: 'bg-primary-foreground',
-        countLabel: 'text-primary',
-        tab: 'bg-primary',
-        tabLabel: 'text-primary-foreground',
-      },
-    },
   },
 });
 
@@ -36,15 +18,9 @@ const styles = tabs();
 
 const TabsValueContext = createContext<string | undefined>(undefined);
 const TabsSelectContext = createContext<((value: string) => void) | null>(null);
-const TabActiveContext = createContext(false);
 
 // Half the gap between the 32pt tab and a 44pt touch target.
 const tabHitSlop = { bottom: 6, top: 6 };
-
-export type TabsCountProps = React.ComponentProps<typeof View> & {
-  children: React.ReactNode;
-  labelClassName?: string;
-};
 
 export type TabsListProps = React.ComponentProps<typeof ScrollView>;
 
@@ -61,22 +37,11 @@ export type TabsProps = React.ComponentProps<typeof View> & {
 };
 
 export type TabsTabProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
-  /** Text is wrapped in the label; other children, such as a `Tabs.Count`, render as they are. */
+  /** Text is wrapped in the label; other children, such as a `Badge`, render as they are. */
   children: React.ReactNode;
   labelClassName?: string;
   value: string;
 };
-
-/** A number beside a tab's label, such as the items its panel lists. */
-function TabsCount({ children, className, labelClassName, ...props }: TabsCountProps) {
-  const active = use(TabActiveContext);
-
-  return (
-    <View className={styles.count({ active, className })} {...props}>
-      <Text className={styles.countLabel({ active, className: labelClassName })}>{children}</Text>
-    </View>
-  );
-}
 
 /** Scrolls sideways when its tabs overflow. */
 // shortcut: doesn't scroll an active tab past the edge into view, as the web does; add it when a
@@ -113,7 +78,15 @@ function TabsRoot({ defaultValue, onValueChange, value, ...props }: TabsProps) {
   );
 }
 
-function TabsTab({ children, className, labelClassName, onPress, value, ...props }: TabsTabProps) {
+function TabsTab({
+  children,
+  className,
+  disabled,
+  labelClassName,
+  onPress,
+  value,
+  ...props
+}: TabsTabProps) {
   const select = use(TabsSelectContext);
   if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
 
@@ -122,7 +95,11 @@ function TabsTab({ children, className, labelClassName, onPress, value, ...props
   return (
     <Pressable
       aria-selected={active}
-      className={styles.tab({ active, className })}
+      className={styles.tab({ className })}
+      // `undefined`, not `false`: the web build writes `data-active="false"`, which would match.
+      data-active={active || undefined}
+      data-disabled={disabled || undefined}
+      disabled={disabled}
       hitSlop={tabHitSlop}
       onPress={(event) => {
         onPress?.(event);
@@ -131,16 +108,13 @@ function TabsTab({ children, className, labelClassName, onPress, value, ...props
       role="tab"
       {...props}
     >
-      <TabActiveContext value={active}>
-        {labelText(children, styles.tabLabel({ active, className: labelClassName }))}
-      </TabActiveContext>
+      {labelText(children, styles.tabLabel({ className: labelClassName }), active)}
     </Pressable>
   );
 }
 
 /** Switches between panels that share one place. */
 const Tabs = Object.assign(TabsRoot, {
-  Count: TabsCount,
   List: TabsList,
   Panel: TabsPanel,
   Tab: TabsTab,

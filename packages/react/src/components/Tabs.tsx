@@ -13,39 +13,26 @@ import { touch } from './styles/touch';
 const tabs = tv({
   extend: tabsStyles,
   slots: {
-    // Inverted on the active tab, whose primary fill would hide a muted pill.
-    count: 'flex in-aria-selected:bg-primary-foreground',
-    countLabel: 'in-aria-selected:text-primary',
     list: [
       // `scroll-fade-x` fades as wide as the scroll padding, so a revealed or focused tab clears it.
-      'scroll-fade-x -m-1 flex scroll-px-6 overflow-x-auto overscroll-x-contain',
-      'p-1 scrollbar-none',
-      // Room for the tabs' 44px touch targets, which the list would clip.
-      'pointer-coarse:-my-1.5 pointer-coarse:py-1.5',
+      'scroll-fade-x -mx-1 scroll-px-6 overflow-x-auto overscroll-x-contain',
+      'px-1 scrollbar-none [&::-webkit-scrollbar]:hidden',
       'data-[orientation=vertical]:flex-col',
-      '[&::-webkit-scrollbar]:hidden',
     ],
     tab: [
-      'relative inline-flex shrink-0 cursor-pointer whitespace-nowrap',
+      'relative cursor-pointer whitespace-nowrap',
       'transition-[color,background-color,scale]',
       'ease-out-strong motion-safe:active:scale-[0.96]',
-      'not-data-active:hover:bg-accent',
-      // Unlike coss, the active tab fills itself: a sliding indicator puts a label on the wrong fill.
-      'data-active:bg-primary',
       touch.target,
-      // The count sits as far from the end as from the top and bottom.
-      'has-data-[slot=tabs-count]:pe-1.5',
-      'data-disabled:pointer-events-none data-disabled:opacity-64',
+      'data-disabled:pointer-events-none',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
     ],
-    tabLabel: 'data-active:text-primary-foreground',
   },
 });
 
 const styles = tabs();
 
-export type TabsCountProps = React.ComponentProps<'span'>;
 export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
 export type TabsPanelProps = React.ComponentProps<typeof TabsPrimitive.Panel>;
 export type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>;
@@ -75,17 +62,6 @@ function revealActiveTab(list: HTMLElement) {
     direction === 'rtl'
       ? Math.max(pastRight, Math.min(0, pastLeft))
       : Math.min(pastLeft, Math.max(0, pastRight));
-}
-
-/** A number beside a tab's label, such as the items its panel lists. */
-function TabsCount({ className, ...props }: TabsCountProps) {
-  return (
-    <span
-      className={styles.count({ className: [styles.countLabel(), className] })}
-      data-slot="tabs-count"
-      {...props}
-    />
-  );
 }
 
 /**
@@ -161,7 +137,6 @@ function TabsTab({ className, ...props }: TabsTabProps) {
 
 /** Switches between panels that share one place. */
 const Tabs = Object.assign(TabsRoot, {
-  Count: TabsCount,
   List: TabsList,
   Panel: TabsPanel,
   Tab: TabsTab,

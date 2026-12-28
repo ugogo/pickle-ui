@@ -65,13 +65,13 @@ function BadgeCell({ column, row }: ComponentMatrixCellProps) {
 }
 
 export const Default: StoryDefinition = {
-  args: { children: 'New' },
+  args: { children: 'New', className: 'self-start' },
 };
 
 /** `Badge.Icon` takes the label's color. */
 export const WithIcon: StoryDefinition = {
   render: () => (
-    <Badge variant="success">
+    <Badge className="self-start" variant="success">
       <Badge.Icon icon={IconCheck} />
       Shipped
     </Badge>

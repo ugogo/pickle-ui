@@ -22,7 +22,7 @@ Guidance for AI agents (and humans) working in this repository.
 
 In `@pickle-ui/react`, exported components live in `src/components`, private helpers in `src/components/helpers`, shared styles in `src/components/styles`, `cn` and other utilities in `src/lib`, and each exported component ships a `*.stories.tsx` for Storybook. Paths in the sections below are relative to `packages/react`.
 
-`@pickle-ui/react-native` follows the same layout (`src/components`, `src/entries`, `src/index.ts`, a `*.test.tsx` per component) and the Public API and Component API rules below where React Native allows: no Base UI, no `render` prop and no `data-*` attributes.
+`@pickle-ui/react-native` follows the same layout (`src/components`, `src/entries`, `src/index.ts`, a `*.test.tsx` per component) and the Public API and Component API rules below where React Native allows: no Base UI, no `render` prop, and no `data-*` attributes but the boolean ones a [shared class](#shared-styling) reads.
 
 - **Platform:** Expo only, built on React Native primitives, styled with token utilities through Uniwind's `className`. No `.web.tsx` bridges to `@pickle-ui/react`; each package exports its own components.
 - **Overlays** (`Dialog`, `AlertDialog`, `Popover`, `Menu`) wrap [`@rn-primitives`](https://rnprimitives.com), the native counterpart of Base UI, and render in the app's `PortalHost`. Their `Trigger` and `Close` are our `Button`, through `asChild`, which stays internal. Its web build runs on Radix, which only Storybook uses. `Autocomplete` renders in the same host through `helpers/AnchoredPopup.tsx`: their popups measure their trigger once and lay a press catcher over the screen, where a list under a text input has to follow it and leave the keyboard up.
@@ -153,7 +153,8 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 
 A component on both platforms declares its look once, in `packages/core/src/styles/<kebab-name>.ts`. Components move there one at a time, starting with `Button` and `Badge`.
 
-- A class goes in the shared `tv` unless one platform can't draw it: `hover:`, `data-*`, transitions and inner shadows on the web, `font-sans` on native labels.
+- A class goes in the shared `tv` unless one platform can't draw it: `hover:`, transitions and inner shadows on the web, `font-sans` on native labels.
+- A state the web reads from a boolean attribute (`data-active:`, `data-disabled:`) is shared too: Uniwind matches it when the native part sets `data-active={isActive || undefined}`. It matches no `not-*`, `in-*`, `has-*` or `group-*`.
 - Each package extends it: `const button = tv({ extend: buttonStyles, slots: { … }, variants: { … } })`. An extension only adds: it never overrides or repeats a shared class.
 - Keep web-only classes out of the shared file. Uniwind compiles every class in it, so they would grow the stylesheet of every native app.
 - `@pickle-ui/core/styles/*` is internal: no entry re-exports it.
