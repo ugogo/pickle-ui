@@ -25,8 +25,8 @@ const tabs = tv({
     ],
     tab: [
       'relative cursor-pointer whitespace-nowrap',
-      'transition-[color,background-color,scale]',
-      'ease-out-strong motion-safe:active:scale-[0.96]',
+      // No color transition: switching fast, the tab left behind would still look active.
+      'transition-[scale] ease-out-strong motion-safe:active:scale-[0.96]',
       touch.target,
       'data-disabled:pointer-events-none',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
@@ -34,7 +34,7 @@ const tabs = tv({
     ],
   },
   variants: {
-    active: { false: { tab: 'hover:bg-accent' } },
+    active: { false: { tab: 'hover:bg-input' } },
   },
 });
 

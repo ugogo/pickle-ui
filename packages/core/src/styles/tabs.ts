@@ -11,7 +11,7 @@ export const tabsStyles = tv({
       'bg-background/70 -me-1.5 flex h-5 min-w-5 items-center justify-center',
       'rounded-sm px-1.5',
     ],
-    countLabel: 'text-muted-foreground text-caption font-medium tabular-nums',
+    countLabel: 'text-muted-foreground text-caption font-medium tracking-tighter tabular-nums',
     // Room for the tabs' 44px touch targets, which the scrolling list would clip.
     list: '-my-1.5',
     listContent: 'flex flex-row gap-2 py-1.5',
@@ -24,6 +24,8 @@ export const tabsStyles = tv({
   },
   variants: {
     active: {
+      // `accent` is `muted` in the default theme, so it would not show.
+      false: { tab: 'active:bg-input' },
       true: {
         // Inverted, since the primary fill would hide a muted count.
         count: 'bg-primary-foreground',

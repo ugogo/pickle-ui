@@ -13,9 +13,6 @@ const tabs = tv({
     list: 'grow-0',
     tabLabel: 'font-sans',
   },
-  variants: {
-    active: { false: { tab: 'active:bg-accent' } },
-  },
 });
 
 const styles = tabs();
