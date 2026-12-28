@@ -1,3 +1,4 @@
+import { cardStyles } from '@pickle-ui/core/styles/card';
 import { isValidElement } from 'react';
 import { View } from 'react-native';
 
@@ -6,16 +7,17 @@ import { flattenChildren } from './helpers/flattenChildren';
 import { Text, type TextProps } from './Text';
 
 const card = tv({
+  extend: cardStyles,
   slots: {
-    action: 'self-start',
-    base: 'border-border bg-card gap-4 rounded-2xl border py-6 shadow-xs shadow-black/5',
-    content: 'px-6',
-    description: 'text-sm',
-    footer: 'flex-row items-center px-6',
-    header: 'gap-1.5 px-6',
-    headerText: 'flex-1 gap-1.5',
-    headerWithAction: 'flex-row items-start gap-4 px-6',
-    title: 'text-card-foreground font-heading',
+    // The web's spacing around a `Card.Content`.
+    base: 'gap-4 py-6',
+    // Set here, not on the root: a view passes no text color down.
+    title: 'text-card-foreground',
+  },
+  variants: {
+    hasAction: {
+      true: { header: 'flex-row items-start' },
+    },
   },
 });
 
@@ -28,9 +30,6 @@ export type CardFooterProps = React.ComponentProps<typeof View>;
 export type CardHeaderProps = React.ComponentProps<typeof View>;
 export type CardProps = React.ComponentProps<typeof View>;
 export type CardTitleProps = Omit<TextProps, 'tone' | 'variant'>;
-
-// The parts sit in a column with `gap-4` and their own side padding, which
-// reproduces the web's spacing between header, content and footer.
 
 /** Sits beside the title. Put it directly in `Card.Header`, not in a component of your own. */
 function CardAction({ className, ...props }: CardActionProps) {
@@ -62,17 +61,11 @@ function CardHeader({ children, className, ...props }: CardHeaderProps) {
     (isValidElement(child) && child.type === CardAction ? actions : rest).push(child);
   }
 
-  if (actions.length === 0) {
-    return (
-      <View className={styles.header({ className })} {...props}>
-        {children}
-      </View>
-    );
-  }
+  const hasAction = actions.length > 0;
 
   return (
-    <View className={styles.headerWithAction({ className })} {...props}>
-      <View className={styles.headerText()}>{rest}</View>
+    <View className={styles.header({ className, hasAction })} {...props}>
+      {hasAction ? <View className="flex-1 gap-1.5">{rest}</View> : children}
       {actions}
     </View>
   );

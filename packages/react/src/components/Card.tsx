@@ -4,16 +4,17 @@ import type * as React from 'react';
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
+import { cardStyles } from '@pickle-ui/core/styles/card';
 
 import { tv } from '../lib/tv';
 import { type TextProps, textVariants } from './Text';
 
 const card = tv({
+  extend: cardStyles,
   slots: {
-    action: 'col-start-2 row-span-2 row-start-1 inline-flex self-start justify-self-end',
+    action: 'col-start-2 row-span-2 row-start-1 inline-flex justify-self-end',
     base: [
-      'bg-card text-card-foreground relative flex flex-col rounded-2xl border',
-      'shadow-xs/5',
+      'text-card-foreground relative flex flex-col',
       'not-dark:bg-clip-padding',
       'before:pointer-events-none before:absolute before:inset-0',
       'before:rounded-[calc(var(--radius-2xl)-1px)]',
@@ -27,27 +28,28 @@ const card = tv({
       '[--card-bottom:--spacing(6)]',
       'has-[>[data-slot=card-footer]:not(.border-t)]:[--card-bottom:0px]',
     ],
-    content: 'flex-1 px-6 pt-(--card-top) pb-(--card-bottom)',
-    description: 'text-sm',
-    footer: 'flex items-center px-6 pt-(--card-inner) pb-6',
+    content: 'flex-1 pt-(--card-top) pb-(--card-bottom)',
+    footer: 'flex pt-(--card-inner) pb-6',
     header: [
-      'grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5',
-      'px-6 pt-6 pb-(--card-inner)',
+      'grid auto-rows-min grid-rows-[auto_auto] items-start',
+      'pt-6 pb-(--card-inner)',
       'has-data-[slot=card-action]:grid-cols-[1fr_auto]',
     ],
-    title: 'font-heading leading-none',
+    title: 'leading-none',
   },
 });
 
 const styles = card();
 
-type CardActionProps = React.ComponentProps<'div'>;
-type CardContentProps = React.ComponentProps<'div'>;
-type CardDescriptionProps = Pick<TextProps, 'truncate' | 'weight'> & useRender.ComponentProps<'p'>;
-type CardFooterProps = React.ComponentProps<'div'>;
-type CardHeaderProps = React.ComponentProps<'div'>;
-type CardProps = useRender.ComponentProps<'div'>;
-type CardTitleProps = Pick<TextProps, 'truncate' | 'weight'> & useRender.ComponentProps<'h3'>;
+export type CardActionProps = React.ComponentProps<'div'>;
+export type CardContentProps = React.ComponentProps<'div'>;
+export type CardDescriptionProps = Pick<TextProps, 'truncate' | 'weight'> &
+  useRender.ComponentProps<'p'>;
+export type CardFooterProps = React.ComponentProps<'div'>;
+export type CardHeaderProps = React.ComponentProps<'div'>;
+export type CardProps = useRender.ComponentProps<'div'>;
+export type CardTitleProps = Pick<TextProps, 'truncate' | 'weight'> &
+  useRender.ComponentProps<'h3'>;
 
 function CardAction({ className, ...props }: CardActionProps) {
   return <div className={styles.action({ className })} data-slot="card-action" {...props} />;
@@ -145,12 +147,3 @@ const Card = Object.assign(CardRoot, {
 });
 
 export { Card };
-export type {
-  CardActionProps,
-  CardContentProps,
-  CardDescriptionProps,
-  CardFooterProps,
-  CardHeaderProps,
-  CardProps,
-  CardTitleProps,
-};
