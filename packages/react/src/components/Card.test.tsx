@@ -21,6 +21,23 @@ describe('Card', () => {
     expect(screen.getByText('Saved today')).toHaveAttribute('data-slot', 'card-footer');
   });
 
+  it('places Card.Action beside the title and description, in a fragment too', () => {
+    render(
+      <Card.Header data-testid="header">
+        <Card.Title>Projects</Card.Title>
+        <>
+          <Card.Action>Edit</Card.Action>
+          <Card.Description>Four active</Card.Description>
+        </>
+      </Card.Header>,
+    );
+
+    const [text, action] = screen.getByTestId('header').children;
+
+    expect(text).toHaveTextContent('ProjectsFour active');
+    expect(action).toBe(screen.getByText('Edit'));
+  });
+
   it('renders its root, title and description on the elements passed to render', () => {
     render(
       <Card render={<a href="/projects/brine" />}>

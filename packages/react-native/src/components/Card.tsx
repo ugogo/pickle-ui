@@ -2,24 +2,10 @@ import { cardStyles } from '@pickle-ui/core/styles/card';
 import { isValidElement } from 'react';
 import { View } from 'react-native';
 
-import { tv } from '../lib/tv';
 import { flattenChildren } from './helpers/flattenChildren';
 import { Text, type TextProps } from './Text';
 
-const card = tv({
-  extend: cardStyles,
-  slots: {
-    // On the root on the web: a view passes no text color down.
-    title: 'text-card-foreground',
-  },
-  variants: {
-    hasAction: {
-      true: { header: 'flex-row items-start' },
-    },
-  },
-});
-
-const styles = card();
+const styles = cardStyles();
 
 export type CardActionProps = React.ComponentProps<typeof View>;
 export type CardContentProps = React.ComponentProps<typeof View>;
@@ -48,22 +34,16 @@ function CardFooter({ className, ...props }: CardFooterProps) {
   return <View className={styles.footer({ className })} {...props} />;
 }
 
-/**
- * Lays a `Card.Action` out beside the title and description, top-aligned,
- * like the web header's grid.
- */
 function CardHeader({ children, className, ...props }: CardHeaderProps) {
   const actions: React.ReactNode[] = [];
-  const rest: React.ReactNode[] = [];
+  const text: React.ReactNode[] = [];
   for (const child of flattenChildren(children)) {
-    (isValidElement(child) && child.type === CardAction ? actions : rest).push(child);
+    (isValidElement(child) && child.type === CardAction ? actions : text).push(child);
   }
 
-  const hasAction = actions.length > 0;
-
   return (
-    <View className={styles.header({ className, hasAction })} {...props}>
-      {hasAction ? <View className="flex-1 gap-1.5">{rest}</View> : children}
+    <View className={styles.header({ className })} {...props}>
+      <View className={styles.headerText()}>{text}</View>
       {actions}
     </View>
   );
