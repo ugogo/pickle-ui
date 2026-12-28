@@ -1,3 +1,4 @@
+import { textStyles } from '@pickle-ui/core/styles/text';
 import { createContext, use } from 'react';
 import { Text as NativeText, Platform, StyleSheet } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
@@ -12,30 +13,12 @@ const textVariants = tv({
       variant: 'code',
     },
   ],
+  extend: textStyles,
   variants: {
     // A nested Text inherits its parent's color, font and size, so it only
     // sets what its props ask for. Padding and radius don't apply inline.
     nested: {
       false: 'text-foreground font-sans',
-    },
-    tone: {
-      destructive: 'text-destructive',
-      muted: 'text-muted-foreground',
-      primary: 'text-primary',
-    },
-    variant: {
-      body: 'text-body',
-      code: 'text-code bg-muted',
-      h1: 'font-heading text-h1 font-semibold tracking-tight',
-      h2: 'font-heading text-h2 font-semibold tracking-tight',
-      h3: 'text-h3 font-semibold tracking-tight',
-      h4: 'text-h4 font-semibold tracking-tight',
-      lead: 'text-lead',
-      small: 'text-small',
-    },
-    weight: {
-      bold: 'font-semibold',
-      normal: 'font-normal',
     },
   },
 });

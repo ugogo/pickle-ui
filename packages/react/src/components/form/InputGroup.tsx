@@ -1,5 +1,6 @@
 'use client';
 
+import { inputGroupStyles } from '@pickle-ui/core/styles/input-group';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -11,10 +12,10 @@ import { Input, type InputProps } from './Input';
 import { Textarea, type TextareaProps } from './Textarea';
 
 const inputGroup = tv({
+  extend: inputGroupStyles,
   slots: {
     addon: [
-      'flex h-auto cursor-text select-none items-center justify-center gap-2',
-      'leading-none',
+      'h-auto cursor-text leading-none select-none',
       '[&>kbd]:rounded-[calc(var(--radius)-5px)]',
     ],
     base: [
@@ -23,7 +24,7 @@ const inputGroup = tv({
       '[&>[data-slot=input]~[data-slot=input]]:border-s',
       field.frame,
       // The control sets the height, so its `size` sizes the group.
-      'inline-flex w-full min-w-0 items-center',
+      'inline-flex min-w-0 items-center',
       'has-data-[align=block-end]:flex-col has-data-[align=block-start]:flex-col',
       'has-data-[align=inline-end]:**:[input[data-size=sm]]:pe-1.5',
       'has-data-[align=inline-end]:**:[input]:pe-2',
@@ -37,19 +38,15 @@ const inputGroup = tv({
       '[--addon-padding:--spacing(3)]',
       'has-[:is(input,textarea)[data-size=sm]]:[--addon-padding:--spacing(2.5)]',
     ],
-    icon: 'size-4 opacity-80',
-    text: [
-      'text-muted-foreground overflow-hidden flex items-center gap-2 leading-none',
-      'whitespace-nowrap',
-    ],
+    text: 'flex items-center gap-2 overflow-hidden leading-none whitespace-nowrap',
   },
   variants: {
     align: {
       'block-end': {
-        addon: ['order-last w-full justify-start px-(--addon-padding) pb-3', '[.border-t]:pt-3'],
+        addon: ['order-last px-(--addon-padding)', '[.border-t]:pt-3'],
       },
       'block-start': {
-        addon: ['order-first w-full justify-start px-(--addon-padding) pt-3', '[.border-b]:pb-3'],
+        addon: ['order-first px-(--addon-padding)', '[.border-b]:pb-3'],
       },
       'inline-end': {
         addon: [

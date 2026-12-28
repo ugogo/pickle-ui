@@ -1,3 +1,5 @@
+import { checkboxStyles } from '@pickle-ui/core/styles/checkbox';
+import { fieldStyles } from '@pickle-ui/core/styles/field';
 import { Animated, Pressable, View } from 'react-native';
 
 import { tv } from '../../lib/tv';
@@ -10,15 +12,11 @@ import { FormLabel } from './FormLabel';
 // Without SVG, the check is the bottom and right borders of a rotated box, and the minus a bar.
 // Right-to-left swaps the side borders but not the rotation, so the check stays `ltr`.
 const checkbox = tv({
+  extend: checkboxStyles,
   slots: {
-    base: 'disabled:opacity-64',
-    box: [
-      'border-input bg-background items-center justify-center rounded-[4px] border',
-      'shadow-xs shadow-black/5',
-      'dark:bg-input/32',
-    ],
     check: 'border-primary-foreground -mt-px rotate-45 [direction:ltr]',
-    fill: 'bg-primary absolute -inset-px items-center justify-center rounded-[4px]',
+    field: 'disabled:opacity-64',
+    indicator: 'bg-primary',
     // The label is measured at the row's full width unless it shrinks.
     label: 'shrink',
     minus: 'bg-foreground rounded-full',
@@ -26,23 +24,21 @@ const checkbox = tv({
   },
   variants: {
     flat: {
-      true: { box: 'shadow-none' },
+      true: { base: 'shadow-none' },
     },
     invalid: {
-      true: { box: 'border-destructive/36' },
+      true: { base: 'border-destructive/36' },
     },
     labelled: {
-      false: { base: 'self-start' },
-      true: { base: 'flex-row items-center gap-2' },
+      false: { field: 'self-start' },
+      true: { field: fieldStyles().controlLabel() },
     },
     size: {
       md: {
-        box: 'size-4.5',
         check: 'h-[9px] w-[5px] border-b-[1.5px] border-r-[1.5px]',
         minus: 'h-[1.5px] w-2',
       },
       sm: {
-        box: 'size-3.5',
         check: 'h-[7px] w-[4px] border-b-[1.25px] border-r-[1.25px]',
         minus: 'h-[1.25px] w-1.5',
       },
@@ -103,7 +99,7 @@ export function Checkbox({
   return (
     <Pressable
       aria-checked={indeterminate ? 'mixed' : isChecked}
-      className={styles.base({
+      className={styles.field({
         className: label ? classNames?.field : undefined,
         labelled: Boolean(label),
       })}
@@ -168,7 +164,8 @@ export function CheckboxBox({
 
   return (
     <View
-      className={styles.box({
+      className={styles.base({
+        checked: filled,
         className,
         flat: checked || indeterminate || invalid || disabled,
         invalid,
@@ -177,7 +174,7 @@ export function CheckboxBox({
       {...props}
     >
       <Animated.View
-        className={styles.fill()}
+        className={styles.indicator()}
         pointerEvents="none"
         style={{ opacity: fill }}
         testID="checkbox-fill"

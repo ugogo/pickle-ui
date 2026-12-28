@@ -1,20 +1,14 @@
+import { formStyles } from '@pickle-ui/core/styles/form';
 import { isValidElement, type ReactNode, useId, useState } from 'react';
 import { get, useFormState } from 'react-hook-form';
 import { View } from 'react-native';
 
-import { tv } from '../../lib/tv';
 import { FormFieldContext, type FormFieldContextValue, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
 
-const formField = tv({
-  slots: {
-    base: 'gap-2',
-  },
-});
-
-const styles = formField();
+const styles = formStyles();
 
 export type FormFieldProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
   children: ReactNode;
@@ -61,7 +55,7 @@ export function FormField({
   const [inputs] = useState<FormFieldContextValue['inputs']>(() => new Map());
 
   return (
-    <View className={styles.base({ className })} {...props}>
+    <View className={styles.field({ className })} {...props}>
       {label ? (
         <FormLabel nativeID={labelId} onPress={() => [...inputs.values()].find(Boolean)?.focus()}>
           {label}

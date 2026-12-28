@@ -1,3 +1,5 @@
+import { optionCardStyles } from '@pickle-ui/core/styles/option-card';
+
 import { tv } from '../../lib/tv';
 
 /**
@@ -6,13 +8,9 @@ import { tv } from '../../lib/tv';
  * `hover:`.
  */
 export const optionCard = tv({
+  extend: optionCardStyles,
   slots: {
-    item: [
-      'flex-row items-start gap-2',
-      'border-input bg-background rounded-lg border p-3',
-      'active:bg-accent dark:bg-input/32 dark:active:bg-input/64',
-      'disabled:opacity-64',
-    ],
+    item: ['active:bg-accent dark:active:bg-input/64', 'disabled:opacity-64'],
     /**
      * The checked border and tint, over the card. Native can't ease a color, so it fades in, in
      * the web's 150ms.
@@ -23,8 +21,7 @@ export const optionCard = tv({
      * and the indicators' margins do. Taller content is untouched.
      */
     itemChild: 'min-h-5 shrink justify-center',
-    /** The text of `item`, which native can't style from the card: `text-sm` and the color. */
-    itemLabel: 'text-foreground flex-1 font-sans text-sm',
+    itemLabel: 'flex-1 font-sans',
   },
   variants: {
     checked: {

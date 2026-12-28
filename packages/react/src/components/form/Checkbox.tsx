@@ -1,6 +1,7 @@
 'use client';
 
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
+import { checkboxStyles } from '@pickle-ui/core/styles/checkbox';
 import { IconCheck, IconMinus } from '@tabler/icons-react';
 import * as React from 'react';
 
@@ -9,15 +10,13 @@ import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const checkbox = tv({
+  extend: checkboxStyles,
   slots: {
     base: [
       field.control,
-      'group/checkbox border-input bg-background relative',
-      'cursor-pointer justify-center rounded-[.25rem] border',
-      'shadow-xs/5 transition-shadow',
+      'group/checkbox relative cursor-pointer transition-shadow',
       'aria-invalid:border-destructive/36',
       'aria-invalid:focus-visible:border-destructive/64',
-      'dark:not-data-checked:bg-input/32',
       'not-dark:bg-clip-padding',
       'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
       'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
@@ -35,8 +34,8 @@ const checkbox = tv({
       '[[data-indeterminate]_&]:hidden',
     ],
     indicator: [
-      'text-primary-foreground absolute -inset-px flex items-center justify-center',
-      'group/checkbox-indicator rounded-[.25rem] transition-[opacity,background-color]',
+      'group/checkbox-indicator text-primary-foreground',
+      'transition-[opacity,background-color]',
       'duration-(--duration-short) ease-out-strong',
       'data-indeterminate:text-foreground',
       'not-data-indeterminate:bg-primary',
@@ -50,12 +49,6 @@ const checkbox = tv({
       'group-data-[size=sm]/checkbox:size-2.5',
       '[[data-indeterminate]_&]:block',
     ],
-  },
-  variants: {
-    size: {
-      md: { base: 'size-4.5' },
-      sm: { base: 'size-3.5' },
-    },
   },
 });
 
@@ -86,7 +79,11 @@ function Checkbox({ label, ...props }: CheckboxProps) {
 function CheckboxControl({ className, size = 'md', ...props }: Omit<CheckboxProps, 'label'>) {
   return (
     <CheckboxPrimitive.Root
-      className={cn(styles.base({ size }), className)}
+      className={cn(
+        ({ checked, indeterminate }: CheckboxPrimitive.Root.State) =>
+          styles.base({ checked: checked && !indeterminate, size }),
+        className,
+      )}
       data-size={size}
       data-slot="checkbox"
       {...props}

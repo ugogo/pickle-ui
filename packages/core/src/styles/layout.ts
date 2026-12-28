@@ -1,9 +1,9 @@
 import { type VariantProps } from 'tailwind-variants/lite';
 
-import { tv } from '../../lib/tv';
+import { tv } from '../tv';
 
-// Each class is written out in full so Uniwind finds it in the source.
-export const layout = tv({
+/** The flexbox and gap props of `Flex` and `Grid`. Both packages extend it: ADR 0002. */
+export const layoutStyles = tv({
   variants: {
     align: {
       baseline: 'items-baseline',
@@ -77,4 +77,4 @@ export const layout = tv({
 export type LayoutAlign = NonNullable<LayoutStyleProps['align']>;
 export type LayoutGap = NonNullable<LayoutStyleProps['gap']>;
 export type LayoutJustify = NonNullable<LayoutStyleProps['justify']>;
-export type LayoutStyleProps = VariantProps<typeof layout>;
+type LayoutStyleProps = VariantProps<typeof layoutStyles>;

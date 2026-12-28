@@ -1,6 +1,7 @@
 'use client';
 
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
+import { autocompleteStyles } from '@pickle-ui/core/styles/autocomplete';
 import { IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
@@ -11,9 +12,10 @@ import { touch } from '../styles/touch';
 import { Input } from './Input';
 
 const autocomplete = tv({
+  extend: autocompleteStyles,
   slots: {
     clear: [
-      'text-muted-foreground hover:text-foreground absolute inset-y-0 inset-e-1 my-auto',
+      'text-muted-foreground hover:text-foreground inset-y-0 my-auto',
       'inline-flex size-6 cursor-default items-center justify-center rounded-md',
       touch.target,
       'disabled:pointer-events-none',
@@ -21,24 +23,17 @@ const autocomplete = tv({
     ],
     content: [
       popup.surface,
-      'relative flex max-h-(--available-height) w-(--anchor-width) min-w-36',
-      'flex-col overflow-hidden',
+      'relative max-h-(--available-height) w-(--anchor-width) min-w-36',
       // Text that matches nothing is fine here: without an Empty or a Status, show no popup.
       'not-has-[:not(:empty)]:hidden',
       // Picking changes the text, so the items: a fade-out would show the list change.
       'data-closed:hidden',
     ],
-    empty: 'text-muted-foreground text-center text-sm not-empty:py-6 empty:hidden',
-    input: '',
-    inputGroup: 'relative w-full',
-    list: ['max-h-92 scroll-py-1 overflow-y-auto overscroll-contain p-1', 'data-empty:hidden'],
+    empty: 'text-muted-foreground empty:hidden',
+    inputGroup: 'relative',
+    list: 'max-h-92 scroll-py-1 overflow-y-auto overscroll-contain data-empty:hidden',
     positioner: 'z-50',
-    status: 'text-muted-foreground px-3 py-2 text-sm empty:hidden',
-  },
-  variants: {
-    showClear: {
-      true: { input: 'pe-8' },
-    },
+    status: 'text-muted-foreground empty:hidden',
   },
 });
 
@@ -194,7 +189,7 @@ function AutocompleteItem({ className, ...props }: AutocompleteItemProps) {
 function AutocompleteList({ className, ...props }: AutocompleteListProps) {
   return (
     <AutocompletePrimitive.List
-      className={cn(styles.list(), className)}
+      className={cn(styles.list(), styles.listContent(), className)}
       data-slot="autocomplete-list"
       {...props}
     />

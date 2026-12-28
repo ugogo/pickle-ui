@@ -1,10 +1,12 @@
+import { formStyles } from '@pickle-ui/core/styles/form';
 import { Text } from 'react-native';
 
 import { tv } from '../../lib/tv';
 
 const formDescription = tv({
+  extend: formStyles,
   slots: {
-    base: 'text-muted-foreground font-sans text-sm',
+    description: 'font-sans',
   },
 });
 
@@ -13,5 +15,5 @@ const styles = formDescription();
 export type FormDescriptionProps = React.ComponentProps<typeof Text>;
 
 export function FormDescription({ className, ...props }: FormDescriptionProps) {
-  return <Text className={styles.base({ className })} {...props} />;
+  return <Text className={styles.description({ className })} {...props} />;
 }

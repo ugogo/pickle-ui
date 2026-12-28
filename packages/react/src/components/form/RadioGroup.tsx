@@ -3,6 +3,7 @@
 import { Field } from '@base-ui/react/field';
 import { Radio as RadioPrimitive } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
+import { radioGroupStyles } from '@pickle-ui/core/styles/radio-group';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
@@ -10,32 +11,20 @@ import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const radioGroup = tv({
+  extend: radioGroupStyles,
   slots: {
-    base: 'grid gap-2',
+    base: 'grid',
     indicator: [
-      'bg-primary rounded-full',
       'transition-[scale,opacity] duration-(--duration-short) ease-out-strong',
-      'group-data-[size=md]/radio:size-2',
-      'group-data-[size=sm]/radio:size-1.5',
       'motion-reduce:transition-none',
       'data-ending-style:scale-50 data-ending-style:opacity-0',
       'data-starting-style:scale-50 data-starting-style:opacity-0',
     ],
     item: [
       field.control,
-      'group/radio border-input bg-background',
-      'dark:not-data-checked:bg-input/32',
-      'cursor-pointer justify-center rounded-full border',
-      'transition-[border-color]',
+      'cursor-pointer transition-[border-color]',
       'aria-invalid:border-destructive dark:aria-invalid:border-destructive/50',
-      'data-checked:border-primary',
     ],
-  },
-  variants: {
-    size: {
-      md: { item: 'size-4' },
-      sm: { item: 'size-3.5' },
-    },
   },
 });
 
@@ -73,12 +62,18 @@ function RadioGroupItemControl({
 }: Omit<RadioGroupItemProps, 'label'>) {
   return (
     <RadioPrimitive.Root
-      className={cn(styles.item({ size }), className)}
+      className={cn(
+        ({ checked }: RadioPrimitive.Root.State) => styles.item({ checked, size }),
+        className,
+      )}
       data-size={size}
       data-slot="radio"
       {...props}
     >
-      <RadioPrimitive.Indicator className={styles.indicator()} data-slot="radio-indicator" />
+      <RadioPrimitive.Indicator
+        className={styles.indicator({ size })}
+        data-slot="radio-indicator"
+      />
     </RadioPrimitive.Root>
   );
 }

@@ -1,4 +1,5 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
+import { menuStyles } from '@pickle-ui/core/styles/menu';
 import { IconCheck, IconChevronRight, IconCircleFilled } from '@tabler/icons-react';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
@@ -21,7 +22,8 @@ type MenuContentProps = Pick<
 type MenuGroupLabelProps = React.ComponentProps<typeof MenuPrimitive.GroupLabel>;
 type MenuGroupProps = React.ComponentProps<typeof MenuPrimitive.Group>;
 type MenuIconProps = IconProps;
-type MenuItemProps = React.ComponentProps<typeof MenuPrimitive.Item> & VariantProps<typeof menu>;
+type MenuItemProps = Pick<VariantProps<typeof menu>, 'variant'> &
+  React.ComponentProps<typeof MenuPrimitive.Item>;
 type MenuProps = React.ComponentProps<typeof MenuPrimitive.Root>;
 type MenuRadioGroupProps = React.ComponentProps<typeof MenuPrimitive.RadioGroup>;
 type MenuRadioItemProps = React.ComponentProps<typeof MenuPrimitive.RadioItem>;
@@ -33,28 +35,22 @@ type MenuSubTriggerProps = React.ComponentProps<typeof MenuPrimitive.SubmenuTrig
 type MenuTriggerProps = React.ComponentProps<typeof MenuPrimitive.Trigger>;
 
 const menu = tv({
+  extend: menuStyles,
   slots: {
     check: 'size-4',
-    checkableItem: [popup.item, 'pe-8'],
+    chevron: 'text-muted-foreground size-4 shrink-0 rtl:rotate-180',
     content: [
       popup.surface,
-      'max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto',
-      'p-1 outline-none',
+      'max-h-(--available-height) overflow-x-hidden overflow-y-auto outline-none',
     ],
-    icon: 'size-4',
     item: popup.item,
     positioner: 'z-50',
-    radioDot: 'size-2',
-    shortcut: 'ms-auto text-xs tracking-widest',
-    subTrigger: [popup.item, 'data-popup-open:bg-accent data-popup-open:text-accent-foreground'],
-    subTriggerIcon: 'text-muted-foreground ms-auto size-4 shrink-0 rtl:rotate-180',
+    subTrigger: 'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
   },
   variants: {
     variant: {
-      default: { icon: 'text-muted-foreground' },
       destructive: {
         item: [
-          'text-destructive',
           'data-highlighted:bg-destructive/10 data-highlighted:text-destructive',
           'dark:data-highlighted:bg-destructive/20',
         ],
@@ -68,7 +64,7 @@ const styles = menu();
 function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
-      className={cn(styles.checkableItem(), className)}
+      className={cn(styles.item({ checkable: true }), className)}
       data-slot="menu-checkbox-item"
       {...props}
     >
@@ -133,7 +129,7 @@ function MenuIcon(props: MenuIconProps) {
 function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
   return (
     <MenuPrimitive.Item
-      className={cn(styles.item({ variant }), className)}
+      className={cn(styles.item({ variant }), styles.itemLabel({ variant }), className)}
       data-slot="menu-item"
       data-variant={variant}
       {...props}
@@ -150,7 +146,7 @@ function MenuRadioGroup({ ...props }: MenuRadioGroupProps) {
 function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
   return (
     <MenuPrimitive.RadioItem
-      className={cn(styles.checkableItem(), className)}
+      className={cn(styles.item({ checkable: true }), className)}
       data-slot="menu-radio-item"
       {...props}
     >
@@ -216,12 +212,12 @@ function MenuSubContent({
 function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) {
   return (
     <MenuPrimitive.SubmenuTrigger
-      className={cn(styles.subTrigger(), className)}
+      className={cn(styles.item(), styles.subTrigger(), className)}
       data-slot="menu-sub-trigger"
       {...props}
     >
       <IconLook icon={styles.icon({ variant: 'default' })}>{children}</IconLook>
-      <IconChevronRight className={styles.subTriggerIcon()} />
+      <IconChevronRight className={styles.chevron()} />
     </MenuPrimitive.SubmenuTrigger>
   );
 }

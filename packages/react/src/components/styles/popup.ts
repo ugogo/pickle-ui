@@ -1,3 +1,5 @@
+import { popupStyles } from '@pickle-ui/core/styles/popup';
+
 import { cn } from '../../lib/utils';
 
 // Transitions, not keyframes, so a popup closed while it opens turns back from where it is.
@@ -13,19 +15,22 @@ const motion = cn(
   'motion-safe:data-ending-style:scale-enter',
 );
 
+const shared = popupStyles();
+
 /**
  * Shared look for the popups of `Autocomplete`, `Menu`, `Popover` and `Select`,
  * and for the lists in all but `Popover`; not part of the public API.
  * `Tooltip` shares only the motion.
  */
 const popup = {
-  groupLabel: cn('text-muted-foreground px-2 py-1.5 text-xs font-medium'),
+  groupLabel: shared.groupLabel(),
   /** The slot at the end of a row that holds its check or dot. */
-  indicator: cn('pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center'),
+  indicator: cn(shared.indicator(), 'pointer-events-none'),
   /** A row of a list. One with an indicator adds `pe-8` to make room for it. */
   item: cn(
-    'relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5',
-    'text-sm font-medium outline-none select-none',
+    shared.item(),
+    shared.itemLabel(),
+    'relative w-full cursor-default outline-none select-none',
     'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
     // Forced colors drop the highlight's fill.
     'forced-colors:data-highlighted:outline-2',
@@ -38,12 +43,9 @@ const popup = {
     "[&_svg:not([class*='size-'])]:size-4",
   ),
   motion,
-  separator: cn('bg-border/50 pointer-events-none -mx-1 my-1 h-px'),
+  separator: cn(shared.separator(), 'pointer-events-none'),
   /** The popup's surface and motion. `z-50` goes on its positioner: on the popup it does nothing. */
-  surface: cn(
-    'border-border bg-popover text-popover-foreground rounded-lg border shadow-lg',
-    motion,
-  ),
+  surface: cn(shared.content(), 'text-popover-foreground', motion),
 };
 
 export { popup };

@@ -1,24 +1,16 @@
 'use client';
 
 import { Field } from '@base-ui/react/field';
+import { formStyles } from '@pickle-ui/core/styles/form';
 import * as React from 'react';
 
-import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { FormFieldContext, useFieldState } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
 import { FormLabel } from './FormLabel';
 
-const formField = tv({
-  slots: {
-    // Flex, not grid: a grid row can't shrink below 0, so the error's negative margin
-    // could not close the gap above it while it leaves.
-    base: 'flex flex-col gap-2',
-  },
-});
-
-const styles = formField();
+const styles = formStyles();
 
 type FormFieldProps = Omit<React.ComponentProps<typeof Field.Root>, 'children'> & {
   children: React.ReactNode;
@@ -46,7 +38,9 @@ function FormField({
 
   return (
     <Field.Root
-      className={cn(styles.base(), className)}
+      // Flex, not grid: a grid row can't shrink below 0, so the error's negative margin could not
+      // close the gap above it while it leaves.
+      className={cn(styles.field(), className)}
       data-slot="field"
       disabled={fieldState.disabled}
       invalid={fieldState.invalid}

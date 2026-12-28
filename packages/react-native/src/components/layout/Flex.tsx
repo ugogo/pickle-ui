@@ -1,27 +1,8 @@
+import { flexStyles } from '@pickle-ui/core/styles/flex';
 import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
-import { tv } from '../../lib/tv';
-import { layout } from '../helpers/layout';
-
-const flex = tv({
-  extend: layout,
-  variants: {
-    direction: {
-      column: 'flex-col',
-      'column-reverse': 'flex-col-reverse',
-      row: 'flex-row',
-      'row-reverse': 'flex-row-reverse',
-    },
-    wrap: {
-      nowrap: 'flex-nowrap',
-      wrap: 'flex-wrap',
-      'wrap-reverse': 'flex-wrap-reverse',
-    },
-  },
-});
-
-export type FlexProps = React.ComponentProps<typeof View> & VariantProps<typeof flex>;
+export type FlexProps = React.ComponentProps<typeof View> & VariantProps<typeof flexStyles>;
 
 /**
  * A `View` laid out with flexbox props, like the web `Flex`. It
@@ -41,7 +22,7 @@ export function Flex({
 }: FlexProps) {
   return (
     <View
-      className={flex({ align, className, direction, gap, gapX, gapY, justify, wrap })}
+      className={flexStyles({ align, className, direction, gap, gapX, gapY, justify, wrap })}
       {...props}
     />
   );

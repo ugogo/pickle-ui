@@ -1,5 +1,7 @@
 import { Field } from '@base-ui/react/field';
 import { Radio as RadioPrimitive } from '@base-ui/react/radio';
+import { optionCardStyles } from '@pickle-ui/core/styles/option-card';
+import { radioGroupStyles } from '@pickle-ui/core/styles/radio-group';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
@@ -8,15 +10,15 @@ import { optionCard } from '../styles/optionCard';
 import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 
 const radioCards = tv({
+  extend: optionCardStyles,
   slots: {
     // Centered on the card's first line of `text-sm`, with the card's timing. The dot grows from
     // half its size, as native's `Pop` does.
     indicator: [
-      'border-input bg-background inline-flex size-4 shrink-0 rounded-full border',
-      'mt-0.5 items-center justify-center',
+      radioGroupStyles().item({ checked: false, size: 'md' }),
+      'mt-0.5 inline-flex shrink-0',
       'transition-[border-color] duration-(--duration-normal) ease-out-strong',
-      'dark:not-data-checked:bg-input/32',
-      'data-checked:border-primary',
+      'data-checked:border-primary dark:data-checked:bg-background',
       'after:bg-primary after:size-2 after:rounded-full',
       'after:transition-[scale,opacity] after:duration-(--duration-normal)',
       'after:ease-out-strong',

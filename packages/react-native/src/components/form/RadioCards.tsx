@@ -1,6 +1,8 @@
+import { radioGroupStyles } from '@pickle-ui/core/styles/radio-group';
 import { createContext, use } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
@@ -12,24 +14,15 @@ import {
   type RadioGroupProps,
 } from './RadioGroup';
 
-// Native has no `::after`, so `indicatorDot` draws the web's `after:` dot.
 const radioCards = tv({
   extend: optionCard,
   slots: {
-    indicator: [
-      'border-input bg-background size-4 shrink-0 rounded-full border',
-      'items-center justify-center',
-    ],
-    indicatorDot: 'bg-primary size-2 rounded-full',
-  },
-  variants: {
-    checked: {
-      false: { indicator: 'dark:bg-input/32' },
-      true: { indicator: 'border-primary' },
-    },
+    indicator: 'shrink-0',
   },
 });
 
+/** The circle of a `RadioGroup.Item`. Native has no `::after`, so its dot stands in for the web's. */
+const radio = radioGroupStyles();
 const styles = radioCards();
 
 const RadioCardsItemContext = createContext(false);
@@ -53,9 +46,12 @@ function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) 
   const checked = use(RadioCardsItemContext);
 
   return (
-    <View className={styles.indicator({ checked, className })} {...props}>
+    <View
+      className={cn(radio.item({ checked, size: 'md' }), styles.indicator(), className)}
+      {...props}
+    >
       <Pop visible={checked}>
-        <View className={styles.indicatorDot()} />
+        <View className={radio.indicator({ size: 'md' })} />
       </Pop>
     </View>
   );

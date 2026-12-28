@@ -1,4 +1,5 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
+import { bottomSheetStyles } from '@pickle-ui/core/styles/bottom-sheet';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -6,10 +7,8 @@ import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
-import { dialog } from './styles/dialog';
 import { drawer } from './styles/drawer';
-
-const dialogStyles = dialog();
+import { textVariants } from './Text';
 
 // Fills the gap past the screen edge when a drag pulls a docked drawer inwards.
 const edgeFill = cn(
@@ -20,6 +19,7 @@ const edgeFill = cn(
 );
 
 const drawerVariants = tv({
+  extend: bottomSheetStyles,
   slots: {
     backdrop: [
       'fixed inset-0 z-50 bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress,0))]',
@@ -32,14 +32,11 @@ const drawerVariants = tv({
       drawer.motion,
     ],
     closeButton: 'absolute top-3 right-3',
-    footer: [dialogStyles.footer(), 'bg-muted/72 mt-auto border-t px-6 py-4'],
-    header: 'flex flex-col gap-1.5 p-6',
-    panel: [
-      // Pulled 4px into the header's padding and padded back, so the 2px focus
-      // outline of a field at its top isn't clipped by the scroll container.
-      '-mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-1 pb-6',
-      'first:mt-0 first:pt-6',
-    ],
+    description: textVariants({ tone: 'muted', variant: 'body' }),
+    footer: 'mt-auto',
+    header: 'pt-6',
+    panel: 'min-h-0 flex-1 overflow-y-auto overscroll-contain first:mt-0',
+    panelContent: 'first:pt-6',
     popup: [
       'bg-popover text-popover-foreground relative flex w-[calc(100%-3rem)]',
       'min-w-0 flex-col shadow-lg/5 outline-none',
@@ -209,7 +206,7 @@ function DrawerContent({
 function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
   return (
     <DrawerPrimitive.Description
-      className={cn(dialogStyles.description(), className)}
+      className={cn(styles.description(), className)}
       data-slot="drawer-description"
       {...props}
     />
@@ -231,7 +228,7 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
 function DrawerPanel({ className, ...props }: DrawerPanelProps) {
   return (
     <DrawerPrimitive.Content
-      className={cn(styles.panel(), className)}
+      className={cn(styles.panel(), styles.panelContent(), className)}
       data-slot="drawer-panel"
       {...props}
     />
@@ -245,7 +242,7 @@ function DrawerRoot({ side = 'right', ...props }: DrawerProps) {
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
   return (
     <DrawerPrimitive.Title
-      className={cn(dialogStyles.title(), className)}
+      className={cn(textVariants({ variant: 'h4' }), styles.title(), className)}
       data-slot="drawer-title"
       {...props}
     />

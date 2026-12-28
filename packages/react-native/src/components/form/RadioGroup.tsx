@@ -1,3 +1,5 @@
+import { fieldStyles } from '@pickle-ui/core/styles/field';
+import { radioGroupStyles } from '@pickle-ui/core/styles/radio-group';
 import { createContext, use, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -7,30 +9,19 @@ import { useControllableState } from '../helpers/useControllableState';
 import { FormLabel } from './FormLabel';
 
 const radioGroup = tv({
+  // Not a variant: the shared ones come after it, so a picked item would keep its primary border.
+  compoundVariants: [{ className: { item: 'border-destructive' }, invalid: true }],
+  extend: radioGroupStyles,
   slots: {
-    base: 'gap-2',
-    control: 'border-input bg-background items-center justify-center rounded-full border',
-    indicator: 'bg-primary rounded-full',
-    item: 'disabled:opacity-64',
+    field: 'disabled:opacity-64',
     // The label is measured at the row's full width unless it shrinks.
     label: 'shrink',
   },
   variants: {
-    checked: {
-      // Same dark fill as an unchecked `Checkbox`.
-      false: { control: 'dark:bg-input/32' },
-      true: { control: 'border-primary' },
-    },
-    invalid: {
-      true: { control: 'border-destructive' },
-    },
+    invalid: { true: {} },
     labelled: {
-      false: { item: 'self-start' },
-      true: { item: 'flex-row items-center gap-2' },
-    },
-    size: {
-      md: { control: 'size-4', indicator: 'size-2' },
-      sm: { control: 'size-3.5', indicator: 'size-1.5' },
+      false: { field: 'self-start' },
+      true: { field: fieldStyles().controlLabel() },
     },
   },
 });
@@ -95,7 +86,7 @@ function RadioGroupItem({
   return (
     <Pressable
       aria-checked={checked}
-      className={styles.item({
+      className={styles.field({
         className: label ? classNames?.field : undefined,
         labelled: Boolean(label),
       })}
@@ -109,9 +100,7 @@ function RadioGroupItem({
       // After the spread, so the group's `disabled` reaches the item.
       disabled={disabled}
     >
-      <View
-        className={styles.control({ checked, className, invalid: invalid || groupInvalid, size })}
-      >
+      <View className={styles.item({ checked, className, invalid: invalid || groupInvalid, size })}>
         <Pop visible={checked}>
           <View className={styles.indicator({ className: classNames?.indicator, size })} />
         </Pop>

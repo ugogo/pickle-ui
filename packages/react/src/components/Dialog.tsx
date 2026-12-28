@@ -5,6 +5,7 @@ import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
 import { dialog, type DialogSize } from './styles/dialog';
+import { textVariants } from './Text';
 
 const styles = dialog();
 
@@ -54,7 +55,7 @@ function DialogContent({
           {showCloseButton ? (
             <DialogPrimitive.Close
               aria-label={closeLabel}
-              className="absolute inset-e-3 top-3"
+              className={styles.closeButton()}
               data-slot="dialog-close"
               render={<Button size="icon-sm" variant="ghost" />}
             >
@@ -90,7 +91,13 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
  * and footer in view and scrolls the panel.
  */
 function DialogPanel({ className, ...props }: DialogPanelProps) {
-  return <div className={styles.panel({ className })} data-slot="dialog-panel" {...props} />;
+  return (
+    <div
+      className={cn(styles.panel(), styles.panelContent(), className)}
+      data-slot="dialog-panel"
+      {...props}
+    />
+  );
 }
 
 function DialogRoot({ ...props }: DialogProps) {
@@ -100,7 +107,7 @@ function DialogRoot({ ...props }: DialogProps) {
 function DialogTitle({ className, ...props }: DialogTitleProps) {
   return (
     <DialogPrimitive.Title
-      className={cn(styles.title(), className)}
+      className={cn(textVariants({ variant: 'h4' }), styles.title(), className)}
       data-slot="dialog-title"
       {...props}
     />

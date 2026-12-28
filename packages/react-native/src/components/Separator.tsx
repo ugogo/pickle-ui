@@ -1,15 +1,13 @@
+import { separatorStyles } from '@pickle-ui/core/styles/separator';
 import { View } from 'react-native';
 
 import { tv } from '../lib/tv';
 
 const separator = tv({
-  slots: {
-    base: 'bg-border shrink-0',
-  },
+  extend: separatorStyles,
   variants: {
     orientation: {
-      horizontal: { base: 'h-px w-full' },
-      vertical: { base: 'w-px self-stretch' },
+      vertical: { base: 'self-stretch' },
     },
   },
 });

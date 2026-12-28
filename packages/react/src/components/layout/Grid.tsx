@@ -1,14 +1,14 @@
+import { layoutStyles } from '@pickle-ui/core/styles/layout';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
-import { layout } from '../helpers/layout';
 
 // `extend` puts the `align` and `justify` classes after the place-* shorthands, which tailwind-merge
 // lets override them, so they keep winning as they do in CSS.
 const grid = tv({
   base: 'grid',
-  extend: layout,
+  extend: layoutStyles,
   variants: {
     columns: {
       1: 'grid-cols-1',

@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
+import { type LayoutAlign, type LayoutJustify } from '@pickle-ui/core/styles/layout';
+
 import { Button } from '../Button';
-import { type LayoutAlign, type LayoutJustify } from '../helpers/layout';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Text } from '../Text';
 import { Flex } from './Flex';

@@ -82,10 +82,11 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Form components**: form controls (e.g. `Input.tsx`, `Select.tsx`, `Checkbox.tsx`) and the React Hook Form bindings (`Form.tsx`, `FormInput.tsx`, …) live in `src/components/form`, with stories titled `Forms/<Name>`.
 - **Layout components**: `Flex`, `Grid`, `XStack` and `YStack` live in `src/components/layout`, with stories titled `Layout/<Name>`. Their subpaths don't change (`@pickle-ui/react/flex`).
 - **Subpath entries**: each exported component gets a `src/entries/<kebab-name>.ts` exporting it and its types, so consumers can import `@pickle-ui/react/<kebab-name>`. `src/index.ts` only re-exports every entry (`export * from './entries/<kebab-name>'`).
-- **Helpers**: private components, functions and Storybook-only utilities belong in `src/components/helpers` (e.g. `separate.tsx`, `layout.ts`). Name a Storybook-only file `Story*.tsx`: the build leaves those out. oxlint stops `src/index.ts` and the entries from importing `helpers` or `styles`.
+- **Helpers**: private components, functions and Storybook-only utilities belong in `src/components/helpers` (e.g. `separate.tsx`). Name a Storybook-only file `Story*.tsx`: the build leaves those out. oxlint stops `src/index.ts` and the entries from importing `helpers` or `styles`.
 - **Implementation modules**: a large component may keep its implementation in a separate file next to its facade (e.g. `form/ColorPickerPrimitive.tsx` behind `form/ColorPicker.tsx`). Only the facade is public; the implementation module is never exported from `src/index.ts` or an entry.
 - **Shared parts**: a part one component owns and another builds on stays in the owner's module as a named export, never in its entry (`Drawer` → `BottomSheet`, `Popover` → `ColorPicker`). Share components within a family built on one Base UI primitive; across primitives, share styles.
 - **Shared styles** (web): a look several web components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
+  - What native draws too comes from the family's [shared `tv`](#shared-styling) (`popupStyles`, `fieldStyles`, `dialogStyles`, `optionCardStyles`). The web file adds the rest, as native's `src/components/helpers/<family>.ts` does.
   - Each file exports one object named after the family, its keys named after parts (`field.label`, `popup.item`, `touch.target`).
   - A key is `cn(…)`: oxlint doesn't check bare strings and arrays. A component puts it in a slot of its own `tv` (`trigger: [field.frame, …]`). A family whose props pick classes is a `tv` itself (`dialog`, React Native's `field`).
   - A state the DOM or Base UI sets (focus, `aria-invalid`, `data-disabled`) is a selector, never a variant, except in the [shared `tv`](#shared-styling). One that several components read through `:has()` or a sibling is a `@custom-variant` in `base.css`.
@@ -152,11 +153,13 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 
 ### Shared styling
 
-A component on both platforms declares its look once, in `packages/core/src/styles/<kebab-name>.ts`. Components move there one at a time, starting with `Button` and `Badge`.
+A component on both platforms declares its look once, in `packages/core/src/styles/<kebab-name>.ts`. `Spinner` has no shared file: its two versions have no class in common.
 
 - A class goes in the shared `tv` unless one platform can't draw it: `hover:`, `data-*`, transitions and inner shadows on the web, `font-sans` on native labels.
 - A state both platforms draw is a variant (`Tabs`' `selected`, `disabled`), not a `data-*` class. The elements keep the attributes, for inspection: native sets the ones Base UI does. The web reads it in Base UI's `className` function: `className={cn(({ active }: TabsPrimitive.Tab.State) => styles.tab({ selected: active }), className)}`.
+- A module without `'use client'` (`Menu`, `Separator`, `RadioCards`) can't pass Base UI a `className` function: it renders in Server Components. There the web draws the state with a selector, and passes the shared variant a fixed value (`checked: false`). An omitted one also gets its `false` classes.
 - Each package extends it: `const button = tv({ extend: buttonStyles, slots: { … }, variants: { … } })`. An extension only adds: it never overrides or repeats a shared class.
+- Variants only the shared `tv` has come after the extension's own, so they win over them. A state that must win, such as native `RadioGroup`'s `invalid` over `checked`, goes in `compoundVariants`, which come last.
 - Keep web-only classes out of the shared file. Uniwind compiles every class in it, so they would grow the stylesheet of every native app.
 - `@pickle-ui/core/styles/*` is internal: no entry re-exports it.
 

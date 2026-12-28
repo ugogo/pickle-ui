@@ -1,3 +1,4 @@
+import { popoverStyles } from '@pickle-ui/core/styles/popover';
 import {
   Close,
   Content,
@@ -15,23 +16,22 @@ import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { DialogPopup, usePopupProgress } from './helpers/DialogMotion';
 import { type OpenableRef, type OpenProps, OpenStateContext, useOpenState } from './helpers/open';
+import { popup } from './helpers/popup';
 import { PortalHostNameContext } from './helpers/portal';
 import { Text, type TextProps } from './Text';
 
 const popover = tv({
+  extend: popoverStyles,
   slots: {
     content: [
-      'border-border bg-popover w-72 gap-4 rounded-lg border p-4',
-      'shadow-lg shadow-black/5',
+      popup.content(),
       // Tall content scrolls inside the room Radix leaves, as on the web.
       // shortcut: on native it overflows the screen; scroll tall content yourself (see the skill's
       // overlay notes on `ScrollView`).
       'web:max-h-(--radix-popover-content-available-height) web:overflow-y-auto',
     ],
-    header: 'gap-1',
     // Native only: catches the presses outside the popover. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
-    title: 'font-heading text-base font-medium',
   },
 });
 

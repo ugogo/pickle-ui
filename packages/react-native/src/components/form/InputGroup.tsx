@@ -1,3 +1,4 @@
+import { inputGroupStyles } from '@pickle-ui/core/styles/input-group';
 import {
   createContext,
   isValidElement,
@@ -31,20 +32,18 @@ const inputGroup = tv({
       invalid: true,
     },
   ],
+  extend: inputGroupStyles,
   slots: {
-    addon: 'flex-row items-center justify-center gap-2',
     addonText: 'text-foreground font-sans text-[14px]',
-    base: '',
     buttonAddon: '',
-    icon: 'size-4 opacity-80',
     input: '',
     row: 'flex-row items-center',
-    text: 'text-muted-foreground font-sans text-[14px]',
+    text: 'font-sans text-[14px]',
   },
   variants: {
     align: {
-      'block-end': { addon: 'w-full justify-start px-3 pb-3' },
-      'block-start': { addon: 'w-full justify-start px-3 pt-3' },
+      'block-end': { addon: 'px-3' },
+      'block-start': { addon: 'px-3' },
       'inline-end': { addon: 'pe-3', buttonAddon: 'pe-1' },
       'inline-start': { addon: 'ps-3', buttonAddon: 'ps-1' },
     },

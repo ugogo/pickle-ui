@@ -83,7 +83,7 @@ function DialogContent({
   return (
     <Portal forceMount={forceMount} hostName={hostName} {...portalProps}>
       <Overlay
-        className={styles.overlay()}
+        className={styles.viewport()}
         closeOnPress={!disablePointerDismissal}
         forceMount={forceMount}
         // Lets presses through while it animates out.

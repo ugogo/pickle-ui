@@ -1,0 +1,10 @@
+import { tv } from '../tv';
+
+/** What `Popover` adds to `popupStyles`. Both packages extend it: ADR 0002. */
+export const popoverStyles = tv({
+  slots: {
+    content: 'flex w-72 flex-col gap-4 p-4',
+    header: 'flex flex-col gap-1',
+    title: 'font-heading text-base font-medium',
+  },
+});
