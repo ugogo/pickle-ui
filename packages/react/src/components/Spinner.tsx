@@ -2,6 +2,7 @@ import { IconLoader2 } from '@tabler/icons-react';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
+import { cn } from '../lib/utils';
 
 const spinner = tv({
   slots: {
@@ -22,7 +23,7 @@ function Spinner({ 'aria-hidden': ariaHidden, className, ...props }: SpinnerProp
     <IconLoader2
       aria-hidden={ariaHidden}
       aria-label={decorative ? undefined : 'Loading'}
-      className={styles.base({ className })}
+      className={cn(styles.base(), className)}
       role={decorative ? undefined : 'status'}
       {...props}
     />

@@ -2,6 +2,8 @@ import { flexStyles } from '@pickle-ui/core/styles/flex';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
+import { cn } from '../../lib/utils';
+
 type FlexProps = Omit<React.ComponentProps<'div'>, keyof VariantProps<typeof flexStyles>> &
   VariantProps<typeof flexStyles> & {
     as?: React.ElementType;
@@ -24,7 +26,7 @@ function Flex({
 
   return (
     <Component
-      className={flexStyles({ align, className, direction, gap, gapX, gapY, justify, wrap })}
+      className={cn(flexStyles({ align, direction, gap, gapX, gapY, justify, wrap }), className)}
       data-slot="flex"
       {...props}
     />

@@ -3,6 +3,7 @@ import { isValidElement, type ReactNode, useId, useState } from 'react';
 import { get, useFormState } from 'react-hook-form';
 import { View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { FormFieldContext, type FormFieldContextValue, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
@@ -55,7 +56,7 @@ export function FormField({
   const [inputs] = useState<FormFieldContextValue['inputs']>(() => new Map());
 
   return (
-    <View className={styles.field({ className })} {...props}>
+    <View className={cn(styles.field(), className)} {...props}>
       {label ? (
         <FormLabel nativeID={labelId} onPress={() => [...inputs.values()].find(Boolean)?.focus()}>
           {label}

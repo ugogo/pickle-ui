@@ -143,7 +143,8 @@ function MenuCheckboxItem({
       checked={isChecked}
       className={cn(
         popup.item({ disabled: Boolean(props.disabled) }),
-        styles.item({ checkable: true, className }),
+        styles.item({ checkable: true }),
+        className,
       )}
       closeOnPress={closeOnPress}
       onCheckedChange={setChecked}
@@ -182,7 +183,7 @@ function MenuContent({
           sideOffset={sideOffset}
           {...props}
         >
-          <DialogPopup className={styles.content({ className })} progress={progress} side={side}>
+          <DialogPopup className={cn(styles.content(), className)} progress={progress} side={side}>
             {children}
           </DialogPopup>
         </Content>
@@ -196,7 +197,7 @@ function MenuGroup(props: MenuGroupProps) {
 }
 
 function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
-  return <Label className={popup.groupLabel({ className })} {...props} />;
+  return <Label className={cn(popup.groupLabel(), className)} {...props} />;
 }
 
 function MenuIcon(props: MenuIconProps) {
@@ -208,7 +209,8 @@ function MenuItem({ children, className, variant = 'default', ...props }: MenuIt
     <Item
       className={cn(
         popup.item({ disabled: Boolean(props.disabled) }),
-        styles.item({ className, variant }),
+        styles.item({ variant }),
+        className,
       )}
       {...props}
     >
@@ -242,7 +244,8 @@ function MenuRadioItem({
     <RadioItem
       className={cn(
         popup.item({ disabled: Boolean(props.disabled) }),
-        styles.item({ checkable: true, className }),
+        styles.item({ checkable: true }),
+        className,
       )}
       closeOnPress={closeOnPress}
       {...props}
@@ -268,11 +271,11 @@ function MenuRoot({ defaultOpen, onOpenChange, open, ...props }: MenuProps) {
 }
 
 function MenuSeparator({ className, ...props }: MenuSeparatorProps) {
-  return <Separator className={popup.separator({ className })} {...props} />;
+  return <Separator className={cn(popup.separator(), className)} {...props} />;
 }
 
 function MenuShortcut({ className, ...props }: MenuShortcutProps) {
-  return <Text className={styles.shortcut({ className })} tone="muted" {...props} />;
+  return <Text className={cn(styles.shortcut(), className)} tone="muted" {...props} />;
 }
 
 function MenuSub(props: MenuSubProps) {
@@ -283,9 +286,7 @@ function MenuSubContent({ className, ...props }: MenuSubContentProps) {
   return (
     <SubContent
       // On the web, the submenu is a popup beside its trigger.
-      className={
-        Platform.OS === 'web' ? styles.content({ className }) : styles.subContent({ className })
-      }
+      className={cn(Platform.OS === 'web' ? styles.content() : styles.subContent(), className)}
       {...props}
     />
   );
@@ -295,7 +296,10 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
   const { open } = useSubContext();
 
   return (
-    <SubTrigger className={popup.item({ className, disabled: Boolean(props.disabled) })} {...props}>
+    <SubTrigger
+      className={cn(popup.item({ disabled: Boolean(props.disabled) }), className)}
+      {...props}
+    >
       <MenuItemLabel variant="default">{children}</MenuItemLabel>
       <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
     </SubTrigger>

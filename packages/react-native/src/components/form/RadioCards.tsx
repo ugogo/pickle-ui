@@ -2,6 +2,7 @@ import { radioGroupStyles } from '@pickle-ui/core/styles/radio-group';
 import { createContext, use } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
 import { Pop } from '../helpers/Pop';
@@ -37,7 +38,7 @@ function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) 
   const checked = use(RadioCardsItemContext);
 
   return (
-    <View className={radio.item({ checked, className, size: 'md' })} {...props}>
+    <View className={cn(radio.item({ checked, size: 'md' }), className)} {...props}>
       <Pop visible={checked}>
         <View className={radio.indicator({ size: 'md' })} />
       </Pop>
@@ -65,7 +66,10 @@ function RadioCardsItem({
     <RadioCardsItemContext value={checked}>
       <Pressable
         aria-checked={checked}
-        className={styles.item({ checked, className, disabled, invalid: invalid || groupInvalid })}
+        className={cn(
+          styles.item({ checked, disabled, invalid: invalid || groupInvalid }),
+          className,
+        )}
         hitSlop={optionCardHitSlop}
         onPress={(event) => {
           onPress?.(event);

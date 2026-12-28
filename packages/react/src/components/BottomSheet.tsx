@@ -156,7 +156,7 @@ function BottomSheetDescription(props: BottomSheetDescriptionProps) {
 function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
   return (
     <Drawer.Footer
-      className={styles.footer({ className })}
+      className={cn(styles.footer(), className)}
       data-base-ui-swipe-ignore=""
       data-slot="bottom-sheet-footer"
       {...props}

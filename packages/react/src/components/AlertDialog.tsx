@@ -71,13 +71,13 @@ function AlertDialogDescription({ className, ...props }: AlertDialogDescriptionP
 
 function AlertDialogFooter({ className, ...props }: AlertDialogFooterProps) {
   return (
-    <div className={styles.footer({ className })} data-slot="alert-dialog-footer" {...props} />
+    <div className={cn(styles.footer(), className)} data-slot="alert-dialog-footer" {...props} />
   );
 }
 
 function AlertDialogHeader({ className, ...props }: AlertDialogHeaderProps) {
   return (
-    <div className={styles.header({ className })} data-slot="alert-dialog-header" {...props} />
+    <div className={cn(styles.header(), className)} data-slot="alert-dialog-header" {...props} />
   );
 }
 

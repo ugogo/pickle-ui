@@ -84,7 +84,7 @@ function DialogDescription({ className, ...props }: DialogDescriptionProps) {
 }
 
 function DialogFooter({ className, ...props }: DialogFooterProps) {
-  return <div className={styles.footer({ className })} data-slot="dialog-footer" {...props} />;
+  return <div className={cn(styles.footer(), className)} data-slot="dialog-footer" {...props} />;
 }
 
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
@@ -92,7 +92,7 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
 
   return (
     <div
-      className={styles.header({ className, showCloseButton })}
+      className={cn(styles.header({ showCloseButton }), className)}
       data-slot="dialog-header"
       {...props}
     />

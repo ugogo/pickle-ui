@@ -2,6 +2,7 @@ import { badgeStyles } from '@pickle-ui/core/styles/badge';
 import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
+import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 
@@ -37,8 +38,8 @@ function BadgeRoot({
   const styles = badge({ size, variant });
 
   return (
-    <View className={styles.base({ className })} {...props}>
-      <IconLook icon={styles.icon()} label={styles.label({ className: labelClassName })}>
+    <View className={cn(styles.base(), className)} {...props}>
+      <IconLook icon={styles.icon()} label={cn(styles.label(), labelClassName)}>
         {children}
       </IconLook>
     </View>

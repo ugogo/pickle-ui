@@ -160,7 +160,7 @@ function ChannelSlider({
       {...props}
       classNames={{
         ...classNames,
-        track: styles.channelTrack({ className: classNames?.track }),
+        track: cn(styles.channelTrack(), classNames?.track),
       }}
       disabled={disabled || context.disabled}
       indicator={false}
@@ -334,7 +334,7 @@ function ColorPickerArea({
           />
         </>
       ),
-      className: styles.area({ className, disabled }),
+      className: cn(styles.area({ disabled }), className),
       onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
         if (disabled) return;
         onPointerDown?.(event);
@@ -381,7 +381,7 @@ function ColorPickerContent({
       'data-slot': 'color-picker-content',
       ...(props as React.ComponentProps<'div'>),
       children,
-      className: styles.content({ className }),
+      className: cn(styles.content(), className),
     },
     render: render as undefined | useRender.RenderProp,
   });
@@ -403,7 +403,7 @@ function ColorPickerContent({
       side={side}
       sideOffset={sideOffset}
       {...props}
-      className={styles.content({ className })}
+      className={cn(styles.content(), className)}
     >
       {children}
     </PopoverContent>
@@ -544,7 +544,7 @@ function ColorPickerInput({
 
   return (
     <InputGroup
-      className={styles.input({ className })}
+      className={cn(styles.input(), className)}
       data-slot="color-picker-input"
       {...(!isHexAlone && nameProps)}
     >
@@ -650,7 +650,7 @@ function ColorPickerSwatch({ className, render, style, ...props }: DivProps) {
       'data-slot': 'color-picker-swatch',
       role: 'img',
       ...props,
-      className: styles.swatch({ className, disabled }),
+      className: cn(styles.swatch({ disabled }), className),
       style: {
         ...(color.a < 1
           ? {

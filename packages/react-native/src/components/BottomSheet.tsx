@@ -5,6 +5,7 @@ import { createContext, use, useId } from 'react';
 import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { useColorToken } from '../hooks/useColorToken';
+import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
@@ -133,7 +134,7 @@ function BottomSheetContent({
   const content = (
     <View
       aria-modal
-      className={styles.content({ className, height })}
+      className={cn(styles.content({ height }), className)}
       style={[androidHeight === undefined ? null : { height: androidHeight }, style]}
       {...props}
     >
@@ -208,13 +209,13 @@ function BottomSheetDescription({ className, ...props }: BottomSheetDescriptionP
 
 /** The sheet keeps its content above the home indicator, so no bottom inset. */
 function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
-  return <View className={styles.footer({ className })} {...props} />;
+  return <View className={cn(styles.footer(), className)} {...props} />;
 }
 
 function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
   const showCloseButton = use(BottomSheetCloseButtonContext);
 
-  return <View className={styles.header({ className, showCloseButton })} {...props} />;
+  return <View className={cn(styles.header({ showCloseButton }), className)} {...props} />;
 }
 
 /**
@@ -230,8 +231,8 @@ function BottomSheetPanel({
 
   return (
     <ScrollView
-      className={styles.panel({ className, hasSnapPoints: Boolean(snapPoints) })}
-      contentContainerClassName={styles.panelContent({ className: contentContainerClassName })}
+      className={cn(styles.panel({ hasSnapPoints: Boolean(snapPoints) }), className)}
+      contentContainerClassName={cn(styles.panelContent(), contentContainerClassName)}
       keyboardShouldPersistTaps="handled"
       {...props}
     />
@@ -253,7 +254,7 @@ function BottomSheetRoot({
 }
 
 function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
-  return <Text className={styles.title({ className })} variant="h4" {...props} />;
+  return <Text className={cn(styles.title(), className)} variant="h4" {...props} />;
 }
 
 function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {

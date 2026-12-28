@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, Platform, View } from 'react-native';
 import { useResolveClassNames } from 'uniwind';
 
+import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 
 const spinner = tv({
@@ -27,7 +28,7 @@ export function Spinner({
   ...props
 }: SpinnerProps) {
   const [turn] = useState(() => new Animated.Value(0));
-  const box = styles.base({ className });
+  const box = cn(styles.base(), className);
   // React Native has no `currentColor`: the ring reads the `text-*` color, and
   // its stroke follows the box like the icon's (2px at 24px).
   const { color, width } = useResolveClassNames(box);

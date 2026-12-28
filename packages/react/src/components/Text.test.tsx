@@ -63,7 +63,13 @@ describe('Text', () => {
       </>,
     );
 
-    expect(screen.getByText('Span')).toHaveClass('inline-block', 'max-w-full', 'truncate');
+    expect(screen.getByText('Span')).toHaveClass(
+      'inline-block',
+      'max-w-full',
+      'overflow-clip',
+      'text-ellipsis',
+      'text-nowrap',
+    );
     expect(screen.getByText('Span')).not.toHaveClass('line-clamp-1');
     expect(screen.getByText('Paragraph')).not.toHaveClass('inline-block');
   });

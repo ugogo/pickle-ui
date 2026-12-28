@@ -11,6 +11,7 @@ import {
 import { type Ref, use } from 'react';
 import { View, type ViewProps } from 'react-native';
 
+import { cn } from '../lib/cn';
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { Button, type ButtonProps } from './Button';
@@ -85,7 +86,7 @@ function PopoverContent({
           sideOffset={sideOffset}
           {...props}
         >
-          <DialogPopup className={styles.content({ className })} progress={progress} side={side}>
+          <DialogPopup className={cn(styles.content(), className)} progress={progress} side={side}>
             {children}
           </DialogPopup>
         </Content>
@@ -99,7 +100,7 @@ function PopoverDescription(props: PopoverDescriptionProps) {
 }
 
 function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
-  return <View className={styles.header({ className })} {...props} />;
+  return <View className={cn(styles.header(), className)} {...props} />;
 }
 
 function PopoverRoot({ defaultOpen, onOpenChange, open, ...props }: PopoverProps) {
@@ -113,7 +114,7 @@ function PopoverRoot({ defaultOpen, onOpenChange, open, ...props }: PopoverProps
 }
 
 function PopoverTitle({ className, ...props }: PopoverTitleProps) {
-  return <Text className={styles.title({ className })} variant="h4" {...props} />;
+  return <Text className={cn(styles.title(), className)} variant="h4" {...props} />;
 }
 
 function PopoverTrigger({ ref, ...props }: PopoverTriggerProps) {

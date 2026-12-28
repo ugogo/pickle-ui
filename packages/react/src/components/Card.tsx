@@ -6,6 +6,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cardStyles } from '@pickle-ui/core/styles/card';
 
+import { cn } from '../lib/utils';
 import { type TextProps, textVariants } from './Text';
 
 const styles = cardStyles();
@@ -20,7 +21,7 @@ export type CardTitleProps = Pick<TextProps, 'truncate' | 'weight'> &
   useRender.ComponentProps<'h3'>;
 
 function CardContent({ className, ...props }: CardContentProps) {
-  return <div className={styles.content({ className })} data-slot="card-content" {...props} />;
+  return <div className={cn(styles.content(), className)} data-slot="card-content" {...props} />;
 }
 
 function CardDescription({
@@ -33,7 +34,7 @@ function CardDescription({
 }: CardDescriptionProps) {
   const defaultProps = {
     ...textProps({
-      className: styles.description({ className }),
+      className: cn(styles.description(), className),
       tone: 'muted',
       truncate,
       variant: 'body',
@@ -51,15 +52,15 @@ function CardDescription({
 }
 
 function CardFooter({ className, ...props }: CardFooterProps) {
-  return <div className={styles.footer({ className })} data-slot="card-footer" {...props} />;
+  return <div className={cn(styles.footer(), className)} data-slot="card-footer" {...props} />;
 }
 
 function CardHeader({ className, ...props }: CardHeaderProps) {
-  return <div className={styles.header({ className })} data-slot="card-header" {...props} />;
+  return <div className={cn(styles.header(), className)} data-slot="card-header" {...props} />;
 }
 
 function CardRoot({ className, ref, render, ...props }: CardProps) {
-  const defaultProps = { className: styles.base({ className }), 'data-slot': 'card' };
+  const defaultProps = { className: cn(styles.base(), className), 'data-slot': 'card' };
 
   return useRender({
     defaultTagName: 'div',
@@ -71,7 +72,7 @@ function CardRoot({ className, ref, render, ...props }: CardProps) {
 
 function CardTitle({ className, ref, render, truncate, weight, ...props }: CardTitleProps) {
   const defaultProps = {
-    ...textProps({ className: styles.title({ className }), truncate, variant: 'h3', weight }),
+    ...textProps({ className: cn(styles.title(), className), truncate, variant: 'h3', weight }),
     'data-slot': 'card-title',
   };
 
@@ -92,7 +93,7 @@ function textProps({
   weight,
 }: Pick<TextProps, 'className' | 'tone' | 'truncate' | 'variant' | 'weight'>) {
   return {
-    className: textVariants({ className, tone, truncate, variant, weight }),
+    className: cn(textVariants({ tone, truncate, variant, weight }), className),
     'data-tone': tone,
     'data-truncate': truncate ? '' : undefined,
     'data-variant': variant,

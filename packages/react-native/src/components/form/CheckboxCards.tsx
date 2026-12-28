@@ -1,6 +1,7 @@
 import { createContext, use, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
@@ -81,7 +82,10 @@ function CheckboxCardsItem({
     <CheckboxCardsItemContext value={checked}>
       <Pressable
         aria-checked={checked}
-        className={styles.item({ checked, className, disabled, invalid: invalid || group.invalid })}
+        className={cn(
+          styles.item({ checked, disabled, invalid: invalid || group.invalid }),
+          className,
+        )}
         hitSlop={optionCardHitSlop}
         onPress={(event) => {
           onPress?.(event);
@@ -126,7 +130,7 @@ function CheckboxCardsRoot({
 
   return (
     <CheckboxCardsContext value={context}>
-      <View className={styles.base({ className })} role="group" {...props} />
+      <View className={cn(styles.base(), className)} role="group" {...props} />
     </CheckboxCardsContext>
   );
 }

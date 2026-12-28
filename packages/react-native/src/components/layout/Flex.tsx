@@ -2,6 +2,8 @@ import { flexStyles } from '@pickle-ui/core/styles/flex';
 import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
+import { cn } from '../../lib/cn';
+
 export type FlexProps = React.ComponentProps<typeof View> & VariantProps<typeof flexStyles>;
 
 /**
@@ -22,7 +24,7 @@ export function Flex({
 }: FlexProps) {
   return (
     <View
-      className={flexStyles({ align, className, direction, gap, gapX, gapY, justify, wrap })}
+      className={cn(flexStyles({ align, direction, gap, gapX, gapY, justify, wrap }), className)}
       {...props}
     />
   );

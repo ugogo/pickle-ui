@@ -75,7 +75,7 @@ type GroupTextProps = useRender.ComponentProps<'div'>;
 function GroupRoot({ className, orientation = 'horizontal', ...props }: GroupProps) {
   return (
     <div
-      className={styles.base({ className, orientation })}
+      className={cn(styles.base({ orientation }), className)}
       data-orientation={orientation}
       data-slot="group"
       role="group"
@@ -92,7 +92,7 @@ function GroupSeparator({ className, orientation = 'vertical', ...props }: Group
 
 function GroupText({ className, render, ...props }: GroupTextProps) {
   const defaultProps = {
-    className: styles.text({ className }),
+    className: cn(styles.text(), className),
     'data-slot': 'group-text',
   };
 

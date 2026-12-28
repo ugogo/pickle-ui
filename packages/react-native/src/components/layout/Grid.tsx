@@ -6,6 +6,7 @@ import {
 } from '@pickle-ui/core/styles/layout';
 import { View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { flattenChildren } from '../helpers/flattenChildren';
 
@@ -109,11 +110,11 @@ export function Grid({
 
   return (
     <View
-      className={styles.base({ className: [layoutStyles({ gapY }), className], placeContent })}
+      className={cn(styles.base({ placeContent }), layoutStyles({ gapY }), className)}
       {...props}
     >
       {Array.from({ length: rowCount }, (_, row) => (
-        <View className={styles.row({ className: layoutStyles({ gapX }), placeContent })} key={row}>
+        <View className={cn(styles.row({ placeContent }), layoutStyles({ gapX }))} key={row}>
           {Array.from({ length: columnCount }, (_, column) => (
             <View className={styles.cell({ horizontal: placeItems, vertical })} key={column}>
               {items[byColumn ? column * rowCount + row : row * columnCount + column]}

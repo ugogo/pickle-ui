@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
+import { cn } from '../lib/utils';
 
 const table = tv({
   slots: {
@@ -38,23 +39,25 @@ type TableProps = React.ComponentProps<'table'> & {
 type TableRowProps = React.ComponentProps<'tr'>;
 
 function TableBody({ className, ...props }: TableBodyProps) {
-  return <tbody className={styles.body({ className })} data-slot="table-body" {...props} />;
+  return <tbody className={cn(styles.body(), className)} data-slot="table-body" {...props} />;
 }
 
 function TableCaption({ className, ...props }: TableCaptionProps) {
-  return <caption className={styles.caption({ className })} data-slot="table-caption" {...props} />;
+  return (
+    <caption className={cn(styles.caption(), className)} data-slot="table-caption" {...props} />
+  );
 }
 
 function TableCell({ className, ...props }: TableCellProps) {
-  return <td className={styles.cell({ className })} data-slot="table-cell" {...props} />;
+  return <td className={cn(styles.cell(), className)} data-slot="table-cell" {...props} />;
 }
 
 function TableFooter({ className, ...props }: TableFooterProps) {
-  return <tfoot className={styles.footer({ className })} data-slot="table-footer" {...props} />;
+  return <tfoot className={cn(styles.footer(), className)} data-slot="table-footer" {...props} />;
 }
 
 function TableHead({ className, ...props }: TableHeadProps) {
-  return <th className={styles.head({ className })} data-slot="table-head" {...props} />;
+  return <th className={cn(styles.head(), className)} data-slot="table-head" {...props} />;
 }
 
 function TableHeader({ className, ...props }: TableHeaderProps) {
@@ -64,17 +67,17 @@ function TableHeader({ className, ...props }: TableHeaderProps) {
 function TableRoot({ className, containerClassName, containerProps, ...props }: TableProps) {
   return (
     <div
-      className={styles.container({ className: containerClassName })}
+      className={cn(styles.container(), containerClassName)}
       data-slot="table-container"
       {...containerProps}
     >
-      <table className={styles.base({ className })} data-slot="table" {...props} />
+      <table className={cn(styles.base(), className)} data-slot="table" {...props} />
     </div>
   );
 }
 
 function TableRow({ className, ...props }: TableRowProps) {
-  return <tr className={styles.row({ className })} data-slot="table-row" {...props} />;
+  return <tr className={cn(styles.row(), className)} data-slot="table-row" {...props} />;
 }
 
 /** Rows of data to compare, in an area that scrolls sideways when it is narrow. */
