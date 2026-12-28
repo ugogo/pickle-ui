@@ -15,6 +15,8 @@ const card = tv({
     action: 'col-start-2 row-span-2 row-start-1 inline-flex justify-self-end',
     base: [
       'text-card-foreground relative flex flex-col',
+      // Not the native `shadow-black/5`, which would also fade a `shadow-md` from `className`.
+      'shadow-xs/5',
       'not-dark:bg-clip-padding',
       'before:pointer-events-none before:absolute before:inset-0',
       'before:rounded-[calc(var(--radius-2xl)-1px)]',

@@ -10,7 +10,7 @@ const card = tv({
   extend: cardStyles,
   slots: {
     // The web's spacing around a `Card.Content`.
-    base: 'gap-4 py-6',
+    base: 'gap-4 py-6 shadow-xs shadow-black/5',
     // Set here, not on the root: a view passes no text color down.
     title: 'text-card-foreground',
   },

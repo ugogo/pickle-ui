@@ -4,7 +4,7 @@ import { tv } from '../tv';
 export const cardStyles = tv({
   slots: {
     action: 'self-start',
-    base: 'border-border bg-card rounded-2xl border shadow-xs shadow-black/5',
+    base: 'border-border bg-card rounded-2xl border',
     content: 'px-6',
     description: 'text-sm',
     footer: 'flex-row items-center px-6',
