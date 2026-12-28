@@ -287,9 +287,7 @@ function MenuSubContent({ className, ...props }: MenuSubContentProps) {
   return (
     <SubContent
       // On the web, the submenu is a popup beside its trigger.
-      className={
-        Platform.OS === 'web' ? cn(styles.content(), className) : cn(styles.subContent(), className)
-      }
+      className={cn(Platform.OS === 'web' ? styles.content() : styles.subContent(), className)}
       {...props}
     />
   );

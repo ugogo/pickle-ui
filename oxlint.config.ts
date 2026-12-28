@@ -48,6 +48,14 @@ const TAILWIND = {
   'tailwindcss/no-deprecated-classes': 'error',
   'tailwindcss/no-duplicate-classes': 'error',
   'tailwindcss/no-dynamic-classes': 'error',
+  'tailwindcss/no-restricted-classes': [
+    'error',
+    {
+      patterns: [
+        { message: 'Use `opacity-disabled`.', pattern: String.raw`disabled\]?:opacity-(\d|\[)` },
+      ],
+    },
+  ],
   'tailwindcss/no-unknown-classes': 'error',
 } as const;
 
@@ -79,7 +87,10 @@ export default defineConfig({
     // Tests and stories pass placeholder classes (`custom-class`) to check `className`.
     {
       files: ['**/*.{stories,test}.{ts,tsx}'],
-      rules: { 'tailwindcss/no-unknown-classes': 'off' },
+      rules: {
+        'tailwindcss/no-restricted-classes': 'off',
+        'tailwindcss/no-unknown-classes': 'off',
+      },
     },
     // React Native's tests run on Jest, the others on Vitest.
     { files: ['packages/react-native/**'], plugins: ['jest'] },
