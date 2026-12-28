@@ -1,3 +1,4 @@
+import { tabsStyles } from '@pickle-ui/core/styles/tabs';
 import { createContext, use } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
@@ -6,22 +7,16 @@ import { labelText } from './helpers/labelText';
 import { useControllableState } from './helpers/useControllableState';
 
 const tabs = tv({
+  extend: tabsStyles,
   slots: {
     // Pulled into the tab's end padding, so it sits as far from the end as from the top and bottom.
-    count: [
-      'bg-background/70 h-5 min-w-5 items-center justify-center rounded-sm px-1.5',
-      '-me-1.5',
-    ],
-    countLabel: 'text-muted-foreground font-sans text-caption font-medium tabular-nums',
+    count: '-me-1.5',
+    countLabel: 'font-sans',
     // Room for the tabs' 44pt `hitSlop`, which the scroll view would clip.
     list: '-my-1.5 grow-0',
-    listContent: 'gap-2 py-1.5',
-    panel: 'rounded-lg',
-    tab: [
-      'bg-muted h-8 flex-row items-center justify-center gap-2 rounded-lg px-3',
-      'disabled:opacity-64',
-    ],
-    tabLabel: 'text-foreground font-sans text-sm font-medium',
+    listContent: 'py-1.5',
+    tab: 'disabled:opacity-64',
+    tabLabel: 'font-sans',
   },
   variants: {
     // Inverted on the active tab, whose primary fill would hide a muted count.
