@@ -28,6 +28,32 @@ describe('InputGroup', () => {
     expect(inButton).toHaveClass('size-3.5', 'opacity-80');
   });
 
+  it.each([
+    ['sm', 'h-6.5'],
+    ['md', 'h-7.5'],
+    ['lg', 'h-8.5'],
+  ] as const)('leaves room for the border of the group around a %s input', (size, height) => {
+    render(
+      <InputGroup>
+        <InputGroup.Input aria-label="Search" size={size} />
+      </InputGroup>,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Search' })).toHaveClass(height);
+  });
+
+  it('lets the className of InputGroup.Input set its height', () => {
+    render(
+      <InputGroup>
+        <InputGroup.Input aria-label="Search" className="h-12" />
+      </InputGroup>,
+    );
+    const input = screen.getByRole('textbox', { name: 'Search' });
+
+    expect(input).toHaveClass('h-12');
+    expect(input).not.toHaveClass('h-7.5');
+  });
+
   it('focuses the input when an addon is pressed', () => {
     render(
       <InputGroup>

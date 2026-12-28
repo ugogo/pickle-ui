@@ -22,8 +22,6 @@ import { Input, type InputProps } from './Input';
 
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
 
-// The web's addon paddings. Addons holding a button sit
-// closer to the edge, like the web's `has-[>button]` margins.
 const inputGroup = tv({
   compoundVariants: [
     {
@@ -35,17 +33,15 @@ const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
     addonText: 'text-foreground font-sans text-[14px]',
+    /** Sits closer to the edge, like the web's `has-[>button]` margins. */
     buttonAddon: '',
-    input: '',
     row: 'flex-row items-center',
     text: 'font-sans text-[14px]',
   },
   variants: {
     align: {
-      'block-end': { addon: 'px-3' },
-      'block-start': { addon: 'px-3' },
-      'inline-end': { addon: 'pe-3', buttonAddon: 'pe-1' },
-      'inline-start': { addon: 'ps-3', buttonAddon: 'ps-1' },
+      'inline-end': { buttonAddon: 'pe-1' },
+      'inline-start': { buttonAddon: 'ps-1' },
     },
     divided: {
       true: { input: 'border-input border-s' },
@@ -57,27 +53,13 @@ const inputGroup = tv({
       false: { base: 'flex-row items-center' },
       true: { base: 'flex-col' },
     },
-    hasInlineEnd: {
-      true: { input: 'pe-2' },
-    },
-    hasInlineStart: {
-      true: { input: 'ps-2' },
-    },
     invalid: { true: {} },
-    // 2pt shorter than a framed `Input`: the group's border adds them back.
-    size: {
-      lg: { input: 'h-8.5' },
-      md: { input: 'h-7.5' },
-      sm: { input: 'h-6.5' },
-    },
   },
 });
 
 const styles = inputGroup();
 
 type InputGroupContextValue = {
-  hasInlineEnd: boolean;
-  hasInlineStart: boolean;
   /**
    * The group's inputs, in order: its addons focus the first one. An input that
    * detaches leaves `null`, so a re-render keeps its place.
@@ -163,9 +145,8 @@ function InputGroupInput({
   size = 'md',
   ...props
 }: InputGroupInputProps) {
-  const group = useInputGroup('Input');
+  const { inputs, setInputStates } = useInputGroup('Input');
   const divided = use(DividedContext);
-  const { inputs, setInputStates } = group;
   const id = useId();
 
   // The web's group reads its inputs in CSS, with `has-[input[aria-invalid]]`.
@@ -178,13 +159,7 @@ function InputGroupInput({
 
   return (
     <Input
-      className={styles.input({
-        className,
-        divided,
-        hasInlineEnd: group.hasInlineEnd,
-        hasInlineStart: group.hasInlineStart,
-        size,
-      })}
+      className={styles.input({ className, divided, size })}
       disabled={disabled}
       invalid={invalid}
       ref={composeRefs(ref, (input) => {
@@ -202,17 +177,7 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
   const [inputStates, setInputStates] = useState<InputStates>(() => new Map());
   const [inputs] = useState<InputGroupContextValue['inputs']>(() => new Map());
   const parts = sortChildren(children);
-  const hasInlineEnd = parts['inline-end'].length > 0;
-  const hasInlineStart = parts['inline-start'].length > 0;
-  const context = useMemo(
-    () => ({
-      hasInlineEnd,
-      hasInlineStart,
-      inputs,
-      setInputStates,
-    }),
-    [hasInlineEnd, hasInlineStart, inputs],
-  );
+  const context = useMemo(() => ({ inputs, setInputStates }), [inputs]);
   const hasBlock = parts['block-start'].length > 0 || parts['block-end'].length > 0;
   const states = [...inputStates.values()];
   const disabled = states.some((state) => state?.disabled);

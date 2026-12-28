@@ -5,6 +5,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
+import { cn } from '../../lib/utils';
 import { Button, type ButtonProps } from '../Button';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { field } from '../styles/field';
@@ -24,33 +25,30 @@ const inputGroup = tv({
       '[&>[data-slot=input]~[data-slot=input]]:border-s',
       field.frame,
       // The control sets the height, so its `size` sizes the group.
-      'inline-flex min-w-0 items-center',
+      'group/input-group isolate inline-flex min-w-0 items-center',
       'has-data-[align=block-end]:flex-col has-data-[align=block-start]:flex-col',
-      'has-data-[align=inline-end]:**:[input[data-size=sm]]:pe-1.5',
-      'has-data-[align=inline-end]:**:[input]:pe-2',
-      'has-data-[align=inline-start]:**:[input[data-size=sm]]:ps-1.5',
-      'has-data-[align=inline-start]:**:[input]:ps-2',
-      // 2px shorter than a framed `Input`: the group's border adds them back.
-      '**:[input[data-size=sm]]:h-6.5',
-      '**:[input[data-size=md]]:h-7.5',
-      '**:[input[data-size=lg]]:h-8.5',
-      // Read by the addons, wherever they sit around the control.
-      '[--addon-padding:--spacing(3)]',
-      'has-[:is(input,textarea)[data-size=sm]]:[--addon-padding:--spacing(2.5)]',
     ],
     text: 'flex items-center gap-2 overflow-hidden leading-none whitespace-nowrap',
   },
   variants: {
+    // Beside a `sm` control, wherever it sits in the group, an addon takes the control's padding.
     align: {
       'block-end': {
-        addon: ['order-last px-(--addon-padding)', '[.border-t]:pt-3'],
+        addon: [
+          'order-last [.border-t]:pt-3',
+          'group-has-[:is(input,textarea)[data-size=sm]]/input-group:px-2.5',
+        ],
       },
       'block-start': {
-        addon: ['order-first px-(--addon-padding)', '[.border-b]:pb-3'],
+        addon: [
+          'order-first [.border-b]:pb-3',
+          'group-has-[:is(input,textarea)[data-size=sm]]/input-group:px-2.5',
+        ],
       },
       'inline-end': {
         addon: [
-          'order-last pe-(--addon-padding)',
+          'order-last',
+          'group-has-[:is(input,textarea)[data-size=sm]]/input-group:pe-2.5',
           'has-[>:last-child[data-slot=badge]]:-me-1.5',
           'has-[>button]:-me-2',
           'has-[>kbd:last-child]:-me-1.5',
@@ -58,7 +56,8 @@ const inputGroup = tv({
       },
       'inline-start': {
         addon: [
-          'order-first ps-(--addon-padding)',
+          'order-first',
+          'group-has-[:is(input,textarea)[data-size=sm]]/input-group:ps-2.5',
           'has-[>:last-child[data-slot=badge]]:-ms-1.5',
           'has-[>button]:-ms-2',
           'has-[>kbd:last-child]:-ms-1.5',
@@ -151,8 +150,15 @@ function InputGroupIcon(props: InputGroupIconProps) {
   return <Icon data-slot="input-group-icon" {...props} />;
 }
 
-function InputGroupInput(props: InputGroupInputProps) {
-  return <Input unstyled {...props} />;
+function InputGroupInput({ className, size = 'md', ...props }: InputGroupInputProps) {
+  return (
+    <Input
+      className={cn(styles.input({ size: typeof size === 'number' ? 'md' : size }), className)}
+      size={size}
+      unstyled
+      {...props}
+    />
+  );
 }
 
 function InputGroupRoot({ className, ...props }: InputGroupProps) {

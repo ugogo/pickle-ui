@@ -8,6 +8,7 @@ The components that also exist on the web take the styles both packages share fr
 - The content of `Dialog.Panel` sits 4px closer to the header and the footer.
 - A pressed destructive `Menu.Item` is darker in dark mode.
 - Rows of `Menu` and `Autocomplete`, and the titles of `Dialog`, `AlertDialog`, `BottomSheet` and `Popover`, use the `popover-foreground` color, not `foreground`.
+- Beside an inline addon, the text of an `InputGroup.Input` starts 2px closer to it in `sm` and 2px further in `lg`.
 - An indeterminate `Checkbox` keeps the shadow of an unchecked one.
 - The error border of a `RadioGroup.Item` is softer in dark mode.
 - In a browser, every disabled `Menu` row fades. Only some did.

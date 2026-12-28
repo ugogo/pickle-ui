@@ -1,13 +1,16 @@
+'use client';
+
 import * as React from 'react';
 
-import { FormInput, type FormInputProps } from './FormInput';
+import { useFieldInput } from './Form.context';
+import { type FormInputProps } from './FormInput';
 import { FormTextarea, type FormTextareaProps } from './FormTextarea';
 import { InputGroup } from './InputGroup';
 
 type FormInputGroupProps = React.ComponentProps<typeof InputGroup>;
 
 function FormInputGroupInput(props: FormInputProps) {
-  return <FormInput unstyled {...props} />;
+  return <InputGroup.Input {...props} {...useFieldInput(props)} />;
 }
 
 function FormInputGroupRoot(props: FormInputGroupProps) {

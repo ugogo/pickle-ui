@@ -34,22 +34,19 @@ describe('InputGroup', () => {
     expect(texts).toEqual(['https://', 'Subdomain', '.dev']);
   });
 
-  it('pads the input on the sides that have an addon', async () => {
+  it('brings an addon closer to the input on its side', async () => {
     await render(
       <InputGroup>
-        <InputGroup.Addon>$</InputGroup.Addon>
+        <InputGroup.Addon testID="start">$</InputGroup.Addon>
         <InputGroup.Input accessibilityLabel="Amount" />
+        <InputGroup.Addon align="inline-end" testID="end">
+          USD
+        </InputGroup.Addon>
       </InputGroup>,
     );
 
-    expect(screen.getByLabelText('Amount')).toHaveProp(
-      'className',
-      expect.stringContaining('ps-2'),
-    );
-    expect(screen.getByLabelText('Amount')).not.toHaveProp(
-      'className',
-      expect.stringContaining('pe-2'),
-    );
+    expect(screen.getByTestId('start')).toHaveProp('className', expect.stringContaining('-me-1'));
+    expect(screen.getByTestId('end')).toHaveProp('className', expect.stringContaining('-ms-1'));
   });
 
   it('shows a focus ring until its input loses focus, and still calls onFocus', async () => {
