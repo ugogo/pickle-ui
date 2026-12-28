@@ -4,12 +4,12 @@ import { IconDots } from '@tabler/icons-react';
 
 import { Button } from './Button';
 import { Card } from './Card';
+import { YStack } from './layout/YStack';
 import { Text } from './Text';
 
 const meta = {
   component: Card,
   subcomponents: {
-    'Card.Action': Card.Action,
     'Card.Content': Card.Content,
     'Card.Description': Card.Description,
     'Card.Footer': Card.Footer,
@@ -28,11 +28,6 @@ export const Default: StoryDefinition = {
       <Card.Header>
         <Card.Title>Team plan</Card.Title>
         <Card.Description>Billed monthly, renews on March 1.</Card.Description>
-        <Card.Action>
-          <Button aria-label="More options" size="icon" variant="ghost">
-            <Button.Icon icon={IconDots} />
-          </Button>
-        </Card.Action>
       </Card.Header>
       <Card.Content>
         <Text>8 seats, 6 in use.</Text>
@@ -51,6 +46,26 @@ export const AsLink: StoryDefinition = {
         <Card.Title>Brine dashboard</Card.Title>
         <Card.Description>Shipped 2 days ago</Card.Description>
       </Card.Header>
+    </Card>
+  ),
+};
+
+/** Lay the header out as a row to put a button beside the title. */
+export const WithAction: StoryDefinition = {
+  render: () => (
+    <Card className="max-w-lg">
+      <Card.Header className="flex-row items-start">
+        <YStack className="flex-1" gap={1.5}>
+          <Card.Title>Team plan</Card.Title>
+          <Card.Description>Billed monthly, renews on March 1.</Card.Description>
+        </YStack>
+        <Button aria-label="More options" size="icon" variant="ghost">
+          <Button.Icon icon={IconDots} />
+        </Button>
+      </Card.Header>
+      <Card.Content>
+        <Text>8 seats, 6 in use.</Text>
+      </Card.Content>
     </Card>
   ),
 };

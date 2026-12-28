@@ -9,14 +9,12 @@ describe('Card', () => {
       <Card data-testid="card">
         <Card.Header>
           <Card.Title>Account</Card.Title>
-          <Card.Action>Edit</Card.Action>
         </Card.Header>
         <Card.Content>Ada Lovelace</Card.Content>
         <Card.Footer>Saved today</Card.Footer>
       </Card>,
     );
 
-    expect(screen.getByText('Edit')).toHaveAttribute('data-slot', 'card-action');
     expect(screen.getByText('Ada Lovelace')).toHaveAttribute('data-slot', 'card-content');
     expect(screen.getByText('Saved today')).toHaveAttribute('data-slot', 'card-footer');
   });
@@ -65,7 +63,7 @@ describe('Card', () => {
 
     const title = screen.getByRole('heading', { name: 'Account' });
 
-    expect(title).toHaveClass('truncate', 'font-normal');
+    expect(title).toHaveClass('line-clamp-1', 'font-normal');
     expect(title).not.toHaveClass('text-balance');
   });
 });

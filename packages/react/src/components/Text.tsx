@@ -6,8 +6,9 @@ import { tv } from '../lib/tv';
 const textVariants = tv({
   // Breaks a word only when it is longer than the line: a long name, an email.
   base: 'wrap-anywhere',
-  // After the variants, so it replaces their `text-pretty` or `text-balance`.
-  compoundVariants: [{ class: 'truncate', truncate: true }],
+  // After the variants, so it replaces their `text-pretty` or `text-balance`. Not `truncate`: its
+  // `nowrap` asks for the text's full width, which widens a grid or a shrink-to-fit parent.
+  compoundVariants: [{ class: 'line-clamp-1 text-wrap break-all', truncate: true }],
   defaultVariants: { variant: 'body' },
   variants: {
     tone: {
@@ -62,13 +63,14 @@ function Text({ as, className, tone, truncate, variant = 'body', weight, ...prop
   return (
     <Component
       className={textVariants({
-        // An inline box has no width to cut its text at. `clip` keeps its baseline, unlike `hidden`.
+        // An inline box has no width to cut its text at, and a clamp would make it a block. `clip`
+        // keeps its baseline, unlike `hidden`.
         className: [
-          truncate && isInline && 'inline-block max-w-full min-w-0 overflow-clip',
+          truncate && isInline && 'inline-block max-w-full min-w-0 truncate overflow-clip',
           className,
         ],
         tone,
-        truncate,
+        truncate: truncate && !isInline,
         variant,
         weight,
       })}

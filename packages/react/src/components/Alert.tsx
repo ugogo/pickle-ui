@@ -28,8 +28,8 @@ const alert = tv({
     title: 'col-start-1 text-sm leading-5 font-medium [[data-slot=alert-icon]~&]:col-start-2',
   },
   variants: {
-    // `text-overflow` does nothing on a flex container.
-    truncate: { true: { description: 'block' } },
+    // Replaces `flex`, which a clamp does nothing on.
+    truncate: { true: { description: 'line-clamp-1' } },
     variant: {
       default: {
         base: 'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',

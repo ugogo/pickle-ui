@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { Button } from './Button';
 import { Card } from './Card';
+import { YStack } from './layout/YStack';
 import { Text } from './Text';
 
 const meta = {
   component: Card,
   subcomponents: {
-    'Card.Action': Card.Action,
     'Card.Content': Card.Content,
     'Card.Description': Card.Description,
     'Card.Footer': Card.Footer,
@@ -26,11 +26,6 @@ export const Default: StoryDefinition = {
       <Card.Header>
         <Card.Title>Weekly report</Card.Title>
         <Card.Description>Every project, every Monday.</Card.Description>
-        <Card.Action>
-          <Button size="sm" variant="outline">
-            Preview
-          </Button>
-        </Card.Action>
       </Card.Header>
       <Card.Content>
         <Text>A summary of deploys, incidents and open reviews, sent to your inbox.</Text>
@@ -38,6 +33,26 @@ export const Default: StoryDefinition = {
       <Card.Footer>
         <Button>Subscribe</Button>
       </Card.Footer>
+    </Card>
+  ),
+};
+
+/** Lay the header out as a row to put a button beside the title. */
+export const WithAction: StoryDefinition = {
+  render: () => (
+    <Card className="max-w-sm">
+      <Card.Header className="flex-row items-start">
+        <YStack className="flex-1" gap={1.5}>
+          <Card.Title>Weekly report</Card.Title>
+          <Card.Description>Every project, every Monday.</Card.Description>
+        </YStack>
+        <Button size="sm" variant="outline">
+          Preview
+        </Button>
+      </Card.Header>
+      <Card.Content>
+        <Text>A summary of deploys, incidents and open reviews, sent to your inbox.</Text>
+      </Card.Content>
     </Card>
   ),
 };
