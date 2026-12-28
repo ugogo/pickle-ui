@@ -51,7 +51,7 @@ function OrientationCell({ column, row }: ComponentMatrixCellProps) {
         // Scrollbars only show on hover or while scrolling.
         '*:data-[slot=scroll-area-scrollbar]:opacity-100',
       )}
-      contentClassName={row.key === 'fits' ? 'p-3' : CONTENT_CLASS_NAMES[column.key]}
+      classNames={{ content: row.key === 'fits' ? 'p-3' : CONTENT_CLASS_NAMES[column.key] }}
       // Targeted by `Review`'s pseudo-states parameter: the viewport takes the focus.
       data-pseudo-focus={row.key === 'focus' || undefined}
       orientation={column.key as ScrollAreaProps['orientation']}
@@ -70,7 +70,7 @@ export const Default: StoryDefinition = {
     const versions = ['0.9.0', '0.8.0', '0.7.0', '0.6.0', '0.5.0', '0.4.0', '0.3.0', '0.2.0'];
 
     return (
-      <ScrollArea className="h-72 w-80 rounded-md border" contentClassName="p-4 pe-6 pb-0">
+      <ScrollArea className="h-72 w-80 rounded-md border" classNames={{ content: 'p-4 pe-6 pb-0' }}>
         <Text className="mb-3" variant="h4">
           Releases
         </Text>

@@ -58,7 +58,7 @@ export type RadioGroupItemProps = Omit<
   'children' | 'disabled'
 > & {
   /** Class overrides for the row around the circle and label, the dot and the label. */
-  classNames?: { field?: string; indicator?: string; label?: string };
+  classNames?: Partial<Record<'field' | 'indicator' | 'label', string>>;
   disabled?: boolean;
   /** Marks the choice as invalid, like the web's `aria-invalid`. */
   invalid?: boolean;
@@ -92,15 +92,13 @@ function RadioGroupItem({
 
   const checked = group.value === value;
   const disabled = group.disabled || Boolean(props.disabled);
+  const labelled = Boolean(label);
 
   return (
     <Pressable
       aria-checked={checked}
-      className={cn(
-        styles.item({ labelled: Boolean(label) }),
-        label ? classNames?.field : undefined,
-      )}
-      hitSlop={label ? fieldHitSlop : controlHitSlop[size]}
+      className={cn(styles.item({ labelled }), labelled && classNames?.field)}
+      hitSlop={labelled ? fieldHitSlop : controlHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
         group.onSelect(value);
@@ -120,7 +118,7 @@ function RadioGroupItem({
           <View className={cn(styles.indicator({ size }), classNames?.indicator)} />
         </Pop>
       </View>
-      {label ? (
+      {labelled ? (
         <FormLabel className={cn(styles.label(), classNames?.label)}>{label}</FormLabel>
       ) : null}
     </Pressable>

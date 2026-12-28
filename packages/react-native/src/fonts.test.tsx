@@ -264,11 +264,11 @@ describe('icons', () => {
       ),
     ],
     [
-      'take the color of `labelClassName` and their own size',
+      'take the color of `classNames.label` and their own size',
       'text-destructive',
       20,
       (Glyph: BadgeIconProps['icon']) => (
-        <Badge labelClassName="text-destructive">
+        <Badge classNames={{ label: 'text-destructive' }}>
           <Badge.Icon className="size-5" icon={Glyph} />
         </Badge>
       ),

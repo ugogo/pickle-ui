@@ -33,7 +33,7 @@ type TableFooterProps = React.ComponentProps<'tfoot'>;
 type TableHeaderProps = React.ComponentProps<'thead'>;
 type TableHeadProps = React.ComponentProps<'th'>;
 type TableProps = React.ComponentProps<'table'> & {
-  containerClassName?: string;
+  classNames?: Partial<Record<'container', string>>;
   containerProps?: Omit<React.ComponentProps<'div'>, 'children' | 'className'>;
 };
 type TableRowProps = React.ComponentProps<'tr'>;
@@ -64,10 +64,10 @@ function TableHeader({ className, ...props }: TableHeaderProps) {
   return <thead className={className} data-slot="table-header" {...props} />;
 }
 
-function TableRoot({ className, containerClassName, containerProps, ...props }: TableProps) {
+function TableRoot({ className, classNames, containerProps, ...props }: TableProps) {
   return (
     <div
-      className={cn(styles.container(), containerClassName)}
+      className={cn(styles.container(), classNames?.container)}
       data-slot="table-container"
       {...containerProps}
     >

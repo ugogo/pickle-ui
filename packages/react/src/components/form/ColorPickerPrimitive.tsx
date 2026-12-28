@@ -374,9 +374,10 @@ function ColorPickerContent({
   ...props
 }: ColorPickerContentProps) {
   const context = useColorPickerContext();
+  const isInline = Boolean(context.inline);
   const inlineContent = useRender({
     defaultTagName: 'div',
-    enabled: Boolean(context.inline),
+    enabled: isInline,
     props: {
       'data-slot': 'color-picker-content',
       ...(props as React.ComponentProps<'div'>),
@@ -386,7 +387,7 @@ function ColorPickerContent({
     render: render as undefined | useRender.RenderProp,
   });
 
-  if (context.inline) {
+  if (isInline) {
     return inlineContent;
   }
 
@@ -536,7 +537,8 @@ function ColorPickerInput({
 
   // They name the group of fields, or the hex when it is alone.
   const nameProps = { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, id };
-  const isHexAlone = format === 'hex' && withoutAlpha;
+  const isHex = format === 'hex';
+  const isHexAlone = isHex && withoutAlpha;
 
   function setHsl(nextHsl: HSLValue) {
     setHsv(hslToHsv(nextHsl, hsv.a));
@@ -548,7 +550,7 @@ function ColorPickerInput({
       data-slot="color-picker-input"
       {...(!isHexAlone && nameProps)}
     >
-      {format === 'hex' && <HexInput {...fieldProps} {...(isHexAlone && nameProps)} />}
+      {isHex && <HexInput {...fieldProps} {...(isHexAlone && nameProps)} />}
       {format === 'rgb' && (
         <>
           <NumberInput

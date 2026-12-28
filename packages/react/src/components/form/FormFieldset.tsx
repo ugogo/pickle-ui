@@ -46,13 +46,14 @@ function FormFieldset({
   ...props
 }: FormFieldsetProps) {
   const fieldState = useFieldState({ disabled, error, name });
+  const hasError = Boolean(fieldState.errorMessage);
   const descriptionId = React.useId();
   const errorId = React.useId();
 
   const describedBy = [
     props['aria-describedby'],
     description && descriptionId,
-    fieldState.errorMessage && errorId,
+    hasError && errorId,
   ];
 
   return (
@@ -74,7 +75,7 @@ function FormFieldset({
           {description}
         </Text>
       ) : null}
-      {fieldState.errorMessage ? (
+      {hasError ? (
         <Text as="div" className={styles.error()} data-slot="fieldset-error" id={errorId}>
           {fieldState.errorMessage}
         </Text>

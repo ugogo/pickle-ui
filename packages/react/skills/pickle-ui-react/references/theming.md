@@ -177,8 +177,9 @@ it:
 </div>
 ```
 
-`Slider` renders four nested parts, so it takes a `classNames` object with
-`control`, `indicator`, `thumb` and `track`:
+Three components render nested parts from one set of props, so they take a
+`classNames` object: `Slider` (`control`, `indicator`, `thumb`, `track`),
+`ScrollArea` (`content`, `viewport`) and `Table` (`container`):
 
 ```tsx
 <Slider

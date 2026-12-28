@@ -138,13 +138,14 @@ function BottomSheetContent({
     Platform.OS === 'android' && snapPoints
       ? Math.max(...snapPoints.map((point) => toHeight(point, windowHeight)))
       : undefined;
-  const height = !snapPoints ? 'content' : androidHeight === undefined ? 'sheet' : 'points';
+  const isSizedToPoints = androidHeight !== undefined;
+  const height = !snapPoints ? 'content' : isSizedToPoints ? 'points' : 'sheet';
   const hostName = useId();
   const content = (
     <View
       aria-modal
       className={cn(styles.content({ height }), className)}
-      style={[androidHeight === undefined ? null : { height: androidHeight }, style]}
+      style={[isSizedToPoints && { height: androidHeight }, style]}
       {...props}
     >
       <BottomSheetCloseButtonContext value={showCloseButton}>

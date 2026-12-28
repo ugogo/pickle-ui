@@ -33,9 +33,8 @@ type ScrollAreaContentProps = React.ComponentProps<typeof ScrollAreaPrimitive.Co
 type ScrollAreaCornerProps = React.ComponentProps<typeof ScrollAreaPrimitive.Corner>;
 type ScrollAreaProps = Omit<ScrollAreaRootProps, 'children'> & {
   children?: React.ReactNode;
-  contentClassName?: string;
+  classNames?: Partial<Record<'content' | 'viewport', string>>;
   orientation?: 'both' | 'horizontal' | 'vertical';
-  viewportClassName?: string;
 };
 type ScrollAreaRootProps = React.ComponentProps<typeof ScrollAreaPrimitive.Root>;
 type ScrollAreaScrollbarProps = React.ComponentProps<typeof ScrollAreaPrimitive.Scrollbar>;
@@ -52,9 +51,8 @@ function ScrollAreaCorner(props: ScrollAreaCornerProps) {
 
 function ScrollAreaFacade({
   children,
-  contentClassName,
+  classNames,
   orientation = 'vertical',
-  viewportClassName,
   ...props
 }: ScrollAreaProps) {
   const hasHorizontalScrollbar = orientation === 'horizontal' || orientation === 'both';
@@ -62,9 +60,9 @@ function ScrollAreaFacade({
 
   return (
     <ScrollAreaRoot {...props}>
-      <ScrollAreaViewport className={viewportClassName}>
+      <ScrollAreaViewport className={classNames?.viewport}>
         <ScrollAreaContent
-          className={contentClassName}
+          className={classNames?.content}
           // Base UI's inline `min-width: fit-content` lets long text widen a vertical area.
           style={orientation === 'vertical' ? { minWidth: 0 } : undefined}
         >
