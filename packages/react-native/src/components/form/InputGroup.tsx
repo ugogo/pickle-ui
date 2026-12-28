@@ -21,23 +21,10 @@ import { Input, type InputProps } from './Input';
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
 
 const inputGroup = tv({
-  compoundVariants: [
-    {
-      className: { base: 'border-destructive/64 outline-destructive/16' },
-      focused: true,
-      invalid: true,
-    },
-  ],
   extend: inputGroupStyles,
   slots: {
     addonText: 'text-foreground font-sans text-[14px]',
     text: 'font-sans text-[14px]',
-  },
-  variants: {
-    focused: {
-      true: { base: 'border-ring outline-ring/24 outline-3' },
-    },
-    invalid: { true: {} },
   },
 });
 
@@ -174,8 +161,8 @@ function InputGroupRoot({ className, onBlur, onFocus, ...props }: InputGroupProp
     <InputGroupContext value={context}>
       <View
         className={cn(
-          field({ disabled: isDisabled, invalid: isInvalid }).frame(),
-          styles.base({ focused: isFocused, invalid: isInvalid }),
+          field({ disabled: isDisabled, focused: isFocused, invalid: isInvalid }).frame(),
+          styles.base(),
           className,
         )}
         onBlur={(event) => {

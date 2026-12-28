@@ -9,7 +9,7 @@ export const menuStyles = tv({
     item: '',
     itemLabel: '',
     radioDot: 'size-2',
-    shortcut: 'ms-auto text-xs tracking-widest',
+    shortcut: 'ms-auto text-xs font-medium tracking-widest',
   },
   variants: {
     // Makes room for the row's `indicator`.

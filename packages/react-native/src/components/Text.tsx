@@ -1,7 +1,8 @@
 import { textStyles } from '@pickle-ui/core/styles/text';
 import { createContext, use } from 'react';
-import { Text as NativeText, Platform, StyleSheet } from 'react-native';
+import { Text as NativeText, Platform } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
+import { useResolveClassNames } from 'uniwind';
 
 import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
@@ -28,10 +29,6 @@ const HEADINGS = new Set(['h1', 'h2', 'h3', 'h4']);
 
 const TextNestingContext = createContext(false);
 
-const styles = StyleSheet.create({
-  code: { fontFamily: Platform.select({ default: 'monospace', ios: 'Menlo' }) },
-});
-
 export type TextProps = Omit<VariantProps<typeof textVariants>, 'nested'> &
   React.ComponentProps<typeof NativeText> & {
     /** Cuts the text to one line with an ellipsis. Ignored on a nested Text. */
@@ -48,8 +45,10 @@ export function Text({ className, style, tone, truncate, variant, weight, ...pro
   // Only a top-level Text defaults to `body`; a nested one keeps its parent's.
   const resolvedVariant = variant === undefined && !isNested ? 'body' : variant;
 
+  const Component = resolvedVariant === 'code' ? CodeText : NativeText;
+
   const text = (
-    <NativeText
+    <Component
       accessibilityRole={
         !isNested && resolvedVariant && HEADINGS.has(resolvedVariant) ? 'header' : undefined
       }
@@ -58,10 +57,25 @@ export function Text({ className, style, tone, truncate, variant, weight, ...pro
         className,
       )}
       numberOfLines={truncate && !isNested ? 1 : undefined}
-      style={resolvedVariant === 'code' ? [styles.code, style] : style}
+      style={style}
       {...props}
     />
   );
 
   return isNested ? text : <TextNestingContext value>{text}</TextNestingContext>;
+}
+
+function CodeText({ style, ...props }: React.ComponentProps<typeof NativeText>) {
+  const { fontFamily } = useResolveClassNames('font-mono');
+
+  return <NativeText style={[{ fontFamily: monoFamily(fontFamily) }, style]} {...props} />;
+}
+
+/** `--font-mono` when it names one family: native reads a stack as a single, unknown name. */
+function monoFamily(declared: string | undefined) {
+  // The browser reads stacks, and Uniwind returns the inherited family there when none is declared.
+  if (Platform.OS === 'web') return 'var(--font-mono, monospace)';
+  if (declared && !declared.includes(',')) return declared;
+
+  return Platform.OS === 'ios' ? 'Menlo' : 'monospace';
 }

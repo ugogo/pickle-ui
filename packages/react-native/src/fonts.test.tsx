@@ -201,6 +201,23 @@ describe('fonts', () => {
     });
   });
 
+  describe('when the app sets --font-mono', () => {
+    beforeAll(() => loadStyles("@theme { --font-mono: 'Fira Code'; }"), 60_000);
+
+    it('applies it to the code variant', async () => {
+      await render(<Text variant="code">pnpm test</Text>);
+
+      expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Fira Code');
+    });
+
+    it("keeps the platform's font for a stack, which native can't read", async () => {
+      loadStyles("@theme { --font-mono: 'Fira Code', monospace; }");
+      await render(<Text variant="code">pnpm test</Text>);
+
+      expect(await fontFamily(screen.getByText('pnpm test'))).toBe('Menlo');
+    }, 60_000);
+  });
+
   describe('when the app sets --font-sans in a :root rule', () => {
     beforeAll(() => loadStyles("@layer theme { :root { --font-sans: 'Nunito'; } }"), 60_000);
 
