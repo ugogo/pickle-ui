@@ -58,7 +58,7 @@ describe('Alert', () => {
     expect(screen.getByText('Default')).toHaveClass('font-medium');
     expect(screen.getByText('Bold')).toHaveClass('font-semibold');
     expect(screen.getByText('Bold')).not.toHaveClass('font-medium');
-    expect(screen.getByText('Truncated')).toHaveClass('block', 'truncate');
+    expect(screen.getByText('Truncated')).toHaveClass('line-clamp-1');
     expect(screen.getByText('Truncated')).not.toHaveClass('flex');
   });
 

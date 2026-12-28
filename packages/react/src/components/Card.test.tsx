@@ -63,7 +63,7 @@ describe('Card', () => {
 
     const title = screen.getByRole('heading', { name: 'Account' });
 
-    expect(title).toHaveClass('truncate', 'font-normal');
+    expect(title).toHaveClass('line-clamp-1', 'font-normal');
     expect(title).not.toHaveClass('text-balance');
   });
 });

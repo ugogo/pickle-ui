@@ -10,7 +10,7 @@
 
   ```tsx
   <Card.Header className="flex-row items-start">
-    <YStack className="min-w-0 flex-1" gap={1.5}>
+    <YStack className="flex-1" gap={1.5}>
       <Card.Title>Team plan</Card.Title>
       <Card.Description>Billed monthly</Card.Description>
     </YStack>
@@ -19,5 +19,4 @@
   ```
 
 - `Card.Title` takes the line height of `Text`'s `h3`, 28px instead of 20px, and always the `card-foreground` color.
-- `Card` can shrink below the width of its content in a grid or a row (`min-w-0`).
 - `Card` no longer draws the 1px highlight inside its border.

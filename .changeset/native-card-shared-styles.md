@@ -8,7 +8,7 @@
 
   ```tsx
   <Card.Header className="flex-row items-start">
-    <YStack className="min-w-0 flex-1" gap={1.5}>
+    <YStack className="flex-1" gap={1.5}>
       <Card.Title>Team plan</Card.Title>
       <Card.Description>Billed monthly</Card.Description>
     </YStack>

@@ -42,7 +42,7 @@ export const WithAction: StoryDefinition = {
   render: () => (
     <Card className="max-w-sm">
       <Card.Header className="flex-row items-start">
-        <YStack className="min-w-0 flex-1" gap={1.5}>
+        <YStack className="flex-1" gap={1.5}>
           <Card.Title>Weekly report</Card.Title>
           <Card.Description>Every project, every Monday.</Card.Description>
         </YStack>
