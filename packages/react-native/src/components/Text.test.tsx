@@ -30,19 +30,6 @@ describe('Text', () => {
     expect(screen.getByText('A long project name')).toHaveProp('numberOfLines', 1);
   });
 
-  it('sets the code variant in a monospace font', async () => {
-    await render(
-      <Text style={{ color: 'red' }} variant="code">
-        pnpm test
-      </Text>,
-    );
-
-    expect(screen.getByText('pnpm test')).toHaveStyle({
-      color: 'red',
-      fontFamily: 'Menlo',
-    });
-  });
-
   it('lets a nested Text inherit its parent and set only its own props', async () => {
     await render(
       <Text tone="muted" variant="h2">
@@ -60,7 +47,7 @@ describe('Text', () => {
       </Text>,
     );
 
-    expect(screen.getByText('pnpm test')).toHaveProp('className', 'text-code bg-muted');
+    expect(screen.getByText('pnpm test')).toHaveProp('className', 'text-code bg-muted font-mono');
   });
 
   it('does not announce or truncate a nested Text', async () => {

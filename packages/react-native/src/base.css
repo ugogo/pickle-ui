@@ -3,8 +3,7 @@
  * they use, the type scale behind `Text`'s variants and the motion, shared with
  * `@pickle-ui/react`, and the native font defaults. `styles.css` imports this
  * file; import it alone, after `uniwind`, to bring your own token set instead
- * of `@pickle-ui/core/native.css`. It only declares theme variables, so it
- * compiles in any order.
+ * of `@pickle-ui/core/native.css`.
  */
 @import '@pickle-ui/core/base.css';
 
@@ -28,5 +27,16 @@
 @theme default {
   --font-sans: var(--pickle-no-font);
   --font-heading: var(--font-sans);
-  --font-mono: var(--pickle-no-font);
+  --font-mono: var(--pickle-mono-font);
+}
+
+/* `--font-mono`'s default: native has no family name that is monospace on both platforms. */
+@layer theme {
+  :root {
+    --pickle-mono-font: monospace;
+
+    @variant ios {
+      --pickle-mono-font: Menlo;
+    }
+  }
 }

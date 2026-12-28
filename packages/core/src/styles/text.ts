@@ -11,7 +11,7 @@ export const textStyles = tv({
     // `typography.css` defines the sizes and their line heights; this picks one per variant.
     variant: {
       body: 'text-body',
-      code: 'text-code bg-muted',
+      code: 'text-code bg-muted font-mono',
       h1: 'font-heading text-h1 font-semibold tracking-tight',
       h2: 'font-heading text-h2 font-semibold tracking-tight',
       h3: 'text-h3 font-semibold tracking-tight',
