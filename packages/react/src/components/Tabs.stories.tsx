@@ -51,6 +51,28 @@ function TabCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>
   );
 }
 
+const OVERFLOW_COLUMNS = [
+  { key: 'overview', label: 'First selected' },
+  { key: 'members', label: 'Middle selected' },
+  { key: 'billing', label: 'Last selected' },
+];
+
+const OVERFLOW_ROWS = [{ key: 'overflow', label: 'More tabs than fit' }];
+
+function OverflowCell({ column }: ComponentMatrixCellProps<typeof OVERFLOW_COLUMNS>) {
+  return (
+    <Tabs className="w-60" defaultValue={column.key}>
+      <Tabs.List aria-label={column.label}>
+        <Tabs.Tab value="overview">Overview</Tabs.Tab>
+        <Tabs.Tab value="activity">Activity</Tabs.Tab>
+        <Tabs.Tab value="members">Members</Tabs.Tab>
+        <Tabs.Tab value="settings">Settings</Tabs.Tab>
+        <Tabs.Tab value="billing">Billing</Tabs.Tab>
+      </Tabs.List>
+    </Tabs>
+  );
+}
+
 export const Default: StoryDefinition = {
   render: () => (
     <Tabs className="flex flex-col gap-4" defaultValue="overview">
@@ -140,6 +162,9 @@ export const Review: StoryDefinition = {
     <Story.Layout className="max-w-6xl" title="Tabs">
       <Story.Section title="Variants and states">
         <Story.Matrix Cell={TabCell} columns={STATE_COLUMNS} rows={TAB_ROWS} />
+      </Story.Section>
+      <Story.Section title="Edge cases">
+        <Story.Matrix Cell={OverflowCell} columns={OVERFLOW_COLUMNS} rows={OVERFLOW_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

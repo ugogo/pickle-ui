@@ -1,4 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { createRef } from 'react';
+import { I18nManager, type ScrollView } from 'react-native';
 
 import { Tabs } from './Tabs';
 import { Text } from './Text';
@@ -29,7 +31,93 @@ function ProjectTabs(props: React.ComponentProps<typeof Tabs>) {
   );
 }
 
+const nativeMethods = jest.requireActual<{ default: { measureInWindow: jest.Mock } }>(
+  require.resolve('@react-native/jest-preset/jest/MockNativeMethods', {
+    paths: [require.resolve('jest-expo')],
+  }),
+);
+
+/** Lays out 600pt of tabs in a 300pt list, the selected one at `tab`, as a device would report. */
+async function layOut(tab: { width: number; x: number }) {
+  nativeMethods.default.measureInWindow.mockImplementation(function measure(
+    this: { props: { role?: string } },
+    callback: (x: number, y: number, width: number, height: number) => void,
+  ) {
+    if (this.props.role === 'tab') callback(tab.x, 0, tab.width, 32);
+    else callback(0, 0, 300, 44);
+  });
+  const list = screen.getByLabelText('Project');
+  await fireEvent(list, 'layout', { nativeEvent: { layout: { width: 300 } } });
+  await fireEvent(list, 'contentSizeChange', 600, 44);
+}
+
+const fades = () => JSON.stringify(screen.toJSON()).match(/inset-[se]-0/g);
+
 describe('Tabs', () => {
+  it('fades the ends past which tabs hide', async () => {
+    await render(<ProjectTabs defaultValue="overview" />);
+    expect(fades()).toBeNull();
+
+    await layOut({ width: 80, x: 4 });
+    expect(fades()).toEqual(['inset-e-0']);
+
+    const scrollTo = (x: number) =>
+      fireEvent(screen.getByLabelText('Project'), 'scroll', {
+        nativeEvent: { contentOffset: { x } },
+      });
+    await scrollTo(100);
+    expect(fades()).toEqual(['inset-s-0', 'inset-e-0']);
+
+    await scrollTo(300);
+    expect(fades()).toEqual(['inset-s-0']);
+  });
+
+  it('counts from the right in a right-to-left app', async () => {
+    const isRTL = jest.replaceProperty(I18nManager, 'isRTL', true);
+    const ref = createRef<React.ComponentRef<typeof ScrollView>>();
+    await render(
+      <Tabs value="activity">
+        <Tabs.List accessibilityLabel="Project" ref={ref}>
+          <Tabs.Tab value="activity">Activity</Tabs.Tab>
+        </Tabs.List>
+      </Tabs>,
+    );
+    const scrollTo = jest.mocked(ref.current!.scrollTo);
+    scrollTo.mockClear();
+
+    // 60pt past the left edge, plus the fade.
+    await layOut({ width: 80, x: -60 });
+
+    expect(scrollTo).toHaveBeenLastCalledWith({ animated: false, x: 84 });
+    isRTL.restore();
+  });
+
+  it('scrolls a selected tab past the edge into view', async () => {
+    const ref = createRef<React.ComponentRef<typeof ScrollView>>();
+    const strip = (value: string) => (
+      <Tabs value={value}>
+        <Tabs.List accessibilityLabel="Project" ref={ref}>
+          <Tabs.Tab value="overview">Overview</Tabs.Tab>
+          <Tabs.Tab value="activity">Activity</Tabs.Tab>
+        </Tabs.List>
+      </Tabs>
+    );
+    await render(strip('activity'));
+    const scrollTo = jest.mocked(ref.current!.scrollTo);
+    scrollTo.mockClear();
+
+    await layOut({ width: 80, x: 280 });
+    // Past the fade, and at once: the strip has just appeared.
+    expect(scrollTo.mock.calls).toEqual([[{ animated: false, x: 84 }]]);
+
+    // The same tab at the same width: the strip stays where the user left it.
+    await layOut({ width: 80, x: 400 });
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+
+    await screen.rerender(strip('overview'));
+    expect(scrollTo).toHaveBeenLastCalledWith({ animated: true, x: 204 });
+  });
+
   it('renders a tab list whose active tab shows its panel', async () => {
     await render(<ProjectTabs defaultValue="overview" />);
 

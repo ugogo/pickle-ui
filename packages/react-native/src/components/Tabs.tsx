@@ -1,17 +1,28 @@
 import { tabsStyles } from '@pickle-ui/core/styles/tabs';
-import { createContext, use } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { createContext, type RefObject, use, useEffect, useRef } from 'react';
+import { Pressable, ScrollView, Text, View, type ViewInstance } from 'react-native';
 
+import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { labelText } from './helpers/labelText';
 import { useControllableState } from './helpers/useControllableState';
+import { selectTab, type TabStrip, useTabStrip } from './helpers/useTabStrip';
 
 const tabs = tv({
   extend: tabsStyles,
   slots: {
     countLabel: 'font-sans',
-    list: 'grow-0',
+    // React Native has no mask: gradients over the strip's ends stand in for `scroll-fade-x`.
+    // shortcut: they show on a surface of another color; draw a mask when React Native has one.
+    fade: ['pointer-events-none absolute inset-y-1.5 w-6', 'from-background to-transparent'],
+    list: 'shrink',
     tabLabel: 'font-sans',
+  },
+  variants: {
+    side: {
+      end: { fade: 'inset-e-0 bg-linear-to-l rtl:bg-linear-to-r' },
+      start: { fade: 'inset-s-0 bg-linear-to-r rtl:bg-linear-to-l' },
+    },
   },
 });
 
@@ -22,6 +33,7 @@ type Orientation = 'horizontal' | 'vertical';
 const TabsValueContext = createContext<string | undefined>(undefined);
 const TabsSelectContext = createContext<((value: string) => void) | null>(null);
 const TabSelectedContext = createContext(false);
+const TabStripContext = createContext<null | RefObject<TabStrip>>(null);
 const TabsOrientationContext = createContext<Orientation>('horizontal');
 
 // Half the gap between the 32pt tab and a 44pt touch target.
@@ -66,26 +78,51 @@ function TabsCount({ children, className, labelClassName, ...props }: TabsCountP
   );
 }
 
-/** Scrolls when its tabs overflow. */
-// shortcut: doesn't scroll an active tab past the edge into view, as the web does; add it when a
-// strip outgrows a phone.
-function TabsList({ className, contentContainerClassName, ...props }: TabsListProps) {
+/**
+ * Scrolls when its tabs overflow. Sideways, it keeps the selected one in view and fades the ends
+ * past which tabs hide.
+ * Bleed it into a page's gutter with `className="-mx-4"` and `contentContainerClassName="px-4"`.
+ */
+function TabsList({
+  className,
+  contentContainerClassName,
+  onContentSizeChange,
+  onLayout,
+  onScroll,
+  ref,
+  style,
+  ...props
+}: TabsListProps) {
   const orientation = use(TabsOrientationContext);
+  const { hidesEnd, hidesStart, list, scroll, scrollProps, strip } = useTabStrip({
+    onContentSizeChange,
+    onLayout,
+    onScroll,
+  });
+  const horizontal = orientation === 'horizontal';
 
   return (
-    <ScrollView
-      className={styles.list({ className })}
-      contentContainerClassName={styles.listContent({
-        className: contentContainerClassName,
-        orientation,
-      })}
-      data-orientation={orientation}
-      horizontal={orientation === 'horizontal'}
-      role="tablist"
-      showsHorizontalScrollIndicator={false}
-      showsVerticalScrollIndicator={false}
-      {...props}
-    />
+    <TabStripContext value={strip}>
+      <View className={styles.list({ className })} ref={list} style={style}>
+        <ScrollView
+          contentContainerClassName={styles.listContent({
+            className: contentContainerClassName,
+            orientation,
+          })}
+          data-orientation={orientation}
+          horizontal={horizontal}
+          ref={composeRefs(ref, scroll)}
+          role="tablist"
+          scrollEventThrottle={16}
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
+          {...scrollProps}
+          {...props}
+        />
+        {horizontal && hidesStart ? <View className={styles.fade({ side: 'start' })} /> : null}
+        {horizontal && hidesEnd ? <View className={styles.fade({ side: 'end' })} /> : null}
+      </View>
+    </TabStripContext>
   );
 }
 
@@ -122,6 +159,7 @@ function TabsTab({
   disabled,
   labelClassName,
   onPress,
+  ref,
   value,
   ...props
 }: TabsTabProps) {
@@ -129,6 +167,13 @@ function TabsTab({
   if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
 
   const active = use(TabsValueContext) === value;
+  const strip = use(TabStripContext);
+  const tab = useRef<ViewInstance>(null);
+
+  useEffect(() => {
+    if (!active || !strip) return;
+    selectTab(strip.current, tab.current);
+  }, [active, strip]);
 
   return (
     <Pressable
@@ -143,6 +188,7 @@ function TabsTab({
         onPress?.(event);
         if (!active) select(value);
       }}
+      ref={composeRefs(ref, tab)}
       role="tab"
       {...props}
     >

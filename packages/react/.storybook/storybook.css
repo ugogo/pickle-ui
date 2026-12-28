@@ -16,8 +16,11 @@
   }
 }
 
-/* A `Review` draws the same picture every time, so nothing in it moves. */
-[data-story-review] *,
+/*
+ * A `Review` draws the same picture every time, so nothing in it moves. `scroll-fade-x` stays: its
+ * animation follows the scroll, not the time.
+ */
+[data-story-review] *:not(.scroll-fade-x),
 [data-story-review] *::before,
 [data-story-review] *::after {
   transition: none !important;
