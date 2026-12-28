@@ -404,7 +404,7 @@ function useAutocompleteState<Item>({
   onValueChange,
   ...props
 }: Omit<AutocompleteProps<Item>, 'children'>): AutocompleteContextValue {
-  const [isOpen, setIsOpen] = useControllableState(props.open, defaultOpen, onOpenChange);
+  const [isOpen, setOpen] = useControllableState(props.open, defaultOpen, onOpenChange);
   const [text, setText] = useControllableState(props.value, defaultValue, onValueChange);
   const anchorRef = useRef<ViewInstance>(null);
   const toText = (item: unknown) =>
@@ -416,7 +416,7 @@ function useAutocompleteState<Item>({
     isOpen: isOpen && !disabled,
     matches: matchItems(items, text.trim(), filter, toText),
     setOpen: (next) => {
-      if (next !== isOpen) setIsOpen(next);
+      if (next !== isOpen) setOpen(next);
     },
     setText,
     text,

@@ -99,11 +99,11 @@ export function Grid({
   ...props
 }: GridProps) {
   const items = flattenChildren(children);
-  const byColumn = flow === 'column' || flow === 'column-dense';
-  const rowCount = byColumn
+  const isColumnFlow = flow === 'column' || flow === 'column-dense';
+  const rowCount = isColumnFlow
     ? (rows ?? 1)
     : Math.max(rows ?? 0, Math.ceil(items.length / (columns ?? 1)));
-  const columnCount = byColumn
+  const columnCount = isColumnFlow
     ? Math.max(columns ?? 1, Math.ceil(items.length / rowCount))
     : (columns ?? 1);
   const vertical = align ?? placeItems;
@@ -117,7 +117,7 @@ export function Grid({
         <View className={cn(styles.row({ placeContent }), layoutStyles({ gapX }))} key={row}>
           {Array.from({ length: columnCount }, (_, column) => (
             <View className={styles.cell({ horizontal: placeItems, vertical })} key={column}>
-              {items[byColumn ? column * rowCount + row : row * columnCount + column]}
+              {items[isColumnFlow ? column * rowCount + row : row * columnCount + column]}
             </View>
           ))}
         </View>

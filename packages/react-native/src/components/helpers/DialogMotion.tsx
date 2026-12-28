@@ -63,7 +63,7 @@ export function useDialogMotion() {
  * `@rn-primitives` unmounts the portal at once, so only the enter shows.
  */
 export function usePopupProgress(): Animated.Value {
-  const open = use(OpenStateContext)?.open ?? false;
+  const isOpen = use(OpenStateContext)?.open ?? false;
 
-  return usePresence(open, { enter: 'normal', exit: 'short' }).progress;
+  return usePresence(isOpen, { enter: 'normal', exit: 'short' }).progress;
 }

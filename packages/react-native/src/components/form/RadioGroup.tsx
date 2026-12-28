@@ -72,18 +72,21 @@ function RadioGroupItem({
   ...props
 }: RadioGroupItemProps) {
   const group = use(RadioGroupContext);
-  const groupInvalid = use(RadioGroupInvalidContext);
+  const isGroupInvalid = use(RadioGroupInvalidContext);
   if (!group) throw new Error('RadioGroup.Item must be inside a RadioGroup.');
 
-  const checked = group.value === value;
-  const disabled = group.disabled || Boolean(props.disabled);
-  const labelled = Boolean(label);
+  const isChecked = group.value === value;
+  const isDisabled = group.disabled || Boolean(props.disabled);
+  const isLabelled = Boolean(label);
 
   return (
     <Pressable
-      aria-checked={checked}
-      className={cn(fieldSlots.controlRow({ labelled }), labelled && classNames?.field)}
-      hitSlop={labelled ? fieldHitSlop : controlHitSlop[size]}
+      aria-checked={isChecked}
+      className={cn(
+        fieldSlots.controlRow({ labelled: isLabelled }),
+        isLabelled && classNames?.field,
+      )}
+      hitSlop={isLabelled ? fieldHitSlop : controlHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
         group.onSelect(value);
@@ -91,16 +94,19 @@ function RadioGroupItem({
       role="radio"
       {...props}
       // After the spread, so the group's `disabled` reaches the item.
-      disabled={disabled}
+      disabled={isDisabled}
     >
       <View
-        className={cn(styles.item({ checked, invalid: invalid || groupInvalid, size }), className)}
+        className={cn(
+          styles.item({ checked: isChecked, invalid: invalid || isGroupInvalid, size }),
+          className,
+        )}
       >
-        <Pop visible={checked}>
+        <Pop visible={isChecked}>
           <View className={cn(styles.indicator({ size }), classNames?.indicator)} />
         </Pop>
       </View>
-      {labelled ? (
+      {isLabelled ? (
         <FormLabel className={cn(fieldSlots.controlRowLabel(), classNames?.label)}>
           {label}
         </FormLabel>

@@ -60,12 +60,12 @@ export const Default: StoryDefinition = {
 
 export const Controlled: StoryDefinition = {
   render: () => {
-    const [checked, setChecked] = React.useState(false);
+    const [isChecked, setChecked] = React.useState(false);
 
     return (
       <div className="grid gap-3">
-        <Switch checked={checked} label="Dark mode" onCheckedChange={setChecked} />
-        <Text variant="small">Dark mode: {checked ? 'on' : 'off'}</Text>
+        <Switch checked={isChecked} label="Dark mode" onCheckedChange={setChecked} />
+        <Text variant="small">Dark mode: {isChecked ? 'on' : 'off'}</Text>
       </div>
     );
   },

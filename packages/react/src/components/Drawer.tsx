@@ -221,11 +221,11 @@ function DrawerFooter({ className, ...props }: DrawerFooterProps) {
 }
 
 function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
-  const showCloseButton = React.use(DrawerCloseButtonContext);
+  const hasCloseButton = React.use(DrawerCloseButtonContext);
 
   return (
     <div
-      className={cn(styles.header({ showCloseButton }), className)}
+      className={cn(styles.header({ showCloseButton: hasCloseButton }), className)}
       data-slot="drawer-header"
       {...props}
     />

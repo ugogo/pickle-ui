@@ -70,11 +70,13 @@ export type TabsTabProps = Omit<React.ComponentProps<typeof Pressable>, 'childre
 
 /** A number beside a tab's label, such as the items its panel lists. */
 function TabsCount({ children, className, classNames, ...props }: TabsCountProps) {
-  const selected = use(TabSelectedContext);
+  const isSelected = use(TabSelectedContext);
 
   return (
-    <View className={cn(styles.count({ selected }), className)} {...props}>
-      <Text className={cn(styles.countLabel({ selected }), classNames?.label)}>{children}</Text>
+    <View className={cn(styles.count({ selected: isSelected }), className)} {...props}>
+      <Text className={cn(styles.countLabel({ selected: isSelected }), classNames?.label)}>
+        {children}
+      </Text>
     </View>
   );
 }
@@ -86,8 +88,8 @@ function TabsCount({ children, className, classNames, ...props }: TabsCountProps
  */
 function TabsList({ className, contentContainerClassName, ref, style, ...props }: TabsListProps) {
   const orientation = use(TabsOrientationContext);
-  const { hidesEnd, hidesStart, list, scroll, scrollProps, strip } = useTabStrip(props);
-  const horizontal = orientation === 'horizontal';
+  const { hasHiddenEnd, hasHiddenStart, list, scroll, scrollProps, strip } = useTabStrip(props);
+  const isHorizontal = orientation === 'horizontal';
 
   return (
     <TabStripContext value={strip}>
@@ -98,7 +100,7 @@ function TabsList({ className, contentContainerClassName, ref, style, ...props }
             contentContainerClassName,
           )}
           data-orientation={orientation}
-          horizontal={horizontal}
+          horizontal={isHorizontal}
           ref={composeRefs(ref, scroll)}
           role="tablist"
           scrollEventThrottle={16}
@@ -107,8 +109,10 @@ function TabsList({ className, contentContainerClassName, ref, style, ...props }
           {...props}
           {...scrollProps}
         />
-        {horizontal && hidesStart ? <View className={styles.fade({ side: 'start' })} /> : null}
-        {horizontal && hidesEnd ? <View className={styles.fade({ side: 'end' })} /> : null}
+        {isHorizontal && hasHiddenStart ? (
+          <View className={styles.fade({ side: 'start' })} />
+        ) : null}
+        {isHorizontal && hasHiddenEnd ? <View className={styles.fade({ side: 'end' })} /> : null}
       </View>
     </TabStripContext>
   );
@@ -154,35 +158,35 @@ function TabsTab({
   const select = use(TabsSelectContext);
   if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
 
-  const active = use(TabsValueContext) === value;
+  const isActive = use(TabsValueContext) === value;
   const isDisabled = Boolean(disabled);
   const strip = use(TabStripContext);
   const tab = useRef<ViewInstance>(null);
 
   useEffect(() => {
-    if (!active || !strip) return;
+    if (!isActive || !strip) return;
     return selectTab(strip.current, tab.current);
-  }, [active, strip]);
+  }, [isActive, strip]);
 
   return (
     <Pressable
-      aria-selected={active}
-      className={cn(styles.tab({ disabled: isDisabled, selected: active }), className)}
+      aria-selected={isActive}
+      className={cn(styles.tab({ disabled: isDisabled, selected: isActive }), className)}
       // For inspection, as Base UI sets them on the web.
-      data-active={active || undefined}
+      data-active={isActive || undefined}
       data-disabled={isDisabled || undefined}
       disabled={isDisabled}
       hitSlop={tabHitSlop}
       onPress={(event) => {
         onPress?.(event);
-        if (!active) select(value);
+        if (!isActive) select(value);
       }}
       ref={composeRefs(ref, tab)}
       role="tab"
       {...props}
     >
-      <TabSelectedContext value={active}>
-        {labelText(children, cn(styles.tabLabel({ selected: active }), classNames?.label))}
+      <TabSelectedContext value={isActive}>
+        {labelText(children, cn(styles.tabLabel({ selected: isActive }), classNames?.label))}
       </TabSelectedContext>
     </Pressable>
   );

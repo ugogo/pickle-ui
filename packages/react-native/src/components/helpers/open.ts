@@ -32,13 +32,13 @@ export const OpenStateContext = createContext<null | {
 export function useOpenState({ defaultOpen = false, onOpenChange, open }: OpenProps) {
   const triggerRef = useRef<null | OpenableRef>(null);
   const [isOpen, setOpen] = useControllableState(open, defaultOpen, onOpenChange);
-  const [shown, setShown] = useState(false);
+  const [isShown, setShown] = useState(false);
 
   useEffect(() => {
-    if (isOpen === shown) return;
+    if (isOpen === isShown) return;
     if (isOpen) triggerRef.current?.open();
     else triggerRef.current?.close();
-  }, [isOpen, shown]);
+  }, [isOpen, isShown]);
 
   function handleOpenChange(next: boolean) {
     setShown(next);

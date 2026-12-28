@@ -467,10 +467,10 @@ describe('ColorPicker.Area', () => {
     );
     const area = container.querySelector<HTMLElement>('[data-slot="color-picker-area"]')!;
     // jsdom has neither layout nor pointer capture.
-    let captured = false;
+    let isCaptured = false;
     area.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
-    area.setPointerCapture = () => (captured = true);
-    area.hasPointerCapture = () => captured;
+    area.setPointerCapture = () => (isCaptured = true);
+    area.hasPointerCapture = () => isCaptured;
 
     fireEvent.pointerMove(area, { clientX: 10, clientY: 10 });
     expect(handleValueChange).not.toHaveBeenCalled();
@@ -478,7 +478,7 @@ describe('ColorPicker.Area', () => {
     fireEvent.pointerDown(area, { clientX: 20, clientY: 20 });
     fireEvent.pointerMove(area, { clientX: 150, clientY: 40 });
     fireEvent.pointerCancel(area);
-    captured = false;
+    isCaptured = false;
     fireEvent.pointerMove(area, { clientX: 50, clientY: 50 });
 
     expect(handleValueChange.mock.calls).toEqual([['hsb(0, 20%, 80%)'], ['hsb(0, 100%, 60%)']]);
@@ -524,9 +524,9 @@ describe('ColorPicker.Area', () => {
     );
     const area = container.querySelector<HTMLElement>('[data-slot="color-picker-area"]')!;
     // A browser captures a touch before the handlers run.
-    let captured = true;
-    area.hasPointerCapture = () => captured;
-    area.releasePointerCapture = () => (captured = false);
+    let isCaptured = true;
+    area.hasPointerCapture = () => isCaptured;
+    area.releasePointerCapture = () => (isCaptured = false);
 
     fireEvent.pointerDown(area, { clientX: 20, clientY: 20 });
     fireEvent.pointerMove(area, { clientX: 50, clientY: 50 });

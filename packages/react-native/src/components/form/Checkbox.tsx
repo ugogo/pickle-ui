@@ -87,14 +87,17 @@ export function Checkbox({
   ...props
 }: CheckboxProps) {
   const [isChecked, setChecked] = useControllableState(checked, defaultChecked, onCheckedChange);
-  const labelled = Boolean(label);
+  const isLabelled = Boolean(label);
 
   return (
     <Pressable
       aria-checked={indeterminate ? 'mixed' : isChecked}
-      className={cn(fieldSlots.controlRow({ labelled }), labelled && classNames?.field)}
+      className={cn(
+        fieldSlots.controlRow({ labelled: isLabelled }),
+        isLabelled && classNames?.field,
+      )}
       disabled={disabled}
-      hitSlop={labelled ? fieldHitSlop[size] : boxHitSlop[size]}
+      hitSlop={isLabelled ? fieldHitSlop[size] : boxHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
         setChecked(!isChecked);
@@ -111,7 +114,7 @@ export function Checkbox({
         invalid={invalid}
         size={size}
       />
-      {labelled ? (
+      {isLabelled ? (
         <FormLabel className={cn(fieldSlots.controlRowLabel(), classNames?.label)}>
           {label}
         </FormLabel>
@@ -138,12 +141,12 @@ export function CheckboxBox({
   invalid: boolean;
   size: 'md' | 'sm';
 }) {
-  const filled = checked && !indeterminate;
+  const isFilled = checked && !indeterminate;
   // The fill fades like the web indicator, and the check is revealed once the fill shows. Once
   // the fill has faded out, the check hides again, so it draws on the next check.
-  const fill = useAnimatedTo({ duration: 'short', toValue: filled ? 1 : 0 });
+  const fill = useAnimatedTo({ duration: 'short', toValue: isFilled ? 1 : 0 });
   const tick = useAnimatedTo(
-    filled
+    isFilled
       ? { delay: 50, duration: 'normal', toValue: 1 }
       : { delay: 100, duration: 0, toValue: 0 },
   );
@@ -156,7 +159,7 @@ export function CheckboxBox({
 
   return (
     <View
-      className={cn(styles.base({ checked: filled, disabled, invalid, size }), className)}
+      className={cn(styles.base({ checked: isFilled, disabled, invalid, size }), className)}
       {...props}
     >
       <Animated.View

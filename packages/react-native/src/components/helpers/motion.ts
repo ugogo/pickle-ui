@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
-let reduceMotion: boolean | undefined;
+let isMotionReduced: boolean | undefined;
 
 /** A duration of `packages/core/motion.css`: `--duration-short`, `-normal` or `-long`. */
 export type Duration = 'long' | 'normal' | 'short';
@@ -24,16 +24,16 @@ export function milliseconds(value: number | string | undefined) {
 
 /** Whether the system asks for less motion: read on first use, then kept current. */
 export function prefersReducedMotion() {
-  if (reduceMotion === undefined) {
-    reduceMotion = false;
+  if (isMotionReduced === undefined) {
+    isMotionReduced = false;
     void AccessibilityInfo.isReduceMotionEnabled().then((enabled) => {
-      reduceMotion = enabled;
+      isMotionReduced = enabled;
     });
     AccessibilityInfo.addEventListener('reduceMotionChanged', (enabled) => {
-      reduceMotion = enabled;
+      isMotionReduced = enabled;
     });
   }
-  return reduceMotion;
+  return isMotionReduced;
 }
 
 /**
@@ -60,12 +60,12 @@ export function useAnimatedTo({
 
   useEffect(() => {
     // Read on mount too: the first answer comes late, and the first animation needs it.
-    const instant = prefersReducedMotion();
+    const isInstant = prefersReducedMotion();
     if (target.current === toValue) return;
     target.current = toValue;
     const animation = Animated.timing(value, {
-      delay: instant ? 0 : delay,
-      duration: instant ? 0 : durationMs,
+      delay: isInstant ? 0 : delay,
+      duration: isInstant ? 0 : durationMs,
       easing: easeOutStrong,
       toValue,
       // react-native-web has no native driver and warns when asked for it.
@@ -88,9 +88,9 @@ export function usePresence(open: boolean, { enter, exit }: { enter: Duration; e
   const enterMs = durations[enter];
   const exitMs = durations[exit];
   const [progress] = useState(() => new Animated.Value(open ? 1 : 0));
-  const [present, setPresent] = useState(open);
+  const [isPresent, setPresent] = useState(open);
   const target = useRef(open);
-  if (open && !present) setPresent(true);
+  if (open && !isPresent) setPresent(true);
 
   useEffect(() => {
     // Read on mount, as in `useAnimatedTo`: the popup reads it as it opens.
@@ -109,7 +109,7 @@ export function usePresence(open: boolean, { enter, exit }: { enter: Duration; e
     return () => animation.stop();
   }, [enterMs, exitMs, open, progress]);
 
-  return { present, progress };
+  return { present: isPresent, progress };
 }
 
 /** `--scale-enter`: where a dialog or popup grows from, and shrinks back to. */

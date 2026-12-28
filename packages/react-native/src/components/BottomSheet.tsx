@@ -214,9 +214,14 @@ function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
 }
 
 function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
-  const showCloseButton = use(BottomSheetCloseButtonContext);
+  const hasCloseButton = use(BottomSheetCloseButtonContext);
 
-  return <View className={cn(styles.header({ showCloseButton }), className)} {...props} />;
+  return (
+    <View
+      className={cn(styles.header({ showCloseButton: hasCloseButton }), className)}
+      {...props}
+    />
+  );
 }
 
 /**
@@ -247,9 +252,9 @@ function BottomSheetRoot({
   snapPoints,
   ...props
 }: BottomSheetProps) {
-  const [open, setOpen] = useControllableState(props.open, defaultOpen, onOpenChange);
+  const [isOpen, setOpen] = useControllableState(props.open, defaultOpen, onOpenChange);
   // An empty list is no snap points, as Expo UI reads it.
-  const value = { open, setOpen, snapPoints: snapPoints?.length ? snapPoints : undefined };
+  const value = { open: isOpen, setOpen, snapPoints: snapPoints?.length ? snapPoints : undefined };
 
   return <BottomSheetContext value={value}>{children}</BottomSheetContext>;
 }

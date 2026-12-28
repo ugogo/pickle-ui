@@ -136,11 +136,11 @@ export const Default: StoryDefinition = {
 /** Stays open, and ignores Escape and the backdrop, until the request settles. */
 export const Pending: StoryDefinition = {
   render: () => {
-    const [open, setOpen] = React.useState(false);
-    const [pending, setPending] = React.useState(false);
+    const [isOpen, setOpen] = React.useState(false);
+    const [isPending, setPending] = React.useState(false);
 
     return (
-      <AlertDialog onOpenChange={(next) => pending || setOpen(next)} open={open}>
+      <AlertDialog onOpenChange={(next) => isPending || setOpen(next)} open={isOpen}>
         <AlertDialog.Trigger render={<Button variant="outline-destructive" />}>
           Delete
         </AlertDialog.Trigger>
@@ -152,11 +152,11 @@ export const Pending: StoryDefinition = {
             </AlertDialog.Description>
           </AlertDialog.Header>
           <AlertDialog.Footer>
-            <AlertDialog.Close disabled={pending} render={<Button variant="outline" />}>
+            <AlertDialog.Close disabled={isPending} render={<Button variant="outline" />}>
               Cancel
             </AlertDialog.Close>
             <Button
-              disabled={pending}
+              disabled={isPending}
               onClick={async () => {
                 setPending(true);
 
@@ -169,7 +169,7 @@ export const Pending: StoryDefinition = {
               }}
               variant="destructive"
             >
-              {pending ? 'Deleting…' : 'Delete project'}
+              {isPending ? 'Deleting…' : 'Delete project'}
             </Button>
           </AlertDialog.Footer>
         </AlertDialog.Content>

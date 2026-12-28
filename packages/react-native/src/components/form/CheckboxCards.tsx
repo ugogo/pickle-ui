@@ -48,12 +48,12 @@ export type CheckboxCardsProps = React.ComponentProps<typeof View> & {
 };
 
 function CheckboxCardsIndicator(props: CheckboxCardsIndicatorProps) {
-  const checked = use(CheckboxCardsItemContext);
+  const isChecked = use(CheckboxCardsItemContext);
 
   // The card fades when disabled and shows the error, so the box stays plain.
   return (
     <CheckboxBox
-      checked={checked}
+      checked={isChecked}
       disabled={false}
       indeterminate={false}
       invalid={false}
@@ -75,15 +75,19 @@ function CheckboxCardsItem({
   const group = use(CheckboxCardsContext);
   if (!group) throw new Error('CheckboxCards.Item must be inside a CheckboxCards.');
 
-  const checked = group.value.includes(value);
-  const disabled = group.disabled || Boolean(props.disabled);
+  const isChecked = group.value.includes(value);
+  const isDisabled = group.disabled || Boolean(props.disabled);
 
   return (
-    <CheckboxCardsItemContext value={checked}>
+    <CheckboxCardsItemContext value={isChecked}>
       <Pressable
-        aria-checked={checked}
+        aria-checked={isChecked}
         className={cn(
-          styles.item({ checked, disabled, invalid: invalid || group.invalid }),
+          styles.item({
+            checked: isChecked,
+            disabled: isDisabled,
+            invalid: invalid || group.invalid,
+          }),
           className,
         )}
         hitSlop={optionCardHitSlop}
@@ -94,9 +98,9 @@ function CheckboxCardsItem({
         role="checkbox"
         {...props}
         // After the spread, so the group's `disabled` reaches the item.
-        disabled={disabled}
+        disabled={isDisabled}
       >
-        <OptionCardContent checked={checked} invalid={invalid || group.invalid}>
+        <OptionCardContent checked={isChecked} invalid={invalid || group.invalid}>
           {children}
         </OptionCardContent>
       </Pressable>

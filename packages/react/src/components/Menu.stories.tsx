@@ -232,8 +232,8 @@ export const WithGroupsAndSubmenu: StoryDefinition = {
 
 export const WithCheckboxAndRadioItems: StoryDefinition = {
   render: () => {
-    const [showStatusBar, setShowStatusBar] = React.useState(true);
-    const [showActivity, setShowActivity] = React.useState(false);
+    const [hasStatusBar, setStatusBar] = React.useState(true);
+    const [hasActivity, setActivity] = React.useState(false);
     const [theme, setTheme] = React.useState('system');
 
     return (
@@ -242,10 +242,10 @@ export const WithCheckboxAndRadioItems: StoryDefinition = {
         <Menu.Content className="w-56">
           <Menu.Group>
             <Menu.GroupLabel>Panels</Menu.GroupLabel>
-            <Menu.CheckboxItem checked={showStatusBar} onCheckedChange={setShowStatusBar}>
+            <Menu.CheckboxItem checked={hasStatusBar} onCheckedChange={setStatusBar}>
               Status bar
             </Menu.CheckboxItem>
-            <Menu.CheckboxItem checked={showActivity} onCheckedChange={setShowActivity}>
+            <Menu.CheckboxItem checked={hasActivity} onCheckedChange={setActivity}>
               Activity panel
             </Menu.CheckboxItem>
           </Menu.Group>

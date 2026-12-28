@@ -198,7 +198,7 @@ export const SnapPoints: StoryDefinition = {
  */
 export const WithForm: StoryDefinition = {
   render: () => {
-    const [open, setOpen] = React.useState(false);
+    const [isOpen, setOpen] = React.useState(false);
     const form = useForm({
       defaultValues: { name: 'Ada Lovelace', username: 'ada' },
       resolver: zodResolver(
@@ -216,7 +216,7 @@ export const WithForm: StoryDefinition = {
           // Drops the edits a cancel left.
           if (nextOpen) form.reset();
         }}
-        open={open}
+        open={isOpen}
       >
         <BottomSheet.Trigger render={<Button variant="outline" />}>
           Edit profile

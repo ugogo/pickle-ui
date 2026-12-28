@@ -35,11 +35,11 @@ export type RadioCardsProps<Value extends string = string> = RadioGroupProps<Val
 };
 
 function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) {
-  const checked = use(RadioCardsItemContext);
+  const isChecked = use(RadioCardsItemContext);
 
   return (
-    <View className={cn(radio.item({ checked, size: 'md' }), className)} {...props}>
-      <Pop visible={checked}>
+    <View className={cn(radio.item({ checked: isChecked, size: 'md' }), className)} {...props}>
+      <Pop visible={isChecked}>
         <View className={radio.indicator({ size: 'md' })} />
       </Pop>
     </View>
@@ -56,18 +56,22 @@ function RadioCardsItem({
   ...props
 }: RadioCardsItemProps) {
   const group = use(RadioGroupContext);
-  const groupInvalid = use(RadioGroupInvalidContext);
+  const isGroupInvalid = use(RadioGroupInvalidContext);
   if (!group) throw new Error('RadioCards.Item must be inside a RadioCards.');
 
-  const checked = group.value === value;
-  const disabled = group.disabled || Boolean(props.disabled);
+  const isChecked = group.value === value;
+  const isDisabled = group.disabled || Boolean(props.disabled);
 
   return (
-    <RadioCardsItemContext value={checked}>
+    <RadioCardsItemContext value={isChecked}>
       <Pressable
-        aria-checked={checked}
+        aria-checked={isChecked}
         className={cn(
-          styles.item({ checked, disabled, invalid: invalid || groupInvalid }),
+          styles.item({
+            checked: isChecked,
+            disabled: isDisabled,
+            invalid: invalid || isGroupInvalid,
+          }),
           className,
         )}
         hitSlop={optionCardHitSlop}
@@ -78,9 +82,9 @@ function RadioCardsItem({
         role="radio"
         {...props}
         // After the spread, so the group's `disabled` reaches the item.
-        disabled={disabled}
+        disabled={isDisabled}
       >
-        <OptionCardContent checked={checked} invalid={invalid || groupInvalid}>
+        <OptionCardContent checked={isChecked} invalid={invalid || isGroupInvalid}>
           {children}
         </OptionCardContent>
       </Pressable>

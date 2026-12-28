@@ -188,7 +188,7 @@ export const WithTextarea: StoryDefinition = {
  */
 export const InForm: StoryDefinition = {
   render: () => {
-    const [visible, setVisible] = React.useState(false);
+    const [isVisible, setVisible] = React.useState(false);
     const form = useForm({
       defaultValues: { password: '' },
       resolver: zodResolver(
@@ -202,13 +202,13 @@ export const InForm: StoryDefinition = {
           <Form.InputGroup>
             <Form.InputGroup.Input
               autoComplete="new-password"
-              type={visible ? 'text' : 'password'}
+              type={isVisible ? 'text' : 'password'}
             />
             <Form.InputGroup.Button
-              aria-label={visible ? 'Hide password' : 'Show password'}
-              onClick={() => setVisible(!visible)}
+              aria-label={isVisible ? 'Hide password' : 'Show password'}
+              onClick={() => setVisible(!isVisible)}
             >
-              <Form.InputGroup.Icon icon={visible ? IconEyeOff : IconEye} />
+              <Form.InputGroup.Icon icon={isVisible ? IconEyeOff : IconEye} />
             </Form.InputGroup.Button>
           </Form.InputGroup>
         </Form.Field>

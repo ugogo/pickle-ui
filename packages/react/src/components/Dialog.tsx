@@ -87,11 +87,11 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
 }
 
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
-  const showCloseButton = React.use(DialogCloseButtonContext);
+  const hasCloseButton = React.use(DialogCloseButtonContext);
 
   return (
     <div
-      className={cn(styles.header({ showCloseButton }), className)}
+      className={cn(styles.header({ showCloseButton: hasCloseButton }), className)}
       data-slot="dialog-header"
       {...props}
     />

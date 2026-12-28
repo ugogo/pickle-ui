@@ -147,9 +147,9 @@ describe('InputGroup', () => {
       </InputGroup>,
     );
 
-    const event = fireEvent.mouseDown(screen.getByText('Recent searches'));
+    const isDefaultAllowed = fireEvent.mouseDown(screen.getByText('Recent searches'));
 
-    expect(event).toBe(true);
+    expect(isDefaultAllowed).toBe(true);
     expect(screen.getByRole('textbox', { name: 'Search' })).not.toHaveFocus();
   });
 
