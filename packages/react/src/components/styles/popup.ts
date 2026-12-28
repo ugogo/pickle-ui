@@ -30,7 +30,7 @@ const popup = {
     // Forced colors drop the highlight's fill.
     'forced-colors:data-highlighted:outline-2',
     'forced-colors:data-highlighted:outline-solid',
-    'data-disabled:pointer-events-none data-disabled:opacity-50',
+    'data-disabled:pointer-events-none data-disabled:opacity-disabled',
   ),
   /** The icons of a row whose component has no `Icon` part. */
   itemIcons: cn(

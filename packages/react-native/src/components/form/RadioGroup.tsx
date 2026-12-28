@@ -12,7 +12,7 @@ const radioGroup = tv({
     base: 'gap-2',
     control: 'border-input bg-background items-center justify-center rounded-full border',
     indicator: 'bg-primary rounded-full',
-    item: 'disabled:opacity-64',
+    item: 'disabled:opacity-disabled',
     // The label is measured at the row's full width unless it shrinks.
     label: 'shrink',
   },

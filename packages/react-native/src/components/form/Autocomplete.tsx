@@ -44,7 +44,7 @@ const autocomplete = tv({
     // 32pt rows, as in `Menu`: the exception to the 44pt target (AGENTS.md, Touch targets).
     item: [
       'flex-row items-center gap-2 rounded-sm px-2 py-1.5',
-      'active:bg-accent disabled:opacity-50',
+      'active:bg-accent disabled:opacity-disabled',
     ],
     itemLabel: 'text-foreground shrink font-sans text-sm font-medium',
     list: 'shrink grow-0',

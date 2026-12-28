@@ -143,7 +143,7 @@ describe('Button', () => {
     const link = screen.getByRole('link', { name: 'Documentation' });
     expect(link).toHaveAttribute('aria-disabled', 'true');
     expect(link).toHaveAttribute('tabindex', '-1');
-    expect(link).toHaveClass('aria-disabled:pointer-events-none', 'aria-disabled:opacity-64');
+    expect(link).toHaveClass('aria-disabled:pointer-events-none', 'aria-disabled:opacity-disabled');
     expect(fireEvent.click(link)).toBe(false);
   });
 

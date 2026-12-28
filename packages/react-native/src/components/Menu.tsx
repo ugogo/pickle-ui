@@ -52,7 +52,7 @@ const menu = tv({
     // 32pt rows, as on the web: the exception to the 44pt target (AGENTS.md, Touch targets).
     item: [
       'flex-row items-center gap-2 rounded-sm px-2 py-1.5',
-      'active:bg-accent disabled:opacity-50',
+      'active:bg-accent disabled:opacity-disabled',
     ],
     label: 'text-foreground shrink font-sans text-sm font-medium',
     // Native only: catches the presses outside the menu. On the web, Radix does.

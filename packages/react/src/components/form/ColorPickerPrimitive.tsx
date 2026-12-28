@@ -48,7 +48,7 @@ const colorPicker = tv({
   },
   variants: {
     disabled: {
-      true: { area: 'pointer-events-none opacity-50', swatch: 'opacity-50' },
+      true: { area: 'pointer-events-none opacity-disabled', swatch: 'opacity-disabled' },
     },
   },
 });

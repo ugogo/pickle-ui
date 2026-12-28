@@ -12,7 +12,7 @@ import { FormLabel } from './FormLabel';
 // Right-to-left swaps the side borders but not the rotation, so the check stays `ltr`.
 const checkbox = tv({
   slots: {
-    base: 'disabled:opacity-64',
+    base: 'disabled:opacity-disabled',
     box: [
       'border-input bg-background items-center justify-center rounded-xs border',
       'shadow-xs shadow-black/5',

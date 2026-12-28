@@ -199,6 +199,6 @@ describe('Tabs', () => {
 
     const tab = screen.getByRole('tab', { name: 'Settings' });
     expect(tab).toHaveAttribute('data-disabled');
-    expect(tab).toHaveClass('opacity-64');
+    expect(tab).toHaveClass('opacity-disabled');
   });
 });
