@@ -2,6 +2,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { cn } from '../lib/utils';
 import { Text, type TextProps } from './Text';
 
 const alert = tv({
@@ -72,14 +73,14 @@ type AlertProps = Pick<VariantProps<typeof alert>, 'variant'> & React.ComponentP
 type AlertTitleProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
 
 function AlertAction({ className, ...props }: AlertActionProps) {
-  return <div className={styles.action({ className })} data-slot="alert-action" {...props} />;
+  return <div className={cn(styles.action(), className)} data-slot="alert-action" {...props} />;
 }
 
 function AlertDescription({ className, truncate, ...props }: AlertDescriptionProps) {
   return (
     <Text
       as="div"
-      className={styles.description({ className, truncate })}
+      className={cn(styles.description({ truncate }), className)}
       data-slot="alert-description"
       tone="muted"
       truncate={truncate}
@@ -96,14 +97,14 @@ function AlertDescription({ className, truncate, ...props }: AlertDescriptionPro
  */
 function AlertIcon({ className, ...props }: AlertIconProps) {
   return (
-    <div aria-hidden className={styles.icon({ className })} data-slot="alert-icon" {...props} />
+    <div aria-hidden className={cn(styles.icon(), className)} data-slot="alert-icon" {...props} />
   );
 }
 
 function AlertRoot({ className, variant = 'default', ...props }: AlertProps) {
   return (
     <div
-      className={styles.base({ className, variant })}
+      className={cn(styles.base({ variant }), className)}
       data-slot="alert"
       data-variant={variant}
       {...props}
@@ -115,7 +116,7 @@ function AlertTitle({ className, weight, ...props }: AlertTitleProps) {
   return (
     <Text
       as="div"
-      className={styles.title({ className, weight })}
+      className={cn(styles.title({ weight }), className)}
       data-slot="alert-title"
       variant="body"
       weight={weight}

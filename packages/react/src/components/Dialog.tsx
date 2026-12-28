@@ -78,11 +78,11 @@ function DialogDescription({ className, ...props }: DialogDescriptionProps) {
 }
 
 function DialogFooter({ className, ...props }: DialogFooterProps) {
-  return <div className={styles.footer({ className })} data-slot="dialog-footer" {...props} />;
+  return <div className={cn(styles.footer(), className)} data-slot="dialog-footer" {...props} />;
 }
 
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
-  return <div className={styles.header({ className })} data-slot="dialog-header" {...props} />;
+  return <div className={cn(styles.header(), className)} data-slot="dialog-header" {...props} />;
 }
 
 /**
@@ -90,7 +90,7 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
  * and footer in view and scrolls the panel.
  */
 function DialogPanel({ className, ...props }: DialogPanelProps) {
-  return <div className={styles.panel({ className })} data-slot="dialog-panel" {...props} />;
+  return <div className={cn(styles.panel(), className)} data-slot="dialog-panel" {...props} />;
 }
 
 function DialogRoot({ ...props }: DialogProps) {

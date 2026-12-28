@@ -124,7 +124,7 @@ function InputGroupAddon({
   return (
     <Pressable
       accessible={false}
-      className={styles.addon({ align, className })}
+      className={cn(styles.addon({ align }), className)}
       onPress={(event) => {
         onPress?.(event);
         [...group.inputs.values()].find(Boolean)?.focus();
@@ -179,13 +179,15 @@ function InputGroupInput({
 
   return (
     <Input
-      className={styles.input({
+      className={cn(
+        styles.input({
+          divided,
+          hasInlineEnd: group.hasInlineEnd,
+          hasInlineStart: group.hasInlineStart,
+          size,
+        }),
         className,
-        divided,
-        hasInlineEnd: group.hasInlineEnd,
-        hasInlineStart: group.hasInlineStart,
-        size,
-      })}
+      )}
       disabled={disabled}
       invalid={invalid}
       ref={composeRefs(ref, (input) => {
@@ -264,7 +266,7 @@ function InputGroupRoot({ children, className, onBlur, onFocus, ...props }: Inpu
 }
 
 function InputGroupText({ className, ...props }: InputGroupTextProps) {
-  return <Text className={styles.text({ className })} numberOfLines={1} {...props} />;
+  return <Text className={cn(styles.text(), className)} numberOfLines={1} {...props} />;
 }
 
 /** Splits the group's direct children by `align`, since React Native has no CSS `order`. */

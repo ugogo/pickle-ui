@@ -1,6 +1,7 @@
 import { Children, useEffect } from 'react';
 import { AccessibilityInfo, Platform, Text } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 
 const formError = tv({
@@ -29,7 +30,7 @@ export function FormError({ className, ...props }: FormErrorProps) {
   return (
     <Text
       accessibilityLiveRegion="polite"
-      className={styles.base({ className })}
+      className={cn(styles.base(), className)}
       role="alert"
       {...props}
     />

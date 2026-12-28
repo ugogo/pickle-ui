@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { layout } from '../helpers/layout';
 
@@ -41,7 +42,7 @@ export function Flex({
 }: FlexProps) {
   return (
     <View
-      className={flex({ align, className, direction, gap, gapX, gapY, justify, wrap })}
+      className={cn(flex({ align, direction, gap, gapX, gapY, justify, wrap }), className)}
       {...props}
     />
   );

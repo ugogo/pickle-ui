@@ -2,6 +2,7 @@ import { tabsStyles } from '@pickle-ui/core/styles/tabs';
 import { createContext, type RefObject, use, useEffect, useRef } from 'react';
 import { Pressable, ScrollView, Text, View, type ViewInstance } from 'react-native';
 
+import { cn } from '../lib/cn';
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { labelText } from './helpers/labelText';
@@ -72,8 +73,8 @@ function TabsCount({ children, className, labelClassName, ...props }: TabsCountP
   const selected = use(TabSelectedContext);
 
   return (
-    <View className={styles.count({ className, selected })} {...props}>
-      <Text className={styles.countLabel({ className: labelClassName, selected })}>{children}</Text>
+    <View className={cn(styles.count({ selected }), className)} {...props}>
+      <Text className={cn(styles.countLabel({ selected }), labelClassName)}>{children}</Text>
     </View>
   );
 }
@@ -90,12 +91,12 @@ function TabsList({ className, contentContainerClassName, ref, style, ...props }
 
   return (
     <TabStripContext value={strip}>
-      <View className={styles.list({ className })} ref={list} style={style}>
+      <View className={cn(styles.list(), className)} ref={list} style={style}>
         <ScrollView
-          contentContainerClassName={styles.listContent({
-            className: contentContainerClassName,
-            orientation,
-          })}
+          contentContainerClassName={cn(
+            styles.listContent({ orientation }),
+            contentContainerClassName,
+          )}
           data-orientation={orientation}
           horizontal={horizontal}
           ref={composeRefs(ref, scroll)}
@@ -117,7 +118,7 @@ function TabsPanel({ className, value, ...props }: TabsPanelProps) {
   const selected = use(TabsValueContext);
   if (selected !== value) return null;
 
-  return <View className={styles.panel({ className })} role="tabpanel" {...props} />;
+  return <View className={cn(styles.panel(), className)} role="tabpanel" {...props} />;
 }
 
 function TabsRoot({
@@ -165,7 +166,7 @@ function TabsTab({
   return (
     <Pressable
       aria-selected={active}
-      className={styles.tab({ className, disabled: Boolean(disabled), selected: active })}
+      className={cn(styles.tab({ disabled: Boolean(disabled), selected: active }), className)}
       // For inspection, as Base UI sets them on the web.
       data-active={active || undefined}
       data-disabled={disabled || undefined}
@@ -180,7 +181,7 @@ function TabsTab({
       {...props}
     >
       <TabSelectedContext value={active}>
-        {labelText(children, styles.tabLabel({ className: labelClassName, selected: active }))}
+        {labelText(children, cn(styles.tabLabel({ selected: active }), labelClassName))}
       </TabSelectedContext>
     </Pressable>
   );

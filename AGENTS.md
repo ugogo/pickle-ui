@@ -125,10 +125,9 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Styling**:
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
   - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native, with a slot per part, even for a single one. The outer one is `base`, the name `tv` gives it. Only one or two classes on an unnamed element stay inline.
-    - Call it once at the top of the module (`const styles = card()`), then `styles.header({ className })` in each part, with the variants that part reads: `styles.popup({ size })`.
+    - Call it once at the top of the module (`const styles = card()`), then `cn(styles.header(), className)` in each part. The slot call takes only the variants that part reads: `cn(styles.popup({ size }), className)`. Never pass it `className`: `tv` rejects the function a Base UI part accepts.
     - Without slots, `tv` returns a string. Only `textVariants`, native `Text` and the layout components (`Flex`, web `Grid`, which extend `layout`) do.
-    - Join two slots on one element with `cn`: `cn(styles.base(), styles.label(), className)`.
-    - On a Base UI part, `className` can be a function, which `tv` rejects: use `cn(styles.title(), className)`.
+    - Join two slots on one element the same way: `cn(styles.base(), styles.label(), className)`.
     - A class a prop or state turns on is a variant, not a condition in `cn`. An omitted boolean variant gets its `false` classes.
     - Later variants win, in the order oxlint sorts their names. `className` wins over all of them.
     - oxlint doesn't check the classes of a slot in `compoundVariants`.

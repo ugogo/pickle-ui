@@ -6,6 +6,7 @@ import {
 } from 'react-hook-form';
 import { View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { FormSubmitContext } from './Form.context';
 
@@ -47,7 +48,7 @@ export function FormRoot<FormValues extends FieldValues = FieldValues, Output = 
   return (
     <FormProvider {...form}>
       <FormSubmitContext value={submit}>
-        <View className={styles.base({ className })} {...props} />
+        <View className={cn(styles.base(), className)} {...props} />
       </FormSubmitContext>
     </FormProvider>
   );

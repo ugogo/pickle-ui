@@ -1,5 +1,6 @@
 import { Animated, Pressable, View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { useAnimatedTo } from '../helpers/motion';
 import { Pop } from '../helpers/Pop';
@@ -103,10 +104,10 @@ export function Checkbox({
   return (
     <Pressable
       aria-checked={indeterminate ? 'mixed' : isChecked}
-      className={styles.base({
-        className: label ? classNames?.field : undefined,
-        labelled: Boolean(label),
-      })}
+      className={cn(
+        styles.base({ labelled: Boolean(label) }),
+        label ? classNames?.field : undefined,
+      )}
       disabled={disabled}
       hitSlop={label ? fieldHitSlop[size] : boxHitSlop[size]}
       onPress={(event) => {
@@ -126,7 +127,7 @@ export function Checkbox({
         size={size}
       />
       {label ? (
-        <FormLabel className={styles.label({ className: classNames?.label })}>{label}</FormLabel>
+        <FormLabel className={cn(styles.label(), classNames?.label)}>{label}</FormLabel>
       ) : null}
     </Pressable>
   );
@@ -168,12 +169,10 @@ export function CheckboxBox({
 
   return (
     <View
-      className={styles.box({
+      className={cn(
+        styles.box({ flat: checked || indeterminate || invalid || disabled, invalid, size }),
         className,
-        flat: checked || indeterminate || invalid || disabled,
-        invalid,
-        size,
-      })}
+      )}
       {...props}
     >
       <Animated.View
@@ -195,12 +194,12 @@ export function CheckboxBox({
             className={styles.tick()}
             style={{ height: side, transform: [{ translateX: contentX }], width: side }}
           >
-            <View className={styles.check({ className: indicatorClassName, size })} />
+            <View className={cn(styles.check({ size }), indicatorClassName)} />
           </Animated.View>
         </Animated.View>
       </Animated.View>
       <Pop visible={indeterminate}>
-        <View className={styles.minus({ className: indicatorClassName, size })} />
+        <View className={cn(styles.minus({ size }), indicatorClassName)} />
       </Pop>
     </View>
   );

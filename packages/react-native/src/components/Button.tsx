@@ -105,7 +105,7 @@ function ButtonRoot({
           ) : null}
           <IconLook
             icon={styles.icon({ loading })}
-            label={styles.label({ className: labelClassName, loading, pressed })}
+            label={cn(styles.label({ loading, pressed }), labelClassName)}
           >
             {children}
           </IconLook>

@@ -2,6 +2,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
+import { cn } from '../lib/utils';
 
 const textVariants = tv({
   // Breaks a word only when it is longer than the line: a long name, an email.
@@ -62,18 +63,15 @@ function Text({ as, className, tone, truncate, variant = 'body', weight, ...prop
 
   return (
     <Component
-      className={textVariants({
+      className={cn(
+        textVariants({ tone, truncate: truncate && !isInline, variant, weight }),
         // An inline box has no width to cut its text at, and a clamp would make it a block. `clip`
         // keeps its baseline, unlike `hidden`.
-        className: [
-          truncate && isInline && 'inline-block max-w-full min-w-0 truncate overflow-clip',
-          className,
-        ],
-        tone,
-        truncate: truncate && !isInline,
-        variant,
-        weight,
-      })}
+        truncate &&
+          isInline &&
+          'inline-block max-w-full min-w-0 overflow-clip text-nowrap text-ellipsis',
+        className,
+      )}
       data-slot="text"
       data-tone={tone}
       data-truncate={truncate ? '' : undefined}

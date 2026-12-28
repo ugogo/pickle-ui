@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { flattenChildren } from '../helpers/flattenChildren';
 import { layout, type LayoutAlign, type LayoutGap, type LayoutJustify } from '../helpers/layout';
@@ -103,12 +104,9 @@ export function Grid({
   const vertical = align ?? placeItems;
 
   return (
-    <View
-      className={styles.base({ className: [layout({ gapY }), className], placeContent })}
-      {...props}
-    >
+    <View className={cn(styles.base({ placeContent }), layout({ gapY }), className)} {...props}>
       {Array.from({ length: rowCount }, (_, row) => (
-        <View className={styles.row({ className: layout({ gapX }), placeContent })} key={row}>
+        <View className={cn(styles.row({ placeContent }), layout({ gapX }))} key={row}>
           {Array.from({ length: columnCount }, (_, column) => (
             <View className={styles.cell({ horizontal: placeItems, vertical })} key={column}>
               {items[byColumn ? column * rowCount + row : row * columnCount + column]}

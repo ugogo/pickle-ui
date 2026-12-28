@@ -152,7 +152,7 @@ type DrawerVariant = NonNullable<VariantProps<typeof drawerVariants>['variant']>
 function DrawerBackdrop({ className, ...props }: DrawerBackdropProps) {
   return (
     <DrawerPrimitive.Backdrop
-      className={styles.backdrop({ className })}
+      className={cn(styles.backdrop(), className)}
       data-slot="drawer-backdrop"
       {...props}
     />
@@ -217,11 +217,11 @@ function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
 }
 
 function DrawerFooter({ className, ...props }: DrawerFooterProps) {
-  return <div className={styles.footer({ className })} data-slot="drawer-footer" {...props} />;
+  return <div className={cn(styles.footer(), className)} data-slot="drawer-footer" {...props} />;
 }
 
 function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
-  return <div className={styles.header({ className })} data-slot="drawer-header" {...props} />;
+  return <div className={cn(styles.header(), className)} data-slot="drawer-header" {...props} />;
 }
 
 /**

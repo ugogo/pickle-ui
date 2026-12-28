@@ -46,7 +46,7 @@ function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
 }
 
 function AvatarGroup({ className, ...props }: AvatarGroupProps) {
-  return <div className={styles.group({ className })} data-slot="avatar-group" {...props} />;
+  return <div className={cn(styles.group(), className)} data-slot="avatar-group" {...props} />;
 }
 
 function AvatarImage({ className, ...props }: AvatarImageProps) {

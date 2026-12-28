@@ -1,6 +1,7 @@
 import { createContext, use } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
@@ -53,7 +54,7 @@ function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) 
   const checked = use(RadioCardsItemContext);
 
   return (
-    <View className={styles.indicator({ checked, className })} {...props}>
+    <View className={cn(styles.indicator({ checked }), className)} {...props}>
       <Pop visible={checked}>
         <View className={styles.indicatorDot()} />
       </Pop>
@@ -81,7 +82,7 @@ function RadioCardsItem({
     <RadioCardsItemContext value={checked}>
       <Pressable
         aria-checked={checked}
-        className={styles.item({ checked, className, invalid: invalid || groupInvalid })}
+        className={cn(styles.item({ checked, invalid: invalid || groupInvalid }), className)}
         hitSlop={optionCardHitSlop}
         onPress={(event) => {
           onPress?.(event);

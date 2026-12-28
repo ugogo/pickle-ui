@@ -1,6 +1,7 @@
 import { cardStyles } from '@pickle-ui/core/styles/card';
 import { View } from 'react-native';
 
+import { cn } from '../lib/cn';
 import { Text, type TextProps } from './Text';
 
 const styles = cardStyles();
@@ -13,29 +14,29 @@ export type CardProps = React.ComponentProps<typeof View>;
 export type CardTitleProps = Omit<TextProps, 'tone' | 'variant'>;
 
 function CardContent({ className, ...props }: CardContentProps) {
-  return <View className={styles.content({ className })} {...props} />;
+  return <View className={cn(styles.content(), className)} {...props} />;
 }
 
 function CardDescription({ className, ...props }: CardDescriptionProps) {
   return (
-    <Text className={styles.description({ className })} tone="muted" variant="body" {...props} />
+    <Text className={cn(styles.description(), className)} tone="muted" variant="body" {...props} />
   );
 }
 
 function CardFooter({ className, ...props }: CardFooterProps) {
-  return <View className={styles.footer({ className })} {...props} />;
+  return <View className={cn(styles.footer(), className)} {...props} />;
 }
 
 function CardHeader({ className, ...props }: CardHeaderProps) {
-  return <View className={styles.header({ className })} {...props} />;
+  return <View className={cn(styles.header(), className)} {...props} />;
 }
 
 function CardRoot({ className, ...props }: CardProps) {
-  return <View className={styles.base({ className })} {...props} />;
+  return <View className={cn(styles.base(), className)} {...props} />;
 }
 
 function CardTitle({ className, ...props }: CardTitleProps) {
-  return <Text className={styles.title({ className })} variant="h3" {...props} />;
+  return <Text className={cn(styles.title(), className)} variant="h3" {...props} />;
 }
 
 /** A framed surface for one subject: a title, its content and a footer. */

@@ -18,6 +18,7 @@ import {
   type ViewInstance,
 } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { Button } from '../Button';
 import { AnchoredPopup } from '../helpers/AnchoredPopup';
@@ -158,7 +159,7 @@ function AutocompleteContent({
       <AutocompleteContext key={name} value={context}>
         <AnchoredPopup
           anchorRef={context.anchorRef}
-          className={styles.content({ className })}
+          className={cn(styles.content(), className)}
           {...props}
         >
           {children}
@@ -174,7 +175,7 @@ function AutocompleteEmpty({ children, className, ...props }: AutocompleteEmptyP
   if (matches.length > 0) return null;
 
   return (
-    <LiveText className={styles.empty({ className })} {...props}>
+    <LiveText className={cn(styles.empty(), className)} {...props}>
       {children}
     </LiveText>
   );
@@ -189,7 +190,7 @@ function AutocompleteGroup({ items = NO_ITEMS, ...props }: AutocompleteGroupProp
 }
 
 function AutocompleteGroupLabel({ className, ...props }: AutocompleteGroupLabelProps) {
-  return <Text className={styles.groupLabel({ className })} {...props} />;
+  return <Text className={cn(styles.groupLabel(), className)} {...props} />;
 }
 
 function AutocompleteInput({
@@ -209,7 +210,7 @@ function AutocompleteInput({
   const isDisabled = disabled || context.disabled;
 
   return (
-    <View className={styles.inputGroup({ className })} ref={context.anchorRef}>
+    <View className={cn(styles.inputGroup(), className)} ref={context.anchorRef}>
       <Input
         aria-expanded={isOpen}
         autoCorrect={false}
@@ -268,7 +269,7 @@ function AutocompleteItem({
 
   return (
     <Pressable
-      className={styles.item({ className })}
+      className={cn(styles.item(), className)}
       onPress={(event) => {
         setText(toText(value));
         setOpen(false);
@@ -295,8 +296,8 @@ function AutocompleteList({
 
   return (
     <ScrollView
-      className={styles.list({ className })}
-      contentContainerClassName={styles.listContent({ className: contentContainerClassName })}
+      className={cn(styles.list(), className)}
+      contentContainerClassName={cn(styles.listContent(), contentContainerClassName)}
       // Any press in the list keeps the keyboard up, a group label's too.
       keyboardShouldPersistTaps="always"
       role="list"
@@ -320,12 +321,12 @@ function AutocompleteRoot<Item>({ children, ...props }: AutocompleteProps<Item>)
 }
 
 function AutocompleteSeparator({ className, ...props }: AutocompleteSeparatorProps) {
-  return <View className={styles.separator({ className })} role="separator" {...props} />;
+  return <View className={cn(styles.separator(), className)} role="separator" {...props} />;
 }
 
 function AutocompleteStatus({ children, className, ...props }: AutocompleteStatusProps) {
   return (
-    <LiveText className={styles.status({ className })} {...props}>
+    <LiveText className={cn(styles.status(), className)} {...props}>
       {children}
     </LiveText>
   );

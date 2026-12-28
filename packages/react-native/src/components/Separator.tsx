@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 
 const separator = tv({
@@ -26,5 +27,7 @@ export type SeparatorProps = React.ComponentProps<typeof View> & {
  * separator trait, so they skip it like any non-focusable view.
  */
 export function Separator({ className, orientation = 'horizontal', ...props }: SeparatorProps) {
-  return <View className={styles.base({ className, orientation })} role="separator" {...props} />;
+  return (
+    <View className={cn(styles.base({ orientation }), className)} role="separator" {...props} />
+  );
 }

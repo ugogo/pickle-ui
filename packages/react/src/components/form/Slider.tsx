@@ -99,7 +99,7 @@ function SliderMarks({
   const ticks = Array.from({ length: tickCount }, (_, index) => trimFloat(min + index * step));
 
   return (
-    <div aria-hidden className={styles.marks({ className })} data-slot="slider-marks" {...props}>
+    <div aria-hidden className={cn(styles.marks(), className)} data-slot="slider-marks" {...props}>
       {ticks.map((tick, index) => {
         const showLabel = index % labelInterval === 0;
 
@@ -144,17 +144,17 @@ function SliderRoot({
     >
       {children}
       <SliderPrimitive.Control
-        className={styles.control({ className: classNames?.control })}
+        className={cn(styles.control(), classNames?.control)}
         data-slot="slider-control"
       >
         <SliderPrimitive.Track
-          className={styles.track({ className: classNames?.track })}
+          className={cn(styles.track(), classNames?.track)}
           data-slot="slider-track"
           style={trackStyle}
         >
           {indicator ? (
             <SliderPrimitive.Indicator
-              className={styles.indicator({ className: classNames?.indicator })}
+              className={cn(styles.indicator(), classNames?.indicator)}
               data-slot="slider-indicator"
             />
           ) : null}
@@ -164,7 +164,7 @@ function SliderRoot({
               // A string, not a function: a Server Component can't pass one to Base UI.
               aria-label={ariaLabel && getThumbLabel(ariaLabel, index, thumbCount)}
               aria-labelledby={ariaLabelledBy}
-              className={styles.thumb({ className: classNames?.thumb })}
+              className={cn(styles.thumb(), classNames?.thumb)}
               data-slot="slider-thumb"
               getAriaLabel={getAriaLabel}
               getAriaValueText={getAriaValueText}

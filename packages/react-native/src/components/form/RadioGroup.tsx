@@ -1,6 +1,7 @@
 import { createContext, use, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { Pop } from '../helpers/Pop';
 import { useControllableState } from '../helpers/useControllableState';
@@ -95,10 +96,10 @@ function RadioGroupItem({
   return (
     <Pressable
       aria-checked={checked}
-      className={styles.item({
-        className: label ? classNames?.field : undefined,
-        labelled: Boolean(label),
-      })}
+      className={cn(
+        styles.item({ labelled: Boolean(label) }),
+        label ? classNames?.field : undefined,
+      )}
       hitSlop={label ? fieldHitSlop : controlHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
@@ -110,14 +111,17 @@ function RadioGroupItem({
       disabled={disabled}
     >
       <View
-        className={styles.control({ checked, className, invalid: invalid || groupInvalid, size })}
+        className={cn(
+          styles.control({ checked, invalid: invalid || groupInvalid, size }),
+          className,
+        )}
       >
         <Pop visible={checked}>
-          <View className={styles.indicator({ className: classNames?.indicator, size })} />
+          <View className={cn(styles.indicator({ size }), classNames?.indicator)} />
         </Pop>
       </View>
       {label ? (
-        <FormLabel className={styles.label({ className: classNames?.label })}>{label}</FormLabel>
+        <FormLabel className={cn(styles.label(), classNames?.label)}>{label}</FormLabel>
       ) : null}
     </Pressable>
   );
@@ -152,7 +156,7 @@ function RadioGroupRoot<Value extends string>({
 
   return (
     <RadioGroupContext value={context}>
-      <View className={styles.base({ className })} role="radiogroup" {...props} />
+      <View className={cn(styles.base(), className)} role="radiogroup" {...props} />
     </RadioGroupContext>
   );
 }

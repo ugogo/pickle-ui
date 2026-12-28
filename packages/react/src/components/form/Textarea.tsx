@@ -5,6 +5,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import * as React from 'react';
 
 import { tv } from '../../lib/tv';
+import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 
 const textarea = tv({
@@ -64,7 +65,7 @@ function Textarea({
       render={(controlProps: React.ComponentProps<'textarea'>) => (
         <textarea
           {...mergeProps(controlProps, props)}
-          className={styles.base({ className, framed: !unstyled, size })}
+          className={cn(styles.base({ framed: !unstyled, size }), className)}
           data-size={size}
           data-slot="textarea"
         />

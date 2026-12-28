@@ -2,6 +2,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
+import { cn } from '../../lib/utils';
 import { layout } from '../helpers/layout';
 
 // `extend` puts the `align` and `justify` classes after the place-* shorthands, which tailwind-merge
@@ -90,19 +91,10 @@ function Grid({
 
   return (
     <Component
-      className={grid({
-        align,
+      className={cn(
+        grid({ align, columns, flow, gap, gapX, gapY, justify, placeContent, placeItems, rows }),
         className,
-        columns,
-        flow,
-        gap,
-        gapX,
-        gapY,
-        justify,
-        placeContent,
-        placeItems,
-        rows,
-      })}
+      )}
       data-slot="grid"
       {...props}
     />

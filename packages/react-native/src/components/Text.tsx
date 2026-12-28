@@ -2,6 +2,7 @@ import { createContext, use } from 'react';
 import { Text as NativeText, Platform, StyleSheet } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
+import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 
 const textVariants = tv({
@@ -69,7 +70,7 @@ export function Text({ className, style, tone, truncate, variant, weight, ...pro
       accessibilityRole={
         !nested && resolvedVariant && HEADINGS.has(resolvedVariant) ? 'header' : undefined
       }
-      className={textVariants({ className, nested, tone, variant: resolvedVariant, weight })}
+      className={cn(textVariants({ nested, tone, variant: resolvedVariant, weight }), className)}
       numberOfLines={truncate && !nested ? 1 : undefined}
       style={resolvedVariant === 'code' ? [styles.code, style] : style}
       {...props}

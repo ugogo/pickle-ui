@@ -4,6 +4,7 @@ import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
+import { cn } from '../../lib/utils';
 import { Button, type ButtonProps } from '../Button';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { field } from '../styles/field';
@@ -98,7 +99,7 @@ function InputGroupAddon({
   return (
     // react-doctor-disable-next-line react-doctor/no-static-element-interactions -- mousedown delegates focus to the grouped input without making the addon itself a separate control
     <div
-      className={styles.addon({ align, className })}
+      className={cn(styles.addon({ align }), className)}
       data-align={align}
       data-slot="input-group-addon"
       onMouseDown={(event) => {
@@ -160,12 +161,12 @@ function InputGroupInput(props: InputGroupInputProps) {
 
 function InputGroupRoot({ className, ...props }: InputGroupProps) {
   return (
-    <div className={styles.base({ className })} data-slot="input-group" role="group" {...props} />
+    <div className={cn(styles.base(), className)} data-slot="input-group" role="group" {...props} />
   );
 }
 
 function InputGroupText({ className, ...props }: InputGroupTextProps) {
-  return <span className={styles.text({ className })} data-slot="input-group-text" {...props} />;
+  return <span className={cn(styles.text(), className)} data-slot="input-group-text" {...props} />;
 }
 
 function InputGroupTextarea(props: InputGroupTextareaProps) {
