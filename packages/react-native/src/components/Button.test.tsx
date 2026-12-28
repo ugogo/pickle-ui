@@ -3,6 +3,8 @@ import { View } from 'react-native';
 
 import { Button } from './Button';
 
+const Glyph = () => null;
+
 describe('Button', () => {
   it('calls onPress', async () => {
     const onPress = jest.fn();
@@ -51,6 +53,24 @@ describe('Button', () => {
     expect(screen.getByText('Delete 3 files')).toBeOnTheScreen();
   });
 
+  it('trims the icon side unless the consumer sets its own padding', async () => {
+    await render(
+      <>
+        <Button testID="trimmed">
+          <View />
+          Add
+        </Button>
+        <Button className="px-6" testID="custom">
+          <View />
+          Add
+        </Button>
+      </>,
+    );
+
+    expect(screen.getByTestId('trimmed').props.className).toContain('ps-2');
+    expect(screen.getByTestId('custom').props.className).not.toContain('ps-2');
+  });
+
   it('names an icon-only button with accessibilityLabel', async () => {
     await render(
       <Button accessibilityLabel="Add project" size="icon">
@@ -76,11 +96,19 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it('hides its label under the spinner while loading', async () => {
-    await render(<Button loading>Save</Button>);
+  it('hides its label and its icon under the spinner while loading', async () => {
+    await render(
+      <Button loading>
+        <Button.Icon icon={Glyph} testID="icon" />
+        Save
+      </Button>,
+    );
 
-    expect(screen.getByText('Save').props.className).toContain('text-transparent');
-    expect(screen.getByText('Save').props.className).not.toContain('text-primary-foreground');
+    expect(screen.getByText('Save').props.className).toContain('opacity-0');
+    expect(screen.getByTestId('icon', { includeHiddenElements: true })).toHaveProp(
+      'className',
+      'size-4 opacity-0',
+    );
   });
 
   it('stretches every size to a 44pt touch target', async () => {

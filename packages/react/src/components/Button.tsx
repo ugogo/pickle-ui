@@ -2,7 +2,8 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { buttonStyles } from '@pickle-ui/core/styles/button';
+import { buttonStyles, getIconSides } from '@pickle-ui/core/styles/button';
+import { Children } from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
@@ -16,34 +17,69 @@ const button = tv({
   slots: {
     base: [
       'relative inline-flex cursor-pointer whitespace-nowrap',
-      'transition-[scale] ease-out-strong motion-safe:active:scale-[0.96]',
+      'transition-[box-shadow,scale] ease-out-strong',
+      'motion-safe:active:scale-[0.96]',
       touch.target,
       'disabled:pointer-events-none',
       'aria-disabled:pointer-events-none aria-disabled:opacity-64',
+      'data-loading:text-transparent',
     ],
   },
   variants: {
+    size: {
+      'icon-xs': { base: 'in-data-[slot=input-group]:rounded-sm' },
+      xs: { base: 'in-data-[slot=input-group]:rounded-sm' },
+    },
     variant: {
-      default: { base: 'hover:bg-primary/90 data-pressed:bg-primary/90' },
-      destructive: { base: 'hover:bg-destructive/90 data-pressed:bg-destructive/90' },
+      default: {
+        base: [
+          'not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
+          'hover:bg-primary/90',
+          'data-pressed:bg-primary/90',
+          '[:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)]',
+          '[:active,[data-pressed]]:shadow-none',
+        ],
+      },
+      destructive: {
+        base: [
+          'not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
+          'hover:bg-destructive/90',
+          'data-pressed:bg-destructive/90',
+          '[:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)]',
+          '[:active,[data-pressed]]:shadow-none',
+        ],
+      },
       ghost: { base: 'hover:bg-accent data-pressed:bg-accent' },
       'ghost-destructive': { base: 'hover:bg-accent data-pressed:bg-accent' },
       link: {
         base: [
-          'underline-offset-4 hover:underline data-pressed:underline',
+          'underline-offset-4',
           'motion-safe:active:scale-100',
+          'hover:underline',
+          'data-pressed:underline',
         ],
       },
       outline: {
         base: [
-          'hover:bg-accent/50 data-pressed:bg-accent/50',
+          'not-dark:bg-clip-padding',
+          'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
+          'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
+          'hover:bg-accent/50',
+          'data-pressed:bg-accent/50',
           'dark:data-pressed:bg-input/64 dark:hover:bg-input/64',
+          '[:active,[data-pressed]]:shadow-none',
+          '[:disabled,:active,[data-pressed]]:inset-shadow-transparent',
         ],
       },
       'outline-destructive': {
         base: [
+          'not-dark:bg-clip-padding',
+          'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
+          'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
           'hover:border-destructive/32 hover:bg-destructive/4',
           'data-pressed:border-destructive/32 data-pressed:bg-destructive/4',
+          '[:active,[data-pressed]]:shadow-none',
+          '[:disabled,:active,[data-pressed]]:inset-shadow-transparent',
         ],
       },
       secondary: { base: 'hover:bg-secondary/90 data-pressed:bg-secondary/80' },
@@ -56,8 +92,8 @@ const button = tv({
 
 export type ButtonIconProps = IconProps;
 
-export type ButtonProps = Omit<VariantProps<typeof button>, 'loading'> &
-  useRender.ComponentProps<'button'> & {
+export type ButtonProps = useRender.ComponentProps<'button'> &
+  VariantProps<typeof button> & {
     /** Shows a spinner in place of the content and disables the button. */
     loading?: boolean;
   };
@@ -84,6 +120,7 @@ function ButtonRoot({
   const isNativeButton = render === undefined;
   const isDisabled = Boolean(disabled || loading);
   const isBlocked = isDisabled && !isNativeButton;
+  const iconSides = getIconSides(Children.toArray(children));
   const styles = button({ size, variant });
   const defaultProps = {
     'aria-disabled': (isNativeButton ? loading : isDisabled) || undefined,
@@ -99,7 +136,17 @@ function ButtonRoot({
         ) : null}
       </>
     ),
-    className: styles.base({ className: [styles.label({ loading }), className] }),
+    // Before `className`, so a consumer's padding replaces the trim.
+    className: styles.base({
+      className: [
+        styles.label(),
+        iconSides.start && styles.iconStart(),
+        iconSides.end && styles.iconEnd(),
+        className,
+      ],
+    }),
+    'data-icon-end': iconSides.end ? '' : undefined,
+    'data-icon-start': iconSides.start ? '' : undefined,
     'data-loading': loading ? '' : undefined,
     'data-size': size,
     'data-slot': 'button',

@@ -284,17 +284,6 @@ describe('icons', () => {
       ),
     ],
     [
-      'disappear with the label of a loading `Button`',
-      'text-transparent',
-      16,
-      (Glyph: BadgeIconProps['icon']) => (
-        <Button loading>
-          <Button.Icon icon={Glyph} />
-          Save
-        </Button>
-      ),
-    ],
-    [
       "take the look of an `InputGroup`'s button",
       'text-foreground',
       14,

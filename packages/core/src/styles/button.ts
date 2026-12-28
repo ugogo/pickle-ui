@@ -5,8 +5,6 @@ import { tv } from '../tv';
  * puts `label` on the text, since a view passes no text style down.
  */
 export const buttonStyles = tv({
-  // After the variants, whose label color it replaces. The content keeps its place under the spinner.
-  compoundVariants: [{ className: { label: 'text-transparent' }, loading: true }],
   defaultVariants: { size: 'md', variant: 'default' },
   slots: {
     base: [
@@ -14,27 +12,33 @@ export const buttonStyles = tv({
       'disabled:opacity-64',
     ],
     icon: 'size-4 opacity-80',
+    // 4px less than the size's padding, on the side holding an icon.
+    iconEnd: '',
+    iconStart: '',
     label: 'text-sm font-medium',
   },
   variants: {
-    loading: { true: {} },
     size: {
       icon: { base: 'size-8' },
       'icon-lg': { base: 'size-9' },
       'icon-sm': { base: 'size-7' },
       'icon-xl': { base: 'size-10', icon: 'size-4.5' },
       'icon-xs': { base: 'size-6 rounded-md', icon: 'size-3.5' },
-      lg: { base: 'h-9 px-3.5' },
-      md: { base: 'h-8 px-3' },
-      sm: { base: 'h-7 gap-1.5 px-2.5' },
+      lg: { base: 'h-9 px-3.5', iconEnd: 'pe-2.5', iconStart: 'ps-2.5' },
+      md: { base: 'h-8 px-3', iconEnd: 'pe-2', iconStart: 'ps-2' },
+      sm: { base: 'h-7 gap-1.5 px-2.5', iconEnd: 'pe-1.5', iconStart: 'ps-1.5' },
       xl: {
         base: 'h-10 px-4',
         icon: 'size-4.5',
+        iconEnd: 'pe-3',
+        iconStart: 'ps-3',
         label: 'text-base',
       },
       xs: {
         base: 'h-6 gap-1 rounded-md px-2',
         icon: 'size-3.5',
+        iconEnd: 'pe-1',
+        iconStart: 'ps-1',
         label: 'text-xs',
       },
     },
@@ -60,7 +64,7 @@ export const buttonStyles = tv({
         base: 'active:bg-accent border-transparent',
         label: 'text-destructive-subtle-foreground',
       },
-      link: { base: 'active:opacity-64 border-transparent', label: 'text-foreground' },
+      link: { base: 'border-transparent', label: 'text-foreground' },
       outline: {
         base: [
           'border-input bg-popover shadow-xs',
@@ -90,3 +94,23 @@ export const buttonStyles = tv({
     },
   },
 });
+
+/**
+ * Which ends of a button hold an icon next to a label, from `Children.toArray(children)`. An icon
+ * is an element without children (`<Button.Icon icon={IconPlus} />`); text, or an element wrapping
+ * it (`<Text>Add</Text>`), is a label.
+ */
+export function getIconSides(items: unknown[]) {
+  const hasLabel = (rest: unknown[]) => rest.some((item) => !isIcon(item));
+
+  return {
+    end: isIcon(items[items.length - 1]) && hasLabel(items.slice(0, -1)),
+    start: isIcon(items[0]) && hasLabel(items.slice(1)),
+  };
+}
+
+function isIcon(item: unknown) {
+  if (typeof item !== 'object' || item === null) return false;
+
+  return (item as { props?: { children?: unknown } }).props?.children == null;
+}
