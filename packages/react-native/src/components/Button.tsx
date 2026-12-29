@@ -37,8 +37,8 @@ const button = tv({
 // `pressed` is the button's own state, not a prop.
 type ButtonVariants = Omit<VariantProps<typeof button>, 'pressed'>;
 
-// Half the gap between each size and a 44pt touch target, vertical only for
-// buttons with a label, whose width already reaches it.
+// Half the gap between each size and a 44pt touch target. A label's width reaches it from `md` up.
+// Below, a short one ("OK") falls up to 9pt short: 4pt a side, as buttons can sit 8pt apart.
 const HIT_SLOP: Record<NonNullable<ButtonVariants['size']>, Insets | number> = {
   icon: 6,
   'icon-lg': 4,
@@ -47,9 +47,9 @@ const HIT_SLOP: Record<NonNullable<ButtonVariants['size']>, Insets | number> = {
   'icon-xs': 10,
   lg: { bottom: 4, top: 4 },
   md: { bottom: 6, top: 6 },
-  sm: { bottom: 8, top: 8 },
+  sm: { bottom: 8, left: 4, right: 4, top: 8 },
   xl: { bottom: 2, top: 2 },
-  xs: { bottom: 10, top: 10 },
+  xs: { bottom: 10, left: 4, right: 4, top: 10 },
 };
 
 export type ButtonIconProps = IconProps;

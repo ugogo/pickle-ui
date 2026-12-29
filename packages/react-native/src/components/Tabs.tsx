@@ -37,8 +37,9 @@ const TabSelectedContext = createContext(false);
 const TabStripContext = createContext<null | RefObject<TabStrip>>(null);
 const TabsOrientationContext = createContext<Orientation>('horizontal');
 
-// Half the gap between the 32pt tab and a 44pt touch target.
-const tabHitSlop = { bottom: 6, top: 6 };
+// Half the gap between the 32pt tab and a 44pt touch target. Sideways, half the gap between two
+// tabs, for a short label ("All").
+const tabHitSlop = { bottom: 6, left: 4, right: 4, top: 6 };
 
 export type TabsCountProps = React.ComponentProps<typeof View> & {
   children: React.ReactNode;

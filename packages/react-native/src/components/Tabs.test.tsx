@@ -77,6 +77,17 @@ async function renderStrip(selected: string) {
 const fades = () => JSON.stringify(screen.toJSON()).match(/inset-[se]-0/g);
 
 describe('Tabs', () => {
+  it('reaches past a short label, up to half the gap between tabs', async () => {
+    await render(<ProjectTabs defaultValue="overview" />);
+
+    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveProp('hitSlop', {
+      bottom: 6,
+      left: 4,
+      right: 4,
+      top: 6,
+    });
+  });
+
   it('styles the text of a tab and of its count through classNames', async () => {
     await render(
       <Tabs defaultValue="activity">
