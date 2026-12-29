@@ -8,7 +8,8 @@ import { tv } from '../lib/tv';
 const spinner = tv({
   slots: {
     base: 'text-foreground size-6 items-center justify-center',
-    ring: 'size-3/4 rounded-full',
+    // The outer edge of the web's icon: 20px in a box of 24.
+    ring: 'size-5/6 rounded-full',
   },
 });
 
@@ -32,7 +33,8 @@ export function Spinner({
   // React Native has no `currentColor`: the ring reads the `text-*` color, and
   // its stroke follows the box like the icon's (2px at 24px).
   const { color, width } = useResolveClassNames(box);
-  const strokeWidth = typeof width === 'number' ? width / 12 : 2;
+  // A number on native, `24px` in a browser.
+  const strokeWidth = Number.parseFloat(String(width)) / 12 || 2;
 
   useEffect(() => {
     const loop = Animated.loop(
