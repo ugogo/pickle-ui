@@ -49,16 +49,14 @@ function Anatomy({ children, legend }: { children: ReactNode; legend: AnatomyLeg
       <div className="flex flex-wrap items-center gap-8">{children}</div>
       <dl className="grid gap-4 sm:grid-cols-2">
         {legend.map((item) => (
-          <div className="flex items-start gap-3" key={item.title}>
-            <span className={cn('mt-0.5 size-4 shrink-0 rounded-sm', item.swatchClassName)} />
-            <div>
-              <Text as="dt" className="font-medium">
-                {item.title}
-              </Text>
-              <Text as="dd" className="mt-1" tone="muted" variant="small">
-                {item.description}
-              </Text>
-            </div>
+          <div key={item.title}>
+            <Text as="dt" className="flex items-start gap-3 font-medium">
+              <span className={cn('mt-0.5 size-4 shrink-0 rounded-sm', item.swatchClassName)} />
+              {item.title}
+            </Text>
+            <Text as="dd" className="ms-7 mt-1" tone="muted" variant="small">
+              {item.description}
+            </Text>
           </div>
         ))}
       </dl>
