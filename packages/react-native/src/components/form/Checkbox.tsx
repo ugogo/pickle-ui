@@ -113,6 +113,7 @@ export function Checkbox({
         disabled={disabled}
         indeterminate={indeterminate}
         invalid={invalid}
+        labelled={isLabelled}
         size={size}
       />
       {isLabelled ? (
@@ -132,6 +133,7 @@ export function CheckboxBox({
   disabled,
   indeterminate,
   invalid,
+  labelled = false,
   size,
   ...props
 }: Omit<React.ComponentProps<typeof View>, 'children'> & {
@@ -140,6 +142,7 @@ export function CheckboxBox({
   disabled: boolean;
   indeterminate: boolean;
   invalid: boolean;
+  labelled?: boolean;
   size: 'md' | 'sm';
 }) {
   const isFilled = checked && !indeterminate;
@@ -160,7 +163,10 @@ export function CheckboxBox({
 
   return (
     <View
-      className={cn(styles.base({ checked: isFilled, disabled, invalid, size }), className)}
+      className={cn(
+        styles.base({ checked: isFilled, disabled, invalid, labelled, size }),
+        className,
+      )}
       {...props}
     >
       <Animated.View

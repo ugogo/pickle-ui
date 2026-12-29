@@ -107,6 +107,19 @@ export const Review: StoryDefinition = {
       <Story.Section title="Variants and states">
         <Story.Matrix Cell={RadioStateCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
+      <Story.Section title="Edge cases">
+        <RadioGroup accessibilityLabel="Plan" className="max-w-60">
+          <RadioGroup.Item
+            label="A label that wraps keeps its control on its first line"
+            value="md"
+          />
+          <RadioGroup.Item
+            label="A label that wraps keeps its control on its first line"
+            size="sm"
+            value="sm"
+          />
+        </RadioGroup>
+      </Story.Section>
     </Story.Layout>
   ),
   tags: ['!autodocs'],

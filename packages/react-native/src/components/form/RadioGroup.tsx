@@ -11,7 +11,7 @@ import { FormLabel } from './FormLabel';
 
 const radioGroup = tv({
   // Not a variant: the shared ones come after it, so a picked item would keep its primary border.
-  compoundVariants: [{ className: { item: 'border-destructive' }, invalid: true }],
+  compoundVariants: [{ className: { item: 'border-destructive shadow-none' }, invalid: true }],
   extend: radioGroupStyles,
   variants: {
     invalid: { true: {} },
@@ -96,7 +96,13 @@ function RadioGroupItem({
     >
       <View
         className={cn(
-          styles.item({ checked: isChecked, invalid: invalid || group.invalid, size }),
+          styles.item({
+            checked: isChecked,
+            disabled: isDisabled,
+            invalid: invalid || group.invalid,
+            labelled: isLabelled,
+            size,
+          }),
           className,
         )}
       >

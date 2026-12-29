@@ -121,6 +121,12 @@ export const Review: StoryDefinition = {
       <Story.Section title="Variants and states">
         <Story.Matrix Cell={CheckboxCell} columns={STATE_COLUMNS} rows={CONTENT_ROWS} />
       </Story.Section>
+      <Story.Section title="Edge cases">
+        <YStack className="max-w-60" gap={3}>
+          <Checkbox label="A label that wraps keeps its control on its first line" />
+          <Checkbox label="A label that wraps keeps its control on its first line" size="sm" />
+        </YStack>
+      </Story.Section>
     </Story.Layout>
   ),
   tags: ['!autodocs'],

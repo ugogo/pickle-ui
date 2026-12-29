@@ -16,9 +16,7 @@ const checkbox = tv({
       field.control,
       'transition-shadow',
       'aria-invalid:border-destructive',
-      'not-dark:bg-clip-padding',
-      'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
-      'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
+      field.innerShadow,
       'aria-invalid:shadow-none',
       '[[data-disabled],[data-checked],[aria-invalid=true]]:inset-shadow-transparent',
     ],
@@ -69,18 +67,23 @@ function Checkbox({ label, ...props }: CheckboxProps) {
   return (
     <label className={field.controlLabel} data-slot="checkbox-label" id={labelId}>
       {/* Inside a field or a group, Base UI would name the checkbox after their label. */}
-      <CheckboxControl aria-labelledby={labelId} {...props} />
+      <CheckboxControl aria-labelledby={labelId} labelled {...props} />
       <span>{label}</span>
     </label>
   );
 }
 
-function CheckboxControl({ className, size = 'md', ...props }: Omit<CheckboxProps, 'label'>) {
+function CheckboxControl({
+  className,
+  labelled = false,
+  size = 'md',
+  ...props
+}: Omit<CheckboxProps, 'label'> & { labelled?: boolean }) {
   return (
     <CheckboxPrimitive.Root
       className={cn(
         ({ checked, disabled, indeterminate }: CheckboxPrimitive.Root.State) =>
-          styles.base({ checked: checked && !indeterminate, disabled, size }),
+          styles.base({ checked: checked && !indeterminate, disabled, labelled, size }),
         className,
       )}
       data-size={size}

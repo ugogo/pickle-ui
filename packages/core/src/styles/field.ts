@@ -21,8 +21,8 @@ export const textFieldStyles = tv({
  */
 export const fieldStyles = tv({
   slots: {
-    /** The row of a `Checkbox` or a `RadioGroup.Item` and its label. */
-    controlLabel: 'flex flex-row items-center gap-2',
+    /** The row of a `Checkbox` or a `RadioGroup.Item` and its label, whose text can wrap. */
+    controlLabel: 'flex flex-row items-start gap-2',
     /** The border, fill and shadow of the text fields. */
     frame: [
       'border-input bg-background text-foreground dark:bg-input/32',

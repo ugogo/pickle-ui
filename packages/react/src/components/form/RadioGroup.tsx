@@ -20,7 +20,13 @@ const radioGroup = tv({
       'data-ending-style:scale-50 data-ending-style:opacity-0',
       'data-starting-style:scale-50 data-starting-style:opacity-0',
     ],
-    item: [field.control, 'transition-[border-color]', 'aria-invalid:border-destructive'],
+    item: [
+      field.control,
+      field.innerShadow,
+      'transition-[border-color,box-shadow]',
+      'aria-invalid:border-destructive aria-invalid:shadow-none',
+      '[[data-disabled],[data-checked],[aria-invalid=true]]:inset-shadow-transparent',
+    ],
   },
 });
 
@@ -47,7 +53,7 @@ function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
     <Field.Root
       render={<Field.Label className={field.controlLabel} data-slot="radio-group-label" />}
     >
-      <RadioGroupItemControl {...props} />
+      <RadioGroupItemControl labelled {...props} />
       <span>{label}</span>
     </Field.Root>
   );
@@ -55,13 +61,15 @@ function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
 
 function RadioGroupItemControl({
   className,
+  labelled = false,
   size = 'md',
   ...props
-}: Omit<RadioGroupItemProps, 'label'>) {
+}: Omit<RadioGroupItemProps, 'label'> & { labelled?: boolean }) {
   return (
     <RadioPrimitive.Root
       className={cn(
-        ({ checked }: RadioPrimitive.Root.State) => styles.item({ checked, size }),
+        ({ checked, disabled }: RadioPrimitive.Root.State) =>
+          styles.item({ checked, disabled, labelled, size }),
         className,
       )}
       data-size={size}

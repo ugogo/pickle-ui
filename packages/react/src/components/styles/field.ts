@@ -11,6 +11,12 @@ const label = cn(
   'label-disabled:cursor-not-allowed label-disabled:opacity-disabled',
 );
 
+const innerShadow = cn(
+  'not-dark:bg-clip-padding',
+  'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
+  'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
+);
+
 /**
  * Shared look for the form controls and their labels; not part of the public API.
  * `base.css` defines `field-*` and `label-disabled`.
@@ -37,9 +43,7 @@ const field = {
     shared.frame(),
     // Unlike coss, 14px at every width, as on phones: no `sm:` step.
     'text-sm',
-    'not-dark:bg-clip-padding',
-    'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
-    'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
+    innerShadow,
     'not-field-focus:not-field-invalid:not-field-disabled:hover:border-ring/50',
     // The input inside a frame draws no outline of its own: the frame draws it.
     'field-focus:border-ring field-focus:focus-outline',
@@ -48,6 +52,8 @@ const field = {
     'field-focus:field-invalid:outline-destructive',
     'field-disabled:opacity-disabled',
   ),
+  /** The edge that makes a frame, a box or a circle look carved. */
+  innerShadow,
   /** The label of a field. */
   label,
 };
