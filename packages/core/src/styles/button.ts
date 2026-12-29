@@ -54,7 +54,8 @@ export const buttonStyles = tv({
       destructive: {
         base: [
           'border-destructive bg-destructive shadow-destructive/24 shadow-xs',
-          'active:bg-destructive/90',
+          // Darker, not thinner: a lighter red takes white text under 4.5:1.
+          'active:bg-[color-mix(in_srgb,var(--color-destructive)_90%,black)]',
           'disabled:shadow-none',
         ],
         label: 'text-destructive-foreground',

@@ -45,8 +45,8 @@ const button = tv({
       destructive: {
         base: [
           'not-aria-disabled:not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
-          'hover:bg-destructive/90',
-          'data-pressed:bg-destructive/90',
+          'hover:bg-[color-mix(in_srgb,var(--color-destructive)_90%,black)]',
+          'data-pressed:bg-[color-mix(in_srgb,var(--color-destructive)_90%,black)]',
           '[:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)]',
           '[:active,[data-pressed]]:shadow-none',
         ],
