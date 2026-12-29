@@ -18,10 +18,9 @@ const formFieldset = tv({
     // control to its label; whole fields need more room.
     // Flex, not grid, for the same reason as `FormField`.
     base: [
-      'flex min-w-0 flex-col',
-      // `:where()` lets a `gap-*` in `className` win.
-      '[:where(&:not(:has(>[data-slot=form-field])))]:gap-2',
-      '[:where(&:has(>[data-slot=form-field]))]:gap-4',
+      'flex min-w-0 flex-col gap-(--form-gap)',
+      // A variable, so a `gap-*` in `className` wins. The error reads it too.
+      '[--form-gap:--spacing(2)] holds-form-fields:[--form-gap:--spacing(4)]',
     ],
     legend: field.label,
   },

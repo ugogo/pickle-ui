@@ -4,13 +4,22 @@ import { Field } from '@base-ui/react/field';
 import { formStyles } from '@pickle-ui/core/styles/form';
 import * as React from 'react';
 
+import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { FormFieldContext, useFieldState } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormErrorRegion } from './FormError';
 import { FormLabel } from './FormLabel';
 
-const styles = formStyles();
+const formField = tv({
+  extend: formStyles,
+  slots: {
+    // Its own gap, not the one of a fieldset around it.
+    field: 'group/form-field [--form-gap:--spacing(2)]',
+  },
+});
+
+const styles = formField();
 
 type FormFieldProps = Omit<React.ComponentProps<typeof Field.Root>, 'children'> & {
   children: React.ReactNode;
