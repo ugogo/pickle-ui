@@ -42,6 +42,8 @@ const colorPicker = tv({
     ],
     // Room for three digits in each of the four channels, on a 320px screen too.
     channelInput: 'min-w-0 px-2',
+    // 30px tall, the height of the slider: hue and alpha sit one above the other.
+    channelThumb: 'pointer-coarse:before:-inset-y-2',
     channelTrack: '[--track-end:right] rtl:[--track-end:left]',
     content: 'flex w-85 max-w-full flex-col gap-4 p-4',
     hexInput: 'font-mono',
@@ -180,6 +182,7 @@ function ChannelSlider({
       {...props}
       classNames={{
         ...classNames,
+        thumb: cn(styles.channelThumb(), classNames?.thumb),
         track: cn(styles.channelTrack(), classNames?.track),
       }}
       disabled={disabled || context.disabled}
