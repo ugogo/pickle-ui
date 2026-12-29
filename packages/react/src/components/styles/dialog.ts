@@ -20,9 +20,6 @@ const dialog = tv({
     panel: 'min-h-0 overflow-y-auto overscroll-contain',
     popup: [
       'relative my-auto min-w-0 outline-none',
-      'not-dark:bg-clip-padding',
-      'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
-      'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
       // Transitions, so a dialog closed while it opens turns back from where it is.
       'transition-[opacity,scale] duration-(--duration-long) ease-out-strong',
       'data-starting-style:opacity-0 data-ending-style:opacity-0',
