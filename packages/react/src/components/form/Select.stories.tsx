@@ -78,9 +78,9 @@ const POPUP_COLUMNS = [
 const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
 
 const SIZE_COLUMNS: { key: string; label: string; size: 'lg' | 'md' | 'sm' }[] = [
-  { key: 'sm', label: 'sm', size: 'sm' },
-  { key: 'md', label: 'md', size: 'md' },
-  { key: 'lg', label: 'lg', size: 'lg' },
+  { key: 'sm', label: 'Small', size: 'sm' },
+  { key: 'md', label: 'Medium', size: 'md' },
+  { key: 'lg', label: 'Large', size: 'lg' },
 ];
 
 const SIZE_ROWS = [{ description: 'size on Select.Trigger', key: 'select', label: 'Select' }];

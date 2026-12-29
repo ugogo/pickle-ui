@@ -33,7 +33,7 @@ const SIZE_ROWS = [
   { key: 'sm', label: 'Small' },
   { key: 'md', label: 'Medium' },
   { key: 'lg', label: 'Large' },
-  { description: 'aria-invalid, at the default size', key: 'invalid', label: 'Invalid' },
+  { description: 'At the default size', key: 'invalid', label: 'Invalid' },
 ];
 
 function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -66,7 +66,11 @@ export const InForm: StoryDefinition = {
       defaultValues: { bio: '' },
       resolver: zodResolver(
         z.object({
-          bio: z.string().trim().min(1, 'Tell us about yourself.').max(160, 'Keep it under 160.'),
+          bio: z
+            .string()
+            .trim()
+            .min(1, 'Write a short bio.')
+            .max(160, 'Keep it under 160 characters.'),
         }),
       ),
     });
@@ -76,7 +80,7 @@ export const InForm: StoryDefinition = {
         <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
           <Form.Textarea placeholder="Tell us about yourself" />
         </Form.Field>
-        <Form.Button type="submit">Save profile</Form.Button>
+        <Form.Button type="submit">Save bio</Form.Button>
       </Form>
     );
   },

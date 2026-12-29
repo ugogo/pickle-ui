@@ -156,7 +156,7 @@ export const Default: StoryDefinition = {
     const { errors } = form.formState;
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={() => form.clearErrors()}>
+      <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field
           description="We'll send a confirmation link to this address."
           label="Email"

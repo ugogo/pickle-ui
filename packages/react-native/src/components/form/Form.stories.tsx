@@ -110,6 +110,7 @@ export const Default: StoryDefinition = {
   render: () => {
     const schema = z.object({
       bio: z.string().max(160, 'Keep it under 160 characters.'),
+      city: z.string().trim().min(1, 'Enter your city.'),
       email: z.email('Enter a valid email address.'),
       firstName: z.string().trim().min(1, 'Enter your first name.'),
       lastName: z.string().trim().min(1, 'Enter your last name.'),
@@ -121,6 +122,7 @@ export const Default: StoryDefinition = {
     const form = useForm<z.infer<typeof schema>>({
       defaultValues: {
         bio: '',
+        city: '',
         email: '',
         firstName: '',
         lastName: '',
@@ -132,10 +134,9 @@ export const Default: StoryDefinition = {
       resolver: zodResolver(schema),
     });
     const { errors } = form.formState;
-    const [email, setEmail] = React.useState('');
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={(values) => setEmail(values.email)}>
+      <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field
           description="We'll send a confirmation link to this address."
           label="Email"
@@ -145,10 +146,7 @@ export const Default: StoryDefinition = {
         </Form.Field>
 
         <Form.Field label="Username" name="username">
-          <Form.InputGroup>
-            <Form.InputGroup.Addon>@</Form.InputGroup.Addon>
-            <Form.InputGroup.Input autoCapitalize="none" autoComplete="username" />
-          </Form.InputGroup>
+          <Form.Input autoCapitalize="none" autoComplete="username" />
         </Form.Field>
 
         <Form.Field description="At least 8 characters." label="Password" name="password">
@@ -169,6 +167,21 @@ export const Default: StoryDefinition = {
               placeholder="Last"
             />
           </Form.InputGroup>
+        </Form.Field>
+
+        <Form.Field description="Pick a suggestion or type any city." label="City" name="city">
+          <Form.Autocomplete items={['Amsterdam', 'Berlin', 'Lisbon', 'London', 'Paris', 'Rome']}>
+            <Form.Autocomplete.Input />
+            <Form.Autocomplete.Content>
+              <Form.Autocomplete.List>
+                {(city: string) => (
+                  <Form.Autocomplete.Item key={city} value={city}>
+                    {city}
+                  </Form.Autocomplete.Item>
+                )}
+              </Form.Autocomplete.List>
+            </Form.Autocomplete.Content>
+          </Form.Autocomplete>
         </Form.Field>
 
         <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
@@ -192,8 +205,6 @@ export const Default: StoryDefinition = {
         </Form.Field>
 
         <Form.Button>Create account</Form.Button>
-
-        {email ? <Text tone="muted">Account created for {email}.</Text> : null}
       </Form>
     );
   },
@@ -231,7 +242,7 @@ export const SlowSubmit: StoryDefinition = {
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-6xl" title="Form">
+    <Story.Layout className="max-w-5xl" title="Form">
       <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={FieldMatrixCell}

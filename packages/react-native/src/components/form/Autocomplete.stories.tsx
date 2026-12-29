@@ -56,9 +56,9 @@ const INPUT_ROWS = [
 ];
 
 const SIZE_COLUMNS: { description: string; key: 'lg' | 'md' | 'sm'; label: string }[] = [
-  { description: '28pt', key: 'sm', label: 'sm' },
-  { description: 'Default, 32pt', key: 'md', label: 'md' },
-  { description: '36pt', key: 'lg', label: 'lg' },
+  { description: '28px', key: 'sm', label: 'Small' },
+  { description: '32px, the default', key: 'md', label: 'Medium' },
+  { description: '36px', key: 'lg', label: 'Large' },
 ];
 
 const POPUP_COLUMNS = [

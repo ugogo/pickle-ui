@@ -40,11 +40,7 @@ const STATE_COLUMNS: {
   { key: 'checked', label: 'Checked', props: {} },
   { key: 'focus', label: 'Focus', props: { className: 'pseudo-focus-visible' } },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
-  {
-    key: 'disabled-unchecked',
-    label: 'Disabled, unchecked',
-    props: { disabled: true, label: 'Disabled' },
-  },
+  { key: 'disabled-unchecked', label: 'Disabled, unchecked', props: { disabled: true } },
 ];
 
 function RadioStateCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
@@ -52,7 +48,7 @@ function RadioStateCell({ column, row }: ComponentMatrixCellProps<typeof STATE_C
     <RadioGroup defaultValue={column.key.endsWith('unchecked') ? undefined : 'option'}>
       <RadioGroup.Item
         aria-invalid={row.key === 'invalid' || undefined}
-        label={column.label}
+        label="Email"
         size={row.key === 'invalid' ? 'md' : (row.key as RadioSize)}
         value="option"
         {...column.props}

@@ -1,14 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { XStack } from '../layout/XStack';
-import { Text } from '../Text';
 import { Form } from './Form';
 import { Input } from './Input';
 
@@ -25,12 +23,12 @@ const STATE_COLUMNS = [
   { key: 'filled', label: 'Filled' },
   { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
-  { key: 'invalid', label: 'Invalid' },
 ];
 
 const TYPE_ROWS = [
-  { description: 'General text input', key: 'text', label: 'Text' },
-  { description: 'Masked text entry', key: 'password', label: 'Password' },
+  { key: 'text', label: 'Text' },
+  { key: 'password', label: 'Password' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 const SIZE_ROWS = [
@@ -42,7 +40,7 @@ const SIZE_ROWS = [
 ];
 
 function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const isInvalid = column.key === 'invalid';
+  const isInvalid = row.key === 'invalid';
 
   return (
     <Input
@@ -84,9 +82,8 @@ function InputSizeCell({ column }: ComponentMatrixCellProps) {
 /** Outside a `Form.Field`, an `accessibilityLabel` names the field. */
 export const Default: StoryDefinition = {
   args: {
-    accessibilityLabel: 'Email',
-    inputMode: 'email',
-    placeholder: 'ada@example.com',
+    accessibilityLabel: 'Full name',
+    placeholder: 'Ada Lovelace',
   },
 };
 
@@ -96,10 +93,9 @@ export const InForm: StoryDefinition = {
       defaultValues: { email: '' },
       resolver: zodResolver(z.object({ email: z.email('Enter a valid email address.') })),
     });
-    const [email, setEmail] = React.useState('');
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={(values) => setEmail(values.email)}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field
           description="We'll send a confirmation link to this address."
           label="Email"
@@ -108,7 +104,6 @@ export const InForm: StoryDefinition = {
           <Form.Input autoCapitalize="none" autoComplete="email" inputMode="email" />
         </Form.Field>
         <Form.Button>Subscribe</Form.Button>
-        {email ? <Text tone="muted">Confirmation sent to {email}.</Text> : null}
       </Form>
     );
   },

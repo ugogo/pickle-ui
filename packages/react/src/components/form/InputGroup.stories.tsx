@@ -61,13 +61,13 @@ const PATTERN_ROWS = [
     key: 'textarea',
     label: 'Textarea',
   },
-  { description: 'aria-invalid on the search input', key: 'invalid', label: 'Invalid' },
+  { description: 'On the search input', key: 'invalid', label: 'Invalid' },
 ];
 
 const SIZE_COLUMNS = [
-  { key: 'sm', label: 'sm' },
-  { key: 'md', label: 'md' },
-  { key: 'lg', label: 'lg' },
+  { key: 'sm', label: 'Small' },
+  { key: 'md', label: 'Medium' },
+  { key: 'lg', label: 'Large' },
 ];
 
 const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];

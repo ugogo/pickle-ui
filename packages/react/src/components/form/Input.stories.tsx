@@ -32,9 +32,9 @@ const STATE_CLASS_NAMES: Record<string, string> = {
 };
 
 const TYPE_ROWS = [
-  { description: 'General text input', key: 'text', label: 'Text' },
-  { description: 'Masked text entry', key: 'password', label: 'Password' },
-  { description: 'aria-invalid, on a text input', key: 'invalid', label: 'Invalid' },
+  { key: 'text', label: 'Text' },
+  { key: 'password', label: 'Password' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 const SIZE_ROWS = [
@@ -94,7 +94,7 @@ export const InForm: StoryDefinition = {
     });
 
     return (
-      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field
           description="We'll send a confirmation link to this address."
           label="Email"

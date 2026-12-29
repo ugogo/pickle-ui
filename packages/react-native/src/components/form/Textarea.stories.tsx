@@ -1,12 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
-import { Text } from '../Text';
 import { Form } from './Form';
 import { Textarea, type TextareaProps } from './Textarea';
 
@@ -23,17 +21,17 @@ const STATE_COLUMNS = [
   { key: 'filled', label: 'Filled' },
   { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
-  { key: 'invalid', label: 'Invalid' },
 ];
 
 const SIZE_ROWS = [
   { key: 'sm', label: 'Small' },
   { key: 'md', label: 'Medium' },
   { key: 'lg', label: 'Large' },
+  { description: 'At the default size', key: 'invalid', label: 'Invalid' },
 ];
 
 function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
-  const isInvalid = column.key === 'invalid';
+  const isInvalid = row.key === 'invalid';
 
   return (
     <Textarea
@@ -47,7 +45,7 @@ function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
       disabled={column.key === 'disabled'}
       invalid={isInvalid}
       placeholder={isInvalid ? 'Tell us a bit more' : 'Write a message'}
-      size={row.key as NonNullable<TextareaProps['size']>}
+      size={isInvalid ? 'md' : (row.key as NonNullable<TextareaProps['size']>)}
     />
   );
 }
@@ -74,15 +72,13 @@ export const InForm: StoryDefinition = {
         }),
       ),
     });
-    const [isSaved, setSaved] = React.useState(false);
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={() => setSaved(true)}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
           <Form.Textarea placeholder="Tell us about yourself" />
         </Form.Field>
         <Form.Button>Save bio</Form.Button>
-        {isSaved ? <Text tone="muted">Bio saved.</Text> : null}
       </Form>
     );
   },

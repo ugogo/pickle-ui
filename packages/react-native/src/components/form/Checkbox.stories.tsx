@@ -34,8 +34,8 @@ const STATE_COLUMNS: {
 const CONTENT_ROWS = [
   { description: 'size="sm"', key: 'sm', label: 'Small' },
   { description: 'size="md", the default', key: 'md', label: 'Medium' },
-  { description: 'Medium, pressed by its label too', key: 'label', label: 'With a label' },
-  { description: 'invalid, at the default size', key: 'invalid', label: 'Invalid' },
+  { description: 'At the default size', key: 'label', label: 'With a label' },
+  { description: 'At the default size', key: 'invalid', label: 'Invalid' },
 ];
 
 function CheckboxCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
@@ -59,37 +59,20 @@ export const Default: StoryDefinition = {
   args: { label: 'Accept terms' },
 };
 
-/** A parent checkbox holds the state of its group: native has no `CheckboxGroup`. */
 export const Controlled: StoryDefinition = {
   render: () => {
-    const lists = ['Groceries', 'Chores', 'Calendar'];
-    const [shared, setShared] = React.useState(['Groceries']);
+    const [isChecked, setChecked] = React.useState(true);
 
     return (
       <YStack gap={3}>
-        <Checkbox
-          checked={shared.length === lists.length}
-          indeterminate={shared.length > 0 && shared.length < lists.length}
-          label="Share all lists"
-          onCheckedChange={(checked) => setShared(checked ? lists : [])}
-        />
-        <YStack className="ps-6" gap={3}>
-          {lists.map((list) => (
-            <Checkbox
-              checked={shared.includes(list)}
-              key={list}
-              label={list}
-              onCheckedChange={(checked) =>
-                setShared(checked ? [...shared, list] : shared.filter((name) => name !== list))
-              }
-            />
-          ))}
-        </YStack>
+        <Checkbox checked={isChecked} label="Email me a receipt" onCheckedChange={setChecked} />
+        <Text variant="small">Receipt: {isChecked ? 'on' : 'off'}</Text>
       </YStack>
     );
   },
 };
 
+/** The field takes the `name`. The checkbox keeps its own label, so the field has none. */
 export const InForm: StoryDefinition = {
   render: () => {
     const form = useForm({
@@ -100,15 +83,13 @@ export const InForm: StoryDefinition = {
         }),
       ),
     });
-    const [isAccepted, setAccepted] = React.useState(false);
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={() => setAccepted(true)}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field name="terms">
           <Form.Checkbox label="I agree to the terms of service" />
         </Form.Field>
-        <Form.Button>Continue</Form.Button>
-        {isAccepted ? <Text tone="muted">Terms accepted.</Text> : null}
+        <Form.Button>Create account</Form.Button>
       </Form>
     );
   },

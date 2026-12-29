@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
+import { zodResolver } from '@hookform/resolvers/zod';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { YStack } from '../layout/YStack';
@@ -31,16 +33,20 @@ const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
   { key: 'disabled', label: 'Disabled' },
+  { key: 'disabled-unchecked', label: 'Disabled, unchecked' },
 ];
 
 function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
   const isInvalid = row.key === 'invalid';
 
   return (
-    <RadioGroup defaultValue={column.key === 'checked' ? 'option' : undefined} invalid={isInvalid}>
+    <RadioGroup
+      defaultValue={column.key.endsWith('unchecked') ? undefined : 'option'}
+      invalid={isInvalid}
+    >
       <RadioGroup.Item
-        disabled={column.key === 'disabled'}
-        label={column.label}
+        disabled={column.key.startsWith('disabled')}
+        label="Email"
         size={isInvalid ? 'md' : (row.key as RadioSize)}
         value="option"
       />
@@ -51,7 +57,7 @@ function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
 /** Outside a `Form.Field`, an `accessibilityLabel` names the group. */
 export const Default: StoryDefinition = {
   render: () => (
-    <RadioGroup accessibilityLabel="Notifications" defaultValue="email">
+    <RadioGroup accessibilityLabel="Notification channel" defaultValue="email">
       <RadioGroup.Item label="Email" value="email" />
       <RadioGroup.Item label="SMS" value="sms" />
       <RadioGroup.Item disabled label="Push" value="push" />
@@ -61,27 +67,31 @@ export const Default: StoryDefinition = {
 
 export const Controlled: StoryDefinition = {
   render: () => {
-    const [channel, setChannel] = React.useState('email');
+    const [plan, setPlan] = React.useState('team');
 
     return (
       <YStack gap={3}>
-        <RadioGroup accessibilityLabel="Notifications" onValueChange={setChannel} value={channel}>
-          <RadioGroup.Item label="Email" value="email" />
-          <RadioGroup.Item label="SMS" value="sms" />
+        <RadioGroup accessibilityLabel="Plan" onValueChange={setPlan} value={plan}>
+          <RadioGroup.Item label="Free" value="free" />
+          <RadioGroup.Item label="Team" value="team" />
+          <RadioGroup.Item label="Enterprise" value="enterprise" />
         </RadioGroup>
-        <Text tone="muted">Alerts go to your {channel === 'email' ? 'inbox' : 'phone'}.</Text>
+        <Text variant="small">Selected: {plan}</Text>
       </YStack>
     );
   },
 };
 
+/** The field's label names the group, and each item keeps its own. */
 export const InForm: StoryDefinition = {
   render: () => {
-    const form = useForm({ defaultValues: { channel: 'email' } });
-    const [saved, setSaved] = React.useState('');
+    const form = useForm({
+      defaultValues: { channel: '' },
+      resolver: zodResolver(z.object({ channel: z.string().min(1, 'Pick a channel.') })),
+    });
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={(values) => setSaved(values.channel)}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field
           description="How should we reach you for account alerts?"
           label="Notification channel"
@@ -90,11 +100,9 @@ export const InForm: StoryDefinition = {
           <Form.RadioGroup>
             <Form.RadioGroup.Item label="Email" value="email" />
             <Form.RadioGroup.Item label="SMS" value="sms" />
-            <Form.RadioGroup.Item disabled label="Push (coming soon)" value="push" />
           </Form.RadioGroup>
         </Form.Field>
-        <Form.Button>Save</Form.Button>
-        {saved ? <Text tone="muted">Alerts will be sent by {saved}.</Text> : null}
+        <Form.Button>Save preferences</Form.Button>
       </Form>
     );
   },

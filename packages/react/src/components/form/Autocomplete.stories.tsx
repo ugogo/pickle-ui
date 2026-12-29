@@ -44,34 +44,19 @@ type FruitAutocompleteProps = {
 
 type StoryDefinition = StoryObj<typeof meta>;
 
-const FRUITS = [
-  'Apple',
-  'Banana',
-  'Blueberry',
-  'Cherry',
-  'Grape',
-  'Kiwi',
-  'Mango',
-  'Orange',
-  'Peach',
-  'Pear',
-  'Pineapple',
-  'Strawberry',
-];
+const FRUITS = ['Apple', 'Banana', 'Blueberry', 'Cherry', 'Grape', 'Mango', 'Peach', 'Pear'];
 
 const STATE_COLUMNS: (ComponentMatrixColumn & { props: FruitAutocompleteProps })[] = [
-  { description: 'Nothing typed yet', key: 'placeholder', label: 'Placeholder', props: {} },
+  { key: 'placeholder', label: 'Placeholder', props: {} },
   { key: 'filled', label: 'Filled', props: { filled: true } },
   { key: 'hover', label: 'Hover', props: { filled: true, hover: true } },
   {
-    description: 'Keyboard focus on the input',
     key: 'focus',
     label: 'Focus',
     props: { filled: true, focus: true },
   },
   { key: 'disabled', label: 'Disabled', props: { disabled: true, filled: true } },
   {
-    description: 'aria-invalid on the input',
     key: 'invalid',
     label: 'Invalid',
     props: { filled: true, invalid: true },
@@ -84,9 +69,9 @@ const INPUT_ROWS: (ComponentMatrixRow & { clearable: boolean })[] = [
 ];
 
 const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' | 'sm' })[] = [
-  { description: '28px', key: 'sm', label: 'sm', size: 'sm' },
-  { description: 'Default, 32px', key: 'md', label: 'md', size: 'md' },
-  { description: '36px', key: 'lg', label: 'lg', size: 'lg' },
+  { description: '28px', key: 'sm', label: 'Small', size: 'sm' },
+  { description: '32px, the default', key: 'md', label: 'Medium', size: 'md' },
+  { description: '36px', key: 'lg', label: 'Large', size: 'lg' },
 ];
 
 const POPUP_COLUMNS: (ComponentMatrixColumn & { text: string })[] = [

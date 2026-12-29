@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { IconCat, IconCheese, IconEgg, IconFish, IconMeat } from '@tabler/icons-react-native';
-import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { View } from 'react-native';
 import { z } from 'zod/v4';
@@ -34,14 +33,14 @@ const CONTENT_ROWS = [
     key: 'indicator',
     label: 'Indicator',
   },
-  { description: 'invalid, text only', key: 'invalid', label: 'Invalid' },
+  { description: 'Text only', key: 'invalid', label: 'Invalid' },
 ];
 
 // Native has no hover, and a card shows no focus ring.
 const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
-  { description: 'testOnly_pressed', key: 'pressed', label: 'Pressed' },
+  { key: 'pressed', label: 'Pressed' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
@@ -125,14 +124,9 @@ export const InForm: StoryDefinition = {
         z.object({ alerts: z.array(z.string()).min(1, 'Pick at least one alert.') }),
       ),
     });
-    const [saved, setSaved] = React.useState('');
 
     return (
-      <Form
-        className="max-w-md"
-        form={form}
-        onSubmit={(values) => setSaved(values.alerts.join(', '))}
-      >
+      <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field label="Alerts" name="alerts">
           <Form.CheckboxCards>
             <Form.CheckboxCards.Item value="meals">
@@ -156,7 +150,6 @@ export const InForm: StoryDefinition = {
           </Form.CheckboxCards>
         </Form.Field>
         <Form.Button>Save alerts</Form.Button>
-        {saved ? <Text tone="muted">Alerts: {saved}.</Text> : null}
       </Form>
     );
   },

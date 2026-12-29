@@ -30,14 +30,14 @@ const CONTENT_ROWS = [
     key: 'indicator',
     label: 'Indicator',
   },
-  { description: 'aria-invalid, text only', key: 'invalid', label: 'Invalid' },
+  { description: 'Text only', key: 'invalid', label: 'Invalid' },
 ];
 
 const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
-  { description: 'pseudo-hover', key: 'hover', label: 'Hover' },
-  { description: 'pseudo-focus-visible', key: 'focus', label: 'Focus' },
+  { key: 'hover', label: 'Hover' },
+  { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
 ];
 

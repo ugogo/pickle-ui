@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { IconCat, IconDog, IconFeather, IconFish } from '@tabler/icons-react-native';
-import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { View } from 'react-native';
 import { z } from 'zod/v4';
@@ -34,14 +33,14 @@ const CONTENT_ROWS = [
     key: 'indicator',
     label: 'Indicator',
   },
-  { description: 'invalid, text only', key: 'invalid', label: 'Invalid' },
+  { description: 'Text only', key: 'invalid', label: 'Invalid' },
 ];
 
 // Native has no hover, and a card shows no focus ring.
 const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
-  { description: 'testOnly_pressed', key: 'pressed', label: 'Pressed' },
+  { key: 'pressed', label: 'Pressed' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
@@ -119,10 +118,9 @@ export const InForm: StoryDefinition = {
       defaultValues: { plan: '' },
       resolver: zodResolver(z.object({ plan: z.string().min(1, 'Pick a plan.') })),
     });
-    const [saved, setSaved] = React.useState('');
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={(values) => setSaved(values.plan)}>
+      <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field label="Plan" name="plan">
           <Form.RadioCards>
             <Form.RadioCards.Item value="solo">
@@ -146,7 +144,6 @@ export const InForm: StoryDefinition = {
           </Form.RadioCards>
         </Form.Field>
         <Form.Button>Continue</Form.Button>
-        {saved ? <Text tone="muted">Plan: {saved}.</Text> : null}
       </Form>
     );
   },

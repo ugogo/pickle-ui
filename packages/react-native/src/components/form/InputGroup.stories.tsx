@@ -33,7 +33,6 @@ const STATE_COLUMNS = [
   { key: 'default', label: 'Default' },
   { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
-  { key: 'invalid', label: 'Invalid' },
 ];
 
 const PATTERN_ROWS = [
@@ -50,12 +49,13 @@ const PATTERN_ROWS = [
     key: 'textarea',
     label: 'Textarea',
   },
+  { description: 'On the search input', key: 'invalid', label: 'Invalid' },
 ];
 
 const SIZE_COLUMNS = [
-  { key: 'sm', label: 'sm' },
-  { key: 'md', label: 'md' },
-  { key: 'lg', label: 'lg' },
+  { key: 'sm', label: 'Small' },
+  { key: 'md', label: 'Medium' },
+  { key: 'lg', label: 'Large' },
 ];
 
 const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];
@@ -63,11 +63,11 @@ const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', lab
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const inputProps = {
     disabled: column.key === 'disabled',
-    invalid: column.key === 'invalid',
+    invalid: row.key === 'invalid',
     ref: column.key === 'focus' ? sendFocus : undefined,
   };
 
-  if (row.key === 'search') {
+  if (row.key === 'search' || row.key === 'invalid') {
     return (
       <InputGroup>
         <InputGroup.Addon>
@@ -102,8 +102,14 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   if (row.key === 'block-start') {
     return (
       <InputGroup>
-        <InputGroup.Addon align="block-start">Website</InputGroup.Addon>
-        <InputGroup.Input accessibilityLabel="Website" defaultValue="pickle.dev" {...inputProps} />
+        <InputGroup.Addon align="block-start">
+          <InputGroup.Text>Full name</InputGroup.Text>
+        </InputGroup.Addon>
+        <InputGroup.Input
+          accessibilityLabel="Full name"
+          placeholder="Ada Lovelace"
+          {...inputProps}
+        />
       </InputGroup>
     );
   }
