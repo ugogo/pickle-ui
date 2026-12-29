@@ -1,6 +1,6 @@
 import { tv } from '../tv';
 
-/** Both packages extend it: ADR 0002. */
+/** Both packages use it as is: ADR 0002. */
 export const separatorStyles = tv({
   slots: {
     base: 'bg-border shrink-0',
