@@ -156,7 +156,7 @@ export const Pending: StoryDefinition = {
               Cancel
             </AlertDialog.Close>
             <Button
-              disabled={isPending}
+              loading={isPending}
               onClick={async () => {
                 setPending(true);
 
@@ -169,7 +169,7 @@ export const Pending: StoryDefinition = {
               }}
               variant="destructive"
             >
-              {isPending ? 'Deleting…' : 'Delete project'}
+              Delete project
             </Button>
           </AlertDialog.Footer>
         </AlertDialog.Content>
