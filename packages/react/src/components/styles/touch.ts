@@ -24,6 +24,8 @@ const touch = {
     'pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-3',
     'pointer-coarse:in-data-[slot=checkbox-group]:after:-inset-y-1',
     'pointer-coarse:in-data-[slot=radio-group]:after:-inset-y-1',
+    // Up to the description or the error of its field.
+    'pointer-coarse:[[data-slot=form-field]>&]:after:-bottom-2',
   ),
   target: cn(
     'touch-manipulation select-none',
