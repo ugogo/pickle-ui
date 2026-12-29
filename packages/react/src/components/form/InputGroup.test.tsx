@@ -180,7 +180,7 @@ describe('InputGroup', () => {
     const message = screen.getByRole('textbox', { name: 'Message' });
 
     expect(message).toHaveFocus();
-    expect(message).toHaveAttribute('data-slot', 'textarea');
+    expect(message).toHaveAttribute('data-slot', 'input-group-textarea');
     expect(message).not.toHaveClass('border');
   });
 });

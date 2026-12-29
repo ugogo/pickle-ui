@@ -15,7 +15,7 @@ const formFieldset = tv({
   slots: {
     // Browsers size a fieldset to its content at least. Rows sit as close to the legend as a
     // control to its label; whole fields need more room.
-    base: 'grid min-w-0 gap-2 has-[>[data-slot=field]]:gap-4',
+    base: 'grid min-w-0 gap-2 has-[>[data-slot=form-field]]:gap-4',
     legend: field.label,
   },
 });
@@ -59,24 +59,28 @@ function FormFieldset({
   return (
     <Fieldset.Root
       className={cn(styles.base(), className)}
-      data-slot="fieldset"
+      data-slot="form-fieldset"
       disabled={fieldState.disabled}
       {...props}
       aria-describedby={describedBy.filter(Boolean).join(' ') || undefined}
     >
       {legend ? (
-        <Fieldset.Legend className={styles.legend()} data-slot="fieldset-legend">
+        <Fieldset.Legend className={styles.legend()} data-slot="form-fieldset-legend">
           {legend}
         </Fieldset.Legend>
       ) : null}
       <FormFieldsetContext.Provider value={fieldState}>{children}</FormFieldsetContext.Provider>
       {description ? (
-        <Text className={styles.description()} data-slot="fieldset-description" id={descriptionId}>
+        <Text
+          className={styles.description()}
+          data-slot="form-fieldset-description"
+          id={descriptionId}
+        >
           {description}
         </Text>
       ) : null}
       {hasError ? (
-        <Text as="div" className={styles.error()} data-slot="fieldset-error" id={errorId}>
+        <Text as="div" className={styles.error()} data-slot="form-fieldset-error" id={errorId}>
           {fieldState.errorMessage}
         </Text>
       ) : null}

@@ -42,7 +42,7 @@ function FormField({
       // Flex, not grid: a grid row can't shrink below 0, so the error's negative margin could not
       // close the gap above it while it leaves.
       className={cn(styles.field(), className)}
-      data-slot="field"
+      data-slot="form-field"
       disabled={fieldState.disabled}
       invalid={fieldState.invalid}
       {...props}

@@ -679,7 +679,7 @@ describe('Form', () => {
 
       const group = screen.getByRole('group', { name: 'Grocery list' });
 
-      expect(group).toHaveAttribute('data-slot', 'fieldset');
+      expect(group).toHaveAttribute('data-slot', 'form-fieldset');
       const ids = ['Flour', 'Eggs', 'salt', 'sugar'].map(
         (name) => within(group).getByRole('checkbox', { name }).id,
       );

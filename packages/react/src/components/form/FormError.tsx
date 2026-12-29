@@ -33,7 +33,7 @@ type FormErrorProps = React.ComponentProps<typeof Field.Error>;
 
 function FormError({ className, ...props }: FormErrorProps) {
   return (
-    <Field.Error className={cn(styles.error(), className)} data-slot="field-error" {...props} />
+    <Field.Error className={cn(styles.error(), className)} data-slot="form-error" {...props} />
   );
 }
 

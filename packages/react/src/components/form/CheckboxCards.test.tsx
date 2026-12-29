@@ -61,9 +61,9 @@ describe('CheckboxCards', () => {
       'grid',
       'grid-cols-2',
     );
-    expect(card).toHaveAttribute('data-slot', 'checkbox-card');
+    expect(card).toHaveAttribute('data-slot', 'checkbox-cards-item');
     expect(card).toHaveClass('items-center');
-    expect(card.querySelector('[data-slot=checkbox-card-indicator]')).toHaveAttribute(
+    expect(card.querySelector('[data-slot=checkbox-cards-indicator]')).toHaveAttribute(
       'data-checked',
     );
   });
@@ -79,7 +79,7 @@ describe('CheckboxCards', () => {
     );
 
     expect(
-      screen.getByRole('checkbox').querySelector('[data-slot=checkbox-card-indicator]'),
+      screen.getByRole('checkbox').querySelector('[data-slot=checkbox-cards-indicator]'),
     ).toHaveAttribute('data-unchecked');
   });
 });

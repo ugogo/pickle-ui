@@ -61,10 +61,10 @@ function Textarea({
       ref={ref}
       render={(controlProps: React.ComponentProps<'textarea'>) => (
         <textarea
+          data-slot="textarea"
           {...mergeProps(controlProps, props)}
           className={cn(styles.base({ framed: !unstyled, size }), className)}
           data-size={size}
-          data-slot="textarea"
         />
       )}
       value={value}

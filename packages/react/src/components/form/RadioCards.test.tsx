@@ -79,9 +79,9 @@ describe('RadioCards', () => {
     const card = screen.getByRole('radio', { name: 'Pro' });
 
     expect(container.querySelector('[data-slot=radio-cards]')).toHaveClass('grid', 'grid-cols-2');
-    expect(card).toHaveAttribute('data-slot', 'radio-card');
+    expect(card).toHaveAttribute('data-slot', 'radio-cards-item');
     expect(card).toHaveClass('items-center');
-    expect(card.querySelector('[data-slot=radio-card-indicator]')).toHaveAttribute('data-checked');
+    expect(card.querySelector('[data-slot=radio-cards-indicator]')).toHaveAttribute('data-checked');
   });
 
   it('keeps the indicator mounted while unchecked, so its circle shows', () => {
@@ -95,7 +95,7 @@ describe('RadioCards', () => {
     );
 
     expect(
-      screen.getByRole('radio').querySelector('[data-slot=radio-card-indicator]'),
+      screen.getByRole('radio').querySelector('[data-slot=radio-cards-indicator]'),
     ).toHaveAttribute('data-unchecked');
   });
 });

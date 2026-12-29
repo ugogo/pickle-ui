@@ -64,7 +64,7 @@ function CheckboxCardsIndicator({
           cn(checkbox.base({ checked: checked && !indeterminate, size: 'md' }), styles.indicator()),
         className,
       )}
-      data-slot="checkbox-card-indicator"
+      data-slot="checkbox-cards-indicator"
       // Mounted while unchecked, so the empty box shows.
       keepMounted={keepMounted}
       {...props}
@@ -92,7 +92,7 @@ function CheckboxCardsItemControl({ className, ...props }: CheckboxCardsItemProp
           styles.itemChecked({ checked: isChecked }),
         );
       }, className)}
-      data-slot="checkbox-card"
+      data-slot="checkbox-cards-item"
       {...props}
     />
   );

@@ -48,7 +48,9 @@ function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
   }
 
   return (
-    <Field.Root render={<Field.Label className={field.controlLabel} data-slot="radio-label" />}>
+    <Field.Root
+      render={<Field.Label className={field.controlLabel} data-slot="radio-group-label" />}
+    >
       <RadioGroupItemControl {...props} />
       <span>{label}</span>
     </Field.Root>
@@ -67,12 +69,12 @@ function RadioGroupItemControl({
         className,
       )}
       data-size={size}
-      data-slot="radio"
+      data-slot="radio-group-item"
       {...props}
     >
       <RadioPrimitive.Indicator
         className={styles.indicator({ size })}
-        data-slot="radio-indicator"
+        data-slot="radio-group-indicator"
       />
     </RadioPrimitive.Root>
   );

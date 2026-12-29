@@ -105,6 +105,7 @@ function InputGroupButton({
   return (
     <Button
       className={cn(styles.button({ align }), className)}
+      data-slot="input-group-button"
       size={size}
       variant={variant}
       {...props}
@@ -118,7 +119,13 @@ function InputGroupIcon(props: InputGroupIconProps) {
 
 function InputGroupInput({ className, size = 'md', ...props }: InputGroupInputProps) {
   return (
-    <Input className={cn(styles.input({ size }), className)} size={size} unstyled {...props} />
+    <Input
+      className={cn(styles.input({ size }), className)}
+      data-slot="input-group-input"
+      size={size}
+      unstyled
+      {...props}
+    />
   );
 }
 
@@ -133,7 +140,14 @@ function InputGroupText({ className, ...props }: InputGroupTextProps) {
 }
 
 function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
-  return <Textarea className={cn(styles.textarea(), className)} unstyled {...props} />;
+  return (
+    <Textarea
+      className={cn(styles.textarea(), className)}
+      data-slot="input-group-textarea"
+      unstyled
+      {...props}
+    />
+  );
 }
 
 /** Frames a text field with icons, text or buttons around it, in the order they are written. */

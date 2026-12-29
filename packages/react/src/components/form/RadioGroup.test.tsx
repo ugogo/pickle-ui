@@ -101,7 +101,7 @@ describe('RadioGroup', () => {
     );
     expect(
       container.querySelector(
-        '[data-slot=radio-label] > [data-slot=radio] > [data-slot=radio-indicator]',
+        '[data-slot=radio-group-label] > [data-slot=radio-group-item] > [data-slot=radio-group-indicator]',
       ),
     ).not.toBeNull();
   });
