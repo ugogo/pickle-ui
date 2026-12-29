@@ -8,6 +8,7 @@ import { z } from 'zod/v4';
 
 import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { Text } from '../Text';
 import { Form } from './Form';
 import { InputGroup } from './InputGroup';
 
@@ -143,6 +144,24 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+function LongAddons() {
+  return (
+    <div className="grid max-w-64 gap-3">
+      <InputGroup>
+        <InputGroup.Input aria-label="Domain" defaultValue="pickle" />
+        <InputGroup.Addon align="inline-end">.engineering.example.com/people</InputGroup.Addon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroup.Addon>
+          <InputGroup.Icon icon={IconSearch} />
+          <InputGroup.Text>All the projects of the team</InputGroup.Text>
+        </InputGroup.Addon>
+        <InputGroup.Input aria-label="Search" placeholder="Search…" />
+      </InputGroup>
+    </div>
+  );
+}
+
 function SizeMatrixCell({ column }: ComponentMatrixCellProps) {
   const size = column.key as 'lg' | 'md' | 'sm';
 
@@ -238,6 +257,15 @@ export const Review: StoryDefinition = {
           columns={SIZE_COLUMNS}
           rows={SIZE_ROWS}
         />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            An addon wider than the room it has
+          </Text>
+          <LongAddons />
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

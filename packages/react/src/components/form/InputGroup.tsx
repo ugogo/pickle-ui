@@ -12,12 +12,19 @@ import { field } from '../styles/field';
 import { Input, type InputProps } from './Input';
 import { Textarea, type TextareaProps } from './Textarea';
 
+// A flex box draws no ellipsis, so it is a block when it only holds text. Clipped on one side:
+// `leading-none` leaves descenders below the line.
+const ellipsis = cn(
+  'whitespace-nowrap not-has-[*]:block',
+  'not-has-[*]:overflow-x-clip not-has-[*]:text-ellipsis',
+);
+
 const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
-    addon: 'cursor-text leading-none select-none',
-    base: [field.frame, 'isolate min-w-0'],
-    text: 'flex items-center gap-2 overflow-hidden whitespace-nowrap',
+    addon: ['cursor-text leading-none select-none', ellipsis],
+    base: [field.frame, 'isolate min-w-0', 'has-[>[data-align^=block]]:flex-wrap'],
+    text: ['flex items-center gap-2', ellipsis],
     textarea: 'flex-1',
   },
 });

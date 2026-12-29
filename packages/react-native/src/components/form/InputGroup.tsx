@@ -23,8 +23,15 @@ type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-star
 const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
-    addonText: 'text-foreground font-sans text-[14px]',
+    addonText: 'text-foreground min-w-0 shrink font-sans text-[14px]',
+    // Over the `min-w-0` an unstyled `Input` has in a browser.
+    input: 'web:min-w-16',
     text: 'font-sans text-[14px]',
+  },
+  variants: {
+    hasBlockAddon: {
+      true: { base: 'flex-wrap' },
+    },
   },
 });
 
@@ -36,11 +43,17 @@ type InputGroupContextValue = {
    * detaches leaves `null`, so a re-render keeps its place.
    */
   inputs: Map<string, null | TextInputInstance>;
-  setInputStates: React.Dispatch<React.SetStateAction<InputStates>>;
+  setPartStates: React.Dispatch<React.SetStateAction<PartStates>>;
 };
 
-/** Each input's state, `null` once it unmounts. */
-type InputStates = Map<string, null | Pick<InputProps, 'disabled' | 'invalid'>>;
+/** What the frame draws for a part. */
+type PartState = Pick<InputProps, 'disabled' | 'invalid'> & {
+  /** An addon that fills a line. */
+  block?: boolean;
+};
+
+/** Each part's state, `null` once it unmounts. */
+type PartStates = Map<string, null | PartState>;
 
 const InputGroupContext = createContext<InputGroupContextValue | null>(null);
 
@@ -75,6 +88,7 @@ function InputGroupAddon({
   ...props
 }: InputGroupAddonProps) {
   const group = useInputGroup('Addon');
+  usePartState(useId(), { block: align.startsWith('block') });
 
   return (
     <Pressable
@@ -86,7 +100,7 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      <IconLook icon={styles.icon()} label={styles.addonText()}>
+      <IconLook icon={styles.icon()} label={styles.addonText()} numberOfLines={1}>
         {children}
       </IconLook>
     </Pressable>
@@ -122,16 +136,9 @@ function InputGroupInput({
   size = 'md',
   ...props
 }: InputGroupInputProps) {
-  const { inputs, setInputStates } = useInputGroup('Input');
+  const { inputs } = useInputGroup('Input');
   const id = useId();
-
-  // The web's group reads its inputs in CSS, with `has-[input[aria-invalid]]`.
-  // Uniwind has no `has-*` on native, so each input tells the group its state,
-  // in a layout effect so the frame never paints without it.
-  useLayoutEffect(() => {
-    setInputStates((states) => new Map(states).set(id, { disabled, invalid }));
-    return () => setInputStates((states) => new Map(states).set(id, null));
-  }, [disabled, id, invalid, setInputStates]);
+  usePartState(id, { disabled, invalid });
 
   return (
     <Input
@@ -150,10 +157,11 @@ function InputGroupInput({
 
 function InputGroupRoot({ className, onBlur, onFocus, ...props }: InputGroupProps) {
   const [isFocused, setFocused] = useState(false);
-  const [inputStates, setInputStates] = useState<InputStates>(() => new Map());
+  const [partStates, setPartStates] = useState<PartStates>(() => new Map());
   const [inputs] = useState<InputGroupContextValue['inputs']>(() => new Map());
-  const context = useMemo(() => ({ inputs, setInputStates }), [inputs]);
-  const states = [...inputStates.values()];
+  const context = useMemo(() => ({ inputs, setPartStates }), [inputs]);
+  const states = [...partStates.values()];
+  const hasBlockAddon = states.some((state) => state?.block);
   const isDisabled = states.some((state) => state?.disabled);
   const isInvalid = states.some((state) => state?.invalid);
 
@@ -162,7 +170,7 @@ function InputGroupRoot({ className, onBlur, onFocus, ...props }: InputGroupProp
       <View
         className={cn(
           field({ disabled: isDisabled, focused: isFocused, invalid: isInvalid }).frame(),
-          styles.base(),
+          styles.base({ hasBlockAddon }),
           className,
         )}
         onBlur={(event) => {
@@ -188,6 +196,20 @@ function useInputGroup(part: string) {
   const group = use(InputGroupContext);
   if (!group) throw new Error(`InputGroup.${part} must be inside an InputGroup.`);
   return group;
+}
+
+/**
+ * Tells the group the part's state. The web's group reads its parts in CSS, with
+ * `has-[input[aria-invalid]]`: Uniwind has no `has-*` on native. In a layout effect, so the frame
+ * never paints without it.
+ */
+function usePartState(id: string, { block, disabled, invalid }: PartState) {
+  const { setPartStates } = useInputGroup('Input');
+
+  useLayoutEffect(() => {
+    setPartStates((states) => new Map(states).set(id, { block, disabled, invalid }));
+    return () => setPartStates((states) => new Map(states).set(id, null));
+  }, [block, disabled, id, invalid, setPartStates]);
 }
 
 /**

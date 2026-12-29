@@ -113,6 +113,24 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   );
 }
 
+function LongAddons() {
+  return (
+    <YStack className="max-w-64" gap={3}>
+      <InputGroup>
+        <InputGroup.Input accessibilityLabel="Domain" defaultValue="pickle" />
+        <InputGroup.Addon align="inline-end">.engineering.example.com/people</InputGroup.Addon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroup.Addon>
+          <InputGroup.Icon icon={IconSearch} />
+          <InputGroup.Text>All the projects of the team</InputGroup.Text>
+        </InputGroup.Addon>
+        <InputGroup.Input accessibilityLabel="Search" placeholder="Search…" />
+      </InputGroup>
+    </YStack>
+  );
+}
+
 /** The group hears its input's focus event, so the story sends it one without moving the focus. */
 function sendFocus(input: unknown) {
   const node = input as null | { dispatchEvent: (event: Event) => void };
@@ -222,6 +240,15 @@ export const Review: StoryDefinition = {
           columns={SIZE_COLUMNS}
           rows={SIZE_ROWS}
         />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <YStack gap={3}>
+          <Text tone="muted" variant="small">
+            An addon wider than the room it has
+          </Text>
+          <LongAddons />
+        </YStack>
       </Story.Section>
     </Story.Layout>
   ),
