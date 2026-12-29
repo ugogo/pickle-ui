@@ -396,6 +396,7 @@ function ColorPickerContent({
       align={align}
       alignOffset={alignOffset}
       anchor={anchor}
+      aria-label="Color picker"
       data-slot="color-picker-content"
       finalFocus={finalFocus}
       initialFocus={initialFocus}

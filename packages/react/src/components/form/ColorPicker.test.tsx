@@ -401,6 +401,23 @@ describe('ColorPicker names', () => {
     expect(screen.getByRole('button', { name: 'Pick from screen' })).toBeInTheDocument();
   });
 
+  it('names its popup, and lets a prop replace the name', () => {
+    const renderPicker = (name?: string) => (
+      <ColorPicker open>
+        <ColorPicker.Trigger>Pick a color</ColorPicker.Trigger>
+        <ColorPicker.Content {...(name && { 'aria-label': name })}>
+          <ColorPicker.HueSlider />
+        </ColorPicker.Content>
+      </ColorPicker>
+    );
+    const { rerender } = render(renderPicker());
+
+    expect(screen.getByRole('dialog', { name: 'Color picker' })).toBeInTheDocument();
+
+    rerender(renderPicker('Brand color'));
+    expect(screen.getByRole('dialog', { name: 'Brand color' })).toBeInTheDocument();
+  });
+
   it('puts the name and id of ColorPicker.Input on its group, or on the hex when alone', () => {
     const renderInput = (props: { format: 'hex' | 'rgb'; withoutAlpha?: boolean }) => (
       <ColorPicker format={props.format} inline>
