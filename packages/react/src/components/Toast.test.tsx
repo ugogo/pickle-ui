@@ -56,6 +56,25 @@ describe('Toast', () => {
     });
   });
 
+  it('pulses each time a toast is updated, and not when it is added', async () => {
+    render(<Toast.Provider />);
+
+    let id = '';
+    act(() => {
+      id = Toast.manager.add({ title: 'Publishing', type: 'loading' });
+    });
+
+    const toast = (await screen.findByText('Publishing')).closest('[data-slot="toast"]');
+    expect(toast?.className).not.toContain('animate-toast-update');
+
+    act(() => Toast.manager.update(id, { title: 'Published', type: 'success' }));
+    expect(toast).toHaveClass('motion-safe:animate-toast-update-odd');
+
+    act(() => Toast.manager.update(id, { title: 'Published again' }));
+    expect(toast).toHaveClass('motion-safe:animate-toast-update-even');
+    expect(toast).not.toHaveClass('motion-safe:animate-toast-update-odd');
+  });
+
   it('adds toasts with an action through Toast.useToast', async () => {
     render(
       <Toast.Provider position="top-center">

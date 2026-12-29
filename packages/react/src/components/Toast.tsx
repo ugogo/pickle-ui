@@ -112,19 +112,31 @@ const toast = tv({
     // Above the dialogs' `z-50`, so a dialog opened after a toast doesn't cover it.
     // As tall as the front toast, which it sits behind, so its focus outline goes around that toast.
     viewport: [
-      'fixed inset-x-4 z-60 flex h-(--toast-frontmost-height) rounded-xl',
+      'fixed z-60 flex h-(--toast-frontmost-height) rounded-xl',
+      // Clear of the notch and the home indicator of a phone.
+      'left-[max(--spacing(4),env(safe-area-inset-left))]',
+      'right-[max(--spacing(4),env(safe-area-inset-right))]',
+      'data-[position^=bottom]:bottom-[max(--spacing(4),env(safe-area-inset-bottom))]',
+      'data-[position^=top]:top-[max(--spacing(4),env(safe-area-inset-top))]',
+      'data-[position^=bottom]:[--toast-dir:-1] data-[position^=top]:[--toast-dir:1]',
       // Narrower than the window from `sm`: the margins of `position` then set its side.
       'sm:max-w-90',
     ],
   },
   variants: {
     position: {
-      'bottom-center': { viewport: 'bottom-4 mx-auto [--toast-dir:-1]' },
-      'bottom-left': { viewport: 'bottom-4 mr-auto [--toast-dir:-1]' },
-      'bottom-right': { viewport: 'bottom-4 ml-auto [--toast-dir:-1]' },
-      'top-center': { viewport: 'top-4 mx-auto [--toast-dir:1]' },
-      'top-left': { viewport: 'top-4 mr-auto [--toast-dir:1]' },
-      'top-right': { viewport: 'top-4 ml-auto [--toast-dir:1]' },
+      'bottom-center': { viewport: 'mx-auto' },
+      'bottom-left': { viewport: 'mr-auto' },
+      'bottom-right': { viewport: 'ml-auto' },
+      'top-center': { viewport: 'mx-auto' },
+      'top-left': { viewport: 'mr-auto' },
+      'top-right': { viewport: 'ml-auto' },
+    },
+    // The same pulse under two names, as an animation restarts only when its name changes.
+    pulse: {
+      even: { base: 'motion-safe:animate-toast-update-even' },
+      none: '',
+      odd: { base: 'motion-safe:animate-toast-update-odd' },
     },
   },
 });
@@ -138,6 +150,13 @@ const toastIcons: Record<string, React.ReactNode> = {
   success: <IconCircleCheck className="text-success-subtle-foreground" />,
   warning: <IconAlertTriangle className="text-warning-subtle-foreground" />,
 };
+
+/** `updateKey` counts the updates of a toast. */
+function pulseOf(updateKey = 0) {
+  if (updateKey === 0) return 'none';
+
+  return updateKey % 2 === 0 ? 'even' : 'odd';
+}
 
 function ToastList({ closeLabel, position }: { closeLabel: string; position: ToastPosition }) {
   const { toasts } = ToastPrimitive.useToastManager();
@@ -195,7 +214,7 @@ function ToastRoot({
 
   return (
     <ToastPrimitive.Root
-      className={styles.base()}
+      className={styles.base({ pulse: pulseOf(toast.updateKey) })}
       data-slot="toast"
       swipeDirection={swipeDirection}
       toast={toast}

@@ -96,6 +96,8 @@
 
 @theme {
   --animate-progress-indeterminate: progress-indeterminate 1.5s ease-in-out infinite;
+  --animate-toast-update-even: toast-update-even 200ms ease-in-out;
+  --animate-toast-update-odd: toast-update-odd 200ms ease-in-out;
 }
 
 /* A third of the track sweeping across it from the start side; `--progress-dir` flips it in RTL. */
@@ -106,6 +108,19 @@
 
   to {
     translate: calc(var(--progress-dir, 1) * 300%);
+  }
+}
+
+/* On `transform`: the stack of toasts moves with `translate` and `scale`. */
+@keyframes toast-update-even {
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes toast-update-odd {
+  50% {
+    transform: scale(1.02);
   }
 }
 
