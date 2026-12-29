@@ -93,9 +93,7 @@ function ButtonBadgeCell({ column }: ComponentMatrixCellProps) {
   return (
     <Button loading={column.key === 'loading'} variant="outline">
       Fork
-      <Badge className="self-center" variant="info">
-        48
-      </Badge>
+      <Badge variant="info">48</Badge>
     </Button>
   );
 }

@@ -5,6 +5,7 @@ import { Pressable, ScrollView, Text, View, type ViewInstance } from 'react-nati
 import { cn } from '../lib/cn';
 import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
+import { InRowContext } from './helpers/InRowContext';
 import { labelText } from './helpers/labelText';
 import { useControllableState } from './helpers/useControllableState';
 import { selectTab, type TabStrip, useTabStrip } from './helpers/useTabStrip';
@@ -189,7 +190,9 @@ function TabsTab({
       {...props}
     >
       <TabSelectedContext value={isActive}>
-        {labelText(children, cn(styles.tabLabel({ selected: isActive }), classNames?.label), 1)}
+        <InRowContext value>
+          {labelText(children, cn(styles.tabLabel({ selected: isActive }), classNames?.label), 1)}
+        </InRowContext>
       </TabSelectedContext>
     </Pressable>
   );

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react-native';
 import { View } from 'react-native';
 
 import { Badge } from './Badge';
+import { Button } from './Button';
 
 const Glyph = () => null;
 
@@ -56,6 +57,27 @@ describe('Badge', () => {
     expect(screen.getByTestId('badge')).toHaveProp(
       'className',
       expect.stringContaining('max-w-full'),
+    );
+  });
+
+  it('lets a button center it, and hugs its text elsewhere', async () => {
+    await render(
+      <>
+        <Badge testID="alone">12</Badge>
+        <Button>
+          Fork
+          <Badge testID="in-button">48</Badge>
+        </Button>
+      </>,
+    );
+
+    expect(screen.getByTestId('alone')).toHaveProp(
+      'className',
+      expect.stringContaining('self-start'),
+    );
+    expect(screen.getByTestId('in-button')).toHaveProp(
+      'className',
+      expect.not.stringContaining('self-start'),
     );
   });
 

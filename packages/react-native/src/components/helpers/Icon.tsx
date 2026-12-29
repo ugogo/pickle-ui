@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { useResolveClassNames } from 'uniwind';
 
 import { cn } from '../../lib/cn';
+import { InRowContext } from './InRowContext';
 import { labelText } from './labelText';
 
 const IconLookContext = React.createContext('size-4');
@@ -42,7 +43,9 @@ export function IconLook({
 }) {
   return (
     <IconLookContext value={icon}>
-      <LabelLookContext value={label}>{labelText(children, label, numberOfLines)}</LabelLookContext>
+      <LabelLookContext value={label}>
+        <InRowContext value>{labelText(children, label, numberOfLines)}</InRowContext>
+      </LabelLookContext>
     </IconLookContext>
   );
 }
