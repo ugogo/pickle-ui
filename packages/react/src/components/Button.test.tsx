@@ -144,7 +144,7 @@ describe('Button', () => {
 
     expect(screen.getByRole('button')).toHaveClass(
       'data-loading:text-transparent',
-      'data-loading:[&>:not([data-slot=button-loading-indicator])]:opacity-0',
+      'data-loading:*:not-last:opacity-0',
     );
   });
 

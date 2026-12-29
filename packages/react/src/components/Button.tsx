@@ -30,7 +30,8 @@ const button = tv({
       'forced-colors:data-loading:text-[ButtonFace]',
       // It keeps its focus, and its fade would leave the ring under 3:1.
       'data-loading:focus-visible:outline-foreground',
-      'data-loading:[&>:not([data-slot=button-loading-indicator])]:opacity-0',
+      // The spinner comes last.
+      'data-loading:*:not-last:opacity-0',
     ],
   },
   variants: {
