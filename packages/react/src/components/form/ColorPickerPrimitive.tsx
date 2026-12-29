@@ -34,7 +34,7 @@ import { Slider } from './Slider';
 
 const colorPicker = tv({
   slots: {
-    area: 'relative h-40 w-full cursor-crosshair touch-none rounded-sm border',
+    area: 'relative h-40 w-full shrink-0 cursor-crosshair touch-none rounded-sm border',
     areaLayer: 'absolute inset-0 rounded-sm',
     areaThumb: [
       'absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2',
