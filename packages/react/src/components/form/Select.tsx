@@ -33,11 +33,11 @@ const select = tv({
     ],
     trigger: [
       field.frame,
-      'relative flex h-8 w-full min-w-0 items-center justify-between gap-1.5 px-2.5',
+      'relative flex h-8 w-full min-w-0 items-center justify-between gap-1.5 px-3',
       'whitespace-nowrap',
       touch.target,
       'data-placeholder:text-muted-foreground',
-      'data-popup-open:border-ring/50',
+      'not-field-invalid:data-popup-open:border-ring/50',
       'data-disabled:cursor-not-allowed',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
