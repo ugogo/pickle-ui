@@ -1,4 +1,4 @@
-import { type ComponentType, Fragment, type ReactNode, useState } from 'react';
+import { type ComponentType, Fragment, type ReactNode, useLayoutEffect, useState } from 'react';
 
 import { cn } from '../../lib/utils';
 import { Text } from '../Text';
@@ -99,6 +99,8 @@ function Layout({
   className?: string;
   title: string;
 }) {
+  useLayoutEffect(spreadViewport, []);
+
   return (
     <div data-story-review="">
       <div className={cn('mx-auto px-8 py-12', className)}>
@@ -131,7 +133,7 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
           {title}
         </Text>
       ) : null}
-      <div className="border-border overflow-x-auto rounded-lg border">
+      <div className="border-border relative overflow-x-auto rounded-lg border">
         <div
           className="grid"
           style={{
@@ -206,6 +208,34 @@ function Section({ children, title }: { children: ReactNode; title: SectionTitle
       <div className="space-y-10">{children}</div>
     </section>
   );
+}
+
+/**
+ * Makes the overlays see a window as tall as the page. They flip or shrink when the real one ends
+ * before their frame does, so a `Review` would change with the window's height.
+ */
+function spreadViewport() {
+  const property = Object.getOwnPropertyDescriptor(window, 'visualViewport');
+  const viewport = window.visualViewport;
+
+  if (!property || !viewport) return;
+
+  const value = new Proxy(viewport, {
+    get(target, key) {
+      if (key === 'height') return document.documentElement.scrollHeight;
+      if (key === 'offsetTop') return -window.scrollY;
+
+      const member: unknown = Reflect.get(target, key, target);
+
+      return typeof member === 'function' ? member.bind(target) : member;
+    },
+  });
+
+  Object.defineProperty(window, 'visualViewport', { configurable: true, value });
+
+  return () => {
+    Object.defineProperty(window, 'visualViewport', property);
+  };
 }
 
 const Story = Object.assign(Layout, {

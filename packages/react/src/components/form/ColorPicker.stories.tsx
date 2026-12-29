@@ -168,7 +168,12 @@ export const Review: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-6xl" title="ColorPicker">
       <Story.Section title="Variants and states">
-        <Story.Matrix Cell={ColorPickerMatrixCell} columns={PICKER_COLUMNS} rows={PICKER_ROWS} />
+        <Story.Matrix
+          Cell={ColorPickerMatrixCell}
+          cellWidth="24rem"
+          columns={PICKER_COLUMNS}
+          rows={PICKER_ROWS}
+        />
       </Story.Section>
     </Story.Layout>
   ),

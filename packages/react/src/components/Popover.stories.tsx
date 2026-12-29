@@ -39,7 +39,7 @@ const SIDE_ROWS = [
 
 function LongPopover() {
   return (
-    <Story.Frame className="h-72 max-w-md">
+    <Story.Frame className="h-72 max-w-xs">
       {(container) => (
         <Popover open>
           <Popover.Trigger render={<Button variant="outline" />}>Changelog</Popover.Trigger>
@@ -60,7 +60,7 @@ function LongPopover() {
 
 function LongWordPopover() {
   return (
-    <Story.Frame className="h-40 max-w-md">
+    <Story.Frame className="h-44 max-w-xs">
       {(container) => (
         <Popover open>
           <Popover.Trigger render={<Button variant="outline" />}>File</Popover.Trigger>

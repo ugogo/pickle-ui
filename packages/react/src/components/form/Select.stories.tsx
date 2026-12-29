@@ -283,6 +283,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={PopupCell}
           cellClassName="p-0"
+          cellWidth="15rem"
           columns={POPUP_COLUMNS}
           rows={POPUP_ROWS}
           title="Popup"

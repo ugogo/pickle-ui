@@ -287,6 +287,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={MenuItemsCell}
           cellClassName="p-0"
+          cellWidth={240}
           columns={ITEM_COLUMNS}
           rows={ITEM_ROWS}
           title="Items"
@@ -294,6 +295,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={MenuPositionCell}
           cellClassName="p-0"
+          cellWidth={288}
           columns={ALIGN_COLUMNS}
           rows={SIDE_ROWS}
           title="Side and alignment"

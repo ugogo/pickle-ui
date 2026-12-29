@@ -291,6 +291,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={MenuItemsCell}
           cellClassName="p-0"
+          cellWidth="15rem"
           columns={ITEM_COLUMNS}
           rows={ITEM_ROWS}
           title="Items"

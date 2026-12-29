@@ -130,6 +130,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={PopoverPositionCell}
           cellClassName="p-0"
+          cellWidth={288}
           columns={ALIGN_COLUMNS}
           rows={SIDE_ROWS}
         />
