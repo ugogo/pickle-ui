@@ -8,21 +8,15 @@ import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { Button, type ButtonProps } from '../Button';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
+import { wrapText } from '../helpers/wrapText';
 import { field } from '../styles/field';
 import { Input, type InputProps } from './Input';
 import { Textarea, type TextareaProps } from './Textarea';
 
-// A flex box draws no ellipsis, so it is a block when it only holds text. Clipped on one side:
-// `leading-none` leaves descenders below the line.
-const ellipsis = cn(
-  'whitespace-nowrap not-has-[*]:block',
-  'not-has-[*]:overflow-x-clip not-has-[*]:text-ellipsis',
-);
-
 const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
-    addon: ['cursor-text leading-none select-none', ellipsis],
+    addon: 'cursor-text leading-none select-none',
     base: [
       field.frame,
       'isolate min-w-0',
@@ -30,7 +24,9 @@ const inputGroup = tv({
       // The frame already fades what it holds.
       'field-disabled:**:[:disabled,[aria-disabled=true]]:opacity-100',
     ],
-    text: ['flex items-center gap-2', ellipsis],
+    // Clipped sideways only: `leading-none` leaves descenders below the line.
+    label: 'min-w-0 overflow-x-clip text-ellipsis whitespace-nowrap',
+    text: 'flex items-center gap-2',
   },
 });
 
@@ -102,7 +98,9 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      <IconLook icon={styles.icon()}>{children}</IconLook>
+      <IconLook icon={styles.icon()}>
+        {wrapText(children, styles.label(), 'input-group-label')}
+      </IconLook>
     </div>
   );
 }
@@ -148,8 +146,12 @@ function InputGroupRoot({ className, ...props }: InputGroupProps) {
   );
 }
 
-function InputGroupText({ className, ...props }: InputGroupTextProps) {
-  return <span className={cn(styles.text(), className)} data-slot="input-group-text" {...props} />;
+function InputGroupText({ children, className, ...props }: InputGroupTextProps) {
+  return (
+    <span className={cn(styles.text(), className)} data-slot="input-group-text" {...props}>
+      {wrapText(children, styles.label(), 'input-group-label')}
+    </span>
+  );
 }
 
 function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {

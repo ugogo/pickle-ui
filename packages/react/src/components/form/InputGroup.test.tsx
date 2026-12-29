@@ -67,7 +67,10 @@ describe('InputGroup', () => {
     fireEvent.mouseDown(screen.getByText('Results'));
 
     expect(screen.getByRole('textbox', { name: 'Search' })).toHaveFocus();
-    expect(screen.getByText('Results')).toHaveAttribute('data-slot', 'input-group-text');
+    expect(screen.getByText('Results').parentElement).toHaveAttribute(
+      'data-slot',
+      'input-group-text',
+    );
   });
 
   it("runs an addon's own onMouseDown before it focuses the input", () => {
@@ -106,7 +109,7 @@ describe('InputGroup', () => {
       'data-align',
       'inline-end',
     );
-    expect(screen.getByText('.dev')).toHaveClass('pe-3');
+    expect(screen.getByText('.dev').parentElement).toHaveClass('pe-3');
   });
 
   it('styles the button with the className of InputGroup.Button', () => {
