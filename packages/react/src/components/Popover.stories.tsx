@@ -58,6 +58,26 @@ function LongPopover() {
   );
 }
 
+function LongWordPopover() {
+  return (
+    <Story.Frame className="h-40 max-w-md">
+      {(container) => (
+        <Popover open>
+          <Popover.Trigger render={<Button variant="outline" />}>File</Popover.Trigger>
+          <Popover.Content align="start" initialFocus={false} portalProps={{ container }}>
+            <Popover.Header>
+              <Popover.Title>Saved</Popover.Title>
+              <Popover.Description>
+                /projects/pickle-ui/packages/react/src/components/Popover.stories.tsx
+              </Popover.Description>
+            </Popover.Header>
+          </Popover.Content>
+        </Popover>
+      )}
+    </Story.Frame>
+  );
+}
+
 function PopoverPositionCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Story.Frame className="flex h-72 items-center justify-center">
@@ -158,6 +178,12 @@ export const Review: StoryDefinition = {
             Taller than the room it has
           </Text>
           <LongPopover />
+        </div>
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Text without a space to break at
+          </Text>
+          <LongWordPopover />
         </div>
       </Story.Section>
     </Story.Layout>

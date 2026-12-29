@@ -19,9 +19,9 @@ const tooltip = tv({
     content: [
       popup.motion(),
       'bg-foreground text-background relative w-fit max-w-xs',
-      'rounded-md px-2 py-1 text-xs text-balance',
+      'rounded-md px-2 py-1 text-xs text-balance wrap-anywhere',
     ],
-    positioner: 'z-50',
+    positioner: 'z-50 max-w-(--available-width)',
   },
 });
 

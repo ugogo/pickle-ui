@@ -4,6 +4,7 @@ import { IconCopy, IconEdit, IconTrash } from '@tabler/icons-react';
 
 import { Button } from './Button';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
+import { Text } from './Text';
 import { Tooltip, type TooltipContentProps } from './Tooltip';
 
 const meta = {
@@ -30,6 +31,21 @@ const SIDE_COLUMNS: {
 ];
 
 const CONTENT_ROWS = [{ key: 'content', label: 'Content' }];
+
+function LongWordTooltip() {
+  return (
+    <Story.Frame className="flex h-32 max-w-md items-end justify-center pb-4">
+      {(container) => (
+        <Tooltip open>
+          <Tooltip.Trigger render={<Button variant="outline" />}>Open file</Tooltip.Trigger>
+          <Tooltip.Content portalProps={{ container }}>
+            /projects/pickle-ui/packages/react/src/components/Tooltip.stories.tsx
+          </Tooltip.Content>
+        </Tooltip>
+      )}
+    </Story.Frame>
+  );
+}
 
 function TooltipMatrixCell({ column }: ComponentMatrixCellProps) {
   return (
@@ -116,6 +132,15 @@ export const Review: StoryDefinition = {
           columns={SIDE_COLUMNS}
           rows={CONTENT_ROWS}
         />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Text without a space to break at
+          </Text>
+          <LongWordTooltip />
+        </div>
       </Story.Section>
     </Story.Layout>
   ),
