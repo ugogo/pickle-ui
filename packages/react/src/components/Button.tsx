@@ -80,9 +80,12 @@ const button = tv({
           '[:disabled,[aria-disabled=true],:active,[data-pressed]]:inset-shadow-transparent',
         ],
       },
-      secondary: { base: 'hover:bg-secondary/90 data-pressed:bg-secondary/80' },
+      secondary: { base: 'hover:bg-input/70 data-pressed:bg-input' },
       'secondary-destructive': {
-        base: 'hover:bg-destructive-subtle/90 data-pressed:bg-destructive-subtle/80',
+        base: [
+          'hover:bg-destructive/12 dark:hover:bg-destructive/22',
+          'data-pressed:bg-destructive/16 dark:data-pressed:bg-destructive/28',
+        ],
       },
     },
   },

@@ -84,11 +84,15 @@ export const buttonStyles = tv({
         label: 'text-destructive-subtle-foreground',
       },
       secondary: {
-        base: 'bg-secondary active:bg-secondary/80 border-transparent',
+        // Not `secondary/80`: `secondary` is a tint, so a lower alpha would fade it on press.
+        base: 'bg-secondary active:bg-input border-transparent',
         label: 'text-secondary-foreground',
       },
       'secondary-destructive': {
-        base: 'bg-destructive-subtle active:bg-destructive-subtle/80 border-transparent',
+        base: [
+          'bg-destructive-subtle border-transparent',
+          'active:bg-destructive/16 dark:active:bg-destructive/28',
+        ],
         label: 'text-destructive-subtle-foreground',
       },
     },
