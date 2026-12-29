@@ -40,8 +40,10 @@ const colorPicker = tv({
       'absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2',
       'border-white shadow-sm',
     ],
+    // Room for three digits in each of the four channels, on a 320px screen too.
+    channelInput: 'px-2',
     channelTrack: '[--track-end:right] rtl:[--track-end:left]',
-    content: 'flex w-[340px] flex-col gap-4 p-4',
+    content: 'flex w-85 max-w-full flex-col gap-4 p-4',
     hexInput: 'font-mono',
     input: 'tabular-nums',
     swatch: 'box-border size-8 shrink-0 rounded-sm border shadow-sm',
@@ -752,6 +754,7 @@ function HexInput({
  * the channel keeps its value and shows it again when the field loses focus.
  */
 function NumberInput({
+  className,
   disabled,
   max,
   onValueChange,
@@ -780,6 +783,7 @@ function NumberInput({
             placeholder="0"
             // Merged, so a consumer's handlers run along with NumberField's.
             {...mergeProps(inputProps, props)}
+            className={cn(styles.channelInput(), className)}
             nativeInput
             // A read-only field takes no text, even from an `input` event a script sends.
             onChange={readOnly ? undefined : onChange}
