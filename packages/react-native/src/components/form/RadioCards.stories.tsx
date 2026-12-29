@@ -143,7 +143,7 @@ export const InForm: StoryDefinition = {
             </Form.RadioCards.Item>
           </Form.RadioCards>
         </Form.Field>
-        <Form.Button>Continue</Form.Button>
+        <Form.Button className="self-start">Continue</Form.Button>
       </Form>
     );
   },

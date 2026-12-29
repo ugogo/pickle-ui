@@ -149,7 +149,7 @@ export const InForm: StoryDefinition = {
             </Form.CheckboxCards.Item>
           </Form.CheckboxCards>
         </Form.Field>
-        <Form.Button>Save alerts</Form.Button>
+        <Form.Button className="self-start">Save alerts</Form.Button>
       </Form>
     );
   },

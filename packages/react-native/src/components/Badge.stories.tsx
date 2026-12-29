@@ -62,10 +62,13 @@ const OVERFLOW_ROWS = [
 
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Badge size={column.key as BadgeSize} variant={row.key as BadgeVariant}>
-      <Badge.Icon icon={ICONS[row.key as BadgeVariant]} />
-      {row.label}
-    </Badge>
+    // As wide as the badge, which aligns itself to the start, so the cell centers it.
+    <View>
+      <Badge size={column.key as BadgeSize} variant={row.key as BadgeVariant}>
+        <Badge.Icon icon={ICONS[row.key as BadgeVariant]} />
+        {row.label}
+      </Badge>
+    </View>
   );
 }
 

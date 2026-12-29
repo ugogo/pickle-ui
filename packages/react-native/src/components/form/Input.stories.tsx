@@ -103,7 +103,7 @@ export const InForm: StoryDefinition = {
         >
           <Form.Input autoCapitalize="none" autoComplete="email" inputMode="email" />
         </Form.Field>
-        <Form.Button>Subscribe</Form.Button>
+        <Form.Button className="self-start">Subscribe</Form.Button>
       </Form>
     );
   },

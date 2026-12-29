@@ -154,7 +154,7 @@ function LongAddons() {
       <InputGroup>
         <InputGroup.Addon>
           <InputGroup.Icon icon={IconSearch} />
-          All the projects of the team
+          <InputGroup.Text>All the projects of the team</InputGroup.Text>
         </InputGroup.Addon>
         <InputGroup.Input aria-label="Search" placeholder="Search…" />
       </InputGroup>

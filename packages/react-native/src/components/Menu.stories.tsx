@@ -100,7 +100,6 @@ function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>
       {(portalProps) => (
         <Menu open>
           <Menu.Trigger variant="outline">Open</Menu.Trigger>
-          {/* Centered, as the web's menu shifts to stay in the frame and this one doesn't. */}
           <Menu.Content
             align="center"
             className="w-52"

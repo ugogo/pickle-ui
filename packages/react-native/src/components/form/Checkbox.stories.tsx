@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
+import { View } from 'react-native';
 import { z } from 'zod/v4';
 
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
@@ -46,12 +47,15 @@ function CheckboxCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COL
   const isInvalid = row.key === 'invalid';
 
   return (
-    <Checkbox
-      accessibilityLabel={`${row.label} ${column.label}`}
-      invalid={isInvalid}
-      size={isInvalid ? 'md' : (row.key as CheckboxSize)}
-      {...column.props}
-    />
+    // As wide as the box, which aligns itself to the start, so the cell centers it.
+    <View>
+      <Checkbox
+        accessibilityLabel={`${row.label} ${column.label}`}
+        invalid={isInvalid}
+        size={isInvalid ? 'md' : (row.key as CheckboxSize)}
+        {...column.props}
+      />
+    </View>
   );
 }
 
@@ -89,7 +93,7 @@ export const InForm: StoryDefinition = {
         <Form.Field name="terms">
           <Form.Checkbox label="I agree to the terms of service" />
         </Form.Field>
-        <Form.Button>Create account</Form.Button>
+        <Form.Button className="self-start">Create account</Form.Button>
       </Form>
     );
   },

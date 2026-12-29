@@ -96,7 +96,7 @@ function PopupCell({ column: { key, text } }: ComponentMatrixCellProps<typeof PO
   const hostName = React.useId();
 
   return (
-    <View className="h-64 w-full p-4">
+    <View className="h-72 w-full p-4">
       <Autocomplete defaultValue={text} items={FRUITS} open>
         <Autocomplete.Input accessibilityLabel="Fruit" />
         <Autocomplete.Content portalProps={{ hostName }}>
@@ -212,7 +212,7 @@ export const InForm: StoryDefinition = {
             </Form.Autocomplete.Content>
           </Form.Autocomplete>
         </Form.Field>
-        <Form.Button>Save</Form.Button>
+        <Form.Button className="self-start">Save</Form.Button>
       </Form>
     );
   },

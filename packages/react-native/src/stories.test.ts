@@ -46,6 +46,7 @@ const TEXT_EXCEPTIONS: Record<string, Record<string, string>> = {
     Hover: NO_HOVER,
     'On touch screens, an ::after pseudo-element grows every button to at least 44px, centered on it, without changing its visual size. Drawn here on any pointer.':
       '`hitSlop` draws nothing.',
+    'Subscribe to the weekly report': 'The web button never cuts its label.',
     'Touch hit area': '`hitSlop` draws nothing.',
   },
   Checkbox: { Focus: NO_FOCUS_RING },
@@ -138,37 +139,6 @@ const stories = readdirSync(__dirname, { recursive: true })
     };
   });
 
-/**
- * Reads what a story file shows: the texts of each story, and the labels of each matrix's rows or
- * columns, in order.
- */
-function readStory(source: string) {
-  const file = ts.createSourceFile('story.tsx', source, ts.ScriptTarget.Latest, true);
-  const axes: string[][] = [];
-  const texts: Record<string, Set<string>> = {};
-
-  for (const statement of file.statements) {
-    if (ts.isImportDeclaration(statement) || ts.isTypeAliasDeclaration(statement)) continue;
-
-    const declaration = ts.isVariableStatement(statement)
-      ? statement.declarationList.declarations[0]
-      : undefined;
-    const name = declaration?.name.getText() ?? '';
-
-    if (name === 'meta') continue;
-
-    const isStory = statement.getText().startsWith('export const');
-
-    collect(statement, (texts[isStory ? name : REVIEW] ??= new Set()));
-
-    if (/_(COLUMNS|ROWS)$/.test(name) && declaration?.initializer) {
-      axes.push(labels(declaration.initializer));
-    }
-  }
-
-  return { axes, texts };
-}
-
 function collect(node: ts.Node, texts: Set<string>) {
   if (ts.isTypeNode(node)) return;
 
@@ -212,6 +182,37 @@ function labels(node: ts.Node): string[] {
   });
 
   return found;
+}
+
+/**
+ * Reads what a story file shows: the texts of each story, and the labels of each matrix's rows or
+ * columns, in order.
+ */
+function readStory(source: string) {
+  const file = ts.createSourceFile('story.tsx', source, ts.ScriptTarget.Latest, true);
+  const axes: string[][] = [];
+  const texts: Record<string, Set<string>> = {};
+
+  for (const statement of file.statements) {
+    if (ts.isImportDeclaration(statement) || ts.isTypeAliasDeclaration(statement)) continue;
+
+    const declaration = ts.isVariableStatement(statement)
+      ? statement.declarationList.declarations[0]
+      : undefined;
+    const name = declaration?.name.getText() ?? '';
+
+    if (name === 'meta') continue;
+
+    const isStory = statement.getText().startsWith('export const');
+
+    collect(statement, (texts[isStory ? name : REVIEW] ??= new Set()));
+
+    if (/_(COLUMNS|ROWS)$/.test(name) && declaration?.initializer) {
+      axes.push(labels(declaration.initializer));
+    }
+  }
+
+  return { axes, texts };
 }
 
 function sharedAxes(source: string, exceptions: Record<string, string>) {

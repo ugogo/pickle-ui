@@ -160,7 +160,7 @@ function LongContent() {
 // before its parent and draw under it.
 function NestedDialog() {
   return (
-    <Story.Frame className="h-80">
+    <Story.Frame className="max-w-3xl">
       {(portalProps) => (
         <>
           <Dialog open>

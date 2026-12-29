@@ -70,7 +70,7 @@ function LongLabelMenu() {
       {(container) => (
         <Menu modal={false} open>
           <Menu.Trigger render={<Button variant="outline" />}>Open</Menu.Trigger>
-          <Menu.Content className="w-52" portalProps={{ container }}>
+          <Menu.Content align="center" className="w-52" portalProps={{ container }}>
             <Menu.Item>
               <Menu.Icon icon={IconUserPlus} />
               Invite everyone in the organization
@@ -91,7 +91,7 @@ function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>
       {(container) => (
         <Menu modal={false} open>
           <Menu.Trigger render={<Button variant="outline" />}>Open</Menu.Trigger>
-          <Menu.Content className="w-52" portalProps={{ container }}>
+          <Menu.Content align="center" className="w-52" portalProps={{ container }}>
             <Menu.Group>
               <Menu.GroupLabel>Account</Menu.GroupLabel>
               <Menu.Item {...props}>

@@ -78,7 +78,7 @@ export const InForm: StoryDefinition = {
         <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
           <Form.Textarea placeholder="Tell us about yourself" />
         </Form.Field>
-        <Form.Button>Save bio</Form.Button>
+        <Form.Button className="self-start">Save bio</Form.Button>
       </Form>
     );
   },

@@ -128,13 +128,13 @@ function ButtonStateCell({
 }
 
 export const Default: StoryDefinition = {
-  args: { children: 'Save changes' },
+  args: { children: 'Save changes', className: 'self-start' },
 };
 
 /** An icon alone needs an `icon` size and an `accessibilityLabel`. */
 export const WithIcon: StoryDefinition = {
   render: () => (
-    <XStack gap={2}>
+    <XStack gap={3}>
       <Button>
         <Button.Icon icon={IconPlus} />
         Add member

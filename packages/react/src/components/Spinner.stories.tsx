@@ -36,7 +36,7 @@ export const Default: StoryDefinition = {
 export const WithLabel: StoryDefinition = {
   render: () => (
     <div className="flex items-center gap-2">
-      <Spinner aria-hidden className="size-4" />
+      <Spinner aria-hidden className="text-muted-foreground size-4" />
       <Text tone="muted" variant="body">
         Loading your workspace…
       </Text>

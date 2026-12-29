@@ -235,7 +235,7 @@ export const InForm: StoryDefinition = {
             </Form.InputGroup.Button>
           </Form.InputGroup>
         </Form.Field>
-        <Form.Button>Create account</Form.Button>
+        <Form.Button className="self-start">Create account</Form.Button>
       </Form>
     );
   },

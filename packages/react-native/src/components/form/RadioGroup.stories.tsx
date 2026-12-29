@@ -102,7 +102,7 @@ export const InForm: StoryDefinition = {
             <Form.RadioGroup.Item label="SMS" value="sms" />
           </Form.RadioGroup>
         </Form.Field>
-        <Form.Button>Save preferences</Form.Button>
+        <Form.Button className="self-start">Save preferences</Form.Button>
       </Form>
     );
   },

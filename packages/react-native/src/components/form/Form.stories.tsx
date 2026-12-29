@@ -204,7 +204,7 @@ export const Default: StoryDefinition = {
           <Form.Checkbox label="I agree to the terms of service and privacy policy" />
         </Form.Field>
 
-        <Form.Button>Create account</Form.Button>
+        <Form.Button className="self-start">Create account</Form.Button>
       </Form>
     );
   },
@@ -232,7 +232,9 @@ export const SlowSubmit: StoryDefinition = {
         >
           <Form.Input />
         </Form.Field>
-        <Form.Button loading={form.formState.isSubmitting}>Create</Form.Button>
+        <Form.Button className="self-start" loading={form.formState.isSubmitting}>
+          Create
+        </Form.Button>
         <Text tone="muted">Submits sent: {submits}</Text>
       </Form>
     );

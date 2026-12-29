@@ -213,7 +213,7 @@ export const FormInCard: StoryDefinition = {
             </Form.Field>
           </Card.Content>
           <Card.Footer>
-            <Form.Button>Send link</Form.Button>
+            <Form.Button className="self-start">Send link</Form.Button>
           </Card.Footer>
         </Form>
       </Card>

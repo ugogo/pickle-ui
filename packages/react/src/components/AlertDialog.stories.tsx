@@ -201,10 +201,12 @@ export const Review: StoryDefinition = {
         <Story.Matrix Cell={SizeCell} cellClassName="p-0" columns={OPEN_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
       <Story.Section title="Edge cases">
-        <Text tone="muted" variant="small">
-          Taller than the screen: the text scrolls
-        </Text>
-        <OpenAlertDialog content="overflow" />
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Taller than the screen: it scrolls
+          </Text>
+          <OpenAlertDialog content="overflow" />
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

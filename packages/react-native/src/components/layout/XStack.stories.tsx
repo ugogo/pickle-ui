@@ -24,7 +24,9 @@ export const Default: StoryDefinition = {
           ada@example.com
         </Text>
       </View>
-      <Badge variant="success">Active</Badge>
+      <Badge className="self-center" variant="success">
+        Active
+      </Badge>
     </XStack>
   ),
 };

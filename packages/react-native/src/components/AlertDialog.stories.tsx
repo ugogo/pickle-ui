@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import * as React from 'react';
+import { View } from 'react-native';
 
 import { AlertDialog, type AlertDialogContentProps } from './AlertDialog';
 import { Button } from './Button';
@@ -202,10 +203,12 @@ export const Review: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Edge cases">
-        <Text tone="muted" variant="small">
-          Taller than the screen: the text scrolls
-        </Text>
-        <OpenAlertDialog content="overflow" />
+        <View className="gap-3">
+          <Text tone="muted" variant="small">
+            Taller than the screen: it scrolls
+          </Text>
+          <OpenAlertDialog content="overflow" />
+        </View>
       </Story.Section>
     </Story.Layout>
   ),
