@@ -4,6 +4,20 @@ import { tv } from '../../lib/tv';
 
 /** What the web adds to the cards of `RadioCards` and `CheckboxCards`; not part of the public API. */
 const optionCard = tv({
+  compoundVariants: [
+    {
+      className: {
+        item: [
+          'cursor-pointer',
+          'hover:bg-accent dark:hover:bg-input/64',
+          // Less than a button's 0.96: a card is wider, so the same scale moves its edges further.
+          'motion-safe:active:scale-[0.98]',
+        ],
+      },
+      disabled: false,
+      readOnly: false,
+    },
+  ],
   extend: optionCardStyles,
   slots: {
     /** The card, which is the radio or the checkbox itself. */
@@ -16,7 +30,6 @@ const optionCard = tv({
       'relative text-start',
       'transition-[background-color,border-color,scale]',
       'duration-(--duration-normal) ease-out-strong motion-reduce:transition-none',
-      'data-readonly:cursor-default motion-safe:data-readonly:active:scale-100',
       'aria-invalid:border-destructive dark:aria-invalid:border-destructive/50',
       "[&_svg:not([class*='size-'])]:size-4",
       '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&>svg]:my-0.5',
@@ -24,14 +37,6 @@ const optionCard = tv({
   },
   variants: {
     disabled: {
-      false: {
-        item: [
-          'cursor-pointer',
-          'hover:bg-accent dark:hover:bg-input/64',
-          // Less than a button's 0.96: a card is wider, so the same scale moves its edges further.
-          'motion-safe:active:scale-[0.98]',
-        ],
-      },
       true: { item: 'cursor-not-allowed' },
     },
   },

@@ -73,8 +73,8 @@ function RadioCardsItemControl({ className, ...props }: RadioCardsItemProps) {
   return (
     <RadioPrimitive.Root
       className={cn(
-        ({ checked, disabled }: RadioPrimitive.Root.State) =>
-          cn(styles.item({ checked, disabled }), styles.itemChecked({ checked })),
+        ({ checked, disabled, readOnly }: RadioPrimitive.Root.State) =>
+          cn(styles.item({ checked, disabled, readOnly }), styles.itemChecked({ checked })),
         className,
       )}
       data-slot="radio-cards-item"

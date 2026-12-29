@@ -22,7 +22,7 @@ const radioGroup = tv({
     ],
     item: [
       field.control,
-      'cursor-pointer transition-[border-color]',
+      'transition-[border-color]',
       'aria-invalid:border-destructive dark:aria-invalid:border-destructive/50',
     ],
   },

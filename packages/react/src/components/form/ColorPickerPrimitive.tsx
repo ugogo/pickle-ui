@@ -52,6 +52,7 @@ const colorPicker = tv({
     disabled: {
       true: { area: 'pointer-events-none opacity-disabled', swatch: 'opacity-disabled' },
     },
+    readOnly: { true: { area: 'cursor-default' } },
   },
 });
 
@@ -361,7 +362,7 @@ function ColorPickerArea({
           />
         </>
       ),
-      className: cn(styles.area({ disabled }), className),
+      className: cn(styles.area({ disabled, readOnly }), className),
       onMouseDown: (event: React.MouseEvent<HTMLDivElement>) => {
         onMouseDown?.(event);
         // It would move the focus from the thumb to the popup.

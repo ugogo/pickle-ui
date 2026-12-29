@@ -9,6 +9,20 @@ import { Form } from './Form';
 import { RadioCards } from './RadioCards';
 
 describe('RadioCards', () => {
+  it('draws no hover or press look on a read-only card', () => {
+    render(
+      <RadioCards>
+        <RadioCards.Item readOnly value="cat">
+          Cat
+        </RadioCards.Item>
+        <RadioCards.Item value="dog">Dog</RadioCards.Item>
+      </RadioCards>,
+    );
+
+    expect(screen.getByRole('radio', { name: 'Dog' }).className).toMatch(/hover:|active:/);
+    expect(screen.getByRole('radio', { name: 'Cat' }).className).not.toMatch(/hover:|active:/);
+  });
+
   it('names the group and each card from its text', () => {
     render(
       <RadioCards aria-label="Species">

@@ -51,7 +51,7 @@ function SliderMatrixCell({ column, row }: ComponentMatrixCellProps) {
         max={max}
         step={isStepped ? 1 : undefined}
       >
-        {row.key === 'labeled' ? (
+        {['disabled', 'labeled'].includes(row.key) ? (
           <div className="mb-3 flex items-center justify-between">
             <Slider.Label>Intensity</Slider.Label>
             <Slider.Value />

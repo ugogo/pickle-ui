@@ -84,14 +84,17 @@ function CheckboxCardsItem(props: CheckboxCardsItemProps) {
 function CheckboxCardsItemControl({ className, ...props }: CheckboxCardsItemProps) {
   return (
     <CheckboxPrimitive.Root
-      className={cn(({ checked, disabled, indeterminate }: CheckboxPrimitive.Root.State) => {
-        const isChecked = checked && !indeterminate;
+      className={cn(
+        ({ checked, disabled, indeterminate, readOnly }: CheckboxPrimitive.Root.State) => {
+          const isChecked = checked && !indeterminate;
 
-        return cn(
-          styles.item({ checked: isChecked, disabled }),
-          styles.itemChecked({ checked: isChecked }),
-        );
-      }, className)}
+          return cn(
+            styles.item({ checked: isChecked, disabled, readOnly }),
+            styles.itemChecked({ checked: isChecked }),
+          );
+        },
+        className,
+      )}
       data-slot="checkbox-cards-item"
       {...props}
     />

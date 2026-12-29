@@ -9,6 +9,20 @@ import { CheckboxCards } from './CheckboxCards';
 import { Form } from './Form';
 
 describe('CheckboxCards', () => {
+  it('draws no hover or press look on a read-only card', () => {
+    render(
+      <CheckboxCards>
+        <CheckboxCards.Item readOnly value="cat">
+          Cat
+        </CheckboxCards.Item>
+        <CheckboxCards.Item value="dog">Dog</CheckboxCards.Item>
+      </CheckboxCards>,
+    );
+
+    expect(screen.getByRole('checkbox', { name: 'Dog' }).className).toMatch(/hover:|active:/);
+    expect(screen.getByRole('checkbox', { name: 'Cat' }).className).not.toMatch(/hover:|active:/);
+  });
+
   it('names the group and each card from its text', () => {
     render(
       <CheckboxCards aria-label="Toppings">

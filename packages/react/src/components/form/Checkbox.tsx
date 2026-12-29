@@ -14,7 +14,7 @@ const checkbox = tv({
   slots: {
     base: [
       field.control,
-      'cursor-pointer transition-shadow',
+      'transition-shadow',
       'aria-invalid:border-destructive',
       'not-dark:bg-clip-padding',
       'inset-shadow-[0_-1px_--theme(--color-black/4%)]',

@@ -19,12 +19,14 @@ const slider = tv({
       'data-[orientation=vertical]:px-3',
     ],
     indicator: 'bg-primary rounded-full',
-    label: 'text-sm font-medium',
+    label: 'text-sm font-medium data-disabled:opacity-disabled',
     mark: 'flex w-0 flex-col items-center justify-center gap-2',
     markLabel: '',
     marks: [
       'text-muted-foreground mt-3 flex w-full items-center justify-between gap-1 px-2.5',
       'text-xs',
+      // They follow the slider, outside its root.
+      '[[data-slot=slider][data-disabled]+&]:opacity-disabled',
     ],
     markTick: 'bg-muted-foreground/70 h-1 w-px',
     thumb: [
@@ -40,7 +42,7 @@ const slider = tv({
       'data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full',
       'data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5',
     ],
-    value: 'text-foreground text-sm tabular-nums',
+    value: 'text-foreground text-sm tabular-nums data-disabled:opacity-disabled',
   },
   variants: {
     hasLabel: {
