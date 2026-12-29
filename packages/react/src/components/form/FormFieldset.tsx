@@ -17,7 +17,12 @@ const formFieldset = tv({
     // Browsers size a fieldset to its content at least. Rows sit as close to the legend as a
     // control to its label; whole fields need more room.
     // Flex, not grid, for the same reason as `FormField`.
-    base: 'flex min-w-0 flex-col gap-2 has-[>[data-slot=form-field]]:gap-4',
+    base: [
+      'flex min-w-0 flex-col',
+      // `:where()` lets a `gap-*` in `className` win.
+      '[:where(&:not(:has(>[data-slot=form-field])))]:gap-2',
+      '[:where(&:has(>[data-slot=form-field]))]:gap-4',
+    ],
     legend: field.label,
   },
 });
