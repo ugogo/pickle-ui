@@ -1,9 +1,10 @@
 import { textareaStyles } from '@pickle-ui/core/styles/textarea';
-import { TextInput } from 'react-native';
+import { type TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { field } from '../helpers/field';
+import { FieldTextInput } from '../helpers/FieldTextInput';
 
 const textarea = tv({
   extend: textareaStyles,
@@ -45,13 +46,14 @@ export function Textarea({
   const { focus, frame } = field({ disabled, invalid });
 
   return (
-    <TextInput
+    <FieldTextInput
       accessibilityState={{ disabled }}
       className={cn(styles.base({ size, unstyled }), !unstyled && [frame(), focus()], className)}
       editable={editable && !disabled}
       multiline
       placeholderTextColorClassName="accent-muted-foreground"
       textAlignVertical="top"
+      unstyled={unstyled}
       {...props}
     />
   );

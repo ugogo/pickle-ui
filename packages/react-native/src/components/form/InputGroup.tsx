@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import {
+  Animated,
   type BlurEvent,
   type FocusEvent,
   Pressable,
@@ -24,6 +25,7 @@ import { Button, type ButtonProps } from '../Button';
 import { FadedContext } from '../helpers/FadedContext';
 import { field } from '../helpers/field';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
+import { useFocusOutline } from '../helpers/useFocusOutline';
 import { Input, type InputProps } from './Input';
 import { Textarea, type TextareaProps } from './Textarea';
 
@@ -38,6 +40,8 @@ const inputGroup = tv({
 });
 
 const styles = inputGroup();
+
+const AnimatedView = Animated.createAnimatedComponent(View);
 
 type InputGroupContextValue = {
   /**
@@ -143,10 +147,11 @@ function InputGroupInput({ className, size = 'md', ...props }: InputGroupInputPr
   );
 }
 
-function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
+function InputGroupRoot({ children, className, style, ...props }: InputGroupProps) {
   const [isFocused, setFocused] = useState(false);
   const [partStates, setPartStates] = useState<PartStates>(() => new Map());
   const [inputs] = useState<InputGroupContextValue['inputs']>(() => new Map());
+  const outline = useFocusOutline(isFocused);
   const states = [...partStates.values()];
   const isDisabled = states.some((state) => state?.disabled);
   const isInvalid = states.some((state) => state?.invalid);
@@ -154,17 +159,18 @@ function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
 
   return (
     <InputGroupContext value={context}>
-      <View
+      <AnimatedView
         className={cn(
           field({ disabled: isDisabled, focused: isFocused, invalid: isInvalid }).frame(),
           styles.base(),
           className,
         )}
         role="group"
+        style={[outline, style]}
         {...props}
       >
         <FadedContext value={isDisabled}>{children}</FadedContext>
-      </View>
+      </AnimatedView>
     </InputGroupContext>
   );
 }

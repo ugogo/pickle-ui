@@ -1,9 +1,10 @@
 import { inputStyles } from '@pickle-ui/core/styles/input';
-import { TextInput } from 'react-native';
+import { type TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { field } from '../helpers/field';
+import { FieldTextInput } from '../helpers/FieldTextInput';
 
 const input = tv({
   extend: inputStyles,
@@ -46,11 +47,12 @@ export function Input({
   const { focus, frame } = field({ disabled, invalid });
 
   return (
-    <TextInput
+    <FieldTextInput
       accessibilityState={{ disabled }}
       className={cn(styles.base({ size, unstyled }), !unstyled && [frame(), focus()], className)}
       editable={editable && !disabled}
       placeholderTextColorClassName="accent-muted-foreground"
+      unstyled={unstyled}
       {...props}
     />
   );
