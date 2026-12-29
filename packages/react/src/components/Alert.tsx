@@ -40,7 +40,12 @@ const alert = tv({
   },
   variants: {
     // Replaces `flex`, which a clamp does nothing on.
-    truncate: { true: { description: 'line-clamp-1 text-wrap break-all' } },
+    truncate: {
+      true: {
+        description: 'line-clamp-1 text-wrap break-all',
+        title: 'line-clamp-1 text-wrap break-all',
+      },
+    },
     variant: {
       default: {
         base: 'bg-card text-card-foreground **:data-[slot=alert-icon]:text-muted-foreground',
@@ -71,7 +76,7 @@ const alert = tv({
       },
     },
     weight: {
-      bold: { title: 'font-semibold' },
+      bold: { description: 'font-semibold', title: 'font-semibold' },
       normal: { title: 'font-normal' },
     },
   },
@@ -80,24 +85,26 @@ const alert = tv({
 const styles = alert();
 
 type AlertActionProps = React.ComponentProps<'div'>;
-type AlertDescriptionProps = React.ComponentProps<'div'> & {
+type AlertDescriptionProps = AlertTextProps & React.ComponentProps<'div'>;
+type AlertIconProps = React.ComponentProps<'div'>;
+type AlertProps = Pick<VariantProps<typeof alert>, 'variant'> & React.ComponentProps<'div'>;
+type AlertTextProps = Pick<VariantProps<typeof alert>, 'weight'> & {
   /** Cuts the text to one line, with an ellipsis. */
   truncate?: boolean;
 };
-type AlertIconProps = React.ComponentProps<'div'>;
-type AlertProps = Pick<VariantProps<typeof alert>, 'variant'> & React.ComponentProps<'div'>;
-type AlertTitleProps = Pick<VariantProps<typeof alert>, 'weight'> & React.ComponentProps<'div'>;
+type AlertTitleProps = AlertTextProps & React.ComponentProps<'div'>;
 
 function AlertAction({ className, ...props }: AlertActionProps) {
   return <div className={cn(styles.action(), className)} data-slot="alert-action" {...props} />;
 }
 
-function AlertDescription({ className, truncate, ...props }: AlertDescriptionProps) {
+function AlertDescription({ className, truncate, weight, ...props }: AlertDescriptionProps) {
   return (
     <div
-      className={cn(styles.description({ truncate }), className)}
+      className={cn(styles.description({ truncate, weight }), className)}
       data-slot="alert-description"
       data-truncate={truncate ? '' : undefined}
+      data-weight={weight}
       {...props}
     />
   );
@@ -129,11 +136,12 @@ function AlertRoot({ children, className, variant = 'default', ...props }: Alert
   );
 }
 
-function AlertTitle({ className, weight, ...props }: AlertTitleProps) {
+function AlertTitle({ className, truncate, weight, ...props }: AlertTitleProps) {
   return (
     <div
-      className={cn(styles.title({ weight }), className)}
+      className={cn(styles.title({ truncate, weight }), className)}
       data-slot="alert-title"
+      data-truncate={truncate ? '' : undefined}
       data-weight={weight}
       {...props}
     />

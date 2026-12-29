@@ -46,12 +46,14 @@ describe('Alert', () => {
     }
   });
 
-  it('applies the weight of its title and the truncate of its description', () => {
+  it('applies the weight and truncate of its title and description', () => {
     render(
       <Alert>
         <Alert.Title>Default</Alert.Title>
         <Alert.Title weight="bold">Bold</Alert.Title>
+        <Alert.Title truncate>Truncated title</Alert.Title>
         <Alert.Description truncate>Truncated</Alert.Description>
+        <Alert.Description weight="bold">Bold description</Alert.Description>
       </Alert>,
     );
 
@@ -60,6 +62,8 @@ describe('Alert', () => {
     expect(screen.getByText('Bold')).not.toHaveClass('font-medium');
     expect(screen.getByText('Truncated')).toHaveClass('line-clamp-1');
     expect(screen.getByText('Truncated')).not.toHaveClass('flex');
+    expect(screen.getByText('Truncated title')).toHaveClass('line-clamp-1');
+    expect(screen.getByText('Bold description')).toHaveClass('font-semibold');
   });
 
   it('lays its parts out by its own width', () => {
