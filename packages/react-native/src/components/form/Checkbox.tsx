@@ -42,10 +42,8 @@ const fieldSlots = field();
 
 // Stretches the box to a 44pt touch target, vertically only when a label already widens it.
 const boxHitSlop = { md: 13, sm: 15 } as const;
-const fieldHitSlop = {
-  md: { bottom: 13, top: 13 },
-  sm: { bottom: 15, top: 15 },
-} as const;
+// The label's line makes the row 20pt high at both sizes.
+const fieldHitSlop = { bottom: 12, top: 12 } as const;
 
 // The square the check is drawn in, wiped from left to right.
 const tickSize = { md: 12, sm: 10 } as const;
@@ -98,7 +96,7 @@ export function Checkbox({
         isLabelled && classNames?.field,
       )}
       disabled={disabled}
-      hitSlop={isLabelled ? fieldHitSlop[size] : boxHitSlop[size]}
+      hitSlop={isLabelled ? fieldHitSlop : boxHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
         setChecked(!isChecked);

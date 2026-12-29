@@ -83,8 +83,8 @@ describe('Checkbox', () => {
 
     expect(screen.getByRole('checkbox', { name: 'Box' })).toHaveProp('hitSlop', 13);
     expect(screen.getByRole('checkbox', { name: 'Row' })).toHaveProp('hitSlop', {
-      bottom: 15,
-      top: 15,
+      bottom: 12,
+      top: 12,
     });
   });
 
