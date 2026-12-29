@@ -37,10 +37,17 @@
  * The same states of the field right after or before a part, for `Group.Separator`. `Select` and
  * `Autocomplete` put a hidden input after theirs. Focus last, so it wins over an invalid neighbor.
  */
-@custom-variant precedes-field-invalid (&:where(:has(+ :is(input, textarea, [data-slot='select-trigger'])[aria-invalid='true'], + * :is(input, textarea)[aria-invalid='true'])));
-@custom-variant follows-field-invalid (&:where(:is(:is(input, textarea, [data-slot='select-trigger'])[aria-invalid='true'], :has(:is(input, textarea)[aria-invalid='true'])) + *, :is(:is(input, textarea, [data-slot='select-trigger'])[aria-invalid='true'], :has(:is(input, textarea)[aria-invalid='true'])) + [aria-hidden] + *));
-@custom-variant precedes-field-focus (&:where(:has(+ :is(input, textarea, [data-slot='select-trigger']):focus-visible, + * :is(input, textarea):focus-visible)));
-@custom-variant follows-field-focus (&:where(:is(:is(input, textarea, [data-slot='select-trigger']):focus-visible, :has(:is(input, textarea):focus-visible)) + *, :is(:is(input, textarea, [data-slot='select-trigger']):focus-visible, :has(:is(input, textarea):focus-visible)) + [aria-hidden] + *));
+@custom-variant precedes-field-invalid (&:where(:has(+ :is(input, textarea, [role='combobox'])[aria-invalid='true'], + * :is(input, textarea)[aria-invalid='true'])));
+@custom-variant follows-field-invalid (&:where(:is(:is(input, textarea, [role='combobox'])[aria-invalid='true'], :has(:is(input, textarea)[aria-invalid='true'])) + *, :is(:is(input, textarea, [role='combobox'])[aria-invalid='true'], :has(:is(input, textarea)[aria-invalid='true'])) + [aria-hidden] + *));
+@custom-variant precedes-field-focus (&:where(:has(+ :is(input, textarea, [role='combobox']):focus-visible, + * :is(input, textarea):focus-visible)));
+@custom-variant follows-field-focus (&:where(:is(:is(input, textarea, [role='combobox']):focus-visible, :has(:is(input, textarea):focus-visible)) + *, :is(:is(input, textarea, [role='combobox']):focus-visible, :has(:is(input, textarea):focus-visible)) + [aria-hidden] + *));
+
+/**
+ * The children of a `Group` with another one after or before them. Base UI puts hidden elements
+ * beside a control: the input of a `Select`, the guards of an open popup.
+ */
+@custom-variant joins-next (& > :not(input[type='hidden'], input[aria-hidden='true'], span[aria-owns], [data-base-ui-focus-guard]):has(~ :not(input[type='hidden'], input[aria-hidden='true'], span[aria-owns], [data-base-ui-focus-guard])));
+@custom-variant joins-previous (& > :not(input[type='hidden'], input[aria-hidden='true'], span[aria-owns], [data-base-ui-focus-guard]) ~ :not(input[type='hidden'], input[aria-hidden='true'], span[aria-owns], [data-base-ui-focus-guard]));
 
 /**
  * A label whose field is disabled, or that wraps a disabled control: Base UI renders a hidden
