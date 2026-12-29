@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 import { View } from 'react-native';
 
+import { Badge } from './Badge';
 import { Button } from './Button';
 
 const Glyph = () => null;
@@ -96,19 +97,21 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it('hides its label and its icon under the spinner while loading', async () => {
+  it('hides its content under the spinner while loading', async () => {
     await render(
       <Button loading>
         <Button.Icon icon={Glyph} testID="icon" />
         Save
+        <Badge testID="badge">48</Badge>
       </Button>,
     );
 
+    const parentOf = (testID: string) =>
+      screen.getByTestId(testID, { includeHiddenElements: true }).parent;
+
     expect(screen.getByText('Save').props.className).toContain('opacity-0');
-    expect(screen.getByTestId('icon', { includeHiddenElements: true })).toHaveProp(
-      'className',
-      'size-4 opacity-0',
-    );
+    expect(parentOf('icon')?.props.className).toContain('opacity-0');
+    expect(parentOf('badge')?.props.className).toContain('opacity-0');
   });
 
   it('stretches every size to a 44pt touch target', async () => {

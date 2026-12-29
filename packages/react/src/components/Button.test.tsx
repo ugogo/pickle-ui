@@ -2,6 +2,7 @@ import { IconPlus } from '@tabler/icons-react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { Badge } from './Badge';
 import { Button } from './Button';
 import { Dialog } from './Dialog';
 
@@ -117,6 +118,19 @@ describe('Button', () => {
     expect(container.querySelector('[data-slot="button-loading-indicator"]')).toHaveAttribute(
       'aria-hidden',
       'true',
+    );
+  });
+
+  it('hides every child but the spinner while loading', () => {
+    render(
+      <Button loading>
+        Fork <Badge>48</Badge>
+      </Button>,
+    );
+
+    expect(screen.getByRole('button')).toHaveClass(
+      'data-loading:text-transparent',
+      'data-loading:[&>:not([data-slot=button-loading-indicator])]:opacity-0',
     );
   });
 

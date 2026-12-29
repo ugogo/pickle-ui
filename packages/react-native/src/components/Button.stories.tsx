@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { IconArrowRight, IconPlus } from '@tabler/icons-react-native';
 
+import { Badge } from './Badge';
 import { Button, type ButtonProps } from './Button';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { XStack } from './layout/XStack';
@@ -18,6 +19,15 @@ export default meta;
 type ButtonSize = NonNullable<ButtonProps['size']>;
 type ButtonVariant = NonNullable<ButtonProps['variant']>;
 type StoryDefinition = StoryObj<typeof meta>;
+
+const BADGE_COLUMNS = [
+  { key: 'default', label: 'Default' },
+  { key: 'loading', label: 'Loading' },
+];
+
+const BADGE_ROWS = [
+  { description: 'Its own colors hide too', key: 'with-badge', label: 'With a badge' },
+];
 
 const STATE_COLUMNS: {
   key: string;
@@ -77,6 +87,17 @@ const CONTENT_ROWS = [
     label: 'Icon only',
   },
 ];
+
+function ButtonBadgeCell({ column }: ComponentMatrixCellProps) {
+  return (
+    <Button loading={column.key === 'loading'} variant="outline">
+      Fork
+      <Badge className="self-center" variant="info">
+        48
+      </Badge>
+    </Button>
+  );
+}
 
 function ButtonSizeCell({ column, row }: ComponentMatrixCellProps<typeof SIZE_COLUMNS>) {
   if (row.key === 'icon') {
@@ -140,6 +161,10 @@ export const Review: StoryDefinition = {
 
       <Story.Section title="Sizes">
         <Story.Matrix Cell={ButtonSizeCell} columns={SIZE_COLUMNS} rows={CONTENT_ROWS} />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <Story.Matrix Cell={ButtonBadgeCell} columns={BADGE_COLUMNS} rows={BADGE_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

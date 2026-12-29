@@ -24,7 +24,9 @@ const button = tv({
       // `loading`, and a disabled link: neither matches `:disabled`.
       'aria-disabled:pointer-events-none aria-disabled:opacity-disabled',
       'aria-disabled:shadow-none',
+      // The text, then the children with a color of their own: a badge, a picture.
       'data-loading:text-transparent',
+      'data-loading:[&>:not([data-slot=button-loading-indicator])]:opacity-0',
     ],
   },
   variants: {

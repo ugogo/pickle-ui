@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { IconArrowRight, IconPlus } from '@tabler/icons-react';
 
+import { Badge } from './Badge';
 import { Button, type ButtonProps } from './Button';
 import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helpers/Story';
 
@@ -70,6 +71,15 @@ const CONTENT_ROWS = [
   },
 ];
 
+const BADGE_COLUMNS = [
+  { key: 'default', label: 'Default' },
+  { key: 'loading', label: 'Loading' },
+];
+
+const BADGE_ROWS = [
+  { description: 'Its own colors hide too', key: 'with-badge', label: 'With a badge' },
+];
+
 type ButtonSize = NonNullable<ButtonProps['size']>;
 
 const ICON_SIZES: Record<string, ButtonSize> = {
@@ -83,6 +93,15 @@ const ICON_SIZES: Record<string, ButtonSize> = {
 /** Draws the touch hit area that `pointer-coarse` adds, on any pointer. */
 const SHOW_HIT_AREA =
   'after:absolute after:size-full after:min-h-11 after:min-w-11 after:rounded-md after:bg-fuchsia-500/15 after:outline after:outline-dashed after:outline-fuchsia-500/50';
+
+function ButtonBadgeCell({ column }: ComponentMatrixCellProps) {
+  return (
+    <Button loading={column.key === 'loading'} variant="outline">
+      Fork
+      <Badge variant="info">48</Badge>
+    </Button>
+  );
+}
 
 function ButtonSizeCell({ column, row }: ComponentMatrixCellProps) {
   const size = column.key as ButtonSize;
@@ -166,6 +185,7 @@ export const Review: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Edge cases">
+        <Story.Matrix Cell={ButtonBadgeCell} columns={BADGE_COLUMNS} rows={BADGE_ROWS} />
         <Story.Anatomy
           legend={[
             {

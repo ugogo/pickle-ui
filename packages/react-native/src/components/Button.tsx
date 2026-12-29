@@ -6,12 +6,15 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
+import { joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
 
 const button = tv({
   compoundVariants: [{ className: { label: 'underline' }, pressed: true, variant: 'link' }],
   extend: buttonStyles,
   slots: {
+    // Around an icon, a badge or another child while the button loads.
+    hidden: 'flex-row items-center opacity-0',
     // The web's 1px inner highlight on solid buttons. Uniwind draws `inset-shadow` outside the
     // view, so a top border on an overlay stands in.
     highlight: 'absolute inset-0 rounded-lg border-t',
@@ -19,7 +22,7 @@ const button = tv({
   },
   variants: {
     // The content keeps its place, so the button keeps its width under the spinner.
-    loading: { true: { icon: 'opacity-0', label: 'opacity-0' } },
+    loading: { true: { label: 'opacity-0' } },
     pressed: {
       false: { highlight: 'border-white/16' },
       true: { highlight: 'border-black/8' },
@@ -104,10 +107,10 @@ function ButtonRoot({
             <View className={styles.highlight({ pressed })} pointerEvents="none" />
           ) : null}
           <IconLook
-            icon={styles.icon({ loading })}
+            icon={styles.icon()}
             label={cn(styles.label({ loading, pressed }), classNames?.label)}
           >
-            {children}
+            {loading ? hideElements(children, styles.hidden()) : children}
           </IconLook>
           {loading ? (
             <Spinner aria-hidden className={cn(styles.label(), styles.icon(), 'absolute')} />
@@ -115,6 +118,13 @@ function ButtonRoot({
         </>
       )}
     </Pressable>
+  );
+}
+
+/** Hides what the label's `opacity-0` doesn't reach: the children that aren't text. */
+function hideElements(children: React.ReactNode, className: string) {
+  return Children.map(joinText(children), (child) =>
+    typeof child === 'string' ? child : <View className={className}>{child}</View>,
   );
 }
 
