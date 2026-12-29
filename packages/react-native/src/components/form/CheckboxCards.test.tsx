@@ -110,19 +110,6 @@ describe('CheckboxCards', () => {
     expect(opacities('option-card-checked')).toEqual([1, 0]);
     expect(opacities('checkbox-fill')).toEqual([1, 0]);
   });
-
-  it('reaches 44pt with hitSlop', async () => {
-    await render(
-      <CheckboxCards>
-        <CheckboxCards.Item value="cheese">Cheese</CheckboxCards.Item>
-      </CheckboxCards>,
-    );
-
-    expect(screen.getByRole('checkbox', { name: 'Cheese' })).toHaveProp('hitSlop', {
-      bottom: 2,
-      top: 2,
-    });
-  });
 });
 
 describe('Form.CheckboxCards', () => {

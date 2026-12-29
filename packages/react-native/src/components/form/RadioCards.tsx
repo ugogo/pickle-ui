@@ -3,7 +3,7 @@ import { createContext, use } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
-import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
+import { optionCard } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
 import { Pop } from '../helpers/Pop';
 import { RadioGroup, RadioGroupContext, type RadioGroupProps } from './RadioGroup';
@@ -65,7 +65,6 @@ function RadioCardsItem({
           }),
           className,
         )}
-        hitSlop={optionCardHitSlop}
         onPress={(event) => {
           onPress?.(event);
           group.onSelect(value);

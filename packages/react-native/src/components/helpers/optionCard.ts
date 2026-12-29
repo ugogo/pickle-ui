@@ -32,6 +32,3 @@ export const optionCard = tv({
     },
   },
 });
-
-/** Stretches a card under 44pt, such as one line of text in `p-3`, to a 44pt touch target. */
-export const optionCardHitSlop = { bottom: 2, top: 2 };

@@ -121,19 +121,6 @@ describe('RadioCards', () => {
       expect.stringContaining('border-primary'),
     );
   });
-
-  it('reaches 44pt with hitSlop', async () => {
-    await render(
-      <RadioCards>
-        <RadioCards.Item value="cat">Cat</RadioCards.Item>
-      </RadioCards>,
-    );
-
-    expect(screen.getByRole('radio', { name: 'Cat' })).toHaveProp('hitSlop', {
-      bottom: 2,
-      top: 2,
-    });
-  });
 });
 
 describe('Form.RadioCards', () => {
