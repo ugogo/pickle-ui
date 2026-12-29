@@ -48,6 +48,14 @@ describe('AlertDialog', () => {
     expect(within(dialog).queryByRole('button', { name: 'Close' })).toBeNull();
   });
 
+  it('scrolls its header, not its footer', async () => {
+    const dialog = await openAlertDialog();
+    const [scroller] = dialog.queryAll((element) => element.type === 'RCTScrollView');
+
+    expect(within(scroller).getByRole('heading', { name: 'Delete project?' })).toBeOnTheScreen();
+    expect(within(scroller).queryByRole('button', { name: 'Cancel' })).toBeNull();
+  });
+
   it('closes from AlertDialog.Close', async () => {
     const dialog = await openAlertDialog();
 

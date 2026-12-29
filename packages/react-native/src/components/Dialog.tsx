@@ -147,8 +147,8 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
 }
 
 /**
- * Optional: the body between the header and the footer. With it, a tall dialog keeps its header
- * and footer in view and scrolls the panel.
+ * The scrolling body between the header and the footer. The dialog itself doesn't scroll, so put
+ * whatever can grow taller than the screen in it, such as a form or a list.
  */
 function DialogPanel({
   children,
@@ -216,6 +216,7 @@ export {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPanel,
   DialogTitle,
   DialogTrigger,
 };

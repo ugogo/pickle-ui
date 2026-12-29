@@ -69,6 +69,8 @@ from the web:
 - **A `ScrollView` of your own in an overlay** doesn't scroll on iOS while the
   popup holds the touch: give its content a `View` with
   `onStartShouldSetResponder={() => true}`. `Dialog.Panel` does this already.
+- **A tall dialog** scrolls inside a part, never as a whole. Put a `Dialog`'s form
+  or list in `Dialog.Panel`; an `AlertDialog`'s `Header` scrolls by itself.
 - **Form fields** take `invalid` and `disabled` props where the web reads the
   `aria-invalid` and `disabled` attributes, and draw a focus ring while
   they have focus.
