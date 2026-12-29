@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { Button } from './Button';
+import { Input } from './form/Input';
 import { Group } from './Group';
 
 describe('Group', () => {
@@ -35,5 +36,21 @@ describe('Group', () => {
     );
 
     expect(screen.getByTestId('group')).toHaveAttribute('data-orientation', 'vertical');
+  });
+
+  it('draws text that stretches to the group, on any element', () => {
+    render(
+      <Group aria-label="Website">
+        <Group.Text render={<label htmlFor="domain" />}>https://</Group.Text>
+        <Group.Separator />
+        <Input id="domain" size="lg" />
+      </Group>,
+    );
+
+    const text = screen.getByText('https://');
+    expect(text.tagName).toBe('LABEL');
+    expect(text).toHaveAttribute('data-slot', 'group-text');
+    expect(text).toHaveClass('min-h-8');
+    expect(text).not.toHaveClass('h-8');
   });
 });

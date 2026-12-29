@@ -31,8 +31,9 @@ const group = tv({
       'before:absolute before:inset-0',
       '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=color-picker-input]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:[--shift:-1px]',
     ],
+    // Its height is a minimum, so it stretches to a taller field or button.
     text: [
-      'border-input bg-muted text-muted-foreground inline-flex h-8',
+      'border-input bg-muted text-muted-foreground inline-flex min-h-8',
       'items-center gap-2 rounded-lg border px-3 text-sm whitespace-nowrap shadow-xs/5',
       'not-dark:bg-clip-padding',
       'inset-shadow-[0_-1px_--theme(--color-black/6%)]',

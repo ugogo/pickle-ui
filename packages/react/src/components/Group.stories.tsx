@@ -47,6 +47,11 @@ const PATTERN_ROWS = [
     key: 'with-text',
     label: 'With text',
   },
+  {
+    description: 'The prefix takes the height of the field',
+    key: 'with-text-lg',
+    label: 'With text, large',
+  },
 ];
 
 function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -82,14 +87,16 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     );
   }
 
-  if (row.key === 'with-text') {
+  if (row.key === 'with-text' || row.key === 'with-text-lg') {
+    const size = row.key === 'with-text-lg' ? 'lg' : 'md';
+
     return (
       <Group aria-label="Website" className="w-full max-w-xs">
         <Group.Text>https://</Group.Text>
         <Group.Separator />
-        <Input aria-label="Domain" disabled={isDisabled} placeholder="example.com" />
+        <Input aria-label="Domain" disabled={isDisabled} placeholder="example.com" size={size} />
         <Group.Separator />
-        <Button disabled={isDisabled} variant="outline">
+        <Button disabled={isDisabled} size={size} variant="outline">
           Visit
         </Button>
       </Group>
