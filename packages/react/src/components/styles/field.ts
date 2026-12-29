@@ -2,6 +2,7 @@ import { fieldStyles } from '@pickle-ui/core/styles/field';
 import { formStyles } from '@pickle-ui/core/styles/form';
 
 import { cn } from '../../lib/utils';
+import { touch } from './touch';
 
 const shared = fieldStyles();
 
@@ -17,13 +18,14 @@ const label = cn(
 const field = {
   /** The box, track or circle of `Checkbox`, `Switch` and `RadioGroup.Item`. */
   control: cn(
+    touch.control,
     'inline-flex data-disabled:cursor-not-allowed',
     // A label around the control already fades both.
     'not-in-[label[data-slot]:has(>input:disabled)]:data-disabled:opacity-disabled',
   ),
   /** The label around a `control` and its text, which sits in a `span` so a link in it gets no gap. */
   // Unlike coss, the label wraps the control, so the control, the gap and the text all toggle it.
-  controlLabel: cn(label, shared.controlLabel(), 'w-fit cursor-pointer'),
+  controlLabel: cn(label, shared.controlLabel(), touch.controlLabel, 'w-fit cursor-pointer'),
   /** The frame of the text fields. */
   frame: cn(
     shared.frame(),
