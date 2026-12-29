@@ -8,14 +8,14 @@ export const badgeStyles = tv({
       'max-w-full shrink-0 flex-row items-center justify-center gap-1 rounded-sm',
       'border border-transparent',
     ],
-    icon: 'size-3 opacity-80',
+    icon: 'opacity-80',
     label: 'font-medium tabular-nums',
   },
   variants: {
     size: {
-      lg: { base: 'h-7 min-w-7 px-2', label: 'text-sm' },
-      md: { base: 'h-6 min-w-6 px-1.5', label: 'text-xs' },
-      sm: { base: 'h-5 min-w-5 px-1.5', label: 'text-caption' },
+      lg: { base: 'h-7 min-w-7 px-2', icon: 'size-3.5', label: 'text-sm' },
+      md: { base: 'h-6 min-w-6 px-1.5', icon: 'size-3', label: 'text-xs' },
+      sm: { base: 'h-5 min-w-5 px-1.5', icon: 'size-3', label: 'text-caption' },
     },
     variant: {
       default: { base: 'bg-primary', label: 'text-primary-foreground' },

@@ -51,6 +51,10 @@ const VARIANT_ROWS = [
   { key: 'destructive', label: 'Destructive' },
 ];
 
+const LINK_COLUMNS = [
+  { description: 'pseudo-hover, on a link or a button only', key: 'hover', label: 'Hover' },
+];
+
 const OVERFLOW_ROWS = [
   { description: 'Cut at the width of its container', key: 'long', label: 'Long text' },
 ];
@@ -62,6 +66,18 @@ function BadgeCell({ column, row }: ComponentMatrixCellProps) {
       variant={row.key as NonNullable<BadgeProps['variant']>}
     >
       <Badge.Icon icon={ICONS[row.key]} />
+      {row.label}
+    </Badge>
+  );
+}
+
+function LinkCell({ row }: ComponentMatrixCellProps) {
+  return (
+    <Badge
+      className="pseudo-hover"
+      render={<a href="#badge" />}
+      variant={row.key as NonNullable<BadgeProps['variant']>}
+    >
       {row.label}
     </Badge>
   );
@@ -111,6 +127,14 @@ export const Review: StoryDefinition = {
           cellClassName="min-h-16"
           columns={SIZE_COLUMNS}
           rows={VARIANT_ROWS}
+          title="Variants"
+        />
+        <Story.Matrix
+          Cell={LinkCell}
+          cellClassName="min-h-16"
+          columns={LINK_COLUMNS}
+          rows={VARIANT_ROWS}
+          title="As a link"
         />
       </Story.Section>
 

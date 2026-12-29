@@ -44,6 +44,17 @@ describe('Badge', () => {
     expect(custom).not.toHaveClass('size-3');
   });
 
+  it('draws a larger icon at `lg`', () => {
+    const { container } = render(
+      <Badge size="lg">
+        <Badge.Icon icon={IconPlus} />
+        New
+      </Badge>,
+    );
+
+    expect(container.querySelector('[data-slot=badge-icon]')).toHaveClass('size-3.5');
+  });
+
   it('cuts a long text, kept in one piece, inside its own element', () => {
     render(<Badge>{3} new messages</Badge>);
 

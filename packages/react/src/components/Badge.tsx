@@ -13,7 +13,12 @@ import { Icon, IconLook, type IconProps } from './helpers/Icon';
 const badge = tv({
   extend: badgeStyles,
   slots: {
-    base: 'inline-flex whitespace-nowrap',
+    base: [
+      'inline-flex whitespace-nowrap',
+      // A tint of its own text over any variant, on a badge that `render` makes a link or a button.
+      '[a,button]:hover:bg-linear-to-r',
+      '[a,button]:hover:from-current/4 [a,button]:hover:to-current/4',
+    ],
     text: 'truncate',
   },
 });

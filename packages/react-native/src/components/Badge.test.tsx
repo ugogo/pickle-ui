@@ -31,8 +31,22 @@ describe('Badge', () => {
     );
     const hidden = { includeHiddenElements: true };
 
-    expect(screen.getByTestId('default', hidden)).toHaveProp('className', 'size-3 opacity-80');
+    expect(screen.getByTestId('default', hidden)).toHaveProp('className', 'opacity-80 size-3');
     expect(screen.getByTestId('custom', hidden)).toHaveProp('className', 'size-4 opacity-100');
+  });
+
+  it('draws a larger icon at `lg`', async () => {
+    await render(
+      <Badge size="lg">
+        <Badge.Icon icon={Glyph} testID="icon" />
+        New
+      </Badge>,
+    );
+
+    expect(screen.getByTestId('icon', { includeHiddenElements: true })).toHaveProp(
+      'className',
+      'opacity-80 size-3.5',
+    );
   });
 
   it('keeps a long label on one line, no wider than its container', async () => {
