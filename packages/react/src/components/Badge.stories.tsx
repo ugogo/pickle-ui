@@ -51,6 +51,10 @@ const VARIANT_ROWS = [
   { key: 'destructive', label: 'Destructive' },
 ];
 
+const OVERFLOW_ROWS = [
+  { description: 'Cut at the width of its container', key: 'long', label: 'Long text' },
+];
+
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Badge
@@ -60,6 +64,17 @@ function BadgeCell({ column, row }: ComponentMatrixCellProps) {
       <Badge.Icon icon={ICONS[row.key]} />
       {row.label}
     </Badge>
+  );
+}
+
+function OverflowCell({ column }: ComponentMatrixCellProps) {
+  return (
+    <div className="w-40">
+      <Badge size={column.key as NonNullable<BadgeProps['size']>} variant="secondary">
+        <Badge.Icon icon={IconTag} />
+        Waiting for the design team to review
+      </Badge>
+    </div>
   );
 }
 
@@ -96,6 +111,15 @@ export const Review: StoryDefinition = {
           cellClassName="min-h-16"
           columns={SIZE_COLUMNS}
           rows={VARIANT_ROWS}
+        />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <Story.Matrix
+          Cell={OverflowCell}
+          cellClassName="min-h-16"
+          columns={SIZE_COLUMNS}
+          rows={OVERFLOW_ROWS}
         />
       </Story.Section>
     </Story.Layout>

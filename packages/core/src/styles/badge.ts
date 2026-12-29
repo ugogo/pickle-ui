@@ -5,8 +5,8 @@ export const badgeStyles = tv({
   defaultVariants: { size: 'md', variant: 'default' },
   slots: {
     base: [
-      'shrink-0 flex-row items-center justify-center gap-1 rounded-sm border',
-      'border-transparent',
+      'max-w-full shrink-0 flex-row items-center justify-center gap-1 rounded-sm',
+      'border border-transparent',
     ],
     icon: 'size-3 opacity-80',
     label: 'font-medium tabular-nums',

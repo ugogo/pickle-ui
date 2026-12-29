@@ -10,7 +10,7 @@ const badge = tv({
   extend: badgeStyles,
   slots: {
     base: 'self-start',
-    label: 'font-sans',
+    label: 'shrink font-sans',
   },
 });
 
@@ -39,7 +39,11 @@ function BadgeRoot({
 
   return (
     <View className={cn(styles.base(), className)} {...props}>
-      <IconLook icon={styles.icon()} label={cn(styles.label(), classNames?.label)}>
+      <IconLook
+        icon={styles.icon()}
+        label={cn(styles.label(), classNames?.label)}
+        numberOfLines={1}
+      >
         {children}
       </IconLook>
     </View>

@@ -4,10 +4,12 @@ import { describe, expect, it } from 'vitest';
 
 import { Badge } from './Badge';
 
+const badgeOf = (text: string) => screen.getByText(text).closest('[data-slot=badge]');
+
 describe('Badge', () => {
   it('supports the success variant', () => {
     render(<Badge variant="success">Complete</Badge>);
-    expect(screen.getByText('Complete')).toHaveClass('bg-success-subtle');
+    expect(badgeOf('Complete')).toHaveClass('bg-success-subtle');
   });
 
   it('exposes its variant and size as data attributes, defaults included', () => {
@@ -20,10 +22,10 @@ describe('Badge', () => {
       </>,
     );
 
-    expect(screen.getByText('New')).toHaveAttribute('data-variant', 'default');
-    expect(screen.getByText('New')).toHaveAttribute('data-size', 'md');
-    expect(screen.getByText('Pending')).toHaveAttribute('data-variant', 'warning');
-    expect(screen.getByText('Pending')).toHaveAttribute('data-size', 'sm');
+    expect(badgeOf('New')).toHaveAttribute('data-variant', 'default');
+    expect(badgeOf('New')).toHaveAttribute('data-size', 'md');
+    expect(badgeOf('Pending')).toHaveAttribute('data-variant', 'warning');
+    expect(badgeOf('Pending')).toHaveAttribute('data-size', 'sm');
   });
 
   it('draws its icon hidden from screen readers, in its size or its own', () => {
@@ -40,6 +42,15 @@ describe('Badge', () => {
     expect(icon).toHaveClass('size-3', 'opacity-80');
     expect(custom).toHaveClass('size-4', 'text-info', 'opacity-80');
     expect(custom).not.toHaveClass('size-3');
+  });
+
+  it('cuts a long text, kept in one piece, inside its own element', () => {
+    render(<Badge>{3} new messages</Badge>);
+
+    const text = screen.getByText('3 new messages');
+    expect(text).toHaveClass('truncate');
+    expect(text.parentElement).toHaveAttribute('data-slot', 'badge');
+    expect(text.parentElement).toHaveClass('max-w-full');
   });
 
   it('renders on the element passed to render', () => {

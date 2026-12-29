@@ -10,6 +10,7 @@ import {
   IconTag,
   IconTrash,
 } from '@tabler/icons-react-native';
+import { View } from 'react-native';
 
 import { Badge, type BadgeProps } from './Badge';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
@@ -55,12 +56,27 @@ const SIZE_COLUMNS: { description: string; key: BadgeSize; label: string }[] = [
   { description: '28px, 14px text', key: 'lg', label: 'Large' },
 ];
 
+const OVERFLOW_ROWS = [
+  { description: 'Cut at the width of its container', key: 'long', label: 'Long text' },
+];
+
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Badge size={column.key as BadgeSize} variant={row.key as BadgeVariant}>
       <Badge.Icon icon={ICONS[row.key as BadgeVariant]} />
       {row.label}
     </Badge>
+  );
+}
+
+function OverflowCell({ column }: ComponentMatrixCellProps) {
+  return (
+    <View className="w-40">
+      <Badge size={column.key as BadgeSize} variant="secondary">
+        <Badge.Icon icon={IconTag} />
+        Waiting for the design team to review
+      </Badge>
+    </View>
   );
 }
 
@@ -88,6 +104,15 @@ export const Review: StoryDefinition = {
           cellClassName="min-h-16"
           columns={SIZE_COLUMNS}
           rows={VARIANT_ROWS}
+        />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <Story.Matrix
+          Cell={OverflowCell}
+          cellClassName="min-h-16"
+          columns={SIZE_COLUMNS}
+          rows={OVERFLOW_ROWS}
         />
       </Story.Section>
     </Story.Layout>

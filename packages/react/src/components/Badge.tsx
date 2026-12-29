@@ -3,6 +3,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { badgeStyles } from '@pickle-ui/core/styles/badge';
+import { Children, type ReactNode } from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
@@ -13,6 +14,7 @@ const badge = tv({
   extend: badgeStyles,
   slots: {
     base: 'inline-flex whitespace-nowrap',
+    text: 'truncate',
   },
 });
 
@@ -35,7 +37,7 @@ function BadgeRoot({
 }: BadgeProps) {
   const styles = badge({ size, variant });
   const defaultProps = {
-    children: <IconLook icon={styles.icon()}>{children}</IconLook>,
+    children: <IconLook icon={styles.icon()}>{wrapText(children, styles.text())}</IconLook>,
     className: cn(styles.base(), styles.label(), className),
     'data-size': size,
     'data-slot': 'badge',
@@ -48,6 +50,38 @@ function BadgeRoot({
     ref,
     render,
   });
+}
+
+/** Puts text in elements of its own: an ellipsis needs one, and draws none on a flex row. */
+function wrapText(children: ReactNode, className: string) {
+  const items: ReactNode[] = [];
+  let text = '';
+
+  const flush = () => {
+    if (!text) return;
+
+    items.push(
+      <span className={className} data-slot="badge-text" key={`text-${items.length}`}>
+        {text}
+      </span>,
+    );
+
+    text = '';
+  };
+
+  // `{count} new` comes as several strings, which make one text.
+  for (const child of Children.toArray(children)) {
+    if (typeof child === 'string' || typeof child === 'number') {
+      text += child;
+    } else {
+      flush();
+      items.push(child);
+    }
+  }
+
+  flush();
+
+  return items;
 }
 
 /** A short label that tells a status, a count or a category. */
