@@ -162,6 +162,8 @@ function ButtonRoot({
     'data-variant': variant,
     disabled: isDisabled || (loading && !isNativeButton),
     onClickCapture: isBlocked ? preventClick : undefined,
+    onKeyDownCapture: isBlocked ? keepPopupClosed : undefined,
+    onMouseDownCapture: isBlocked ? stopPropagation : undefined,
     tabIndex: isDisabled && !isNativeButton ? -1 : undefined,
     type: isNativeButton ? (type ?? 'button') : type,
   };
@@ -174,9 +176,18 @@ function ButtonRoot({
   });
 }
 
+// `Menu.Trigger` opens on an arrow key. Other keys, such as Escape in a dialog, still go through.
+function keepPopupClosed(event: React.KeyboardEvent) {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') event.stopPropagation();
+}
+
 // In the capture phase, so no `onClick` runs: not the button's, the rendered element's or a parent's.
 function preventClick(event: React.MouseEvent) {
   event.preventDefault();
+  event.stopPropagation();
+}
+
+function stopPropagation(event: React.SyntheticEvent) {
   event.stopPropagation();
 }
 

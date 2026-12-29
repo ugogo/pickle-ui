@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Dialog } from './Dialog';
+import { Menu } from './Menu';
 
 describe('Button', () => {
   it('renders its children and defaults to type="button"', () => {
@@ -151,6 +152,24 @@ describe('Button', () => {
     expect(button).toHaveAttribute('aria-disabled', 'true');
     expect(fireEvent.click(button)).toBe(false);
     expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('opens no menu while loading', () => {
+    render(
+      <Menu>
+        <Menu.Trigger render={<Button loading />}>Actions</Menu.Trigger>
+        <Menu.Content>
+          <Menu.Item>Rename</Menu.Item>
+        </Menu.Content>
+      </Menu>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Actions' });
+
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    fireEvent.keyDown(trigger, { key: 'ArrowUp' });
+    fireEvent.mouseDown(trigger);
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
   // Enter in a field clicks the submit button: browsers do it, jsdom doesn't.
