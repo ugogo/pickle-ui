@@ -64,6 +64,16 @@ describe('Badge', () => {
     expect(text.parentElement).toHaveClass('max-w-full');
   });
 
+  it('cuts a text that comes in a fragment', () => {
+    render(
+      <Badge>
+        <>Waiting for review</>
+      </Badge>,
+    );
+
+    expect(screen.getByText('Waiting for review')).toHaveClass('truncate');
+  });
+
   it('renders on the element passed to render', () => {
     render(
       <Badge render={<a href="/inbox" />} variant="outline">

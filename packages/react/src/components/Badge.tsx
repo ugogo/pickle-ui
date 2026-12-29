@@ -3,11 +3,12 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { badgeStyles } from '@pickle-ui/core/styles/badge';
-import { Children, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
+import { flattenChildren } from './helpers/flattenChildren';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 
 const badge = tv({
@@ -75,7 +76,7 @@ function wrapText(children: ReactNode, className: string) {
   };
 
   // `{count} new` comes as several strings, which make one text.
-  for (const child of Children.toArray(children)) {
+  for (const child of flattenChildren(children)) {
     if (typeof child === 'string' || typeof child === 'number') {
       text += child;
     } else {
