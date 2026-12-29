@@ -3,9 +3,11 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import * as React from 'react';
 
+import { composeRefs } from '../lib/compose-refs';
 import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
+import { useScrollFocus } from './helpers/useScrollFocus';
 import { dialog, type DialogSize } from './styles/dialog';
 
 const styles = dialog();
@@ -102,11 +104,19 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
  * Optional: the body between the header and the footer. With it, a tall dialog keeps its header
  * and footer in view and scrolls the panel.
  */
-function DialogPanel({ className, ...props }: DialogPanelProps) {
+function DialogPanel({ className, ref, ...props }: DialogPanelProps) {
+  const scrollFocus = useScrollFocus<HTMLDivElement>();
+  const composedRef = React.useMemo(
+    () => composeRefs(ref, scrollFocus.ref),
+    [ref, scrollFocus.ref],
+  );
+
   return (
     <div
       className={cn(styles.panel(), styles.panelContent(), className)}
       data-slot="dialog-panel"
+      ref={composedRef}
+      tabIndex={scrollFocus.tabIndex}
       {...props}
     />
   );

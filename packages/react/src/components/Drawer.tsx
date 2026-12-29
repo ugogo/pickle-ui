@@ -6,10 +6,12 @@ import { dialogStyles } from '@pickle-ui/core/styles/dialog';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
+import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
+import { useScrollFocus } from './helpers/useScrollFocus';
 import { drawer } from './styles/drawer';
 
 // Fills the gap past the screen edge when a drag pulls a docked drawer inwards.
@@ -241,11 +243,19 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
  * The scrolling body between the header and the footer, which stay in view. Without it, the whole
  * drawer scrolls. Mouse drags in it select text instead of moving the drawer.
  */
-function DrawerPanel({ className, ...props }: DrawerPanelProps) {
+function DrawerPanel({ className, ref, ...props }: DrawerPanelProps) {
+  const scrollFocus = useScrollFocus<HTMLDivElement>();
+  const composedRef = React.useMemo(
+    () => composeRefs(ref, scrollFocus.ref),
+    [ref, scrollFocus.ref],
+  );
+
   return (
     <DrawerPrimitive.Content
       className={cn(styles.panel(), styles.panelContent(), className)}
       data-slot="drawer-panel"
+      ref={composedRef}
+      tabIndex={scrollFocus.tabIndex}
       {...props}
     />
   );

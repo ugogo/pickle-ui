@@ -1,7 +1,12 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Dialog } from './Dialog';
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 function renderDialog(contentProps?: { closeLabel?: string; showCloseButton?: boolean }) {
   return render(
@@ -21,6 +26,34 @@ function renderDialog(contentProps?: { closeLabel?: string; showCloseButton?: bo
 }
 
 describe('Dialog', () => {
+  it('lets the keyboard reach a scrolling panel of text, but not one with a field', () => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(private report: () => void) {}
+        disconnect() {}
+        observe = () => this.report();
+        unobserve() {}
+      },
+    );
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(500);
+
+    render(
+      <Dialog open>
+        <Dialog.Content>
+          <Dialog.Title>Terms</Dialog.Title>
+          <Dialog.Panel data-testid="text">Long text.</Dialog.Panel>
+          <Dialog.Panel data-testid="field">
+            <input aria-label="Name" />
+          </Dialog.Panel>
+        </Dialog.Content>
+      </Dialog>,
+    );
+
+    expect(screen.getByTestId('text')).toHaveAttribute('tabindex', '0');
+    expect(screen.getByTestId('field')).not.toHaveAttribute('tabindex');
+  });
+
   it('opens from the trigger with an accessible name and description', async () => {
     renderDialog();
 
