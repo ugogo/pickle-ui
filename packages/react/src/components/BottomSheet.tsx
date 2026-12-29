@@ -175,8 +175,9 @@ function BottomSheetHeader(props: BottomSheetHeaderProps) {
 
 /**
  * The scrolling body between the header and the footer. The sheet itself doesn't scroll, so put
- * whatever can grow taller than the screen in it, such as a form or a list. A touch swipe in it scrolls it and
- * never closes the sheet, but with snap points, Base UI moves the sheet when it can't scroll.
+ * whatever can grow taller than the screen in it, such as a form or a list. A touch swipe in it
+ * scrolls it and never closes the sheet, but with snap points, Base UI moves the sheet when it
+ * can't scroll.
  */
 function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
   const snapState = React.use(SnapPointsContext);
