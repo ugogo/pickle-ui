@@ -16,7 +16,7 @@ const toggle = tv({
       'transition-[background-color] duration-(--duration-normal)',
       '[--thumb-size:--spacing(4)]',
       'data-checked:bg-primary',
-      'data-unchecked:bg-input',
+      'data-unchecked:bg-control',
     ],
     thumb: [
       'bg-background pointer-events-none block aspect-square h-full origin-left',

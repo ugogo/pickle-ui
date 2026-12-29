@@ -6,7 +6,7 @@ export const radioGroupStyles = tv({
     base: 'gap-2',
     indicator: 'bg-primary rounded-full',
     item: [
-      'border-input bg-background shrink-0 items-center justify-center',
+      'border-control bg-background shrink-0 items-center justify-center',
       'rounded-full border',
     ],
   },

@@ -35,7 +35,7 @@ const slider = tv({
       'data-dragging:ring-5',
     ],
     track: [
-      'bg-input grow rounded-full',
+      'bg-control grow rounded-full',
       'data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full',
       'data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5',
     ],

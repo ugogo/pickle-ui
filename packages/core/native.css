@@ -41,6 +41,7 @@
   --color-warning-subtle-foreground: var(--warning-subtle-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-control: var(--control);
   --color-ring: var(--ring);
 }
 
@@ -86,6 +87,8 @@
       --warning-subtle-foreground: var(--color-amber-700);
       --border: --alpha(var(--color-black) / 8%);
       --input: --alpha(var(--color-black) / 10%);
+      /* 3:1 on the background: the only outline of an unchecked box, circle or track. */
+      --control: --alpha(var(--color-black) / 42%);
       /* 4.7:1 on the background: focus outlines need 3:1. */
       --ring: var(--color-neutral-500);
     }
@@ -124,6 +127,7 @@
       --warning-subtle-foreground: var(--color-amber-400);
       --border: --alpha(var(--color-white) / 6%);
       --input: --alpha(var(--color-white) / 8%);
+      --control: --alpha(var(--color-white) / 36%);
       --ring: var(--color-neutral-500);
     }
   }

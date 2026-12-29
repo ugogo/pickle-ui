@@ -4,7 +4,7 @@ import { tv } from '../tv';
 export const checkboxStyles = tv({
   slots: {
     base: [
-      'border-input bg-background relative shrink-0 items-center justify-center',
+      'border-control bg-background relative shrink-0 items-center justify-center',
       'rounded-xs border shadow-xs',
     ],
     indicator: 'absolute -inset-px flex items-center justify-center rounded-xs',

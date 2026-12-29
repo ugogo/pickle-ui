@@ -81,6 +81,7 @@ text on it, which also works as colored text on a neutral surface.
 | `--accent`, `--accent-foreground`                   | Hover and highlighted rows (menu items, ghost buttons).                                               |
 | `--destructive`, `--info`, `--success`, `--warning` | Solid status fills, borders, and rings. Each has a `-foreground` for the text on the fill.            |
 | `--destructive-subtle`, `--info-subtle`, …          | Tinted status surfaces. Each has a `-subtle-foreground` for the text on the tint.                     |
+| `--control`                                         | Outline of an unchecked `Checkbox` or `RadioGroup`, and the track of `Switch` and `Slider`.           |
 | `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                                   |
 | `--radius-xs` … `--radius-2xl`                      | Corners, from a checkbox (`xs`) to a dialog (`2xl`), each with its own value. `rounded-*` reads them. |
 | `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.               |
