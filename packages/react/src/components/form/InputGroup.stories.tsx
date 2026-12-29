@@ -6,9 +6,7 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
-import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
-import { Text } from '../Text';
 import { Form } from './Form';
 import { InputGroup } from './InputGroup';
 
@@ -39,12 +37,6 @@ const PATTERN_ROWS = [
   { key: 'search', label: 'Search' },
   { key: 'password', label: 'Password' },
   { key: 'domain', label: 'Domain' },
-  {
-    description: 'align="block-start"',
-    key: 'block-start',
-    label: 'Block start',
-  },
-  { key: 'textarea', label: 'Textarea' },
   { key: 'invalid', label: 'Invalid' },
 ];
 
@@ -91,58 +83,15 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     );
   }
 
-  if (row.key === 'domain') {
-    return (
-      <InputGroup className={className}>
-        <InputGroup.Input
-          aria-label="Pickle subdomain ending in .dev"
-          defaultValue="pickle"
-          {...inputProps}
-        />
-        <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
-      </InputGroup>
-    );
-  }
-
-  if (row.key === 'block-start') {
-    return (
-      <InputGroup className={className}>
-        <InputGroup.Addon align="block-start">
-          <InputGroup.Text>Full name</InputGroup.Text>
-        </InputGroup.Addon>
-        <InputGroup.Input aria-label="Full name" placeholder="Ada Lovelace" {...inputProps} />
-      </InputGroup>
-    );
-  }
-
   return (
     <InputGroup className={className}>
-      <InputGroup.Textarea aria-label="Message" placeholder="Write a message…" {...inputProps} />
-      <InputGroup.Addon align="block-end">
-        <InputGroup.Text>Draft</InputGroup.Text>
-        <Button className="ms-auto" disabled={inputProps.disabled} size="sm">
-          Send
-        </Button>
-      </InputGroup.Addon>
+      <InputGroup.Input
+        aria-label="Pickle subdomain ending in .dev"
+        defaultValue="pickle"
+        {...inputProps}
+      />
+      <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
     </InputGroup>
-  );
-}
-
-function LongAddons() {
-  return (
-    <div className="grid max-w-64 gap-3">
-      <InputGroup>
-        <InputGroup.Input aria-label="Domain" defaultValue="pickle" />
-        <InputGroup.Addon align="inline-end">.engineering.example.com/people</InputGroup.Addon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroup.Addon>
-          <InputGroup.Icon icon={IconSearch} />
-          <InputGroup.Text>All the projects of the team</InputGroup.Text>
-        </InputGroup.Addon>
-        <InputGroup.Input aria-label="Search" placeholder="Search…" />
-      </InputGroup>
-    </div>
   );
 }
 
@@ -166,21 +115,6 @@ export const Default: StoryDefinition = {
         <InputGroup.Icon icon={IconSearch} />
       </InputGroup.Addon>
       <InputGroup.Input aria-label="Search" placeholder="Search…" type="search" />
-    </InputGroup>
-  ),
-};
-
-/** `align="block-end"` puts the addon under the control, as a toolbar. */
-export const WithTextarea: StoryDefinition = {
-  render: () => (
-    <InputGroup className="max-w-sm">
-      <InputGroup.Textarea aria-label="Message" placeholder="Write a message…" />
-      <InputGroup.Addon align="block-end">
-        <InputGroup.Text>Markdown</InputGroup.Text>
-        <Button className="ms-auto" size="sm">
-          Send
-        </Button>
-      </InputGroup.Addon>
     </InputGroup>
   ),
 };
@@ -241,15 +175,6 @@ export const Review: StoryDefinition = {
           columns={SIZE_COLUMNS}
           rows={SIZE_ROWS}
         />
-      </Story.Section>
-
-      <Story.Section title="Edge cases">
-        <div className="grid gap-3">
-          <Text tone="muted" variant="small">
-            Long addon
-          </Text>
-          <LongAddons />
-        </div>
       </Story.Section>
     </Story.Layout>
   ),
