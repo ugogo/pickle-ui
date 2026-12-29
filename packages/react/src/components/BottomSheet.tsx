@@ -1,6 +1,7 @@
 'use client';
 
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
+import { bottomSheetStyles } from '@pickle-ui/core/styles/bottom-sheet';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
@@ -23,7 +24,7 @@ import { drawer } from './styles/drawer';
 const bottomSheet = tv({
   slots: {
     backdrop: '',
-    bar: 'bg-input absolute top-1.5 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full',
+    bar: [bottomSheetStyles().bar(), 'absolute top-1.5 left-1/2 -translate-x-1/2'],
     // A screen's height longer than it looks: its fill covers what is below it at every snap point.
     footer: 'pb-[calc(1rem+var(--sheet-inset)+100dvh)]',
     // Raises the footer to the screen's edge, over the panel. Unlike coss, by a transform: Base UI
@@ -43,6 +44,8 @@ const bottomSheet = tv({
     ],
     popup: [
       'bg-popover text-popover-foreground relative flex max-h-full w-full',
+      // Wider, a line of text or a field gets too long to read.
+      'mx-auto sm:max-w-2xl',
       'flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none',
       // Base UI's keyboard provider sets `--drawer-keyboard-inset`, so the keyboard lifts the
       // sheet.

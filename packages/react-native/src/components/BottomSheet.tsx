@@ -19,7 +19,6 @@ const bottomSheet = tv({
     closeButton: 'top-1',
     content: '',
     grabber: 'web:cursor-grab h-5 shrink-0 items-center pt-1.5',
-    grabberBar: 'bg-foreground/25 h-[5px] w-9 rounded-full',
     // A shorter top than the web's: the sheet's grabber sits above it.
     header: 'pt-1',
     panel: 'shrink',
@@ -174,7 +173,7 @@ function BottomSheetContent({
       {Platform.OS === 'web' ? (
         <>
           <View aria-hidden className={styles.grabber()} ref={keepWebSheetDraggable}>
-            <View className={styles.grabberBar()} />
+            <View className={styles.bar()} />
           </View>
           {content}
         </>

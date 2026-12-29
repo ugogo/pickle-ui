@@ -43,7 +43,8 @@ from the web:
   (a peer dependency, included in Expo Go): the system draws its shape,
   grabber and backdrop, so it has no `variant` or `size`. It takes the height of
   its content, or rests at `snapPoints`.
-  It spans the screen's width, where the web's keeps 8px off the sides.
+  It spans the screen's width, where the web's keeps 8px off the sides
+  and stops at 672px.
   `BottomSheet.Trigger` and `BottomSheet.Close` are `Button`s, so they take its
   `variant` and `size`.
 - **Overlays** (`Dialog`, `AlertDialog`, `Popover`, `Menu`) are built on [`@rn-primitives`](https://rnprimitives.com)
