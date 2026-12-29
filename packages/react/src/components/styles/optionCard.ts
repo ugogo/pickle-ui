@@ -11,7 +11,7 @@ const optionCard = tv({
           'cursor-pointer',
           'hover:bg-accent dark:hover:bg-input/64',
           // Less than a button's 0.96: a card is wider, so the same scale moves its edges further.
-          'motion-safe:active:scale-[0.98]',
+          'motion-safe:active:scale-98',
         ],
       },
       disabled: false,

@@ -22,7 +22,7 @@ const tabs = tv({
     tab: [
       'relative cursor-pointer whitespace-nowrap',
       // No color transition: switching fast, the tab left behind would still look selected.
-      'transition-[scale] ease-out-strong motion-safe:active:scale-[0.96]',
+      'transition-[scale] ease-out-strong motion-safe:active:scale-96',
       touch.target,
       'data-disabled:pointer-events-none',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',

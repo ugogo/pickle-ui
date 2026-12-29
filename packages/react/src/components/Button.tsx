@@ -18,7 +18,7 @@ const button = tv({
     base: [
       'relative inline-flex cursor-pointer whitespace-nowrap',
       'transition-[box-shadow,scale] ease-out-strong',
-      'motion-safe:active:scale-[0.96]',
+      'motion-safe:active:scale-96',
       touch.target,
       'disabled:pointer-events-none',
       // `loading`, and a disabled link: neither matches `:disabled`.
