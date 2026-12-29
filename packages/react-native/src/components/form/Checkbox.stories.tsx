@@ -28,7 +28,6 @@ const STATE_COLUMNS: {
   { key: 'unchecked', label: 'Unchecked', props: {} },
   { key: 'checked', label: 'Checked', props: { defaultChecked: true } },
   { key: 'indeterminate', label: 'Mixed', props: { indeterminate: true } },
-  { key: 'invalid', label: 'Invalid', props: { invalid: true } },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
@@ -36,6 +35,7 @@ const CONTENT_ROWS = [
   { description: 'size="sm"', key: 'sm', label: 'Small' },
   { description: 'size="md", the default', key: 'md', label: 'Medium' },
   { description: 'Medium, pressed by its label too', key: 'label', label: 'With a label' },
+  { description: 'invalid, at the default size', key: 'invalid', label: 'Invalid' },
 ];
 
 function CheckboxCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
@@ -43,10 +43,13 @@ function CheckboxCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COL
     return <Checkbox label="Accept terms" {...column.props} />;
   }
 
+  const isInvalid = row.key === 'invalid';
+
   return (
     <Checkbox
       accessibilityLabel={`${row.label} ${column.label}`}
-      size={row.key as CheckboxSize}
+      invalid={isInvalid}
+      size={isInvalid ? 'md' : (row.key as CheckboxSize)}
       {...column.props}
     />
   );

@@ -21,7 +21,8 @@ const checkbox = tv({
   },
   variants: {
     invalid: {
-      true: { base: 'border-destructive/36 shadow-none' },
+      // The fill leaves the error's border uncovered.
+      true: { base: 'border-destructive shadow-none', indicator: 'inset-0' },
     },
     size: {
       md: {
@@ -163,7 +164,7 @@ export function CheckboxBox({
       {...props}
     >
       <Animated.View
-        className={styles.indicator()}
+        className={styles.indicator({ invalid })}
         pointerEvents="none"
         style={{ opacity: fill }}
         testID="checkbox-fill"

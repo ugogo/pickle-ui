@@ -15,8 +15,7 @@ const checkbox = tv({
     base: [
       field.control,
       'cursor-pointer transition-shadow',
-      'aria-invalid:border-destructive/36',
-      'aria-invalid:focus-visible:border-destructive/64',
+      'aria-invalid:border-destructive',
       'not-dark:bg-clip-padding',
       'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
       'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
@@ -36,6 +35,8 @@ const checkbox = tv({
       'transition-[opacity,background-color]',
       'duration-(--duration-short) ease-out-strong',
       'data-indeterminate:text-foreground',
+      // Leaves the error's border uncovered.
+      '[[aria-invalid=true]>&]:inset-0',
       'motion-reduce:transition-none',
       'data-ending-style:opacity-0',
       'data-starting-style:opacity-0',

@@ -461,7 +461,7 @@ describe('Form', () => {
     expect(await screen.findByText('Accept the terms to continue.')).toBeOnTheScreen();
     expect(screen.getByTestId('checkbox-fill').parent).toHaveProp(
       'className',
-      expect.stringContaining('border-destructive/36'),
+      expect.stringContaining('border-destructive'),
     );
   });
 
