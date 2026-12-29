@@ -57,13 +57,10 @@ const OVERFLOW_ROWS = [{ key: 'long', label: 'Long text' }];
 
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    // As wide as the badge, which aligns itself to the start, so the cell centers it.
-    <View>
-      <Badge size={column.key as BadgeSize} variant={row.key as BadgeVariant}>
-        <Badge.Icon icon={ICONS[row.key as BadgeVariant]} />
-        {row.label}
-      </Badge>
-    </View>
+    <Badge size={column.key as BadgeSize} variant={row.key as BadgeVariant}>
+      <Badge.Icon icon={ICONS[row.key as BadgeVariant]} />
+      {row.label}
+    </Badge>
   );
 }
 
@@ -79,13 +76,13 @@ function OverflowCell({ column }: ComponentMatrixCellProps) {
 }
 
 export const Default: StoryDefinition = {
-  args: { children: 'New' },
+  args: { children: 'New', className: 'self-start' },
 };
 
 /** `Badge.Icon` takes the label's color. */
 export const WithIcon: StoryDefinition = {
   render: () => (
-    <Badge variant="success">
+    <Badge className="self-start" variant="success">
       <Badge.Icon icon={IconCheck} />
       Shipped
     </Badge>
