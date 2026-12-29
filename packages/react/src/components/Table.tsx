@@ -6,7 +6,8 @@ import { cn } from '../lib/utils';
 const table = tv({
   slots: {
     base: 'w-full caption-bottom border-separate border-spacing-0 text-sm',
-    body: '[&_tr:last-child]:border-0',
+    // A variable, so only body rows react, and a row's own `hover:bg-*` replaces it.
+    body: '[--table-row-hover:var(--muted)] [&_tr:last-child]:border-0',
     caption: 'text-muted-foreground mt-4 text-sm',
     cell: 'p-4 align-middle text-sm whitespace-nowrap',
     container: 'relative w-full overflow-auto',
@@ -18,7 +19,7 @@ const table = tv({
     row: [
       // Separated borders don't draw on rows, so cells draw the row's bottom border.
       'border-border border-b',
-      'hover:bg-muted/30',
+      'hover:bg-(--table-row-hover)',
       '[:where(&>*)]:[border-bottom:inherit]',
     ],
   },

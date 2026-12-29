@@ -15,4 +15,21 @@ describe('Table', () => {
     expect(table).toHaveClass('table-fixed');
     expect(table.parentElement).toHaveClass('max-h-80');
   });
+
+  it('gives a hover color to the rows of its body, which a row can replace', () => {
+    render(
+      <Table>
+        <Table.Header data-testid="header" />
+        <Table.Body data-testid="body">
+          <Table.Row data-testid="row" />
+          <Table.Row className="hover:bg-accent" data-testid="custom" />
+        </Table.Body>
+      </Table>,
+    );
+
+    expect(screen.getByTestId('body')).toHaveClass('[--table-row-hover:var(--muted)]');
+    expect(screen.getByTestId('header')).not.toHaveClass('[--table-row-hover:var(--muted)]');
+    expect(screen.getByTestId('row')).toHaveClass('hover:bg-(--table-row-hover)');
+    expect(screen.getByTestId('custom')).not.toHaveClass('hover:bg-(--table-row-hover)');
+  });
 });
