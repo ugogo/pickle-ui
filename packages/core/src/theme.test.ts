@@ -28,6 +28,15 @@ describe('createTheme', () => {
     expect(contrast('#ffffff')).toBeGreaterThanOrEqual(3);
   });
 
+  it('lightens the dark focus ring of a dark brand color to 3:1 on a dark popup', () => {
+    const contrast = (primaryDark: string) =>
+      wcagContrast(createTheme({ primary: '#111827', primaryDark }).dark['--ring'], '#1d1d1d');
+
+    expect(contrast('#111827')).toBeGreaterThanOrEqual(3);
+    expect(contrast('#334155')).toBeGreaterThanOrEqual(3);
+    expect(contrast('#000000')).toBeGreaterThanOrEqual(3);
+  });
+
   it('uses primaryDark as given and passes fonts through', () => {
     const theme = createTheme({
       fonts: { mono: 'Menlo', sans: 'Inter' },

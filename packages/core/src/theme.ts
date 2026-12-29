@@ -26,6 +26,8 @@ const toOklch = converter('oklch');
 
 const LIGHT_FOREGROUND: Oklch = { c: 0, h: 0, l: 1, mode: 'oklch' };
 const DARK_FOREGROUND: Oklch = { c: 0.006, h: 285.9, l: 0.21, mode: 'oklch' };
+/** The dark `--popover`, the lightest surface a focus outline shows on. */
+const DARK_SURFACE: Oklch = { c: 0, h: 0, l: 0.232, mode: 'oklch' };
 
 /**
  * Build the light and dark token sets for a brand color. Neutrals and status colors keep the
@@ -42,7 +44,7 @@ export function createTheme(options: ThemeOptions): Theme {
   const shared = sharedVariables(options);
 
   return {
-    dark: { ...shared, ...brandVariables(primaryDark), '--ring': format(soften(primaryDark)) },
+    dark: { ...shared, ...brandVariables(primaryDark), '--ring': format(darkRing(primaryDark)) },
     light: { ...shared, ...brandVariables(primary), '--ring': format(lightRing(primary)) },
   };
 }
@@ -54,6 +56,17 @@ function brandVariables(primary: Oklch): ThemeVariables {
     '--primary': format(primary),
     '--primary-foreground': format(foreground),
   };
+}
+
+/** The softened brand color, lightened until a focus outline shows on dark surfaces: 3:1. */
+function darkRing(primary: Oklch) {
+  let ring = soften(primary);
+
+  while (wcagContrast(ring, DARK_SURFACE) < 3) {
+    ring = clampChroma({ ...ring, l: ring.l + 0.01 }, 'oklch');
+  }
+
+  return ring;
 }
 
 /** White or near-black, whichever reads better on the given fill. */
