@@ -18,7 +18,7 @@ export const menuStyles = tv({
       default: { icon: 'text-muted-foreground' },
       destructive: {
         item: 'active:bg-destructive/10 dark:active:bg-destructive/20',
-        itemLabel: 'text-destructive',
+        itemLabel: 'text-destructive-subtle-foreground',
       },
     },
   },

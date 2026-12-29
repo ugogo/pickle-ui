@@ -52,7 +52,8 @@ const menu = tv({
     variant: {
       destructive: {
         item: [
-          'data-highlighted:bg-destructive/10 data-highlighted:text-destructive',
+          'data-highlighted:bg-destructive/10',
+          'data-highlighted:text-destructive-subtle-foreground',
           'dark:data-highlighted:bg-destructive/20',
         ],
       },

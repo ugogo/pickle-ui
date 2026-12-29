@@ -4,7 +4,7 @@ import { tv } from '../tv';
 export const textStyles = tv({
   variants: {
     tone: {
-      destructive: 'text-destructive',
+      destructive: 'text-destructive-subtle-foreground',
       muted: 'text-muted-foreground',
       primary: 'text-primary',
     },
