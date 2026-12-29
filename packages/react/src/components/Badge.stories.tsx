@@ -8,7 +8,6 @@ import {
   IconInfoCircle,
   IconStar,
   IconTag,
-  IconTrash,
 } from '@tabler/icons-react';
 
 import { Badge, type BadgeProps } from './Badge';
@@ -31,7 +30,6 @@ const SIZE_COLUMNS = [
 
 const ICONS: Record<string, typeof IconTag> = {
   default: IconStar,
-  destructive: IconTrash,
   error: IconCircleX,
   info: IconInfoCircle,
   outline: IconTag,
@@ -48,7 +46,6 @@ const VARIANT_ROWS = [
   { key: 'success', label: 'Success' },
   { key: 'warning', label: 'Warning' },
   { key: 'error', label: 'Error' },
-  { key: 'destructive', label: 'Destructive' },
 ];
 
 const LINK_COLUMNS = [{ key: 'hover', label: 'Hover' }];

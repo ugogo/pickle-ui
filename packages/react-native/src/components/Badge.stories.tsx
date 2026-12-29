@@ -8,7 +8,6 @@ import {
   IconInfoCircle,
   IconStar,
   IconTag,
-  IconTrash,
 } from '@tabler/icons-react-native';
 import { View } from 'react-native';
 
@@ -30,7 +29,6 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 const ICONS: Record<BadgeVariant, typeof IconTag> = {
   default: IconStar,
-  destructive: IconTrash,
   error: IconCircleX,
   info: IconInfoCircle,
   outline: IconTag,
@@ -47,7 +45,6 @@ const VARIANT_ROWS: { key: BadgeVariant; label: string }[] = [
   { key: 'success', label: 'Success' },
   { key: 'warning', label: 'Warning' },
   { key: 'error', label: 'Error' },
-  { key: 'destructive', label: 'Destructive' },
 ];
 
 const SIZE_COLUMNS: { description: string; key: BadgeSize; label: string }[] = [

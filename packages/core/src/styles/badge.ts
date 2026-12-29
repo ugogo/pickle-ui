@@ -18,7 +18,6 @@ export const badgeStyles = tv({
     },
     variant: {
       default: { base: 'bg-primary', label: 'text-primary-foreground' },
-      destructive: { base: 'bg-destructive', label: 'text-destructive-foreground' },
       error: { base: 'bg-destructive-subtle', label: 'text-destructive-subtle-foreground' },
       info: { base: 'bg-info-subtle', label: 'text-info-subtle-foreground' },
       outline: { base: 'border-input bg-background dark:bg-input/32', label: 'text-foreground' },
