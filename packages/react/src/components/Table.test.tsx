@@ -16,6 +16,17 @@ describe('Table', () => {
     expect(table.parentElement).toHaveClass('max-h-80');
   });
 
+  it('names its scrolling area with containerProps', () => {
+    render(
+      <Table containerProps={{ 'aria-label': 'Deployments', role: 'region', tabIndex: 0 }}>
+        <Table.Caption>Last 24 hours</Table.Caption>
+      </Table>,
+    );
+
+    expect(screen.getByRole('region', { name: 'Deployments' })).toHaveAttribute('tabindex', '0');
+    expect(screen.getByText('Last 24 hours')).toHaveClass('text-start');
+  });
+
   it('gives a hover color to the rows of its body, which a row can replace', () => {
     render(
       <Table>

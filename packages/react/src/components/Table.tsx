@@ -8,7 +8,8 @@ const table = tv({
     base: 'w-full caption-bottom border-separate border-spacing-0 text-sm',
     // A variable, so only body rows react, and a row's own `hover:bg-*` replaces it.
     body: '[--table-row-hover:var(--muted)] [&_tr:last-child]:border-0',
-    caption: 'text-muted-foreground mt-4 text-sm',
+    // At the start: the table can be wider than the window, and its middle out of sight.
+    caption: 'text-muted-foreground mt-4 px-4 text-start text-sm',
     cell: 'p-4 align-middle text-sm whitespace-nowrap',
     container: 'relative w-full overflow-auto',
     footer: 'bg-muted/50 [&>tr]:last:border-b-0 [&>tr:first-child>*]:border-t',
@@ -35,6 +36,10 @@ type TableHeaderProps = React.ComponentProps<'thead'>;
 type TableHeadProps = React.ComponentProps<'th'>;
 type TableProps = React.ComponentProps<'table'> & {
   classNames?: Partial<Record<'container', string>>;
+  /**
+   * Props for the scrolling area around the table. When the table can be wider than it, let the
+   * keyboard scroll it: `{ 'aria-label': 'Deployments', role: 'region', tabIndex: 0 }`.
+   */
   containerProps?: Omit<React.ComponentProps<'div'>, 'children' | 'className'>;
 };
 type TableRowProps = React.ComponentProps<'tr'>;
