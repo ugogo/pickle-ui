@@ -3,7 +3,6 @@ import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
-import { Text, type TextProps } from './Text';
 
 const alert = tv({
   slots: {
@@ -22,17 +21,23 @@ const alert = tv({
       '@sm:has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
       '@sm:has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
     ],
-    description: 'col-start-1 flex flex-col gap-2 text-sm [[data-slot=alert-icon]~&]:col-start-2',
+    description: [
+      'text-muted-foreground col-start-1 flex flex-col gap-2 text-sm text-pretty',
+      'wrap-anywhere [[data-slot=alert-icon]~&]:col-start-2',
+    ],
     icon: [
       'col-start-1 row-start-1 flex h-5 items-center',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
     ],
-    title: 'col-start-1 text-sm leading-5 font-medium [[data-slot=alert-icon]~&]:col-start-2',
+    title: [
+      'col-start-1 text-sm leading-5 font-medium text-pretty wrap-anywhere',
+      '[[data-slot=alert-icon]~&]:col-start-2',
+    ],
   },
   variants: {
     // Replaces `flex`, which a clamp does nothing on.
-    truncate: { true: { description: 'line-clamp-1' } },
+    truncate: { true: { description: 'line-clamp-1 text-wrap break-all' } },
     variant: {
       default: {
         base: 'bg-card text-card-foreground **:data-[slot=alert-icon]:text-muted-foreground',
@@ -72,10 +77,13 @@ const alert = tv({
 const styles = alert();
 
 type AlertActionProps = React.ComponentProps<'div'>;
-type AlertDescriptionProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
+type AlertDescriptionProps = React.ComponentProps<'div'> & {
+  /** Cuts the text to one line, with an ellipsis. */
+  truncate?: boolean;
+};
 type AlertIconProps = React.ComponentProps<'div'>;
 type AlertProps = Pick<VariantProps<typeof alert>, 'variant'> & React.ComponentProps<'div'>;
-type AlertTitleProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
+type AlertTitleProps = Pick<VariantProps<typeof alert>, 'weight'> & React.ComponentProps<'div'>;
 
 function AlertAction({ className, ...props }: AlertActionProps) {
   return <div className={cn(styles.action(), className)} data-slot="alert-action" {...props} />;
@@ -83,13 +91,10 @@ function AlertAction({ className, ...props }: AlertActionProps) {
 
 function AlertDescription({ className, truncate, ...props }: AlertDescriptionProps) {
   return (
-    <Text
-      as="div"
+    <div
       className={cn(styles.description({ truncate }), className)}
       data-slot="alert-description"
-      tone="muted"
-      truncate={truncate}
-      variant="body"
+      data-truncate={truncate ? '' : undefined}
       {...props}
     />
   );
@@ -123,12 +128,10 @@ function AlertRoot({ children, className, variant = 'default', ...props }: Alert
 
 function AlertTitle({ className, weight, ...props }: AlertTitleProps) {
   return (
-    <Text
-      as="div"
+    <div
       className={cn(styles.title({ weight }), className)}
       data-slot="alert-title"
-      variant="body"
-      weight={weight}
+      data-weight={weight}
       {...props}
     />
   );

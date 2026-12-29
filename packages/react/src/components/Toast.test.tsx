@@ -43,8 +43,8 @@ describe('Toast', () => {
 
     expect(title).toHaveAttribute('data-slot', 'toast-title');
     expect(title).toHaveClass('text-sm');
-    expect(title).not.toHaveClass('text-body');
-    expect(screen.getByText('Your changes are live.')).toHaveClass('text-sm');
+    expect(title).not.toHaveAttribute('data-variant');
+    expect(screen.getByText('Your changes are live.')).toHaveClass('text-muted-foreground');
     expect(title.closest('[data-slot="toast"]')).toHaveAttribute('data-type', 'success');
 
     // Base UI hides the close button from assistive tech until the stack is

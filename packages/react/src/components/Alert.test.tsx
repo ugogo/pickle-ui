@@ -31,7 +31,7 @@ describe('Alert', () => {
     expect(alert.querySelector('[data-slot="alert-icon"]')).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('keeps the title and description at text-sm whatever the body size', () => {
+  it('gives its title and description a look of their own, without a `Text` variant', () => {
     render(
       <Alert>
         <Alert.Title>Compact title</Alert.Title>
@@ -42,7 +42,7 @@ describe('Alert', () => {
     for (const text of ['Compact title', 'Compact description']) {
       const el = screen.getByText(text);
       expect(el).toHaveClass('text-sm');
-      expect(el).not.toHaveClass('text-body');
+      expect(el).not.toHaveAttribute('data-variant');
     }
   });
 

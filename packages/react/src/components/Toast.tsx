@@ -13,7 +13,6 @@ import { tv } from '../lib/tv';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
 import { Spinner } from './Spinner';
-import { Text } from './Text';
 
 type SwipeDirection = 'down' | 'left' | 'right' | 'up';
 
@@ -106,9 +105,9 @@ const toast = tv({
       'data-behind:pointer-events-none data-behind:opacity-0',
       'data-expanded:pointer-events-auto data-expanded:opacity-100',
     ],
-    description: 'text-sm leading-5',
+    description: 'text-muted-foreground text-sm leading-5 text-pretty wrap-anywhere',
     icon: 'flex h-5 shrink-0 items-center [&_svg]:size-4',
-    title: 'text-sm leading-5 font-medium',
+    title: 'text-sm leading-5 font-medium text-pretty wrap-anywhere',
     // Above the dialogs' `z-50`, so a dialog opened after a toast doesn't cover it.
     // As tall as the front toast, which it sits behind, so its focus outline goes around that toast.
     viewport: [
@@ -206,15 +205,10 @@ function ToastRoot({
           </div>
         ) : null}
         <div className={styles.body()}>
-          <ToastPrimitive.Title
-            className={styles.title()}
-            data-slot="toast-title"
-            render={<Text as="h2" variant="body" />}
-          />
+          <ToastPrimitive.Title className={styles.title()} data-slot="toast-title" />
           <ToastPrimitive.Description
             className={styles.description()}
             data-slot="toast-description"
-            render={<Text tone="muted" variant="body" />}
           />
         </div>
         <div className={styles.actions()}>
