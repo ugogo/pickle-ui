@@ -33,21 +33,13 @@ type ExampleContent = 'close-button' | 'form' | 'list';
 type StoryDefinition = StoryObj<typeof meta>;
 
 const CONTENT_COLUMNS: {
-  description: string;
+  description?: string;
   key: ExampleContent;
   label: string;
 }[] = [
-  { description: 'Header, panel and footer', key: 'form', label: 'Form' },
-  {
-    description: 'The panel scrolls between header and footer',
-    key: 'list',
-    label: 'Long content',
-  },
-  {
-    description: 'showCloseButton, no footer',
-    key: 'close-button',
-    label: 'With close button',
-  },
+  { key: 'form', label: 'Form' },
+  { key: 'list', label: 'Long content' },
+  { description: 'showCloseButton', key: 'close-button', label: 'With close button' },
 ];
 
 const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
@@ -55,9 +47,7 @@ const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
   label: `Deployment #${240 - index}`,
 }));
 
-const SHEET_ROWS = [
-  { description: 'In a frame that stands for the screen', key: 'open', label: 'Open' },
-];
+const SHEET_ROWS = [{ key: 'open', label: 'Open' }];
 
 function ContentCell({ column }: ComponentMatrixCellProps) {
   return (
@@ -84,9 +74,7 @@ function ProfileForm() {
     <Form className="contents space-y-0" form={form} onSubmit={() => {}}>
       <BottomSheet.Header>
         <BottomSheet.Title>Edit profile</BottomSheet.Title>
-        <BottomSheet.Description>
-          Make changes to your profile, then save when you are done.
-        </BottomSheet.Description>
+        <BottomSheet.Description>This is how other members see you.</BottomSheet.Description>
       </BottomSheet.Header>
       <BottomSheet.Panel className="space-y-4">
         <Form.Field label="Name" name="name">
@@ -178,7 +166,7 @@ export const SnapPoints: StoryDefinition = {
       <BottomSheet.Content>
         <BottomSheet.Header>
           <BottomSheet.Title>Activity</BottomSheet.Title>
-          <BottomSheet.Description>Drag up to see all 24 deployments.</BottomSheet.Description>
+          <BottomSheet.Description>The last 24 deployments.</BottomSheet.Description>
         </BottomSheet.Header>
         <BottomSheet.Panel className="grid content-start gap-2">
           {Array.from({ length: 24 }, (_, index) => (
@@ -232,9 +220,7 @@ export const WithForm: StoryDefinition = {
           >
             <BottomSheet.Header>
               <BottomSheet.Title>Edit profile</BottomSheet.Title>
-              <BottomSheet.Description>
-                Make changes, then save when you are done.
-              </BottomSheet.Description>
+              <BottomSheet.Description>This is how other members see you.</BottomSheet.Description>
             </BottomSheet.Header>
             <BottomSheet.Panel className="space-y-4">
               <Form.Field label="Name" name="name">

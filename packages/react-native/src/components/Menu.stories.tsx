@@ -39,15 +39,15 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const ALIGN_COLUMNS = [
-  { description: 'Starts with the trigger, the default', key: 'start', label: 'Start' },
-  { description: 'Centered on the trigger', key: 'center', label: 'Center' },
-  { description: 'Ends with the trigger', key: 'end', label: 'End' },
+  { description: 'The default', key: 'start', label: 'Start' },
+  { key: 'center', label: 'Center' },
+  { key: 'end', label: 'End' },
 ];
 
 // No `left` or `right`: a native menu opens above or below its trigger.
 const SIDE_ROWS = [
-  { description: 'Below the trigger, the default', key: 'bottom', label: 'Bottom' },
-  { description: 'Above the trigger', key: 'top', label: 'Top' },
+  { description: 'The default', key: 'bottom', label: 'Bottom' },
+  { key: 'top', label: 'Top' },
 ];
 
 const ITEM_COLUMNS: { key: string; label: string; props: Partial<MenuItemProps> }[] = [
@@ -61,7 +61,7 @@ const ITEM_COLUMNS: { key: string; label: string; props: Partial<MenuItemProps> 
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const ITEM_ROWS = [{ description: 'Every kind of item', key: 'items', label: 'Items' }];
+const ITEM_ROWS = [{ key: 'items', label: 'Items' }];
 
 // The cells ignore presses and focus outside, or each menu that opens closes the one before it.
 function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>) {
@@ -72,7 +72,6 @@ function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>
       {(portalProps) => (
         <Menu open>
           <Menu.Trigger variant="outline">Open</Menu.Trigger>
-          {/* Centered, as the web's menu shifts to stay in the frame and this one doesn't. */}
           <Menu.Content
             align="center"
             className="w-52"
@@ -249,7 +248,7 @@ export const WithCheckboxAndRadioItems: StoryDefinition = {
   },
 };
 
-// No `Edge cases`: the web's right-to-left menu needs Radix's direction provider, which
+// No right-to-left menu: the web's needs Radix's direction provider, which
 // `@rn-primitives` doesn't expose. A native app flips as a whole, through `I18nManager`.
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
@@ -259,6 +258,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={MenuItemsCell}
           cellClassName="p-0"
+          cellWidth={240}
           columns={ITEM_COLUMNS}
           rows={ITEM_ROWS}
           title="Items"
@@ -266,6 +266,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={MenuPositionCell}
           cellClassName="p-0"
+          cellWidth={288}
           columns={ALIGN_COLUMNS}
           rows={SIDE_ROWS}
           title="Side and alignment"

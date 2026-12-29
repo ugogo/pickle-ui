@@ -31,49 +31,39 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const SIDE_COLUMNS: {
-  description: string;
+  description?: string;
   key: NonNullable<DrawerProps['side']>;
   label: string;
 }[] = [
-  { description: 'Slides in from the right edge', key: 'right', label: 'Right (default)' },
-  { description: 'side="left" on the root', key: 'left', label: 'Left' },
+  { description: 'The default', key: 'right', label: 'Right' },
+  { key: 'left', label: 'Left' },
 ];
 
 const VARIANT_ROWS: {
-  description: string;
+  description?: string;
   key: NonNullable<DrawerContentProps['variant']>;
   label: string;
 }[] = [
   {
-    description: 'Floats away from the viewport edges',
+    description: 'The default',
     key: 'inset',
-    label: 'Inset (default)',
+    label: 'Inset',
   },
-  {
-    description: 'Docked to its edge, rounded inside',
-    key: 'attached',
-    label: 'Attached',
-  },
-  {
-    description: 'Docked to its edge, square',
-    key: 'straight',
-    label: 'Straight',
-  },
+  { key: 'attached', label: 'Attached' },
+  { key: 'straight', label: 'Straight' },
 ];
 
 const SIZE_ROWS: {
-  description: string;
+  description?: string;
   key: NonNullable<DrawerContentProps['size']>;
   label: string;
 }[] = [
   { description: 'max-w-sm', key: 'sm', label: 'Small' },
-  { description: 'max-w-md', key: 'md', label: 'Medium (default)' },
+  { description: 'max-w-md, the default', key: 'md', label: 'Medium' },
   { description: 'max-w-xl', key: 'lg', label: 'Large' },
 ];
 
-const SIZE_COLUMNS = [
-  { description: 'showCloseButton, no footer', key: 'open', label: 'With close button' },
-];
+const SIZE_COLUMNS = [{ description: 'showCloseButton', key: 'open', label: 'With close button' }];
 
 function SizeCell({ row }: ComponentMatrixCellProps) {
   return (
@@ -189,7 +179,7 @@ export const WithForm: StoryDefinition = {
           >
             <Drawer.Header>
               <Drawer.Title>Edit profile</Drawer.Title>
-              <Drawer.Description>Make changes, then save when you are done.</Drawer.Description>
+              <Drawer.Description>This is how other members see you.</Drawer.Description>
             </Drawer.Header>
             <Drawer.Panel className="space-y-4">
               <Form.Field label="Name" name="name">

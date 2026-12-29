@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { IconCat, IconDog, IconFeather, IconFish } from '@tabler/icons-react-native';
-import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { View } from 'react-native';
 import { z } from 'zod/v4';
@@ -27,28 +26,23 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const CONTENT_ROWS = [
-  { description: 'Text only', key: 'text', label: 'Text' },
-  { description: 'An icon and a name', key: 'icon', label: 'Icon' },
-  {
-    description: 'RadioCards.Indicator, a name and a description',
-    key: 'indicator',
-    label: 'Indicator',
-  },
+  { key: 'text', label: 'Text' },
+  { key: 'icon', label: 'Icon' },
+  { key: 'indicator', label: 'Indicator' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 // Native has no hover, and a card shows no focus ring.
 const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
-  { description: 'testOnly_pressed', key: 'pressed', label: 'Pressed' },
-  { description: 'invalid', key: 'invalid', label: 'Invalid' },
+  { key: 'pressed', label: 'Pressed' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
 const STATE_PROPS: Record<string, Omit<RadioCardsItemProps, 'value'>> = {
   checked: {},
   disabled: { disabled: true },
-  invalid: { invalid: true },
   pressed: { className: 'pseudo-active', testOnly_pressed: true },
   unchecked: {},
 };
@@ -63,8 +57,8 @@ function RadioCardsStateCell({ column, row }: ComponentMatrixCellProps) {
       className="w-30"
       defaultValue={column.key === 'checked' ? 'option' : undefined}
     >
-      <RadioCards.Item value="option" {...STATE_PROPS[column.key]}>
-        {row.key === 'text' && 'Monthly'}
+      <RadioCards.Item invalid={row.key === 'invalid'} value="option" {...STATE_PROPS[column.key]}>
+        {['invalid', 'text'].includes(row.key) && 'Monthly'}
         {row.key === 'icon' && <IconCat color={color} size={16} />}
         {row.key === 'icon' && 'Cat'}
         {row.key === 'indicator' && <RadioCards.Indicator />}
@@ -120,10 +114,9 @@ export const InForm: StoryDefinition = {
       defaultValues: { plan: '' },
       resolver: zodResolver(z.object({ plan: z.string().min(1, 'Pick a plan.') })),
     });
-    const [saved, setSaved] = React.useState('');
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={(values) => setSaved(values.plan)}>
+      <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field label="Plan" name="plan">
           <Form.RadioCards>
             <Form.RadioCards.Item value="solo">
@@ -146,8 +139,7 @@ export const InForm: StoryDefinition = {
             </Form.RadioCards.Item>
           </Form.RadioCards>
         </Form.Field>
-        <Form.Button>Continue</Form.Button>
-        {saved ? <Text tone="muted">Plan: {saved}.</Text> : null}
+        <Form.Button className="self-start">Continue</Form.Button>
       </Form>
     );
   },
@@ -168,7 +160,7 @@ export const Review: StoryDefinition = {
         <Story.Section title="Edge cases">
           <YStack className="max-w-sm" gap={3}>
             <Text tone="muted" variant="small">
-              Long names wrap, and cards in a row keep one height
+              Long names
             </Text>
             <RadioCards
               accessibilityLabel="Breed"

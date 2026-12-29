@@ -20,19 +20,13 @@ type CheckboxSize = NonNullable<CheckboxProps['size']>;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const STATE_COLUMNS: {
-  description?: string;
   key: string;
   label: string;
   props: Partial<CheckboxProps>;
 }[] = [
   { key: 'unchecked', label: 'Unchecked', props: {} },
   { key: 'checked', label: 'Checked', props: { defaultChecked: true } },
-  {
-    description: 'indeterminate',
-    key: 'indeterminate',
-    label: 'Mixed',
-    props: { indeterminate: true },
-  },
+  { key: 'indeterminate', label: 'Mixed', props: { indeterminate: true } },
   {
     key: 'focus',
     label: 'Focus',
@@ -42,15 +36,15 @@ const STATE_COLUMNS: {
 ];
 
 const SIZE_ROWS = [
-  { description: 'size="sm"', key: 'sm', label: 'Small' },
-  { description: 'size="md", the default', key: 'md', label: 'Medium' },
-  { description: 'label, at the default size', key: 'label', label: 'With a label' },
-  { description: 'aria-invalid, at the default size', key: 'invalid', label: 'Invalid' },
+  { key: 'sm', label: 'Small' },
+  { description: 'The default', key: 'md', label: 'Medium' },
+  { key: 'label', label: 'With a label' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 function CheckboxStateCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
   if (row.key === 'label') {
-    return <Checkbox label={column.label} {...column.props} />;
+    return <Checkbox label="Accept terms" {...column.props} />;
   }
 
   const isInvalid = row.key === 'invalid';
@@ -97,17 +91,7 @@ export const InForm: StoryDefinition = {
     return (
       <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field name="terms">
-          <Form.Checkbox
-            label={
-              <>
-                I agree to the{' '}
-                <a className="underline" href="#terms">
-                  terms of service
-                </a>
-                , including the billing terms.
-              </>
-            }
-          />
+          <Form.Checkbox label="I agree to the terms of service" />
         </Form.Field>
         <Form.Button type="submit">Create account</Form.Button>
       </Form>
@@ -121,6 +105,12 @@ export const Review: StoryDefinition = {
     <Story.Layout className="max-w-5xl" title="Checkbox">
       <Story.Section title="Variants and states">
         <Story.Matrix Cell={CheckboxStateCell} columns={STATE_COLUMNS} rows={SIZE_ROWS} />
+      </Story.Section>
+      <Story.Section title="Edge cases">
+        <div className="grid max-w-60 gap-3">
+          <Checkbox label="Send me a weekly summary of the changes in my projects" />
+          <Checkbox label="Send me a weekly summary of the changes in my projects" size="sm" />
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

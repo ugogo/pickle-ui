@@ -37,26 +37,18 @@ export default meta;
 type StoryDefinition = StoryObj;
 
 const CASE_COLUMNS: {
-  description: string;
   key: string;
   label: string;
   props: Partial<FormFieldProps>;
 }[] = [
-  { description: 'Label and control', key: 'default', label: 'Default', props: {} },
+  { key: 'default', label: 'Default', props: {} },
+  { key: 'description', label: 'Description', props: { description: 'Shown on your profile.' } },
   {
-    description: 'Help text under the control',
-    key: 'description',
-    label: 'Description',
-    props: { description: 'Shown on your profile.' },
-  },
-  {
-    description: 'error, under the description, which stays',
     key: 'error',
     label: 'Error',
     props: { description: 'Shown on your profile.', error: 'Fix this before you save.' },
   },
   {
-    description: 'Fades the label and the control',
     key: 'disabled',
     label: 'Disabled',
     props: { description: 'Shown on your profile.', disabled: true },
@@ -64,10 +56,10 @@ const CASE_COLUMNS: {
 ];
 
 const CONTROL_ROWS = [
-  { description: 'Form.Input', key: 'input', label: 'Input' },
-  { description: 'Form.Textarea', key: 'textarea', label: 'Textarea' },
-  { description: 'Form.RadioGroup', key: 'radio-group', label: 'Radio group' },
-  { description: 'Form.CheckboxGroup', key: 'checkbox-group', label: 'Checkbox group' },
+  { key: 'input', label: 'Input' },
+  { key: 'textarea', label: 'Textarea' },
+  { key: 'radio-group', label: 'Radio group' },
+  { key: 'checkbox-group', label: 'Checkbox group' },
 ];
 
 const FIELDS: Record<string, { label: string; value: string | string[] }> = {
@@ -154,8 +146,10 @@ export const Default: StoryDefinition = {
       resolver: zodResolver(schema),
     });
 
+    const { errors } = form.formState;
+
     return (
-      <Form className="max-w-md" form={form} onSubmit={() => form.clearErrors()}>
+      <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field
           description="We'll send a confirmation link to this address."
           label="Email"
@@ -172,7 +166,10 @@ export const Default: StoryDefinition = {
           <Form.Input autoComplete="new-password" type="password" />
         </Form.Field>
 
-        <Form.Fieldset legend="Full name">
+        <Form.Fieldset
+          error={errors.firstName?.message ?? errors.lastName?.message}
+          legend="Full name"
+        >
           <Form.InputGroup>
             <Form.InputGroup.Input aria-label="First name" name="firstName" placeholder="First" />
             <Form.InputGroup.Input
@@ -242,7 +239,10 @@ export const Default: StoryDefinition = {
   },
 };
 
-/** `Form.CheckboxGroup` holds one array. `Form.Fieldset` groups several fields under a legend. */
+/**
+ * `Form.CheckboxGroup` holds one array. `Form.Fieldset` groups several fields under a legend.
+ * Controls with their own label need no `Form.Field`.
+ */
 export const Fieldsets: StoryDefinition = {
   render: () => {
     const form = useForm({
@@ -263,7 +263,7 @@ export const Fieldsets: StoryDefinition = {
 
     return (
       <Form className="max-w-md" form={form} onSubmit={() => {}}>
-        <Form.Field description="One value, an array." label="Grocery list" name="list">
+        <Form.Field description="For the trip on Saturday." label="Grocery list" name="list">
           <Form.CheckboxGroup allValues={groceries.map((item) => item.value)}>
             <Checkbox label="Everything" parent />
             {groceries.map((item) => (
@@ -272,7 +272,7 @@ export const Fieldsets: StoryDefinition = {
           </Form.CheckboxGroup>
         </Form.Field>
 
-        <Form.Fieldset description="One field per value." legend="Contact">
+        <Form.Fieldset description="Where we send your receipts." legend="Contact">
           <Form.Field label="Email" name="email">
             <Form.Input inputMode="email" />
           </Form.Field>
@@ -281,7 +281,7 @@ export const Fieldsets: StoryDefinition = {
           </Form.Field>
         </Form.Fieldset>
 
-        <Form.Fieldset description="Controls with their own label need no field." legend="Pantry">
+        <Form.Fieldset description="What you already have at home." legend="Pantry">
           {groceries.map((item) => (
             <Form.Checkbox key={item.value} label={item.label} name={`pantry.${item.value}`} />
           ))}

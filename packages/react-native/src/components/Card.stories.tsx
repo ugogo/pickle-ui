@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
+import { IconDots } from '@tabler/icons-react-native';
+
 import { Button } from './Button';
 import { Card } from './Card';
 import { YStack } from './layout/YStack';
@@ -24,14 +26,14 @@ export const Default: StoryDefinition = {
   render: () => (
     <Card className="max-w-sm">
       <Card.Header>
-        <Card.Title>Weekly report</Card.Title>
-        <Card.Description>Every project, every Monday.</Card.Description>
+        <Card.Title>Team plan</Card.Title>
+        <Card.Description>Billed monthly, renews on March 1.</Card.Description>
       </Card.Header>
       <Card.Content>
-        <Text>A summary of deploys, incidents and open reviews, sent to your inbox.</Text>
+        <Text>8 seats, 6 in use.</Text>
       </Card.Content>
       <Card.Footer>
-        <Button>Subscribe</Button>
+        <Button variant="outline">Manage plan</Button>
       </Card.Footer>
     </Card>
   ),
@@ -43,15 +45,15 @@ export const WithAction: StoryDefinition = {
     <Card className="max-w-sm">
       <Card.Header className="flex-row items-start">
         <YStack className="flex-1" gap={1.5}>
-          <Card.Title>Weekly report</Card.Title>
-          <Card.Description>Every project, every Monday.</Card.Description>
+          <Card.Title>Team plan</Card.Title>
+          <Card.Description>Billed monthly, renews on March 1.</Card.Description>
         </YStack>
-        <Button size="sm" variant="outline">
-          Preview
+        <Button accessibilityLabel="More options" size="icon" variant="ghost">
+          <Button.Icon icon={IconDots} />
         </Button>
       </Card.Header>
       <Card.Content>
-        <Text>A summary of deploys, incidents and open reviews, sent to your inbox.</Text>
+        <Text>8 seats, 6 in use.</Text>
       </Card.Content>
     </Card>
   ),

@@ -30,14 +30,14 @@ const PICKER_ROWS = [
   { key: 'rgb', label: 'RGB' },
   { key: 'hsl', label: 'HSL' },
   { key: 'hsb', label: 'HSB' },
-  { description: 'Keyboard focus on the area thumb, in HEX', key: 'focus', label: 'Focus' },
+  { key: 'focus', label: 'Focus' },
   { key: 'readOnly', label: 'Read-only' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
 const PICKER_COLUMNS = [
   { key: 'popover', label: 'Popover' },
-  { description: 'inline', key: 'inline', label: 'Inline' },
+  { key: 'inline', label: 'Inline' },
 ];
 
 function ColorPickerMatrixCell({ column, row }: ComponentMatrixCellProps) {

@@ -39,14 +39,14 @@ const SIDE_ROWS = [
 
 function LongPopover() {
   return (
-    <Story.Frame className="h-72 max-w-md">
+    <Story.Frame className="h-72 max-w-xs">
       {(container) => (
         <Popover open>
           <Popover.Trigger render={<Button variant="outline" />}>Changelog</Popover.Trigger>
           <Popover.Content align="start" initialFocus={false} portalProps={{ container }}>
             <Popover.Header>
               <Popover.Title>Changelog</Popover.Title>
-              <Popover.Description>The content scrolls inside the popover.</Popover.Description>
+              <Popover.Description>30 updates, newest first.</Popover.Description>
             </Popover.Header>
             {Array.from({ length: 30 }, (_, index) => (
               <Text key={index}>Version 1.{30 - index}.0 fixes a bug.</Text>
@@ -155,7 +155,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            Taller than the room it has
+            Long content
           </Text>
           <LongPopover />
         </div>

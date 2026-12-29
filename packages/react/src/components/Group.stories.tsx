@@ -28,22 +28,18 @@ const STATE_COLUMNS = [
 
 const PATTERN_ROWS = [
   {
-    description: 'Icon buttons stacked vertically',
     key: 'vertical',
     label: 'Vertical',
   },
   {
-    description: 'Action button with an icon button',
     key: 'split',
     label: 'Split button',
   },
   {
-    description: 'Adjacent inputs with separator',
     key: 'two-inputs',
     label: 'Two inputs',
   },
   {
-    description: 'Input between a prefix and a button',
     key: 'with-text',
     label: 'With text',
   },
@@ -143,11 +139,10 @@ export const Review: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Edge cases">
+        {/* A grouped button drops the 44px along the group, so neighbors never share a hit area. */}
         <Story.Anatomy
           legend={[
             {
-              description:
-                'Grouped buttons keep the 44px touch height but drop the 44px width along the group, so neighbors never share a hit area. Drawn here on any pointer.',
               swatchClassName: hitAreaClassName,
               title: 'Touch hit area',
             },

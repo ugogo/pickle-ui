@@ -24,7 +24,7 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 export const Default: StoryDefinition = {
   render: () => (
-    <Card className="max-w-lg">
+    <Card className="max-w-sm">
       <Card.Header>
         <Card.Title>Team plan</Card.Title>
         <Card.Description>Billed monthly, renews on March 1.</Card.Description>
@@ -41,7 +41,7 @@ export const Default: StoryDefinition = {
 
 export const AsLink: StoryDefinition = {
   render: () => (
-    <Card className="max-w-lg" render={<a href="#brine" />}>
+    <Card className="max-w-sm" render={<a href="#brine" />}>
       <Card.Header>
         <Card.Title>Brine dashboard</Card.Title>
         <Card.Description>Shipped 2 days ago</Card.Description>
@@ -53,7 +53,7 @@ export const AsLink: StoryDefinition = {
 /** Lay the header out as a row to put a button beside the title. */
 export const WithAction: StoryDefinition = {
   render: () => (
-    <Card className="max-w-lg">
+    <Card className="max-w-sm">
       <Card.Header className="flex-row items-start">
         <YStack className="flex-1" gap={1.5}>
           <Card.Title>Team plan</Card.Title>

@@ -37,13 +37,16 @@ const VARIANT_ROWS: {
   { description: '12px, monospace', key: 'code', label: 'Code' },
 ];
 
-const SAMPLE_COLUMNS = [
+const SCALE_COLUMNS = [
+  { key: 'default', label: 'Default' },
   {
-    description: 'Each variant at its own size and weight',
-    key: 'sample',
-    label: 'Sample',
+    description: '--text-h1, --text-body, --text-small',
+    key: 'custom',
+    label: 'Size tokens',
   },
 ];
+
+const CUSTOM_SIZES = { '--text-body': 16, '--text-h1': 40, '--text-small': 15 };
 
 const TONE_COLUMNS: { key: TextTone; label: string }[] = [
   { key: 'primary', label: 'Primary' },
@@ -70,6 +73,17 @@ const WEIGHT_ROWS: { key: TextWeight; label: string }[] = [
 
 const FONT_ROWS = [{ key: 'card', label: 'Components' }];
 
+const OVERFLOW_COLUMNS = [
+  { description: 'The default', key: 'wrap', label: 'Wraps' },
+  { description: 'truncate', key: 'truncate', label: 'Truncated' },
+];
+
+const OVERFLOW_ROWS: { key: TextVariant; label: string }[] = [
+  { key: 'h4', label: 'H4' },
+  { key: 'body', label: 'Body' },
+  { key: 'small', label: 'Small' },
+];
+
 function FontCell({ column }: ComponentMatrixCellProps) {
   return (
     <ScopedVariables
@@ -90,39 +104,51 @@ function FontCell({ column }: ComponentMatrixCellProps) {
   );
 }
 
-function ToneCell({ column, row }: ComponentMatrixCellProps) {
+function OverflowCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Text tone={column.key as TextTone} weight={row.key as TextWeight}>
-      Sample text
+    <Text className="w-40" truncate={column.key === 'truncate'} variant={row.key as TextVariant}>
+      bartholomew.fitzgerald@northwindholdings.example.com
     </Text>
   );
 }
 
-function VariantCell({ row }: ComponentMatrixCellProps) {
+function ScaleCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Text variant={row.key as TextVariant}>
-      {row.key === 'code'
-        ? 'npx expo install @pickle-ui/react-native'
-        : 'The quick brown fox jumps over the lazy dog.'}
+    <ScopedVariables variables={column.key === 'custom' ? CUSTOM_SIZES : {}}>
+      <Text variant={row.key as TextVariant}>
+        {row.key === 'code' ? 'npm install pickle-ui' : 'Weekly report'}
+      </Text>
+    </ScopedVariables>
+  );
+}
+
+function ToneCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <Text tone={column.key as TextTone} weight={row.key as TextWeight}>
+      Due on Friday
     </Text>
   );
 }
 
 export const Default: StoryDefinition = {
-  args: { children: 'Deploys run every Monday from main.' },
+  args: { children: 'Members can edit every list in this workspace.' },
 };
 
 /** `truncate` cuts the heading to one line, at the width its container gives it. */
 export const Article: StoryDefinition = {
   render: () => (
-    <View className="w-64 gap-2">
+    <View className="max-w-md gap-3">
       <Text truncate variant="h2">
-        Weekly report for the platform team
+        Weekly report for the platform and design teams
       </Text>
-      <Text tone="muted" variant="lead">
-        Every project, every Monday.
+      <Text variant="lead">Every project, every Monday.</Text>
+      <Text>
+        Deploys run from <Text variant="code">main</Text>. The report sums them up, with the
+        incidents and the open reviews.
       </Text>
-      <Text>A summary of deploys, incidents and open reviews, sent to your inbox.</Text>
+      <Text tone="muted" variant="small">
+        Updated on June 12 by Ada Lovelace.
+      </Text>
     </View>
   ),
 };
@@ -135,7 +161,7 @@ export const Nested: StoryDefinition = {
         Deploys run <Text weight="bold">every Monday</Text> from <Text variant="code">main</Text>.
       </Text>
       <Text tone="muted" variant="lead">
-        The <Text tone="primary">beta</Text> keeps its parent&apos;s size.
+        The <Text tone="primary">beta</Text> opens to everyone in June.
       </Text>
     </View>
   ),
@@ -147,9 +173,10 @@ export const Review: StoryDefinition = {
     <Story.Layout className="max-w-6xl" title="Text">
       <Story.Section title="Variants and states">
         <Story.Matrix
-          Cell={VariantCell}
+          Cell={ScaleCell}
           cellClassName="items-start"
-          columns={SAMPLE_COLUMNS}
+          cellWidth={320}
+          columns={SCALE_COLUMNS}
           rows={VARIANT_ROWS}
           title="Variants"
         />
@@ -159,7 +186,22 @@ export const Review: StoryDefinition = {
           rows={WEIGHT_ROWS}
           title="Tones and weights"
         />
-        <Story.Matrix Cell={FontCell} columns={FONT_COLUMNS} rows={FONT_ROWS} title="Fonts" />
+        <Story.Matrix
+          Cell={FontCell}
+          cellWidth={352}
+          columns={FONT_COLUMNS}
+          rows={FONT_ROWS}
+          title="Fonts"
+        />
+      </Story.Section>
+      <Story.Section title="Edge cases">
+        <Story.Matrix
+          Cell={OverflowCell}
+          cellClassName="items-start"
+          cellWidth={192}
+          columns={OVERFLOW_COLUMNS}
+          rows={OVERFLOW_ROWS}
+        />
       </Story.Section>
     </Story.Layout>
   ),

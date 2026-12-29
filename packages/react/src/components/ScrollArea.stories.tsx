@@ -25,14 +25,14 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 const ORIENTATION_COLUMNS = [
   { description: 'The default', key: 'vertical', label: 'Vertical' },
-  { description: 'Content sized with w-max', key: 'horizontal', label: 'Horizontal' },
-  { description: 'Adds the corner', key: 'both', label: 'Both' },
+  { key: 'horizontal', label: 'Horizontal' },
+  { key: 'both', label: 'Both' },
 ];
 
 const CONTENT_ROWS = [
-  { description: 'Scrollbars drawn without hovering', key: 'overflows', label: 'Overflows' },
-  { description: 'No scrollbar is rendered', key: 'fits', label: 'Fits' },
-  { description: 'Keyboard focus on the viewport', key: 'focus', label: 'Focus' },
+  { key: 'overflows', label: 'Overflows' },
+  { key: 'fits', label: 'Fits' },
+  { key: 'focus', label: 'Focus' },
 ];
 
 const CONTENT_CLASS_NAMES: Record<string, string> = {
@@ -41,7 +41,7 @@ const CONTENT_CLASS_NAMES: Record<string, string> = {
   vertical: 'grid gap-2 p-3',
 };
 
-const ITEMS = Array.from({ length: 12 }, (_, index) => `Item ${index + 1}`);
+const ITEMS = Array.from({ length: 12 }, (_, index) => `Photo ${index + 1}`);
 
 function OrientationCell({ column, row }: ComponentMatrixCellProps) {
   return (
@@ -101,7 +101,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            Right to left: the scrollbar moves to the left edge
+            Right to left
           </Text>
           <DirectionProvider direction="rtl">
             <div dir="rtl">

@@ -7,8 +7,8 @@ import { z } from 'zod/v4';
 
 import { AlertDialog } from '../components/AlertDialog';
 import { Button } from '../components/Button';
+import { Card } from '../components/Card';
 import { Dialog } from '../components/Dialog';
-import { Drawer } from '../components/Drawer';
 import { Form } from '../components/form/Form';
 import { Menu } from '../components/Menu';
 import { Toast } from '../components/Toast';
@@ -79,15 +79,10 @@ export const FormInDialog: StoryDefinition = {
                 <Form.Input autoComplete="email" inputMode="email" />
               </Form.Field>
               <Form.Field label="Role" name="role">
-                <Form.Select>
-                  <Form.Select.Trigger>
-                    <Form.Select.Value placeholder="Select a role" />
-                  </Form.Select.Trigger>
-                  <Form.Select.Content>
-                    <Form.Select.Item value="viewer">Viewer</Form.Select.Item>
-                    <Form.Select.Item value="editor">Editor</Form.Select.Item>
-                  </Form.Select.Content>
-                </Form.Select>
+                <Form.RadioGroup>
+                  <Form.RadioGroup.Item label="Viewer" value="viewer" />
+                  <Form.RadioGroup.Item label="Editor" value="editor" />
+                </Form.RadioGroup>
               </Form.Field>
             </Dialog.Panel>
             <Dialog.Footer>
@@ -169,8 +164,8 @@ export const EditFromMenu: StoryDefinition = {
           </Menu.Content>
         </Menu>
 
-        <Drawer onOpenChange={setEditing} open={isEditing}>
-          <Drawer.Content>
+        <Dialog onOpenChange={setEditing} open={isEditing}>
+          <Dialog.Content>
             <Form
               className="contents space-y-0"
               form={form}
@@ -180,10 +175,10 @@ export const EditFromMenu: StoryDefinition = {
                 toast.add({ title: `${values.name} saved`, type: 'success' });
               }}
             >
-              <Drawer.Header>
-                <Drawer.Title>Edit member</Drawer.Title>
-              </Drawer.Header>
-              <Drawer.Panel className="space-y-4">
+              <Dialog.Header>
+                <Dialog.Title>Edit member</Dialog.Title>
+              </Dialog.Header>
+              <Dialog.Panel className="space-y-4">
                 <Form.Field label="Name" name="name">
                   <Form.Input autoComplete="name" />
                 </Form.Field>
@@ -193,17 +188,54 @@ export const EditFromMenu: StoryDefinition = {
                     <Form.RadioGroup.Item label="Member" value="member" />
                   </Form.RadioGroup>
                 </Form.Field>
-              </Drawer.Panel>
-              <Drawer.Footer>
-                <Drawer.Close render={<Button variant="outline" />}>Cancel</Drawer.Close>
+              </Dialog.Panel>
+              <Dialog.Footer>
+                <Dialog.Close render={<Button variant="outline" />}>Cancel</Dialog.Close>
                 <Form.Button loading={form.formState.isSubmitting} type="submit">
                   Save
                 </Form.Button>
-              </Drawer.Footer>
+              </Dialog.Footer>
             </Form>
-          </Drawer.Content>
-        </Drawer>
+          </Dialog.Content>
+        </Dialog>
       </>
+    );
+  },
+};
+
+/**
+ * `Form.Button` submits the form it sits in, so the `Form` wraps the card's header, content and
+ * footer.
+ */
+export const FormInCard: StoryDefinition = {
+  render: function SignIn() {
+    const form = useForm({
+      defaultValues: { email: '', remember: true },
+      resolver: zodResolver(
+        z.object({ email: z.email('Enter a valid email address.'), remember: z.boolean() }),
+      ),
+    });
+
+    return (
+      <Card className="max-w-sm">
+        <Form className="contents space-y-0" form={form} onSubmit={(values) => form.reset(values)}>
+          <Card.Header>
+            <Card.Title>Sign in</Card.Title>
+            <Card.Description>We'll email you a link.</Card.Description>
+          </Card.Header>
+          <Card.Content className="flex flex-col gap-4">
+            <Form.Field label="Email" name="email">
+              <Form.Input autoComplete="email" inputMode="email" />
+            </Form.Field>
+            <Form.Field name="remember">
+              <Form.Checkbox label="Keep me signed in" />
+            </Form.Field>
+          </Card.Content>
+          <Card.Footer>
+            <Form.Button type="submit">Send link</Form.Button>
+          </Card.Footer>
+        </Form>
+      </Card>
     );
   },
 };

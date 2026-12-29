@@ -23,21 +23,17 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const CONTENT_ROWS = [
-  { description: 'Text only', key: 'text', label: 'Text' },
-  { description: 'An icon and a name', key: 'icon', label: 'Icon' },
-  {
-    description: 'RadioCards.Indicator, a name and a description',
-    key: 'indicator',
-    label: 'Indicator',
-  },
-  { description: 'aria-invalid, text only', key: 'invalid', label: 'Invalid' },
+  { key: 'text', label: 'Text' },
+  { key: 'icon', label: 'Icon' },
+  { key: 'indicator', label: 'Indicator' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
-  { description: 'pseudo-hover', key: 'hover', label: 'Hover' },
-  { description: 'pseudo-focus-visible', key: 'focus', label: 'Focus' },
+  { key: 'hover', label: 'Hover' },
+  { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
@@ -119,7 +115,7 @@ export const InForm: StoryDefinition = {
     return (
       <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field label="Plan" name="plan">
-          <Form.RadioCards className="sm:grid-cols-2">
+          <Form.RadioCards>
             <Form.RadioCards.Item value="solo">
               <Form.RadioCards.Indicator />
               <div>
@@ -163,7 +159,7 @@ export const Review: StoryDefinition = {
         <div className="grid max-w-sm gap-6">
           <div className="grid gap-3">
             <Text tone="muted" variant="small">
-              Long names wrap, and cards in a row keep one height
+              Long names
             </Text>
             <RadioCards aria-label="Breed" className="grid-cols-2" defaultValue="short">
               <RadioCards.Item value="short">
