@@ -36,7 +36,7 @@ const textVariants = tv({
     },
     variant: {
       body: 'text-pretty',
-      code: 'rounded px-2 py-1',
+      code: 'rounded-xs px-2 py-1',
       h1: 'text-balance',
       h2: 'text-balance',
       h3: 'text-balance',

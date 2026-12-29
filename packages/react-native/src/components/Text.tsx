@@ -9,7 +9,7 @@ import { tv } from '../lib/tv';
 const textVariants = tv({
   compoundVariants: [
     {
-      className: 'self-start overflow-hidden rounded px-2 py-1',
+      className: 'self-start overflow-hidden rounded-xs px-2 py-1',
       nested: false,
       variant: 'code',
     },
