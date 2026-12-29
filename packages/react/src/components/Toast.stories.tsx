@@ -31,19 +31,15 @@ const CONTENT_COLUMNS = [
   { description: 'actionProps adds a button', key: 'action', label: 'Action' },
 ];
 
-const VERTICAL_ROWS = [
+const VERTICAL_COLUMNS = [
   { description: 'Swipe up to dismiss', key: 'top', label: 'Top' },
-  {
-    description: 'Swipe down to dismiss. The default, on the right',
-    key: 'bottom',
-    label: 'Bottom',
-  },
+  { description: 'Swipe down to dismiss', key: 'bottom', label: 'Bottom' },
 ];
 
-const HORIZONTAL_COLUMNS = [
+const HORIZONTAL_ROWS = [
   { description: 'Also swipes left', key: 'left', label: 'Left' },
   { description: 'Swipes up or down only', key: 'center', label: 'Center' },
-  { description: 'Also swipes right', key: 'right', label: 'Right' },
+  { description: 'Also swipes right. bottom-right is the default', key: 'right', label: 'Right' },
 ];
 
 type ToastOptions = Parameters<typeof Toast.manager.add>[0];
@@ -66,15 +62,21 @@ function AddToast(options: ToastOptions) {
 /** A provider of its own per cell, as each shows one toast. */
 function OpenToast({
   className,
+  label,
   position,
   ...options
-}: ToastOptions & { className: string; position?: Position }) {
+}: ToastOptions & { className: string; label: string; position?: Position }) {
   const [manager] = React.useState(() => ToastPrimitive.createToastManager());
 
   return (
     <Story.Frame className={className}>
       {(container) => (
-        <Toast.Provider portalProps={{ container }} position={position} toastManager={manager}>
+        <Toast.Provider
+          portalProps={{ container }}
+          position={position}
+          toastManager={manager}
+          viewportLabel={label}
+        >
           <AddToast {...options} />
         </Toast.Provider>
       )}
@@ -85,8 +87,9 @@ function OpenToast({
 function PositionCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <OpenToast
-      className="h-40"
-      position={`${row.key}-${column.key}` as Position}
+      className="h-28"
+      label={`${column.label} ${row.label}`}
+      position={`${column.key}-${row.key}` as Position}
       title="Changes saved"
     />
   );
@@ -98,6 +101,7 @@ function TypeCell({ column, row }: ComponentMatrixCellProps) {
       actionProps={column.key === 'action' ? { children: 'Undo' } : undefined}
       className="h-28"
       description={column.key === 'title' ? undefined : 'Your changes have been saved.'}
+      label={`${row.label}, ${column.label}`}
       title={`${row.label} toast`}
       type={row.key === 'default' ? undefined : row.key}
     />
@@ -208,9 +212,9 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={PositionCell}
           cellClassName="p-0"
-          cellWidth="18rem"
-          columns={HORIZONTAL_COLUMNS}
-          rows={VERTICAL_ROWS}
+          cellWidth="28rem"
+          columns={VERTICAL_COLUMNS}
+          rows={HORIZONTAL_ROWS}
           title="Positions"
         />
       </Story.Section>
