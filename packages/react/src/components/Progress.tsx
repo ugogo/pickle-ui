@@ -9,8 +9,9 @@ const progress = tv({
     base: 'grid w-full gap-2',
     indicator: [
       'bg-primary h-full rounded-full',
-      // A full bar the track cuts, slid by `--progress`: Base UI's inline width would animate layout.
-      'not-data-indeterminate:w-full!',
+      // A full bar the track cuts, slid by `--progress`: Base UI's inline width would
+      // animate layout, so a `min-width` overrides it.
+      'not-data-indeterminate:min-w-full',
       'not-data-indeterminate:translate-x-[calc((var(--progress)-1)*var(--progress-dir,1)*100%)]',
       'transition-[translate] duration-(--duration-long) ease-out-strong',
       'motion-reduce:transition-none',

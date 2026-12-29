@@ -146,7 +146,7 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
   const hasCloseButton = use(DialogCloseButtonContext);
 
   return (
-    <DialogPanel className={styles.headerScroll()}>
+    <DialogPanel style={{ flexShrink: 1 }}>
       <View className={cn(styles.header({ hasCloseButton }), className)} {...props} />
     </DialogPanel>
   );
@@ -160,6 +160,7 @@ function DialogPanel({
   children,
   className,
   contentContainerClassName,
+  style,
   ...props
 }: DialogPanelProps) {
   return (
@@ -168,6 +169,9 @@ function DialogPanel({
       alwaysBounceVertical={false}
       className={cn(styles.panel(), className)}
       keyboardShouldPersistTaps="handled"
+      // Gives way long before the header does. A style, because the `flex-shrink` that
+      // React Native Web sets on a `ScrollView` wins over a class.
+      style={[{ flexShrink: 1000 }, style]}
       {...props}
     >
       {/* Takes the touch before the popup does: on iOS, a scroll view doesn't scroll while an

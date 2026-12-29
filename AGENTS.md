@@ -141,6 +141,7 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - Keyboard focus is the one outline `base.css` draws on every `:focus-visible`, red on `aria-invalid`. A part whose focus sits on an input inside it draws it with `has-focus-visible:focus-outline` (`field-focus:` for a field frame). Add no other focus style, and no `outline-none` on a part that takes focus.
   - `Button`, `Badge`, `Menu` and `InputGroup` style icons through their `Icon` part, never through `[&_svg]` classes. The other components style a plain SVG child.
   - Write sizes from the scale (`h-2.25`, never `h-[9px]`; `text-field`, never `text-[14px]`). A `calc()` and the stroke of a drawn icon (`border-b-[1.5px]`) have no scale value.
+  - Never force a class with `!`. When a library's own style wins over it, set a `style`.
   - A class string stays under 80 characters. Split a longer one into an array (`tv` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.
   - Visual variants are `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
   - Set the default in the destructured props (`size = 'md'`) so the classes and the attribute agree. `null` is not a variant value.

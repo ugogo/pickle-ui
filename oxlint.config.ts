@@ -58,6 +58,10 @@ const TAILWIND = {
           pattern: String.raw`disabled\]?:opacity-(?!100)(\d|\[)`,
         },
         {
+          message: 'Set a `style` when a class loses to a library.',
+          pattern: String.raw`(^|:)!|!$`,
+        },
+        {
           message: 'Use a size of the type scale, such as `text-sm`.',
           pattern: String.raw`(^|:)text-\[[\d.]`,
         },

@@ -8,9 +8,7 @@ export const dialog = tv({
   extend: dialogStyles,
   slots: {
     backdrop: 'absolute',
-    headerScroll: 'shrink web:shrink!',
-    // Gives way long before the header does. On the web, `ScrollView` has a `flex-shrink` of its own.
-    panel: 'shrink-1000 grow-0 web:shrink-1000!',
+    panel: 'grow-0',
     popup: 'max-h-full',
     // Centers the popup over the backdrop: a press on it closes the dialog.
     viewport: [
