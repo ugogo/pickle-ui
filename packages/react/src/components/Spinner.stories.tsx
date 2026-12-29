@@ -14,13 +14,13 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const SIZE_COLUMNS = [
-  { description: '16px, beside body text', key: 'size-4', label: 'size-4' },
+  { description: '16px', key: 'size-4', label: 'size-4' },
   { description: '24px', key: 'size-6', label: 'size-6' },
-  { description: '32px, for a loading page', key: 'size-8', label: 'size-8' },
+  { description: '32px', key: 'size-8', label: 'size-8' },
 ];
 
 const COLOR_ROWS = [
-  { description: 'The color of the text around it', key: 'inherited', label: 'Inherited' },
+  { key: 'default', label: 'Default' },
   { description: 'text-muted-foreground', key: 'muted', label: 'Muted' },
 ];
 
@@ -29,7 +29,7 @@ function SizeCell({ column, row }: ComponentMatrixCellProps) {
 }
 
 export const Default: StoryDefinition = {
-  args: { className: 'size-5' },
+  args: {},
 };
 
 /** `aria-hidden` when visible text already says what is loading. */

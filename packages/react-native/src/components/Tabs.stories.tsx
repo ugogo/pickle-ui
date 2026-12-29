@@ -164,7 +164,7 @@ export const Vertical: StoryDefinition = {
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Tabs">
+    <Story.Layout className="max-w-6xl" title="Tabs">
       <Story.Section title="Variants and states">
         <Story.Matrix Cell={TabCell} columns={STATE_COLUMNS} rows={TAB_ROWS} />
       </Story.Section>

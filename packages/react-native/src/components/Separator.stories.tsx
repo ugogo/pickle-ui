@@ -18,11 +18,14 @@ export const Default: StoryDefinition = {
   render: () => (
     <YStack className="max-w-sm" gap={3}>
       <Text>Account</Text>
+      <Text tone="muted">Manage your profile and preferences.</Text>
       <Separator />
       <XStack align="center" className="h-5" gap={3}>
-        <Text tone="muted">Profile</Text>
+        <Text>Profile</Text>
         <Separator orientation="vertical" />
-        <Text tone="muted">Preferences</Text>
+        <Text>Billing</Text>
+        <Separator orientation="vertical" />
+        <Text>Security</Text>
       </XStack>
     </YStack>
   ),

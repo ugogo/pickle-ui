@@ -16,12 +16,12 @@ type StoryDefinition = StoryObj<typeof meta>;
 // The keys are the classes: written out in full so Uniwind finds them.
 const SIZE_COLUMNS = [
   { description: '16px', key: 'size-4', label: 'size-4' },
-  { description: '24px, the default', key: 'size-6', label: 'size-6' },
+  { description: '24px', key: 'size-6', label: 'size-6' },
   { description: '32px', key: 'size-8', label: 'size-8' },
 ];
 
 const COLOR_ROWS = [
-  { description: 'text-foreground', key: 'text-foreground', label: 'Default' },
+  { key: 'text-foreground', label: 'Default' },
   {
     description: 'text-muted-foreground',
     key: 'text-muted-foreground',
@@ -35,7 +35,7 @@ function SpinnerCell({ column, row }: ComponentMatrixCellProps) {
 
 /** Announced as "Loading" unless `accessibilityLabel` renames it. */
 export const Default: StoryDefinition = {
-  args: { accessibilityLabel: 'Loading projects' },
+  args: {},
 };
 
 /** `aria-hidden` makes the spinner decorative when visible text says what is loading. */

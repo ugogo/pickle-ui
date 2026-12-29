@@ -25,10 +25,10 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 const LINK_COLUMNS = [
   { key: 'rest', label: 'Rest' },
-  { description: 'pseudo-hover', key: 'hover', label: 'Hover' },
+  { key: 'hover', label: 'Hover' },
 ];
 
-const LINK_ROWS = [{ description: 'On a link or a button', key: 'link', label: 'As a link' }];
+const LINK_ROWS = [{ key: 'link', label: 'As a link' }];
 
 function LinkCell({ column }: ComponentMatrixCellProps) {
   return (
@@ -46,7 +46,7 @@ function LinkCell({ column }: ComponentMatrixCellProps) {
 
 export const Default: StoryDefinition = {
   render: () => (
-    <Card className="max-w-lg">
+    <Card className="max-w-sm">
       <Card.Header>
         <Card.Title>Team plan</Card.Title>
         <Card.Description>Billed monthly, renews on March 1.</Card.Description>
@@ -63,7 +63,7 @@ export const Default: StoryDefinition = {
 
 export const AsLink: StoryDefinition = {
   render: () => (
-    <Card className="max-w-lg" render={<a href="#brine" />}>
+    <Card className="max-w-sm" render={<a href="#brine" />}>
       <Card.Header>
         <Card.Title>Brine dashboard</Card.Title>
         <Card.Description>Shipped 2 days ago</Card.Description>
@@ -75,7 +75,7 @@ export const AsLink: StoryDefinition = {
 /** Lay the header out as a row to put a button beside the title. */
 export const WithAction: StoryDefinition = {
   render: () => (
-    <Card className="max-w-lg">
+    <Card className="max-w-sm">
       <Card.Header className="flex-row items-start">
         <YStack className="flex-1" gap={1.5}>
           <Card.Title>Team plan</Card.Title>

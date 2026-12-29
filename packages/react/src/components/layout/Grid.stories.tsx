@@ -49,7 +49,7 @@ function PlacementCell({ column, row }: ComponentMatrixCellProps) {
 }
 
 export const Default: StoryDefinition = {
-  args: { columns: 3, gap: 4 },
+  args: { columns: 2, gap: 4 },
   render: (args) => (
     <Grid {...args}>
       <Card>
@@ -70,6 +70,12 @@ export const Default: StoryDefinition = {
           <Card.Title>46</Card.Title>
         </Card.Header>
       </Card>
+      <Card>
+        <Card.Header>
+          <Card.Description>Overdue</Card.Description>
+          <Card.Title>3</Card.Title>
+        </Card.Header>
+      </Card>
     </Grid>
   ),
 };
@@ -77,7 +83,7 @@ export const Default: StoryDefinition = {
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Grid">
+    <Story.Layout className="max-w-6xl" title="Grid">
       <Story.Section title="Variants and states">
         <Story.Matrix Cell={PlacementCell} columns={PLACEMENT_COLUMNS} rows={PLACEMENT_ROWS} />
       </Story.Section>

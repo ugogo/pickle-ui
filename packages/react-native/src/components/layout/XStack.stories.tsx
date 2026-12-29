@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
+import { View } from 'react-native';
+
 import { Badge } from '../Badge';
 import { Text } from '../Text';
 import { XStack } from './XStack';
@@ -16,8 +18,13 @@ export const Default: StoryDefinition = {
   args: { align: 'center', gap: 3 },
   render: (args) => (
     <XStack {...args}>
-      <Text>Ada Lovelace</Text>
-      <Badge variant="secondary">Admin</Badge>
+      <View>
+        <Text>Ada Lovelace</Text>
+        <Text tone="muted" variant="small">
+          ada@example.com
+        </Text>
+      </View>
+      <Badge variant="success">Active</Badge>
     </XStack>
   ),
 };

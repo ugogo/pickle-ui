@@ -65,7 +65,7 @@ const CONTENT_ROWS = [
     label: 'Text and icon',
   },
   {
-    description: 'Use size="icon" with aria-label',
+    description: 'size="icon"',
     key: 'icon',
     label: 'Icon only',
   },
@@ -186,6 +186,9 @@ export const Review: StoryDefinition = {
 
       <Story.Section title="Edge cases">
         <Story.Matrix Cell={ButtonBadgeCell} columns={BADGE_COLUMNS} rows={BADGE_ROWS} />
+        <div className="w-40">
+          <Button>Subscribe to the weekly report</Button>
+        </div>
         <Story.Anatomy
           legend={[
             {

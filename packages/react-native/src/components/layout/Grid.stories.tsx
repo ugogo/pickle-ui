@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { type LayoutAlign } from '@pickle-ui/core/styles/layout';
 
-import { Button } from '../Button';
 import { Card } from '../Card';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { Text } from '../Text';
@@ -17,9 +16,9 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const PLACEMENT_ROWS: { description: string; key: LayoutAlign; label: string }[] = [
-  { description: 'Top, and leading edge with placeItems', key: 'start', label: 'Start' },
+  { description: 'Top, and the leading edge with placeItems', key: 'start', label: 'Start' },
   { description: 'Middle of the cell', key: 'center', label: 'Center' },
-  { description: 'Bottom, and trailing edge with placeItems', key: 'end', label: 'End' },
+  { description: 'Bottom, and the trailing edge with placeItems', key: 'end', label: 'End' },
   {
     description: 'Top: an item fills its cell with flex-1',
     key: 'stretch',
@@ -28,7 +27,7 @@ const PLACEMENT_ROWS: { description: string; key: LayoutAlign; label: string }[]
 ];
 
 const PLACEMENT_COLUMNS = [
-  { description: 'Down the cell; the item fills its width', key: 'align', label: 'align' },
+  { description: 'Down the cell: the item fills its width', key: 'align', label: 'align' },
   { description: 'Across and down the cell', key: 'placeItems', label: 'placeItems' },
 ];
 
@@ -53,18 +52,35 @@ function PlacementCell({ column, row }: ComponentMatrixCellProps) {
 }
 
 export const Default: StoryDefinition = {
-  args: {
-    children: (
-      <>
-        <Button variant="outline">Deploy</Button>
-        <Button variant="outline">Roll back</Button>
-        <Button variant="outline">View logs</Button>
-        <Button variant="outline">Settings</Button>
-      </>
-    ),
-    columns: 2,
-    gap: 3,
-  },
+  args: { columns: 2, gap: 4 },
+  render: (args) => (
+    <Grid {...args}>
+      <Card>
+        <Card.Header>
+          <Card.Description>Members</Card.Description>
+          <Card.Title>128</Card.Title>
+        </Card.Header>
+      </Card>
+      <Card>
+        <Card.Header>
+          <Card.Description>Projects</Card.Description>
+          <Card.Title>12</Card.Title>
+        </Card.Header>
+      </Card>
+      <Card>
+        <Card.Header>
+          <Card.Description>Open tasks</Card.Description>
+          <Card.Title>46</Card.Title>
+        </Card.Header>
+      </Card>
+      <Card>
+        <Card.Header>
+          <Card.Description>Overdue</Card.Description>
+          <Card.Title>3</Card.Title>
+        </Card.Header>
+      </Card>
+    </Grid>
+  ),
 };
 
 /** Items can't stretch to their cell's height on native: give them `flex-1`. */

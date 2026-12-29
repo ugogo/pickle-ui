@@ -51,9 +51,7 @@ const VARIANT_ROWS = [
   { key: 'destructive', label: 'Destructive' },
 ];
 
-const LINK_COLUMNS = [
-  { description: 'pseudo-hover, on a link or a button only', key: 'hover', label: 'Hover' },
-];
+const LINK_COLUMNS = [{ description: 'On a link or a button only', key: 'hover', label: 'Hover' }];
 
 const OVERFLOW_ROWS = [
   { description: 'Cut at the width of its container', key: 'long', label: 'Long text' },

@@ -83,7 +83,7 @@ const CONTENT_ROWS = [
     label: 'Text and icon',
   },
   {
-    description: 'Use an icon size with accessibilityLabel',
+    description: 'size="icon"',
     key: 'icon',
     label: 'Icon only',
   },
@@ -164,7 +164,7 @@ export const Review: StoryDefinition = {
 
       <Story.Section title="Edge cases">
         <Story.Matrix Cell={ButtonBadgeCell} columns={BADGE_COLUMNS} rows={BADGE_ROWS} />
-        <View className="mt-4 w-40">
+        <View className="w-40">
           <Button>Subscribe to the weekly report</Button>
         </View>
       </Story.Section>
