@@ -137,7 +137,7 @@ export const Controlled: StoryDefinition = {
 export const Vertical: StoryDefinition = {
   render: () => (
     <Tabs className="flex-row gap-4" defaultValue="activity" orientation="vertical">
-      <Tabs.List className="w-40">
+      <Tabs.List accessibilityLabel="Project" className="w-40">
         <Tabs.Tab className="justify-start" value="overview">
           Overview
         </Tabs.Tab>

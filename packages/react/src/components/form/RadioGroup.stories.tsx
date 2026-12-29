@@ -40,11 +40,16 @@ const STATE_COLUMNS: {
   { key: 'checked', label: 'Checked', props: {} },
   { key: 'focus', label: 'Focus', props: { className: 'pseudo-focus-visible' } },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
+  {
+    key: 'disabled-unchecked',
+    label: 'Disabled, unchecked',
+    props: { disabled: true, label: 'Disabled' },
+  },
 ];
 
 function RadioStateCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
   return (
-    <RadioGroup defaultValue={column.key === 'unchecked' ? undefined : 'option'}>
+    <RadioGroup defaultValue={column.key.endsWith('unchecked') ? undefined : 'option'}>
       <RadioGroup.Item
         aria-invalid={row.key === 'invalid' || undefined}
         label={column.label}

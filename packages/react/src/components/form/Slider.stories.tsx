@@ -38,7 +38,8 @@ function SliderMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const isRange = row.key === 'range';
   const isStepped = column.key === 'stepped';
   const max = isStepped ? 12 : 100;
-  const value = isRange ? [max * 0.25, max * 0.75] : [max * 0.45];
+  const middle = isStepped ? 5 : 45;
+  const value = isRange ? [max * 0.25, max * 0.75] : [middle];
 
   return (
     // `Review`'s pseudo-states parameter targets the thumb's input, which takes the focus.
@@ -151,6 +152,12 @@ export const Review: StoryDefinition = {
             defaultValue={[45]}
           />
         </Story.Anatomy>
+        <Slider
+          aria-label="Vertical"
+          className="mt-10 h-44"
+          defaultValue={45}
+          orientation="vertical"
+        />
       </Story.Section>
     </Story.Layout>
   ),

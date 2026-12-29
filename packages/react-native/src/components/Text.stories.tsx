@@ -70,6 +70,17 @@ const WEIGHT_ROWS: { key: TextWeight; label: string }[] = [
 
 const FONT_ROWS = [{ key: 'card', label: 'Components' }];
 
+const OVERFLOW_COLUMNS = [
+  { description: 'The default: a word longer than the line breaks', key: 'wrap', label: 'Wraps' },
+  { description: 'truncate', key: 'truncate', label: 'Truncated' },
+];
+
+const OVERFLOW_ROWS: { key: TextVariant; label: string }[] = [
+  { key: 'h4', label: 'H4' },
+  { key: 'body', label: 'Body' },
+  { key: 'small', label: 'Small' },
+];
+
 function FontCell({ column }: ComponentMatrixCellProps) {
   return (
     <ScopedVariables
@@ -87,6 +98,14 @@ function FontCell({ column }: ComponentMatrixCellProps) {
         </Card.Content>
       </Card>
     </ScopedVariables>
+  );
+}
+
+function OverflowCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <Text className="w-40" truncate={column.key === 'truncate'} variant={row.key as TextVariant}>
+      bartholomew.fitzgerald@northwindholdings.example.com
+    </Text>
   );
 }
 
@@ -159,7 +178,22 @@ export const Review: StoryDefinition = {
           rows={WEIGHT_ROWS}
           title="Tones and weights"
         />
-        <Story.Matrix Cell={FontCell} columns={FONT_COLUMNS} rows={FONT_ROWS} title="Fonts" />
+        <Story.Matrix
+          Cell={FontCell}
+          cellWidth={352}
+          columns={FONT_COLUMNS}
+          rows={FONT_ROWS}
+          title="Fonts"
+        />
+      </Story.Section>
+      <Story.Section title="Edge cases">
+        <Story.Matrix
+          Cell={OverflowCell}
+          cellClassName="items-start"
+          cellWidth={192}
+          columns={OVERFLOW_COLUMNS}
+          rows={OVERFLOW_ROWS}
+        />
       </Story.Section>
     </Story.Layout>
   ),
