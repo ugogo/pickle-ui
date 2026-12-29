@@ -134,7 +134,7 @@ under **Breaking**.
   `pickle-ui/styles.css` becomes `@pickle-ui/react/styles.css`.
 - **Status tokens.** `--destructive-foreground`, `--info-foreground`,
   `--success-foreground` and `--warning-foreground` now hold the text color for
-  a solid fill (white, or amber-950 for warning). Tinted text such as
+  a solid fill (white, or a dark shade for success and warning). Tinted text such as
   `text-destructive-foreground` on a badge becomes
   `text-destructive-subtle-foreground`, and tinted backgrounds like
   `bg-destructive/8` become `bg-destructive-subtle`, which already adapts to
