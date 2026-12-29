@@ -27,9 +27,9 @@ export const dialogStyles = tv({
     viewport: 'inset-0 flex flex-col items-center',
   },
   variants: {
-    // Keeps the title clear of the close button.
+    // Keeps the title clear of the close button, and centered on phones, where its text is.
     hasCloseButton: {
-      true: { header: 'pe-6' },
+      true: { header: 'px-6 sm:ps-0' },
     },
     size: {
       lg: { popup: 'max-w-2xl' },
