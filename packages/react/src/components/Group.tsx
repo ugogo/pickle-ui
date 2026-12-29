@@ -51,6 +51,11 @@ const group = tv({
           '*:data-slot:has-[~[data-slot]]:border-e-0',
           '*:[[data-slot]~[data-slot]]:rounded-s-none',
           '*:[[data-slot]~[data-slot]]:border-s-0',
+          // The frame of an `Autocomplete` is the input inside its wrapper.
+          '[&>[data-slot=autocomplete-input-group]:has(~[data-slot])>input]:rounded-e-none',
+          '[&>[data-slot=autocomplete-input-group]:has(~[data-slot])>input]:border-e-0',
+          '[&>[data-slot]~[data-slot=autocomplete-input-group]>input]:rounded-s-none',
+          '[&>[data-slot]~[data-slot=autocomplete-input-group]>input]:border-s-0',
         ],
       },
       vertical: {
@@ -60,6 +65,10 @@ const group = tv({
           '*:data-slot:has-[~[data-slot]]:border-b-0',
           '*:[[data-slot]~[data-slot]]:rounded-t-none',
           '*:[[data-slot]~[data-slot]]:border-t-0',
+          '[&>[data-slot=autocomplete-input-group]:has(~[data-slot])>input]:rounded-b-none',
+          '[&>[data-slot=autocomplete-input-group]:has(~[data-slot])>input]:border-b-0',
+          '[&>[data-slot]~[data-slot=autocomplete-input-group]>input]:rounded-t-none',
+          '[&>[data-slot]~[data-slot=autocomplete-input-group]>input]:border-t-0',
         ],
       },
     },

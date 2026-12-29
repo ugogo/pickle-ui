@@ -5,6 +5,7 @@ import { IconChevronDown, IconGitFork, IconZoomIn, IconZoomOut } from '@tabler/i
 import { cn } from '../lib/utils';
 import { Badge } from './Badge';
 import { Button } from './Button';
+import { Autocomplete } from './form/Autocomplete';
 import { Input, type InputProps } from './form/Input';
 import { Group } from './Group';
 import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helpers/Story';
@@ -62,6 +63,7 @@ const FIELD_ROWS = [
     key: 'with-text-lg',
     label: 'With text, large',
   },
+  { key: 'autocomplete', label: 'Autocomplete' },
 ];
 
 function ButtonsCell({ column, row }: ComponentMatrixCellProps) {
@@ -105,6 +107,22 @@ function FieldsCell({ column, row }: ComponentMatrixCellProps<typeof FIELD_COLUM
         <Input aria-label="First name" placeholder="First name" />
         <Group.Separator />
         <Input aria-label="Last name" placeholder="Last name" {...props} />
+      </Group>
+    );
+  }
+
+  if (row.key === 'autocomplete') {
+    return (
+      <Group aria-label="Search" className="w-full">
+        <Group.Text>In</Group.Text>
+        <Group.Separator />
+        <Autocomplete>
+          <Autocomplete.Input aria-label="Repository" placeholder="pickle-ui" {...props} />
+        </Autocomplete>
+        <Group.Separator />
+        <Button disabled={column.key === 'disabled'} variant="outline">
+          Search
+        </Button>
       </Group>
     );
   }
