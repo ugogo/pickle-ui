@@ -27,7 +27,7 @@ const slider = tv({
       // Half the thumb's width.
       'gap-1 px-2.25 text-xs',
       // They follow the slider, outside its root.
-      '[[data-slot=slider][data-disabled]+&]:opacity-disabled',
+      '[[data-disabled]+&]:opacity-disabled',
     ],
     markTick: 'bg-muted-foreground/70 h-1 w-px',
     thumb: [
