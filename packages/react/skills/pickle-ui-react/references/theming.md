@@ -85,6 +85,7 @@ text on it, which also works as colored text on a neutral surface.
 | `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                                                    |
 | `--radius-xs` … `--radius-2xl`                      | Corners, from a checkbox (`xs`) to a dialog (`2xl`), each with its own value. `rounded-*` reads them.                  |
 | `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.                                |
+| `--text-field`                                      | Text of the fields: 14px, and 16px on iPhones so Safari does not zoom in on focus.                                     |
 | `--opacity-disabled`                                | How far a disabled part fades: `0.6`.                                                                                  |
 | `--font-sans`, `--font-heading`, `--font-mono`      | Font stacks. Declare them in your `@theme` block.                                                                      |
 
@@ -264,7 +265,7 @@ so a rule in `@layer components` loses to them:
   }
 
   [data-slot='button'][data-size='md'] {
-    @apply h-9;
+    @apply h-10;
   }
 
   [data-slot='button'][data-variant='default'] {

@@ -40,8 +40,8 @@ const field = {
   ),
   frame: cn(
     shared.frame(),
-    // Unlike coss, 14px at every width, as on phones: no `sm:` step.
-    'text-sm',
+    // Unlike coss, 14px at every width, but on iPhones: `base.css` sets it.
+    'text-field',
     innerShadow,
     'not-field-focus:not-field-invalid:not-field-disabled:hover:border-ring/50',
     // The input inside a frame draws no outline of its own: the frame draws it.

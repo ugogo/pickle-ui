@@ -124,6 +124,24 @@
 }
 
 @theme {
+  /* The text of a field: `text-sm`, but on iPhones. */
+  --text-field: 0.875rem;
+  --text-field--line-height: calc(1.25 / 0.875);
+}
+
+/* iOS Safari zooms into a focused field whose text is under 16px. Only iOS has the property. */
+@supports (-webkit-touch-callout: none) {
+  /* An iPhone upright, or on its side. */
+  @media (width < 40rem) or (height < 30rem) {
+    @layer theme {
+      :root {
+        --text-field: 1rem;
+      }
+    }
+  }
+}
+
+@theme {
   --animate-progress-indeterminate: progress-indeterminate 1.5s ease-in-out infinite;
   --animate-toast-update-even: toast-update-even 200ms ease-in-out;
   --animate-toast-update-odd: toast-update-odd 200ms ease-in-out;
