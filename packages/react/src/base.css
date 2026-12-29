@@ -55,6 +55,10 @@
 @custom-variant holds-description (&:where(:has(> .group\/description)));
 @custom-variant holds-form-fields (&:where(:has(> .group\/form-field)));
 @custom-variant holds-panel (&:where(:has(.group\/panel)));
+@custom-variant within-control-label (&:where(.group\/control-label *));
+@custom-variant within-disabled-label (&:where(.group\/control-label:has(> input:disabled) *));
+@custom-variant within-form-field (&:where(.group\/form-field > *));
+@custom-variant within-options (&:where(.group\/options *));
 
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -13,7 +13,7 @@ import { field } from '../styles/field';
 const radioGroup = tv({
   extend: radioGroupStyles,
   slots: {
-    base: 'grid',
+    base: 'group/options grid',
     indicator: [
       'transition-[scale,opacity] duration-(--duration-short) ease-out-strong',
       'motion-reduce:transition-none',

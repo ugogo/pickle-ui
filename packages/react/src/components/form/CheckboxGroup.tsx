@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils';
 
 const checkboxGroup = tv({
   slots: {
-    base: 'grid gap-2',
+    base: 'group/options grid gap-2',
   },
 });
 
