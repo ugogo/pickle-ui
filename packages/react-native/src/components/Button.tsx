@@ -1,10 +1,11 @@
 import { buttonStyles, getIconSides } from '@pickle-ui/core/styles/button';
-import { Children } from 'react';
+import { Children, use } from 'react';
 import { type Insets, Pressable, View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
+import { FadedContext } from './helpers/FadedContext';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
@@ -21,6 +22,7 @@ const button = tv({
     label: 'shrink font-sans',
   },
   variants: {
+    faded: { true: { base: 'disabled:opacity-100' } },
     // The content keeps its place, so the button keeps its width under the spinner.
     loading: { true: { label: 'opacity-0' } },
     pressed: {
@@ -34,8 +36,8 @@ const button = tv({
   },
 });
 
-// `pressed` is the button's own state, not a prop.
-type ButtonVariants = Omit<VariantProps<typeof button>, 'pressed'>;
+// `faded` and `pressed` are the button's own states, not props.
+type ButtonVariants = Omit<VariantProps<typeof button>, 'faded' | 'pressed'>;
 
 // Half the gap between each size and a 44pt touch target. A label's width reaches it from `md` up.
 // Below, a short one ("OK") falls up to 9pt short: 4pt a side, as buttons can sit 8pt apart.
@@ -81,6 +83,7 @@ function ButtonRoot({
   variant = 'default',
   ...props
 }: ButtonProps) {
+  const isFaded = use(FadedContext);
   const isDisabled = Boolean(disabled || loading);
   const isHighlighted = !isDisabled && (variant === 'default' || variant === 'destructive');
   const iconSides = getIconSides(Children.toArray(children));
@@ -92,7 +95,7 @@ function ButtonRoot({
       aria-busy={loading}
       // Before `className`, so a consumer's padding replaces the trim.
       className={cn(
-        styles.base(),
+        styles.base({ faded: isFaded }),
         iconSides.start && styles.iconStart(),
         iconSides.end && styles.iconEnd(),
         className,

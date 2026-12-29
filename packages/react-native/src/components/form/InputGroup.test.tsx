@@ -2,6 +2,7 @@ import { fireEvent, render, screen, userEvent } from '@testing-library/react-nat
 import { createRef } from 'react';
 import { Text, type TextInputInstance } from 'react-native';
 
+import { Button } from '../Button';
 import { InputGroup, type InputGroupInputProps } from './InputGroup';
 
 /** An app's own input, built on `InputGroup.Input`. */
@@ -86,19 +87,27 @@ describe('InputGroup', () => {
         <InputGroup.Button accessibilityLabel="Clear" disabled>
           <InputGroup.Text>×</InputGroup.Text>
         </InputGroup.Button>
+        <InputGroup.Addon align="block-end">
+          <Button disabled>Send</Button>
+        </InputGroup.Addon>
       </InputGroup>
     );
-    const button = () => screen.getByRole('button', { name: 'Clear' });
 
     const { rerender } = await render(group(false));
-    expect(button()).toHaveProp('className', expect.stringContaining('disabled:opacity-disabled'));
+
+    for (const button of screen.getAllByRole('button')) {
+      expect(button).toHaveProp('className', expect.stringContaining('disabled:opacity-disabled'));
+    }
 
     await rerender(group(true));
-    expect(button()).toHaveProp('className', expect.stringContaining('disabled:opacity-100'));
-    expect(button()).not.toHaveProp(
-      'className',
-      expect.stringContaining('disabled:opacity-disabled'),
-    );
+
+    for (const button of screen.getAllByRole('button')) {
+      expect(button).toHaveProp('className', expect.stringContaining('disabled:opacity-100'));
+      expect(button).toHaveProp(
+        'className',
+        expect.not.stringContaining('disabled:opacity-disabled'),
+      );
+    }
   });
 
   it('focuses its first input when an addon is pressed, and still calls onPress', async () => {

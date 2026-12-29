@@ -21,6 +21,7 @@ import { cn } from '../../lib/cn';
 import { composeRefs } from '../../lib/compose-refs';
 import { tv } from '../../lib/tv';
 import { Button, type ButtonProps } from '../Button';
+import { FadedContext } from '../helpers/FadedContext';
 import { field } from '../helpers/field';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { Input, type InputProps } from './Input';
@@ -37,10 +38,6 @@ const inputGroup = tv({
     text: 'font-sans text-[14px]',
   },
   variants: {
-    // The frame already fades what it holds.
-    groupDisabled: {
-      true: { button: 'disabled:opacity-100' },
-    },
     hasBlockAddon: {
       true: { base: 'flex-wrap' },
     },
@@ -55,7 +52,6 @@ type InputGroupContextValue = {
    * detaches leaves `null`, so a re-render keeps its place.
    */
   inputs: Map<string, null | TextInputInstance>;
-  isDisabled: boolean;
   setFocused: (focused: boolean) => void;
   setPartStates: React.Dispatch<React.SetStateAction<PartStates>>;
 };
@@ -130,11 +126,11 @@ function InputGroupButton({
   variant = 'ghost',
   ...props
 }: InputGroupButtonProps) {
-  const { isDisabled } = useInputGroup('Button');
+  useInputGroup('Button');
 
   return (
     <Button
-      className={cn(styles.button({ align, groupDisabled: isDisabled }), className)}
+      className={cn(styles.button({ align }), className)}
       size={size}
       variant={variant}
       {...props}
@@ -160,7 +156,7 @@ function InputGroupInput({ className, size = 'md', ...props }: InputGroupInputPr
   );
 }
 
-function InputGroupRoot({ className, ...props }: InputGroupProps) {
+function InputGroupRoot({ children, className, ...props }: InputGroupProps) {
   const [isFocused, setFocused] = useState(false);
   const [partStates, setPartStates] = useState<PartStates>(() => new Map());
   const [inputs] = useState<InputGroupContextValue['inputs']>(() => new Map());
@@ -168,10 +164,7 @@ function InputGroupRoot({ className, ...props }: InputGroupProps) {
   const hasBlockAddon = states.some((state) => state?.block);
   const isDisabled = states.some((state) => state?.disabled);
   const isInvalid = states.some((state) => state?.invalid);
-  const context = useMemo(
-    () => ({ inputs, isDisabled, setFocused, setPartStates }),
-    [inputs, isDisabled],
-  );
+  const context = useMemo(() => ({ inputs, setFocused, setPartStates }), [inputs]);
 
   return (
     <InputGroupContext value={context}>
@@ -183,7 +176,9 @@ function InputGroupRoot({ className, ...props }: InputGroupProps) {
         )}
         role="group"
         {...props}
-      />
+      >
+        <FadedContext value={isDisabled}>{children}</FadedContext>
+      </View>
     </InputGroupContext>
   );
 }
