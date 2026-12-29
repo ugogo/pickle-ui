@@ -10,6 +10,16 @@ const drawer = {
   /** How far the popup floats from the screen's edges, read through `--inset`. */
   inset: cn('[--inset:--spacing(2)] sm:[--inset:--spacing(4)]'),
   motion,
+  /**
+   * How the popup steps back under another one: it shrinks and darkens. Unlike `Dialog`, it can't
+   * fade: the page would show through. It comes back with a swipe.
+   */
+  nested: cn(
+    '[--drawer-depth:calc(var(--nested-drawers,0)-var(--drawer-swipe-progress,0))]',
+    'data-nested-drawer-open:scale-[calc(1-0.05*var(--drawer-depth))]',
+    'data-nested-drawer-open:brightness-[calc(1-0.1*var(--drawer-depth))]',
+    'data-nested-drawer-swiping:duration-0',
+  ),
   /** How the popup follows a drag and settles. */
   swipe: cn(
     'transition-[transform,translate,scale,filter] data-swiping:select-none',

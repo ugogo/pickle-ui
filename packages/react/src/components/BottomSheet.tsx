@@ -56,6 +56,9 @@ const bottomSheet = tv({
       '[--sheet-lift:max(0px,calc(var(--sheet-snap)-var(--sheet-keyboard)))]',
       'pb-(--sheet-inset)',
       drawer.swipe,
+      drawer.nested,
+      // A sheet opened over this one leaves its top edge in view.
+      'data-nested-drawer-open:[translate:0_calc(-1rem*var(--drawer-depth))] origin-top',
       '[transform:translateY(calc(var(--sheet-snap)+var(--drawer-swipe-movement-y,0px)))]',
       'data-ending-style:[transform:translateY(100%)]',
       'data-starting-style:[transform:translateY(100%)]',

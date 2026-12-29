@@ -77,6 +77,37 @@ function ContentCell({ column }: ComponentMatrixCellProps) {
   );
 }
 
+function NestedSheet() {
+  return (
+    <Story.Frame className="h-80">
+      {(container) => (
+        <BottomSheet modal={false} open>
+          <BottomSheet.Content initialFocus={false} portalProps={{ container }}>
+            <BottomSheet.Header>
+              <BottomSheet.Title>Team members</BottomSheet.Title>
+              <BottomSheet.Description>The next sheet opens over this one.</BottomSheet.Description>
+            </BottomSheet.Header>
+            <BottomSheet.Panel className="min-h-32">
+              <Text>Ada Lovelace</Text>
+            </BottomSheet.Panel>
+            <BottomSheet modal={false} open>
+              <BottomSheet.Content initialFocus={false} portalProps={{ container }}>
+                <BottomSheet.Header>
+                  <BottomSheet.Title>Invite a member</BottomSheet.Title>
+                  <BottomSheet.Description>They get an email with a link.</BottomSheet.Description>
+                </BottomSheet.Header>
+                <BottomSheet.Footer>
+                  <BottomSheet.Close render={<Button />}>Send</BottomSheet.Close>
+                </BottomSheet.Footer>
+              </BottomSheet.Content>
+            </BottomSheet>
+          </BottomSheet.Content>
+        </BottomSheet>
+      )}
+    </Story.Frame>
+  );
+}
+
 function ProfileForm() {
   const form = useForm({ defaultValues: { name: 'Ada Lovelace', username: 'ada' } });
 
@@ -267,6 +298,14 @@ export const Review: StoryDefinition = {
           columns={CONTENT_COLUMNS}
           rows={SHEET_ROWS}
         />
+      </Story.Section>
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Nested: the first sheet moves behind the next one
+          </Text>
+          <NestedSheet />
+        </div>
       </Story.Section>
     </Story.Layout>
   ),
