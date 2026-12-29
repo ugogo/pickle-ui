@@ -26,8 +26,8 @@ const formError = tv({
       // With reduced motion, a fade only.
       'motion-safe:starting:h-0 motion-safe:data-ending-style:h-0',
     ],
-    // Takes back the gap above it, 16px after the fields of a fieldset, so it takes no room empty.
-    region: '-mt-2 [[data-slot=form-field]~&]:-mt-4',
+    // Out of the layout while empty: a row, a grid or a gap of the app's would make room for it.
+    region: '-mt-2 empty:absolute [[data-slot=form-field]~&]:-mt-4',
     regionError: 'mt-0 [[data-slot=form-field]~*>&]:before:h-4',
   },
 });
