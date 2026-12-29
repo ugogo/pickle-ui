@@ -21,28 +21,27 @@ export default meta;
 type RadioSize = NonNullable<RadioGroupItemProps['size']>;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const SIZE_ROWS: { key: RadioSize; label: string }[] = [
+const SIZE_ROWS: { key: 'invalid' | RadioSize; label: string }[] = [
   { key: 'md', label: 'Medium' },
   { key: 'sm', label: 'Small' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
-  { key: 'invalid', label: 'Invalid' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
 function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
-  const value = ['checked', 'invalid'].includes(column.key) ? 'option' : undefined;
+  const isInvalid = row.key === 'invalid';
 
   return (
-    <RadioGroup defaultValue={value}>
+    <RadioGroup defaultValue={column.key === 'checked' ? 'option' : undefined} invalid={isInvalid}>
       <RadioGroup.Item
         disabled={column.key === 'disabled'}
-        invalid={column.key === 'invalid'}
         label={column.label}
-        size={row.key as RadioSize}
+        size={isInvalid ? 'md' : (row.key as RadioSize)}
         value="option"
       />
     </RadioGroup>

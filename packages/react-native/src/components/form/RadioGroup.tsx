@@ -11,9 +11,7 @@ import { FormLabel } from './FormLabel';
 
 const radioGroup = tv({
   // Not a variant: the shared ones come after it, so a picked item would keep its primary border.
-  compoundVariants: [
-    { className: { item: 'border-destructive dark:border-destructive/50' }, invalid: true },
-  ],
+  compoundVariants: [{ className: { item: 'border-destructive' }, invalid: true }],
   extend: radioGroupStyles,
   variants: {
     invalid: { true: {} },
@@ -30,13 +28,12 @@ const fieldHitSlop = { bottom: 4, top: 4 } as const;
 
 type RadioGroupContextValue = {
   disabled: boolean;
+  invalid: boolean;
   onSelect: (value: string) => void;
   value: null | string | undefined;
 };
 
 const RadioGroupContext = createContext<null | RadioGroupContextValue>(null);
-/** Marks every option of a `RadioCards` or of a form field as invalid. */
-const RadioGroupInvalidContext = createContext(false);
 
 export type RadioGroupItemProps = Omit<
   React.ComponentProps<typeof Pressable>,
@@ -56,6 +53,8 @@ export type RadioGroupItemProps = Omit<
 export type RadioGroupProps<Value extends string = string> = React.ComponentProps<typeof View> & {
   defaultValue?: Value;
   disabled?: boolean;
+  /** Marks every option as invalid, as a field error does on the web. */
+  invalid?: boolean;
   onValueChange?: (value: Value) => void;
   /** The `value` of the picked item. `null` picks none. */
   value?: null | Value;
@@ -72,7 +71,6 @@ function RadioGroupItem({
   ...props
 }: RadioGroupItemProps) {
   const group = use(RadioGroupContext);
-  const isGroupInvalid = use(RadioGroupInvalidContext);
   if (!group) throw new Error('RadioGroup.Item must be inside a RadioGroup.');
 
   const isChecked = group.value === value;
@@ -98,7 +96,7 @@ function RadioGroupItem({
     >
       <View
         className={cn(
-          styles.item({ checked: isChecked, invalid: invalid || isGroupInvalid, size }),
+          styles.item({ checked: isChecked, invalid: invalid || group.invalid, size }),
           className,
         )}
       >
@@ -119,6 +117,7 @@ function RadioGroupRoot<Value extends string>({
   className,
   defaultValue,
   disabled = false,
+  invalid = false,
   onValueChange,
   value,
   ...props
@@ -134,12 +133,13 @@ function RadioGroupRoot<Value extends string>({
   const context = useMemo(
     () => ({
       disabled,
+      invalid,
       onSelect: (next: string) => {
         if (next !== selected) setSelected(next as Value);
       },
       value: selected,
     }),
-    [disabled, selected, setSelected],
+    [disabled, invalid, selected, setSelected],
   );
 
   return (
@@ -154,4 +154,4 @@ const RadioGroup = Object.assign(RadioGroupRoot, {
   Item: RadioGroupItem,
 });
 
-export { RadioGroup, RadioGroupContext, RadioGroupInvalidContext };
+export { RadioGroup, RadioGroupContext };

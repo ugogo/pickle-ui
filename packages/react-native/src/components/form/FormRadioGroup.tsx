@@ -1,18 +1,12 @@
 import { useFieldSelection } from './Form.context';
-import { RadioGroup, RadioGroupInvalidContext, type RadioGroupProps } from './RadioGroup';
+import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 
-export type FormRadioGroupProps = Omit<RadioGroupProps, 'value'> & {
+export type FormRadioGroupProps = Omit<RadioGroupProps, 'invalid' | 'value'> & {
   name?: string;
 };
 
 function FormRadioGroupRoot(props: FormRadioGroupProps) {
-  const { invalid, ...selection } = useFieldSelection(props);
-
-  return (
-    <RadioGroupInvalidContext value={invalid}>
-      <RadioGroup {...selection} />
-    </RadioGroupInvalidContext>
-  );
+  return <RadioGroup {...useFieldSelection(props)} />;
 }
 
 /** A `RadioGroup` bound to the field's value. */

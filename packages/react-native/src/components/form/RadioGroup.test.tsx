@@ -3,6 +3,20 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { RadioGroup } from './RadioGroup';
 
 describe('RadioGroup', () => {
+  it('marks every item of an invalid group', async () => {
+    await render(
+      <RadioGroup invalid>
+        <RadioGroup.Item label="Email" testID="email" value="email" />
+      </RadioGroup>,
+    );
+
+    // The circle is the first child of the row.
+    expect(screen.getByTestId('email').children[0]).toHaveProp(
+      'className',
+      expect.stringContaining('border-destructive'),
+    );
+  });
+
   it('renders a group of radios named by their labels', async () => {
     await render(
       <RadioGroup accessibilityLabel="Plan">

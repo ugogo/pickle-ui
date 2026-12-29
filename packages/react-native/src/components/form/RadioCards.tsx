@@ -6,12 +6,7 @@ import { cn } from '../../lib/cn';
 import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
 import { Pop } from '../helpers/Pop';
-import {
-  RadioGroup,
-  RadioGroupContext,
-  RadioGroupInvalidContext,
-  type RadioGroupProps,
-} from './RadioGroup';
+import { RadioGroup, RadioGroupContext, type RadioGroupProps } from './RadioGroup';
 
 /** The circle and dot of a `RadioGroup.Item`. */
 const radio = radioGroupStyles();
@@ -29,10 +24,7 @@ export type RadioCardsItemProps = Omit<React.ComponentProps<typeof Pressable>, '
   value: string;
 };
 
-export type RadioCardsProps<Value extends string = string> = RadioGroupProps<Value> & {
-  /** Marks every card as invalid, as a field error does on the web. */
-  invalid?: boolean;
-};
+export type RadioCardsProps<Value extends string = string> = RadioGroupProps<Value>;
 
 function RadioCardsIndicator({ className, ...props }: RadioCardsIndicatorProps) {
   const isChecked = use(RadioCardsItemContext);
@@ -56,7 +48,6 @@ function RadioCardsItem({
   ...props
 }: RadioCardsItemProps) {
   const group = use(RadioGroupContext);
-  const isGroupInvalid = use(RadioGroupInvalidContext);
   if (!group) throw new Error('RadioCards.Item must be inside a RadioCards.');
 
   const isChecked = group.value === value;
@@ -70,7 +61,7 @@ function RadioCardsItem({
           styles.item({
             checked: isChecked,
             disabled: isDisabled,
-            invalid: invalid || isGroupInvalid,
+            invalid: invalid || group.invalid,
           }),
           className,
         )}
@@ -84,7 +75,7 @@ function RadioCardsItem({
         // After the spread, so the group's `disabled` reaches the item.
         disabled={isDisabled}
       >
-        <OptionCardContent checked={isChecked} invalid={invalid || isGroupInvalid}>
+        <OptionCardContent checked={isChecked} invalid={invalid || group.invalid}>
           {children}
         </OptionCardContent>
       </Pressable>
@@ -92,15 +83,8 @@ function RadioCardsItem({
   );
 }
 
-function RadioCardsRoot<Value extends string>({
-  invalid = false,
-  ...props
-}: RadioCardsProps<Value>) {
-  return (
-    <RadioGroupInvalidContext value={invalid}>
-      <RadioGroup {...props} />
-    </RadioGroupInvalidContext>
-  );
+function RadioCardsRoot<Value extends string>(props: RadioCardsProps<Value>) {
+  return <RadioGroup {...props} />;
 }
 
 /**

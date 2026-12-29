@@ -20,11 +20,7 @@ const radioGroup = tv({
       'data-ending-style:scale-50 data-ending-style:opacity-0',
       'data-starting-style:scale-50 data-starting-style:opacity-0',
     ],
-    item: [
-      field.control,
-      'transition-[border-color]',
-      'aria-invalid:border-destructive dark:aria-invalid:border-destructive/50',
-    ],
+    item: [field.control, 'transition-[border-color]', 'aria-invalid:border-destructive'],
   },
 });
 

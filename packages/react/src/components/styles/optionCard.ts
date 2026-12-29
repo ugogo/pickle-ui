@@ -30,7 +30,9 @@ const optionCard = tv({
       'relative text-start',
       'transition-[background-color,border-color,scale]',
       'duration-(--duration-normal) ease-out-strong motion-reduce:transition-none',
-      'aria-invalid:border-destructive dark:aria-invalid:border-destructive/50',
+      'aria-invalid:border-destructive',
+      // The border hides the checked one, so it doubles, as an inset ring that moves nothing.
+      'aria-invalid:data-checked:inset-ring aria-invalid:inset-ring-destructive',
       "[&_svg:not([class*='size-'])]:size-4",
       '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&>svg]:my-0.5',
     ],

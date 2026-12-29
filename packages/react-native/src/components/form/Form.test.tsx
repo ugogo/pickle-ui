@@ -467,8 +467,13 @@ describe('Form', () => {
 
   it("marks every control invalid from its field's error prop", async () => {
     const { rerender } = await render(<ControlsForm />);
+    // Without the layer of a checked card, which draws the error's border too.
     const countInvalid = () =>
-      screen.container.queryAll((node) => /border-destructive/.test(node.props.className)).length;
+      screen.container.queryAll(
+        (node) =>
+          /border-destructive/.test(node.props.className) &&
+          node.props.testID !== 'option-card-checked',
+      ).length;
 
     expect(countInvalid()).toBe(0);
 

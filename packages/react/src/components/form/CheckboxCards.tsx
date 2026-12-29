@@ -36,6 +36,11 @@ const checkboxCards = tv({
       'in-data-indeterminate:hidden',
     ],
     indicatorMinus: 'hidden size-3 in-data-indeterminate:block',
+    // Half of the checked look, for a card without a `CheckboxCards.Indicator`.
+    item: [
+      'data-indeterminate:border-dashed',
+      'not-aria-invalid:data-indeterminate:border-primary',
+    ],
   },
 });
 
