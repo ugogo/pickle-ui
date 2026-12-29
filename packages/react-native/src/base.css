@@ -30,6 +30,14 @@
   --font-mono: var(--pickle-mono-font);
 }
 
+@theme {
+  /*
+   * The size of `text-sm` without its line height, which pushes the text of a single-line field
+   * off center on iOS.
+   */
+  --text-field: 0.875rem;
+}
+
 /* `--font-mono`'s default: native has no family name that is monospace on both platforms. */
 @layer theme {
   :root {

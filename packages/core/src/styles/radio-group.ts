@@ -4,7 +4,7 @@ export const radioGroupStyles = tv({
   // Centered on the first line of the label, 20px high.
   compoundVariants: [
     { className: { item: 'mt-0.5' }, labelled: true, size: 'md' },
-    { className: { item: 'mt-[3px]' }, labelled: true, size: 'sm' },
+    { className: { item: 'mt-0.75' }, labelled: true, size: 'sm' },
   ],
   slots: {
     base: 'gap-2',

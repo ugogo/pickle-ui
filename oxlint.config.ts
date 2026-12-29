@@ -57,6 +57,10 @@ const TAILWIND = {
           message: 'Use `opacity-disabled`.',
           pattern: String.raw`disabled\]?:opacity-(?!100)(\d|\[)`,
         },
+        {
+          message: 'Use a size of the type scale, such as `text-sm`.',
+          pattern: String.raw`(^|:)text-\[[\d.]`,
+        },
       ],
     },
   ],

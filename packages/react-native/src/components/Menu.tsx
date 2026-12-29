@@ -40,7 +40,7 @@ const menu = tv({
     // Drawn like `Checkbox`'s: the bottom and right borders of a rotated box. Right-to-left swaps
     // the side borders but not the rotation, so the box stays `ltr`.
     check: [
-      'border-foreground -mt-px h-[9px] w-[5px] rotate-45 [direction:ltr]',
+      'border-foreground -mt-px h-2.25 w-1.25 rotate-45 [direction:ltr]',
       'border-r-[1.5px] border-b-[1.5px]',
     ],
     chevron: 'size-4 items-center justify-center',
@@ -56,7 +56,7 @@ const menu = tv({
     // Native only: catches the presses outside the menu. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
     // The web's icon draws its disc 6.7px wide.
-    radioDot: 'bg-foreground size-[6.5px] rounded-full',
+    radioDot: 'bg-foreground size-1.75 rounded-full',
     // On native, the submenu opens in place, under its trigger.
     subContent: 'ps-4',
   },

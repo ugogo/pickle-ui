@@ -4,7 +4,7 @@ export const checkboxStyles = tv({
   // Centered on the first line of the label, 20px high.
   compoundVariants: [
     { className: { base: 'mt-px' }, labelled: true, size: 'md' },
-    { className: { base: 'mt-[3px]' }, labelled: true, size: 'sm' },
+    { className: { base: 'mt-0.75' }, labelled: true, size: 'sm' },
   ],
   slots: {
     base: [

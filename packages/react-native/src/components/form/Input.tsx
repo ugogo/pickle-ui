@@ -9,9 +9,7 @@ import { FieldTextInput } from '../helpers/FieldTextInput';
 const input = tv({
   extend: inputStyles,
   slots: {
-    // `text-[14px]` sets the size without `text-sm`'s line height, which
-    // pushes a single-line field's text off center on iOS.
-    base: 'font-sans text-[14px]',
+    base: 'font-sans text-field',
   },
   variants: {
     unstyled: {

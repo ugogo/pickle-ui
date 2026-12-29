@@ -31,10 +31,10 @@ import { Input, type InputProps } from './Input';
 const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
-    addonText: 'text-foreground min-w-0 shrink font-sans text-[14px]',
+    addonText: 'text-foreground min-w-0 shrink font-sans text-field',
     // Over the `min-w-0` an unstyled `Input` has in a browser.
     input: 'web:min-w-16',
-    text: 'font-sans text-[14px]',
+    text: 'font-sans text-field',
   },
 });
 

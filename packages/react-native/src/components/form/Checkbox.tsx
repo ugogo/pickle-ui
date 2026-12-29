@@ -29,11 +29,11 @@ const checkbox = tv({
     },
     size: {
       md: {
-        check: 'h-[9px] w-[5px] border-b-[1.5px] border-r-[1.5px]',
+        check: 'h-2.25 w-1.25 border-b-[1.5px] border-r-[1.5px]',
         minus: 'h-[1.5px] w-2',
       },
       sm: {
-        check: 'h-[7px] w-[4px] border-b-[1.25px] border-r-[1.25px]',
+        check: 'h-1.75 w-1 border-b-[1.25px] border-r-[1.25px]',
         minus: 'h-[1.25px] w-1.5',
       },
     },

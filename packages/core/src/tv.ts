@@ -9,7 +9,7 @@ export const twMerge = extendTailwindMerge({
     conflictingClassGroups: { truncate: ['text-wrap'] },
     theme: {
       // Without them, `text-body` passes for a color and is dropped next to one.
-      text: ['body', 'caption', 'code', 'h1', 'h2', 'h3', 'h4', 'lead', 'small'],
+      text: ['body', 'caption', 'code', 'field', 'h1', 'h2', 'h3', 'h4', 'lead', 'small'],
     },
   },
   override: {
