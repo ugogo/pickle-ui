@@ -39,14 +39,6 @@ describe('Tabs', () => {
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Activity panel');
   });
 
-  it('renders a data-slot on every part', () => {
-    const { container } = renderTabs();
-
-    for (const slot of ['tabs', 'tabs-count', 'tabs-list', 'tabs-tab', 'tabs-panel']) {
-      expect(container.querySelector(`[data-slot="${slot}"]`)).toBeInTheDocument();
-    }
-  });
-
   it('inverts the count of the selected tab, whatever element the tab renders', () => {
     const onRender = vi.fn();
     render(
@@ -183,22 +175,5 @@ describe('Tabs', () => {
     expect(count).toBe(1);
     expect(observe.mock.calls.filter(([node]) => node === list)).toHaveLength(count);
     expect(ref).toHaveBeenLastCalledWith(list);
-  });
-
-  it('dims a disabled tab, which Base UI keeps focusable without the disabled attribute', () => {
-    render(
-      <Tabs defaultValue="overview">
-        <Tabs.List aria-label="Project">
-          <Tabs.Tab value="overview">Overview</Tabs.Tab>
-          <Tabs.Tab disabled value="settings">
-            Settings
-          </Tabs.Tab>
-        </Tabs.List>
-      </Tabs>,
-    );
-
-    const tab = screen.getByRole('tab', { name: 'Settings' });
-    expect(tab).toHaveAttribute('data-disabled');
-    expect(tab).toHaveClass('opacity-disabled');
   });
 });

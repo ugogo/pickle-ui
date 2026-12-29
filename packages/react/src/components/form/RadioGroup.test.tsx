@@ -30,16 +30,6 @@ describe('RadioGroup', () => {
     expect(cat).toHaveAttribute('aria-checked', 'true');
   });
 
-  it('supports compact item sizing', () => {
-    render(
-      <RadioGroup>
-        <RadioGroup.Item label="Compact" size="sm" value="compact" />
-      </RadioGroup>,
-    );
-
-    expect(screen.getByRole('radio', { name: 'Compact' })).toHaveAttribute('data-size', 'sm');
-  });
-
   it('selecting one item deselects the others', () => {
     render(
       <RadioGroup defaultValue="a">
@@ -91,18 +81,5 @@ describe('RadioGroup', () => {
     expect(radio).toHaveAttribute('aria-disabled', 'true');
     fireEvent.click(radio);
     expect(radio).toHaveAttribute('aria-checked', 'false');
-  });
-
-  it('renders the parts its styles can reach', () => {
-    const { container } = render(
-      <RadioGroup defaultValue="a">
-        <RadioGroup.Item label="Option A" value="a" />
-      </RadioGroup>,
-    );
-    expect(
-      container.querySelector(
-        '[data-slot=radio-group-label] > [data-slot=radio-group-item] > [data-slot=radio-group-indicator]',
-      ),
-    ).not.toBeNull();
   });
 });

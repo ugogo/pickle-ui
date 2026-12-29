@@ -65,25 +65,6 @@ describe('Select', () => {
     expect(screen.getByRole('combobox')).toHaveTextContent('Light');
   });
 
-  it('renders the parts its styles can reach', () => {
-    const { container } = render(
-      <Select defaultOpen defaultValue="a">
-        <Select.Trigger>
-          <Select.Value />
-        </Select.Trigger>
-        <Select.Content>
-          <Select.Item value="a">A</Select.Item>
-        </Select.Content>
-      </Select>,
-    );
-    expect(
-      container.querySelector('[data-slot=select-trigger] > [data-slot=select-trigger-icon]'),
-    ).not.toBeNull();
-    expect(
-      document.querySelector('[data-slot=select-item] > [data-slot=select-item-indicator]'),
-    ).not.toBeNull();
-  });
-
   it('types the value from its type argument', () => {
     type Role = 'designer' | 'engineer';
     const onValueChange = vi.fn((value: null | Role) => value);

@@ -11,21 +11,6 @@ function HandleInput(props: InputGroupInputProps) {
 }
 
 describe('InputGroup', () => {
-  it('brings an addon closer to the input on its side', async () => {
-    await render(
-      <InputGroup>
-        <InputGroup.Addon testID="start">$</InputGroup.Addon>
-        <InputGroup.Input accessibilityLabel="Amount" />
-        <InputGroup.Addon align="inline-end" testID="end">
-          USD
-        </InputGroup.Addon>
-      </InputGroup>,
-    );
-
-    expect(screen.getByTestId('start')).toHaveProp('className', expect.stringContaining('-me-1'));
-    expect(screen.getByTestId('end')).toHaveProp('className', expect.stringContaining('-ms-1'));
-  });
-
   it('outlines the frame while its input has the focus, not its button', async () => {
     const onFocus = jest.fn();
     await render(

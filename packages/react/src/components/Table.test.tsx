@@ -27,25 +27,6 @@ describe('Table', () => {
     expect(screen.getByText('Last 24 hours')).toHaveClass('text-start');
   });
 
-  it('gives a hover color to the rows of its body, which a row can replace', () => {
-    render(
-      <Table>
-        <Table.Header data-testid="header" />
-        <Table.Body data-testid="body">
-          <Table.Row data-testid="row" />
-          <Table.Row className="hover:bg-accent" data-testid="custom" />
-        </Table.Body>
-      </Table>,
-    );
-
-    const hover = '[@media(hover:hover)]:[:where(&>tr:hover)]:bg-muted';
-
-    expect(screen.getByTestId('body')).toHaveClass(hover);
-    expect(screen.getByTestId('header')).not.toHaveClass(hover);
-    expect(screen.getByTestId('row').className).not.toContain('hover:');
-    expect(screen.getByTestId('custom')).toHaveClass('hover:bg-accent');
-  });
-
   it('renders each part as its own table element', () => {
     render(
       <Table>

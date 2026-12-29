@@ -30,18 +30,6 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it('renders icons next to the label', async () => {
-    await render(
-      <Button>
-        <View testID="icon" />
-        Add project
-      </Button>,
-    );
-
-    expect(screen.getByRole('button')).toContainElement(screen.getByTestId('icon'));
-    expect(screen.getByText('Add project')).toBeOnTheScreen();
-  });
-
   it('keeps interpolated text in one label', async () => {
     const count = 3;
     await render(

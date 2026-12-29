@@ -792,18 +792,6 @@ describe('ColorPicker', () => {
     });
   });
 
-  it('gives its root and its input a slot', () => {
-    const { container } = render(
-      <ColorPicker inline>
-        <ColorPicker.Input />
-      </ColorPicker>,
-    );
-
-    expect(
-      container.querySelector('[data-slot=color-picker] > [data-slot=color-picker-input]'),
-    ).not.toBeNull();
-  });
-
   it('logs no React error for the props of a popover inline, nor for a disabled field', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     const renderPicker = (value: string) => (

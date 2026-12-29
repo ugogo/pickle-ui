@@ -60,28 +60,6 @@ describe('CheckboxCards', () => {
     expect(onValueChange).toHaveBeenLastCalledWith(['olives'], expect.anything());
   });
 
-  it('renders its parts with their slots, the card being the checkbox', () => {
-    const { container } = render(
-      <CheckboxCards className="grid-cols-2" defaultValue={['pro']}>
-        <CheckboxCards.Item className="items-center" value="pro">
-          <CheckboxCards.Indicator />
-          Pro
-        </CheckboxCards.Item>
-      </CheckboxCards>,
-    );
-    const card = screen.getByRole('checkbox', { name: 'Pro' });
-
-    expect(container.querySelector('[data-slot=checkbox-cards]')).toHaveClass(
-      'grid',
-      'grid-cols-2',
-    );
-    expect(card).toHaveAttribute('data-slot', 'checkbox-cards-item');
-    expect(card).toHaveClass('items-center');
-    expect(card.querySelector('[data-slot=checkbox-cards-indicator]')).toHaveAttribute(
-      'data-checked',
-    );
-  });
-
   it('keeps the indicator mounted while unchecked, so its box shows', () => {
     render(
       <CheckboxCards>

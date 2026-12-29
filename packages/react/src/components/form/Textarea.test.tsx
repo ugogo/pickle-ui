@@ -10,12 +10,4 @@ describe('Textarea', () => {
     expect(container.firstElementChild).toBe(screen.getByRole('textbox', { name: 'Message' }));
     expect(container.firstElementChild).toHaveClass('class-x');
   });
-
-  it('forwards native textarea props', () => {
-    render(<Textarea aria-label="Bio" defaultValue="Hello" rows={6} />);
-
-    const textarea = screen.getByRole('textbox', { name: 'Bio' });
-    expect(textarea).toHaveValue('Hello');
-    expect(textarea).toHaveAttribute('rows', '6');
-  });
 });

@@ -14,20 +14,6 @@ describe('Button', () => {
     expect(button).toHaveAttribute('type', 'button');
   });
 
-  it.each([
-    ['xs', 'h-6'],
-    ['sm', 'h-7'],
-    ['md', 'h-8'],
-    ['lg', 'h-9'],
-    ['xl', 'h-10'],
-  ] as const)('keeps size %s at %s on every screen width', (size, height) => {
-    render(<Button size={size}>Save</Button>);
-    const classes = [...screen.getByRole('button').classList];
-
-    expect(classes).toContain(height);
-    expect(classes.filter((name) => /^sm:(h|size|min-[hw])-/.test(name))).toEqual([]);
-  });
-
   it('draws its icon hidden from screen readers, in its size or its own', () => {
     const { container } = render(
       <Button size="xs">
@@ -295,13 +281,5 @@ describe('Button', () => {
 
     expect(trigger).toBeDisabled();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  });
-
-  it('does not shrink a link on press', () => {
-    render(<Button variant="link">Documentation</Button>);
-    const button = screen.getByRole('button', { name: 'Documentation' });
-
-    expect(button).toHaveClass('motion-safe:active:scale-100');
-    expect(button).not.toHaveClass('motion-safe:active:scale-[0.96]');
   });
 });

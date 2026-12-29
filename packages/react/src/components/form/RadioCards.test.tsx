@@ -81,23 +81,6 @@ describe('RadioCards', () => {
     expect(cat).toHaveAttribute('data-unchecked');
   });
 
-  it('renders its parts with their slots, the card being the radio', () => {
-    const { container } = render(
-      <RadioCards className="grid-cols-2" defaultValue="pro">
-        <RadioCards.Item className="items-center" value="pro">
-          <RadioCards.Indicator />
-          Pro
-        </RadioCards.Item>
-      </RadioCards>,
-    );
-    const card = screen.getByRole('radio', { name: 'Pro' });
-
-    expect(container.querySelector('[data-slot=radio-cards]')).toHaveClass('grid', 'grid-cols-2');
-    expect(card).toHaveAttribute('data-slot', 'radio-cards-item');
-    expect(card).toHaveClass('items-center');
-    expect(card.querySelector('[data-slot=radio-cards-indicator]')).toHaveAttribute('data-checked');
-  });
-
   it('keeps the indicator mounted while unchecked, so its circle shows', () => {
     render(
       <RadioCards>

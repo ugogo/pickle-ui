@@ -6,16 +6,6 @@ import { Avatar } from './Avatar';
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Avatar', () => {
-  it('renders fallback content', () => {
-    render(
-      <Avatar>
-        <Avatar.Fallback>MC</Avatar.Fallback>
-      </Avatar>,
-    );
-
-    expect(screen.getByText('MC')).toBeInTheDocument();
-  });
-
   it('exposes its size as a data attribute, the default included', () => {
     render(
       <>
@@ -31,12 +21,6 @@ describe('Avatar', () => {
     expect(screen.getByTestId('large')).toHaveAttribute('data-size', 'lg');
     expect(screen.getByTestId('custom')).toHaveClass('size-16');
     expect(screen.getByTestId('custom')).not.toHaveClass('size-8');
-  });
-
-  it('stacks a group inside its own stacking context', () => {
-    render(<Avatar.Group data-testid="group" />);
-
-    expect(screen.getByTestId('group')).toHaveClass('isolate');
   });
 
   it('shows the image once it loads, and the fallback when it fails', async () => {

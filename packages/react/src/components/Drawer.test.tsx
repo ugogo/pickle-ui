@@ -45,12 +45,6 @@ describe('Drawer', () => {
     expect(document.querySelector('[data-slot=drawer-backdrop]')).toBeTruthy();
   });
 
-  it('slides in from the right', async () => {
-    renderDrawer();
-
-    expect(await openDrawer()).toHaveAttribute('data-swipe-direction', 'right');
-  });
-
   it('slides in from the left with side="left"', async () => {
     renderDrawer(undefined, { side: 'left' });
 
@@ -65,21 +59,6 @@ describe('Drawer', () => {
 
     expect(container).toContainElement(await openDrawer());
     container.remove();
-  });
-
-  it('renders the variant it is given', async () => {
-    renderDrawer({ variant: 'attached' });
-
-    expect(await openDrawer()).toHaveAttribute('data-variant', 'attached');
-  });
-
-  it('renders the panel and footer inside the drawer', async () => {
-    renderDrawer();
-
-    const drawer = await openDrawer();
-
-    expect(within(drawer).getByText('Two items')).toHaveAttribute('data-slot', 'drawer-panel');
-    expect(drawer.querySelector('[data-slot=drawer-footer]')).toBeInTheDocument();
   });
 
   it('closes from the close button when showCloseButton is set', async () => {

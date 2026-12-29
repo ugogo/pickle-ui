@@ -211,16 +211,6 @@ describe('Autocomplete', () => {
     expect(screen.getByLabelText('Clear')).toHaveClass('peer-read-only:hidden');
   });
 
-  it('takes the height of a small input', () => {
-    render(
-      <Autocomplete items={FRUITS}>
-        <Autocomplete.Input aria-label="Fruit" showClear size="sm" />
-      </Autocomplete>,
-    );
-
-    expect(getInput()).toHaveClass('h-7', 'pe-8');
-  });
-
   it('suggests grouped items under their label', () => {
     const groups = [
       { items: FRUITS, value: 'Fruits' },

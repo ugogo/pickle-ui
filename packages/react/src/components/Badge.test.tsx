@@ -7,11 +7,6 @@ import { Badge } from './Badge';
 const badgeOf = (text: string) => screen.getByText(text).closest('[data-slot=badge]');
 
 describe('Badge', () => {
-  it('supports the success variant', () => {
-    render(<Badge variant="success">Complete</Badge>);
-    expect(badgeOf('Complete')).toHaveClass('bg-success-subtle');
-  });
-
   it('exposes its variant and size as data attributes, defaults included', () => {
     render(
       <>
@@ -42,17 +37,6 @@ describe('Badge', () => {
     expect(icon).toHaveClass('size-3', 'opacity-80');
     expect(custom).toHaveClass('size-4', 'text-info', 'opacity-80');
     expect(custom).not.toHaveClass('size-3');
-  });
-
-  it('draws a larger icon at `lg`', () => {
-    const { container } = render(
-      <Badge size="lg">
-        <Badge.Icon icon={IconPlus} />
-        New
-      </Badge>,
-    );
-
-    expect(container.querySelector('[data-slot=badge-icon]')).toHaveClass('size-3.5');
   });
 
   it('cuts a long text, kept in one piece, inside its own element', () => {

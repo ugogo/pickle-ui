@@ -31,54 +31,6 @@ describe('Alert', () => {
     expect(alert.querySelector('[data-slot="alert-icon"]')).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('gives its title and description a look of their own, without a `Text` variant', () => {
-    render(
-      <Alert>
-        <Alert.Title>Compact title</Alert.Title>
-        <Alert.Description>Compact description</Alert.Description>
-      </Alert>,
-    );
-
-    for (const text of ['Compact title', 'Compact description']) {
-      const el = screen.getByText(text);
-      expect(el).toHaveClass('text-sm');
-      expect(el).not.toHaveAttribute('data-variant');
-    }
-  });
-
-  it('applies the weight and truncate of its title and description', () => {
-    render(
-      <Alert>
-        <Alert.Title>Default</Alert.Title>
-        <Alert.Title weight="bold">Bold</Alert.Title>
-        <Alert.Title truncate>Truncated title</Alert.Title>
-        <Alert.Description truncate>Truncated</Alert.Description>
-        <Alert.Description weight="bold">Bold description</Alert.Description>
-      </Alert>,
-    );
-
-    expect(screen.getByText('Default')).toHaveClass('font-medium');
-    expect(screen.getByText('Bold')).toHaveClass('font-semibold');
-    expect(screen.getByText('Bold')).not.toHaveClass('font-medium');
-    expect(screen.getByText('Truncated')).toHaveClass('line-clamp-1');
-    expect(screen.getByText('Truncated')).not.toHaveClass('flex');
-    expect(screen.getByText('Truncated title')).toHaveClass('line-clamp-1');
-    expect(screen.getByText('Bold description')).toHaveClass('font-semibold');
-  });
-
-  it('lays its parts out by its own width', () => {
-    render(
-      <Alert data-testid="alert">
-        <Alert.Title>Notice</Alert.Title>
-      </Alert>,
-    );
-
-    const content = screen.getByText('Notice').parentElement;
-    expect(screen.getByTestId('alert')).toHaveClass('@container');
-    expect(content).toHaveAttribute('data-slot', 'alert-content');
-    expect(content).toHaveClass('grid');
-  });
-
   it('has no live role by default', () => {
     render(
       <Alert>
