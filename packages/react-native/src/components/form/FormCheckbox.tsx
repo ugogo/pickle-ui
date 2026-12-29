@@ -5,7 +5,6 @@ export type FormCheckboxProps = Omit<CheckboxProps, 'checked' | 'invalid'> & {
   name?: string;
 };
 
-/** A `Checkbox` bound to the field's boolean value. */
 export function FormCheckbox({ name, onCheckedChange, ...props }: FormCheckboxProps) {
   const { disabled, field, invalid } = useFieldValue({
     defaultValue: props.defaultChecked ?? false,

@@ -1,6 +1,6 @@
 import { tv } from '../tv';
 
-/** The parts of `Form`. Both packages extend it: ADR 0002. */
+/** The parts of `Form`. */
 export const formStyles = tv({
   slots: {
     description: 'text-muted-foreground text-sm',

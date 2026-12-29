@@ -23,7 +23,6 @@ const formError = tv({
       'data-ending-style:delay-[50ms,0ms]',
       // `starting:`, not `data-starting-style`: Base UI skips that one when the error mounts open.
       'starting:opacity-0 data-ending-style:opacity-0',
-      // With reduced motion, a fade only.
       'motion-safe:starting:h-0 motion-safe:data-ending-style:h-0',
     ],
     // Out of the layout while empty: a row, a grid or a gap of the app's would make room for it.

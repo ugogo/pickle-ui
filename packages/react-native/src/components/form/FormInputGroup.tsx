@@ -13,7 +13,6 @@ function FormInputGroupRoot(props: FormInputGroupProps) {
   return <InputGroup {...props} />;
 }
 
-/** An `InputGroup.Textarea` bound like `Form.Textarea`. */
 function FormInputGroupTextarea(props: Omit<FormTextareaProps, 'unstyled'>) {
   return <InputGroup.Textarea {...useFormTextarea(props)} />;
 }

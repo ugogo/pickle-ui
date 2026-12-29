@@ -15,9 +15,8 @@ export const textFieldStyles = tv({
 });
 
 /**
- * The look the form controls share. Each package adds its own classes to it, for its controls:
- * ADR 0002. The frame's states stay in each package: the web reads them from the input inside
- * the frame, with `:has()`.
+ * The look the form controls share. The frame's states stay in each package: the web reads them
+ * from the input inside the frame, with `:has()`.
  */
 export const fieldStyles = tv({
   slots: {

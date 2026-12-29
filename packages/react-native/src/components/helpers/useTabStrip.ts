@@ -18,7 +18,6 @@ export type TabStrip = {
   /** As React Native reports it: see `fromStart`. */
   offset: number;
   scroll: RefObject<null | React.ComponentRef<typeof ScrollView>>;
-  /** The selected tab. */
   tab: null | ViewInstance;
   /** The selected tab's, when it was last revealed. */
   tabWidth?: number;

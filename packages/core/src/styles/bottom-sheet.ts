@@ -4,8 +4,8 @@ import { dialogStyles } from './dialog';
 const dialog = dialogStyles();
 
 /**
- * Both packages extend it: ADR 0002. The web does in `Drawer`, whose parts its `BottomSheet`
- * renders, and joins `panel` and `panelContent` on one element.
+ * The web extends it in `Drawer`, whose parts its `BottomSheet` renders, and joins `panel` and
+ * `panelContent` on one element.
  */
 export const bottomSheetStyles = tv({
   slots: {

@@ -1,6 +1,6 @@
 import { tv } from '../tv';
 
-/** Both packages extend it: ADR 0002. The frame is in `fieldStyles`. */
+/** The frame is in `fieldStyles`. */
 export const inputGroupStyles = tv({
   slots: {
     // Long text in it is cut short, rather than pushed out of the frame.

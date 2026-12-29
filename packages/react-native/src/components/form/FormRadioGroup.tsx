@@ -9,7 +9,6 @@ function FormRadioGroupRoot(props: FormRadioGroupProps) {
   return <RadioGroup {...useFieldSelection(props)} />;
 }
 
-/** A `RadioGroup` bound to the field's value. */
 const FormRadioGroup = Object.assign(FormRadioGroupRoot, {
   Item: RadioGroup.Item,
 });

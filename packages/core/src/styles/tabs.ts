@@ -1,9 +1,6 @@
 import { tv } from '../tv';
 
-/**
- * Both packages extend it: ADR 0002. The web joins each `Label` or `Content` slot with its part on
- * one element.
- */
+/** The web joins each `Label` or `Content` slot with its part on one element. */
 export const tabsStyles = tv({
   slots: {
     // Pulled into the tab's end padding, so it sits as far from the end as from the top and bottom.

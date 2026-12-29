@@ -38,7 +38,6 @@ const field = {
     touch.controlLabel,
     'w-fit cursor-pointer has-[>[data-readonly]]:cursor-default',
   ),
-  /** The frame of the text fields. */
   frame: cn(
     shared.frame(),
     // Unlike coss, 14px at every width, as on phones: no `sm:` step.
@@ -54,7 +53,6 @@ const field = {
   ),
   /** The edge that makes a frame, a box or a circle look carved. */
   innerShadow,
-  /** The label of a field. */
   label,
 };
 

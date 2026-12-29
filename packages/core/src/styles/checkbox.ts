@@ -1,6 +1,5 @@
 import { tv } from '../tv';
 
-/** Both packages extend it: ADR 0002. */
 export const checkboxStyles = tv({
   // Centered on the first line of the label, 20px high.
   compoundVariants: [

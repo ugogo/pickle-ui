@@ -1,8 +1,8 @@
 import { tv } from '../tv';
 
 /**
- * The cards of `RadioCards` and `CheckboxCards`. Both packages extend it: ADR 0002. The web joins
- * `item`, `itemChecked` and `itemLabel` on one element.
+ * The cards of `RadioCards` and `CheckboxCards`. The web joins `item`, `itemChecked` and
+ * `itemLabel` on one element.
  */
 export const optionCardStyles = tv({
   compoundVariants: [

@@ -11,7 +11,6 @@ const motion = cn(
   'ease-out-strong data-ending-style:duration-(--duration-short)',
   'data-instant:duration-0',
   'data-starting-style:opacity-0 data-ending-style:opacity-0',
-  // With reduced motion, a fade only.
   'motion-safe:data-starting-style:scale-enter',
   'motion-safe:data-ending-style:scale-enter',
 );

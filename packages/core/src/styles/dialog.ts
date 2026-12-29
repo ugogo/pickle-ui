@@ -1,9 +1,6 @@
 import { tv } from '../tv';
 
-/**
- * The look of `Dialog` and `AlertDialog`. Both packages extend it: ADR 0002. The web joins `panel`
- * and `panelContent` on one element.
- */
+/** The look of `Dialog` and `AlertDialog`. The web joins `panel` and `panelContent` on one element. */
 export const dialogStyles = tv({
   slots: {
     backdrop: 'inset-0 bg-black/32',

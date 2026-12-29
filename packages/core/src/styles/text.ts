@@ -1,6 +1,5 @@
 import { tv } from '../tv';
 
-/** Both packages extend it: ADR 0002. */
 export const textStyles = tv({
   variants: {
     tone: {

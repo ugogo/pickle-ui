@@ -1,6 +1,6 @@
 import { tv } from '../tv';
 
-/** What `Menu` adds to `popupStyles`. Both packages extend it: ADR 0002. */
+/** What `Menu` adds to `popupStyles`. */
 export const menuStyles = tv({
   slots: {
     chevron: 'ms-auto',
