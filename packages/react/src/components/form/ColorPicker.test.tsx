@@ -112,7 +112,20 @@ describe('ColorPicker value', () => {
     expect(handleValueChange.mock.calls).toEqual([['rgb(255, 0, 0)'], ['rgb(0, 0, 0)']]);
   });
 
-  it('keeps the alpha and the hue that its own text cannot hold', () => {
+  it('reports the alpha of a translucent color in hex', () => {
+    const handleValueChange = vi.fn();
+
+    render(<ControlledPicker onValueChange={handleValueChange} value="#3b82f6" />);
+
+    change(screen.getByLabelText('Alpha'), 50);
+    expect(handleValueChange).toHaveBeenLastCalledWith('#3b82f680');
+    expect(fieldValues()).toEqual(['#3b82f6', '50']);
+
+    change(screen.getByLabelText('Alpha'), 100);
+    expect(handleValueChange).toHaveBeenLastCalledWith('#3b82f6');
+  });
+
+  it('keeps the exact alpha and the hue that its own text cannot hold', () => {
     render(<ControlledPicker value="#888" />);
 
     const hue = screen.getByLabelText('Hue');
@@ -374,6 +387,49 @@ describe('ColorPicker typing', () => {
     change(hex, '#16a3f');
     fireEvent.blur(hex);
     expect(hex).toHaveValue('#16a34a');
+  });
+});
+
+describe('ColorPicker hex alpha', () => {
+  it.each([
+    ['#16a34a80', '#16a34a80', '50'],
+    ['#16a8', '#1166aa88', '53'],
+    ['rgba(22, 163, 74, 0.4)', '#16a34a66', '40'],
+  ])('takes the alpha of a pasted %s', (text, expected, alpha) => {
+    const handleValueChange = vi.fn();
+
+    render(<ControlledPicker onValueChange={handleValueChange} value="#3b82f6" />);
+
+    change(screen.getByRole('textbox', { name: /Hex/ }), text);
+
+    expect(handleValueChange).toHaveBeenLastCalledWith(expected);
+    expect(screen.getByRole('textbox', { name: /Alpha/ })).toHaveValue(alpha);
+  });
+
+  it('keeps the alpha through a six-digit hex, whose first four digits have one', () => {
+    const handleValueChange = vi.fn();
+
+    render(<ControlledPicker onValueChange={handleValueChange} value="#3b82f680" />);
+
+    for (const text of ['#16a', '#16a3', '#16a34', '#16a34a']) {
+      change(screen.getByRole('textbox', { name: /Hex/ }), text);
+    }
+
+    expect(handleValueChange).toHaveBeenLastCalledWith('#16a34a80');
+  });
+
+  it('drops a typed alpha when the input has none', () => {
+    const handleValueChange = vi.fn();
+
+    render(
+      <ColorPicker inline onValueChange={handleValueChange}>
+        <ColorPicker.Input withoutAlpha />
+      </ColorPicker>,
+    );
+
+    change(screen.getByRole('textbox'), '#16a34a80');
+
+    expect(handleValueChange).toHaveBeenCalledExactlyOnceWith('#16a34a');
   });
 });
 

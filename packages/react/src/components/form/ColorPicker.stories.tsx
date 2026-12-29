@@ -122,7 +122,7 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** `onValueChange` reports the color as text in the current format. */
+/** `onValueChange` reports the color as text in the current format: `#16a34a`, or `#16a34a80`. */
 export const Controlled: StoryDefinition = {
   render: () => {
     const [color, setColor] = React.useState('#16a34a');

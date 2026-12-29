@@ -571,7 +571,9 @@ function ColorPickerInput({
       data-slot="color-picker-input"
       {...(!isHexAlone && nameProps)}
     >
-      {isHex && <HexInput {...fieldProps} {...(isHexAlone && nameProps)} />}
+      {isHex && (
+        <HexInput {...fieldProps} {...(isHexAlone && nameProps)} withoutAlpha={withoutAlpha} />
+      )}
       {format === 'rgb' && (
         <>
           <NumberInput
@@ -713,17 +715,19 @@ function ColorPickerTrigger({ disabled, render, ...props }: ColorPickerTriggerPr
 function HexInput({
   'aria-label': ariaLabel = 'Hex color value',
   onBlur,
+  withoutAlpha,
   ...props
-}: Omit<ColorPickerInputProps, 'className' | 'withoutAlpha'>) {
+}: Omit<ColorPickerInputProps, 'className'>) {
   const { color, setColor } = useColorPickerContext();
-  // The text typed, kept until the focus leaves: "#16a" is not a color yet.
-  const [draft, setDraft] = React.useState<null | string>(null);
+  // The text typed, kept until the focus leaves: "#16" is not a color yet. And the alpha from
+  // before it, for a text without one: "#16a34a" passes through "#16a3", which has one.
+  const [draft, setDraft] = React.useState<null | { alpha: number; text: string }>(null);
 
   const hex = rgbToHex(color);
-  const draftColor = draft === null ? null : parseColorString(draft);
+  const draftColor = draft && parseColorString(draft.text);
   // A draft that is a color shows only while it is the picker's color: an edit the app ignored
   // shows the app's value.
-  const text = draft !== null && (!draftColor || rgbToHex(draftColor) === hex) ? draft : hex;
+  const text = draft && (!draftColor || rgbToHex(draftColor) === hex) ? draft.text : hex;
 
   return (
     <InputGroupInput
@@ -735,12 +739,13 @@ function HexInput({
         onBlur?.(event);
       }}
       onChange={(event) => {
-        const parsedColor = parseColorString(event.target.value);
+        const alpha = draft?.alpha ?? color.a;
+        const parsedColor = parseColorString(event.target.value, alpha);
 
-        setDraft(event.target.value);
+        setDraft({ alpha, text: event.target.value });
 
         if (parsedColor) {
-          setColor({ ...parsedColor, a: color.a });
+          setColor(withoutAlpha ? { ...parsedColor, a: color.a } : parsedColor);
         }
       }}
       placeholder="#000000"
