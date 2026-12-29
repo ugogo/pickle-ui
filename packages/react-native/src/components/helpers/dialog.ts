@@ -8,13 +8,10 @@ export const dialog = tv({
   extend: dialogStyles,
   slots: {
     backdrop: 'absolute',
-    description: 'text-center sm:text-start',
     headerScroll: 'shrink web:shrink!',
     // Gives way long before the header does. On the web, `ScrollView` has a `flex-shrink` of its own.
     panel: 'shrink-1000 grow-0 web:shrink-1000!',
     popup: 'max-h-full',
-    // A React Native view passes no alignment down, so each text sets the header's.
-    title: 'text-center sm:text-start',
     // Centers the popup over the backdrop: a press on it closes the dialog.
     viewport: [
       'absolute justify-center',

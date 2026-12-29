@@ -9,7 +9,7 @@ export const dialogStyles = tv({
     backdrop: 'inset-0 bg-black/32',
     closeButton: 'absolute inset-e-3 top-3',
     description: 'text-muted-foreground text-body',
-    footer: 'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
+    footer: 'flex flex-row flex-wrap justify-end gap-2',
     header: 'flex flex-col gap-1.5',
     // Pulled out and padded back, so the panel doesn't clip the focus outline of a field in it.
     panel: '-mx-6 -my-1',
@@ -27,9 +27,9 @@ export const dialogStyles = tv({
     viewport: 'inset-0 flex flex-col items-center',
   },
   variants: {
-    // Keeps the title clear of the close button, and centered on phones, where its text is.
+    // Keeps the title clear of the close button.
     hasCloseButton: {
-      true: { header: 'px-6 sm:ps-0' },
+      true: { header: 'pe-6' },
     },
     size: {
       lg: { popup: 'max-w-2xl' },

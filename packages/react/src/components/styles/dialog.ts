@@ -16,7 +16,6 @@ const dialog = tv({
       'supports-[-webkit-touch-callout:none]:absolute',
     ],
     description: 'text-pretty wrap-anywhere',
-    header: 'text-center sm:text-start',
     panel: 'min-h-0 overflow-y-auto overscroll-contain',
     popup: [
       'relative my-auto min-w-0 outline-none',
@@ -30,12 +29,12 @@ const dialog = tv({
       'motion-safe:data-ending-style:scale-enter',
       // A dialog opened on top of this one takes its place, as in coss.
       'opacity-[calc(1-var(--nested-dialogs,0))]',
-      'sm:motion-safe:scale-[calc(1-0.1*var(--nested-dialogs,0))]',
+      'motion-safe:scale-[calc(1-0.1*var(--nested-dialogs,0))]',
       // Never taller than the viewport: a `Panel` scrolls first, else the whole popup does.
       'max-h-full overflow-y-auto overscroll-contain',
     ],
     title: 'text-balance wrap-anywhere',
-    viewport: 'fixed z-50 overflow-y-auto p-4 sm:p-6',
+    viewport: 'fixed z-50 overflow-y-auto p-4',
   },
 });
 
