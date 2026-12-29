@@ -14,7 +14,8 @@ const badge = tv({
   extend: badgeStyles,
   slots: {
     base: [
-      'inline-flex whitespace-nowrap',
+      // Hugs its text in a flex column too. React Native's layout engine ignores `fit-content`.
+      'inline-flex w-fit whitespace-nowrap',
       // A tint of its own text over any variant, on a badge that `render` makes a link or a button.
       '[a,button:enabled]:hover:bg-linear-to-r',
       '[a,button:enabled]:hover:from-current/4 [a,button:enabled]:hover:to-current/4',
