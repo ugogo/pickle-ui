@@ -173,15 +173,15 @@ To style a part a component renders itself, target its `data-slot` from
 | -------------------- | -------------------------- |
 | `Button`             | `button-loading-indicator` |
 | `Checkbox`           | `checkbox-indicator`       |
-| `CheckboxCards.Item` | `checkbox-card-indicator`  |
-| `RadioCards.Item`    | `radio-card-indicator`     |
-| `RadioGroup.Item`    | `radio-indicator`          |
+| `CheckboxCards.Item` | `checkbox-cards-indicator` |
+| `RadioCards.Item`    | `radio-cards-indicator`    |
+| `RadioGroup.Item`    | `radio-group-indicator`    |
 | `Select.Item`        | `select-item-indicator`    |
 | `Select.Trigger`     | `select-trigger-icon`      |
 | `Switch`             | `switch-thumb`             |
 
 The label of a `Checkbox`, `RadioGroup.Item` or `Switch` wraps the control, so
-target `checkbox-label`, `radio-label` or `switch-label` from an element around
+target `checkbox-label`, `radio-group-label` or `switch-label` from an element around
 it:
 
 ```tsx
@@ -246,7 +246,7 @@ attribute sits on the slot listed here:
 | `Drawer.Content`                        | `drawer-content`                         | `data-size`, `data-variant`                                                  |
 | `Input`, `Textarea`, `Select.Trigger`   | `input`, `textarea`, `select-trigger`    | `data-size`                                                                  |
 | `Checkbox`                              | `checkbox`                               | `data-size`                                                                  |
-| `RadioGroup.Item`                       | `radio`                                  | `data-size`                                                                  |
+| `RadioGroup.Item`                       | `radio-group-item`                       | `data-size`                                                                  |
 | `Group`                                 | `group`                                  | `data-orientation`                                                           |
 | `InputGroup.Addon`                      | `input-group-addon`                      | `data-align`                                                                 |
 | `InputGroup.Button`                     | `input-group-button`                     | `data-align`, `data-variant`, `data-size`                                    |
