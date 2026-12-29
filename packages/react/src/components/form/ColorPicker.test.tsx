@@ -493,6 +493,9 @@ describe('ColorPicker.Area', () => {
     expect(handleValueChange).not.toHaveBeenCalled();
 
     fireEvent.pointerDown(area, { clientX: 20, clientY: 20 });
+    expect(screen.getByRole('slider', { name: 'Saturation and brightness' })).toHaveFocus();
+    // Its default would move the focus to the popup.
+    expect(fireEvent.mouseDown(area)).toBe(false);
     fireEvent.pointerMove(area, { clientX: 150, clientY: 40 });
     fireEvent.pointerCancel(area);
     isCaptured = false;
@@ -530,6 +533,48 @@ describe('ColorPicker.Area', () => {
     fireEvent.keyDown(area, { key: 'ArrowLeft' });
     fireEvent.keyDown(area, { key: 'ArrowDown' });
     expect(handleValueChange).toHaveBeenLastCalledWith('hsb(0, 50%, 59%)');
+  });
+
+  it('jumps with Home, End and the page keys', () => {
+    const handleValueChange = vi.fn();
+
+    render(
+      <ColorPicker
+        defaultFormat="hsb"
+        defaultValue="hsb(0, 50%, 50%)"
+        inline
+        onValueChange={handleValueChange}
+      >
+        {controls}
+      </ColorPicker>,
+    );
+
+    const area = screen.getByRole('slider', { name: 'Saturation and brightness' });
+
+    for (const key of ['End', 'PageUp', 'Home', 'PageDown', 'Tab']) {
+      fireEvent.keyDown(area, { key });
+    }
+
+    expect(handleValueChange.mock.calls).toEqual([
+      ['hsb(0, 100%, 50%)'],
+      ['hsb(0, 100%, 60%)'],
+      ['hsb(0, 0%, 60%)'],
+      ['hsb(0, 0%, 50%)'],
+    ]);
+  });
+
+  it('picks nothing with the right button', () => {
+    const handleValueChange = vi.fn();
+    const { container } = render(
+      <ColorPicker defaultValue="#3b82f6" inline onValueChange={handleValueChange}>
+        {controls}
+      </ColorPicker>,
+    );
+    const area = container.querySelector<HTMLElement>('[data-slot="color-picker-area"]')!;
+
+    fireEvent.pointerDown(area, { button: 2, clientX: 20, clientY: 20 });
+
+    expect(handleValueChange).not.toHaveBeenCalled();
   });
 
   it('picks nothing from a touch the app prevented', () => {

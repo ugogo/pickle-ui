@@ -261,22 +261,28 @@ function ColorPickerArea({
   className,
   getAriaValueText = (saturation, brightness) =>
     `Saturation ${saturation}%, brightness ${brightness}%`,
+  onMouseDown,
   onPointerDown,
   onPointerMove,
   render,
   ...props
 }: ColorPickerAreaProps) {
   const { disabled, hsv, readOnly, setHsv } = useColorPickerContext();
+  const thumbRef = React.useRef<HTMLDivElement>(null);
   const saturation = Math.round(hsv.s);
   const brightness = Math.round(hsv.v);
 
   function moveBy(event: React.KeyboardEvent<HTMLDivElement>) {
     const step = event.shiftKey ? 10 : 1;
-    const moves: Record<string, [number, number]> = {
-      ArrowDown: [0, -step],
-      ArrowLeft: [-step, 0],
-      ArrowRight: [step, 0],
-      ArrowUp: [0, step],
+    const moves: Record<string, { s?: number; v?: number }> = {
+      ArrowDown: { v: brightness - step },
+      ArrowLeft: { s: saturation - step },
+      ArrowRight: { s: saturation + step },
+      ArrowUp: { v: brightness + step },
+      End: { s: 100 },
+      Home: { s: 0 },
+      PageDown: { v: brightness - 10 },
+      PageUp: { v: brightness + 10 },
     };
     const move = moves[event.key];
 
@@ -286,8 +292,8 @@ function ColorPickerArea({
 
     setHsv({
       ...hsv,
-      s: clamp(saturation + move[0], 0, 100),
-      v: clamp(brightness + move[1], 0, 100),
+      s: clamp(move.s ?? saturation, 0, 100),
+      v: clamp(move.v ?? brightness, 0, 100),
     });
   }
 
@@ -312,7 +318,8 @@ function ColorPickerArea({
               background: `linear-gradient(to bottom, transparent, #000), linear-gradient(to right, #fff, transparent), hsl(${hsv.h} 100% 50%)`,
             }}
           />
-          {/* One thumb for two values: the arrows move the saturation across and the brightness up. */}
+          {/* One thumb for two values: the arrows, Home and End move the saturation across, the
+              arrows and the page keys the brightness up. */}
           <div
             aria-disabled={disabled || undefined}
             aria-label={ariaLabel}
@@ -325,6 +332,7 @@ function ColorPickerArea({
             className={styles.areaThumb()}
             data-slot="color-picker-area-thumb"
             onKeyDown={disabled ? undefined : moveBy}
+            ref={thumbRef}
             role="slider"
             style={{
               left: `${hsv.s}%`,
@@ -335,6 +343,11 @@ function ColorPickerArea({
         </>
       ),
       className: cn(styles.area({ disabled }), className),
+      onMouseDown: (event: React.MouseEvent<HTMLDivElement>) => {
+        onMouseDown?.(event);
+        // It would move the focus from the thumb to the popup.
+        event.preventDefault();
+      },
       onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
         if (disabled) return;
         onPointerDown?.(event);
@@ -344,6 +357,11 @@ function ColorPickerArea({
           return;
         }
 
+        // Not the right button, which opens the browser's menu.
+        if (event.button !== 0) return;
+
+        // So the arrow keys go on from the color just picked.
+        thumbRef.current?.focus({ preventScroll: true });
         // The browser releases the capture when the drag ends or is cancelled.
         event.currentTarget.setPointerCapture(event.pointerId);
         pickAt(event);
