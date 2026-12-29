@@ -1,7 +1,7 @@
 import type { PortalProps } from '@rn-primitives/dialog';
 
 import { type ComponentType, type ReactNode, useLayoutEffect, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { Animated, ScrollView, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { Text } from '../Text';
@@ -98,6 +98,7 @@ function Layout({
   title: string;
 }) {
   useLayoutEffect(spreadViewport, []);
+  useLayoutEffect(stopLoops, []);
 
   return (
     <View className="bg-background min-h-screen" id="story-review" ref={keepScrolling}>
@@ -249,6 +250,22 @@ function spreadViewport() {
 
   return () => {
     Object.defineProperty(page, 'visualViewport', property);
+  };
+}
+
+/**
+ * Keeps `Spinner` still, as `storybook.css` can't: its loop runs from JavaScript. A layout effect
+ * runs before the effects that start the loops.
+ */
+function stopLoops() {
+  // React Native types `loop` as read-only.
+  const animated: { loop: typeof Animated.loop } = Animated;
+  const { loop } = animated;
+
+  animated.loop = () => ({ reset: () => {}, start: () => {}, stop: () => {} });
+
+  return () => {
+    animated.loop = loop;
   };
 }
 
