@@ -12,7 +12,7 @@ const drawer = {
   motion,
   /** How the popup follows a drag and settles. */
   swipe: cn(
-    'transition-transform data-swiping:select-none',
+    'transition-[transform,translate,scale,filter] data-swiping:select-none',
     'data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)]',
     motion,
   ),

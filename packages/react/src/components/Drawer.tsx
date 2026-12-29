@@ -22,6 +22,18 @@ const edgeFill = cn(
   'data-[swipe-direction=left]:after:left-auto',
 );
 
+// A drawer opened over this one leaves its inner edge in view: it moves in, shrinks and darkens.
+// Unlike `Dialog`, it can't fade: the page would show through. It comes back with a swipe.
+const nestedDepth = cn(
+  '[--drawer-depth:calc(var(--nested-drawers,0)-var(--drawer-swipe-progress,0))]',
+  'origin-left data-[swipe-direction=left]:origin-right',
+  '[--drawer-peek:-1rem] data-[swipe-direction=left]:[--drawer-peek:1rem]',
+  'data-nested-drawer-open:[translate:calc(var(--drawer-peek)*var(--drawer-depth))]',
+  'data-nested-drawer-open:scale-[calc(1-0.05*var(--drawer-depth))]',
+  'data-nested-drawer-open:brightness-[calc(1-0.1*var(--drawer-depth))]',
+  'data-nested-drawer-swiping:duration-0',
+);
+
 const drawerVariants = tv({
   extend: bottomSheetStyles,
   slots: {
@@ -52,6 +64,7 @@ const drawerVariants = tv({
       'not-has-data-[slot=drawer-panel]:overflow-y-auto',
       'not-has-data-[slot=drawer-panel]:after:hidden',
       drawer.swipe,
+      nestedDepth,
       '[transform:translateX(var(--drawer-swipe-movement-x,0px))]',
       // Where it slides to when closed: past the right edge, or the left one.
       '[--drawer-out:calc(100%+var(--inset,0px))]',

@@ -75,6 +75,37 @@ const SIZE_COLUMNS = [
   { description: 'showCloseButton, no footer', key: 'open', label: 'With close button' },
 ];
 
+function NestedDrawer() {
+  return (
+    <Story.Frame className="h-72">
+      {(container) => (
+        <Drawer modal={false} open>
+          <Drawer.Content initialFocus={false} portalProps={{ container }}>
+            <Drawer.Header>
+              <Drawer.Title>Team members</Drawer.Title>
+              <Drawer.Description>The next drawer opens over this one.</Drawer.Description>
+            </Drawer.Header>
+            <Drawer modal={false} open>
+              <Drawer.Content initialFocus={false} portalProps={{ container }}>
+                <Drawer.Header>
+                  <Drawer.Title>Invite a member</Drawer.Title>
+                  <Drawer.Description>They get an email with a link.</Drawer.Description>
+                </Drawer.Header>
+                <Drawer.Panel>
+                  <Input aria-label="Email" placeholder="ada@example.com" type="email" />
+                </Drawer.Panel>
+                <Drawer.Footer>
+                  <Drawer.Close render={<Button />}>Send</Drawer.Close>
+                </Drawer.Footer>
+              </Drawer.Content>
+            </Drawer>
+          </Drawer.Content>
+        </Drawer>
+      )}
+    </Story.Frame>
+  );
+}
+
 function NoPanelDrawer() {
   return (
     <Story.Frame className="h-72">
@@ -258,6 +289,12 @@ export const Review: StoryDefinition = {
             Without a Panel, the whole drawer scrolls
           </Text>
           <NoPanelDrawer />
+        </div>
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Nested: the first drawer moves behind the next one
+          </Text>
+          <NestedDrawer />
         </div>
       </Story.Section>
     </Story.Layout>
