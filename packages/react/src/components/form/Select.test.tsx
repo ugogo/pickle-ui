@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Select } from './Select';
@@ -63,25 +63,6 @@ describe('Select', () => {
 
     expect(screen.getByText('Appearance')).toHaveAttribute('data-slot', 'select-group-label');
     expect(screen.getByRole('combobox')).toHaveTextContent('Light');
-  });
-
-  it('renders the parts its styles can reach', () => {
-    const { container } = render(
-      <Select defaultOpen defaultValue="a">
-        <Select.Trigger>
-          <Select.Value />
-        </Select.Trigger>
-        <Select.Content>
-          <Select.Item value="a">A</Select.Item>
-        </Select.Content>
-      </Select>,
-    );
-    expect(
-      container.querySelector('[data-slot=select-trigger] > [data-slot=select-trigger-icon]'),
-    ).not.toBeNull();
-    expect(
-      document.querySelector('[data-slot=select-item] > [data-slot=select-item-indicator]'),
-    ).not.toBeNull();
   });
 
   it('types the value from its type argument', () => {
@@ -158,6 +139,21 @@ describe('Select', () => {
     expect(document.querySelector('[data-slot=select-content]')).not.toHaveClass('overflow-y-auto');
   });
 
+  it.each([
+    ['sm', 'h-7'],
+    ['md', 'h-8'],
+    ['lg', 'h-9'],
+  ] as const)('gives a %s trigger the height of an input', (size, height) => {
+    render(
+      <Select>
+        <Select.Trigger aria-label="Theme" size={size} />
+      </Select>,
+    );
+
+    expect(screen.getByRole('combobox')).toHaveClass(height);
+    expect(screen.getByRole('combobox')).toHaveAttribute('data-size', size);
+  });
+
   it('renders its popup in the portal container', () => {
     const container = document.createElement('div');
 
@@ -174,6 +170,31 @@ describe('Select', () => {
     );
 
     expect(container).toContainElement(screen.getByRole('option', { name: 'Light' }));
+    expect(container.querySelector('[data-slot=select-content]')).toHaveAttribute(
+      'data-position',
+      'popper',
+    );
     container.remove();
+  });
+
+  it('closes on Escape and gives the focus back to its trigger', async () => {
+    render(
+      <Select>
+        <Select.Trigger aria-label="Role">
+          <Select.Value placeholder="Select a role" />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="designer">Designer</Select.Item>
+        </Select.Content>
+      </Select>,
+    );
+    const trigger = screen.getByRole('combobox', { name: 'Role' });
+
+    act(() => trigger.focus());
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    fireEvent.keyDown(await screen.findByRole('listbox'), { key: 'Escape' });
+
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    await waitFor(() => expect(trigger).toHaveFocus());
   });
 });

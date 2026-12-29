@@ -8,6 +8,24 @@ import { Form } from './Form';
 import { RadioCards } from './RadioCards';
 
 describe('RadioCards', () => {
+  it('wraps the text of a fragment in the label', async () => {
+    await render(
+      <RadioCards>
+        <RadioCards.Item value="pro">
+          <>
+            Pro, {2} seats
+            <View testID="badge" />
+          </>
+        </RadioCards.Item>
+      </RadioCards>,
+    );
+
+    expect(screen.getByText('Pro, 2 seats')).toHaveProp(
+      'className',
+      expect.stringContaining('text-sm'),
+    );
+  });
+
   it('names the group and each card from its text, and holds an icon on the first line', async () => {
     await render(
       <RadioCards accessibilityLabel="Species">
@@ -102,19 +120,6 @@ describe('RadioCards', () => {
       'className',
       expect.stringContaining('border-primary'),
     );
-  });
-
-  it('reaches 44pt with hitSlop', async () => {
-    await render(
-      <RadioCards>
-        <RadioCards.Item value="cat">Cat</RadioCards.Item>
-      </RadioCards>,
-    );
-
-    expect(screen.getByRole('radio', { name: 'Cat' })).toHaveProp('hitSlop', {
-      bottom: 2,
-      top: 2,
-    });
   });
 });
 

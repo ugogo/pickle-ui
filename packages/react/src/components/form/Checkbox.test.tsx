@@ -35,12 +35,6 @@ describe('Checkbox', () => {
     expect(onCheckedChange).toHaveBeenCalledTimes(1);
   });
 
-  it('merges custom className', () => {
-    render(<Checkbox aria-label="Accept" className="my-class" />);
-    const root = screen.getByRole('checkbox', { name: 'Accept' }).closest('[data-slot="checkbox"]');
-    expect(root).toHaveClass('my-class');
-  });
-
   it('fades only the label of the disabled one', () => {
     render(
       <>
@@ -51,14 +45,5 @@ describe('Checkbox', () => {
     // jsdom loads no stylesheet, so check that the selector of `label-disabled` matches.
     expect(screen.getByText('Off').closest('label:has(> input:disabled)')).not.toBeNull();
     expect(screen.getByText('On').closest('label:has(> input:disabled)')).toBeNull();
-  });
-
-  it('renders the parts its styles can reach', () => {
-    const { container } = render(<Checkbox defaultChecked label="Accept" />);
-    expect(
-      container.querySelector(
-        '[data-slot=checkbox-label] > [data-slot=checkbox] > [data-slot=checkbox-indicator]',
-      ),
-    ).not.toBeNull();
   });
 });

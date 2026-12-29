@@ -30,6 +30,17 @@ const CONTENT_COLUMNS = [
   { key: 'description', label: 'With description' },
   { key: 'title', label: 'Title only' },
   { key: 'no-icon', label: 'Without icon' },
+  { key: 'action', label: 'With action' },
+];
+
+const WIDTH_COLUMNS = [
+  { description: '280px', key: 'w-70', label: 'Narrow' },
+  { description: '416px', key: 'w-104', label: 'Wide' },
+];
+
+const WIDTH_ROWS = [
+  { key: 'description', label: 'With description' },
+  { key: 'title', label: 'Title only' },
 ];
 
 const VARIANT_ROWS = [
@@ -81,6 +92,30 @@ function AlertCell({ column, row }: ComponentMatrixCellProps) {
       )}
       <Alert.Title>{title}</Alert.Title>
       {column.key === 'title' ? null : <Alert.Description>{description}</Alert.Description>}
+      {column.key === 'action' ? (
+        <Alert.Action>
+          <Button size="sm" variant="outline">
+            Details
+          </Button>
+        </Alert.Action>
+      ) : null}
+    </Alert>
+  );
+}
+
+function AlertWidthCell({ column, row }: ComponentMatrixCellProps) {
+  return (
+    <Alert className={column.key}>
+      <Alert.Icon>
+        <IconInfoCircle />
+      </Alert.Icon>
+      <Alert.Title>Update available</Alert.Title>
+      {row.key === 'title' ? null : (
+        <Alert.Description>Reload to get the latest version.</Alert.Description>
+      )}
+      <Alert.Action>
+        <Button variant="outline">Reload</Button>
+      </Alert.Action>
     </Alert>
   );
 }
@@ -111,7 +146,19 @@ export const Review: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-6xl" title="Alert">
       <Story.Section title="Variants and states">
-        <Story.Matrix Cell={AlertCell} columns={CONTENT_COLUMNS} rows={VARIANT_ROWS} />
+        <Story.Matrix
+          Cell={AlertCell}
+          columns={CONTENT_COLUMNS}
+          rows={VARIANT_ROWS}
+          title="Variants"
+        />
+        <Story.Matrix
+          Cell={AlertWidthCell}
+          cellWidth="28rem"
+          columns={WIDTH_COLUMNS}
+          rows={WIDTH_ROWS}
+          title="Widths"
+        />
       </Story.Section>
     </Story.Layout>
   ),

@@ -2,28 +2,16 @@ import { IconPlus } from '@tabler/icons-react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { Badge } from './Badge';
 import { Button } from './Button';
 import { Dialog } from './Dialog';
+import { Menu } from './Menu';
 
 describe('Button', () => {
   it('renders its children and defaults to type="button"', () => {
     render(<Button>Click me</Button>);
     const button = screen.getByRole('button', { name: 'Click me' });
     expect(button).toHaveAttribute('type', 'button');
-  });
-
-  it.each([
-    ['xs', 'h-6'],
-    ['sm', 'h-7'],
-    ['md', 'h-8'],
-    ['lg', 'h-9'],
-    ['xl', 'h-10'],
-  ] as const)('keeps size %s at %s on every screen width', (size, height) => {
-    render(<Button size={size}>Save</Button>);
-    const classes = [...screen.getByRole('button').classList];
-
-    expect(classes).toContain(height);
-    expect(classes.filter((name) => /^sm:(h|size|min-[hw])-/.test(name))).toEqual([]);
   });
 
   it('draws its icon hidden from screen readers, in its size or its own', () => {
@@ -70,6 +58,19 @@ describe('Button', () => {
     expect(plain).not.toHaveAttribute('data-icon-end');
   });
 
+  it('trims the side of an icon that comes in a fragment', () => {
+    render(
+      <Button>
+        <>
+          <Button.Icon icon={IconPlus} />
+          Add
+        </>
+      </Button>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveAttribute('data-icon-start');
+  });
+
   it('trims the icon side unless the consumer sets its own padding', () => {
     render(
       <>
@@ -113,11 +114,94 @@ describe('Button', () => {
   it('shows a silent loading indicator when loading', () => {
     const { container } = render(<Button loading>Save</Button>);
 
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('aria-busy', 'true');
     expect(container.querySelector('[data-slot="button-loading-indicator"]')).toHaveAttribute(
       'aria-hidden',
       'true',
     );
+  });
+
+  it('hides every child but the spinner while loading', () => {
+    render(
+      <Button loading>
+        Fork <Badge>48</Badge>
+      </Button>,
+    );
+
+    expect(screen.getByRole('button')).toHaveClass(
+      'data-loading:text-transparent',
+      'data-loading:*:not-last:opacity-0',
+    );
+  });
+
+  it('keeps its focus and ignores clicks while loading', () => {
+    const onClick = vi.fn();
+    const { rerender } = render(<Button onClick={onClick}>Save</Button>);
+    const button = screen.getByRole('button', { name: 'Save' });
+    button.focus();
+
+    rerender(
+      <Button loading onClick={onClick}>
+        Save
+      </Button>,
+    );
+
+    expect(button).toHaveFocus();
+    expect(button).toBeEnabled();
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(fireEvent.click(button)).toBe(false);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('opens no menu while loading', () => {
+    render(
+      <Menu>
+        <Menu.Trigger render={<Button loading />}>Actions</Menu.Trigger>
+        <Menu.Content>
+          <Menu.Item>Rename</Menu.Item>
+        </Menu.Content>
+      </Menu>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Actions' });
+
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    fireEvent.keyDown(trigger, { key: 'ArrowUp' });
+    fireEvent.mouseDown(trigger);
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  // Enter in a field clicks the submit button: browsers do it, jsdom doesn't.
+  it('submits no form while loading', () => {
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+
+    const form = (loading: boolean) => (
+      <form onSubmit={onSubmit}>
+        <Button loading={loading} type="submit">
+          Save
+        </Button>
+      </form>
+    );
+
+    const { rerender } = render(form(true));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    rerender(form(false));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
+  it('keeps a loading link in the tab order', () => {
+    render(
+      <Button loading render={<a href="/docs" />}>
+        Documentation
+      </Button>,
+    );
+
+    const link = screen.getByRole('link', { name: 'Documentation' });
+    expect(link).toHaveAttribute('aria-busy', 'true');
+    expect(link).not.toHaveAttribute('tabindex');
   });
 
   it('renders button styles on the element passed to render', () => {
@@ -197,13 +281,5 @@ describe('Button', () => {
 
     expect(trigger).toBeDisabled();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  });
-
-  it('does not shrink a link on press', () => {
-    render(<Button variant="link">Documentation</Button>);
-    const button = screen.getByRole('button', { name: 'Documentation' });
-
-    expect(button).toHaveClass('motion-safe:active:scale-100');
-    expect(button).not.toHaveClass('motion-safe:active:scale-[0.96]');
   });
 });

@@ -33,14 +33,16 @@ export function IconLook({
   children,
   icon,
   label,
+  numberOfLines,
 }: {
   children: React.ReactNode;
   icon: string;
   label: string;
+  numberOfLines?: number;
 }) {
   return (
     <IconLookContext value={icon}>
-      <LabelLookContext value={label}>{labelText(children, label)}</LabelLookContext>
+      <LabelLookContext value={label}>{labelText(children, label, numberOfLines)}</LabelLookContext>
     </IconLookContext>
   );
 }

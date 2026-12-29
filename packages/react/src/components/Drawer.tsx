@@ -6,10 +6,12 @@ import { dialogStyles } from '@pickle-ui/core/styles/dialog';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
+import { composeRefs } from '../lib/compose-refs';
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
+import { useScrollFocus } from './helpers/useScrollFocus';
 import { drawer } from './styles/drawer';
 
 // Fills the gap past the screen edge when a drag pulls a docked drawer inwards.
@@ -18,6 +20,13 @@ const edgeFill = cn(
   'after:left-full after:w-12',
   'data-[swipe-direction=left]:after:right-full',
   'data-[swipe-direction=left]:after:left-auto',
+);
+
+// A drawer opened over this one leaves its inner edge in view.
+const nestedPeek = cn(
+  'origin-left data-[swipe-direction=left]:origin-right',
+  '[--drawer-peek:-1rem] data-[swipe-direction=left]:[--drawer-peek:1rem]',
+  'data-nested-drawer-open:[translate:calc(var(--drawer-peek)*var(--drawer-depth))]',
 );
 
 const drawerVariants = tv({
@@ -39,13 +48,19 @@ const drawerVariants = tv({
     // The popup's inner corners, which its variant sets.
     footer: ['mt-auto rounded-br-(--drawer-corner-right) rounded-bl-(--drawer-corner-left)'],
     header: 'pt-6',
-    panel: 'min-h-0 flex-1 overflow-y-auto overscroll-contain first:mt-0',
+    panel: 'group/panel min-h-0 flex-1 overflow-y-auto overscroll-contain first:mt-0',
     panelContent: 'first:pt-6',
     popup: [
       'bg-popover text-popover-foreground relative flex w-[calc(100%-3rem)]',
       'min-w-0 flex-col shadow-lg/5 outline-none',
       'not-dark:bg-clip-padding',
+      // Without a `Panel`, the popup scrolls, less the edge's fill: it would scroll too.
+      'not-holds-panel:overflow-x-hidden',
+      'not-holds-panel:overflow-y-auto',
+      'not-holds-panel:after:hidden',
       drawer.swipe,
+      drawer.nested,
+      nestedPeek,
       '[transform:translateX(var(--drawer-swipe-movement-x,0px))]',
       // Where it slides to when closed: past the right edge, or the left one.
       '[--drawer-out:calc(100%+var(--inset,0px))]',
@@ -234,14 +249,22 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
 }
 
 /**
- * The scrolling body between the header and the footer. Mouse drags in it
- * select text instead of moving the drawer.
+ * The scrolling body between the header and the footer, which stay in view. Without it, the whole
+ * drawer scrolls. Mouse drags in it select text instead of moving the drawer.
  */
-function DrawerPanel({ className, ...props }: DrawerPanelProps) {
+function DrawerPanel({ className, ref, ...props }: DrawerPanelProps) {
+  const scrollFocus = useScrollFocus<HTMLDivElement>();
+  const composedRef = React.useMemo(
+    () => composeRefs(ref, scrollFocus.ref),
+    [ref, scrollFocus.ref],
+  );
+
   return (
     <DrawerPrimitive.Content
       className={cn(styles.panel(), styles.panelContent(), className)}
       data-slot="drawer-panel"
+      ref={composedRef}
+      tabIndex={scrollFocus.tabIndex}
       {...props}
     />
   );

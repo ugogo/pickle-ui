@@ -4,6 +4,7 @@ import { IconDots } from '@tabler/icons-react';
 
 import { Button } from './Button';
 import { Card } from './Card';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { YStack } from './layout/YStack';
 import { Text } from './Text';
 
@@ -21,6 +22,27 @@ const meta = {
 
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
+
+const LINK_COLUMNS = [
+  { key: 'rest', label: 'Rest' },
+  { key: 'hover', label: 'Hover' },
+];
+
+const LINK_ROWS = [{ key: 'link', label: 'As a link' }];
+
+function LinkCell({ column }: ComponentMatrixCellProps) {
+  return (
+    <Card
+      className={column.key === 'hover' ? 'pseudo-hover' : undefined}
+      render={<a href="#brine" />}
+    >
+      <Card.Header>
+        <Card.Title>Brine dashboard</Card.Title>
+        <Card.Description>Shipped 2 days ago</Card.Description>
+      </Card.Header>
+    </Card>
+  );
+}
 
 export const Default: StoryDefinition = {
   render: () => (
@@ -68,4 +90,16 @@ export const WithAction: StoryDefinition = {
       </Card.Content>
     </Card>
   ),
+};
+
+export const Review: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Story.Layout className="max-w-5xl" title="Card">
+      <Story.Section title="Variants and states">
+        <Story.Matrix Cell={LinkCell} cellWidth="18rem" columns={LINK_COLUMNS} rows={LINK_ROWS} />
+      </Story.Section>
+    </Story.Layout>
+  ),
+  tags: ['!autodocs'],
 };

@@ -9,8 +9,7 @@ import { Icon, IconLook, type IconProps } from './helpers/Icon';
 const badge = tv({
   extend: badgeStyles,
   slots: {
-    base: 'self-start',
-    label: 'font-sans',
+    label: 'shrink font-sans',
   },
 });
 
@@ -39,14 +38,21 @@ function BadgeRoot({
 
   return (
     <View className={cn(styles.base(), className)} {...props}>
-      <IconLook icon={styles.icon()} label={cn(styles.label(), classNames?.label)}>
+      <IconLook
+        icon={styles.icon()}
+        label={cn(styles.label(), classNames?.label)}
+        numberOfLines={1}
+      >
         {children}
       </IconLook>
     </View>
   );
 }
 
-/** A short label that tells a status, a count or a category. */
+/**
+ * A short label that tells a status, a count or a category. Alone in a column, it stretches as a
+ * `Button` does: give it `self-start`.
+ */
 const Badge = Object.assign(BadgeRoot, { Icon: BadgeIcon });
 
 export { Badge };

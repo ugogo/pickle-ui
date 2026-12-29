@@ -67,6 +67,37 @@ function ContentCell({ column }: ComponentMatrixCellProps) {
   );
 }
 
+function NestedSheet() {
+  return (
+    <Story.Frame className="h-80">
+      {(container) => (
+        <BottomSheet modal={false} open>
+          <BottomSheet.Content initialFocus={false} portalProps={{ container }}>
+            <BottomSheet.Header>
+              <BottomSheet.Title>Team members</BottomSheet.Title>
+              <BottomSheet.Description>Six people can edit this project.</BottomSheet.Description>
+            </BottomSheet.Header>
+            <BottomSheet.Panel className="min-h-32">
+              <Text>Ada Lovelace</Text>
+            </BottomSheet.Panel>
+            <BottomSheet modal={false} open>
+              <BottomSheet.Content initialFocus={false} portalProps={{ container }}>
+                <BottomSheet.Header>
+                  <BottomSheet.Title>Invite a member</BottomSheet.Title>
+                  <BottomSheet.Description>They get an email with a link.</BottomSheet.Description>
+                </BottomSheet.Header>
+                <BottomSheet.Footer>
+                  <BottomSheet.Close render={<Button />}>Send</BottomSheet.Close>
+                </BottomSheet.Footer>
+              </BottomSheet.Content>
+            </BottomSheet>
+          </BottomSheet.Content>
+        </BottomSheet>
+      )}
+    </Story.Frame>
+  );
+}
+
 function ProfileForm() {
   const form = useForm({ defaultValues: { name: 'Ada Lovelace', username: 'ada' } });
 
@@ -241,6 +272,48 @@ export const WithForm: StoryDefinition = {
   },
 };
 
+/**
+ * Put the second sheet in the `Content` of the first. It opens on top, and closing it goes back to
+ * the first.
+ */
+export const Nested: StoryDefinition = {
+  render: () => (
+    <BottomSheet>
+      <BottomSheet.Trigger render={<Button variant="outline" />}>Team members</BottomSheet.Trigger>
+      <BottomSheet.Content>
+        <BottomSheet.Header>
+          <BottomSheet.Title>Team members</BottomSheet.Title>
+          <BottomSheet.Description>Three people can edit this project.</BottomSheet.Description>
+        </BottomSheet.Header>
+        <BottomSheet.Panel className="space-y-2">
+          <Text>Ada Lovelace</Text>
+          <Text>Grace Hopper</Text>
+          <Text>Alan Turing</Text>
+        </BottomSheet.Panel>
+        <BottomSheet.Footer>
+          <BottomSheet.Close render={<Button variant="outline" />}>Done</BottomSheet.Close>
+          <BottomSheet>
+            <BottomSheet.Trigger render={<Button />}>Invite a member</BottomSheet.Trigger>
+            <BottomSheet.Content>
+              <BottomSheet.Header>
+                <BottomSheet.Title>Invite a member</BottomSheet.Title>
+                <BottomSheet.Description>They get an email with a link.</BottomSheet.Description>
+              </BottomSheet.Header>
+              <BottomSheet.Panel>
+                <Input aria-label="Email" placeholder="ada@example.com" type="email" />
+              </BottomSheet.Panel>
+              <BottomSheet.Footer>
+                <BottomSheet.Close render={<Button variant="outline" />}>Cancel</BottomSheet.Close>
+                <BottomSheet.Close render={<Button />}>Send</BottomSheet.Close>
+              </BottomSheet.Footer>
+            </BottomSheet.Content>
+          </BottomSheet>
+        </BottomSheet.Footer>
+      </BottomSheet.Content>
+    </BottomSheet>
+  ),
+};
+
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
@@ -253,6 +326,14 @@ export const Review: StoryDefinition = {
           columns={CONTENT_COLUMNS}
           rows={SHEET_ROWS}
         />
+      </Story.Section>
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Nested
+          </Text>
+          <NestedSheet />
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

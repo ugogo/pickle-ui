@@ -13,7 +13,6 @@ import { tv } from '../lib/tv';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
 import { Spinner } from './Spinner';
-import { Text } from './Text';
 
 type SwipeDirection = 'down' | 'left' | 'right' | 'up';
 
@@ -38,13 +37,18 @@ type ToastProviderProps = React.ComponentProps<typeof ToastPrimitive.Provider> &
    * @default 'bottom-right'
    */
   position?: ToastPosition;
+  /**
+   * Accessible name of the region that holds the toasts.
+   * @default 'Notifications'
+   */
+  viewportLabel?: string;
 };
 
 /**
  * Global toast manager, usable outside React (`Toast.manager.add({ … })`).
  * `Toast.Provider` subscribes to it, so mount a single provider per app.
  */
-const toastManager = ToastPrimitive.createToastManager();
+const globalManager = ToastPrimitive.createToastManager();
 
 const swipeDirections: Record<ToastPosition, SwipeDirection[]> = {
   'bottom-center': ['down'],
@@ -57,7 +61,8 @@ const swipeDirections: Record<ToastPosition, SwipeDirection[]> = {
 
 const toast = tv({
   slots: {
-    actions: 'flex shrink-0 items-center gap-1',
+    // As tall as the title's line, so the buttons center on it.
+    actions: 'flex h-5 shrink-0 items-center gap-1',
     base: [
       // Stack geometry, driven by Base UI's --toast-* variables and the
       // viewport's --toast-dir (-1 stacks upwards, 1 stacks downwards).
@@ -106,24 +111,37 @@ const toast = tv({
       'data-behind:pointer-events-none data-behind:opacity-0',
       'data-expanded:pointer-events-auto data-expanded:opacity-100',
     ],
-    description: 'text-sm leading-5',
+    description: 'text-muted-foreground text-sm leading-5 text-pretty wrap-anywhere',
     icon: 'flex h-5 shrink-0 items-center [&_svg]:size-4',
-    title: 'text-sm leading-5 font-medium',
+    title: 'text-sm leading-5 font-medium text-pretty wrap-anywhere',
     // Above the dialogs' `z-50`, so a dialog opened after a toast doesn't cover it.
     // As tall as the front toast, which it sits behind, so its focus outline goes around that toast.
     viewport: [
-      'fixed z-60 flex h-(--toast-frontmost-height) w-[calc(100%-var(--spacing)*8)]',
-      'max-w-90 rounded-xl',
+      'fixed z-60 flex h-(--toast-frontmost-height) rounded-xl',
+      // Clear of the notch and the home indicator of a phone.
+      'left-[max(--spacing(4),env(safe-area-inset-left))]',
+      'right-[max(--spacing(4),env(safe-area-inset-right))]',
+      'data-[position^=bottom]:bottom-[max(--spacing(4),env(safe-area-inset-bottom))]',
+      'data-[position^=top]:top-[max(--spacing(4),env(safe-area-inset-top))]',
+      'data-[position^=bottom]:[--toast-dir:-1] data-[position^=top]:[--toast-dir:1]',
+      // Narrower than the window from `sm`: the margins of `position` then set its side.
+      'sm:max-w-90',
     ],
   },
   variants: {
     position: {
-      'bottom-center': { viewport: 'bottom-4 left-1/2 -translate-x-1/2 [--toast-dir:-1]' },
-      'bottom-left': { viewport: 'bottom-4 left-4 [--toast-dir:-1]' },
-      'bottom-right': { viewport: 'right-4 bottom-4 [--toast-dir:-1]' },
-      'top-center': { viewport: 'top-4 left-1/2 -translate-x-1/2 [--toast-dir:1]' },
-      'top-left': { viewport: 'top-4 left-4 [--toast-dir:1]' },
-      'top-right': { viewport: 'top-4 right-4 [--toast-dir:1]' },
+      'bottom-center': { viewport: 'mx-auto' },
+      'bottom-left': { viewport: 'mr-auto' },
+      'bottom-right': { viewport: 'ml-auto' },
+      'top-center': { viewport: 'mx-auto' },
+      'top-left': { viewport: 'mr-auto' },
+      'top-right': { viewport: 'ml-auto' },
+    },
+    // The same pulse under two names, as an animation restarts only when its name changes.
+    pulse: {
+      even: { base: 'motion-safe:animate-toast-update-even' },
+      none: '',
+      odd: { base: 'motion-safe:animate-toast-update-odd' },
     },
   },
 });
@@ -131,12 +149,19 @@ const toast = tv({
 const styles = toast();
 
 const toastIcons: Record<string, React.ReactNode> = {
-  error: <IconAlertCircle className="text-destructive" />,
-  info: <IconInfoCircle className="text-info" />,
+  error: <IconAlertCircle className="text-destructive-subtle-foreground" />,
+  info: <IconInfoCircle className="text-info-subtle-foreground" />,
   loading: <Spinner aria-hidden className="text-muted-foreground" />,
-  success: <IconCircleCheck className="text-success" />,
-  warning: <IconAlertTriangle className="text-warning" />,
+  success: <IconCircleCheck className="text-success-subtle-foreground" />,
+  warning: <IconAlertTriangle className="text-warning-subtle-foreground" />,
 };
+
+/** `updateKey` counts the updates of a toast. */
+function pulseOf(updateKey = 0) {
+  if (updateKey === 0) return 'none';
+
+  return updateKey % 2 === 0 ? 'even' : 'odd';
+}
 
 function ToastList({ closeLabel, position }: { closeLabel: string; position: ToastPosition }) {
   const { toasts } = ToastPrimitive.useToastManager();
@@ -162,14 +187,16 @@ function ToastProvider({
   closeLabel = 'Close',
   portalProps,
   position = 'bottom-right',
-  toastManager: manager = toastManager,
+  toastManager = globalManager,
+  viewportLabel = 'Notifications',
   ...props
 }: ToastProviderProps) {
   return (
-    <ToastPrimitive.Provider toastManager={manager} {...props}>
+    <ToastPrimitive.Provider toastManager={toastManager} {...props}>
       {children}
       <ToastPrimitive.Portal {...portalProps}>
         <ToastPrimitive.Viewport
+          aria-label={viewportLabel}
           className={styles.viewport({ position })}
           data-position={position}
           data-slot="toast-viewport"
@@ -194,7 +221,7 @@ function ToastRoot({
 
   return (
     <ToastPrimitive.Root
-      className={styles.base()}
+      className={styles.base({ pulse: pulseOf(toast.updateKey) })}
       data-slot="toast"
       swipeDirection={swipeDirection}
       toast={toast}
@@ -206,15 +233,10 @@ function ToastRoot({
           </div>
         ) : null}
         <div className={styles.body()}>
-          <ToastPrimitive.Title
-            className={styles.title()}
-            data-slot="toast-title"
-            render={<Text as="h2" variant="body" />}
-          />
+          <ToastPrimitive.Title className={styles.title()} data-slot="toast-title" />
           <ToastPrimitive.Description
             className={styles.description()}
             data-slot="toast-description"
-            render={<Text tone="muted" variant="body" />}
           />
         </div>
         <div className={styles.actions()}>
@@ -246,7 +268,7 @@ function useToast() {
 
 /** A short message that reports a result, stacked in a corner of the window. */
 const Toast = {
-  manager: toastManager,
+  manager: globalManager,
   Provider: ToastProvider,
   useToast,
 };

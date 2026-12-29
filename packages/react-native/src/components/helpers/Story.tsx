@@ -48,6 +48,14 @@ type Page = {
 
 type SectionTitle = 'Edge cases' | 'Sizes' | 'Variants and states';
 
+/** Where Expo UI's web build draws a sheet, and the page around it. */
+type SheetPage = {
+  document: {
+    querySelector: (selector: string) => null | { inert: boolean };
+    querySelectorAll: (selector: string) => Iterable<object>;
+  };
+};
+
 /**
  * A stand-in for the screen, so a `Review` draws its overlays open and in place.
  * `children` gets the `portalProps` to pass to the overlay's `Content`.
@@ -96,6 +104,42 @@ function Layout({
       </View>
     </View>
   );
+}
+
+/**
+ * A `Frame` for `BottomSheet`, which takes no container: Expo UI's web build draws each sheet in an
+ * element it appends to the page, and this moves it. `storybook.css` sizes the sheet to the frame.
+ */
+function SheetFrame({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <Frame className={className}>
+      {({ container }) => <SheetMover container={container}>{children}</SheetMover>}
+    </Frame>
+  );
+}
+
+function SheetMover({
+  children,
+  container,
+}: {
+  children: ReactNode;
+  container: PortalProps['container'];
+}) {
+  // After the effects of the sheets inside, and before those of the next frame.
+  useLayoutEffect(() => {
+    const { document } = globalThis as unknown as SheetPage;
+    const frame = container as unknown as { append: (...nodes: object[]) => void };
+    const root = document.querySelector('#storybook-root');
+    const sheets = [...document.querySelectorAll('body > [data-expo-ui-bottom-sheet-root]')];
+
+    // React mounts a nested sheet before the one around it, which would cover it.
+    frame.append(...sheets.reverse());
+
+    // An open sheet makes the rest of the page inert, the frame included.
+    if (root) root.inert = false;
+  }, [container]);
+
+  return children;
 }
 
 const SCROLL_EVENTS = ['touchmove', 'wheel'];
@@ -260,6 +304,7 @@ const Story = Object.assign(Layout, {
   Layout,
   Matrix,
   Section,
+  SheetFrame,
 });
 
 export { Story };

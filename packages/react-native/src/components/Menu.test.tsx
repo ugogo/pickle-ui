@@ -1,6 +1,7 @@
 import { PortalHost } from '@rn-primitives/portal';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import * as React from 'react';
+import { Dimensions } from 'react-native';
 
 import { Menu } from './Menu';
 
@@ -61,6 +62,22 @@ function ViewMenu({ onRename = () => {} }: { onRename?: () => void }) {
 }
 
 describe('Menu', () => {
+  it('scrolls in a popup no taller than the screen', async () => {
+    await openMenu();
+    const { height } = Dimensions.get('window');
+    const ancestors = [];
+    let element = screen.getByText('Rename').parent;
+
+    while (element) {
+      ancestors.push(element);
+      element = element.parent;
+    }
+
+    const scroller = ancestors.findIndex(({ type }) => type === 'RCTScrollView');
+    expect(scroller).toBeGreaterThan(-1);
+    expect(ancestors[scroller + 1]).toHaveStyle({ maxHeight: height - 16 });
+  });
+
   it('runs an item and closes', async () => {
     const onRename = jest.fn();
     await openMenu(onRename);
@@ -80,6 +97,38 @@ describe('Menu', () => {
     expect(classOf('submenu-icon')).toContain('text-muted-foreground');
     expect(classOf('destructive-icon')).not.toContain('text-');
     expect(classOf('checkbox-icon')).not.toContain('text-');
+  });
+
+  it('styles the label of every kind of row through classNames', async () => {
+    const classNames = { label: 'text-info' };
+
+    await render(
+      <>
+        <Menu open>
+          <Menu.Trigger>Actions</Menu.Trigger>
+          <Menu.Content>
+            <Menu.Item classNames={classNames}>Rename</Menu.Item>
+            <Menu.CheckboxItem classNames={classNames}>Status bar</Menu.CheckboxItem>
+            <Menu.RadioGroup>
+              <Menu.RadioItem classNames={classNames} value="dark">
+                Dark
+              </Menu.RadioItem>
+            </Menu.RadioGroup>
+            <Menu.Sub>
+              <Menu.SubTrigger classNames={classNames}>Invite users</Menu.SubTrigger>
+            </Menu.Sub>
+          </Menu.Content>
+        </Menu>
+        <PortalHost />
+      </>,
+    );
+    await layOut();
+
+    for (const label of ['Rename', 'Status bar', 'Dark', 'Invite users']) {
+      const { className } = screen.getByText(label).props;
+      expect(className).toContain('text-info');
+      expect(className).not.toContain('text-popover-foreground');
+    }
   });
 
   it('toggles a checkbox item and stays open', async () => {

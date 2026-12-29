@@ -7,6 +7,10 @@ import { tv } from '../../lib/tv';
  * `invalid` stands in for `aria-invalid`.
  */
 export const optionCard = tv({
+  // The border hides the checked one, so it doubles.
+  compoundVariants: [
+    { checked: true, className: { itemChecked: 'border-destructive border-2' }, invalid: true },
+  ],
   extend: optionCardStyles,
   slots: {
     /** Over the card. Native can't ease a color, so it fades in, in the web's 150ms. */
@@ -24,13 +28,7 @@ export const optionCard = tv({
       true: { item: 'dark:bg-transparent' },
     },
     invalid: {
-      true: {
-        item: 'border-destructive dark:border-destructive/50',
-        itemChecked: 'border-transparent',
-      },
+      true: { item: 'border-destructive' },
     },
   },
 });
-
-/** Stretches a card under 44pt, such as one line of text in `p-3`, to a 44pt touch target. */
-export const optionCardHitSlop = { bottom: 2, top: 2 };

@@ -53,7 +53,7 @@ function RadioCardsIndicator({
           cn(radio.item({ checked, size: 'md' }), styles.indicator()),
         className,
       )}
-      data-slot="radio-card-indicator"
+      data-slot="radio-cards-indicator"
       // Mounted while unchecked, so the empty circle shows.
       keepMounted={keepMounted}
       {...props}
@@ -73,11 +73,11 @@ function RadioCardsItemControl({ className, ...props }: RadioCardsItemProps) {
   return (
     <RadioPrimitive.Root
       className={cn(
-        ({ checked, disabled }: RadioPrimitive.Root.State) =>
-          cn(styles.item({ checked, disabled }), styles.itemChecked({ checked })),
+        ({ checked, disabled, readOnly }: RadioPrimitive.Root.State) =>
+          cn(styles.item({ checked, disabled, readOnly }), styles.itemChecked({ checked })),
         className,
       )}
-      data-slot="radio-card"
+      data-slot="radio-cards-item"
       {...props}
     />
   );

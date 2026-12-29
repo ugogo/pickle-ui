@@ -9,19 +9,22 @@ const progress = tv({
     base: 'grid w-full gap-2',
     indicator: [
       'bg-primary h-full rounded-full',
-      // A full bar the track cuts, slid by `--progress`: Base UI's inline width would animate layout.
-      'not-data-indeterminate:w-full!',
+      // A full bar the track cuts, slid by `--progress`: Base UI's inline width would
+      // animate layout, so a `min-width` overrides it.
+      'not-data-indeterminate:min-w-full',
       'not-data-indeterminate:translate-x-[calc((var(--progress)-1)*var(--progress-dir,1)*100%)]',
       'transition-[translate] duration-(--duration-long) ease-out-strong',
       'motion-reduce:transition-none',
       // Base UI leaves the width unset while `value` is null.
       'data-indeterminate:animate-progress-indeterminate data-indeterminate:w-1/3',
       'rtl:[--progress-dir:-1]',
+      // Still, and in the middle: a full bar would read as done.
+      'motion-reduce:data-indeterminate:mx-auto',
       'motion-reduce:data-indeterminate:animate-pulse',
-      'motion-reduce:data-indeterminate:w-full',
     ],
     label: 'text-sm font-medium',
-    track: 'bg-muted h-2 w-full overflow-hidden rounded-full',
+    // The ring shows where the track ends; a track as dark would hide the edge of a brand color.
+    track: 'bg-muted inset-ring-control h-2 w-full overflow-hidden rounded-full inset-ring',
     value: 'text-muted-foreground text-end text-sm tabular-nums',
   },
 });

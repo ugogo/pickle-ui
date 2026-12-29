@@ -7,6 +7,7 @@ import { Button } from './Button';
 import { Input } from './form/Input';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Popover, type PopoverContentProps } from './Popover';
+import { Text } from './Text';
 
 const meta = {
   component: Popover,
@@ -35,6 +36,32 @@ const SIDE_ROWS = [
   { description: 'The default', key: 'bottom', label: 'Bottom' },
   { key: 'top', label: 'Top' },
 ];
+
+function LongWordPopover() {
+  return (
+    <Story.Frame className="h-44 max-w-xs">
+      {(portalProps) => (
+        <Popover open>
+          <Popover.Trigger className="self-start" variant="outline">
+            File
+          </Popover.Trigger>
+          <Popover.Content
+            align="start"
+            onOpenAutoFocus={(event) => event.preventDefault()}
+            portalProps={portalProps}
+          >
+            <Popover.Header>
+              <Popover.Title>Saved</Popover.Title>
+              <Popover.Description>
+                /projects/pickle-ui/packages/react/src/components/Popover.stories.tsx
+              </Popover.Description>
+            </Popover.Header>
+          </Popover.Content>
+        </Popover>
+      )}
+    </Story.Frame>
+  );
+}
 
 // The cells keep the focus where it is, or each popover that opens closes the one before it.
 function PopoverPositionCell({ column, row }: ComponentMatrixCellProps) {
@@ -134,6 +161,14 @@ export const Review: StoryDefinition = {
           columns={ALIGN_COLUMNS}
           rows={SIDE_ROWS}
         />
+      </Story.Section>
+      <Story.Section title="Edge cases">
+        <View className="gap-3">
+          <Text tone="muted" variant="small">
+            Long word
+          </Text>
+          <LongWordPopover />
+        </View>
       </Story.Section>
     </Story.Layout>
   ),

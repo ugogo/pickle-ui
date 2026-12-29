@@ -75,6 +75,35 @@ describe('agent skill', () => {
     expect(missing).toEqual([]);
   });
 
+  it('only names slots that a component renders', () => {
+    const theming = read(`${references}/theming.md`);
+
+    const sources = readdirSync(join(root, 'src/components'), { encoding: 'utf8', recursive: true })
+      .filter((file) => file.endsWith('.tsx') && !/\.(stories|test)\.tsx$/.test(file))
+      .map((file) => read(join('src/components', file)))
+      .join('\n');
+
+    const rendered = new Set(
+      [...sources.matchAll(/data-slot(?:=|': )["']([\w-]+)["']/g)].map(([, slot]) => slot),
+    );
+
+    // Selectors, and the second column of the tables that list slots.
+    const named = [
+      ...[...theming.matchAll(/slot=["']?([\w-]+)/g)].map(([, slot]) => slot),
+      ...[...theming.matchAll(/^\| (?:`className` on|Component) .*\n(?:\|.*\n)+/gm)].flatMap(
+        ([table]) =>
+          table
+            .split('\n')
+            .slice(2, -1)
+            .flatMap((row) => [...row.split('|')[2].matchAll(/`([\w-]+)`/g)])
+            .map(([, slot]) => slot),
+      ),
+    ];
+
+    expect(named.length).toBeGreaterThan(20);
+    expect(named.filter((slot) => !rendered.has(slot))).toEqual([]);
+  });
+
   it('only names parts that exist', () => {
     // The upgrade guide names the parts that are gone.
     const [guide] = read('README.md').split('## Upgrading');

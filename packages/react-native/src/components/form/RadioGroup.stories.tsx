@@ -40,10 +40,12 @@ function RadioStateCell({ column, row }: ComponentMatrixCellProps) {
   const isInvalid = row.key === 'invalid';
 
   return (
-    <RadioGroup defaultValue={column.key.endsWith('unchecked') ? undefined : 'option'}>
+    <RadioGroup
+      defaultValue={column.key.endsWith('unchecked') ? undefined : 'option'}
+      invalid={isInvalid}
+    >
       <RadioGroup.Item
         disabled={column.key.startsWith('disabled')}
-        invalid={isInvalid}
         label="Email"
         size={isInvalid ? 'md' : (row.key as RadioSize)}
         value="option"

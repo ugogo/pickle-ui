@@ -8,7 +8,6 @@ import {
   IconInfoCircle,
   IconStar,
   IconTag,
-  IconTrash,
 } from '@tabler/icons-react';
 
 import { Badge, type BadgeProps } from './Badge';
@@ -31,7 +30,6 @@ const SIZE_COLUMNS = [
 
 const ICONS: Record<string, typeof IconTag> = {
   default: IconStar,
-  destructive: IconTrash,
   error: IconCircleX,
   info: IconInfoCircle,
   outline: IconTag,
@@ -48,8 +46,11 @@ const VARIANT_ROWS = [
   { key: 'success', label: 'Success' },
   { key: 'warning', label: 'Warning' },
   { key: 'error', label: 'Error' },
-  { key: 'destructive', label: 'Destructive' },
 ];
+
+const LINK_COLUMNS = [{ key: 'hover', label: 'Hover' }];
+
+const OVERFLOW_ROWS = [{ key: 'long', label: 'Long text' }];
 
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (
@@ -60,6 +61,29 @@ function BadgeCell({ column, row }: ComponentMatrixCellProps) {
       <Badge.Icon icon={ICONS[row.key]} />
       {row.label}
     </Badge>
+  );
+}
+
+function LinkCell({ row }: ComponentMatrixCellProps) {
+  return (
+    <Badge
+      className="pseudo-hover"
+      render={<a href="#badge" />}
+      variant={row.key as NonNullable<BadgeProps['variant']>}
+    >
+      {row.label}
+    </Badge>
+  );
+}
+
+function OverflowCell({ column }: ComponentMatrixCellProps) {
+  return (
+    <div className="w-40">
+      <Badge size={column.key as NonNullable<BadgeProps['size']>} variant="secondary">
+        <Badge.Icon icon={IconTag} />
+        Waiting for the design team to review
+      </Badge>
+    </div>
   );
 }
 
@@ -96,6 +120,23 @@ export const Review: StoryDefinition = {
           cellClassName="min-h-16"
           columns={SIZE_COLUMNS}
           rows={VARIANT_ROWS}
+          title="Variants"
+        />
+        <Story.Matrix
+          Cell={LinkCell}
+          cellClassName="min-h-16"
+          columns={LINK_COLUMNS}
+          rows={VARIANT_ROWS}
+          title="As a link"
+        />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <Story.Matrix
+          Cell={OverflowCell}
+          cellClassName="min-h-16"
+          columns={SIZE_COLUMNS}
+          rows={OVERFLOW_ROWS}
         />
       </Story.Section>
     </Story.Layout>

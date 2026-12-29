@@ -37,7 +37,7 @@ describe('BottomSheet', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Open cart' }));
 
-    expect(screen.getByRole('header', { name: 'Cart' })).toBeOnTheScreen();
+    expect(screen.getByRole('heading', { name: 'Cart' })).toBeOnTheScreen();
     expect(screen.getByText('Review your items.')).toBeOnTheScreen();
     expect(screen.getByText('Two items')).toBeOnTheScreen();
   });

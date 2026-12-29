@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Avatar } from './Avatar';
+import { Avatar, type AvatarProps } from './Avatar';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 
 const meta = {
@@ -26,6 +26,26 @@ const SHAPE_COLUMNS = [
   { description: 'rounded-lg', key: 'square', label: 'Square' },
 ];
 
+const SIZE_COLUMNS: {
+  description: string;
+  key: NonNullable<AvatarProps['size']>;
+  label: string;
+}[] = [
+  { description: '24px, 10px text', key: 'sm', label: 'Small' },
+  { description: '32px, 12px text, the default', key: 'md', label: 'Medium' },
+  { description: '40px, 14px text', key: 'lg', label: 'Large' },
+];
+
+const SIZE_ROWS = [
+  { key: 'single', label: 'Avatar' },
+  { key: 'group', label: 'Group' },
+  {
+    description: '--avatar-group-ring',
+    key: 'card',
+    label: 'Group on a surface',
+  },
+];
+
 function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const isBroken = row.key === 'broken';
 
@@ -39,6 +59,36 @@ function AvatarMatrixCell({ column, row }: ComponentMatrixCellProps) {
       <Avatar.Fallback>MC</Avatar.Fallback>
     </Avatar>
   );
+}
+
+function AvatarSizeCell({ column, row }: ComponentMatrixCellProps) {
+  const size = column.key as NonNullable<AvatarProps['size']>;
+
+  if (row.key === 'single') {
+    return (
+      <Avatar size={size}>
+        <Avatar.Fallback>MC</Avatar.Fallback>
+      </Avatar>
+    );
+  }
+
+  const group = (
+    <Avatar.Group className={row.key === 'card' ? '[--avatar-group-ring:var(--info)]' : undefined}>
+      <Avatar size={size}>
+        <Avatar.Image alt="Maya Chen" src="maya-chen.svg" />
+        <Avatar.Fallback>MC</Avatar.Fallback>
+      </Avatar>
+      <Avatar size={size}>
+        <Avatar.Image alt="Alex Rivera" src="alex-rivera.svg" />
+        <Avatar.Fallback>AR</Avatar.Fallback>
+      </Avatar>
+      <Avatar size={size}>
+        <Avatar.Fallback>JL</Avatar.Fallback>
+      </Avatar>
+    </Avatar.Group>
+  );
+
+  return row.key === 'card' ? <div className="bg-info rounded-lg p-3">{group}</div> : group;
 }
 
 /** The fallback shows while the image loads, and stays when there is none. */
@@ -80,6 +130,10 @@ export const Review: StoryDefinition = {
           columns={SHAPE_COLUMNS}
           rows={STATE_ROWS}
         />
+      </Story.Section>
+
+      <Story.Section title="Sizes">
+        <Story.Matrix Cell={AvatarSizeCell} columns={SIZE_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
     </Story.Layout>
   ),

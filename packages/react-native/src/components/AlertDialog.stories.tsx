@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import * as React from 'react';
+import { View } from 'react-native';
 
 import { AlertDialog, type AlertDialogContentProps } from './AlertDialog';
 import { Button } from './Button';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
+import { Text } from './Text';
 
 const meta = {
   component: AlertDialog,
@@ -51,6 +53,11 @@ const CONTENT: Record<string, { action: string; description: string; title: stri
     action: 'Archive',
     description: 'Members keep their exported data. You can restore the workspace within 30 days.',
     title: 'Archive this workspace and remove access for every member?',
+  },
+  overflow: {
+    action: 'Accept',
+    description: 'We changed how long we keep your data. '.repeat(16).trim(),
+    title: 'Accept the new terms?',
   },
   short: {
     action: 'Discard',
@@ -183,6 +190,15 @@ export const Review: StoryDefinition = {
 
       <Story.Section title="Sizes">
         <Story.Matrix Cell={SizeCell} cellClassName="p-0" columns={OPEN_COLUMNS} rows={SIZE_ROWS} />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <View className="gap-3">
+          <Text tone="muted" variant="small">
+            Long content
+          </Text>
+          <OpenAlertDialog content="overflow" />
+        </View>
       </Story.Section>
     </Story.Layout>
   ),

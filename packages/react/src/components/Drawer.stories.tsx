@@ -65,6 +65,62 @@ const SIZE_ROWS: {
 
 const SIZE_COLUMNS = [{ description: 'showCloseButton', key: 'open', label: 'With close button' }];
 
+function NestedDrawer() {
+  return (
+    <Story.Frame className="h-72">
+      {(container) => (
+        <Drawer modal={false} open>
+          <Drawer.Content initialFocus={false} portalProps={{ container }}>
+            <Drawer.Header>
+              <Drawer.Title>Team members</Drawer.Title>
+              <Drawer.Description>Six people can edit this project.</Drawer.Description>
+            </Drawer.Header>
+            <Drawer modal={false} open>
+              <Drawer.Content initialFocus={false} portalProps={{ container }}>
+                <Drawer.Header>
+                  <Drawer.Title>Invite a member</Drawer.Title>
+                  <Drawer.Description>They get an email with a link.</Drawer.Description>
+                </Drawer.Header>
+                <Drawer.Panel>
+                  <Input aria-label="Email" placeholder="ada@example.com" type="email" />
+                </Drawer.Panel>
+                <Drawer.Footer>
+                  <Drawer.Close render={<Button />}>Send</Drawer.Close>
+                </Drawer.Footer>
+              </Drawer.Content>
+            </Drawer>
+          </Drawer.Content>
+        </Drawer>
+      )}
+    </Story.Frame>
+  );
+}
+
+function NoPanelDrawer() {
+  return (
+    <Story.Frame className="h-72">
+      {(container) => (
+        <Drawer modal={false} open>
+          <Drawer.Content initialFocus={false} portalProps={{ container }}>
+            <Drawer.Header>
+              <Drawer.Title>Release notes</Drawer.Title>
+              <Drawer.Description>What changed since January.</Drawer.Description>
+            </Drawer.Header>
+            <div className="grid gap-2 px-6 pb-6">
+              {Array.from({ length: 24 }, (_, index) => (
+                <Text key={index}>Version 1.{24 - index}.0 fixes a bug.</Text>
+              ))}
+            </div>
+            <Drawer.Footer>
+              <Drawer.Close render={<Button variant="outline" />}>Close</Drawer.Close>
+            </Drawer.Footer>
+          </Drawer.Content>
+        </Drawer>
+      )}
+    </Story.Frame>
+  );
+}
+
 function SizeCell({ row }: ComponentMatrixCellProps) {
   return (
     <Story.Frame className="h-64">
@@ -215,6 +271,21 @@ export const Review: StoryDefinition = {
 
       <Story.Section title="Sizes">
         <Story.Matrix Cell={SizeCell} cellClassName="p-0" columns={SIZE_COLUMNS} rows={SIZE_ROWS} />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Without a Panel
+          </Text>
+          <NoPanelDrawer />
+        </div>
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Nested
+          </Text>
+          <NestedDrawer />
+        </div>
       </Story.Section>
     </Story.Layout>
   ),

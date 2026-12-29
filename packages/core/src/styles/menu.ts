@@ -1,6 +1,6 @@
 import { tv } from '../tv';
 
-/** What `Menu` adds to `popupStyles`. Both packages extend it: ADR 0002. */
+/** What `Menu` adds to `popupStyles`. */
 export const menuStyles = tv({
   slots: {
     chevron: 'ms-auto',
@@ -8,8 +8,7 @@ export const menuStyles = tv({
     icon: 'size-4',
     item: '',
     itemLabel: '',
-    radioDot: 'size-2',
-    shortcut: 'ms-auto text-xs font-medium tracking-widest',
+    shortcut: 'ms-auto shrink-0 text-xs font-medium tracking-widest',
   },
   variants: {
     // Makes room for the row's `indicator`.
@@ -18,7 +17,7 @@ export const menuStyles = tv({
       default: { icon: 'text-muted-foreground' },
       destructive: {
         item: 'active:bg-destructive/10 dark:active:bg-destructive/20',
-        itemLabel: 'text-destructive',
+        itemLabel: 'text-destructive-subtle-foreground',
       },
     },
   },

@@ -19,6 +19,7 @@ import { CloseIcon } from './helpers/CloseIcon';
 import { dialog, type DialogSize } from './helpers/dialog';
 import { DialogBackdrop, DialogPopup, useDialogMotion } from './helpers/DialogMotion';
 import { PortalHostNameContext } from './helpers/portal';
+import { useLatestHandler } from './helpers/useLatestHandler';
 import { Text, type TextProps } from './Text';
 
 const styles = dialog();
@@ -140,26 +141,37 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
   return <View className={cn(styles.footer(), className)} {...props} />;
 }
 
+/** Scrolls when it alone is taller than the screen, so the footer's buttons stay in reach. */
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
   const hasCloseButton = use(DialogCloseButtonContext);
 
-  return <View className={cn(styles.header({ hasCloseButton }), className)} {...props} />;
+  return (
+    <DialogPanel style={{ flexShrink: 1 }}>
+      <View className={cn(styles.header({ hasCloseButton }), className)} {...props} />
+    </DialogPanel>
+  );
 }
 
 /**
- * Optional: the body between the header and the footer. With it, a tall dialog keeps its header
- * and footer in view and scrolls the panel.
+ * The scrolling body between the header and the footer. The dialog itself doesn't scroll, so put
+ * whatever can grow taller than the screen in it, such as a form or a list.
  */
 function DialogPanel({
   children,
   className,
   contentContainerClassName,
+  style,
   ...props
 }: DialogPanelProps) {
   return (
     <ScrollView
+      // iOS drags a body that fits, too.
+      alwaysBounceVertical={false}
       className={cn(styles.panel(), className)}
       keyboardShouldPersistTaps="handled"
+      // Gives way long before the header does. A style, because the `flex-shrink` that
+      // React Native Web sets on a `ScrollView` wins over a class.
+      style={[{ flexShrink: 1000 }, style]}
       {...props}
     >
       {/* Takes the touch before the popup does: on iOS, a scroll view doesn't scroll while an
@@ -174,10 +186,12 @@ function DialogPanel({
   );
 }
 
-function DialogRoot({ disablePointerDismissal = false, ...props }: DialogProps) {
+function DialogRoot({ disablePointerDismissal = false, onOpenChange, ...props }: DialogProps) {
+  const handleOpenChange = useLatestHandler(onOpenChange);
+
   return (
     <PointerDismissalContext value={disablePointerDismissal}>
-      <Root {...props} />
+      <Root onOpenChange={handleOpenChange} {...props} />
     </PointerDismissalContext>
   );
 }
@@ -216,6 +230,7 @@ export {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPanel,
   DialogTitle,
   DialogTrigger,
 };

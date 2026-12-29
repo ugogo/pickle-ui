@@ -31,16 +31,12 @@ const CONTENT_COLUMNS = [
   { description: 'actionProps', key: 'action', label: 'Action' },
 ];
 
-const VERTICAL_ROWS = [
+const VERTICAL_COLUMNS = [
   { key: 'top', label: 'Top' },
-  {
-    description: 'The default',
-    key: 'bottom',
-    label: 'Bottom',
-  },
+  { description: 'The default', key: 'bottom', label: 'Bottom' },
 ];
 
-const HORIZONTAL_COLUMNS = [
+const HORIZONTAL_ROWS = [
   { key: 'left', label: 'Left' },
   { key: 'center', label: 'Center' },
   { description: 'The default', key: 'right', label: 'Right' },
@@ -91,15 +87,21 @@ function AddToast(options: ToastOptions) {
 /** A provider of its own per cell, as each shows one toast. */
 function OpenToast({
   className,
+  label,
   position,
   ...options
-}: ToastOptions & { className: string; position?: Position }) {
+}: ToastOptions & { className: string; label: string; position?: Position }) {
   const [manager] = React.useState(() => ToastPrimitive.createToastManager());
 
   return (
     <Story.Frame className={className}>
       {(container) => (
-        <Toast.Provider portalProps={{ container }} position={position} toastManager={manager}>
+        <Toast.Provider
+          portalProps={{ container }}
+          position={position}
+          toastManager={manager}
+          viewportLabel={label}
+        >
           <AddToast {...options} />
         </Toast.Provider>
       )}
@@ -110,8 +112,9 @@ function OpenToast({
 function PositionCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <OpenToast
-      className="h-40"
-      position={`${row.key}-${column.key}` as Position}
+      className="h-28"
+      label={`${column.label} ${row.label}`}
+      position={`${column.key}-${row.key}` as Position}
       title="Changes saved"
     />
   );
@@ -125,6 +128,7 @@ function TypeCell({ column, row }: ComponentMatrixCellProps) {
       actionProps={column.key === 'action' ? { children: action } : undefined}
       className="h-28"
       description={column.key === 'title' ? undefined : description}
+      label={`${row.label}, ${column.label}`}
       title={title}
       type={row.key === 'default' ? undefined : row.key}
     />
@@ -235,9 +239,9 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={PositionCell}
           cellClassName="p-0"
-          cellWidth="18rem"
-          columns={HORIZONTAL_COLUMNS}
-          rows={VERTICAL_ROWS}
+          cellWidth="28rem"
+          columns={VERTICAL_COLUMNS}
+          rows={HORIZONTAL_ROWS}
           title="Positions"
         />
       </Story.Section>

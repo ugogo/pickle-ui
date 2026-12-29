@@ -46,7 +46,7 @@ function alphaToValue(alpha: number | undefined) {
 }
 
 function parseAlphaValue(value: string | undefined, isPercent?: string) {
-  if (!value) return 1;
+  if (!value) return undefined;
 
   const alpha = Number.parseFloat(value);
   return alphaToValue(isPercent ? alpha / 100 : alpha);
@@ -152,7 +152,7 @@ export function colorToString(hsv: HSVColorValue, format: ColorFormat): string {
 
   switch (format) {
     case 'hex':
-      return rgbToHex(color);
+      return rgbToHex8(color);
     case 'rgb':
       return isTranslucent
         ? `rgba(${color.r}, ${color.g}, ${color.b}, ${color.a})`
@@ -168,14 +168,15 @@ export function colorToString(hsv: HSVColorValue, format: ColorFormat): string {
       return isTranslucent ? `hsba(${channels}, ${color.a})` : `hsb(${channels})`;
     }
     default:
-      return rgbToHex(color);
+      return rgbToHex8(color);
   }
 }
 
-export function parseColorString(value: string): ColorValue | null {
+/** A text without an alpha, like `#3b82f6`, takes `fallbackAlpha`. */
+export function parseColorString(value: string, fallbackAlpha = 1): ColorValue | null {
   const trimmed = value.trim();
   const color = parseHsbString(trimmed) ?? parse(trimmed);
   const rgb = color ? toRgb(color) : undefined;
 
-  return rgb ? fromCuloriRgb(rgb) : null;
+  return rgb ? fromCuloriRgb({ ...rgb, alpha: rgb.alpha ?? fallbackAlpha }) : null;
 }

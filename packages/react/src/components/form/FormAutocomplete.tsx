@@ -4,23 +4,23 @@ import * as React from 'react';
 
 import { Autocomplete, type AutocompleteProps } from './Autocomplete';
 import {
+  type BoundProps,
   FormControlContext,
   useFieldControl,
   useFieldState,
   useFieldValue,
-  type WithoutAriaInvalid,
 } from './Form.context';
 
 // Without `id`: the field's label only follows the one on `Form.Autocomplete`.
 type FormAutocompleteInputProps = Omit<
-  WithoutAriaInvalid<React.ComponentProps<typeof Autocomplete.Input>>,
+  BoundProps<React.ComponentProps<typeof Autocomplete.Input>>,
   'id'
 >;
 
-type FormAutocompleteProps<Item> = WithoutAriaInvalid<AutocompleteProps<Item>>;
+type FormAutocompleteProps<Item> = BoundProps<AutocompleteProps<Item>>;
 
 function FormAutocompleteInput({ onBlur, ...props }: FormAutocompleteInputProps) {
-  const control = React.useContext(FormControlContext);
+  const control = React.use(FormControlContext);
   const controlProps = useFieldControl({ disabled: props.disabled, name: control?.name });
 
   return (
@@ -45,7 +45,7 @@ function FormAutocompleteRoot<Item>({ name, ...props }: FormAutocompleteProps<It
   const { disabled } = useFieldState({ disabled: props.disabled, name: field.name });
 
   return (
-    <FormControlContext.Provider value={field}>
+    <FormControlContext value={field}>
       <Autocomplete<Item>
         {...props}
         disabled={disabled}
@@ -58,7 +58,7 @@ function FormAutocompleteRoot<Item>({ name, ...props }: FormAutocompleteProps<It
         // Keep the input controlled while the form value is still unset.
         value={field.value ?? ''}
       />
-    </FormControlContext.Provider>
+    </FormControlContext>
   );
 }
 

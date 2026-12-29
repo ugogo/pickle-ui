@@ -78,12 +78,34 @@ export function useAnimatedTo({
   return value;
 }
 
+/** The durations of the motion tokens, in milliseconds. */
+export function useDurations(): Record<Duration, number> {
+  const [short, normal, long] = useCSSVariable([
+    '--duration-short',
+    '--duration-normal',
+    '--duration-long',
+  ]);
+  return { long: milliseconds(long), normal: milliseconds(normal), short: milliseconds(short) };
+}
+
 /**
  * Keeps a dialog mounted while it animates out, like Base UI's ending style. `progress` eases to 1
  * when `open` turns on and to 0 when it turns off; `present` stays true until it reaches 0. An
  * overlay open on its first render starts at 1, so it doesn't animate.
  */
-export function usePresence(open: boolean, { enter, exit }: { enter: Duration; exit: Duration }) {
+export function usePresence(
+  open: boolean,
+  {
+    animatesLayout = false,
+    enter,
+    exit,
+  }: {
+    /** Set when `progress` drives a height, which the native driver can't animate. */
+    animatesLayout?: boolean;
+    enter: Duration;
+    exit: Duration;
+  },
+) {
   const durations = useDurations();
   const enterMs = durations[enter];
   const exitMs = durations[exit];
@@ -101,13 +123,13 @@ export function usePresence(open: boolean, { enter, exit }: { enter: Duration; e
       duration: open ? enterMs : exitMs,
       easing: easeOutStrong,
       toValue: open ? 1 : 0,
-      useNativeDriver: Platform.OS !== 'web',
+      useNativeDriver: Platform.OS !== 'web' && !animatesLayout,
     });
     animation.start(({ finished }) => {
       if (finished && !open) setPresent(false);
     });
     return () => animation.stop();
-  }, [enterMs, exitMs, open, progress]);
+  }, [animatesLayout, enterMs, exitMs, open, progress]);
 
   return { present: isPresent, progress };
 }
@@ -119,14 +141,4 @@ export function useScaleEnter() {
   if (prefersReducedMotion()) return 1;
   // Missing, it doesn't scale.
   return value > 0 ? value : 1;
-}
-
-/** The durations of the motion tokens, in milliseconds. */
-function useDurations(): Record<Duration, number> {
-  const [short, normal, long] = useCSSVariable([
-    '--duration-short',
-    '--duration-normal',
-    '--duration-long',
-  ]);
-  return { long: milliseconds(long), normal: milliseconds(normal), short: milliseconds(short) };
 }

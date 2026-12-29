@@ -31,8 +31,18 @@ describe('Badge', () => {
     );
     const hidden = { includeHiddenElements: true };
 
-    expect(screen.getByTestId('default', hidden)).toHaveProp('className', 'size-3 opacity-80');
+    expect(screen.getByTestId('default', hidden)).toHaveProp('className', 'opacity-80 size-3');
     expect(screen.getByTestId('custom', hidden)).toHaveProp('className', 'size-4 opacity-100');
+  });
+
+  it('keeps a long label on one line, no wider than its container', async () => {
+    await render(<Badge testID="badge">Waiting for the design team to review</Badge>);
+
+    expect(screen.getByText(/^Waiting/)).toHaveProp('numberOfLines', 1);
+    expect(screen.getByTestId('badge')).toHaveProp(
+      'className',
+      expect.stringContaining('max-w-full'),
+    );
   });
 
   it('keeps interpolated text in one label', async () => {

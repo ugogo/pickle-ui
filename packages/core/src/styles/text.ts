@@ -1,10 +1,9 @@
 import { tv } from '../tv';
 
-/** Both packages extend it: ADR 0002. */
 export const textStyles = tv({
   variants: {
     tone: {
-      destructive: 'text-destructive',
+      destructive: 'text-destructive-subtle-foreground',
       muted: 'text-muted-foreground',
       primary: 'text-primary',
     },

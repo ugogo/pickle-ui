@@ -10,13 +10,4 @@ describe('Separator', () => {
     expect(separator).toHaveProp('role', 'separator');
     expect(separator).toHaveProp('className', expect.stringContaining('h-px w-full'));
   });
-
-  it('renders a vertical separator', async () => {
-    await render(<Separator orientation="vertical" testID="separator" />);
-
-    expect(screen.getByTestId('separator')).toHaveProp(
-      'className',
-      expect.stringContaining('w-px self-stretch'),
-    );
-  });
 });

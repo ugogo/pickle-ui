@@ -43,8 +43,8 @@ describe('Toast', () => {
 
     expect(title).toHaveAttribute('data-slot', 'toast-title');
     expect(title).toHaveClass('text-sm');
-    expect(title).not.toHaveClass('text-body');
-    expect(screen.getByText('Your changes are live.')).toHaveClass('text-sm');
+    expect(title).not.toHaveAttribute('data-variant');
+    expect(screen.getByText('Your changes are live.')).toHaveClass('text-muted-foreground');
     expect(title.closest('[data-slot="toast"]')).toHaveAttribute('data-type', 'success');
 
     // Base UI hides the close button from assistive tech until the stack is
@@ -54,6 +54,25 @@ describe('Toast', () => {
     await waitFor(() => {
       expect(screen.queryByText('Saved')).not.toBeInTheDocument();
     });
+  });
+
+  it('pulses each time a toast is updated, and not when it is added', async () => {
+    render(<Toast.Provider />);
+
+    let id = '';
+    act(() => {
+      id = Toast.manager.add({ title: 'Publishing', type: 'loading' });
+    });
+
+    const toast = (await screen.findByText('Publishing')).closest('[data-slot="toast"]');
+    expect(toast?.className).not.toContain('animate-toast-update');
+
+    act(() => Toast.manager.update(id, { title: 'Published', type: 'success' }));
+    expect(toast).toHaveClass('motion-safe:animate-toast-update-odd');
+
+    act(() => Toast.manager.update(id, { title: 'Published again' }));
+    expect(toast).toHaveClass('motion-safe:animate-toast-update-even');
+    expect(toast).not.toHaveClass('motion-safe:animate-toast-update-odd');
   });
 
   it('adds toasts with an action through Toast.useToast', async () => {
@@ -82,6 +101,15 @@ describe('Toast', () => {
 
     await screen.findByText('Enregistré');
     expect(screen.getByLabelText('Fermer')).toBeInTheDocument();
+  });
+
+  it('names its region, and lets a prop replace the name', () => {
+    const { rerender } = render(<Toast.Provider />);
+
+    expect(screen.getByRole('region', { name: 'Notifications' })).toBeInTheDocument();
+
+    rerender(<Toast.Provider viewportLabel="Messages" />);
+    expect(screen.getByRole('region', { name: 'Messages' })).toBeInTheDocument();
   });
 
   it('renders its viewport in the portal container', async () => {

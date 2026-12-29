@@ -15,14 +15,9 @@ const textarea = tv({
     base: [
       'field-sizing-content block resize-none',
       'contain-[inline-size]',
-      'placeholder:text-muted-foreground/72',
+      'placeholder:text-muted-foreground',
+      field.frame,
     ],
-  },
-  variants: {
-    framed: {
-      false: { base: 'outline-none' },
-      true: { base: field.frame },
-    },
   },
 });
 
@@ -30,8 +25,6 @@ const styles = textarea();
 
 type TextareaProps = React.ComponentProps<'textarea'> & {
   size?: 'lg' | 'md' | 'sm';
-  /** Drops the frame, for a textarea inside a frame of your own. `InputGroup.Textarea` sets it. */
-  unstyled?: boolean;
 };
 
 /**
@@ -47,7 +40,6 @@ function Textarea({
   name,
   ref,
   size = 'md',
-  unstyled = false,
   value,
   ...props
 }: TextareaProps) {
@@ -61,10 +53,10 @@ function Textarea({
       ref={ref}
       render={(controlProps: React.ComponentProps<'textarea'>) => (
         <textarea
-          {...mergeProps(controlProps, props)}
-          className={cn(styles.base({ framed: !unstyled, size }), className)}
-          data-size={size}
           data-slot="textarea"
+          {...mergeProps(controlProps, props)}
+          className={cn(styles.base({ size }), className)}
+          data-size={size}
         />
       )}
       value={value}

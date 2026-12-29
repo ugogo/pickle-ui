@@ -3,9 +3,12 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import * as React from 'react';
 
+import { composeRefs } from '../lib/compose-refs';
 import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
+import { usePopupFocus } from './helpers/usePopupFocus';
+import { useScrollFocus } from './helpers/useScrollFocus';
 import { dialog, type DialogSize } from './styles/dialog';
 
 const styles = dialog();
@@ -41,10 +44,15 @@ function DialogContent({
   className,
   closeLabel = 'Close',
   portalProps,
+  ref,
   showCloseButton = true,
   size = 'md',
   ...props
 }: DialogContentProps) {
+  const popupFocus = usePopupFocus();
+
+  const composedRef = React.useMemo(() => composeRefs(ref, popupFocus.ref), [popupFocus.ref, ref]);
+
   return (
     <DialogPrimitive.Portal {...portalProps}>
       <DialogPrimitive.Backdrop className={styles.backdrop()} data-slot="dialog-backdrop" />
@@ -53,6 +61,8 @@ function DialogContent({
           className={cn(styles.popup({ size }), className)}
           data-size={size}
           data-slot="dialog-content"
+          initialFocus={popupFocus.initialFocus}
+          ref={composedRef}
           {...props}
         >
           <DialogCloseButtonContext value={showCloseButton}>{children}</DialogCloseButtonContext>
@@ -102,11 +112,19 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
  * Optional: the body between the header and the footer. With it, a tall dialog keeps its header
  * and footer in view and scrolls the panel.
  */
-function DialogPanel({ className, ...props }: DialogPanelProps) {
+function DialogPanel({ className, ref, ...props }: DialogPanelProps) {
+  const scrollFocus = useScrollFocus<HTMLDivElement>();
+  const composedRef = React.useMemo(
+    () => composeRefs(ref, scrollFocus.ref),
+    [ref, scrollFocus.ref],
+  );
+
   return (
     <div
       className={cn(styles.panel(), styles.panelContent(), className)}
       data-slot="dialog-panel"
+      ref={composedRef}
+      tabIndex={scrollFocus.tabIndex}
       {...props}
     />
   );

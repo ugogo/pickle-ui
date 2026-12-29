@@ -6,8 +6,13 @@ import { cn } from '../lib/utils';
 const table = tv({
   slots: {
     base: 'w-full caption-bottom border-separate border-spacing-0 text-sm',
-    body: '[&_tr:last-child]:border-0',
-    caption: 'text-muted-foreground mt-4 text-sm',
+    body: [
+      '[&_tr:last-child]:border-0',
+      // Only body rows react. `:where()` lets a row's own background win.
+      '[@media(hover:hover)]:[:where(&>tr:hover)]:bg-muted',
+    ],
+    // At the start: the table can be wider than the window, and its middle out of sight.
+    caption: 'text-muted-foreground mt-4 px-4 text-start text-sm',
     cell: 'p-4 align-middle text-sm whitespace-nowrap',
     container: 'relative w-full overflow-auto',
     footer: 'bg-muted/50 [&>tr]:last:border-b-0 [&>tr:first-child>*]:border-t',
@@ -18,7 +23,6 @@ const table = tv({
     row: [
       // Separated borders don't draw on rows, so cells draw the row's bottom border.
       'border-border border-b',
-      'hover:bg-muted/30',
       '[:where(&>*)]:[border-bottom:inherit]',
     ],
   },
@@ -34,6 +38,10 @@ type TableHeaderProps = React.ComponentProps<'thead'>;
 type TableHeadProps = React.ComponentProps<'th'>;
 type TableProps = React.ComponentProps<'table'> & {
   classNames?: Partial<Record<'container', string>>;
+  /**
+   * Props for the scrolling area around the table. When the table can be wider than it, let the
+   * keyboard scroll it: `{ 'aria-label': 'Deployments', role: 'region', tabIndex: 0 }`.
+   */
   containerProps?: Omit<React.ComponentProps<'div'>, 'children' | 'className'>;
 };
 type TableRowProps = React.ComponentProps<'tr'>;

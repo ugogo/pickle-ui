@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
-import { optionCard, optionCardHitSlop } from '../helpers/optionCard';
+import { optionCard } from '../helpers/optionCard';
 import { OptionCardContent } from '../helpers/OptionCardContent';
 import { useControllableState } from '../helpers/useControllableState';
 import { CheckboxBox } from './Checkbox';
@@ -90,7 +90,6 @@ function CheckboxCardsItem({
           }),
           className,
         )}
-        hitSlop={optionCardHitSlop}
         onPress={(event) => {
           onPress?.(event);
           group.onToggle(value);

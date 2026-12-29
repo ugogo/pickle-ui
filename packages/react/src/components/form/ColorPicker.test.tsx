@@ -112,7 +112,20 @@ describe('ColorPicker value', () => {
     expect(handleValueChange.mock.calls).toEqual([['rgb(255, 0, 0)'], ['rgb(0, 0, 0)']]);
   });
 
-  it('keeps the alpha and the hue that its own text cannot hold', () => {
+  it('reports the alpha of a translucent color in hex', () => {
+    const handleValueChange = vi.fn();
+
+    render(<ControlledPicker onValueChange={handleValueChange} value="#3b82f6" />);
+
+    change(screen.getByLabelText('Alpha'), 50);
+    expect(handleValueChange).toHaveBeenLastCalledWith('#3b82f680');
+    expect(fieldValues()).toEqual(['#3b82f6', '50']);
+
+    change(screen.getByLabelText('Alpha'), 100);
+    expect(handleValueChange).toHaveBeenLastCalledWith('#3b82f6');
+  });
+
+  it('keeps the exact alpha and the hue that its own text cannot hold', () => {
     render(<ControlledPicker value="#888" />);
 
     const hue = screen.getByLabelText('Hue');
@@ -377,6 +390,49 @@ describe('ColorPicker typing', () => {
   });
 });
 
+describe('ColorPicker hex alpha', () => {
+  it.each([
+    ['#16a34a80', '#16a34a80', '50'],
+    ['#16a8', '#1166aa88', '53'],
+    ['rgba(22, 163, 74, 0.4)', '#16a34a66', '40'],
+  ])('takes the alpha of a pasted %s', (text, expected, alpha) => {
+    const handleValueChange = vi.fn();
+
+    render(<ControlledPicker onValueChange={handleValueChange} value="#3b82f6" />);
+
+    change(screen.getByRole('textbox', { name: /Hex/ }), text);
+
+    expect(handleValueChange).toHaveBeenLastCalledWith(expected);
+    expect(screen.getByRole('textbox', { name: /Alpha/ })).toHaveValue(alpha);
+  });
+
+  it('keeps the alpha through a six-digit hex, whose first four digits have one', () => {
+    const handleValueChange = vi.fn();
+
+    render(<ControlledPicker onValueChange={handleValueChange} value="#3b82f680" />);
+
+    for (const text of ['#16a', '#16a3', '#16a34', '#16a34a']) {
+      change(screen.getByRole('textbox', { name: /Hex/ }), text);
+    }
+
+    expect(handleValueChange).toHaveBeenLastCalledWith('#16a34a80');
+  });
+
+  it('drops a typed alpha when the input has none', () => {
+    const handleValueChange = vi.fn();
+
+    render(
+      <ColorPicker inline onValueChange={handleValueChange}>
+        <ColorPicker.Input withoutAlpha />
+      </ColorPicker>,
+    );
+
+    change(screen.getByRole('textbox'), '#16a34a80');
+
+    expect(handleValueChange).toHaveBeenCalledExactlyOnceWith('#16a34a');
+  });
+});
+
 describe('ColorPicker names', () => {
   it('names its icon button, sliders and format select, and lets a prop replace the names', () => {
     vi.stubGlobal('EyeDropper', class {});
@@ -401,6 +457,23 @@ describe('ColorPicker names', () => {
     expect(screen.getByRole('button', { name: 'Pick from screen' })).toBeInTheDocument();
   });
 
+  it('names its popup, and lets a prop replace the name', () => {
+    const renderPicker = (name?: string) => (
+      <ColorPicker open>
+        <ColorPicker.Trigger>Pick a color</ColorPicker.Trigger>
+        <ColorPicker.Content {...(name && { 'aria-label': name })}>
+          <ColorPicker.HueSlider />
+        </ColorPicker.Content>
+      </ColorPicker>
+    );
+    const { rerender } = render(renderPicker());
+
+    expect(screen.getByRole('dialog', { name: 'Color picker' })).toBeInTheDocument();
+
+    rerender(renderPicker('Brand color'));
+    expect(screen.getByRole('dialog', { name: 'Brand color' })).toBeInTheDocument();
+  });
+
   it('puts the name and id of ColorPicker.Input on its group, or on the hex when alone', () => {
     const renderInput = (props: { format: 'hex' | 'rgb'; withoutAlpha?: boolean }) => (
       <ColorPicker format={props.format} inline>
@@ -418,6 +491,33 @@ describe('ColorPicker names', () => {
 
     expect(screen.getByRole('textbox', { name: 'Brand' })).toHaveAttribute('id', 'brand');
     expect(container.querySelectorAll('#brand')).toHaveLength(1);
+  });
+});
+
+describe('ColorPicker.Input fieldLabels', () => {
+  it.each([
+    ['rgb', ['Rouge', 'Vert', 'Bleu', 'Alpha transparency percentage']],
+    ['hsl', ['Teinte', 'Saturation percentage (0-100)', 'Clarté', 'Alpha transparency percentage']],
+    ['hex', ['Code', 'Alpha transparency percentage']],
+  ] as const)('replaces the names of the %s fields given', (format, names) => {
+    render(
+      <ColorPicker format={format} inline>
+        <ColorPicker.Input
+          fieldLabels={{
+            blue: 'Bleu',
+            green: 'Vert',
+            hex: 'Code',
+            hue: 'Teinte',
+            lightness: 'Clarté',
+            red: 'Rouge',
+          }}
+        />
+      </ColorPicker>,
+    );
+
+    expect(screen.getAllByRole('textbox').map((field) => field.getAttribute('aria-label'))).toEqual(
+      names,
+    );
   });
 });
 
@@ -476,6 +576,9 @@ describe('ColorPicker.Area', () => {
     expect(handleValueChange).not.toHaveBeenCalled();
 
     fireEvent.pointerDown(area, { clientX: 20, clientY: 20 });
+    expect(screen.getByRole('slider', { name: 'Saturation and brightness' })).toHaveFocus();
+    // Its default would move the focus to the popup.
+    expect(fireEvent.mouseDown(area)).toBe(false);
     fireEvent.pointerMove(area, { clientX: 150, clientY: 40 });
     fireEvent.pointerCancel(area);
     isCaptured = false;
@@ -513,6 +616,48 @@ describe('ColorPicker.Area', () => {
     fireEvent.keyDown(area, { key: 'ArrowLeft' });
     fireEvent.keyDown(area, { key: 'ArrowDown' });
     expect(handleValueChange).toHaveBeenLastCalledWith('hsb(0, 50%, 59%)');
+  });
+
+  it('jumps with Home, End and the page keys', () => {
+    const handleValueChange = vi.fn();
+
+    render(
+      <ColorPicker
+        defaultFormat="hsb"
+        defaultValue="hsb(0, 50%, 50%)"
+        inline
+        onValueChange={handleValueChange}
+      >
+        {controls}
+      </ColorPicker>,
+    );
+
+    const area = screen.getByRole('slider', { name: 'Saturation and brightness' });
+
+    for (const key of ['End', 'PageUp', 'Home', 'PageDown', 'Tab']) {
+      fireEvent.keyDown(area, { key });
+    }
+
+    expect(handleValueChange.mock.calls).toEqual([
+      ['hsb(0, 100%, 50%)'],
+      ['hsb(0, 100%, 60%)'],
+      ['hsb(0, 0%, 60%)'],
+      ['hsb(0, 0%, 50%)'],
+    ]);
+  });
+
+  it('picks nothing with the right button', () => {
+    const handleValueChange = vi.fn();
+    const { container } = render(
+      <ColorPicker defaultValue="#3b82f6" inline onValueChange={handleValueChange}>
+        {controls}
+      </ColorPicker>,
+    );
+    const area = container.querySelector<HTMLElement>('[data-slot="color-picker-area"]')!;
+
+    fireEvent.pointerDown(area, { button: 2, clientX: 20, clientY: 20 });
+
+    expect(handleValueChange).not.toHaveBeenCalled();
   });
 
   it('picks nothing from a touch the app prevented', () => {
@@ -645,18 +790,6 @@ describe('ColorPicker', () => {
       backgroundColor: 'rgb(0, 255, 0)',
       width: '99px',
     });
-  });
-
-  it('gives its root and its input a slot', () => {
-    const { container } = render(
-      <ColorPicker inline>
-        <ColorPicker.Input />
-      </ColorPicker>,
-    );
-
-    expect(
-      container.querySelector('[data-slot=color-picker] > [data-slot=color-picker-input]'),
-    ).not.toBeNull();
   });
 
   it('logs no React error for the props of a popover inline, nor for a disabled field', () => {

@@ -9,6 +9,20 @@ import { CheckboxCards } from './CheckboxCards';
 import { Form } from './Form';
 
 describe('CheckboxCards', () => {
+  it('draws no hover or press look on a read-only card', () => {
+    render(
+      <CheckboxCards>
+        <CheckboxCards.Item readOnly value="cat">
+          Cat
+        </CheckboxCards.Item>
+        <CheckboxCards.Item value="dog">Dog</CheckboxCards.Item>
+      </CheckboxCards>,
+    );
+
+    expect(screen.getByRole('checkbox', { name: 'Dog' }).className).toMatch(/hover:|active:/);
+    expect(screen.getByRole('checkbox', { name: 'Cat' }).className).not.toMatch(/hover:|active:/);
+  });
+
   it('names the group and each card from its text', () => {
     render(
       <CheckboxCards aria-label="Toppings">
@@ -46,28 +60,6 @@ describe('CheckboxCards', () => {
     expect(onValueChange).toHaveBeenLastCalledWith(['olives'], expect.anything());
   });
 
-  it('renders its parts with their slots, the card being the checkbox', () => {
-    const { container } = render(
-      <CheckboxCards className="grid-cols-2" defaultValue={['pro']}>
-        <CheckboxCards.Item className="items-center" value="pro">
-          <CheckboxCards.Indicator />
-          Pro
-        </CheckboxCards.Item>
-      </CheckboxCards>,
-    );
-    const card = screen.getByRole('checkbox', { name: 'Pro' });
-
-    expect(container.querySelector('[data-slot=checkbox-cards]')).toHaveClass(
-      'grid',
-      'grid-cols-2',
-    );
-    expect(card).toHaveAttribute('data-slot', 'checkbox-card');
-    expect(card).toHaveClass('items-center');
-    expect(card.querySelector('[data-slot=checkbox-card-indicator]')).toHaveAttribute(
-      'data-checked',
-    );
-  });
-
   it('keeps the indicator mounted while unchecked, so its box shows', () => {
     render(
       <CheckboxCards>
@@ -79,7 +71,7 @@ describe('CheckboxCards', () => {
     );
 
     expect(
-      screen.getByRole('checkbox').querySelector('[data-slot=checkbox-card-indicator]'),
+      screen.getByRole('checkbox').querySelector('[data-slot=checkbox-cards-indicator]'),
     ).toHaveAttribute('data-unchecked');
   });
 });

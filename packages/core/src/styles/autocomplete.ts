@@ -1,6 +1,6 @@
 import { tv } from '../tv';
 
-/** What `Autocomplete` adds to `popupStyles`. Both packages extend it: ADR 0002. */
+/** What `Autocomplete` adds to `popupStyles`. */
 export const autocompleteStyles = tv({
   slots: {
     clear: 'absolute inset-e-1',

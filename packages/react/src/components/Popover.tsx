@@ -15,6 +15,7 @@ const popover = tv({
       // Tall content scrolls inside the room the viewport leaves, as in coss.
       'max-h-(--available-height) overflow-y-auto',
     ],
+    description: 'text-pretty wrap-anywhere',
     positioner: 'z-50 max-w-(--available-width)',
     title: 'text-balance wrap-anywhere',
   },

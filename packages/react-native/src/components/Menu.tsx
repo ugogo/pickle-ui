@@ -20,7 +20,7 @@ import {
   useSubContext,
 } from '@rn-primitives/dropdown-menu';
 import { type ReactNode, type Ref, use } from 'react';
-import { Platform, View } from 'react-native';
+import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { cn } from '../lib/cn';
 import { composeRefs } from '../lib/compose-refs';
@@ -40,10 +40,14 @@ const menu = tv({
     // Drawn like `Checkbox`'s: the bottom and right borders of a rotated box. Right-to-left swaps
     // the side borders but not the rotation, so the box stays `ltr`.
     check: [
-      'border-foreground -mt-px h-[9px] w-[5px] rotate-45 [direction:ltr]',
+      'border-foreground -mt-px h-2.25 w-1.25 rotate-45 [direction:ltr]',
       'border-r-[1.5px] border-b-[1.5px]',
     ],
-    chevron: 'border-muted-foreground size-1.5 border-e-[1.5px] border-b-[1.5px]',
+    chevron: 'size-4 items-center justify-center',
+    // The end and bottom borders of a rotated box, which sit past its center: the margins below
+    // bring them back to the middle of `chevron`, as in the web's icon.
+    chevronMark: 'border-muted-foreground size-1.5 border-e-[1.5px] border-b-[1.5px]',
+    // On native, `MenuContent` scrolls instead.
     content: [
       popup.content(),
       'web:max-h-(--radix-dropdown-menu-content-available-height) web:overflow-y-auto',
@@ -51,19 +55,23 @@ const menu = tv({
     itemLabel: popup.itemLabel(),
     // Native only: catches the presses outside the menu. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
-    radioDot: 'bg-foreground rounded-full',
+    // The web's icon draws its disc 6.7px wide.
+    radioDot: 'bg-foreground size-1.75 rounded-full',
     // On native, the submenu opens in place, under its trigger.
     subContent: 'ps-4',
   },
   variants: {
     open: {
-      false: { chevron: '-rotate-45 rtl:rotate-45' },
-      true: { chevron: 'rotate-45 rtl:-rotate-45' },
+      false: { chevronMark: 'me-1 -rotate-45 rtl:rotate-45' },
+      true: { chevronMark: 'mb-1 rotate-45 rtl:-rotate-45' },
     },
   },
 });
 
 const styles = menu();
+
+// Keeps the menu 8pt from the screen's edges.
+const SCREEN_INSETS = { bottom: 8, left: 8, right: 8, top: 8 };
 
 export type MenuCheckboxItemProps = Omit<
   React.ComponentProps<typeof CheckboxItem>,
@@ -71,6 +79,7 @@ export type MenuCheckboxItemProps = Omit<
 > & {
   checked?: boolean;
   children?: ReactNode;
+  classNames?: MenuItemClassNames;
   /** Closes the menu once the item is pressed. Defaults to `false`, as on the web. */
   closeOnPress?: boolean;
   defaultChecked?: boolean;
@@ -87,15 +96,16 @@ export type MenuContentProps = Omit<
 };
 
 export type MenuGroupLabelProps = Omit<React.ComponentProps<typeof Label>, 'asChild'>;
+
 export type MenuGroupProps = Omit<React.ComponentProps<typeof Group>, 'asChild'>;
 export type MenuIconProps = IconProps;
 export type MenuItemProps = Omit<React.ComponentProps<typeof Item>, 'asChild' | 'children'> & {
   children?: ReactNode;
+  classNames?: MenuItemClassNames;
   variant?: 'default' | 'destructive';
 };
 export type MenuProps = Omit<React.ComponentProps<typeof Root>, 'asChild' | 'onOpenChange'> &
   OpenProps;
-
 export type MenuRadioGroupProps = Omit<
   React.ComponentProps<typeof RadioGroup>,
   'asChild' | 'onValueChange' | 'value'
@@ -110,11 +120,13 @@ export type MenuRadioItemProps = Omit<
   'asChild' | 'children' | 'closeOnPress'
 > & {
   children?: ReactNode;
+  classNames?: MenuItemClassNames;
   /** Closes the menu once the item is pressed. Defaults to `false`, as on the web. */
   closeOnPress?: boolean;
 };
 
 export type MenuSeparatorProps = Omit<React.ComponentProps<typeof Separator>, 'asChild'>;
+
 export type MenuShortcutProps = Omit<TextProps, 'tone'>;
 export type MenuSubContentProps = Omit<
   React.ComponentProps<typeof SubContent>,
@@ -124,13 +136,15 @@ export type MenuSubProps = Omit<React.ComponentProps<typeof Sub>, 'asChild'>;
 export type MenuSubTriggerProps = Omit<
   React.ComponentProps<typeof SubTrigger>,
   'asChild' | 'children'
-> & { children?: ReactNode };
+> & { children?: ReactNode; classNames?: MenuItemClassNames };
 export type MenuTriggerProps = ButtonProps;
+type MenuItemClassNames = Partial<Record<'label', string>>;
 
 function MenuCheckboxItem({
   checked,
   children,
   className,
+  classNames,
   closeOnPress = false,
   defaultChecked = false,
   onCheckedChange,
@@ -150,7 +164,7 @@ function MenuCheckboxItem({
       onCheckedChange={setChecked}
       {...props}
     >
-      <MenuItemLabel>{children}</MenuItemLabel>
+      <MenuItemLabel className={classNames?.label}>{children}</MenuItemLabel>
       <View className={popup.indicator()}>
         <ItemIndicator>
           <View className={styles.check()} />
@@ -164,6 +178,7 @@ function MenuContent({
   align = 'start',
   children,
   className,
+  insets = SCREEN_INSETS,
   portalProps,
   side = 'bottom',
   sideOffset = 4,
@@ -171,20 +186,28 @@ function MenuContent({
 }: MenuContentProps) {
   const hostName = use(PortalHostNameContext);
   const progress = usePopupProgress();
+  const { height: windowHeight } = useWindowDimensions();
+  const isWeb = Platform.OS === 'web';
+  const maxHeight = windowHeight - (insets.top ?? 0) - (insets.bottom ?? 0);
 
   return (
     <Portal hostName={hostName} {...portalProps}>
       <Overlay className={styles.overlay()}>
-        <Content
-          align={align}
-          // Keeps the menu 8pt from the screen's edges.
-          insets={{ bottom: 8, left: 8, right: 8, top: 8 }}
-          side={side}
-          sideOffset={sideOffset}
-          {...props}
-        >
-          <DialogPopup className={cn(styles.content(), className)} progress={progress} side={side}>
-            {children}
+        <Content align={align} insets={insets} side={side} sideOffset={sideOffset} {...props}>
+          <DialogPopup
+            className={cn(styles.content(), className)}
+            progress={progress}
+            side={side}
+            style={isWeb ? undefined : { maxHeight }}
+          >
+            {isWeb ? (
+              children
+            ) : (
+              <ScrollView alwaysBounceVertical={false}>
+                {/* Takes the touch before the menu does, as in `Dialog.Panel`. */}
+                <View onStartShouldSetResponder={() => true}>{children}</View>
+              </ScrollView>
+            )}
           </DialogPopup>
         </Content>
       </Overlay>
@@ -204,7 +227,13 @@ function MenuIcon(props: MenuIconProps) {
   return <Icon {...props} />;
 }
 
-function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
+function MenuItem({
+  children,
+  className,
+  classNames,
+  variant = 'default',
+  ...props
+}: MenuItemProps) {
   return (
     <Item
       className={cn(
@@ -214,15 +243,25 @@ function MenuItem({ children, className, variant = 'default', ...props }: MenuIt
       )}
       {...props}
     >
-      <MenuItemLabel variant={variant}>{children}</MenuItemLabel>
+      <MenuItemLabel className={classNames?.label} variant={variant}>
+        {children}
+      </MenuItemLabel>
     </Item>
   );
 }
 
 /** As on the web, a checkable row's icons aren't muted. */
-function MenuItemLabel({ children, variant }: Pick<MenuItemProps, 'children' | 'variant'>) {
+function MenuItemLabel({
+  children,
+  className,
+  variant,
+}: Pick<MenuItemProps, 'children' | 'className' | 'variant'>) {
   return (
-    <IconLook icon={styles.icon({ variant })} label={styles.itemLabel({ variant })}>
+    <IconLook
+      icon={styles.icon({ variant })}
+      label={cn(styles.itemLabel({ variant }), className)}
+      numberOfLines={1}
+    >
       {children}
     </IconLook>
   );
@@ -237,6 +276,7 @@ function MenuRadioGroup({ defaultValue, onValueChange, value, ...props }: MenuRa
 function MenuRadioItem({
   children,
   className,
+  classNames,
   closeOnPress = false,
   ...props
 }: MenuRadioItemProps) {
@@ -250,7 +290,7 @@ function MenuRadioItem({
       closeOnPress={closeOnPress}
       {...props}
     >
-      <MenuItemLabel>{children}</MenuItemLabel>
+      <MenuItemLabel className={classNames?.label}>{children}</MenuItemLabel>
       <View className={popup.indicator()}>
         <ItemIndicator>
           <View className={styles.radioDot()} />
@@ -292,7 +332,7 @@ function MenuSubContent({ className, ...props }: MenuSubContentProps) {
   );
 }
 
-function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) {
+function MenuSubTrigger({ children, className, classNames, ...props }: MenuSubTriggerProps) {
   const { open } = useSubContext();
 
   return (
@@ -300,8 +340,12 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
       className={cn(popup.item({ disabled: Boolean(props.disabled) }), className)}
       {...props}
     >
-      <MenuItemLabel variant="default">{children}</MenuItemLabel>
-      <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
+      <MenuItemLabel className={classNames?.label} variant="default">
+        {children}
+      </MenuItemLabel>
+      <View className={styles.chevron()}>
+        <View className={styles.chevronMark({ open: Platform.OS !== 'web' && open })} />
+      </View>
     </SubTrigger>
   );
 }

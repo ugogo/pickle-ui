@@ -21,15 +21,19 @@ const checkbox = tv({
   },
   variants: {
     invalid: {
-      true: { base: 'border-destructive/36 shadow-none' },
+      // The fill leaves the error's border uncovered, and follows its inner corners.
+      true: {
+        base: 'border-destructive shadow-none',
+        indicator: 'inset-0 rounded-[calc(var(--radius-xs)-1px)]',
+      },
     },
     size: {
       md: {
-        check: 'h-[9px] w-[5px] border-b-[1.5px] border-r-[1.5px]',
+        check: 'h-2.25 w-1.25 border-b-[1.5px] border-r-[1.5px]',
         minus: 'h-[1.5px] w-2',
       },
       sm: {
-        check: 'h-[7px] w-[4px] border-b-[1.25px] border-r-[1.25px]',
+        check: 'h-1.75 w-1 border-b-[1.25px] border-r-[1.25px]',
         minus: 'h-[1.25px] w-1.5',
       },
     },
@@ -41,10 +45,8 @@ const fieldSlots = field();
 
 // Stretches the box to a 44pt touch target, vertically only when a label already widens it.
 const boxHitSlop = { md: 13, sm: 15 } as const;
-const fieldHitSlop = {
-  md: { bottom: 13, top: 13 },
-  sm: { bottom: 15, top: 15 },
-} as const;
+// The label's line makes the row 20pt high at both sizes.
+const fieldHitSlop = { bottom: 12, top: 12 } as const;
 
 // The square the check is drawn in, wiped from left to right.
 const tickSize = { md: 12, sm: 10 } as const;
@@ -97,7 +99,7 @@ export function Checkbox({
         isLabelled && classNames?.field,
       )}
       disabled={disabled}
-      hitSlop={isLabelled ? fieldHitSlop[size] : boxHitSlop[size]}
+      hitSlop={isLabelled ? fieldHitSlop : boxHitSlop[size]}
       onPress={(event) => {
         onPress?.(event);
         setChecked(!isChecked);
@@ -112,6 +114,7 @@ export function Checkbox({
         disabled={disabled}
         indeterminate={indeterminate}
         invalid={invalid}
+        labelled={isLabelled}
         size={size}
       />
       {isLabelled ? (
@@ -131,6 +134,7 @@ export function CheckboxBox({
   disabled,
   indeterminate,
   invalid,
+  labelled = false,
   size,
   ...props
 }: Omit<React.ComponentProps<typeof View>, 'children'> & {
@@ -139,6 +143,7 @@ export function CheckboxBox({
   disabled: boolean;
   indeterminate: boolean;
   invalid: boolean;
+  labelled?: boolean;
   size: 'md' | 'sm';
 }) {
   const isFilled = checked && !indeterminate;
@@ -159,11 +164,14 @@ export function CheckboxBox({
 
   return (
     <View
-      className={cn(styles.base({ checked: isFilled, disabled, invalid, size }), className)}
+      className={cn(
+        styles.base({ checked: isFilled, disabled, invalid, labelled, size }),
+        className,
+      )}
       {...props}
     >
       <Animated.View
-        className={styles.indicator()}
+        className={styles.indicator({ invalid })}
         pointerEvents="none"
         style={{ opacity: fill }}
         testID="checkbox-fill"

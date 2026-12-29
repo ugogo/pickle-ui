@@ -13,7 +13,7 @@ import { field } from '../styles/field';
 const radioGroup = tv({
   extend: radioGroupStyles,
   slots: {
-    base: 'grid',
+    base: 'group/options grid',
     indicator: [
       'transition-[scale,opacity] duration-(--duration-short) ease-out-strong',
       'motion-reduce:transition-none',
@@ -22,8 +22,10 @@ const radioGroup = tv({
     ],
     item: [
       field.control,
-      'cursor-pointer transition-[border-color]',
-      'aria-invalid:border-destructive dark:aria-invalid:border-destructive/50',
+      field.innerShadow,
+      'transition-[border-color,box-shadow]',
+      'aria-invalid:border-destructive aria-invalid:shadow-none',
+      '[[data-disabled],[data-checked],[aria-invalid=true]]:inset-shadow-transparent',
     ],
   },
 });
@@ -48,8 +50,10 @@ function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
   }
 
   return (
-    <Field.Root render={<Field.Label className={field.controlLabel} data-slot="radio-label" />}>
-      <RadioGroupItemControl {...props} />
+    <Field.Root
+      render={<Field.Label className={field.controlLabel} data-slot="radio-group-label" />}
+    >
+      <RadioGroupItemControl labelled {...props} />
       <span>{label}</span>
     </Field.Root>
   );
@@ -57,22 +61,24 @@ function RadioGroupItem({ label, ...props }: RadioGroupItemProps) {
 
 function RadioGroupItemControl({
   className,
+  labelled = false,
   size = 'md',
   ...props
-}: Omit<RadioGroupItemProps, 'label'>) {
+}: Omit<RadioGroupItemProps, 'label'> & { labelled?: boolean }) {
   return (
     <RadioPrimitive.Root
       className={cn(
-        ({ checked }: RadioPrimitive.Root.State) => styles.item({ checked, size }),
+        ({ checked, disabled }: RadioPrimitive.Root.State) =>
+          styles.item({ checked, disabled, labelled, size }),
         className,
       )}
       data-size={size}
-      data-slot="radio"
+      data-slot="radio-group-item"
       {...props}
     >
       <RadioPrimitive.Indicator
         className={styles.indicator({ size })}
-        data-slot="radio-indicator"
+        data-slot="radio-group-indicator"
       />
     </RadioPrimitive.Root>
   );

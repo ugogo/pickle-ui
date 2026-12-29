@@ -4,13 +4,22 @@ import { Field } from '@base-ui/react/field';
 import { formStyles } from '@pickle-ui/core/styles/form';
 import * as React from 'react';
 
+import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { FormFieldContext, useFieldState } from './Form.context';
 import { FormDescription } from './FormDescription';
-import { FormError } from './FormError';
+import { FormErrorRegion } from './FormError';
 import { FormLabel } from './FormLabel';
 
-const styles = formStyles();
+const formField = tv({
+  extend: formStyles,
+  slots: {
+    // Its own gap, not the one of a fieldset around it.
+    field: 'group/form-field [--form-gap:--spacing(2)]',
+  },
+});
+
+const styles = formField();
 
 type FormFieldProps = Omit<React.ComponentProps<typeof Field.Root>, 'children'> & {
   children: React.ReactNode;
@@ -30,27 +39,21 @@ function FormField({
   ...props
 }: FormFieldProps) {
   const fieldState = useFieldState({ disabled, error, name: props.name });
-  const hasError = Boolean(fieldState.errorMessage);
-  // The last message, kept so it can fade out after the error clears.
-  const [lastError, setLastError] = React.useState(fieldState.errorMessage);
-  if (hasError && fieldState.errorMessage !== lastError) {
-    setLastError(fieldState.errorMessage);
-  }
 
   return (
     <Field.Root
       // Flex, not grid: a grid row can't shrink below 0, so the error's negative margin could not
       // close the gap above it while it leaves.
       className={cn(styles.field(), className)}
-      data-slot="field"
+      data-slot="form-field"
       disabled={fieldState.disabled}
       invalid={fieldState.invalid}
       {...props}
     >
       {label ? <FormLabel>{label}</FormLabel> : null}
-      <FormFieldContext.Provider value={fieldState}>{children}</FormFieldContext.Provider>
+      <FormFieldContext value={fieldState}>{children}</FormFieldContext>
       {description ? <FormDescription>{description}</FormDescription> : null}
-      {lastError ? <FormError match={hasError}>{lastError}</FormError> : null}
+      <FormErrorRegion message={fieldState.errorMessage} />
     </Field.Root>
   );
 }
@@ -63,7 +66,7 @@ function FormGroupField({
   children: React.ReactElement<Record<string, unknown>>;
   invalid?: boolean;
 }) {
-  const field = React.useContext(FormFieldContext);
+  const field = React.use(FormFieldContext);
 
   return field ? children : <Field.Root invalid={invalid} render={children} />;
 }

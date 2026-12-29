@@ -1,8 +1,8 @@
 import { tv } from '../tv';
 
 /**
- * Both packages extend it: ADR 0002. The web joins `base` and `label` on one element; React Native
- * puts `label` on the text, since a view passes no text style down.
+ * The web joins `base` and `label` on one element; React Native puts `label` on the text, since a
+ * view passes no text style down.
  */
 export const buttonStyles = tv({
   defaultVariants: { size: 'md', variant: 'default' },
@@ -54,7 +54,8 @@ export const buttonStyles = tv({
       destructive: {
         base: [
           'border-destructive bg-destructive shadow-destructive/24 shadow-xs',
-          'active:bg-destructive/90',
+          // Darker, not thinner: a lighter red takes white text under 4.5:1.
+          'active:bg-[color-mix(in_srgb,var(--color-destructive)_90%,black)]',
           'disabled:shadow-none',
         ],
         label: 'text-destructive-foreground',
@@ -68,7 +69,9 @@ export const buttonStyles = tv({
       outline: {
         base: [
           'border-input bg-popover shadow-xs',
-          'active:bg-accent/50',
+          // Mixed with the fill: a tint alone would show the surface under the button. The weight
+          // sits on the first color, the only place Uniwind reads it.
+          'active:bg-[color-mix(in_srgb,var(--color-popover)_98%,var(--color-foreground))]',
           'dark:bg-input/32 dark:active:bg-input/64',
           'disabled:shadow-none',
         ],
@@ -77,18 +80,23 @@ export const buttonStyles = tv({
       'outline-destructive': {
         base: [
           'border-input bg-popover shadow-xs',
-          'active:border-destructive/32 active:bg-destructive/4',
-          'dark:bg-input/32',
+          'active:border-destructive/32',
+          'active:bg-[color-mix(in_srgb,var(--color-popover)_96%,var(--color-destructive))]',
+          'dark:bg-input/32 dark:active:bg-destructive/8',
           'disabled:shadow-none',
         ],
         label: 'text-destructive-subtle-foreground',
       },
       secondary: {
-        base: 'bg-secondary active:bg-secondary/80 border-transparent',
+        // Not `secondary/80`: `secondary` is a tint, so a lower alpha would fade it on press.
+        base: 'bg-secondary active:bg-input border-transparent',
         label: 'text-secondary-foreground',
       },
       'secondary-destructive': {
-        base: 'bg-destructive-subtle active:bg-destructive-subtle/80 border-transparent',
+        base: [
+          'bg-destructive-subtle border-transparent',
+          'active:bg-destructive/16 dark:active:bg-destructive/28',
+        ],
         label: 'text-destructive-subtle-foreground',
       },
     },
@@ -96,7 +104,7 @@ export const buttonStyles = tv({
 });
 
 /**
- * Which ends of a button hold an icon next to a label, from `Children.toArray(children)`. An icon
+ * Which ends of a button hold an icon next to a label, from the list of its children. An icon
  * is an element without children (`<Button.Icon icon={IconPlus} />`); text, or an element wrapping
  * it (`<Text>Add</Text>`), is a label.
  */

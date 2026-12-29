@@ -44,6 +44,11 @@ const CASE_COLUMNS: {
     label: 'Error',
     props: { description: 'Shown on your profile.', error: 'Fix this before you save.' },
   },
+  {
+    key: 'disabled',
+    label: 'Disabled',
+    props: { description: 'Shown on your profile.', disabled: true },
+  },
 ];
 
 const CONTROL_ROWS = [

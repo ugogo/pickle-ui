@@ -6,6 +6,7 @@ export type {
   MenuGroupProps,
   MenuIconProps,
   MenuItemProps,
+  MenuLinkItemProps,
   MenuProps,
   MenuRadioGroupProps,
   MenuRadioItemProps,

@@ -11,6 +11,10 @@ import {
 
 import { composeRefs } from '../../lib/compose-refs';
 
+/** The props of a control the form binds: it holds the value, and the error sets `aria-invalid`. */
+type BoundProps<Props, Key extends string = 'value'> = Omit<Props, 'aria-invalid' | Key> &
+  Partial<Record<'aria-invalid' | Key, never>>;
+
 /** The props of an `Input` or a `Textarea` that its registration sets too. */
 type FieldInputProps<Element> = {
   disabled?: boolean;
@@ -25,10 +29,6 @@ type FieldStateOptions = {
   /** A message that replaces React Hook Form's. */
   error?: React.ReactNode;
   name?: string;
-};
-
-type WithoutAriaInvalid<Props> = Omit<Props, 'aria-invalid'> & {
-  'aria-invalid'?: never;
 };
 
 /**
@@ -99,9 +99,9 @@ function useFieldInput<Element extends HTMLInputElement | HTMLTextAreaElement>(
  * merges its own props with the enclosing `Form.Field`, `Form.Fieldset` and the form.
  */
 function useFieldState({ disabled, error, name }: FieldStateOptions) {
-  const field = React.useContext(FormFieldContext);
-  const fieldset = React.useContext(FormFieldsetContext);
-  const { control } = useFormMethods();
+  const field = React.use(FormFieldContext);
+  const fieldset = React.use(FormFieldsetContext);
+  const { control, formState: form } = useFormMethods();
 
   // `getFieldState` would also subscribe to the dirty, touched and validating
   // states, and React Hook Form sends the last one to every field.
@@ -114,7 +114,8 @@ function useFieldState({ disabled, error, name }: FieldStateOptions) {
   const fieldError: unknown = name ? get(formState.errors, name) : undefined;
 
   return {
-    disabled: Boolean(disabled || field?.disabled || fieldset?.disabled || formState.disabled),
+    // `form`, not `formState`, which stops following the form without a name.
+    disabled: Boolean(disabled || field?.disabled || fieldset?.disabled || form.disabled),
     errorMessage: error || getErrorMessage(fieldError),
     invalid: Boolean(error || fieldError),
     name,
@@ -176,7 +177,7 @@ function useFormMethods() {
 }
 
 function useRequiredFieldName(name?: string) {
-  const field = React.useContext(FormFieldContext);
+  const field = React.use(FormFieldContext);
   const fieldName = name ?? field?.name;
 
   if (!fieldName) {
@@ -196,4 +197,4 @@ export {
   useFieldToggle,
   useFieldValue,
 };
-export type { WithoutAriaInvalid };
+export type { BoundProps };

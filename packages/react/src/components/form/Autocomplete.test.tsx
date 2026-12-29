@@ -198,6 +198,19 @@ describe('Autocomplete', () => {
     expect(getInput()).toHaveValue('');
   });
 
+  it('hides the clear button beside an input it cannot empty', () => {
+    render(
+      <Autocomplete defaultValue="Apple" items={FRUITS} readOnly>
+        <Autocomplete.Input aria-label="Fruit" showClear />
+      </Autocomplete>,
+    );
+
+    // jsdom loads no stylesheet, so this checks what the class reads.
+    expect(getInput()).toHaveClass('peer');
+    expect(getInput().matches(':read-only')).toBe(true);
+    expect(screen.getByLabelText('Clear')).toHaveClass('peer-read-only:hidden');
+  });
+
   it('suggests grouped items under their label', () => {
     const groups = [
       { items: FRUITS, value: 'Fruits' },

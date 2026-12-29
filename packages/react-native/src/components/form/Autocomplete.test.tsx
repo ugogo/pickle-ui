@@ -209,6 +209,19 @@ describe('Autocomplete', () => {
     expect(screen.queryByRole('button', { name: 'Effacer' })).toBeNull();
   });
 
+  it.each([{ disabled: true }, { editable: false }, { readOnly: true }])(
+    'renders no clear button with %p',
+    async (props) => {
+      await render(
+        <Autocomplete defaultValue="Apple" items={FRUITS}>
+          <Autocomplete.Input accessibilityLabel="Fruit" showClear {...props} />
+        </Autocomplete>,
+      );
+
+      expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+    },
+  );
+
   it('stays closed while disabled', async () => {
     await renderFruits({ defaultOpen: true, disabled: true });
 

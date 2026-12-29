@@ -12,7 +12,7 @@ function FormDescription({ className, ...props }: FormDescriptionProps) {
   return (
     <Field.Description
       className={cn(styles.description(), className)}
-      data-slot="field-description"
+      data-slot="form-description"
       {...props}
     />
   );

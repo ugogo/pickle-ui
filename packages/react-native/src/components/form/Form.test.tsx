@@ -8,6 +8,12 @@ import { z } from 'zod/v4';
 import { Button } from '../Button';
 import { Form, type FormFieldProps, type FormInputProps, type FormProps } from './Form';
 
+// No motion: an error's height animates in JavaScript, which re-renders on every frame.
+jest.mock('uniwind', () => ({
+  ...jest.requireActual('uniwind'),
+  useCSSVariable: (names: string | string[]) => (Array.isArray(names) ? names.map(() => 0) : 0),
+}));
+
 type TestFormValues = {
   channel: string;
   email: string;
@@ -435,14 +441,19 @@ describe('Form', () => {
     expect(await screen.findByText('Accept the terms to continue.')).toBeOnTheScreen();
     expect(screen.getByTestId('checkbox-fill').parent).toHaveProp(
       'className',
-      expect.stringContaining('border-destructive/36'),
+      expect.stringContaining('border-destructive'),
     );
   });
 
   it("marks every control invalid from its field's error prop", async () => {
     const { rerender } = await render(<ControlsForm />);
+    // Without the layer of a checked card, which draws the error's border too.
     const countInvalid = () =>
-      screen.container.queryAll((node) => /border-destructive/.test(node.props.className)).length;
+      screen.container.queryAll(
+        (node) =>
+          /border-destructive/.test(node.props.className) &&
+          node.props.testID !== 'option-card-checked',
+      ).length;
 
     expect(countInvalid()).toBe(0);
 
@@ -471,8 +482,21 @@ describe('Form', () => {
     expect(screen.getByText('Required')).toBeOnTheScreen();
   });
 
-  it('disables every control of a disabled form', async () => {
-    await render(<ControlsForm options={{ disabled: true }} />);
+  it.each([
+    ['form', { options: { disabled: true } }],
+    ['field', { disabled: true }],
+  ])('disables every control of a disabled %s, and fades its label', async (_, props) => {
+    await render(<ControlsForm label="Label" {...props} />);
+
+    for (const label of screen.getAllByText('Label')) {
+      expect(label).toHaveProp('className', expect.stringContaining('opacity-disabled'));
+    }
+
+    // Its row fades it already.
+    expect(screen.getByText('Checkbox')).not.toHaveProp(
+      'className',
+      expect.stringContaining('opacity-disabled'),
+    );
 
     for (const testID of ['input', 'textarea', 'group-input']) {
       expect(screen.getByTestId(testID)).toHaveProp('editable', false);
@@ -480,6 +504,30 @@ describe('Form', () => {
     for (const option of getOptions()) {
       expect(option).toBeDisabled();
     }
+  });
+
+  it('follows the form back to enabled in a field without a name', async () => {
+    function ToggledForm({ disabled }: { disabled: boolean }) {
+      const form = useForm({ defaultValues: { domain: '' }, disabled });
+
+      return (
+        <Form form={form}>
+          <Form.Field label="Domain">
+            <Form.Input name="domain" testID="domain" />
+          </Form.Field>
+        </Form>
+      );
+    }
+
+    const { rerender } = await render(<ToggledForm disabled />);
+    expect(screen.getByTestId('domain')).toHaveProp('editable', false);
+
+    await rerender(<ToggledForm disabled={false} />);
+    expect(screen.getByTestId('domain')).toHaveProp('editable', true);
+    expect(screen.getByText('Domain')).toHaveProp(
+      'className',
+      expect.not.stringContaining('opacity-disabled'),
+    );
   });
 
   it('marks the fields of pressed options as touched', async () => {

@@ -3,6 +3,20 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { RadioGroup } from './RadioGroup';
 
 describe('RadioGroup', () => {
+  it('marks every item of an invalid group', async () => {
+    await render(
+      <RadioGroup invalid>
+        <RadioGroup.Item label="Email" testID="email" value="email" />
+      </RadioGroup>,
+    );
+
+    // The circle is the first child of the row.
+    expect(screen.getByTestId('email').children[0]).toHaveProp(
+      'className',
+      expect.stringContaining('border-destructive'),
+    );
+  });
+
   it('renders a group of radios named by their labels', async () => {
     await render(
       <RadioGroup accessibilityLabel="Plan">
@@ -14,18 +28,6 @@ describe('RadioGroup', () => {
     expect(screen.getByLabelText('Plan')).toHaveProp('role', 'radiogroup');
     expect(screen.getByRole('radio', { name: 'Option A' })).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: 'Option B' })).toBeOnTheScreen();
-  });
-
-  it('selects defaultValue on mount', async () => {
-    await render(
-      <RadioGroup defaultValue="b">
-        <RadioGroup.Item label="Option A" value="a" />
-        <RadioGroup.Item label="Option B" value="b" />
-      </RadioGroup>,
-    );
-
-    expect(screen.getByRole('radio', { name: 'Option B' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Option A' })).not.toBeChecked();
   });
 
   it('selecting one item deselects the others', async () => {

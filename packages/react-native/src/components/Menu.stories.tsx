@@ -10,9 +10,11 @@ import {
   IconUserPlus,
 } from '@tabler/icons-react-native';
 import * as React from 'react';
+import { View } from 'react-native';
 
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Menu, type MenuContentProps, type MenuItemProps } from './Menu';
+import { Text } from './Text';
 
 const meta = {
   component: Menu,
@@ -62,6 +64,32 @@ const ITEM_COLUMNS: { key: string; label: string; props: Partial<MenuItemProps> 
 ];
 
 const ITEM_ROWS = [{ key: 'items', label: 'Items' }];
+
+function LongLabelMenu() {
+  return (
+    <Story.Frame className="h-36 w-full max-w-md items-center pt-4">
+      {(portalProps) => (
+        <Menu open>
+          <Menu.Trigger variant="outline">Open</Menu.Trigger>
+          {/* Below the fold, the browser would flip it over its trigger, out of the frame. */}
+          <Menu.Content
+            align="center"
+            avoidCollisions={false}
+            className="w-52"
+            onInteractOutside={(event) => event.preventDefault()}
+            portalProps={portalProps}
+          >
+            <Menu.Item>
+              <Menu.Icon icon={IconUserPlus} />
+              Invite everyone in the organization
+              <Menu.Shortcut>⇧⌘I</Menu.Shortcut>
+            </Menu.Item>
+          </Menu.Content>
+        </Menu>
+      )}
+    </Story.Frame>
+  );
+}
 
 // The cells ignore presses and focus outside, or each menu that opens closes the one before it.
 function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>) {
@@ -271,6 +299,15 @@ export const Review: StoryDefinition = {
           rows={SIDE_ROWS}
           title="Side and alignment"
         />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <View className="gap-3">
+          <Text tone="muted" variant="small">
+            Long label
+          </Text>
+          <LongLabelMenu />
+        </View>
       </Story.Section>
     </Story.Layout>
   ),

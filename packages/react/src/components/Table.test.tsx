@@ -15,4 +15,47 @@ describe('Table', () => {
     expect(table).toHaveClass('table-fixed');
     expect(table.parentElement).toHaveClass('max-h-80');
   });
+
+  it('names its scrolling area with containerProps', () => {
+    render(
+      <Table containerProps={{ 'aria-label': 'Deployments', role: 'region', tabIndex: 0 }}>
+        <Table.Caption>Last 24 hours</Table.Caption>
+      </Table>,
+    );
+
+    expect(screen.getByRole('region', { name: 'Deployments' })).toHaveAttribute('tabindex', '0');
+    expect(screen.getByText('Last 24 hours')).toHaveClass('text-start');
+  });
+
+  it('renders each part as its own table element', () => {
+    render(
+      <Table>
+        <Table.Caption>Deployments</Table.Caption>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>Project</Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Atlas</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+        <Table.Footer>
+          <Table.Row>
+            <Table.Cell>1 project</Table.Cell>
+          </Table.Row>
+        </Table.Footer>
+      </Table>,
+    );
+
+    expect(screen.getAllByRole('rowgroup').map((group) => group.tagName)).toEqual([
+      'THEAD',
+      'TBODY',
+      'TFOOT',
+    ]);
+    expect(screen.getByRole('columnheader', { name: 'Project' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: 'Atlas' })).toHaveAttribute('data-slot', 'table-cell');
+    expect(screen.getAllByRole('row')).toHaveLength(3);
+  });
 });

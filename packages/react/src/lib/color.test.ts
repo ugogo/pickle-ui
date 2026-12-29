@@ -55,6 +55,15 @@ describe('parseColorString', () => {
     expect(parseColorString('hsb(120 100% 100% / 40%)')?.a).toBe(0.4);
   });
 
+  it.each([
+    ['#3b82f6', 0.4],
+    ['hsb(120, 100%, 100%)', 0.4],
+    ['#3b82f6ff', 1],
+    ['hsba(120, 100%, 100%, 1)', 1],
+  ])('gives %s, with a fallback alpha of 0.4, an alpha of %s', (text, alpha) => {
+    expect(parseColorString(text, 0.4)?.a).toBe(alpha);
+  });
+
   it('returns null for an unparseable string', () => {
     expect(parseColorString('definitely not a color')).toBeNull();
   });
@@ -62,6 +71,8 @@ describe('parseColorString', () => {
 
 describe('colorToString', () => {
   it.each([
+    ['hex', 1, '#3399cc'],
+    ['hex', 0.4, '#3399cc66'],
     ['hsl', 1, 'hsl(200, 60%, 50%)'],
     ['hsl', 0.4, 'hsla(200, 60%, 50%, 0.4)'],
     ['hsb', 1, 'hsb(200, 75%, 80%)'],

@@ -17,7 +17,7 @@ const tabs = tv({
     // shortcut: they show on a surface of another color; draw a mask when React Native has one.
     fade: ['pointer-events-none absolute inset-y-1.5 w-6', 'from-background to-transparent'],
     list: 'shrink',
-    tabLabel: 'font-sans',
+    tabLabel: 'shrink font-sans',
   },
   variants: {
     side: {
@@ -37,8 +37,9 @@ const TabSelectedContext = createContext(false);
 const TabStripContext = createContext<null | RefObject<TabStrip>>(null);
 const TabsOrientationContext = createContext<Orientation>('horizontal');
 
-// Half the gap between the 32pt tab and a 44pt touch target.
-const tabHitSlop = { bottom: 6, top: 6 };
+// Half the gap between the 32pt tab and a 44pt touch target. Sideways, half the gap between two
+// tabs, for a short label ("All").
+const tabHitSlop = { bottom: 6, left: 4, right: 4, top: 6 };
 
 export type TabsCountProps = React.ComponentProps<typeof View> & {
   children: React.ReactNode;
@@ -156,12 +157,14 @@ function TabsTab({
   ...props
 }: TabsTabProps) {
   const select = use(TabsSelectContext);
-  if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
-
-  const isActive = use(TabsValueContext) === value;
-  const isDisabled = Boolean(disabled);
+  const activeValue = use(TabsValueContext);
   const strip = use(TabStripContext);
   const tab = useRef<ViewInstance>(null);
+
+  if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
+
+  const isActive = activeValue === value;
+  const isDisabled = Boolean(disabled);
 
   useEffect(() => {
     if (!isActive || !strip) return;
@@ -186,7 +189,7 @@ function TabsTab({
       {...props}
     >
       <TabSelectedContext value={isActive}>
-        {labelText(children, cn(styles.tabLabel({ selected: isActive }), classNames?.label))}
+        {labelText(children, cn(styles.tabLabel({ selected: isActive }), classNames?.label), 1)}
       </TabSelectedContext>
     </Pressable>
   );

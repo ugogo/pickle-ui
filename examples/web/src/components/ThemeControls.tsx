@@ -58,7 +58,7 @@ export function ThemeControls() {
         <ColorPicker.Content>
           <ColorPicker.Area />
           <ColorPicker.HueSlider />
-          <ColorPicker.Input />
+          <ColorPicker.Input withoutAlpha />
         </ColorPicker.Content>
       </ColorPicker>
 

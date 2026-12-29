@@ -19,7 +19,6 @@ const bottomSheet = tv({
     closeButton: 'top-1',
     content: '',
     grabber: 'web:cursor-grab h-5 shrink-0 items-center pt-1.5',
-    grabberBar: 'bg-foreground/25 h-[5px] w-9 rounded-full',
     // A shorter top than the web's: the sheet's grabber sits above it.
     header: 'pt-1',
     panel: 'shrink',
@@ -120,7 +119,7 @@ function BottomSheetContent({
   ...props
 }: BottomSheetContentProps) {
   const { open, setOpen, snapPoints } = useBottomSheet('Content');
-  const background = useColorToken('popover');
+  const popover = useColorToken('popover');
   const { height: windowHeight, width: windowWidth } = useWindowDimensions();
   // Material sizes its sheet to the content, so on Android the content takes
   // the largest snap point's height; elsewhere it fills the sheet. Without snap
@@ -160,7 +159,8 @@ function BottomSheetContent({
 
   const sheet = (
     <ExpoBottomSheet
-      containerColor={background}
+      // In dark mode the token is a `color-mix()`, which React Native Web drops.
+      containerColor={Platform.OS === 'web' ? 'var(--popover)' : popover}
       // The parts pad themselves. On iOS the top clears the grabber drawn over
       // the content and, with the header's 4pt, matches the web header's 24px;
       // the web's grabber row is the same 20px, and Material's has its own.
@@ -174,7 +174,7 @@ function BottomSheetContent({
       {Platform.OS === 'web' ? (
         <>
           <View aria-hidden className={styles.grabber()} ref={keepWebSheetDraggable}>
-            <View className={styles.grabberBar()} />
+            <View className={styles.bar()} />
           </View>
           {content}
         </>
@@ -253,7 +253,7 @@ function BottomSheetRoot({
 }
 
 function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
-  return <Text accessibilityRole="header" className={cn(styles.title(), className)} {...props} />;
+  return <Text className={cn(styles.title(), className)} role="heading" {...props} />;
 }
 
 function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {

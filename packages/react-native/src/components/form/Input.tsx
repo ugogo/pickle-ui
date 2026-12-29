@@ -1,16 +1,15 @@
 import { inputStyles } from '@pickle-ui/core/styles/input';
-import { TextInput } from 'react-native';
+import { type TextInput } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { tv } from '../../lib/tv';
 import { field } from '../helpers/field';
+import { FieldTextInput } from '../helpers/FieldTextInput';
 
 const input = tv({
   extend: inputStyles,
   slots: {
-    // `text-[14px]` sets the size without `text-sm`'s line height, which
-    // pushes a single-line field's text off center on iOS.
-    base: 'font-sans text-[14px]',
+    base: 'font-sans text-field',
   },
   variants: {
     unstyled: {
@@ -46,11 +45,12 @@ export function Input({
   const { focus, frame } = field({ disabled, invalid });
 
   return (
-    <TextInput
+    <FieldTextInput
       accessibilityState={{ disabled }}
       className={cn(styles.base({ size, unstyled }), !unstyled && [frame(), focus()], className)}
       editable={editable && !disabled}
-      placeholderTextColorClassName="accent-muted-foreground/72"
+      placeholderTextColorClassName="accent-muted-foreground"
+      unstyled={unstyled}
       {...props}
     />
   );

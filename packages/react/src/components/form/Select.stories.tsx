@@ -31,6 +31,7 @@ type StoryDefinition = StoryObj<typeof meta>;
 type ThemeSelectStateProps = {
   disabled?: boolean;
   invalid?: boolean;
+  size?: 'lg' | 'md' | 'sm';
   triggerClassName?: string;
   value?: string;
 };
@@ -75,6 +76,35 @@ const POPUP_COLUMNS = [
 ];
 
 const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
+
+const SIZE_COLUMNS: { key: string; label: string; size: 'lg' | 'md' | 'sm' }[] = [
+  { key: 'sm', label: 'Small', size: 'sm' },
+  { key: 'md', label: 'Medium', size: 'md' },
+  { key: 'lg', label: 'Large', size: 'lg' },
+];
+
+const SIZE_ROWS = [{ key: 'select', label: 'Select' }];
+
+function LongLabelSelect() {
+  return (
+    // Opens upwards: below the fold, Base UI would flip it out of the frame.
+    <Story.Frame className="flex h-40 max-w-xs items-end px-4">
+      {(container) => (
+        <Select defaultValue="paris" modal={false} open>
+          <Select.Trigger aria-label="Time zone">
+            <Select.Value />
+          </Select.Trigger>
+          <Select.Content portalProps={{ container }} side="top">
+            <Select.Item value="paris">
+              Central European Standard Time, Paris, Madrid, Rome, Berlin
+            </Select.Item>
+            <Select.Item value="lisbon">Western European Time</Select.Item>
+          </Select.Content>
+        </Select>
+      )}
+    </Story.Frame>
+  );
+}
 
 function LongSelect() {
   return (
@@ -154,11 +184,19 @@ function SelectMatrixCell({ column, row }: ComponentMatrixCellProps<typeof STATE
   return <ThemeSelect {...column.props} invalid={row.key === 'invalid'} />;
 }
 
-function ThemeSelect({ disabled, invalid, triggerClassName, value }: ThemeSelectStateProps) {
+function SizeCell({ column }: ComponentMatrixCellProps<typeof SIZE_COLUMNS>) {
+  return <ThemeSelect size={column.size} value="system" />;
+}
+
+function ThemeSelect({ disabled, invalid, size, triggerClassName, value }: ThemeSelectStateProps) {
   return (
     <Select defaultValue={value} disabled={disabled}>
-      <Select.Label className="sr-only">Theme</Select.Label>
-      <Select.Trigger aria-invalid={invalid || undefined} className={triggerClassName}>
+      <Select.Trigger
+        aria-invalid={invalid || undefined}
+        aria-label="Theme"
+        className={triggerClassName}
+        size={size}
+      >
         <Select.Value placeholder="Theme" />
       </Select.Trigger>
       <Select.Content>
@@ -283,10 +321,15 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={PopupCell}
           cellClassName="p-0"
+          cellWidth="15rem"
           columns={POPUP_COLUMNS}
           rows={POPUP_ROWS}
           title="Popup"
         />
+      </Story.Section>
+
+      <Story.Section title="Sizes">
+        <Story.Matrix Cell={SizeCell} columns={SIZE_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
 
       <Story.Section title="Edge cases">
@@ -295,6 +338,12 @@ export const Review: StoryDefinition = {
             Long list
           </Text>
           <LongSelect />
+        </div>
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Long label
+          </Text>
+          <LongLabelSelect />
         </div>
       </Story.Section>
     </Story.Layout>

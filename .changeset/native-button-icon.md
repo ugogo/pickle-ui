@@ -6,4 +6,3 @@ Add `Button.Icon`, `Menu.Icon` and `InputGroup.Icon`: `<Button.Icon icon={IconPl
 
 - A `Button` icon next to a label sits 2px closer to the edge, as on the web.
 - The loading spinner of an `outline-destructive` `Button` takes the label's color, like the other variants'.
-- A loading `Button` hides its text and `Button.Icon`. Another child, such as a plain icon or a `Badge`, stays visible: use `Button.Icon`.

@@ -2,7 +2,7 @@ import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../tv';
 
-/** The flexbox and gap props of `Flex` and `Grid`. Both packages extend it: ADR 0002. */
+/** The flexbox and gap props of `Flex` and `Grid`. */
 export const layoutStyles = tv({
   variants: {
     align: {

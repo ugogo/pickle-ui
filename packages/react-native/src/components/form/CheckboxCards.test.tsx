@@ -1,13 +1,31 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { useForm } from 'react-hook-form';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { z } from 'zod/v4';
 
 import { CheckboxCards } from './CheckboxCards';
 import { Form } from './Form';
 
 describe('CheckboxCards', () => {
+  it('wraps the text of a fragment in the label', async () => {
+    await render(
+      <CheckboxCards>
+        <CheckboxCards.Item value="pro">
+          <>
+            Pro, {2} seats
+            <View testID="badge" />
+          </>
+        </CheckboxCards.Item>
+      </CheckboxCards>,
+    );
+
+    expect(screen.getByText('Pro, 2 seats')).toHaveProp(
+      'className',
+      expect.stringContaining('text-sm'),
+    );
+  });
+
   it('checks every card the user presses, and unchecks one pressed again', async () => {
     const onPress = jest.fn();
     const onValueChange = jest.fn();
@@ -91,19 +109,6 @@ describe('CheckboxCards', () => {
     );
     expect(opacities('option-card-checked')).toEqual([1, 0]);
     expect(opacities('checkbox-fill')).toEqual([1, 0]);
-  });
-
-  it('reaches 44pt with hitSlop', async () => {
-    await render(
-      <CheckboxCards>
-        <CheckboxCards.Item value="cheese">Cheese</CheckboxCards.Item>
-      </CheckboxCards>,
-    );
-
-    expect(screen.getByRole('checkbox', { name: 'Cheese' })).toHaveProp('hitSlop', {
-      bottom: 2,
-      top: 2,
-    });
   });
 });
 

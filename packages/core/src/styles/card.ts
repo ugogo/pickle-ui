@@ -1,6 +1,5 @@
 import { tv } from '../tv';
 
-/** Both packages use it: ADR 0002. */
 export const cardStyles = tv({
   slots: {
     base: [

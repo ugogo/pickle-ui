@@ -3,62 +3,75 @@ import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
-import { Text, type TextProps } from './Text';
 
 const alert = tv({
   slots: {
     action: [
-      'col-start-1 mt-2 flex items-center gap-1.5 self-start',
-      '[[data-slot=alert-icon]~&]:col-start-2',
-      'sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mt-0',
-      'sm:[[data-slot=alert-icon]~&]:col-start-3',
+      'mt-2 flex items-center gap-1.5',
+      '@sm:col-start-3 @sm:row-span-2 @sm:row-start-1 @sm:ms-3 @sm:mt-0',
+      '@sm:h-(--alert-action)',
     ],
-    base: [
-      'relative grid w-full grid-cols-[1fr] items-start gap-x-3 gap-y-0.5 rounded-xl',
-      'border px-3.5 py-3 text-sm',
-      'has-[>[data-slot=alert-icon]]:grid-cols-[auto_1fr]',
-      'sm:has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
-      'sm:has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
+    // A container, so the action sits by the width of the alert, not of the window.
+    base: '@container relative w-full rounded-xl border px-3.5 py-3 text-sm',
+    // An element can't query its own width: the root holds the grid. The columns of the icon and
+    // the action are empty without them, so these two hold the space beside the text.
+    content: [
+      'grid grid-cols-[auto_1fr] items-start gap-y-0.5 @sm:grid-cols-[auto_1fr_auto]',
+      '[:where(&>*)]:col-start-2',
+      // Without a description, the action centers on the title's line: 20px is that line.
+      '[--alert-action:auto] not-holds-description:[--alert-action:--spacing(5)]',
+      '@sm:not-holds-description:gap-y-0',
     ],
-    description: 'col-start-1 flex flex-col gap-2 text-sm [[data-slot=alert-icon]~&]:col-start-2',
+    description: [
+      'group/description text-muted-foreground flex flex-col gap-2 text-sm',
+      'text-pretty wrap-anywhere',
+    ],
     icon: [
-      'col-start-1 row-start-1 flex h-5 items-center',
+      'col-start-1 row-start-1 me-3 flex h-5 items-center text-(--alert-icon)',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
     ],
-    title: 'col-start-1 text-sm leading-5 font-medium [[data-slot=alert-icon]~&]:col-start-2',
+    title: 'text-sm leading-5 font-medium text-pretty wrap-anywhere',
   },
   variants: {
     // Replaces `flex`, which a clamp does nothing on.
-    truncate: { true: { description: 'line-clamp-1' } },
+    truncate: {
+      true: {
+        description: 'line-clamp-1 text-wrap break-all',
+        title: 'line-clamp-1 text-wrap break-all',
+      },
+    },
     variant: {
       default: {
-        base: 'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',
+        base: 'bg-card text-card-foreground [--alert-icon:var(--color-muted-foreground)]',
       },
       destructive: {
         base: [
           'border-destructive/32 bg-destructive-subtle text-foreground',
-          '*:data-[slot=alert-icon]:text-destructive',
+          '[--alert-icon:var(--color-destructive-subtle-foreground)]',
         ],
       },
       info: {
-        base: 'border-info/32 bg-info-subtle text-foreground *:data-[slot=alert-icon]:text-info',
+        base: [
+          'border-info/32 bg-info-subtle text-foreground',
+          '[--alert-icon:var(--color-info-subtle-foreground)]',
+        ],
       },
       success: {
         base: [
           'border-success/32 bg-success-subtle text-foreground',
-          '*:data-[slot=alert-icon]:text-success',
+          '[--alert-icon:var(--color-success-subtle-foreground)]',
         ],
       },
       warning: {
         base: [
           'border-warning/32 bg-warning-subtle text-foreground',
-          '*:data-[slot=alert-icon]:text-warning',
+          '[--alert-icon:var(--color-warning-subtle-foreground)]',
         ],
       },
     },
     weight: {
-      bold: { title: 'font-semibold' },
+      bold: { description: 'font-semibold', title: 'font-semibold' },
       normal: { title: 'font-normal' },
     },
   },
@@ -67,24 +80,26 @@ const alert = tv({
 const styles = alert();
 
 type AlertActionProps = React.ComponentProps<'div'>;
-type AlertDescriptionProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
+type AlertDescriptionProps = AlertTextProps & React.ComponentProps<'div'>;
 type AlertIconProps = React.ComponentProps<'div'>;
 type AlertProps = Pick<VariantProps<typeof alert>, 'variant'> & React.ComponentProps<'div'>;
-type AlertTitleProps = Omit<TextProps, 'as' | 'tone' | 'variant'>;
+type AlertTextProps = Pick<VariantProps<typeof alert>, 'weight'> & {
+  /** Cuts the text to one line, with an ellipsis. */
+  truncate?: boolean;
+};
+type AlertTitleProps = AlertTextProps & React.ComponentProps<'div'>;
 
 function AlertAction({ className, ...props }: AlertActionProps) {
   return <div className={cn(styles.action(), className)} data-slot="alert-action" {...props} />;
 }
 
-function AlertDescription({ className, truncate, ...props }: AlertDescriptionProps) {
+function AlertDescription({ className, truncate, weight, ...props }: AlertDescriptionProps) {
   return (
-    <Text
-      as="div"
-      className={cn(styles.description({ truncate }), className)}
+    <div
+      className={cn(styles.description({ truncate, weight }), className)}
       data-slot="alert-description"
-      tone="muted"
-      truncate={truncate}
-      variant="body"
+      data-truncate={truncate ? '' : undefined}
+      data-weight={weight}
       {...props}
     />
   );
@@ -101,25 +116,28 @@ function AlertIcon({ className, ...props }: AlertIconProps) {
   );
 }
 
-function AlertRoot({ className, variant = 'default', ...props }: AlertProps) {
+function AlertRoot({ children, className, variant = 'default', ...props }: AlertProps) {
   return (
     <div
       className={cn(styles.base({ variant }), className)}
       data-slot="alert"
       data-variant={variant}
       {...props}
-    />
+    >
+      <div className={styles.content()} data-slot="alert-content">
+        {children}
+      </div>
+    </div>
   );
 }
 
-function AlertTitle({ className, weight, ...props }: AlertTitleProps) {
+function AlertTitle({ className, truncate, weight, ...props }: AlertTitleProps) {
   return (
-    <Text
-      as="div"
-      className={cn(styles.title({ weight }), className)}
+    <div
+      className={cn(styles.title({ truncate, weight }), className)}
       data-slot="alert-title"
-      variant="body"
-      weight={weight}
+      data-truncate={truncate ? '' : undefined}
+      data-weight={weight}
       {...props}
     />
   );

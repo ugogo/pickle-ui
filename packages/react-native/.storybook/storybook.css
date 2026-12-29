@@ -20,6 +20,7 @@
 /* A `Review` draws modal dialogs open, whose lock would stop the page from scrolling and taking
    presses. `Story.Layout` stops its wheel listener. */
 body:has(#story-review) {
+  position: static !important;
   overflow: visible !important;
   pointer-events: auto !important;
 }
@@ -28,6 +29,20 @@ body:has(#story-review) {
 #story-review * {
   transition: none !important;
   animation: none !important;
+}
+
+/* A `Story.SheetFrame` holds the sheet Expo UI sizes to the window, at the end of its entrance. */
+#story-review [data-expo-ui-bottom-sheet] {
+  height: 100%;
+}
+
+#story-review [data-expo-ui-bottom-sheet-panel] {
+  transform: none !important;
+  max-height: 85%;
+}
+
+#story-review [data-testid='expo-ui-bottom-sheet-overlay'] {
+  opacity: 1 !important;
 }
 
 /* A docs page stays light, and the theme reaches its examples only. */

@@ -1,6 +1,7 @@
 'use client';
 
 import { Select as SelectPrimitive } from '@base-ui/react/select';
+import { inputStyles } from '@pickle-ui/core/styles/input';
 import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler/icons-react';
 import * as React from 'react';
 
@@ -13,9 +14,12 @@ import { touch } from '../styles/touch';
 const select = tv({
   slots: {
     // The list scrolls, not the popup, as in coss: Base UI shows the scroll arrows from the list.
-    content: [popup.content(), 'relative min-w-36 overflow-hidden'],
+    content: [popup.content(), 'relative max-w-(--available-width) min-w-36 overflow-hidden'],
     item: [popup.itemIcons(), 'pe-8'],
-    itemText: 'has-[>svg]:flex has-[>svg]:items-center has-[>svg]:gap-2',
+    itemText: [
+      'min-w-0 wrap-break-word',
+      'has-[>svg]:flex has-[>svg]:items-center has-[>svg]:gap-2',
+    ],
     list: 'max-h-(--available-height) scroll-py-6 overflow-y-auto p-1',
     positioner: 'z-50',
     scrollDownButton: [
@@ -30,11 +34,11 @@ const select = tv({
     ],
     trigger: [
       field.frame,
-      'relative flex h-8 w-full min-w-0 items-center justify-between gap-1.5 px-2.5',
+      'relative flex min-w-0 items-center justify-between gap-1.5',
       'whitespace-nowrap',
       touch.target,
       'data-placeholder:text-muted-foreground',
-      'data-popup-open:border-ring/50',
+      'not-field-invalid:data-popup-open:border-ring/50',
       'data-disabled:cursor-not-allowed',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
@@ -57,6 +61,8 @@ const select = tv({
 });
 
 const styles = select();
+/** The height, padding and width of an `Input` of the same size. */
+const inputSize = inputStyles();
 
 type SelectContentProps = Pick<
   React.ComponentProps<typeof SelectPrimitive.Positioner>,
@@ -80,7 +86,10 @@ type SelectProps<
   Multiple extends boolean | undefined = false,
 > = SelectPrimitive.Root.Props<Value, Multiple>;
 type SelectSeparatorProps = React.ComponentProps<typeof SelectPrimitive.Separator>;
-type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger>;
+type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> & {
+  /** Its height and padding, those of an `Input` of the same size. */
+  size?: 'lg' | 'md' | 'sm';
+};
 
 type SelectValueProps = React.ComponentProps<typeof SelectPrimitive.Value>;
 
@@ -124,6 +133,7 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           className={cn(styles.content({ position }), className)}
+          data-position={position}
           data-slot="select-content"
           {...props}
         >
@@ -214,10 +224,11 @@ function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   );
 }
 
-function SelectTrigger({ children, className, ...props }: SelectTriggerProps) {
+function SelectTrigger({ children, className, size = 'md', ...props }: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
-      className={cn(styles.trigger(), className)}
+      className={cn(styles.trigger(), inputSize.base({ size }), className)}
+      data-size={size}
       data-slot="select-trigger"
       {...props}
     >

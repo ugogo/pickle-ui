@@ -1,7 +1,7 @@
 import { tv } from '../tv';
 import { textFieldStyles } from './field';
 
-/** Both packages extend it: ADR 0002. The frame is in `fieldStyles`. */
+/** The frame is in `fieldStyles`. */
 export const textareaStyles = tv({
   extend: textFieldStyles,
   slots: {

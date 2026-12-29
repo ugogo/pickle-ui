@@ -160,7 +160,6 @@ describe('Form', () => {
     ['Form.Input', Form.Input],
     ['Form.Textarea', Form.Textarea],
     ['Form.InputGroup.Input', Form.InputGroup.Input],
-    ['Form.InputGroup.Textarea', Form.InputGroup.Textarea],
   ] as [string, React.ElementType][])(
     'runs the handlers and fills the ref passed to %s',
     async (_, Control) => {
@@ -559,26 +558,6 @@ describe('Form', () => {
       );
     }
 
-    it('binds the textarea of a group to the field', () => {
-      function NoteForm() {
-        const form = useForm({ defaultValues: { note: 'Hello' } });
-
-        return (
-          <Form form={form}>
-            <Form.Field label="Note" name="note">
-              <Form.InputGroup>
-                <Form.InputGroup.Textarea />
-              </Form.InputGroup>
-            </Form.Field>
-          </Form>
-        );
-      }
-
-      render(<NoteForm />);
-
-      expect(screen.getByRole('textbox', { name: 'Note' })).toHaveValue('Hello');
-    });
-
     it('submits each input under its own name', async () => {
       const handleSubmit = vi.fn();
       render(<NameForm onSubmit={handleSubmit} />);
@@ -623,6 +602,29 @@ describe('Form', () => {
         'aria-invalid',
       );
     });
+  });
+
+  it('takes no value of its own on a bound control', () => {
+    const props = [
+      // @ts-expect-error the form holds it
+      <Form.Autocomplete key="autocomplete" value="a" />,
+      // @ts-expect-error the form holds it
+      <Form.Checkbox checked key="checkbox" />,
+      // @ts-expect-error the form holds it
+      <Form.CheckboxGroup key="checkbox-group" value={['a']} />,
+      // @ts-expect-error the form holds it
+      <Form.Input key="input" value="a" />,
+      // @ts-expect-error the form holds it
+      <Form.InputGroup.Input key="group" value="a" />,
+      // @ts-expect-error the form holds it
+      <Form.RadioCards key="radio-cards" value="a" />,
+      // @ts-expect-error the form holds it
+      <Form.Select key="select" value="a" />,
+      // The value a checked switch submits, not its state.
+      <Form.Switch key="switch" value="yes" />,
+    ];
+
+    expect(props).toHaveLength(8);
   });
 
   describe('Form.Fieldset', () => {
@@ -679,7 +681,7 @@ describe('Form', () => {
 
       const group = screen.getByRole('group', { name: 'Grocery list' });
 
-      expect(group).toHaveAttribute('data-slot', 'fieldset');
+      expect(group).toHaveAttribute('data-slot', 'form-fieldset');
       const ids = ['Flour', 'Eggs', 'salt', 'sugar'].map(
         (name) => within(group).getByRole('checkbox', { name }).id,
       );
@@ -706,6 +708,35 @@ describe('Form', () => {
         'For the week. Pick one.',
       );
       expect(screen.getByRole('group', { name: 'Choices' })).not.toHaveAccessibleDescription();
+    });
+
+    it('shows its error and the ones of its fields in live regions that wait for them', () => {
+      function ContactForm({ error }: { error?: string }) {
+        const form = useForm({ defaultValues: { email: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Fieldset error={error} legend="Contact">
+              <Form.Field error={error} label="Email" name="email">
+                <Form.Input />
+              </Form.Field>
+            </Form.Fieldset>
+          </Form>
+        );
+      }
+
+      const { container, rerender } = render(<ContactForm />);
+      const [fieldRegion, fieldsetRegion] = container.querySelectorAll('[aria-live=polite]');
+
+      expect(fieldRegion).toBeEmptyDOMElement();
+      expect(fieldsetRegion).toBeEmptyDOMElement();
+
+      rerender(<ContactForm error="Taken" />);
+
+      expect(fieldRegion).toHaveTextContent('Taken');
+      expect(fieldRegion.firstChild).toHaveAttribute('data-slot', 'form-error');
+      expect(fieldsetRegion).toHaveTextContent('Taken');
+      expect(fieldsetRegion.firstChild).toHaveAttribute('data-slot', 'form-fieldset-error');
     });
 
     it('shows the own error of an array whose rows are registered', async () => {
@@ -1006,6 +1037,27 @@ describe('Form', () => {
       render(<CustomForm />);
 
       expect(screen.getByRole('textbox', { name: 'Code' })).toHaveAttribute('id', 'invite-code');
+    });
+
+    it('follows the form back to enabled in a fieldset without a name', () => {
+      function ToggledForm({ disabled }: { disabled: boolean }) {
+        const form = useForm({ defaultValues, disabled });
+
+        return (
+          <Form form={form}>
+            <Form.Fieldset legend="Contact">
+              <Form.Input aria-label="Email" name="email" />
+            </Form.Fieldset>
+          </Form>
+        );
+      }
+
+      const { rerender } = render(<ToggledForm disabled />);
+      expect(screen.getByRole('group', { name: 'Contact' })).toBeDisabled();
+
+      rerender(<ToggledForm disabled={false} />);
+      expect(screen.getByRole('group', { name: 'Contact' })).toBeEnabled();
+      expect(screen.getByRole('textbox', { name: 'Email' })).toBeEnabled();
     });
 
     it('disables every control of a disabled form', () => {

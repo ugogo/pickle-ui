@@ -9,13 +9,19 @@ import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 import { Text } from '../Text';
 import { FormFieldsetContext, useFieldState } from './Form.context';
+import { FormErrorRegion } from './FormError';
 
 const formFieldset = tv({
   extend: formStyles,
   slots: {
     // Browsers size a fieldset to its content at least. Rows sit as close to the legend as a
     // control to its label; whole fields need more room.
-    base: 'grid min-w-0 gap-2 has-[>[data-slot=field]]:gap-4',
+    // Flex, not grid, for the same reason as `FormField`.
+    base: [
+      'flex min-w-0 flex-col gap-(--form-gap)',
+      // A variable, so a `gap-*` in `className` wins. The error reads it too.
+      '[--form-gap:--spacing(2)] holds-form-fields:[--form-gap:--spacing(4)]',
+    ],
     legend: field.label,
   },
 });
@@ -59,27 +65,32 @@ function FormFieldset({
   return (
     <Fieldset.Root
       className={cn(styles.base(), className)}
-      data-slot="fieldset"
+      data-slot="form-fieldset"
       disabled={fieldState.disabled}
       {...props}
       aria-describedby={describedBy.filter(Boolean).join(' ') || undefined}
     >
       {legend ? (
-        <Fieldset.Legend className={styles.legend()} data-slot="fieldset-legend">
+        <Fieldset.Legend className={styles.legend()} data-slot="form-fieldset-legend">
           {legend}
         </Fieldset.Legend>
       ) : null}
-      <FormFieldsetContext.Provider value={fieldState}>{children}</FormFieldsetContext.Provider>
+      <FormFieldsetContext value={fieldState}>{children}</FormFieldsetContext>
       {description ? (
-        <Text className={styles.description()} data-slot="fieldset-description" id={descriptionId}>
+        <Text
+          className={styles.description()}
+          data-slot="form-fieldset-description"
+          id={descriptionId}
+        >
           {description}
         </Text>
       ) : null}
-      {hasError ? (
-        <Text as="div" className={styles.error()} data-slot="fieldset-error" id={errorId}>
-          {fieldState.errorMessage}
-        </Text>
-      ) : null}
+      <FormErrorRegion
+        data-slot="form-fieldset-error"
+        id={errorId}
+        message={fieldState.errorMessage}
+        standalone
+      />
     </Fieldset.Root>
   );
 }

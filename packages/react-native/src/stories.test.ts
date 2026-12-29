@@ -8,22 +8,19 @@ import { basename, join } from 'node:path';
 
 const web = join(__dirname, '../../react/src');
 
-const NO_TEXTAREA = 'Native has no `InputGroup.Textarea`.';
-
 /** The examples one platform has and the other doesn't, and why. */
 const EXCEPTIONS: Record<string, Record<string, string>> = {
   Badge: { AsLink: 'Native has no `render`.' },
-  BottomSheet: {
-    Review: 'Expo UI portals its web sheet to `body`, so no frame can draw one open.',
-  },
   Button: { AsLink: 'Native has no `render`.' },
-  Card: { AsLink: 'Native has no `render`.' },
+  Card: {
+    AsLink: 'Native has no `render`.',
+    Review: 'Native has no hover, all the web one draws.',
+  },
   Form: {
     Fieldsets: 'Native has no `Form.Fieldset`.',
     SlowSubmit: 'Native guards the return key, which a loading button blocks on the web.',
   },
   Grid: { EqualHeight: 'Native has no CSS grid, so equal heights take `flex-1` on each item.' },
-  InputGroup: { WithTextarea: NO_TEXTAREA },
   Text: { Nested: "A nested `Text` inherits its parent's style on native only." },
 };
 
@@ -36,10 +33,15 @@ const RIGHT_TO_LEFT = 'A native app flips as a whole, through `I18nManager`.';
 /** The texts one platform shows and the other doesn't, in the stories both have, and why. */
 const TEXT_EXCEPTIONS: Record<string, Record<string, string>> = {
   Autocomplete: { Hover: NO_HOVER },
+  Badge: {
+    'As a link': 'Native has no `render`.',
+    Hover: NO_HOVER,
+    Variants: 'The native section has one matrix, so no title.',
+  },
   Button: {
-    'Edge cases': '`hitSlop` draws nothing.',
     Focus: NO_FOCUS_RING,
     Hover: NO_HOVER,
+    'Subscribe to the weekly report': 'The web button never cuts its label.',
     'Touch hit area': '`hitSlop` draws nothing.',
   },
   Checkbox: { Focus: NO_FOCUS_RING },
@@ -53,7 +55,6 @@ const TEXT_EXCEPTIONS: Record<string, Record<string, string>> = {
   Form: {
     'Checkbox group': 'Native has no `CheckboxGroup`.',
     Designer: 'Native has no `Select`.',
-    Disabled: 'A native `Form.Field` has no `disabled`.',
     'Email me about new features and releases': 'Native has no `Switch`.',
     Engineer: 'Native has no `Select`.',
     Manager: 'Native has no `Select`.',
@@ -64,16 +65,8 @@ const TEXT_EXCEPTIONS: Record<string, Record<string, string>> = {
     'Select a role': 'Native has no `Select`.',
   },
   Input: { Hover: NO_HOVER },
-  InputGroup: {
-    Draft: NO_TEXTAREA,
-    Hover: NO_HOVER,
-    Message: NO_TEXTAREA,
-    Send: NO_TEXTAREA,
-    Textarea: NO_TEXTAREA,
-    'Write a message…': NO_TEXTAREA,
-  },
+  InputGroup: { Hover: NO_HOVER },
   Menu: {
-    'Edge cases': RIGHT_TO_LEFT,
     Highlighted: 'Native highlights the item under the finger only: `Pressed`.',
     Left: 'A native menu opens above or below its trigger.',
     Pressed: 'The web highlights the item under the pointer: `Highlighted`.',
@@ -84,7 +77,6 @@ const TEXT_EXCEPTIONS: Record<string, Record<string, string>> = {
     '.0 fixes a bug.': NO_LONG_POPOVER,
     '30 updates, newest first.': NO_LONG_POPOVER,
     Changelog: NO_LONG_POPOVER,
-    'Edge cases': NO_LONG_POPOVER,
     Left: 'A native popover opens above or below its trigger.',
     'Long content': NO_LONG_POPOVER,
     Right: 'A native popover opens above or below its trigger.',

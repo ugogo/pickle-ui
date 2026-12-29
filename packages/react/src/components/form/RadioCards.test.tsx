@@ -9,6 +9,20 @@ import { Form } from './Form';
 import { RadioCards } from './RadioCards';
 
 describe('RadioCards', () => {
+  it('draws no hover or press look on a read-only card', () => {
+    render(
+      <RadioCards>
+        <RadioCards.Item readOnly value="cat">
+          Cat
+        </RadioCards.Item>
+        <RadioCards.Item value="dog">Dog</RadioCards.Item>
+      </RadioCards>,
+    );
+
+    expect(screen.getByRole('radio', { name: 'Dog' }).className).toMatch(/hover:|active:/);
+    expect(screen.getByRole('radio', { name: 'Cat' }).className).not.toMatch(/hover:|active:/);
+  });
+
   it('names the group and each card from its text', () => {
     render(
       <RadioCards aria-label="Species">
@@ -67,23 +81,6 @@ describe('RadioCards', () => {
     expect(cat).toHaveAttribute('data-unchecked');
   });
 
-  it('renders its parts with their slots, the card being the radio', () => {
-    const { container } = render(
-      <RadioCards className="grid-cols-2" defaultValue="pro">
-        <RadioCards.Item className="items-center" value="pro">
-          <RadioCards.Indicator />
-          Pro
-        </RadioCards.Item>
-      </RadioCards>,
-    );
-    const card = screen.getByRole('radio', { name: 'Pro' });
-
-    expect(container.querySelector('[data-slot=radio-cards]')).toHaveClass('grid', 'grid-cols-2');
-    expect(card).toHaveAttribute('data-slot', 'radio-card');
-    expect(card).toHaveClass('items-center');
-    expect(card.querySelector('[data-slot=radio-card-indicator]')).toHaveAttribute('data-checked');
-  });
-
   it('keeps the indicator mounted while unchecked, so its circle shows', () => {
     render(
       <RadioCards>
@@ -95,7 +92,7 @@ describe('RadioCards', () => {
     );
 
     expect(
-      screen.getByRole('radio').querySelector('[data-slot=radio-card-indicator]'),
+      screen.getByRole('radio').querySelector('[data-slot=radio-cards-indicator]'),
     ).toHaveAttribute('data-unchecked');
   });
 });

@@ -42,6 +42,8 @@ export function SignUpForm() {
 }
 ```
 
+- A `Form` control takes no `value` or `checked` of its own: the form holds it.
+  Set `defaultValues` in `useForm`, and call `form.setValue`.
 - `Form.Field` takes `label`, `description` and `error`. It shows the value's
   validation error under the control.
 - A `Form.Switch` or `Form.Checkbox` brings its own `label`, so its `Form.Field`
@@ -138,7 +140,7 @@ checkbox: its children are free, and `className` lays the cards out.
 
 ## Input group
 
-An input with an addon is a `Form.InputGroup`. Its `Input` and `Textarea` are
+An input with an addon is a `Form.InputGroup`. Its `Input` is
 bound like `Form.Input`, and the group draws their frame. Its parts show in the
 order you write them:
 
@@ -152,9 +154,7 @@ order you write them:
 ```
 
 - `align` on `Addon` sets its padding: `inline-start` (the default) before the
-  input, `inline-end` after it, `block-start` and `block-end` on a line of its own.
-- `Button` goes at either end of the input. Put a button above or below it in an
-  `Addon`.
+  input, `inline-end` after it. `Button` takes the same values, `inline-end` by default.
 - Two inputs in one group have no line between them. Add `border-s` to the second.
 
 ## Fieldset
@@ -175,6 +175,8 @@ a group named by its `legend`:
 
 - A control with its own `label` or `aria-label` (a row of checkboxes, the inputs
   of one `Form.InputGroup`, a stepper) goes in the fieldset without a `Form.Field`.
+  It turns red but shows no message: pass it as the fieldset's `error`,
+  `errors.firstName?.message ?? errors.lastName?.message`, from `form.formState`.
 - `name` shows the error of a value the whole group edits, such as an array.
   `description` and `error` work as on `Form.Field`.
 - `disabled` disables every `Form.Field` and `Form` control in it. A plain

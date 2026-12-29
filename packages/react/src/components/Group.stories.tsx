@@ -5,7 +5,8 @@ import { IconChevronDown, IconGitFork, IconZoomIn, IconZoomOut } from '@tabler/i
 import { cn } from '../lib/utils';
 import { Badge } from './Badge';
 import { Button } from './Button';
-import { Input } from './form/Input';
+import { Autocomplete } from './form/Autocomplete';
+import { Input, type InputProps } from './form/Input';
 import { Group } from './Group';
 import { type ComponentMatrixCellProps, hitAreaClassName, Story } from './helpers/Story';
 
@@ -21,12 +22,12 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const STATE_COLUMNS = [
+const BUTTON_COLUMNS = [
   { key: 'default', label: 'Default' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
-const PATTERN_ROWS = [
+const BUTTON_ROWS = [
   {
     key: 'vertical',
     label: 'Vertical',
@@ -35,6 +36,16 @@ const PATTERN_ROWS = [
     key: 'split',
     label: 'Split button',
   },
+];
+
+const FIELD_COLUMNS: { key: string; label: string; props: InputProps }[] = [
+  { key: 'default', label: 'Default', props: {} },
+  { key: 'focus', label: 'Focus', props: { className: 'pseudo-focus-visible' } },
+  { key: 'invalid', label: 'Invalid', props: { 'aria-invalid': true } },
+  { key: 'disabled', label: 'Disabled', props: { disabled: true } },
+];
+
+const FIELD_ROWS = [
   {
     key: 'two-inputs',
     label: 'Two inputs',
@@ -43,9 +54,14 @@ const PATTERN_ROWS = [
     key: 'with-text',
     label: 'With text',
   },
+  {
+    key: 'with-text-lg',
+    label: 'With text, large',
+  },
+  { key: 'autocomplete', label: 'Autocomplete' },
 ];
 
-function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
+function ButtonsCell({ column, row }: ComponentMatrixCellProps) {
   const isDisabled = column.key === 'disabled';
 
   if (row.key === 'vertical') {
@@ -54,7 +70,7 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
         <Button aria-label="Zoom in" size="icon" variant="outline">
           <Button.Icon icon={IconZoomIn} />
         </Button>
-        <Group.Separator orientation="horizontal" />
+        <Group.Separator />
         <Button aria-label="Zoom out" disabled={isDisabled} size="icon" variant="outline">
           <Button.Icon icon={IconZoomOut} />
         </Button>
@@ -62,41 +78,61 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
     );
   }
 
-  if (row.key === 'split') {
+  return (
+    <Group aria-label="Repository actions">
+      <Button disabled={isDisabled} variant="outline">
+        <Button.Icon icon={IconGitFork} />
+        Fork
+        <Badge variant="secondary">48</Badge>
+      </Button>
+      <Group.Separator />
+      <Button aria-label="Fork options" size="icon" variant="outline">
+        <Button.Icon icon={IconChevronDown} />
+      </Button>
+    </Group>
+  );
+}
+
+function FieldsCell({ column, row }: ComponentMatrixCellProps<typeof FIELD_COLUMNS>) {
+  const { props } = column;
+
+  if (row.key === 'two-inputs') {
     return (
-      <Group aria-label="Repository actions">
-        <Button disabled={isDisabled} variant="outline">
-          <Button.Icon icon={IconGitFork} />
-          Fork
-          <Badge variant="secondary">48</Badge>
-        </Button>
+      <Group aria-label="Full name" className="w-full">
+        <Input aria-label="First name" placeholder="First name" />
         <Group.Separator />
-        <Button aria-label="Fork options" size="icon" variant="outline">
-          <Button.Icon icon={IconChevronDown} />
+        <Input aria-label="Last name" placeholder="Last name" {...props} />
+      </Group>
+    );
+  }
+
+  if (row.key === 'autocomplete') {
+    return (
+      <Group aria-label="Search" className="w-full">
+        <Group.Text>In</Group.Text>
+        <Group.Separator />
+        <Autocomplete>
+          <Autocomplete.Input aria-label="Repository" placeholder="pickle-ui" {...props} />
+        </Autocomplete>
+        <Group.Separator />
+        <Button disabled={column.key === 'disabled'} variant="outline">
+          Search
         </Button>
       </Group>
     );
   }
 
-  if (row.key === 'with-text') {
-    return (
-      <Group aria-label="Website" className="w-full max-w-xs">
-        <Group.Text>https://</Group.Text>
-        <Group.Separator />
-        <Input aria-label="Domain" disabled={isDisabled} placeholder="example.com" />
-        <Group.Separator />
-        <Button disabled={isDisabled} variant="outline">
-          Visit
-        </Button>
-      </Group>
-    );
-  }
+  const size = row.key === 'with-text-lg' ? 'lg' : 'md';
 
   return (
-    <Group aria-label="Full name" className="w-full max-w-xs">
-      <Input aria-label="First name" placeholder="First name" />
+    <Group aria-label="Username" className="w-full">
+      <Group.Text>@</Group.Text>
       <Group.Separator />
-      <Input aria-label="Last name" disabled={isDisabled} placeholder="Last name" />
+      <Input aria-label="Username" placeholder="ada" size={size} {...props} />
+      <Group.Separator />
+      <Button disabled={column.key === 'disabled'} size={size} variant="outline">
+        Save
+      </Button>
     </Group>
   );
 }
@@ -127,14 +163,22 @@ export const WithInput: StoryDefinition = {
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Group">
+    <Story.Layout className="max-w-6xl" title="Group">
       <Story.Section title="Variants and states">
         <Story.Matrix
-          Cell={GroupMatrixCell}
+          Cell={ButtonsCell}
           cellClassName="justify-start"
-          cellWidth="18rem"
-          columns={STATE_COLUMNS}
-          rows={PATTERN_ROWS}
+          cellWidth="14rem"
+          columns={BUTTON_COLUMNS}
+          rows={BUTTON_ROWS}
+          title="Buttons"
+        />
+        <Story.Matrix
+          Cell={FieldsCell}
+          cellWidth="14rem"
+          columns={FIELD_COLUMNS}
+          rows={FIELD_ROWS}
+          title="Fields"
         />
       </Story.Section>
 

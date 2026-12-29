@@ -1,22 +1,20 @@
 import { tv } from '../tv';
 
-/**
- * The look of `Dialog` and `AlertDialog`. Both packages extend it: ADR 0002. The web joins `panel`
- * and `panelContent` on one element.
- */
+/** The look of `Dialog` and `AlertDialog`. The web joins `panel` and `panelContent` on one element. */
 export const dialogStyles = tv({
   slots: {
     backdrop: 'inset-0 bg-black/32',
     closeButton: 'absolute inset-e-3 top-3',
     description: 'text-muted-foreground text-body',
-    footer: 'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
+    footer: 'flex flex-row flex-wrap justify-end gap-2',
     header: 'flex flex-col gap-1.5',
     // Pulled out and padded back, so the panel doesn't clip the focus outline of a field in it.
     panel: '-mx-6 -my-1',
     panelContent: 'px-6 py-1',
     popup: [
-      'border-border bg-popover text-popover-foreground flex w-full flex-col gap-4',
-      'rounded-2xl border p-6 shadow-lg/5',
+      'bg-popover text-popover-foreground flex w-full flex-col gap-4',
+      // Darker than `border`, which would read as a pale line between the popup and the backdrop.
+      'dark:border-border rounded-2xl border border-black/20 p-6 shadow-lg/5',
     ],
     // Repeats the popup's color: a React Native view passes none down.
     title: [

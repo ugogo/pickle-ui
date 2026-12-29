@@ -145,7 +145,6 @@ export const Default: StoryDefinition = {
       },
       resolver: zodResolver(schema),
     });
-
     const { errors } = form.formState;
 
     return (

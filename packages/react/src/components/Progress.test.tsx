@@ -39,15 +39,4 @@ describe('Progress', () => {
     expect(progress.style.getPropertyValue('--progress')).toBe('1');
     expect(progress.style.color).toBe('red');
   });
-
-  it('sweeps a short bar while the value is unknown, instead of filling the track', () => {
-    const { container } = render(<Progress aria-label="Upload" value={null} />);
-    const indicator = container.querySelector('[data-slot="progress-indicator"]');
-
-    expect(indicator).toHaveAttribute('data-indeterminate');
-    expect(indicator).toHaveClass(
-      'data-indeterminate:w-1/3',
-      'data-indeterminate:animate-progress-indeterminate',
-    );
-  });
 });

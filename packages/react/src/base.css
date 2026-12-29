@@ -34,10 +34,38 @@
 @custom-variant field-disabled (&:where([data-disabled], :disabled, :has(:is(input, textarea):disabled)));
 
 /**
+ * The same states of the field right after or before a part, for `Group.Separator`. `Select` and
+ * `Autocomplete` put a hidden input after theirs. Focus last, so it wins over an invalid neighbor.
+ */
+@custom-variant precedes-field-invalid (&:where(:has(+ :is(input, textarea, [role='combobox'])[aria-invalid='true'], + * :is(input, textarea)[aria-invalid='true'])));
+@custom-variant follows-field-invalid (&:where(:is(:is(input, textarea, [role='combobox'])[aria-invalid='true'], :has(:is(input, textarea)[aria-invalid='true'])) + *, :is(:is(input, textarea, [role='combobox'])[aria-invalid='true'], :has(:is(input, textarea)[aria-invalid='true'])) + [aria-hidden] + *));
+@custom-variant precedes-field-focus (&:where(:has(+ :is(input, textarea, [role='combobox']):focus-visible, + * :is(input, textarea):focus-visible)));
+@custom-variant follows-field-focus (&:where(:is(:is(input, textarea, [role='combobox']):focus-visible, :has(:is(input, textarea):focus-visible)) + *, :is(:is(input, textarea, [role='combobox']):focus-visible, :has(:is(input, textarea):focus-visible)) + [aria-hidden] + *));
+
+/**
+ * The children of a `Group` with another one after or before them. Base UI puts hidden elements
+ * beside a control: the input of a `Select`, the guards of an open popup.
+ */
+@custom-variant joins-next (& > :not(input[type='hidden'], input[aria-hidden='true'], span[aria-owns], [data-base-ui-focus-guard]):has(~ :not(input[type='hidden'], input[aria-hidden='true'], span[aria-owns], [data-base-ui-focus-guard])));
+@custom-variant joins-previous (& > :not(input[type='hidden'], input[aria-hidden='true'], span[aria-owns], [data-base-ui-focus-guard]) ~ :not(input[type='hidden'], input[aria-hidden='true'], span[aria-owns], [data-base-ui-focus-guard]));
+
+/**
  * A label whose field is disabled, or that wraps a disabled control: Base UI renders a hidden
  * `input` next to it.
  */
 @custom-variant label-disabled (&:where([data-disabled], :has(> input:disabled)));
+
+/**
+ * A part that styles another one marks it with a `group/…` class and finds it through a variant
+ * here, never through its `data-slot`: slots are for apps and for debugging.
+ */
+@custom-variant holds-description (&:where(:has(> .group\/description)));
+@custom-variant holds-form-fields (&:where(:has(> .group\/form-field)));
+@custom-variant holds-panel (&:where(:has(.group\/panel)));
+@custom-variant within-control-label (&:where(.group\/control-label *));
+@custom-variant within-disabled-label (&:where(.group\/control-label:has(> input:disabled) *));
+@custom-variant within-form-field (&:where(.group\/form-field > *));
+@custom-variant within-options (&:where(.group\/options *));
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -73,9 +101,10 @@
       #000 calc(100% - var(--scroll-fade-end)),
       transparent
     );
+    /* `1ms`, as a minifier writes the omitted duration `0s`, which ends both animations at once. */
     animation:
-      scroll-fade-start linear both,
-      scroll-fade-end linear both;
+      scroll-fade-start 1ms linear both,
+      scroll-fade-end 1ms linear both;
     animation-timeline: scroll(self inline);
     /* Unregistered properties switch halfway through each 1px range: an end fades at once. */
     animation-range:
@@ -96,6 +125,8 @@
 
 @theme {
   --animate-progress-indeterminate: progress-indeterminate 1.5s ease-in-out infinite;
+  --animate-toast-update-even: toast-update-even 200ms ease-in-out;
+  --animate-toast-update-odd: toast-update-odd 200ms ease-in-out;
 }
 
 /* A third of the track sweeping across it from the start side; `--progress-dir` flips it in RTL. */
@@ -106,6 +137,19 @@
 
   to {
     translate: calc(var(--progress-dir, 1) * 300%);
+  }
+}
+
+/* On `transform`: the stack of toasts moves with `translate` and `scale`. */
+@keyframes toast-update-even {
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes toast-update-odd {
+  50% {
+    transform: scale(1.02);
   }
 }
 

@@ -2,37 +2,40 @@
 
 import { inputGroupStyles } from '@pickle-ui/core/styles/input-group';
 import * as React from 'react';
-import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
 import { Button, type ButtonProps } from '../Button';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
+import { wrapText } from '../helpers/wrapText';
 import { field } from '../styles/field';
 import { Input, type InputProps } from './Input';
-import { Textarea, type TextareaProps } from './Textarea';
 
 const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
     addon: 'cursor-text leading-none select-none',
-    base: [field.frame, 'isolate min-w-0'],
-    text: 'flex items-center gap-2 overflow-hidden whitespace-nowrap',
-    textarea: 'flex-1',
+    base: [
+      field.frame,
+      'isolate min-w-0',
+      // The frame already fades what it holds.
+      'field-disabled:**:[:disabled,[aria-disabled=true]]:opacity-100',
+    ],
+    // Clipped sideways only: `leading-none` leaves descenders below the line.
+    label: 'min-w-0 overflow-x-clip text-ellipsis whitespace-nowrap',
+    text: 'flex items-center gap-2',
   },
 });
 
 const styles = inputGroup();
 
 type InputGroupAddonProps = React.ComponentProps<'div'> & {
-  /**
-   * Its side of the input, which sets its padding. After the input, set `inline-end` or `block-end`.
-   */
-  align?: VariantProps<typeof inputGroup>['align'];
+  /** Its side of the input, which sets its padding. After the input, set `inline-end`. */
+  align?: 'inline-end' | 'inline-start';
 };
 
 type InputGroupButtonProps = ButtonProps & {
-  /** The side of the input it sits on. For a button above or below, use `InputGroup.Addon`. */
+  /** The side of the input it sits on. */
   align?: 'inline-end' | 'inline-start';
 };
 
@@ -41,8 +44,6 @@ type InputGroupIconProps = IconProps;
 type InputGroupInputProps = Omit<InputProps, 'unstyled'>;
 
 type InputGroupProps = React.ComponentProps<'div'>;
-
-type InputGroupTextareaProps = Omit<TextareaProps, 'unstyled'>;
 
 type InputGroupTextProps = React.ComponentProps<'span'>;
 
@@ -80,17 +81,17 @@ function InputGroupAddon({
         event.preventDefault();
 
         const parent = event.currentTarget.parentElement;
-        const input = parent?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
-          'input, textarea',
-        );
+        const input = parent?.querySelector('input');
 
-        if (input && !parent?.querySelector('input:focus, textarea:focus')) {
+        if (input && !parent?.querySelector('input:focus')) {
           input.focus();
         }
       }}
       {...props}
     >
-      <IconLook icon={styles.icon()}>{children}</IconLook>
+      <IconLook icon={styles.icon()}>
+        {wrapText(children, styles.label(), 'input-group-label')}
+      </IconLook>
     </div>
   );
 }
@@ -105,6 +106,8 @@ function InputGroupButton({
   return (
     <Button
       className={cn(styles.button({ align }), className)}
+      data-align={align}
+      data-slot="input-group-button"
       size={size}
       variant={variant}
       {...props}
@@ -118,7 +121,13 @@ function InputGroupIcon(props: InputGroupIconProps) {
 
 function InputGroupInput({ className, size = 'md', ...props }: InputGroupInputProps) {
   return (
-    <Input className={cn(styles.input({ size }), className)} size={size} unstyled {...props} />
+    <Input
+      className={cn(styles.input({ size }), className)}
+      data-slot="input-group-input"
+      size={size}
+      unstyled
+      {...props}
+    />
   );
 }
 
@@ -128,12 +137,12 @@ function InputGroupRoot({ className, ...props }: InputGroupProps) {
   );
 }
 
-function InputGroupText({ className, ...props }: InputGroupTextProps) {
-  return <span className={cn(styles.text(), className)} data-slot="input-group-text" {...props} />;
-}
-
-function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
-  return <Textarea className={cn(styles.textarea(), className)} unstyled {...props} />;
+function InputGroupText({ children, className, ...props }: InputGroupTextProps) {
+  return (
+    <span className={cn(styles.text(), className)} data-slot="input-group-text" {...props}>
+      {wrapText(children, styles.label(), 'input-group-label')}
+    </span>
+  );
 }
 
 /** Frames a text field with icons, text or buttons around it, in the order they are written. */
@@ -143,7 +152,6 @@ const InputGroup = Object.assign(InputGroupRoot, {
   Icon: InputGroupIcon,
   Input: InputGroupInput,
   Text: InputGroupText,
-  Textarea: InputGroupTextarea,
 });
 
 export { InputGroup, InputGroupInput };
@@ -153,6 +161,5 @@ export type {
   InputGroupIconProps,
   InputGroupInputProps,
   InputGroupProps,
-  InputGroupTextareaProps,
   InputGroupTextProps,
 };

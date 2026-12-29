@@ -26,6 +26,7 @@ const meta = {
     'Menu.GroupLabel': Menu.GroupLabel,
     'Menu.Icon': Menu.Icon,
     'Menu.Item': Menu.Item,
+    'Menu.LinkItem': Menu.LinkItem,
     'Menu.RadioGroup': Menu.RadioGroup,
     'Menu.RadioItem': Menu.RadioItem,
     'Menu.Separator': Menu.Separator,
@@ -62,6 +63,25 @@ const ITEM_COLUMNS = [
 ];
 
 const ITEM_ROWS = [{ key: 'items', label: 'Items' }];
+
+function LongLabelMenu() {
+  return (
+    <Story.Frame className="flex h-36 w-full max-w-md justify-center pt-4">
+      {(container) => (
+        <Menu modal={false} open>
+          <Menu.Trigger render={<Button variant="outline" />}>Open</Menu.Trigger>
+          <Menu.Content align="center" className="w-52" portalProps={{ container }}>
+            <Menu.Item>
+              <Menu.Icon icon={IconUserPlus} />
+              Invite everyone in the organization
+              <Menu.Shortcut>⇧⌘I</Menu.Shortcut>
+            </Menu.Item>
+          </Menu.Content>
+        </Menu>
+      )}
+    </Story.Frame>
+  );
+}
 
 function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>) {
   const { props } = column;
@@ -180,6 +200,7 @@ export const Default: StoryDefinition = {
   ),
 };
 
+/** `Menu.LinkItem` goes to a page: give it an `href`, or a router's link in `render`. */
 export const WithGroupsAndSubmenu: StoryDefinition = {
   render: () => (
     <Menu>
@@ -192,11 +213,11 @@ export const WithGroupsAndSubmenu: StoryDefinition = {
             Profile
             <Menu.Shortcut>⇧⌘P</Menu.Shortcut>
           </Menu.Item>
-          <Menu.Item>
+          <Menu.LinkItem href="#billing">
             <Menu.Icon icon={IconCreditCard} />
             Billing
             <Menu.Shortcut>⌘B</Menu.Shortcut>
-          </Menu.Item>
+          </Menu.LinkItem>
           <Menu.Item>
             <Menu.Icon icon={IconSettings} />
             Settings
@@ -286,6 +307,12 @@ export const Review: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Long label
+          </Text>
+          <LongLabelMenu />
+        </div>
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
             Right to left

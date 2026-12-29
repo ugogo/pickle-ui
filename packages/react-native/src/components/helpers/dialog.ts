@@ -8,11 +8,8 @@ export const dialog = tv({
   extend: dialogStyles,
   slots: {
     backdrop: 'absolute',
-    description: 'text-center sm:text-start',
-    panel: 'shrink grow-0',
+    panel: 'grow-0',
     popup: 'max-h-full',
-    // A React Native view passes no alignment down, so each text sets the header's.
-    title: 'text-center sm:text-start',
     // Centers the popup over the backdrop: a press on it closes the dialog.
     viewport: [
       'absolute justify-center',

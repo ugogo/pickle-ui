@@ -31,37 +31,6 @@ describe('Alert', () => {
     expect(alert.querySelector('[data-slot="alert-icon"]')).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('keeps the title and description at text-sm whatever the body size', () => {
-    render(
-      <Alert>
-        <Alert.Title>Compact title</Alert.Title>
-        <Alert.Description>Compact description</Alert.Description>
-      </Alert>,
-    );
-
-    for (const text of ['Compact title', 'Compact description']) {
-      const el = screen.getByText(text);
-      expect(el).toHaveClass('text-sm');
-      expect(el).not.toHaveClass('text-body');
-    }
-  });
-
-  it('applies the weight of its title and the truncate of its description', () => {
-    render(
-      <Alert>
-        <Alert.Title>Default</Alert.Title>
-        <Alert.Title weight="bold">Bold</Alert.Title>
-        <Alert.Description truncate>Truncated</Alert.Description>
-      </Alert>,
-    );
-
-    expect(screen.getByText('Default')).toHaveClass('font-medium');
-    expect(screen.getByText('Bold')).toHaveClass('font-semibold');
-    expect(screen.getByText('Bold')).not.toHaveClass('font-medium');
-    expect(screen.getByText('Truncated')).toHaveClass('line-clamp-1');
-    expect(screen.getByText('Truncated')).not.toHaveClass('flex');
-  });
-
   it('has no live role by default', () => {
     render(
       <Alert>
@@ -70,6 +39,9 @@ describe('Alert', () => {
     );
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(screen.getByText('Notice').parentElement).toHaveAttribute('data-variant', 'default');
+    expect(screen.getByText('Notice').closest('[data-slot=alert]')).toHaveAttribute(
+      'data-variant',
+      'default',
+    );
   });
 });

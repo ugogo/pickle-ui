@@ -54,6 +54,15 @@ describe('Checkbox', () => {
     expect(screen.getByRole('checkbox', { name: 'Partial' })).toBePartiallyChecked();
   });
 
+  it('leaves the border of an invalid box uncovered once checked', async () => {
+    await render(<Checkbox accessibilityLabel="Accept" checked invalid />);
+
+    expect(screen.getByTestId('checkbox-fill')).toHaveProp(
+      'className',
+      expect.stringMatching(/(^| )inset-0( |$)/),
+    );
+  });
+
   it('is disabled and ignores presses', async () => {
     await render(<Checkbox accessibilityLabel="Accept" disabled />);
     const checkbox = screen.getByRole('checkbox', { name: 'Accept' });
@@ -74,8 +83,8 @@ describe('Checkbox', () => {
 
     expect(screen.getByRole('checkbox', { name: 'Box' })).toHaveProp('hitSlop', 13);
     expect(screen.getByRole('checkbox', { name: 'Row' })).toHaveProp('hitSlop', {
-      bottom: 15,
-      top: 15,
+      bottom: 12,
+      top: 12,
     });
   });
 

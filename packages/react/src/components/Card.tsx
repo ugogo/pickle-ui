@@ -6,10 +6,22 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cardStyles } from '@pickle-ui/core/styles/card';
 
+import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { type TextProps, textVariants } from './Text';
 
-const styles = cardStyles();
+const card = tv({
+  extend: cardStyles,
+  slots: {
+    // A tint over the fill, on a card that `render` makes a link or a button.
+    base: [
+      '[a,button:enabled]:hover:bg-linear-to-r',
+      '[a,button:enabled]:hover:from-current/4 [a,button:enabled]:hover:to-current/4',
+    ],
+  },
+});
+
+const styles = card();
 
 export type CardContentProps = React.ComponentProps<'div'>;
 export type CardDescriptionProps = Pick<TextProps, 'truncate' | 'weight'> &

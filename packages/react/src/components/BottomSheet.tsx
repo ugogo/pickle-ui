@@ -1,6 +1,7 @@
 'use client';
 
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
+import { bottomSheetStyles } from '@pickle-ui/core/styles/bottom-sheet';
 import * as React from 'react';
 
 import { tv } from '../lib/tv';
@@ -23,7 +24,7 @@ import { drawer } from './styles/drawer';
 const bottomSheet = tv({
   slots: {
     backdrop: '',
-    bar: 'bg-input absolute top-1.5 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full',
+    bar: [bottomSheetStyles().bar(), 'absolute top-1.5 left-1/2 -translate-x-1/2'],
     // A screen's height longer than it looks: its fill covers what is below it at every snap point.
     footer: 'pb-[calc(1rem+var(--sheet-inset)+100dvh)]',
     // Raises the footer to the screen's edge, over the panel. Unlike coss, by a transform: Base UI
@@ -43,6 +44,8 @@ const bottomSheet = tv({
     ],
     popup: [
       'bg-popover text-popover-foreground relative flex max-h-full w-full',
+      // Wider, a line of text or a field gets too long to read.
+      'mx-auto max-w-2xl',
       'flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none',
       // Base UI's keyboard provider sets `--drawer-keyboard-inset`, so the keyboard lifts the
       // sheet.
@@ -53,6 +56,9 @@ const bottomSheet = tv({
       '[--sheet-lift:max(0px,calc(var(--sheet-snap)-var(--sheet-keyboard)))]',
       'pb-(--sheet-inset)',
       drawer.swipe,
+      drawer.nested,
+      // A sheet opened over this one leaves its top edge in view.
+      'data-nested-drawer-open:[translate:0_calc(-1rem*var(--drawer-depth))] origin-top',
       '[transform:translateY(calc(var(--sheet-snap)+var(--drawer-swipe-movement-y,0px)))]',
       'data-ending-style:[transform:translateY(100%)]',
       'data-starting-style:[transform:translateY(100%)]',
@@ -117,7 +123,7 @@ function BottomSheetContent({
   showCloseButton = false,
   ...props
 }: BottomSheetContentProps) {
-  const snapState = React.useContext(SnapPointsContext);
+  const snapState = React.use(SnapPointsContext);
 
   return (
     // Inside the root and around the viewport, where it writes the keyboard inset.
@@ -171,11 +177,13 @@ function BottomSheetHeader(props: BottomSheetHeaderProps) {
 }
 
 /**
- * The scrolling body between the header and the footer. A touch swipe in it scrolls it and
- * never closes the sheet, but with snap points, Base UI moves the sheet when it can't scroll.
+ * The scrolling body between the header and the footer. The sheet itself doesn't scroll, so put
+ * whatever can grow taller than the screen in it, such as a form or a list. A touch swipe in it
+ * scrolls it and never closes the sheet, but with snap points, Base UI moves the sheet when it
+ * can't scroll.
  */
 function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
-  const snapState = React.useContext(SnapPointsContext);
+  const snapState = React.use(SnapPointsContext);
 
   return (
     <Drawer.Panel
@@ -188,15 +196,16 @@ function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
 }
 
 function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
-  const { defaultSnapPoint, snapPoint, snapPoints = [] } = props;
+  const snapPoints = props.snapPoints ?? [];
   // As in Base UI, `null` is a value: the sheet rests fully raised.
-  const firstSnapPoint = defaultSnapPoint === undefined ? snapPoints[0] : defaultSnapPoint;
+  const firstSnapPoint =
+    props.defaultSnapPoint === undefined ? snapPoints[0] : props.defaultSnapPoint;
   // Mirrors Base UI's own snap point when uncontrolled, as it reads only within its parts.
   const [restingSnapPoint, setRestingSnapPoint] =
     React.useState<BottomSheetProps['snapPoint']>(firstSnapPoint);
   const activeSnapPoint =
-    snapPoint !== undefined
-      ? snapPoint
+    props.snapPoint !== undefined
+      ? props.snapPoint
       : snapPoints.some((point) => Object.is(point, restingSnapPoint))
         ? restingSnapPoint
         : firstSnapPoint;
@@ -208,7 +217,7 @@ function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
         : 'lower';
 
   return (
-    <SnapPointsContext.Provider value={snapState}>
+    <SnapPointsContext value={snapState}>
       <DrawerPrimitive.Root
         onSnapPointChange={(nextSnapPoint, eventDetails) => {
           onSnapPointChange?.(nextSnapPoint, eventDetails);
@@ -217,7 +226,7 @@ function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
         swipeDirection="down"
         {...props}
       />
-    </SnapPointsContext.Provider>
+    </SnapPointsContext>
   );
 }
 

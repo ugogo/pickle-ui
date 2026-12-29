@@ -1,5 +1,6 @@
 import { PortalHost } from '@rn-primitives/portal';
-import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+import { BackHandler } from 'react-native';
 
 import { Popover, type PopoverProps } from './Popover';
 
@@ -35,24 +36,24 @@ describe('Popover', () => {
   it('opens from its trigger, with a heading, and closes from Close', async () => {
     await renderPopover();
 
-    expect(screen.queryByRole('header')).toBeNull();
+    expect(screen.queryByRole('heading')).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Share' }));
     await layOut();
 
-    expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
+    expect(screen.getByRole('heading', { name: 'Share this page' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Share' })).toBeExpanded();
 
     await userEvent.press(screen.getByRole('button', { name: 'Done' }));
 
-    expect(screen.queryByRole('header')).toBeNull();
+    expect(screen.queryByRole('heading')).toBeNull();
   });
 
   it('opens from defaultOpen', async () => {
     await renderPopover({ defaultOpen: true });
     await layOut();
 
-    expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
+    expect(screen.getByRole('heading', { name: 'Share this page' })).toBeOnTheScreen();
   });
 });
 
@@ -76,11 +77,11 @@ describe('Popover, controlled', () => {
     await render(<Controlled onOpenChange={onOpenChange} open />);
     await layOut();
 
-    expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
+    expect(screen.getByRole('heading', { name: 'Share this page' })).toBeOnTheScreen();
 
     await screen.rerender(<Controlled onOpenChange={onOpenChange} open={false} />);
 
-    expect(screen.queryByRole('header')).toBeNull();
+    expect(screen.queryByRole('heading')).toBeNull();
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 
@@ -92,6 +93,21 @@ describe('Popover, controlled', () => {
     await screen.rerender(<Controlled onOpenChange={onOpenChange} open />);
 
     expect(onOpenChange.mock.calls).toEqual([[true]]);
+  });
+
+  it('reports the back button to the latest onOpenChange', async () => {
+    const addEventListener = jest.spyOn(BackHandler, 'addEventListener');
+    const [first, latest] = [jest.fn(), jest.fn()];
+
+    await render(<Controlled onOpenChange={first} open />);
+    await layOut();
+    await screen.rerender(<Controlled onOpenChange={latest} open />);
+
+    const [, pressBack] = addEventListener.mock.lastCall!;
+    await act(async () => void pressBack({ timeStamp: 0, type: 'hardwareBackPress' }));
+
+    expect(first).not.toHaveBeenCalled();
+    expect(latest.mock.calls).toEqual([[false]]);
   });
 
   it('stays closed when the parent ignores the change', async () => {

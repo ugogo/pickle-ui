@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 import { View } from 'react-native';
 
+import { Badge } from './Badge';
 import { Button } from './Button';
 
 const Glyph = () => null;
@@ -27,18 +28,6 @@ describe('Button', () => {
 
     expect(screen.getByRole('button')).toBeDisabled();
     expect(onPress).not.toHaveBeenCalled();
-  });
-
-  it('renders icons next to the label', async () => {
-    await render(
-      <Button>
-        <View testID="icon" />
-        Add project
-      </Button>,
-    );
-
-    expect(screen.getByRole('button')).toContainElement(screen.getByTestId('icon'));
-    expect(screen.getByText('Add project')).toBeOnTheScreen();
   });
 
   it('keeps interpolated text in one label', async () => {
@@ -81,6 +70,12 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Add project' })).toBeOnTheScreen();
   });
 
+  it('keeps a long label on one line', async () => {
+    await render(<Button>Subscribe to the weekly report</Button>);
+
+    expect(screen.getByText(/^Subscribe/)).toHaveProp('numberOfLines', 1);
+  });
+
   it('is busy and disabled while loading', async () => {
     const onPress = jest.fn();
     await render(
@@ -96,19 +91,21 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it('hides its label and its icon under the spinner while loading', async () => {
+  it('hides its content under the spinner while loading', async () => {
     await render(
       <Button loading>
         <Button.Icon icon={Glyph} testID="icon" />
         Save
+        <Badge testID="badge">48</Badge>
       </Button>,
     );
 
+    const parentOf = (testID: string) =>
+      screen.getByTestId(testID, { includeHiddenElements: true }).parent;
+
     expect(screen.getByText('Save').props.className).toContain('opacity-0');
-    expect(screen.getByTestId('icon', { includeHiddenElements: true })).toHaveProp(
-      'className',
-      'size-4 opacity-0',
-    );
+    expect(parentOf('icon')?.props.className).toContain('opacity-0');
+    expect(parentOf('badge')?.props.className).toContain('opacity-0');
   });
 
   it('stretches every size to a 44pt touch target', async () => {
@@ -126,6 +123,8 @@ describe('Button', () => {
 
     expect(screen.getByRole('button', { name: 'Small' })).toHaveProp('hitSlop', {
       bottom: 8,
+      left: 4,
+      right: 4,
       top: 8,
     });
     expect(screen.getByRole('button', { name: 'Add' })).toHaveProp('hitSlop', 6);

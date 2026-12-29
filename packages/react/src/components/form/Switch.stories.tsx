@@ -28,22 +28,24 @@ const STATE_COLUMNS: {
     label: 'Focus',
     props: { className: 'pseudo-focus-visible', defaultChecked: true },
   },
-  { key: 'pressed', label: 'Pressed', props: { defaultChecked: true } },
   {
-    key: 'invalid',
-    label: 'Invalid',
-    props: { 'aria-invalid': true, defaultChecked: true },
+    key: 'pressed',
+    label: 'Pressed',
+    props: { defaultChecked: true },
   },
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const SWITCH_ROWS = [{ key: 'switch', label: 'Switch' }];
+const SWITCH_ROWS = [
+  { key: 'default', label: 'Default' },
+  { key: 'invalid', label: 'Invalid' },
+];
 
-function SwitchStateCell({ column }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
+function SwitchStateCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
   return (
     // The label holds the pressed state, and `Switch` renders it.
     <div className={column.key === 'pressed' ? 'pseudo-active-all' : undefined}>
-      <Switch label="Alerts" {...column.props} />
+      <Switch aria-invalid={row.key === 'invalid' || undefined} label="Alerts" {...column.props} />
     </div>
   );
 }

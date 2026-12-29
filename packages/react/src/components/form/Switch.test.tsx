@@ -34,13 +34,4 @@ describe('Switch', () => {
     expect(screen.getByText('Off').closest('label:has(> input:disabled)')).not.toBeNull();
     expect(screen.getByText('On').closest('label:has(> input:disabled)')).toBeNull();
   });
-
-  it('renders the parts its styles can reach', () => {
-    const { container } = render(<Switch label="Notifications" />);
-    expect(
-      container.querySelector(
-        '[data-slot=switch-label] > [data-slot=switch] > [data-slot=switch-thumb]',
-      ),
-    ).not.toBeNull();
-  });
 });

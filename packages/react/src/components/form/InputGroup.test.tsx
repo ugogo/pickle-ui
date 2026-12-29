@@ -28,32 +28,6 @@ describe('InputGroup', () => {
     expect(inButton).toHaveClass('size-3.5', 'opacity-80');
   });
 
-  it.each([
-    ['sm', 'h-6.5'],
-    ['md', 'h-7.5'],
-    ['lg', 'h-8.5'],
-  ] as const)('leaves room for the border of the group around a %s input', (size, height) => {
-    render(
-      <InputGroup>
-        <InputGroup.Input aria-label="Search" size={size} />
-      </InputGroup>,
-    );
-
-    expect(screen.getByRole('textbox', { name: 'Search' })).toHaveClass(height);
-  });
-
-  it('lets the className of InputGroup.Input set its height', () => {
-    render(
-      <InputGroup>
-        <InputGroup.Input aria-label="Search" className="h-12" />
-      </InputGroup>,
-    );
-    const input = screen.getByRole('textbox', { name: 'Search' });
-
-    expect(input).toHaveClass('h-12');
-    expect(input).not.toHaveClass('h-7.5');
-  });
-
   it('focuses the input when an addon is pressed', () => {
     render(
       <InputGroup>
@@ -67,7 +41,10 @@ describe('InputGroup', () => {
     fireEvent.mouseDown(screen.getByText('Results'));
 
     expect(screen.getByRole('textbox', { name: 'Search' })).toHaveFocus();
-    expect(screen.getByText('Results')).toHaveAttribute('data-slot', 'input-group-text');
+    expect(screen.getByText('Results').parentElement).toHaveAttribute(
+      'data-slot',
+      'input-group-text',
+    );
   });
 
   it("runs an addon's own onMouseDown before it focuses the input", () => {
@@ -92,30 +69,17 @@ describe('InputGroup', () => {
     expect(input).toHaveFocus();
   });
 
-  it('sets a button closer to the edge than text', () => {
+  it('fades a disabled button with the frame alone', () => {
     render(
-      <InputGroup>
-        <InputGroup.Input aria-label="Search" />
-        <InputGroup.Button>Clear</InputGroup.Button>
-        <InputGroup.Addon align="inline-end">.dev</InputGroup.Addon>
+      <InputGroup data-testid="group">
+        <InputGroup.Input aria-label="Search" disabled />
+        <InputGroup.Button disabled>Clear</InputGroup.Button>
       </InputGroup>,
     );
 
-    expect(screen.getByRole('button', { name: 'Clear' })).toHaveClass('me-1');
-    expect(screen.getByText('.dev')).toHaveClass('pe-3');
-  });
-
-  it('styles the button with the className of InputGroup.Button', () => {
-    render(
-      <InputGroup>
-        <InputGroup.Input aria-label="Search" />
-        <InputGroup.Button className="text-destructive">Clear</InputGroup.Button>
-      </InputGroup>,
+    expect(screen.getByTestId('group')).toHaveClass(
+      'field-disabled:**:[:disabled,[aria-disabled=true]]:opacity-100',
     );
-    const button = screen.getByRole('button', { name: 'Clear' });
-
-    expect(button).toHaveClass('text-destructive');
-    expect(button).not.toHaveClass('text-foreground');
   });
 
   it('leaves the focus alone when a control in an addon is pressed', () => {
@@ -163,24 +127,5 @@ describe('InputGroup', () => {
 
     expect(isDefaultAllowed).toBe(true);
     expect(screen.getByRole('textbox', { name: 'Search' })).not.toHaveFocus();
-  });
-
-  it('focuses its textarea when an addon is pressed', () => {
-    render(
-      <InputGroup>
-        <InputGroup.Textarea aria-label="Message" />
-        <InputGroup.Addon align="block-end">
-          <InputGroup.Text>Markdown</InputGroup.Text>
-        </InputGroup.Addon>
-      </InputGroup>,
-    );
-
-    fireEvent.mouseDown(screen.getByText('Markdown'));
-
-    const message = screen.getByRole('textbox', { name: 'Message' });
-
-    expect(message).toHaveFocus();
-    expect(message).toHaveAttribute('data-slot', 'textarea');
-    expect(message).not.toHaveClass('border');
   });
 });

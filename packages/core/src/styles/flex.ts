@@ -1,7 +1,6 @@
 import { tv } from '../tv';
 import { layoutStyles } from './layout';
 
-/** Both packages use it: ADR 0002. */
 export const flexStyles = tv({
   base: 'flex',
   extend: layoutStyles,

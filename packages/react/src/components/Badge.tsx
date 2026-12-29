@@ -8,11 +8,19 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
+import { wrapText } from './helpers/wrapText';
 
 const badge = tv({
   extend: badgeStyles,
   slots: {
-    base: 'inline-flex whitespace-nowrap',
+    base: [
+      // Hugs its text in a flex column too. React Native's layout engine ignores `fit-content`.
+      'inline-flex w-fit whitespace-nowrap',
+      // A tint of its own text over any variant, on a badge that `render` makes a link or a button.
+      '[a,button:enabled]:hover:bg-linear-to-r',
+      '[a,button:enabled]:hover:from-current/4 [a,button:enabled]:hover:to-current/4',
+    ],
+    text: 'truncate',
   },
 });
 
@@ -35,7 +43,9 @@ function BadgeRoot({
 }: BadgeProps) {
   const styles = badge({ size, variant });
   const defaultProps = {
-    children: <IconLook icon={styles.icon()}>{children}</IconLook>,
+    children: (
+      <IconLook icon={styles.icon()}>{wrapText(children, styles.text(), 'badge-text')}</IconLook>
+    ),
     className: cn(styles.base(), styles.label(), className),
     'data-size': size,
     'data-slot': 'badge',

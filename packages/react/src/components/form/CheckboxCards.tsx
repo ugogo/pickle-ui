@@ -36,6 +36,11 @@ const checkboxCards = tv({
       'in-data-indeterminate:hidden',
     ],
     indicatorMinus: 'hidden size-3 in-data-indeterminate:block',
+    // Half of the checked look, for a card without a `CheckboxCards.Indicator`.
+    item: [
+      'data-indeterminate:border-dashed',
+      'not-aria-invalid:data-indeterminate:border-primary',
+    ],
   },
 });
 
@@ -64,13 +69,13 @@ function CheckboxCardsIndicator({
           cn(checkbox.base({ checked: checked && !indeterminate, size: 'md' }), styles.indicator()),
         className,
       )}
-      data-slot="checkbox-card-indicator"
+      data-slot="checkbox-cards-indicator"
       // Mounted while unchecked, so the empty box shows.
       keepMounted={keepMounted}
       {...props}
     >
-      <IconCheck className={styles.indicatorCheck()} />
-      <IconMinus className={styles.indicatorMinus()} />
+      <IconCheck className={styles.indicatorCheck()} stroke={3} />
+      <IconMinus className={styles.indicatorMinus()} stroke={3} />
     </CheckboxPrimitive.Indicator>
   );
 }
@@ -84,15 +89,18 @@ function CheckboxCardsItem(props: CheckboxCardsItemProps) {
 function CheckboxCardsItemControl({ className, ...props }: CheckboxCardsItemProps) {
   return (
     <CheckboxPrimitive.Root
-      className={cn(({ checked, disabled, indeterminate }: CheckboxPrimitive.Root.State) => {
-        const isChecked = checked && !indeterminate;
+      className={cn(
+        ({ checked, disabled, indeterminate, readOnly }: CheckboxPrimitive.Root.State) => {
+          const isChecked = checked && !indeterminate;
 
-        return cn(
-          styles.item({ checked: isChecked, disabled }),
-          styles.itemChecked({ checked: isChecked }),
-        );
-      }, className)}
-      data-slot="checkbox-card"
+          return cn(
+            styles.item({ checked: isChecked, disabled, readOnly }),
+            styles.itemChecked({ checked: isChecked }),
+          );
+        },
+        className,
+      )}
+      data-slot="checkbox-cards-item"
       {...props}
     />
   );

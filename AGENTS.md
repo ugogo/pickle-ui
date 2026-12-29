@@ -127,6 +127,8 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Context**: read each context with `use` into its own `const` at the top of the part (`const hostName = use(PortalHostNameContext)`), never inline in JSX, a condition or another call.
 - **Styling**:
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
+    - Slots are for apps, to style a part, and for debugging. Never style through one ourselves (`data-[slot=…]:`, `[data-slot=…]`), in `src` or `base.css`. `src/slots.test.ts` checks it.
+    - A part that depends on another one uses the layout, a CSS variable, a role or a state first. Failing that, mark the other part with a `group/<name>` class and read it through a `@custom-variant` in `base.css` (`group/panel` and `holds-panel:`).
   - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native, with a slot per part, even for a single one. The outer one is `base`, the name `tv` gives it. Only one or two classes on an unnamed element stay inline.
     - Call it once at the top of the module (`const styles = card()`), then `cn(styles.header(), className)` in each part. The slot call takes only the variants that part reads: `cn(styles.popup({ size }), className)`. Never pass it `className`: `tv` rejects the function a Base UI part accepts.
     - Without slots, `tv` returns a string. Only `textVariants`, native `Text` and the layout components (`Flex`, web `Grid`, which extend `layout`) do.
@@ -138,6 +140,8 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
   - A disabled part fades with `opacity-disabled`, on web and native, behind the selector or variant that fits it (`disabled:`, `data-disabled:`, `field-disabled:`). Never write the number: `packages/core/base.css` holds it.
   - Keyboard focus is the one outline `base.css` draws on every `:focus-visible`, red on `aria-invalid`. A part whose focus sits on an input inside it draws it with `has-focus-visible:focus-outline` (`field-focus:` for a field frame). Add no other focus style, and no `outline-none` on a part that takes focus.
   - `Button`, `Badge`, `Menu` and `InputGroup` style icons through their `Icon` part, never through `[&_svg]` classes. The other components style a plain SVG child.
+  - Write sizes from the scale (`h-2.25`, never `h-[9px]`; `text-field`, never `text-[14px]`). A `calc()` and the stroke of a drawn icon (`border-b-[1.5px]`) have no scale value.
+  - Never force a class with `!`. When a library's own style wins over it, set a `style`.
   - A class string stays under 80 characters. Split a longer one into an array (`tv` and `cn` take arrays), one string per variant or concern: layout, then states (`focus-visible:`, `disabled:`), then descendants (`[&_svg]:`). oxlint rejects longer strings, unknown classes and classes that conflict on one element.
   - Visual variants are `variant` and `size` props. The part renders each one's resolved value, default included, as `data-<prop>` (`data-variant="default"`, `data-size="md"`, `data-truncate=""` for a boolean) so consumers can target it in CSS.
   - Set the default in the destructured props (`size = 'md'`) so the classes and the attribute agree. `null` is not a variant value.
@@ -193,7 +197,7 @@ Models to copy: `Alert` (one example, one matrix), `Dialog` (an overlay drawn op
   - Names are plain and mean the same on both platforms: `Default`, `Controlled`, `InForm`, `AsLink`, then what differs.
   - `Default` minus a part, or with one prop changed, is not an example. The matrix shows it.
   - `Controlled` exists only when something outside the component reads or writes the state. A form control with a `Form` binding has `InForm`.
-  - A file has three at most, and one is often enough.
+  - A file has four at most, and one is often enough.
   - They are the examples of record: `src` ships, and the agent skills send consumers to them.
   - Sample content is product copy ("Six people can edit this project."), in examples and in `Review`, never documentation: no text says how the component animates, closes, scrolls or which part does what. That goes in the JSDoc, which feeds the docs page.
   - Write the JSX out in `render`, with the public API only and realistic content. No `Story.*`, no helper component, no module-level data: the example reads on its own.

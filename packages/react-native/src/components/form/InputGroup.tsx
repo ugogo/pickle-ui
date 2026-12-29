@@ -8,27 +8,31 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { Pressable, Text, type TextInputInstance, View } from 'react-native';
+import { Animated, Pressable, Text, type TextInputInstance, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { composeRefs } from '../../lib/compose-refs';
 import { tv } from '../../lib/tv';
 import { Button, type ButtonProps } from '../Button';
+import { FadedContext } from '../helpers/FadedContext';
 import { field } from '../helpers/field';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
+import { useFocusOutline } from '../helpers/useFocusOutline';
 import { Input, type InputProps } from './Input';
-
-type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
 
 const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
-    addonText: 'text-foreground font-sans text-[14px]',
-    text: 'font-sans text-[14px]',
+    addonText: 'text-foreground min-w-0 shrink font-sans text-field',
+    // Over the `min-w-0` an unstyled `Input` has in a browser.
+    input: 'web:min-w-16',
+    text: 'font-sans text-field',
   },
 });
 
 const styles = inputGroup();
+
+const AnimatedView = Animated.createAnimatedComponent(View);
 
 type InputGroupContextValue = {
   /**
@@ -36,25 +40,27 @@ type InputGroupContextValue = {
    * detaches leaves `null`, so a re-render keeps its place.
    */
   inputs: Map<string, null | TextInputInstance>;
-  setInputStates: React.Dispatch<React.SetStateAction<InputStates>>;
+  setFocused: (focused: boolean) => void;
+  setPartStates: React.Dispatch<React.SetStateAction<PartStates>>;
 };
 
-/** Each input's state, `null` once it unmounts. */
-type InputStates = Map<string, null | Pick<InputProps, 'disabled' | 'invalid'>>;
+/** What the frame draws for a part. */
+type PartState = Pick<InputProps, 'disabled' | 'invalid'>;
+
+/** Each part's state, `null` once it unmounts. */
+type PartStates = Map<string, null | PartState>;
 
 const InputGroupContext = createContext<InputGroupContextValue | null>(null);
 
 export type InputGroupAddonProps = React.ComponentProps<typeof Pressable> & {
-  /**
-   * Its side of the input, which sets its padding. After the input, set `inline-end` or `block-end`.
-   */
-  align?: InputGroupAlign;
+  /** Its side of the input, which sets its padding. After the input, set `inline-end`. */
+  align?: 'inline-end' | 'inline-start';
   /** Text is wrapped in a label, and `InputGroup.Icon` takes its color. */
   children?: ReactNode;
 };
 
 export type InputGroupButtonProps = ButtonProps & {
-  /** The side of the input it sits on. For a button above or below, use `InputGroup.Addon`. */
+  /** The side of the input it sits on. */
   align?: 'inline-end' | 'inline-start';
 };
 
@@ -86,7 +92,7 @@ function InputGroupAddon({
       }}
       {...props}
     >
-      <IconLook icon={styles.icon()} label={styles.addonText()}>
+      <IconLook icon={styles.icon()} label={styles.addonText()} numberOfLines={1}>
         {children}
       </IconLook>
     </Pressable>
@@ -100,6 +106,8 @@ function InputGroupButton({
   variant = 'ghost',
   ...props
 }: InputGroupButtonProps) {
+  useInputGroup('Button');
+
   return (
     <Button
       className={cn(styles.button({ align }), className)}
@@ -118,26 +126,36 @@ function InputGroupInput({
   className,
   disabled,
   invalid,
+  onBlur,
+  onFocus,
   ref,
   size = 'md',
   ...props
 }: InputGroupInputProps) {
-  const { inputs, setInputStates } = useInputGroup('Input');
+  const { inputs, setFocused, setPartStates } = useInputGroup('Input');
   const id = useId();
 
-  // The web's group reads its inputs in CSS, with `has-[input[aria-invalid]]`.
-  // Uniwind has no `has-*` on native, so each input tells the group its state,
-  // in a layout effect so the frame never paints without it.
+  // The web's group reads its parts in CSS, with `:has()`, which Uniwind lacks on native. In a
+  // layout effect, so the frame never paints without it.
   useLayoutEffect(() => {
-    setInputStates((states) => new Map(states).set(id, { disabled, invalid }));
-    return () => setInputStates((states) => new Map(states).set(id, null));
-  }, [disabled, id, invalid, setInputStates]);
+    setPartStates((states) => new Map(states).set(id, { disabled, invalid }));
+
+    return () => setPartStates((states) => new Map(states).set(id, null));
+  }, [disabled, id, invalid, setPartStates]);
 
   return (
     <Input
       className={cn(styles.input({ size }), className)}
       disabled={disabled}
       invalid={invalid}
+      onBlur={(event) => {
+        setFocused(false);
+        onBlur?.(event);
+      }}
+      onFocus={(event) => {
+        setFocused(true);
+        onFocus?.(event);
+      }}
       ref={composeRefs(ref, (input) => {
         inputs.set(id, input);
       })}
@@ -148,34 +166,30 @@ function InputGroupInput({
   );
 }
 
-function InputGroupRoot({ className, onBlur, onFocus, ...props }: InputGroupProps) {
+function InputGroupRoot({ children, className, style, ...props }: InputGroupProps) {
   const [isFocused, setFocused] = useState(false);
-  const [inputStates, setInputStates] = useState<InputStates>(() => new Map());
+  const [partStates, setPartStates] = useState<PartStates>(() => new Map());
   const [inputs] = useState<InputGroupContextValue['inputs']>(() => new Map());
-  const context = useMemo(() => ({ inputs, setInputStates }), [inputs]);
-  const states = [...inputStates.values()];
+  const outline = useFocusOutline(isFocused);
+  const states = [...partStates.values()];
   const isDisabled = states.some((state) => state?.disabled);
   const isInvalid = states.some((state) => state?.invalid);
+  const context = useMemo(() => ({ inputs, setFocused, setPartStates }), [inputs]);
 
   return (
     <InputGroupContext value={context}>
-      <View
+      <AnimatedView
         className={cn(
           field({ disabled: isDisabled, focused: isFocused, invalid: isInvalid }).frame(),
           styles.base(),
           className,
         )}
-        onBlur={(event) => {
-          setFocused(false);
-          onBlur?.(event);
-        }}
-        onFocus={(event) => {
-          setFocused(true);
-          onFocus?.(event);
-        }}
         role="group"
+        style={[outline, style]}
         {...props}
-      />
+      >
+        <FadedContext value={isDisabled}>{children}</FadedContext>
+      </AnimatedView>
     </InputGroupContext>
   );
 }
@@ -190,10 +204,7 @@ function useInputGroup(part: string) {
   return group;
 }
 
-/**
- * Frames a text field with icons, text or buttons around it, in the order they are written. The
- * frame hears its inputs' focus, since React Native's focus events bubble.
- */
+/** Frames a text field with icons, text or buttons around it, in the order they are written. */
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,

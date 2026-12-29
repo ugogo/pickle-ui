@@ -1,8 +1,12 @@
+'use client';
+
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import * as React from 'react';
 
+import { composeRefs } from '../lib/compose-refs';
 import { cn } from '../lib/utils';
+import { usePopupFocus } from './helpers/usePopupFocus';
 import { dialog, type DialogSize } from './styles/dialog';
 
 const styles = dialog();
@@ -35,9 +39,14 @@ function AlertDialogClose({ ...props }: AlertDialogCloseProps) {
 function AlertDialogContent({
   className,
   portalProps,
+  ref,
   size = 'md',
   ...props
 }: AlertDialogContentProps) {
+  const popupFocus = usePopupFocus();
+
+  const composedRef = React.useMemo(() => composeRefs(ref, popupFocus.ref), [popupFocus.ref, ref]);
+
   return (
     <AlertDialogPrimitive.Portal {...portalProps}>
       <AlertDialogPrimitive.Backdrop
@@ -49,6 +58,8 @@ function AlertDialogContent({
           className={cn(styles.popup({ size }), className)}
           data-size={size}
           data-slot="alert-dialog-content"
+          initialFocus={popupFocus.initialFocus}
+          ref={composedRef}
           // The Dialog root renders `dialog`.
           role="alertdialog"
           {...props}

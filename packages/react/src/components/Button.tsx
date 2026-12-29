@@ -3,11 +3,11 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { buttonStyles, getIconSides } from '@pickle-ui/core/styles/button';
-import { Children } from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
+import { flattenChildren } from './helpers/flattenChildren';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { Spinner } from './Spinner';
 import { touch } from './styles/touch';
@@ -18,18 +18,27 @@ const button = tv({
     base: [
       'relative inline-flex cursor-pointer whitespace-nowrap',
       'transition-[box-shadow,scale] ease-out-strong',
-      'motion-safe:active:scale-[0.96]',
+      'motion-safe:active:scale-96',
       touch.target,
       'disabled:pointer-events-none',
+      // `loading`, and a disabled link: neither matches `:disabled`.
       'aria-disabled:pointer-events-none aria-disabled:opacity-disabled',
+      'aria-disabled:shadow-none',
+      // The text, then the children with a color of their own: a badge, a picture.
       'data-loading:text-transparent',
+      // Forced colors draw transparent text.
+      'forced-colors:data-loading:text-[ButtonFace]',
+      // It keeps its focus, and its fade would leave the ring under 3:1.
+      'data-loading:focus-visible:outline-foreground',
+      // The spinner comes last.
+      'data-loading:*:not-last:opacity-0',
     ],
   },
   variants: {
     variant: {
       default: {
         base: [
-          'not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
+          'not-aria-disabled:not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
           'hover:bg-primary/90',
           'data-pressed:bg-primary/90',
           '[:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)]',
@@ -38,9 +47,9 @@ const button = tv({
       },
       destructive: {
         base: [
-          'not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
-          'hover:bg-destructive/90',
-          'data-pressed:bg-destructive/90',
+          'not-aria-disabled:not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)]',
+          'hover:bg-[color-mix(in_srgb,var(--color-destructive)_90%,black)]',
+          'data-pressed:bg-[color-mix(in_srgb,var(--color-destructive)_90%,black)]',
           '[:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)]',
           '[:active,[data-pressed]]:shadow-none',
         ],
@@ -52,6 +61,8 @@ const button = tv({
           'underline-offset-4',
           'motion-safe:active:scale-100',
           'hover:underline',
+          // Touch screens have no hover.
+          'active:underline',
           'data-pressed:underline',
         ],
       },
@@ -60,11 +71,11 @@ const button = tv({
           'not-dark:bg-clip-padding',
           'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
           'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
-          'hover:bg-accent/50',
-          'data-pressed:bg-accent/50',
+          'hover:bg-[color-mix(in_srgb,var(--color-popover)_98%,var(--color-foreground))]',
+          'data-pressed:bg-[color-mix(in_srgb,var(--color-popover)_98%,var(--color-foreground))]',
           'dark:data-pressed:bg-input/64 dark:hover:bg-input/64',
           '[:active,[data-pressed]]:shadow-none',
-          '[:disabled,:active,[data-pressed]]:inset-shadow-transparent',
+          '[:disabled,[aria-disabled=true],:active,[data-pressed]]:inset-shadow-transparent',
         ],
       },
       'outline-destructive': {
@@ -72,15 +83,20 @@ const button = tv({
           'not-dark:bg-clip-padding',
           'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
           'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
-          'hover:border-destructive/32 hover:bg-destructive/4',
-          'data-pressed:border-destructive/32 data-pressed:bg-destructive/4',
+          'hover:border-destructive/32 data-pressed:border-destructive/32',
+          'hover:bg-[color-mix(in_srgb,var(--color-popover)_96%,var(--color-destructive))]',
+          'data-pressed:bg-[color-mix(in_srgb,var(--color-popover)_96%,var(--color-destructive))]',
+          'dark:data-pressed:bg-destructive/8 dark:hover:bg-destructive/8',
           '[:active,[data-pressed]]:shadow-none',
-          '[:disabled,:active,[data-pressed]]:inset-shadow-transparent',
+          '[:disabled,[aria-disabled=true],:active,[data-pressed]]:inset-shadow-transparent',
         ],
       },
-      secondary: { base: 'hover:bg-secondary/90 data-pressed:bg-secondary/80' },
+      secondary: { base: 'hover:bg-input/70 data-pressed:bg-input' },
       'secondary-destructive': {
-        base: 'hover:bg-destructive-subtle/90 data-pressed:bg-destructive-subtle/80',
+        base: [
+          'hover:bg-destructive/12 dark:hover:bg-destructive/22',
+          'data-pressed:bg-destructive/16 dark:data-pressed:bg-destructive/28',
+        ],
       },
     },
   },
@@ -90,7 +106,7 @@ export type ButtonIconProps = IconProps;
 
 export type ButtonProps = useRender.ComponentProps<'button'> &
   VariantProps<typeof button> & {
-    /** Shows a spinner in place of the content and disables the button. */
+    /** Shows a spinner in place of the content and ignores clicks. The button keeps its focus. */
     loading?: boolean;
   };
 
@@ -110,16 +126,19 @@ function ButtonRoot({
   variant = 'default',
   ...props
 }: ButtonProps) {
-  // A rendered element reports the state through `aria-disabled`, leaves the
-  // tab order and ignores clicks. It also gets `disabled`, which a component
-  // such as `Dialog.Trigger` reads and a link ignores.
+  // A disabled rendered element reports the state through `aria-disabled`, leaves the tab order and
+  // ignores clicks. It also gets `disabled`, which a component such as `Dialog.Trigger` reads and a
+  // link ignores.
+  // A loading button only ignores clicks: `disabled` would drop its focus to the page. Enter in a
+  // field clicks the form's submit button, so the form stays blocked too.
   const isNativeButton = render === undefined;
-  const isDisabled = Boolean(disabled || loading);
-  const isBlocked = isDisabled && !isNativeButton;
-  const iconSides = getIconSides(Children.toArray(children));
+  const isDisabled = Boolean(disabled);
+  const isBlocked = loading || (isDisabled && !isNativeButton);
+  const iconSides = getIconSides(flattenChildren(children));
   const styles = button({ size, variant });
   const defaultProps = {
-    'aria-disabled': (isNativeButton ? loading : isDisabled) || undefined,
+    'aria-busy': loading || undefined,
+    'aria-disabled': isBlocked || undefined,
     children: (
       <>
         <IconLook icon={styles.icon()}>{children}</IconLook>
@@ -146,9 +165,11 @@ function ButtonRoot({
     'data-size': size,
     'data-slot': 'button',
     'data-variant': variant,
-    disabled: isDisabled,
+    disabled: isDisabled || (loading && !isNativeButton),
     onClickCapture: isBlocked ? preventClick : undefined,
-    tabIndex: isBlocked ? -1 : undefined,
+    onKeyDownCapture: isBlocked ? keepPopupClosed : undefined,
+    onMouseDownCapture: isBlocked ? stopPropagation : undefined,
+    tabIndex: isDisabled && !isNativeButton ? -1 : undefined,
     type: isNativeButton ? (type ?? 'button') : type,
   };
 
@@ -160,9 +181,18 @@ function ButtonRoot({
   });
 }
 
+// `Menu.Trigger` opens on an arrow key. Other keys, such as Escape in a dialog, still go through.
+function keepPopupClosed(event: React.KeyboardEvent) {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') event.stopPropagation();
+}
+
 // In the capture phase, so no `onClick` runs: not the button's, the rendered element's or a parent's.
 function preventClick(event: React.MouseEvent) {
   event.preventDefault();
+  event.stopPropagation();
+}
+
+function stopPropagation(event: React.SyntheticEvent) {
   event.stopPropagation();
 }
 

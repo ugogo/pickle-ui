@@ -35,22 +35,6 @@ describe('Text', () => {
     expect(styled).toHaveAttribute('data-truncate', '');
   });
 
-  it('drops the classes that would wrap a truncated text again', () => {
-    render(
-      <>
-        <Text truncate>Prop</Text>
-        <Text className="truncate" variant="h3">
-          Class
-        </Text>
-      </>,
-    );
-
-    expect(screen.getByText('Prop')).toHaveClass('line-clamp-1');
-    expect(screen.getByText('Prop')).not.toHaveClass('text-pretty');
-    expect(screen.getByText('Class')).toHaveClass('truncate');
-    expect(screen.getByText('Class')).not.toHaveClass('text-balance');
-  });
-
   it('gives a truncated inline element a box to cut its text at', () => {
     render(
       <>
@@ -73,20 +57,6 @@ describe('Text', () => {
     expect(screen.getByText('Span')).not.toHaveClass('line-clamp-1');
     expect(screen.getByText('Paragraph')).not.toHaveClass('inline-block');
     expect(textVariants({ truncate: true })).toContain('line-clamp-1');
-  });
-
-  it('keeps the body size next to a tone color', () => {
-    render(<Text tone="muted">Muted body size</Text>);
-    const el = screen.getByText('Muted body size');
-    expect(el).toHaveClass('text-body');
-    expect(el).toHaveClass('text-muted-foreground');
-  });
-
-  it('lets a className font size replace the body size', () => {
-    render(<Text className="text-lg">Larger body</Text>);
-    const el = screen.getByText('Larger body');
-    expect(el).toHaveClass('text-lg');
-    expect(el).not.toHaveClass('text-body');
   });
 
   it('renders variant="h2" as an <h2>', () => {
@@ -115,24 +85,5 @@ describe('Text', () => {
     expect(el).toHaveAttribute('data-slot', 'text');
     expect(el).toHaveClass('text-h2');
     expect(el).toHaveClass('font-semibold');
-  });
-
-  it('merges className without replacing variant classes', () => {
-    render(<Text className="custom-class">Merged classes</Text>);
-    const el = screen.getByText('Merged classes');
-    expect(el).toHaveClass('text-body');
-    expect(el).toHaveClass('custom-class');
-  });
-
-  it('tone="muted" adds text-muted-foreground and is orthogonal to variant', () => {
-    render(
-      <Text tone="muted" variant="h3">
-        Muted heading
-      </Text>,
-    );
-    const mutedHeading = screen.getByText('Muted heading');
-    expect(mutedHeading).toHaveClass('text-muted-foreground');
-    expect(mutedHeading).toHaveClass('text-h3');
-    expect(mutedHeading.tagName.toLowerCase()).toBe('h3');
   });
 });

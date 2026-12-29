@@ -26,6 +26,7 @@ interface ColorPickerStateProps {
   defaultValue?: string;
   format?: ColorFormat;
   onFormatChange?: (format: ColorFormat) => void;
+  /** Gets the color as text in the current format, with its alpha: `#3b82f6`, `#3b82f680`. */
   onValueChange?: (value: string) => void;
   readOnly?: boolean;
   value?: string;
@@ -53,7 +54,7 @@ function useColorPickerState({
   });
 
   const format = props.format ?? pickedFormat;
-  // Text loses what the picker knows: hex has no alpha, a grey no hue. So a `value` that is the
+  // Text loses what the picker knows: a grey has no hue, and hex rounds the alpha. So a `value` that is the
   // text of the last pick stands for that pick, and only another one is parsed.
   const hsv =
     value === undefined || value === picked.text ? picked.hsv : parseHsv(value, picked.hsv.h);

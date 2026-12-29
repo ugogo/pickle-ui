@@ -35,7 +35,6 @@ const PATTERN_ROWS = [
   { key: 'search', label: 'Search' },
   { key: 'password', label: 'Password' },
   { key: 'domain', label: 'Domain' },
-  { description: 'align="block-start"', key: 'block-start', label: 'Block start' },
   { key: 'invalid', label: 'Invalid' },
 ];
 
@@ -82,21 +81,6 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
         <InputGroup.Button accessibilityLabel="Show password" disabled={inputProps.disabled}>
           <InputGroup.Icon icon={IconEye} />
         </InputGroup.Button>
-      </InputGroup>
-    );
-  }
-
-  if (row.key === 'block-start') {
-    return (
-      <InputGroup>
-        <InputGroup.Addon align="block-start">
-          <InputGroup.Text>Full name</InputGroup.Text>
-        </InputGroup.Addon>
-        <InputGroup.Input
-          accessibilityLabel="Full name"
-          placeholder="Ada Lovelace"
-          {...inputProps}
-        />
       </InputGroup>
     );
   }

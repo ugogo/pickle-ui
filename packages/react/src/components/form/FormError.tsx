@@ -1,3 +1,5 @@
+'use client';
+
 import { Field } from '@base-ui/react/field';
 import { formStyles } from '@pickle-ui/core/styles/form';
 import * as React from 'react';
@@ -21,9 +23,11 @@ const formError = tv({
       'data-ending-style:delay-[50ms,0ms]',
       // `starting:`, not `data-starting-style`: Base UI skips that one when the error mounts open.
       'starting:opacity-0 data-ending-style:opacity-0',
-      // With reduced motion, a fade only.
       'motion-safe:starting:h-0 motion-safe:data-ending-style:h-0',
     ],
+    // Out of the layout while empty: a row, a grid or a gap of the app's would make room for it.
+    region: '-mt-(--form-gap) empty:absolute',
+    regionError: 'mt-0 before:h-(--form-gap)',
   },
 });
 
@@ -33,9 +37,51 @@ type FormErrorProps = React.ComponentProps<typeof Field.Error>;
 
 function FormError({ className, ...props }: FormErrorProps) {
   return (
-    <Field.Error className={cn(styles.error(), className)} data-slot="field-error" {...props} />
+    <Field.Error
+      aria-live="polite"
+      className={cn(styles.error(), className)}
+      data-slot="form-error"
+      {...props}
+    />
   );
 }
 
-export { FormError };
+/**
+ * The error of a `Form.Field` or a `Form.Fieldset`. Its live region is there before the message,
+ * since screen readers miss one that appears with its text.
+ */
+function FormErrorRegion({
+  message,
+  standalone = false,
+  ...props
+}: Omit<FormErrorProps, 'children' | 'className' | 'match'> & {
+  message: React.ReactNode;
+  /** Outside a field. Base UI's error needs one, so the region is its own. */
+  standalone?: boolean;
+}) {
+  const Region = standalone ? Field.Root : 'div';
+  const hasError = Boolean(message);
+  // The last message, kept so it can fade out after the error clears.
+  const [lastError, setLastError] = React.useState(message);
+  if (hasError && message !== lastError) {
+    setLastError(message);
+  }
+
+  return (
+    <Region aria-live="polite" className={styles.region()}>
+      {lastError ? (
+        <FormError
+          {...props}
+          aria-live={undefined}
+          className={styles.regionError()}
+          match={hasError}
+        >
+          {lastError}
+        </FormError>
+      ) : null}
+    </Region>
+  );
+}
+
+export { FormError, FormErrorRegion };
 export type { FormErrorProps };

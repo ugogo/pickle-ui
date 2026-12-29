@@ -9,6 +9,7 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
+import { wrapText } from './helpers/wrapText';
 import { popup } from './styles/popup';
 import { Text, type TextProps } from './Text';
 
@@ -26,6 +27,7 @@ type MenuGroupProps = React.ComponentProps<typeof MenuPrimitive.Group>;
 type MenuIconProps = IconProps;
 type MenuItemProps = Pick<VariantProps<typeof menu>, 'variant'> &
   React.ComponentProps<typeof MenuPrimitive.Item>;
+type MenuLinkItemProps = React.ComponentProps<typeof MenuPrimitive.LinkItem>;
 type MenuProps = React.ComponentProps<typeof MenuPrimitive.Root>;
 type MenuRadioGroupProps = React.ComponentProps<typeof MenuPrimitive.RadioGroup>;
 type MenuRadioItemProps = React.ComponentProps<typeof MenuPrimitive.RadioItem>;
@@ -43,16 +45,20 @@ const menu = tv({
     chevron: 'text-muted-foreground size-4 shrink-0 rtl:rotate-180',
     content: [
       popup.content(),
-      'max-h-(--available-height) overflow-x-hidden overflow-y-auto outline-none',
+      'max-h-(--available-height) max-w-(--available-width)',
+      'overflow-x-hidden overflow-y-auto outline-none',
     ],
     positioner: 'z-50',
+    radioDot: 'size-2',
     subTrigger: 'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
+    text: 'truncate',
   },
   variants: {
     variant: {
       destructive: {
         item: [
-          'data-highlighted:bg-destructive/10 data-highlighted:text-destructive',
+          'data-highlighted:bg-destructive/10',
+          'data-highlighted:text-destructive-subtle-foreground',
           'dark:data-highlighted:bg-destructive/20',
         ],
       },
@@ -78,7 +84,7 @@ function MenuCheckboxItem({ children, className, ...props }: MenuCheckboxItemPro
           <IconCheck className={styles.check()} />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
-      <IconLook icon={styles.icon()}>{children}</IconLook>
+      <MenuItemContent icon={styles.icon()}>{children}</MenuItemContent>
     </MenuPrimitive.CheckboxItem>
   );
 }
@@ -113,7 +119,7 @@ function MenuContent({
   );
 }
 
-function MenuGroup({ ...props }: MenuGroupProps) {
+function MenuGroup(props: MenuGroupProps) {
   return <MenuPrimitive.Group data-slot="menu-group" {...props} />;
 }
 
@@ -143,12 +149,29 @@ function MenuItem({ children, className, variant = 'default', ...props }: MenuIt
       data-variant={variant}
       {...props}
     >
-      <IconLook icon={styles.icon({ variant })}>{children}</IconLook>
+      <MenuItemContent icon={styles.icon({ variant })}>{children}</MenuItemContent>
     </MenuPrimitive.Item>
   );
 }
 
-function MenuRadioGroup({ ...props }: MenuRadioGroupProps) {
+function MenuItemContent({ children, icon }: { children: React.ReactNode; icon: string }) {
+  return <IconLook icon={icon}>{wrapText(children, styles.text(), 'menu-item-label')}</IconLook>;
+}
+
+/** A link to a page, with `href` or a router's link in `render`. `closeOnClick` closes the menu. */
+function MenuLinkItem({ children, className, ...props }: MenuLinkItemProps) {
+  return (
+    <MenuPrimitive.LinkItem
+      className={cn(popup.item(), className)}
+      data-slot="menu-link-item"
+      {...props}
+    >
+      <MenuItemContent icon={styles.icon({ variant: 'default' })}>{children}</MenuItemContent>
+    </MenuPrimitive.LinkItem>
+  );
+}
+
+function MenuRadioGroup(props: MenuRadioGroupProps) {
   return <MenuPrimitive.RadioGroup data-slot="menu-radio-group" {...props} />;
 }
 
@@ -168,12 +191,12 @@ function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
           <IconCircleFilled className={styles.radioDot()} />
         </MenuPrimitive.RadioItemIndicator>
       </span>
-      <IconLook icon={styles.icon()}>{children}</IconLook>
+      <MenuItemContent icon={styles.icon()}>{children}</MenuItemContent>
     </MenuPrimitive.RadioItem>
   );
 }
 
-function MenuRoot({ ...props }: MenuProps) {
+function MenuRoot(props: MenuProps) {
   return <MenuPrimitive.Root {...props} />;
 }
 
@@ -199,7 +222,7 @@ function MenuShortcut({ className, ...props }: MenuShortcutProps) {
   );
 }
 
-function MenuSub({ ...props }: MenuSubProps) {
+function MenuSub(props: MenuSubProps) {
   return <MenuPrimitive.SubmenuRoot {...props} />;
 }
 
@@ -233,13 +256,13 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
       data-slot="menu-sub-trigger"
       {...props}
     >
-      <IconLook icon={styles.icon({ variant: 'default' })}>{children}</IconLook>
+      <MenuItemContent icon={styles.icon({ variant: 'default' })}>{children}</MenuItemContent>
       <IconChevronRight className={styles.chevron()} />
     </MenuPrimitive.SubmenuTrigger>
   );
 }
 
-function MenuTrigger({ ...props }: MenuTriggerProps) {
+function MenuTrigger(props: MenuTriggerProps) {
   return <MenuPrimitive.Trigger data-slot="menu-trigger" {...props} />;
 }
 
@@ -251,6 +274,7 @@ const Menu = Object.assign(MenuRoot, {
   GroupLabel: MenuGroupLabel,
   Icon: MenuIcon,
   Item: MenuItem,
+  LinkItem: MenuLinkItem,
   RadioGroup: MenuRadioGroup,
   RadioItem: MenuRadioItem,
   Separator: MenuSeparator,
@@ -269,6 +293,7 @@ export type {
   MenuGroupProps,
   MenuIconProps,
   MenuItemProps,
+  MenuLinkItemProps,
   MenuProps,
   MenuRadioGroupProps,
   MenuRadioItemProps,

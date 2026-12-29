@@ -1,9 +1,9 @@
 'use client';
 
-import { useFieldToggle, type WithoutAriaInvalid } from './Form.context';
+import { type BoundProps, useFieldToggle } from './Form.context';
 import { Switch, type SwitchProps } from './Switch';
 
-type FormSwitchProps = WithoutAriaInvalid<SwitchProps>;
+type FormSwitchProps = BoundProps<SwitchProps, 'checked'>;
 
 function FormSwitch(props: FormSwitchProps) {
   return <Switch {...props} {...useFieldToggle(props)} />;

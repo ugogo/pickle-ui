@@ -16,29 +16,24 @@ const dialog = tv({
       'supports-[-webkit-touch-callout:none]:absolute',
     ],
     description: 'text-pretty wrap-anywhere',
-    header: 'text-center sm:text-start',
     panel: 'min-h-0 overflow-y-auto overscroll-contain',
     popup: [
       'relative my-auto min-w-0 outline-none',
-      'not-dark:bg-clip-padding',
-      'inset-shadow-[0_-1px_--theme(--color-black/4%)]',
-      'dark:inset-shadow-[0_1px_--theme(--color-white/6%)]',
       // Transitions, so a dialog closed while it opens turns back from where it is.
       'transition-[opacity,scale] duration-(--duration-long) ease-out-strong',
       'data-starting-style:opacity-0 data-ending-style:opacity-0',
       // Closing is the system answering, so it is quicker than opening.
       'data-ending-style:duration-(--duration-normal)',
-      // With reduced motion, a fade only.
       'motion-safe:data-starting-style:scale-enter',
       'motion-safe:data-ending-style:scale-enter',
       // A dialog opened on top of this one takes its place, as in coss.
       'opacity-[calc(1-var(--nested-dialogs,0))]',
-      'sm:motion-safe:scale-[calc(1-0.1*var(--nested-dialogs,0))]',
+      'motion-safe:scale-[calc(1-0.1*var(--nested-dialogs,0))]',
       // Never taller than the viewport: a `Panel` scrolls first, else the whole popup does.
       'max-h-full overflow-y-auto overscroll-contain',
     ],
     title: 'text-balance wrap-anywhere',
-    viewport: 'fixed z-50 overflow-y-auto p-4 sm:p-6',
+    viewport: 'fixed z-50 overflow-y-auto p-4',
   },
 });
 

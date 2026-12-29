@@ -68,7 +68,11 @@ function ColorPickerMatrixCell({ column, row }: ComponentMatrixCellProps) {
                 <ColorPicker.Swatch className="size-5" />
                 Pick a color
               </ColorPicker.Trigger>
-              <ColorPicker.Content initialFocus={false} portalProps={{ container }}>
+              <ColorPicker.Content
+                className="min-w-85"
+                initialFocus={false}
+                portalProps={{ container }}
+              >
                 <PickerControls />
               </ColorPicker.Content>
             </ColorPicker>
@@ -122,7 +126,7 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/** `onValueChange` reports the color as text in the current format. */
+/** `onValueChange` reports the color as text in the current format: `#16a34a`, or `#16a34a80`. */
 export const Controlled: StoryDefinition = {
   render: () => {
     const [color, setColor] = React.useState('#16a34a');
@@ -168,7 +172,12 @@ export const Review: StoryDefinition = {
   render: () => (
     <Story.Layout className="max-w-6xl" title="ColorPicker">
       <Story.Section title="Variants and states">
-        <Story.Matrix Cell={ColorPickerMatrixCell} columns={PICKER_COLUMNS} rows={PICKER_ROWS} />
+        <Story.Matrix
+          Cell={ColorPickerMatrixCell}
+          cellWidth="24rem"
+          columns={PICKER_COLUMNS}
+          rows={PICKER_ROWS}
+        />
       </Story.Section>
     </Story.Layout>
   ),

@@ -1,9 +1,8 @@
 import { tv } from '../tv';
 
 /**
- * The popups of `Autocomplete`, `Menu` and `Popover`, and the lists in the first two. Each package
- * adds its own classes to it, for its components: ADR 0002. The web joins `item` and `itemLabel`
- * on one element.
+ * The popups of `Autocomplete`, `Menu` and `Popover`, and the lists in the first two. The web joins
+ * `item` and `itemLabel` on one element.
  */
 export const popupStyles = tv({
   slots: {
