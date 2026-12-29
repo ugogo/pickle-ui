@@ -6,8 +6,11 @@ import { cn } from '../lib/utils';
 const table = tv({
   slots: {
     base: 'w-full caption-bottom border-separate border-spacing-0 text-sm',
-    // A variable, so only body rows react, and a row's own `hover:bg-*` replaces it.
-    body: '[--table-row-hover:var(--muted)] [&_tr:last-child]:border-0',
+    body: [
+      '[&_tr:last-child]:border-0',
+      // Only body rows react. `:where()` lets a row's own background win.
+      '[@media(hover:hover)]:[:where(&>tr:hover)]:bg-muted',
+    ],
     // At the start: the table can be wider than the window, and its middle out of sight.
     caption: 'text-muted-foreground mt-4 px-4 text-start text-sm',
     cell: 'p-4 align-middle text-sm whitespace-nowrap',
@@ -20,7 +23,6 @@ const table = tv({
     row: [
       // Separated borders don't draw on rows, so cells draw the row's bottom border.
       'border-border border-b',
-      'hover:bg-(--table-row-hover)',
       '[:where(&>*)]:[border-bottom:inherit]',
     ],
   },

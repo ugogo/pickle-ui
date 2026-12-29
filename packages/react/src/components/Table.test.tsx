@@ -38,10 +38,12 @@ describe('Table', () => {
       </Table>,
     );
 
-    expect(screen.getByTestId('body')).toHaveClass('[--table-row-hover:var(--muted)]');
-    expect(screen.getByTestId('header')).not.toHaveClass('[--table-row-hover:var(--muted)]');
-    expect(screen.getByTestId('row')).toHaveClass('hover:bg-(--table-row-hover)');
-    expect(screen.getByTestId('custom')).not.toHaveClass('hover:bg-(--table-row-hover)');
+    const hover = '[@media(hover:hover)]:[:where(&>tr:hover)]:bg-muted';
+
+    expect(screen.getByTestId('body')).toHaveClass(hover);
+    expect(screen.getByTestId('header')).not.toHaveClass(hover);
+    expect(screen.getByTestId('row').className).not.toContain('hover:');
+    expect(screen.getByTestId('custom')).toHaveClass('hover:bg-accent');
   });
 
   it('renders each part as its own table element', () => {
