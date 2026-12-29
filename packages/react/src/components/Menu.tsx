@@ -26,6 +26,7 @@ type MenuGroupProps = React.ComponentProps<typeof MenuPrimitive.Group>;
 type MenuIconProps = IconProps;
 type MenuItemProps = Pick<VariantProps<typeof menu>, 'variant'> &
   React.ComponentProps<typeof MenuPrimitive.Item>;
+type MenuLinkItemProps = React.ComponentProps<typeof MenuPrimitive.LinkItem>;
 type MenuProps = React.ComponentProps<typeof MenuPrimitive.Root>;
 type MenuRadioGroupProps = React.ComponentProps<typeof MenuPrimitive.RadioGroup>;
 type MenuRadioItemProps = React.ComponentProps<typeof MenuPrimitive.RadioItem>;
@@ -114,7 +115,7 @@ function MenuContent({
   );
 }
 
-function MenuGroup({ ...props }: MenuGroupProps) {
+function MenuGroup(props: MenuGroupProps) {
   return <MenuPrimitive.Group data-slot="menu-group" {...props} />;
 }
 
@@ -149,7 +150,20 @@ function MenuItem({ children, className, variant = 'default', ...props }: MenuIt
   );
 }
 
-function MenuRadioGroup({ ...props }: MenuRadioGroupProps) {
+/** A link to a page, with `href` or a router's link in `render`. `closeOnClick` closes the menu. */
+function MenuLinkItem({ children, className, ...props }: MenuLinkItemProps) {
+  return (
+    <MenuPrimitive.LinkItem
+      className={cn(popup.item(), className)}
+      data-slot="menu-link-item"
+      {...props}
+    >
+      <IconLook icon={styles.icon({ variant: 'default' })}>{children}</IconLook>
+    </MenuPrimitive.LinkItem>
+  );
+}
+
+function MenuRadioGroup(props: MenuRadioGroupProps) {
   return <MenuPrimitive.RadioGroup data-slot="menu-radio-group" {...props} />;
 }
 
@@ -174,7 +188,7 @@ function MenuRadioItem({ children, className, ...props }: MenuRadioItemProps) {
   );
 }
 
-function MenuRoot({ ...props }: MenuProps) {
+function MenuRoot(props: MenuProps) {
   return <MenuPrimitive.Root {...props} />;
 }
 
@@ -200,7 +214,7 @@ function MenuShortcut({ className, ...props }: MenuShortcutProps) {
   );
 }
 
-function MenuSub({ ...props }: MenuSubProps) {
+function MenuSub(props: MenuSubProps) {
   return <MenuPrimitive.SubmenuRoot {...props} />;
 }
 
@@ -240,7 +254,7 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
   );
 }
 
-function MenuTrigger({ ...props }: MenuTriggerProps) {
+function MenuTrigger(props: MenuTriggerProps) {
   return <MenuPrimitive.Trigger data-slot="menu-trigger" {...props} />;
 }
 
@@ -252,6 +266,7 @@ const Menu = Object.assign(MenuRoot, {
   GroupLabel: MenuGroupLabel,
   Icon: MenuIcon,
   Item: MenuItem,
+  LinkItem: MenuLinkItem,
   RadioGroup: MenuRadioGroup,
   RadioItem: MenuRadioItem,
   Separator: MenuSeparator,
@@ -270,6 +285,7 @@ export type {
   MenuGroupProps,
   MenuIconProps,
   MenuItemProps,
+  MenuLinkItemProps,
   MenuProps,
   MenuRadioGroupProps,
   MenuRadioItemProps,

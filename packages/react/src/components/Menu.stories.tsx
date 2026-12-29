@@ -26,6 +26,7 @@ const meta = {
     'Menu.GroupLabel': Menu.GroupLabel,
     'Menu.Icon': Menu.Icon,
     'Menu.Item': Menu.Item,
+    'Menu.LinkItem': Menu.LinkItem,
     'Menu.RadioGroup': Menu.RadioGroup,
     'Menu.RadioItem': Menu.RadioItem,
     'Menu.Separator': Menu.Separator,
@@ -199,6 +200,7 @@ export const Default: StoryDefinition = {
   ),
 };
 
+/** `Menu.LinkItem` goes to a page: give it an `href`, or a router's link in `render`. */
 export const WithGroupsAndSubmenu: StoryDefinition = {
   render: () => (
     <Menu>
@@ -211,11 +213,11 @@ export const WithGroupsAndSubmenu: StoryDefinition = {
             Profile
             <Menu.Shortcut>⇧⌘P</Menu.Shortcut>
           </Menu.Item>
-          <Menu.Item>
+          <Menu.LinkItem href="#billing">
             <Menu.Icon icon={IconCreditCard} />
             Billing
             <Menu.Shortcut>⌘B</Menu.Shortcut>
-          </Menu.Item>
+          </Menu.LinkItem>
           <Menu.Item>
             <Menu.Icon icon={IconSettings} />
             Settings

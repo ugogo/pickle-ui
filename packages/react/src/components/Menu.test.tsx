@@ -32,6 +32,27 @@ describe('Menu', () => {
     expect(onRename).toHaveBeenCalledTimes(1);
   });
 
+  it('links to a page with the look of an item', () => {
+    render(
+      <Menu defaultOpen>
+        <Menu.Trigger>Account</Menu.Trigger>
+        <Menu.Content>
+          <Menu.LinkItem className="text-info" href="/billing">
+            Billing
+          </Menu.LinkItem>
+          <Menu.LinkItem render={<a href="/docs" />}>Docs</Menu.LinkItem>
+        </Menu.Content>
+      </Menu>,
+    );
+
+    const link = screen.getByRole('menuitem', { name: 'Billing' });
+    expect(link.tagName).toBe('A');
+    expect(link).toHaveAttribute('href', '/billing');
+    expect(link).toHaveAttribute('data-slot', 'menu-link-item');
+    expect(link).toHaveClass('data-highlighted:bg-accent', 'text-info');
+    expect(screen.getByRole('menuitem', { name: 'Docs' })).toHaveAttribute('href', '/docs');
+  });
+
   it('renders checkbox, radio, group and shortcut parts', () => {
     render(
       <Menu defaultOpen>
