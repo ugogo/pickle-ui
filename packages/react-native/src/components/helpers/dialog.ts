@@ -9,7 +9,9 @@ export const dialog = tv({
   slots: {
     backdrop: 'absolute',
     description: 'text-center sm:text-start',
-    panel: 'shrink grow-0',
+    headerScroll: 'shrink web:shrink!',
+    // Gives way long before the header does. On the web, `ScrollView` has a `flex-shrink` of its own.
+    panel: 'shrink-1000 grow-0 web:shrink-1000!',
     popup: 'max-h-full',
     // A React Native view passes no alignment down, so each text sets the header's.
     title: 'text-center sm:text-start',

@@ -141,10 +141,15 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
   return <View className={cn(styles.footer(), className)} {...props} />;
 }
 
+/** Scrolls when it alone is taller than the screen, so the footer's buttons stay in reach. */
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
   const hasCloseButton = use(DialogCloseButtonContext);
 
-  return <View className={cn(styles.header({ hasCloseButton }), className)} {...props} />;
+  return (
+    <DialogPanel className={styles.headerScroll()}>
+      <View className={cn(styles.header({ hasCloseButton }), className)} {...props} />
+    </DialogPanel>
+  );
 }
 
 /**

@@ -10,7 +10,6 @@ import {
   type DialogFooterProps,
   DialogHeader,
   type DialogHeaderProps,
-  DialogPanel,
   type DialogProps,
   DialogTitle,
   type DialogTitleProps,
@@ -31,15 +30,6 @@ function AlertDialogContent(props: AlertDialogContentProps) {
   return <DialogContent role="alertdialog" {...props} showCloseButton={false} />;
 }
 
-/** Scrolls when the dialog is taller than the screen, so the footer's buttons stay in reach. */
-function AlertDialogHeader(props: AlertDialogHeaderProps) {
-  return (
-    <DialogPanel>
-      <DialogHeader {...props} />
-    </DialogPanel>
-  );
-}
-
 function AlertDialogRoot(props: AlertDialogProps) {
   return <Dialog {...props} />;
 }
@@ -50,7 +40,7 @@ const AlertDialog = Object.assign(AlertDialogRoot, {
   Content: AlertDialogContent,
   Description: DialogDescription,
   Footer: DialogFooter,
-  Header: AlertDialogHeader,
+  Header: DialogHeader,
   Title: DialogTitle,
   Trigger: DialogTrigger,
 });
