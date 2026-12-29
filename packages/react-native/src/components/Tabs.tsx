@@ -156,12 +156,14 @@ function TabsTab({
   ...props
 }: TabsTabProps) {
   const select = use(TabsSelectContext);
-  if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
-
-  const isActive = use(TabsValueContext) === value;
-  const isDisabled = Boolean(disabled);
+  const activeValue = use(TabsValueContext);
   const strip = use(TabStripContext);
   const tab = useRef<ViewInstance>(null);
+
+  if (!select) throw new Error('Tabs.Tab must be inside Tabs.');
+
+  const isActive = activeValue === value;
+  const isDisabled = Boolean(disabled);
 
   useEffect(() => {
     if (!isActive || !strip) return;

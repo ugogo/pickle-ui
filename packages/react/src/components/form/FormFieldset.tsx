@@ -69,7 +69,7 @@ function FormFieldset({
           {legend}
         </Fieldset.Legend>
       ) : null}
-      <FormFieldsetContext.Provider value={fieldState}>{children}</FormFieldsetContext.Provider>
+      <FormFieldsetContext value={fieldState}>{children}</FormFieldsetContext>
       {description ? (
         <Text
           className={styles.description()}

@@ -44,7 +44,7 @@ type ToastProviderProps = React.ComponentProps<typeof ToastPrimitive.Provider> &
  * Global toast manager, usable outside React (`Toast.manager.add({ … })`).
  * `Toast.Provider` subscribes to it, so mount a single provider per app.
  */
-const toastManager = ToastPrimitive.createToastManager();
+const globalManager = ToastPrimitive.createToastManager();
 
 const swipeDirections: Record<ToastPosition, SwipeDirection[]> = {
   'bottom-center': ['down'],
@@ -162,11 +162,11 @@ function ToastProvider({
   closeLabel = 'Close',
   portalProps,
   position = 'bottom-right',
-  toastManager: manager = toastManager,
+  toastManager = globalManager,
   ...props
 }: ToastProviderProps) {
   return (
-    <ToastPrimitive.Provider toastManager={manager} {...props}>
+    <ToastPrimitive.Provider toastManager={toastManager} {...props}>
       {children}
       <ToastPrimitive.Portal {...portalProps}>
         <ToastPrimitive.Viewport
@@ -246,7 +246,7 @@ function useToast() {
 
 /** A short message that reports a result, stacked in a corner of the window. */
 const Toast = {
-  manager: toastManager,
+  manager: globalManager,
   Provider: ToastProvider,
   useToast,
 };

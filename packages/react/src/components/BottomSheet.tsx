@@ -117,7 +117,7 @@ function BottomSheetContent({
   showCloseButton = false,
   ...props
 }: BottomSheetContentProps) {
-  const snapState = React.useContext(SnapPointsContext);
+  const snapState = React.use(SnapPointsContext);
 
   return (
     // Inside the root and around the viewport, where it writes the keyboard inset.
@@ -175,7 +175,7 @@ function BottomSheetHeader(props: BottomSheetHeaderProps) {
  * never closes the sheet, but with snap points, Base UI moves the sheet when it can't scroll.
  */
 function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
-  const snapState = React.useContext(SnapPointsContext);
+  const snapState = React.use(SnapPointsContext);
 
   return (
     <Drawer.Panel
@@ -188,15 +188,16 @@ function BottomSheetPanel({ className, ...props }: BottomSheetPanelProps) {
 }
 
 function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
-  const { defaultSnapPoint, snapPoint, snapPoints = [] } = props;
+  const snapPoints = props.snapPoints ?? [];
   // As in Base UI, `null` is a value: the sheet rests fully raised.
-  const firstSnapPoint = defaultSnapPoint === undefined ? snapPoints[0] : defaultSnapPoint;
+  const firstSnapPoint =
+    props.defaultSnapPoint === undefined ? snapPoints[0] : props.defaultSnapPoint;
   // Mirrors Base UI's own snap point when uncontrolled, as it reads only within its parts.
   const [restingSnapPoint, setRestingSnapPoint] =
     React.useState<BottomSheetProps['snapPoint']>(firstSnapPoint);
   const activeSnapPoint =
-    snapPoint !== undefined
-      ? snapPoint
+    props.snapPoint !== undefined
+      ? props.snapPoint
       : snapPoints.some((point) => Object.is(point, restingSnapPoint))
         ? restingSnapPoint
         : firstSnapPoint;
@@ -208,7 +209,7 @@ function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
         : 'lower';
 
   return (
-    <SnapPointsContext.Provider value={snapState}>
+    <SnapPointsContext value={snapState}>
       <DrawerPrimitive.Root
         onSnapPointChange={(nextSnapPoint, eventDetails) => {
           onSnapPointChange?.(nextSnapPoint, eventDetails);
@@ -217,7 +218,7 @@ function BottomSheetRoot({ onSnapPointChange, ...props }: BottomSheetProps) {
         swipeDirection="down"
         {...props}
       />
-    </SnapPointsContext.Provider>
+    </SnapPointsContext>
   );
 }
 

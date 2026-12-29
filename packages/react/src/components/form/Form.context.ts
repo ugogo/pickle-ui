@@ -99,8 +99,8 @@ function useFieldInput<Element extends HTMLInputElement | HTMLTextAreaElement>(
  * merges its own props with the enclosing `Form.Field`, `Form.Fieldset` and the form.
  */
 function useFieldState({ disabled, error, name }: FieldStateOptions) {
-  const field = React.useContext(FormFieldContext);
-  const fieldset = React.useContext(FormFieldsetContext);
+  const field = React.use(FormFieldContext);
+  const fieldset = React.use(FormFieldsetContext);
   const { control } = useFormMethods();
 
   // `getFieldState` would also subscribe to the dirty, touched and validating
@@ -176,7 +176,7 @@ function useFormMethods() {
 }
 
 function useRequiredFieldName(name?: string) {
-  const field = React.useContext(FormFieldContext);
+  const field = React.use(FormFieldContext);
   const fieldName = name ?? field?.name;
 
   if (!fieldName) {

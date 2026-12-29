@@ -221,7 +221,7 @@ function ColorPicker({
 
   return (
     // react-doctor-disable-next-line react-doctor/jsx-no-constructed-context-values -- it changes with every color and with the app's inline callbacks, so a memo would not hold
-    <ColorPickerContext.Provider value={{ ...state, disabled, inline, readOnly }}>
+    <ColorPickerContext value={{ ...state, disabled, inline, readOnly }}>
       {inline ? (
         content
       ) : (
@@ -229,7 +229,7 @@ function ColorPicker({
           {content}
         </Popover>
       )}
-    </ColorPickerContext.Provider>
+    </ColorPickerContext>
   );
 }
 
@@ -776,7 +776,7 @@ function subscribeToNothing() {
 }
 
 function useColorPickerContext() {
-  const context = React.useContext(ColorPickerContext);
+  const context = React.use(ColorPickerContext);
   if (!context) {
     throw new Error('ColorPicker parts must be rendered inside <ColorPicker>.');
   }

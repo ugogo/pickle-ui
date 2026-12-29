@@ -48,7 +48,7 @@ function FormField({
       {...props}
     >
       {label ? <FormLabel>{label}</FormLabel> : null}
-      <FormFieldContext.Provider value={fieldState}>{children}</FormFieldContext.Provider>
+      <FormFieldContext value={fieldState}>{children}</FormFieldContext>
       {description ? <FormDescription>{description}</FormDescription> : null}
       {lastError ? <FormError match={hasError}>{lastError}</FormError> : null}
     </Field.Root>
@@ -63,7 +63,7 @@ function FormGroupField({
   children: React.ReactElement<Record<string, unknown>>;
   invalid?: boolean;
 }) {
-  const field = React.useContext(FormFieldContext);
+  const field = React.use(FormFieldContext);
 
   return field ? children : <Field.Root invalid={invalid} render={children} />;
 }

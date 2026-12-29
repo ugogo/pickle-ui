@@ -29,7 +29,7 @@ function FormSelectRoot<Value, Multiple extends boolean | undefined = false>({
   const { disabled } = useFieldState({ disabled: props.disabled, name: field.name });
 
   return (
-    <FormControlContext.Provider value={field}>
+    <FormControlContext value={field}>
       <Select
         {...props}
         disabled={disabled}
@@ -50,7 +50,7 @@ function FormSelectRoot<Value, Multiple extends boolean | undefined = false>({
         // Keep the select controlled while the form value is still unset.
         value={field.value ?? (props.multiple ? [] : null)}
       />
-    </FormControlContext.Provider>
+    </FormControlContext>
   );
 }
 
@@ -58,7 +58,7 @@ function FormSelectTrigger({
   onBlur,
   ...props
 }: WithoutAriaInvalid<React.ComponentProps<typeof Select.Trigger>>) {
-  const control = React.useContext(FormControlContext);
+  const control = React.use(FormControlContext);
   const controlProps = useFieldControl({ disabled: props.disabled, name: control?.name });
 
   return (
