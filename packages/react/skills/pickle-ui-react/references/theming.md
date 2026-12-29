@@ -249,6 +249,8 @@ attribute sits on the slot listed here:
 | `RadioGroup.Item`                       | `radio`                                  | `data-size`                                                                  |
 | `Group`                                 | `group`                                  | `data-orientation`                                                           |
 | `InputGroup.Addon`                      | `input-group-addon`                      | `data-align`                                                                 |
+| `InputGroup.Button`                     | `input-group-button`                     | `data-align`, `data-variant`, `data-size`                                    |
+| `Select.Content`                        | `select-content`                         | `data-position`                                                              |
 | `Toast.Provider`                        | `toast-viewport`                         | `data-position`                                                              |
 
 Write these rules in `@layer utilities`. Pickle styles parts with utility

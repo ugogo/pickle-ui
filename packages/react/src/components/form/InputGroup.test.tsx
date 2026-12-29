@@ -102,6 +102,10 @@ describe('InputGroup', () => {
     );
 
     expect(screen.getByRole('button', { name: 'Clear' })).toHaveClass('me-1');
+    expect(screen.getByRole('button', { name: 'Clear' })).toHaveAttribute(
+      'data-align',
+      'inline-end',
+    );
     expect(screen.getByText('.dev')).toHaveClass('pe-3');
   });
 

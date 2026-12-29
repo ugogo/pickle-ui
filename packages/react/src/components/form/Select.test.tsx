@@ -174,6 +174,10 @@ describe('Select', () => {
     );
 
     expect(container).toContainElement(screen.getByRole('option', { name: 'Light' }));
+    expect(container.querySelector('[data-slot=select-content]')).toHaveAttribute(
+      'data-position',
+      'popper',
+    );
     container.remove();
   });
 });

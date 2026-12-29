@@ -118,6 +118,7 @@ function InputGroupButton({
   return (
     <Button
       className={cn(styles.button({ align }), className)}
+      data-align={align}
       data-slot="input-group-button"
       size={size}
       variant={variant}

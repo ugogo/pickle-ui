@@ -127,6 +127,7 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           className={cn(styles.content({ position }), className)}
+          data-position={position}
           data-slot="select-content"
           {...props}
         >
