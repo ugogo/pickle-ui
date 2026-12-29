@@ -81,10 +81,10 @@ describe('Tabs', () => {
     await render(<ProjectTabs defaultValue="overview" />);
 
     expect(screen.getByRole('tab', { name: 'Overview' })).toHaveProp('hitSlop', {
-      bottom: 6,
+      bottom: 4,
       left: 4,
       right: 4,
-      top: 6,
+      top: 4,
     });
   });
 

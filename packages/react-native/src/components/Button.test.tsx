@@ -122,12 +122,12 @@ describe('Button', () => {
     );
 
     expect(screen.getByRole('button', { name: 'Small' })).toHaveProp('hitSlop', {
-      bottom: 8,
+      bottom: 6,
       left: 4,
       right: 4,
-      top: 8,
+      top: 6,
     });
-    expect(screen.getByRole('button', { name: 'Add' })).toHaveProp('hitSlop', 6);
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveProp('hitSlop', 4);
     expect(screen.getByRole('button', { name: 'Extra small' })).toHaveProp('hitSlop', 0);
   });
 });

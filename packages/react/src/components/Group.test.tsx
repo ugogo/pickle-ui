@@ -54,7 +54,7 @@ describe('Group', () => {
     const text = screen.getByText('https://');
     expect(text.tagName).toBe('LABEL');
     expect(text).toHaveAttribute('data-slot', 'group-text');
-    expect(text).toHaveClass('min-h-8');
-    expect(text).not.toHaveClass('h-8');
+    expect(text).toHaveClass('min-h-9');
+    expect(text).not.toHaveClass('h-9');
   });
 });

@@ -66,10 +66,9 @@ const SIZE_COLUMNS: {
   label: string;
 }[] = [
   { description: 'h-6', icon: 'icon-xs', key: 'xs', label: 'Extra small' },
-  { description: 'h-7', icon: 'icon-sm', key: 'sm', label: 'Small' },
-  { description: 'h-8', icon: 'icon', key: 'md', label: 'Medium' },
-  { description: 'h-9', icon: 'icon-lg', key: 'lg', label: 'Large' },
-  { description: 'h-10', icon: 'icon-xl', key: 'xl', label: 'Extra large' },
+  { description: 'h-8', icon: 'icon-sm', key: 'sm', label: 'Small' },
+  { description: 'h-9', icon: 'icon', key: 'md', label: 'Medium' },
+  { description: 'h-10', icon: 'icon-lg', key: 'lg', label: 'Large' },
 ];
 
 const CONTENT_ROWS = [

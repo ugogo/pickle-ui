@@ -43,7 +43,7 @@ const drawerVariants = tv({
       'data-swiping:duration-0',
       drawer.motion,
     ],
-    closeButton: 'top-3',
+    closeButton: 'top-2.5',
     description: 'text-pretty wrap-anywhere',
     // The popup's inner corners, which its variant sets.
     footer: ['mt-auto rounded-br-(--drawer-corner-right) rounded-bl-(--drawer-corner-left)'],

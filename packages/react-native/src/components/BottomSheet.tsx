@@ -16,7 +16,7 @@ import { Text, type TextProps } from './Text';
 const bottomSheet = tv({
   extend: bottomSheetStyles,
   slots: {
-    closeButton: 'top-1',
+    closeButton: 'top-0.5',
     content: '',
     grabber: 'web:cursor-grab h-5 shrink-0 items-center pt-1.5',
     // A shorter top than the web's: the sheet's grabber sits above it.

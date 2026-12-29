@@ -11,7 +11,7 @@ export const bottomSheetStyles = tv({
   slots: {
     // The grab bar at the top of a sheet, sized as iOS draws it.
     bar: 'bg-foreground/25 h-1.25 w-9 rounded-full',
-    closeButton: 'absolute inset-e-3',
+    closeButton: 'absolute inset-e-2.5',
     description: dialog.description(),
     footer: [dialog.footer(), 'border-border bg-muted/72 border-t px-6 py-4'],
     header: [dialog.header(), 'px-6 pb-6'],
