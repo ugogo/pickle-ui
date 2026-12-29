@@ -1,10 +1,10 @@
 'use client';
 
-import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
+import { type BoundProps, useFieldControl, useFieldValue } from './Form.context';
 import { FormGroupField } from './FormField';
 import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 
-type FormRadioGroupProps = WithoutAriaInvalid<RadioGroupProps>;
+type FormRadioGroupProps = BoundProps<RadioGroupProps>;
 
 function FormRadioGroupRoot({ name, ...props }: FormRadioGroupProps) {
   const field = useFieldValue({

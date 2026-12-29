@@ -42,6 +42,8 @@ export function SignUpForm() {
 }
 ```
 
+- A `Form` control takes no `value` or `checked` of its own: the form holds it.
+  Set `defaultValues` in `useForm`, and call `form.setValue`.
 - `Form.Field` takes `label`, `description` and `error`. It shows the value's
   validation error under the control.
 - A `Form.Switch` or `Form.Checkbox` brings its own `label`, so its `Form.Field`

@@ -3,18 +3,17 @@
 import * as React from 'react';
 
 import {
+  type BoundProps,
   FormControlContext,
   useFieldControl,
   useFieldState,
   useFieldValue,
-  type WithoutAriaInvalid,
 } from './Form.context';
 import { Select, type SelectProps } from './Select';
 
-type FormSelectProps<
-  Value = unknown,
-  Multiple extends boolean | undefined = false,
-> = WithoutAriaInvalid<SelectProps<Value, Multiple>>;
+type FormSelectProps<Value = unknown, Multiple extends boolean | undefined = false> = BoundProps<
+  SelectProps<Value, Multiple>
+>;
 
 function FormSelectRoot<Value, Multiple extends boolean | undefined = false>({
   name,
@@ -57,7 +56,7 @@ function FormSelectRoot<Value, Multiple extends boolean | undefined = false>({
 function FormSelectTrigger({
   onBlur,
   ...props
-}: WithoutAriaInvalid<React.ComponentProps<typeof Select.Trigger>>) {
+}: BoundProps<React.ComponentProps<typeof Select.Trigger>, never>) {
   const control = React.use(FormControlContext);
   const controlProps = useFieldControl({ disabled: props.disabled, name: control?.name });
 

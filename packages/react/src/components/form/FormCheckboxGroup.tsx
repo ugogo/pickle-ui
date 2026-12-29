@@ -2,10 +2,10 @@
 
 import { composeRefs } from '../../lib/compose-refs';
 import { CheckboxGroup, type CheckboxGroupProps } from './CheckboxGroup';
-import { useFieldControl, useFieldValue, type WithoutAriaInvalid } from './Form.context';
+import { type BoundProps, useFieldControl, useFieldValue } from './Form.context';
 import { FormGroupField } from './FormField';
 
-type FormCheckboxGroupProps = WithoutAriaInvalid<CheckboxGroupProps> & {
+type FormCheckboxGroupProps = BoundProps<CheckboxGroupProps> & {
   /** The form value, when the group is not in a `Form.Field`. */
   name?: string;
 };

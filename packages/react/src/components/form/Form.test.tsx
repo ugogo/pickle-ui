@@ -625,6 +625,29 @@ describe('Form', () => {
     });
   });
 
+  it('takes no value of its own on a bound control', () => {
+    const props = [
+      // @ts-expect-error the form holds it
+      <Form.Autocomplete key="autocomplete" value="a" />,
+      // @ts-expect-error the form holds it
+      <Form.Checkbox checked key="checkbox" />,
+      // @ts-expect-error the form holds it
+      <Form.CheckboxGroup key="checkbox-group" value={['a']} />,
+      // @ts-expect-error the form holds it
+      <Form.Input key="input" value="a" />,
+      // @ts-expect-error the form holds it
+      <Form.InputGroup.Textarea key="group" value="a" />,
+      // @ts-expect-error the form holds it
+      <Form.RadioCards key="radio-cards" value="a" />,
+      // @ts-expect-error the form holds it
+      <Form.Select key="select" value="a" />,
+      // The value a checked switch submits, not its state.
+      <Form.Switch key="switch" value="yes" />,
+    ];
+
+    expect(props).toHaveLength(8);
+  });
+
   describe('Form.Fieldset', () => {
     type ListFormValues = {
       choices: string;

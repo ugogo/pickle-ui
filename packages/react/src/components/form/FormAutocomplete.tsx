@@ -4,20 +4,20 @@ import * as React from 'react';
 
 import { Autocomplete, type AutocompleteProps } from './Autocomplete';
 import {
+  type BoundProps,
   FormControlContext,
   useFieldControl,
   useFieldState,
   useFieldValue,
-  type WithoutAriaInvalid,
 } from './Form.context';
 
 // Without `id`: the field's label only follows the one on `Form.Autocomplete`.
 type FormAutocompleteInputProps = Omit<
-  WithoutAriaInvalid<React.ComponentProps<typeof Autocomplete.Input>>,
+  BoundProps<React.ComponentProps<typeof Autocomplete.Input>>,
   'id'
 >;
 
-type FormAutocompleteProps<Item> = WithoutAriaInvalid<AutocompleteProps<Item>>;
+type FormAutocompleteProps<Item> = BoundProps<AutocompleteProps<Item>>;
 
 function FormAutocompleteInput({ onBlur, ...props }: FormAutocompleteInputProps) {
   const control = React.use(FormControlContext);

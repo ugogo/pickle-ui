@@ -11,6 +11,10 @@ import {
 
 import { composeRefs } from '../../lib/compose-refs';
 
+/** The props of a control the form binds: it holds the value, and the error sets `aria-invalid`. */
+type BoundProps<Props, Key extends string = 'value'> = Omit<Props, 'aria-invalid' | Key> &
+  Partial<Record<'aria-invalid' | Key, never>>;
+
 /** The props of an `Input` or a `Textarea` that its registration sets too. */
 type FieldInputProps<Element> = {
   disabled?: boolean;
@@ -25,10 +29,6 @@ type FieldStateOptions = {
   /** A message that replaces React Hook Form's. */
   error?: React.ReactNode;
   name?: string;
-};
-
-type WithoutAriaInvalid<Props> = Omit<Props, 'aria-invalid'> & {
-  'aria-invalid'?: never;
 };
 
 /**
@@ -196,4 +196,4 @@ export {
   useFieldToggle,
   useFieldValue,
 };
-export type { WithoutAriaInvalid };
+export type { BoundProps };
