@@ -33,6 +33,8 @@ const slider = tv({
       'border-primary bg-background ring-ring/50 size-4.5',
       'rounded-full border-2 shadow-sm transition-shadow',
       'before:absolute before:-inset-2.5 before:content-[""]',
+      // 44px, from the 14px inside its border.
+      'pointer-coarse:before:-inset-3.75',
       'hover:ring-5',
       'has-focus-visible:focus-outline',
       'data-dragging:ring-5',

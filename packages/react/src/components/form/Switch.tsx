@@ -11,7 +11,7 @@ const toggle = tv({
   slots: {
     base: [
       field.control,
-      'shrink-0 items-center',
+      'group/switch shrink-0 items-center',
       'h-[calc(var(--thumb-size)+4px)] w-[calc(var(--thumb-size)*2)] rounded-full p-0.5',
       'transition-[background-color] duration-(--duration-normal)',
       '[--thumb-size:--spacing(4)]',
@@ -27,8 +27,12 @@ const toggle = tv({
       // The press stretch waits a beat, so a tap only slides.
       'duration-(--duration-normal) delay-[0ms,0ms,var(--duration-short),0ms]',
       'motion-reduce:transition-none',
-      'in-[label:active]:rounded-[var(--thumb-size)/calc(var(--thumb-size)*1.1)]',
-      'motion-safe:in-[label:active]:not-data-disabled:scale-x-110',
+      // Pressed by its label, or by itself without one.
+      '[--pressed-radius:var(--thumb-size)/calc(var(--thumb-size)*1.1)]',
+      'in-[label:active]:rounded-(--pressed-radius)',
+      'group-active/switch:rounded-(--pressed-radius)',
+      'motion-safe:in-[label:active]:not-data-disabled:not-data-readonly:scale-x-110',
+      'motion-safe:group-active/switch:not-data-disabled:not-data-readonly:scale-x-110',
       'data-checked:origin-[var(--thumb-size)_50%]',
       'data-checked:translate-x-[calc(var(--thumb-size)-4px)]',
       'rtl:origin-right rtl:data-checked:origin-left',
