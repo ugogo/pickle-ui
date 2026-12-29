@@ -1,7 +1,7 @@
 import type { PortalProps } from '@rn-primitives/dialog';
 
-import { type ComponentType, type ReactNode, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { type ComponentType, type ReactNode, useLayoutEffect, useState } from 'react';
+import { Animated, ScrollView, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { Text } from '../Text';
@@ -20,6 +20,7 @@ type ComponentMatrixColumn = {
 type ComponentMatrixProps<Column, Row> = {
   Cell: ComponentType<{ column: Column; row: Row }>;
   cellClassName?: string;
+  cellWidth?: number;
   columns: Column[];
   rows: Row[];
   /** Names the matrix when its section holds several. */
@@ -37,6 +38,13 @@ type Listenable = Record<
   'addEventListener' | 'removeEventListener',
   (type: string, listener: (event: { stopPropagation: () => void }) => void) => void
 >;
+
+/** The page Storybook renders in, which the package's types don't include either. */
+type Page = {
+  document: { documentElement: { scrollHeight: number } };
+  scrollY: number;
+  visualViewport?: null | object;
+};
 
 type SectionTitle = 'Edge cases' | 'Sizes' | 'Variants and states';
 
@@ -66,20 +74,6 @@ function Frame({
   );
 }
 
-/** A labelled box for the layout stories. */
-function Item({ children, className }: { children: string; className?: string }) {
-  return (
-    <View
-      className={cn(
-        'border-border bg-muted items-center justify-center rounded-md border px-4 py-3',
-        className,
-      )}
-    >
-      <Text>{children}</Text>
-    </View>
-  );
-}
-
 function Layout({
   children,
   className,
@@ -89,6 +83,9 @@ function Layout({
   className?: string;
   title: string;
 }) {
+  useLayoutEffect(spreadViewport, []);
+  useLayoutEffect(stopLoops, []);
+
   return (
     <View className="bg-background min-h-screen" id="story-review" ref={keepScrolling}>
       <View className={cn('mx-auto w-full px-8 py-12', className)}>
@@ -122,6 +119,7 @@ function keepScrolling(node: unknown) {
 function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatrixRow>({
   Cell,
   cellClassName,
+  cellWidth = 128,
   columns,
   rows,
   title,
@@ -137,24 +135,25 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
         </Text>
       ) : null}
       <ScrollView
-        className="border-border bg-card/20 rounded-md border"
+        className="border-border rounded-lg border"
         contentContainerClassName="w-full"
         horizontal
       >
         <View className="flex-1">
           <View className="flex-row">
-            <View className="border-border bg-muted/30 w-40 border-r border-b p-3" />
+            <View className="border-border bg-muted/30 w-40 border-r border-b p-4" />
             {columns.map((column, columnIndex) => (
               <View
                 className={cn(
-                  'border-border bg-muted/30 min-w-32 flex-1 border-b p-3',
+                  'border-border bg-muted/30 flex-1 border-b p-4',
                   columnIndex < lastColumn && 'border-r',
                 )}
                 key={column.key}
+                style={{ minWidth: cellWidth }}
               >
-                <Text className="text-sm font-medium">{column.label}</Text>
+                <Text className="font-medium">{column.label}</Text>
                 {column.description ? (
-                  <Text className="mt-1 text-xs" tone="muted">
+                  <Text className="mt-1" tone="muted" variant="small">
                     {column.description}
                   </Text>
                 ) : null}
@@ -166,13 +165,13 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
             <View className="flex-row" key={row.key}>
               <View
                 className={cn(
-                  'border-border bg-background/80 w-40 border-r p-3',
+                  'border-border bg-muted/30 w-40 border-r p-4',
                   rowIndex < lastRow && 'border-b',
                 )}
               >
-                <Text className="text-sm font-medium">{row.label}</Text>
+                <Text className="font-medium">{row.label}</Text>
                 {row.description ? (
-                  <Text className="mt-1 text-xs" tone="muted">
+                  <Text className="mt-1" tone="muted" variant="small">
                     {row.description}
                   </Text>
                 ) : null}
@@ -180,13 +179,14 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
               {columns.map((column, columnIndex) => (
                 <View
                   className={cn(
-                    'border-border bg-background/55 min-h-24 min-w-32 flex-1 items-center',
+                    'border-border bg-background min-h-24 flex-1 items-center',
                     'justify-center p-4',
                     rowIndex < lastRow && 'border-b',
                     columnIndex < lastColumn && 'border-r',
                     cellClassName,
                   )}
                   key={`${row.key}-${column.key}`}
+                  style={{ minWidth: cellWidth }}
                 >
                   <Cell column={column} row={row} />
                 </View>
@@ -210,9 +210,53 @@ function Section({ children, title }: { children: ReactNode; title: SectionTitle
   );
 }
 
+/**
+ * Makes the overlays see a window as tall as the page, as the web story does. They flip when the
+ * real one ends before their frame does, so a `Review` would change with the window's height.
+ */
+function spreadViewport() {
+  const page = globalThis as unknown as Page;
+  const property = Object.getOwnPropertyDescriptor(page, 'visualViewport');
+  const viewport = page.visualViewport;
+
+  if (!property || !viewport) return;
+
+  const value = new Proxy(viewport, {
+    get(target, key) {
+      if (key === 'height') return page.document.documentElement.scrollHeight;
+      if (key === 'offsetTop') return -page.scrollY;
+
+      const member: unknown = Reflect.get(target, key, target);
+
+      return typeof member === 'function' ? member.bind(target) : member;
+    },
+  });
+
+  Object.defineProperty(page, 'visualViewport', { configurable: true, value });
+
+  return () => {
+    Object.defineProperty(page, 'visualViewport', property);
+  };
+}
+
+/**
+ * Keeps `Spinner` still, as `storybook.css` can't: its loop runs from JavaScript. A layout effect
+ * runs before the effects that start the loops.
+ */
+function stopLoops() {
+  // React Native types `loop` as read-only.
+  const animated: { loop: typeof Animated.loop } = Animated;
+  const { loop } = animated;
+
+  animated.loop = () => ({ reset: () => {}, start: () => {}, stop: () => {} });
+
+  return () => {
+    animated.loop = loop;
+  };
+}
+
 const Story = Object.assign(Layout, {
   Frame,
-  Item,
   Layout,
   Matrix,
   Section,

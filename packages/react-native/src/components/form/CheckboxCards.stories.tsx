@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { IconCat, IconCheese, IconEgg, IconFish, IconMeat } from '@tabler/icons-react-native';
-import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { View } from 'react-native';
 import { z } from 'zod/v4';
@@ -27,28 +26,23 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const CONTENT_ROWS = [
-  { description: 'Text only', key: 'text', label: 'Text' },
-  { description: 'An icon and a name', key: 'icon', label: 'Icon' },
-  {
-    description: 'CheckboxCards.Indicator, a name and a description',
-    key: 'indicator',
-    label: 'Indicator',
-  },
+  { key: 'text', label: 'Text' },
+  { key: 'icon', label: 'Icon' },
+  { key: 'indicator', label: 'Indicator' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 // Native has no hover, and a card shows no focus ring.
 const STATE_COLUMNS = [
   { key: 'unchecked', label: 'Unchecked' },
   { key: 'checked', label: 'Checked' },
-  { description: 'testOnly_pressed', key: 'pressed', label: 'Pressed' },
-  { description: 'invalid', key: 'invalid', label: 'Invalid' },
+  { key: 'pressed', label: 'Pressed' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
 const STATE_PROPS: Record<string, Omit<CheckboxCardsItemProps, 'value'>> = {
   checked: {},
   disabled: { disabled: true },
-  invalid: { invalid: true },
   pressed: { className: 'pseudo-active', testOnly_pressed: true },
   unchecked: {},
 };
@@ -63,8 +57,12 @@ function CheckboxCardsStateCell({ column, row }: ComponentMatrixCellProps) {
       className="w-30"
       defaultValue={column.key === 'checked' ? ['option'] : undefined}
     >
-      <CheckboxCards.Item value="option" {...STATE_PROPS[column.key]}>
-        {row.key === 'text' && 'Monthly'}
+      <CheckboxCards.Item
+        invalid={row.key === 'invalid'}
+        value="option"
+        {...STATE_PROPS[column.key]}
+      >
+        {['invalid', 'text'].includes(row.key) && 'Monthly'}
         {row.key === 'icon' && <IconCat color={color} size={16} />}
         {row.key === 'icon' && 'Cat'}
         {row.key === 'indicator' && <CheckboxCards.Indicator />}
@@ -122,14 +120,9 @@ export const InForm: StoryDefinition = {
         z.object({ alerts: z.array(z.string()).min(1, 'Pick at least one alert.') }),
       ),
     });
-    const [saved, setSaved] = React.useState('');
 
     return (
-      <Form
-        className="max-w-md"
-        form={form}
-        onSubmit={(values) => setSaved(values.alerts.join(', '))}
-      >
+      <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field label="Alerts" name="alerts">
           <Form.CheckboxCards>
             <Form.CheckboxCards.Item value="meals">
@@ -152,8 +145,7 @@ export const InForm: StoryDefinition = {
             </Form.CheckboxCards.Item>
           </Form.CheckboxCards>
         </Form.Field>
-        <Form.Button>Save alerts</Form.Button>
-        {saved ? <Text tone="muted">Alerts: {saved}.</Text> : null}
+        <Form.Button className="self-start">Save alerts</Form.Button>
       </Form>
     );
   },
@@ -174,7 +166,7 @@ export const Review: StoryDefinition = {
         <Story.Section title="Edge cases">
           <YStack className="max-w-sm" gap={3}>
             <Text tone="muted" variant="small">
-              Long names wrap, and cards in a row keep one height
+              Long names
             </Text>
             <CheckboxCards
               accessibilityLabel="Breeds"

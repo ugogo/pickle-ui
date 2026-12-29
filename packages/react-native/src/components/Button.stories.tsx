@@ -65,14 +65,10 @@ const SIZE_COLUMNS: {
 
 const CONTENT_ROWS = [
   { key: 'text', label: 'Text' },
-  { description: 'The icon side loses 4px of padding', key: 'with-icon', label: 'Icon and text' },
+  { key: 'with-icon', label: 'Icon and text' },
+  { key: 'trailing-icon', label: 'Text and icon' },
   {
-    description: 'The icon side loses 4px of padding',
-    key: 'trailing-icon',
-    label: 'Text and icon',
-  },
-  {
-    description: 'Use an icon size with accessibilityLabel',
+    description: 'size="icon"',
     key: 'icon',
     label: 'Icon only',
   },
@@ -102,19 +98,19 @@ function ButtonStateCell({
 }: ComponentMatrixCellProps<typeof STATE_COLUMNS, typeof VARIANT_ROWS>) {
   return (
     <Button variant={row.key} {...column.props}>
-      Button
+      Save
     </Button>
   );
 }
 
 export const Default: StoryDefinition = {
-  args: { children: 'Save changes' },
+  args: { children: 'Save changes', className: 'self-start' },
 };
 
 /** An icon alone needs an `icon` size and an `accessibilityLabel`. */
 export const WithIcon: StoryDefinition = {
   render: () => (
-    <XStack gap={2}>
+    <XStack gap={3}>
       <Button>
         <Button.Icon icon={IconPlus} />
         Add member

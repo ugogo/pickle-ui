@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Avatar } from '../Avatar';
 import { Badge } from '../Badge';
 import { Text } from '../Text';
 import { XStack } from './XStack';
@@ -17,9 +16,6 @@ export const Default: StoryDefinition = {
   args: { align: 'center', gap: 3 },
   render: (args) => (
     <XStack {...args}>
-      <Avatar>
-        <Avatar.Fallback>AL</Avatar.Fallback>
-      </Avatar>
       <div>
         <Text>Ada Lovelace</Text>
         <Text tone="muted" variant="small">

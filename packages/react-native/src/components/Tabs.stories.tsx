@@ -95,16 +95,16 @@ export const Default: StoryDefinition = {
         </Tabs.Tab>
       </Tabs.List>
       <Tabs.Panel value="overview">
-        <Text tone="muted">The overview panel.</Text>
+        <Text tone="muted">Three projects are on track for June.</Text>
       </Tabs.Panel>
       <Tabs.Panel value="activity">
-        <Text tone="muted">The activity panel.</Text>
+        <Text tone="muted">Grace deployed version 1.4 an hour ago.</Text>
       </Tabs.Panel>
       <Tabs.Panel value="members">
-        <Text tone="muted">The members panel.</Text>
+        <Text tone="muted">Ada, Alan, Grace and Linus can edit this project.</Text>
       </Tabs.Panel>
       <Tabs.Panel value="settings">
-        <Text tone="muted">The settings panel.</Text>
+        <Text tone="muted">Only admins can change the settings.</Text>
       </Tabs.Panel>
     </Tabs>
   ),
@@ -122,10 +122,10 @@ export const Controlled: StoryDefinition = {
             <Tabs.Tab value="activity">Activity</Tabs.Tab>
           </Tabs.List>
           <Tabs.Panel value="overview">
-            <Text tone="muted">The overview panel.</Text>
+            <Text tone="muted">Three projects are on track for June.</Text>
           </Tabs.Panel>
           <Tabs.Panel value="activity">
-            <Text tone="muted">The activity panel.</Text>
+            <Text tone="muted">Grace deployed version 1.4 an hour ago.</Text>
           </Tabs.Panel>
         </Tabs>
         <Text variant="small">Selected: {tab}</Text>
@@ -137,7 +137,7 @@ export const Controlled: StoryDefinition = {
 export const Vertical: StoryDefinition = {
   render: () => (
     <Tabs className="flex-row gap-4" defaultValue="activity" orientation="vertical">
-      <Tabs.List className="w-40">
+      <Tabs.List accessibilityLabel="Project" className="w-40">
         <Tabs.Tab className="justify-start" value="overview">
           Overview
         </Tabs.Tab>
@@ -149,13 +149,13 @@ export const Vertical: StoryDefinition = {
         </Tabs.Tab>
       </Tabs.List>
       <Tabs.Panel value="overview">
-        <Text tone="muted">The overview panel.</Text>
+        <Text tone="muted">Three projects are on track for June.</Text>
       </Tabs.Panel>
       <Tabs.Panel value="activity">
-        <Text tone="muted">The activity panel.</Text>
+        <Text tone="muted">Grace deployed version 1.4 an hour ago.</Text>
       </Tabs.Panel>
       <Tabs.Panel value="members">
-        <Text tone="muted">The members panel.</Text>
+        <Text tone="muted">Ada, Alan, Grace and Linus can edit this project.</Text>
       </Tabs.Panel>
     </Tabs>
   ),
@@ -164,7 +164,7 @@ export const Vertical: StoryDefinition = {
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Tabs">
+    <Story.Layout className="max-w-6xl" title="Tabs">
       <Story.Section title="Variants and states">
         <Story.Matrix Cell={TabCell} columns={STATE_COLUMNS} rows={TAB_ROWS} />
       </Story.Section>

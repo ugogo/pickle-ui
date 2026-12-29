@@ -32,18 +32,12 @@ const STATE_CLASS_NAMES: Record<string, string> = {
 };
 
 const TYPE_ROWS = [
-  { description: 'General text input', key: 'text', label: 'Text' },
-  { description: 'Masked text entry', key: 'password', label: 'Password' },
-  { description: 'aria-invalid, on a text input', key: 'invalid', label: 'Invalid' },
+  { key: 'text', label: 'Text' },
+  { key: 'password', label: 'Password' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
-const SIZE_ROWS = [
-  {
-    description: 'Matches the Button of the same size',
-    key: 'with-button',
-    label: 'With button',
-  },
-];
+const SIZE_ROWS = [{ key: 'with-button', label: 'With button' }];
 
 function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const isInvalid = row.key === 'invalid';
@@ -53,9 +47,9 @@ function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
       aria-invalid={isInvalid || undefined}
       aria-label={`${row.label} ${column.label}`}
       className={STATE_CLASS_NAMES[column.key]}
-      defaultValue={['filled', 'focus', 'hover'].includes(column.key) ? 'Pickle UI' : undefined}
+      defaultValue={['filled', 'focus', 'hover'].includes(column.key) ? 'Ada Lovelace' : undefined}
       disabled={column.key === 'disabled'}
-      placeholder={isInvalid ? 'Check this value' : row.label}
+      placeholder={row.key === 'password' ? 'Password' : 'Full name'}
       type={isInvalid ? 'text' : row.key}
     />
   );
@@ -94,7 +88,7 @@ export const InForm: StoryDefinition = {
     });
 
     return (
-      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field
           description="We'll send a confirmation link to this address."
           label="Email"

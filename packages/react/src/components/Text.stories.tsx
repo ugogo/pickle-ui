@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type * as React from 'react';
 
+import { Badge } from './Badge';
+import { Button } from './Button';
+import { Card } from './Card';
+import { Input } from './form/Input';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Text, type TextProps } from './Text';
 
@@ -15,21 +19,25 @@ type StoryDefinition = StoryObj<typeof meta>;
 type TextTone = NonNullable<TextProps['tone']>;
 type TextVariant = NonNullable<TextProps['variant']>;
 
-const VARIANT_ROWS: { description: string; key: TextVariant; label: string }[] = [
-  { description: 'An h1 element', key: 'h1', label: 'H1' },
-  { description: 'An h2 element', key: 'h2', label: 'H2' },
-  { description: 'An h3 element', key: 'h3', label: 'H3' },
-  { description: 'An h4 element', key: 'h4', label: 'H4' },
-  { description: 'A p element', key: 'lead', label: 'Lead' },
-  { description: 'A p element, the default', key: 'body', label: 'Body' },
-  { description: 'A span element', key: 'small', label: 'Small' },
-  { description: 'A code element', key: 'code', label: 'Code' },
+const VARIANT_ROWS: {
+  description: string;
+  key: TextVariant;
+  label: string;
+}[] = [
+  { description: '30px, semibold', key: 'h1', label: 'H1' },
+  { description: '24px, semibold', key: 'h2', label: 'H2' },
+  { description: '20px, semibold', key: 'h3', label: 'H3' },
+  { description: '18px, semibold', key: 'h4', label: 'H4' },
+  { description: '16px', key: 'lead', label: 'Lead' },
+  { description: '14px, the default', key: 'body', label: 'Body' },
+  { description: '12px', key: 'small', label: 'Small' },
+  { description: '12px, monospace', key: 'code', label: 'Code' },
 ];
 
 const SCALE_COLUMNS = [
-  { description: 'The type scale of the tokens', key: 'default', label: 'Default' },
+  { key: 'default', label: 'Default' },
   {
-    description: '--text-h1, --text-body and --text-small set on a parent',
+    description: '--text-h1, --text-body, --text-small',
     key: 'custom',
     label: 'Size tokens',
   },
@@ -41,23 +49,28 @@ const CUSTOM_SIZES = {
   '--text-small': '0.9375rem',
 } as React.CSSProperties;
 
-const TONE_COLUMNS: { description: string; key: TextTone; label: string }[] = [
-  { description: 'text-primary', key: 'primary', label: 'Primary' },
-  { description: 'text-muted-foreground', key: 'muted', label: 'Muted' },
-  { description: 'text-destructive', key: 'destructive', label: 'Destructive' },
+const TONE_COLUMNS: { key: TextTone; label: string }[] = [
+  { key: 'primary', label: 'Primary' },
+  { key: 'muted', label: 'Muted' },
+  { key: 'destructive', label: 'Destructive' },
 ];
 
-const WEIGHT_ROWS: {
-  description: string;
-  key: NonNullable<TextProps['weight']>;
-  label: string;
-}[] = [
-  { description: 'font-normal', key: 'normal', label: 'Normal' },
-  { description: 'font-semibold', key: 'bold', label: 'Bold' },
+const WEIGHT_ROWS: { key: NonNullable<TextProps['weight']>; label: string }[] = [
+  { key: 'normal', label: 'Normal' },
+  { key: 'bold', label: 'Bold' },
 ];
+
+// An app sets `--font-sans` in its stylesheet; each cell sets it here so both fonts sit side by
+// side. `--font-heading` resolves where it's declared, so the cell sets it too.
+const FONT_COLUMNS = [
+  { description: 'No --font-sans', key: '', label: 'System font' },
+  { description: "--font-sans: 'Georgia'", key: 'Georgia', label: 'App font' },
+];
+
+const FONT_ROWS = [{ key: 'card', label: 'Components' }];
 
 const OVERFLOW_COLUMNS = [
-  { description: 'The default: a word longer than the line breaks', key: 'wrap', label: 'Wraps' },
+  { description: 'The default', key: 'wrap', label: 'Wraps' },
   { description: 'truncate', key: 'truncate', label: 'Truncated' },
 ];
 
@@ -67,9 +80,37 @@ const OVERFLOW_ROWS: { key: TextVariant; label: string }[] = [
   { key: 'small', label: 'Small' },
 ];
 
+function FontCell({ column }: ComponentMatrixCellProps) {
+  const font = column.key || 'system-ui';
+
+  return (
+    <div
+      className="font-sans"
+      style={{ '--font-heading': font, '--font-sans': font } as React.CSSProperties}
+    >
+      <Card className="w-80">
+        <Card.Header>
+          <Card.Title>Weekly report</Card.Title>
+          <Card.Description>Every project, every Monday.</Card.Description>
+        </Card.Header>
+        <Card.Content className="flex flex-col items-start gap-3">
+          <Badge variant="success">Shipped</Badge>
+          <Input aria-label="Email" placeholder="ada@example.com" />
+          <Button>Subscribe</Button>
+        </Card.Content>
+      </Card>
+    </div>
+  );
+}
+
 function OverflowCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Text className="w-40" truncate={column.key === 'truncate'} variant={row.key as TextVariant}>
+    <Text
+      as="p"
+      className="w-40"
+      truncate={column.key === 'truncate'}
+      variant={row.key as TextVariant}
+    >
       bartholomew.fitzgerald@northwindholdings.example.com
     </Text>
   );
@@ -79,7 +120,7 @@ function ScaleCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <div style={column.key === 'custom' ? CUSTOM_SIZES : undefined}>
       <Text variant={row.key as TextVariant}>
-        {row.key === 'code' ? 'npm install pickle-ui' : 'Quick brown fox'}
+        {row.key === 'code' ? 'npm install pickle-ui' : 'Weekly report'}
       </Text>
     </div>
   );
@@ -88,7 +129,7 @@ function ScaleCell({ column, row }: ComponentMatrixCellProps) {
 function ToneCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Text tone={column.key as TextTone} weight={row.key as NonNullable<TextProps['weight']>}>
-      Sample text
+      Due on Friday
     </Text>
   );
 }
@@ -105,16 +146,16 @@ export const Default: StoryDefinition = {
 export const Article: StoryDefinition = {
   render: () => (
     <article className="flex max-w-md flex-col gap-3">
-      <Text as="h1" variant="h2">
-        Getting started
+      <Text as="h1" truncate variant="h2">
+        Weekly report for the platform and design teams
       </Text>
-      <Text variant="lead">Install the package, then import the styles once in your app.</Text>
+      <Text variant="lead">Every project, every Monday.</Text>
       <Text>
-        Run <Text variant="code">pnpm add @pickle-ui/react</Text> in your project. Every component
-        is also available from its own subpath.
+        Deploys run from <Text variant="code">main</Text>. The report sums them up, with the
+        incidents and the open reviews.
       </Text>
-      <Text tone="muted" truncate variant="small">
-        Updated on June 12 by Ada Lovelace, reviewed by the design and platform teams for 1.0.
+      <Text tone="muted" variant="small">
+        Updated on June 12 by Ada Lovelace.
       </Text>
     </article>
   ),
@@ -123,7 +164,7 @@ export const Article: StoryDefinition = {
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Text">
+    <Story.Layout className="max-w-6xl" title="Text">
       <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={ScaleCell}
@@ -139,6 +180,13 @@ export const Review: StoryDefinition = {
           columns={TONE_COLUMNS}
           rows={WEIGHT_ROWS}
           title="Tones and weights"
+        />
+        <Story.Matrix
+          Cell={FontCell}
+          cellWidth="22rem"
+          columns={FONT_COLUMNS}
+          rows={FONT_ROWS}
+          title="Fonts"
         />
       </Story.Section>
 

@@ -15,17 +15,17 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const ALIGN_COLUMNS = [
-  { description: 'items-start', key: 'start', label: 'Start' },
-  { description: 'items-center', key: 'center', label: 'Center' },
-  { description: 'items-end', key: 'end', label: 'End' },
-  { description: 'items-stretch', key: 'stretch', label: 'Stretch' },
+  { description: 'align="start"', key: 'start', label: 'Start' },
+  { description: 'align="center"', key: 'center', label: 'Center' },
+  { description: 'align="end"', key: 'end', label: 'End' },
+  { description: 'align="stretch"', key: 'stretch', label: 'Stretch' },
 ];
 
 const JUSTIFY_ROWS = [
-  { description: 'justify-start, as without the prop', key: 'start', label: 'Start' },
-  { description: 'justify-center', key: 'center', label: 'Center' },
-  { description: 'justify-between', key: 'between', label: 'Between' },
-  { description: 'direction="column": align runs across', key: 'column', label: 'Column' },
+  { description: 'justify="start"', key: 'start', label: 'Start' },
+  { description: 'justify="center"', key: 'center', label: 'Center' },
+  { description: 'justify="between"', key: 'between', label: 'Between' },
+  { description: 'direction="column"', key: 'column', label: 'Column' },
 ];
 
 /** Three boxes of different sizes, so that each alignment draws differently. */
@@ -91,7 +91,7 @@ export const Responsive: StoryDefinition = {
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Flex">
+    <Story.Layout className="max-w-6xl" title="Flex">
       <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={AlignCell}

@@ -33,20 +33,13 @@ export default meta;
 type StoryDefinition = StoryObj;
 
 const CASE_COLUMNS: {
-  description: string;
   key: string;
   label: string;
   props: Partial<FormFieldProps>;
 }[] = [
-  { description: 'Label and control', key: 'default', label: 'Default', props: {} },
+  { key: 'default', label: 'Default', props: {} },
+  { key: 'description', label: 'Description', props: { description: 'Shown on your profile.' } },
   {
-    description: 'Help text under the control',
-    key: 'description',
-    label: 'Description',
-    props: { description: 'Shown on your profile.' },
-  },
-  {
-    description: 'error, under the description, which stays',
     key: 'error',
     label: 'Error',
     props: { description: 'Shown on your profile.', error: 'Fix this before you save.' },
@@ -54,9 +47,9 @@ const CASE_COLUMNS: {
 ];
 
 const CONTROL_ROWS = [
-  { description: 'Form.Input', key: 'input', label: 'Input' },
-  { description: 'Form.Textarea', key: 'textarea', label: 'Textarea' },
-  { description: 'Form.RadioGroup', key: 'radio-group', label: 'Radio group' },
+  { key: 'input', label: 'Input' },
+  { key: 'textarea', label: 'Textarea' },
+  { key: 'radio-group', label: 'Radio group' },
 ];
 
 const FIELDS: Record<string, { label: string; value: string }> = {
@@ -104,6 +97,7 @@ export const Default: StoryDefinition = {
   render: () => {
     const schema = z.object({
       bio: z.string().max(160, 'Keep it under 160 characters.'),
+      city: z.string().trim().min(1, 'Enter your city.'),
       email: z.email('Enter a valid email address.'),
       firstName: z.string().trim().min(1, 'Enter your first name.'),
       lastName: z.string().trim().min(1, 'Enter your last name.'),
@@ -112,9 +106,11 @@ export const Default: StoryDefinition = {
       terms: z.boolean().refine(Boolean, 'Accept the terms to continue.'),
       username: z.string().trim().min(1, 'Enter a username.'),
     });
+
     const form = useForm<z.infer<typeof schema>>({
       defaultValues: {
         bio: '',
+        city: '',
         email: '',
         firstName: '',
         lastName: '',
@@ -125,10 +121,11 @@ export const Default: StoryDefinition = {
       },
       resolver: zodResolver(schema),
     });
-    const [email, setEmail] = React.useState('');
+
+    const { errors } = form.formState;
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={(values) => setEmail(values.email)}>
+      <Form className="max-w-md" form={form} onSubmit={(values) => form.reset(values)}>
         <Form.Field
           description="We'll send a confirmation link to this address."
           label="Email"
@@ -138,17 +135,14 @@ export const Default: StoryDefinition = {
         </Form.Field>
 
         <Form.Field label="Username" name="username">
-          <Form.InputGroup>
-            <Form.InputGroup.Addon>@</Form.InputGroup.Addon>
-            <Form.InputGroup.Input autoCapitalize="none" autoComplete="username" />
-          </Form.InputGroup>
+          <Form.Input autoCapitalize="none" autoComplete="username" />
         </Form.Field>
 
         <Form.Field description="At least 8 characters." label="Password" name="password">
           <Form.Input autoComplete="new-password" secureTextEntry />
         </Form.Field>
 
-        <Form.Field label="Full name">
+        <Form.Field error={errors.firstName?.message ?? errors.lastName?.message} label="Full name">
           <Form.InputGroup>
             <Form.InputGroup.Input
               accessibilityLabel="First name"
@@ -162,6 +156,21 @@ export const Default: StoryDefinition = {
               placeholder="Last"
             />
           </Form.InputGroup>
+        </Form.Field>
+
+        <Form.Field description="Pick a suggestion or type any city." label="City" name="city">
+          <Form.Autocomplete items={['Amsterdam', 'Berlin', 'Lisbon', 'London', 'Paris', 'Rome']}>
+            <Form.Autocomplete.Input />
+            <Form.Autocomplete.Content>
+              <Form.Autocomplete.List>
+                {(city: string) => (
+                  <Form.Autocomplete.Item key={city} value={city}>
+                    {city}
+                  </Form.Autocomplete.Item>
+                )}
+              </Form.Autocomplete.List>
+            </Form.Autocomplete.Content>
+          </Form.Autocomplete>
         </Form.Field>
 
         <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
@@ -184,9 +193,7 @@ export const Default: StoryDefinition = {
           <Form.Checkbox label="I agree to the terms of service and privacy policy" />
         </Form.Field>
 
-        <Form.Button>Create account</Form.Button>
-
-        {email ? <Text tone="muted">Account created for {email}.</Text> : null}
+        <Form.Button className="self-start">Create account</Form.Button>
       </Form>
     );
   },
@@ -207,15 +214,13 @@ export const SlowSubmit: StoryDefinition = {
           await new Promise((resolve) => setTimeout(resolve, 2000));
         }}
       >
-        <Form.Field
-          description="Press return twice: one submit is sent."
-          label="List name"
-          name="name"
-        >
+        <Form.Field description="Shown in the sidebar." label="List name" name="name">
           <Form.Input />
         </Form.Field>
-        <Form.Button loading={form.formState.isSubmitting}>Create</Form.Button>
-        <Text tone="muted">Submits sent: {submits}</Text>
+        <Form.Button className="self-start" loading={form.formState.isSubmitting}>
+          Create
+        </Form.Button>
+        <Text tone="muted">Lists created: {submits}</Text>
       </Form>
     );
   },

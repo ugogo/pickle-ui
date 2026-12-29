@@ -121,7 +121,7 @@ export const Controlled: StoryDefinition = {
   },
 };
 
-// No `Edge cases`: a popover taller than the room it has measures the window, not a frame.
+// No popover taller than the room it has: a native one measures the window, not a frame.
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
@@ -130,6 +130,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={PopoverPositionCell}
           cellClassName="p-0"
+          cellWidth={288}
           columns={ALIGN_COLUMNS}
           rows={SIDE_ROWS}
         />

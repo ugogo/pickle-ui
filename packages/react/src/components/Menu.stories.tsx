@@ -42,16 +42,16 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const ALIGN_COLUMNS = [
-  { description: 'Starts with the trigger, the default', key: 'start', label: 'Start' },
-  { description: 'Centered on the trigger', key: 'center', label: 'Center' },
-  { description: 'Ends with the trigger', key: 'end', label: 'End' },
+  { description: 'The default', key: 'start', label: 'Start' },
+  { key: 'center', label: 'Center' },
+  { key: 'end', label: 'End' },
 ];
 
 const SIDE_ROWS = [
-  { description: 'Below the trigger, the default', key: 'bottom', label: 'Bottom' },
-  { description: 'Above the trigger', key: 'top', label: 'Top' },
-  { description: 'Right of the trigger', key: 'right', label: 'Right' },
-  { description: 'Left of the trigger', key: 'left', label: 'Left' },
+  { description: 'The default', key: 'bottom', label: 'Bottom' },
+  { key: 'top', label: 'Top' },
+  { key: 'right', label: 'Right' },
+  { key: 'left', label: 'Left' },
 ];
 
 const ITEM_COLUMNS = [
@@ -61,7 +61,7 @@ const ITEM_COLUMNS = [
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const ITEM_ROWS = [{ description: 'Every kind of item', key: 'items', label: 'Items' }];
+const ITEM_ROWS = [{ key: 'items', label: 'Items' }];
 
 function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>) {
   const { props } = column;
@@ -71,7 +71,7 @@ function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>
       {(container) => (
         <Menu modal={false} open>
           <Menu.Trigger render={<Button variant="outline" />}>Open</Menu.Trigger>
-          <Menu.Content className="w-52" portalProps={{ container }}>
+          <Menu.Content align="center" className="w-52" portalProps={{ container }}>
             <Menu.Group>
               <Menu.GroupLabel>Account</Menu.GroupLabel>
               <Menu.Item {...props}>
@@ -270,6 +270,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={MenuItemsCell}
           cellClassName="p-0"
+          cellWidth="15rem"
           columns={ITEM_COLUMNS}
           rows={ITEM_ROWS}
           title="Items"
@@ -287,7 +288,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            Right to left, with a submenu open
+            Right to left
           </Text>
           <RightToLeftMenu />
         </div>

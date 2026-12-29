@@ -23,9 +23,7 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const OPEN_COLUMNS = [
-  { description: 'In a frame that stands for the screen', key: 'open', label: 'Open' },
-];
+const OPEN_COLUMNS = [{ key: 'open', label: 'Open' }];
 
 const SIZE_ROWS: {
   description: string;
@@ -38,16 +36,8 @@ const SIZE_ROWS: {
 ];
 
 const CONTENT_ROWS = [
-  {
-    description: 'Title wraps onto several lines',
-    key: 'long',
-    label: 'Long title',
-  },
-  {
-    description: 'Destructive action button',
-    key: 'destructive',
-    label: 'Destructive',
-  },
+  { key: 'long', label: 'Long title' },
+  { key: 'destructive', label: 'Destructive' },
 ];
 
 const CONTENT: Record<string, { action: string; description: string; title: string }> = {
@@ -156,7 +146,7 @@ export const Pending: StoryDefinition = {
               Cancel
             </AlertDialog.Close>
             <Button
-              disabled={isPending}
+              loading={isPending}
               onPress={async () => {
                 setPending(true);
 
@@ -169,7 +159,7 @@ export const Pending: StoryDefinition = {
               }}
               variant="destructive"
             >
-              {isPending ? 'Deleting…' : 'Delete project'}
+              Delete project
             </Button>
           </AlertDialog.Footer>
         </AlertDialog.Content>

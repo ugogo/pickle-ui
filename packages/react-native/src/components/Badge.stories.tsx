@@ -10,6 +10,7 @@ import {
   IconTag,
   IconTrash,
 } from '@tabler/icons-react-native';
+import { View } from 'react-native';
 
 import { Badge, type BadgeProps } from './Badge';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
@@ -57,10 +58,13 @@ const SIZE_COLUMNS: { description: string; key: BadgeSize; label: string }[] = [
 
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Badge size={column.key as BadgeSize} variant={row.key as BadgeVariant}>
-      <Badge.Icon icon={ICONS[row.key as BadgeVariant]} />
-      {row.label}
-    </Badge>
+    // As wide as the badge, which aligns itself to the start, so the cell centers it.
+    <View>
+      <Badge size={column.key as BadgeSize} variant={row.key as BadgeVariant}>
+        <Badge.Icon icon={ICONS[row.key as BadgeVariant]} />
+        {row.label}
+      </Badge>
+    </View>
   );
 }
 

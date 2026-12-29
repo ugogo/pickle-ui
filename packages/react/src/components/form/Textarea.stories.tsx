@@ -33,7 +33,7 @@ const SIZE_ROWS = [
   { key: 'sm', label: 'Small' },
   { key: 'md', label: 'Medium' },
   { key: 'lg', label: 'Large' },
-  { description: 'aria-invalid, at the default size', key: 'invalid', label: 'Invalid' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -46,7 +46,7 @@ function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
       className={STATE_CLASS_NAMES[column.key]}
       defaultValue={
         ['filled', 'focus', 'hover'].includes(column.key)
-          ? 'Pickle UI grows this field with its content, line after line.'
+          ? 'Can we move the review to Thursday? Grace is out on Wednesday.'
           : undefined
       }
       disabled={column.key === 'disabled'}
@@ -66,7 +66,11 @@ export const InForm: StoryDefinition = {
       defaultValues: { bio: '' },
       resolver: zodResolver(
         z.object({
-          bio: z.string().trim().min(1, 'Tell us about yourself.').max(160, 'Keep it under 160.'),
+          bio: z
+            .string()
+            .trim()
+            .min(1, 'Write a short bio.')
+            .max(160, 'Keep it under 160 characters.'),
         }),
       ),
     });
@@ -76,7 +80,7 @@ export const InForm: StoryDefinition = {
         <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
           <Form.Textarea placeholder="Tell us about yourself" />
         </Form.Field>
-        <Form.Button type="submit">Save profile</Form.Button>
+        <Form.Button type="submit">Save bio</Form.Button>
       </Form>
     );
   },

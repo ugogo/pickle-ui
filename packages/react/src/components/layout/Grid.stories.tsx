@@ -15,16 +15,16 @@ type Placement = NonNullable<GridProps['align']>;
 
 type StoryDefinition = StoryObj<typeof meta>;
 
-const PLACEMENT_ROWS: { description: string; key: Placement; label: string }[] = [
-  { description: 'Top, and the leading edge with placeItems', key: 'start', label: 'Start' },
-  { description: 'Middle of the cell', key: 'center', label: 'Center' },
-  { description: 'Bottom, and the trailing edge with placeItems', key: 'end', label: 'End' },
-  { description: 'Fills the cell, as without the prop', key: 'stretch', label: 'Stretch' },
+const PLACEMENT_ROWS: { key: Placement; label: string }[] = [
+  { key: 'start', label: 'Start' },
+  { key: 'center', label: 'Center' },
+  { key: 'end', label: 'End' },
+  { key: 'stretch', label: 'Stretch' },
 ];
 
 const PLACEMENT_COLUMNS = [
-  { description: 'Down the cell: the item fills its width', key: 'align', label: 'align' },
-  { description: 'Across and down the cell', key: 'placeItems', label: 'placeItems' },
+  { key: 'align', label: 'align' },
+  { key: 'placeItems', label: 'placeItems' },
 ];
 
 function PlacementCell({ column, row }: ComponentMatrixCellProps) {
@@ -39,17 +39,17 @@ function PlacementCell({ column, row }: ComponentMatrixCellProps) {
       placeItems={column.key === 'placeItems' ? placement : undefined}
     >
       <Text className="bg-muted min-h-20 rounded-sm border px-2 py-1" variant="small">
-        Tall
+        Groceries
       </Text>
       <Text className="bg-muted rounded-sm border px-2 py-1" variant="small">
-        Short
+        Chores
       </Text>
     </Grid>
   );
 }
 
 export const Default: StoryDefinition = {
-  args: { columns: 3, gap: 4 },
+  args: { columns: 2, gap: 4 },
   render: (args) => (
     <Grid {...args}>
       <Card>
@@ -70,6 +70,12 @@ export const Default: StoryDefinition = {
           <Card.Title>46</Card.Title>
         </Card.Header>
       </Card>
+      <Card>
+        <Card.Header>
+          <Card.Description>Overdue</Card.Description>
+          <Card.Title>3</Card.Title>
+        </Card.Header>
+      </Card>
     </Grid>
   ),
 };
@@ -77,7 +83,7 @@ export const Default: StoryDefinition = {
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Grid">
+    <Story.Layout className="max-w-6xl" title="Grid">
       <Story.Section title="Variants and states">
         <Story.Matrix Cell={PlacementCell} columns={PLACEMENT_COLUMNS} rows={PLACEMENT_ROWS} />
       </Story.Section>

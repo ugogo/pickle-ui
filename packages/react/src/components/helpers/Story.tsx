@@ -1,10 +1,9 @@
-import { type ComponentType, Fragment, type ReactNode, useState } from 'react';
+import { type ComponentType, Fragment, type ReactNode, useLayoutEffect, useState } from 'react';
 
 import { cn } from '../../lib/utils';
 import { Text } from '../Text';
 
 type AnatomyLegendItem = {
-  description: ReactNode;
   /** Classes drawing the swatch, matching how the area is drawn on the component. */
   swatchClassName: string;
   title: string;
@@ -47,21 +46,16 @@ function Anatomy({ children, legend }: { children: ReactNode; legend: AnatomyLeg
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center gap-8">{children}</div>
-      <dl className="grid gap-4 sm:grid-cols-2">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {legend.map((item) => (
-          <div className="flex items-start gap-3" key={item.title}>
-            <span className={cn('mt-0.5 size-4 shrink-0 rounded-sm', item.swatchClassName)} />
-            <div>
-              <Text as="dt" className="font-medium">
-                {item.title}
-              </Text>
-              <Text as="dd" className="mt-1" tone="muted" variant="small">
-                {item.description}
-              </Text>
-            </div>
-          </div>
+          <li className="flex items-center gap-3" key={item.title}>
+            <span className={cn('size-4 shrink-0 rounded-sm', item.swatchClassName)} />
+            <Text as="span" className="font-medium">
+              {item.title}
+            </Text>
+          </li>
         ))}
-      </dl>
+      </ul>
     </div>
   );
 }
@@ -99,6 +93,8 @@ function Layout({
   className?: string;
   title: string;
 }) {
+  useLayoutEffect(spreadViewport, []);
+
   return (
     <div data-story-review="">
       <div className={cn('mx-auto px-8 py-12', className)}>
@@ -131,7 +127,7 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
           {title}
         </Text>
       ) : null}
-      <div className="border-border overflow-x-auto rounded-lg border">
+      <div className="border-border relative overflow-x-auto rounded-lg border" ref={showWhole}>
         <div
           className="grid"
           style={{
@@ -206,6 +202,45 @@ function Section({ children, title }: { children: ReactNode; title: SectionTitle
       <div className="space-y-10">{children}</div>
     </section>
   );
+}
+
+/** Makes the overlays see the cells the matrix scrolls out of view, which would clip them. */
+function showWhole(scroller: HTMLElement | null) {
+  if (!scroller) return;
+
+  Object.defineProperty(scroller, 'clientWidth', {
+    configurable: true,
+    get: () => scroller.scrollWidth,
+  });
+}
+
+/**
+ * Makes the overlays see a window as tall as the page and wide enough for a matrix. They flip or
+ * shrink when the real one ends before their frame does, so a `Review` would change with the window.
+ */
+function spreadViewport() {
+  const property = Object.getOwnPropertyDescriptor(window, 'visualViewport');
+  const viewport = window.visualViewport;
+
+  if (!property || !viewport) return;
+
+  const value = new Proxy(viewport, {
+    get(target, key) {
+      if (key === 'height') return document.documentElement.scrollHeight;
+      if (key === 'width') return Math.max(target.width, 1200);
+      if (key === 'offsetTop') return -window.scrollY;
+
+      const member: unknown = Reflect.get(target, key, target);
+
+      return typeof member === 'function' ? member.bind(target) : member;
+    },
+  });
+
+  Object.defineProperty(window, 'visualViewport', { configurable: true, value });
+
+  return () => {
+    Object.defineProperty(window, 'visualViewport', property);
+  };
 }
 
 const Story = Object.assign(Layout, {

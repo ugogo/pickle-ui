@@ -17,7 +17,6 @@ export default meta;
 type StoryDefinition = StoryObj;
 
 const STATE_COLUMNS: {
-  description?: string;
   key: string;
   label: string;
   props: Partial<SwitchProps>;
@@ -29,12 +28,7 @@ const STATE_COLUMNS: {
     label: 'Focus',
     props: { className: 'pseudo-focus-visible', defaultChecked: true },
   },
-  {
-    description: 'The thumb stretches',
-    key: 'pressed',
-    label: 'Pressed',
-    props: { defaultChecked: true },
-  },
+  { key: 'pressed', label: 'Pressed', props: { defaultChecked: true } },
   {
     key: 'invalid',
     label: 'Invalid',
@@ -49,7 +43,7 @@ function SwitchStateCell({ column }: ComponentMatrixCellProps<typeof STATE_COLUM
   return (
     // The label holds the pressed state, and `Switch` renders it.
     <div className={column.key === 'pressed' ? 'pseudo-active-all' : undefined}>
-      <Switch label={column.label} {...column.props} />
+      <Switch label="Alerts" {...column.props} />
     </div>
   );
 }

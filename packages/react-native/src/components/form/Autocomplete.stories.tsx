@@ -51,19 +51,19 @@ const STATE_COLUMNS: { key: string; label: string; props: Partial<FruitAutocompl
 ];
 
 const INPUT_ROWS = [
-  { clearable: false, description: 'Autocomplete.Input', key: 'default', label: 'Default' },
+  { clearable: false, key: 'default', label: 'Default' },
   { clearable: true, description: 'showClear', key: 'clearable', label: 'Clearable' },
 ];
 
 const SIZE_COLUMNS: { description: string; key: 'lg' | 'md'; label: string }[] = [
-  { description: 'Default, 32pt', key: 'md', label: 'md' },
-  { description: '36pt', key: 'lg', label: 'lg' },
+  { description: '32px, the default', key: 'md', label: 'Medium' },
+  { description: '36px', key: 'lg', label: 'Large' },
 ];
 
 const POPUP_COLUMNS = [
-  { description: 'Autocomplete.List', key: 'list', label: 'Suggestions', text: 'p' },
-  { description: 'Autocomplete.Status', key: 'status', label: 'Status', text: 'an' },
-  { description: 'Autocomplete.Empty', key: 'empty', label: 'No match', text: 'Walnut' },
+  { key: 'list', label: 'Suggestions', text: 'p' },
+  { key: 'status', label: 'Status', text: 'an' },
+  { key: 'empty', label: 'No match', text: 'Walnut' },
 ];
 
 const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
@@ -95,12 +95,12 @@ function PopupCell({ column: { key, text } }: ComponentMatrixCellProps<typeof PO
   const hostName = React.useId();
 
   return (
-    <View className="h-64 w-full p-4">
+    <View className="h-72 w-full p-4">
       <Autocomplete defaultValue={text} items={FRUITS} open>
         <Autocomplete.Input accessibilityLabel="Fruit" />
         <Autocomplete.Content portalProps={{ hostName }}>
           {key === 'status' ? <Autocomplete.Status>2 suggestions</Autocomplete.Status> : null}
-          <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
+          <Autocomplete.Empty>No fruit found.</Autocomplete.Empty>
           <Autocomplete.List>
             {(fruit: string) => (
               <Autocomplete.Item key={fruit} value={fruit}>
@@ -140,7 +140,7 @@ export const Default: StoryDefinition = {
         showClear
       />
       <Autocomplete.Content>
-        <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
+        <Autocomplete.Empty>No fruit found.</Autocomplete.Empty>
         <Autocomplete.List>
           {(fruit: string) => (
             <Autocomplete.Item key={fruit} value={fruit}>
@@ -211,7 +211,7 @@ export const InForm: StoryDefinition = {
             </Form.Autocomplete.Content>
           </Form.Autocomplete>
         </Form.Field>
-        <Form.Button>Save</Form.Button>
+        <Form.Button className="self-start">Save</Form.Button>
       </Form>
     );
   },

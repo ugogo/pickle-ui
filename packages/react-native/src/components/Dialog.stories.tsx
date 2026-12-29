@@ -37,9 +37,7 @@ type DialogSize = NonNullable<DialogContentProps['size']>;
 
 type StoryDefinition = StoryObj<typeof meta>;
 
-const OPEN_COLUMNS: ComponentMatrixColumn[] = [
-  { description: 'In a frame that stands for the screen', key: 'open', label: 'Open' },
-];
+const OPEN_COLUMNS: ComponentMatrixColumn[] = [{ key: 'open', label: 'Open' }];
 
 const SIZE_ROWS: (ComponentMatrixRow & { key: DialogSize })[] = [
   { description: 'max-w-sm', key: 'sm', label: 'Small' },
@@ -49,16 +47,12 @@ const SIZE_ROWS: (ComponentMatrixRow & { key: DialogSize })[] = [
 
 const CONTENT_ROWS: ComponentMatrixRow[] = [
   {
-    description: 'showCloseButton={false}, two actions',
+    description: 'showCloseButton={false}',
     key: 'no-close',
     label: 'Without close button',
   },
-  { description: 'A Form around the header, panel and footer', key: 'form', label: 'Form' },
-  {
-    description: 'A wrapping title and a Dialog.Panel that scrolls',
-    key: 'long',
-    label: 'Long content',
-  },
+  { key: 'form', label: 'Form' },
+  { key: 'long', label: 'Long content' },
 ];
 
 function BasicContent() {
@@ -68,10 +62,7 @@ function BasicContent() {
         <Dialog.Title>Release notes</Dialog.Title>
         <Dialog.Description>What changed in version 1.0.</Dialog.Description>
       </Dialog.Header>
-      <Text>
-        Dialogs now share their look with alert dialogs, animate in and out, and close from the
-        backdrop or the back button.
-      </Text>
+      <Text>Search now covers archived projects, and exports finish twice as fast.</Text>
       <Dialog.Footer>
         <Dialog.Close>Got it</Dialog.Close>
       </Dialog.Footer>
@@ -96,9 +87,7 @@ function FormContent() {
     <Form className="shrink gap-4" form={form} onSubmit={() => {}}>
       <Dialog.Header>
         <Dialog.Title>Edit profile</Dialog.Title>
-        <Dialog.Description>
-          Make changes to your profile, then save when you are done.
-        </Dialog.Description>
+        <Dialog.Description>This is how other members see you.</Dialog.Description>
       </Dialog.Header>
       <Dialog.Panel contentContainerClassName="gap-4">
         <Form.Field label="Name" name="name">
@@ -138,11 +127,9 @@ function LongContent() {
     <>
       <Dialog.Header>
         <Dialog.Title>
-          A title long enough to wrap onto a second line beside the button
+          Everything that changed in your workspace since your last visit in March
         </Dialog.Title>
-        <Dialog.Description>
-          Dialog.Panel scrolls between the header and the footer.
-        </Dialog.Description>
+        <Dialog.Description>30 updates, newest first.</Dialog.Description>
       </Dialog.Header>
       <Dialog.Panel contentContainerClassName="gap-2">
         {CHANGES.map((change) => (
@@ -160,7 +147,7 @@ function LongContent() {
 // before its parent and draw under it.
 function NestedDialog() {
   return (
-    <Story.Frame className="h-80">
+    <Story.Frame className="max-w-3xl">
       {(portalProps) => (
         <>
           <Dialog open>
@@ -171,7 +158,7 @@ function NestedDialog() {
             >
               <Dialog.Header>
                 <Dialog.Title>Team members</Dialog.Title>
-                <Dialog.Description>The next dialog opens over this one.</Dialog.Description>
+                <Dialog.Description>Six people can edit this project.</Dialog.Description>
               </Dialog.Header>
             </Dialog.Content>
           </Dialog>
@@ -241,7 +228,7 @@ export const Default: StoryDefinition = {
           <Dialog.Description>What changed in version 1.0.</Dialog.Description>
         </Dialog.Header>
         <Dialog.Panel>
-          <Text>Dialogs animate in and out, and close from the backdrop or the back button.</Text>
+          <Text>Search now covers archived projects, and exports finish twice as fast.</Text>
         </Dialog.Panel>
         <Dialog.Footer>
           <Dialog.Close>Got it</Dialog.Close>
@@ -291,7 +278,7 @@ export const WithForm: StoryDefinition = {
           >
             <Dialog.Header>
               <Dialog.Title>Edit profile</Dialog.Title>
-              <Dialog.Description>Make changes, then save when you are done.</Dialog.Description>
+              <Dialog.Description>This is how other members see you.</Dialog.Description>
             </Dialog.Header>
             <Dialog.Panel contentContainerClassName="gap-4">
               <Form.Field label="Name" name="name">
@@ -331,9 +318,8 @@ export const Review: StoryDefinition = {
 
       <Story.Section title="Edge cases">
         <View className="items-start gap-3">
-          {/* The web's first dialog also shrinks behind the next; a native one stays as it is. */}
           <Text tone="muted" variant="small">
-            Nested: the next dialog opens over the first
+            Nested
           </Text>
           <NestedDialog />
         </View>
