@@ -48,25 +48,25 @@ const alert = tv({
       destructive: {
         base: [
           'border-destructive/32 bg-destructive-subtle text-foreground',
-          '**:data-[slot=alert-icon]:text-destructive',
+          '**:data-[slot=alert-icon]:text-destructive-subtle-foreground',
         ],
       },
       info: {
         base: [
           'border-info/32 bg-info-subtle text-foreground',
-          '**:data-[slot=alert-icon]:text-info',
+          '**:data-[slot=alert-icon]:text-info-subtle-foreground',
         ],
       },
       success: {
         base: [
           'border-success/32 bg-success-subtle text-foreground',
-          '**:data-[slot=alert-icon]:text-success',
+          '**:data-[slot=alert-icon]:text-success-subtle-foreground',
         ],
       },
       warning: {
         base: [
           'border-warning/32 bg-warning-subtle text-foreground',
-          '**:data-[slot=alert-icon]:text-warning',
+          '**:data-[slot=alert-icon]:text-warning-subtle-foreground',
         ],
       },
     },

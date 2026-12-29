@@ -132,11 +132,11 @@ const toast = tv({
 const styles = toast();
 
 const toastIcons: Record<string, React.ReactNode> = {
-  error: <IconAlertCircle className="text-destructive" />,
-  info: <IconInfoCircle className="text-info" />,
+  error: <IconAlertCircle className="text-destructive-subtle-foreground" />,
+  info: <IconInfoCircle className="text-info-subtle-foreground" />,
   loading: <Spinner aria-hidden className="text-muted-foreground" />,
-  success: <IconCircleCheck className="text-success" />,
-  warning: <IconAlertTriangle className="text-warning" />,
+  success: <IconCircleCheck className="text-success-subtle-foreground" />,
+  warning: <IconAlertTriangle className="text-warning-subtle-foreground" />,
 };
 
 function ToastList({ closeLabel, position }: { closeLabel: string; position: ToastPosition }) {
