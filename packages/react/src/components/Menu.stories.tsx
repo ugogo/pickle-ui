@@ -63,6 +63,25 @@ const ITEM_COLUMNS = [
 
 const ITEM_ROWS = [{ description: 'Every kind of item', key: 'items', label: 'Items' }];
 
+function LongLabelMenu() {
+  return (
+    <Story.Frame className="flex h-36 w-full max-w-md justify-center pt-4">
+      {(container) => (
+        <Menu modal={false} open>
+          <Menu.Trigger render={<Button variant="outline" />}>Open</Menu.Trigger>
+          <Menu.Content className="w-52" portalProps={{ container }}>
+            <Menu.Item>
+              <Menu.Icon icon={IconUserPlus} />
+              Invite everyone in the organization
+              <Menu.Shortcut>⇧⌘I</Menu.Shortcut>
+            </Menu.Item>
+          </Menu.Content>
+        </Menu>
+      )}
+    </Story.Frame>
+  );
+}
+
 function MenuItemsCell({ column }: ComponentMatrixCellProps<typeof ITEM_COLUMNS>) {
   const { props } = column;
 
@@ -285,6 +304,12 @@ export const Review: StoryDefinition = {
       </Story.Section>
 
       <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            A label too long for its row
+          </Text>
+          <LongLabelMenu />
+        </div>
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
             Right to left, with a submenu open
