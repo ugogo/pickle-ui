@@ -113,11 +113,63 @@ describe('Button', () => {
   it('shows a silent loading indicator when loading', () => {
     const { container } = render(<Button loading>Save</Button>);
 
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('aria-busy', 'true');
     expect(container.querySelector('[data-slot="button-loading-indicator"]')).toHaveAttribute(
       'aria-hidden',
       'true',
     );
+  });
+
+  it('keeps its focus and ignores clicks while loading', () => {
+    const onClick = vi.fn();
+    const { rerender } = render(<Button onClick={onClick}>Save</Button>);
+    const button = screen.getByRole('button', { name: 'Save' });
+    button.focus();
+
+    rerender(
+      <Button loading onClick={onClick}>
+        Save
+      </Button>,
+    );
+
+    expect(button).toHaveFocus();
+    expect(button).toBeEnabled();
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(fireEvent.click(button)).toBe(false);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  // Enter in a field clicks the submit button: browsers do it, jsdom doesn't.
+  it('submits no form while loading', () => {
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+
+    const form = (loading: boolean) => (
+      <form onSubmit={onSubmit}>
+        <Button loading={loading} type="submit">
+          Save
+        </Button>
+      </form>
+    );
+
+    const { rerender } = render(form(true));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    rerender(form(false));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
+  it('keeps a loading link in the tab order', () => {
+    render(
+      <Button loading render={<a href="/docs" />}>
+        Documentation
+      </Button>,
+    );
+
+    const link = screen.getByRole('link', { name: 'Documentation' });
+    expect(link).toHaveAttribute('aria-busy', 'true');
+    expect(link).not.toHaveAttribute('tabindex');
   });
 
   it('renders button styles on the element passed to render', () => {
