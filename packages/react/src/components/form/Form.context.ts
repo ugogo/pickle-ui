@@ -101,7 +101,7 @@ function useFieldInput<Element extends HTMLInputElement | HTMLTextAreaElement>(
 function useFieldState({ disabled, error, name }: FieldStateOptions) {
   const field = React.use(FormFieldContext);
   const fieldset = React.use(FormFieldsetContext);
-  const { control } = useFormMethods();
+  const { control, formState: form } = useFormMethods();
 
   // `getFieldState` would also subscribe to the dirty, touched and validating
   // states, and React Hook Form sends the last one to every field.
@@ -114,7 +114,8 @@ function useFieldState({ disabled, error, name }: FieldStateOptions) {
   const fieldError: unknown = name ? get(formState.errors, name) : undefined;
 
   return {
-    disabled: Boolean(disabled || field?.disabled || fieldset?.disabled || formState.disabled),
+    // `form`, not `formState`, which stops following the form without a name.
+    disabled: Boolean(disabled || field?.disabled || fieldset?.disabled || form.disabled),
     errorMessage: error || getErrorMessage(fieldError),
     invalid: Boolean(error || fieldError),
     name,

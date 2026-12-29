@@ -1060,6 +1060,27 @@ describe('Form', () => {
       expect(screen.getByRole('textbox', { name: 'Code' })).toHaveAttribute('id', 'invite-code');
     });
 
+    it('follows the form back to enabled in a fieldset without a name', () => {
+      function ToggledForm({ disabled }: { disabled: boolean }) {
+        const form = useForm({ defaultValues, disabled });
+
+        return (
+          <Form form={form}>
+            <Form.Fieldset legend="Contact">
+              <Form.Input aria-label="Email" name="email" />
+            </Form.Fieldset>
+          </Form>
+        );
+      }
+
+      const { rerender } = render(<ToggledForm disabled />);
+      expect(screen.getByRole('group', { name: 'Contact' })).toBeDisabled();
+
+      rerender(<ToggledForm disabled={false} />);
+      expect(screen.getByRole('group', { name: 'Contact' })).toBeEnabled();
+      expect(screen.getByRole('textbox', { name: 'Email' })).toBeEnabled();
+    });
+
     it('disables every control of a disabled form', () => {
       function DisabledForm() {
         const form = useForm({ defaultValues, disabled: true });
