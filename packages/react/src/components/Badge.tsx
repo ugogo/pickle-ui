@@ -22,6 +22,12 @@ const badge = tv({
     ],
     text: 'truncate',
   },
+  variants: {
+    variant: {
+      // The red hides a lighter tint.
+      destructive: { base: '[a,button]:hover:from-current/12 [a,button]:hover:to-current/12' },
+    },
+  },
 });
 
 export type BadgeIconProps = IconProps;
