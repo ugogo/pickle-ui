@@ -11,9 +11,6 @@ const web = join(__dirname, '../../react/src');
 /** The examples one platform has and the other doesn't, and why. */
 const EXCEPTIONS: Record<string, Record<string, string>> = {
   Badge: { AsLink: 'Native has no `render`.' },
-  BottomSheet: {
-    Review: 'Expo UI portals its web sheet to `body`, so no frame can draw one open.',
-  },
   Button: { AsLink: 'Native has no `render`.' },
   Card: {
     AsLink: 'Native has no `render`.',

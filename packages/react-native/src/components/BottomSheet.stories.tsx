@@ -9,6 +9,7 @@ import { z } from 'zod/v4';
 import { BottomSheet } from './BottomSheet';
 import { Form } from './form/Form';
 import { Input } from './form/Input';
+import { type ComponentMatrixCellProps, Story } from './helpers/Story';
 import { Text } from './Text';
 
 const meta = {
@@ -27,7 +28,133 @@ const meta = {
 } satisfies Meta<typeof BottomSheet>;
 
 export default meta;
+type ExampleContent = 'close-button' | 'form' | 'list';
+
 type StoryDefinition = StoryObj<typeof meta>;
+
+const CONTENT_COLUMNS: {
+  description?: string;
+  key: ExampleContent;
+  label: string;
+}[] = [
+  { key: 'form', label: 'Form' },
+  { key: 'list', label: 'Long content' },
+  { description: 'showCloseButton', key: 'close-button', label: 'With close button' },
+];
+
+const ACTIVITY = Array.from({ length: 24 }, (_, index) => ({
+  id: index,
+  label: `Deployment #${240 - index}`,
+}));
+
+const SHEET_ROWS = [{ key: 'open', label: 'Open' }];
+
+function ContentCell({ column }: ComponentMatrixCellProps) {
+  return (
+    <Story.SheetFrame className="h-112">
+      <BottomSheet open>
+        <BottomSheet.Content showCloseButton={column.key === 'close-button'}>
+          <SheetContent content={column.key as ExampleContent} />
+        </BottomSheet.Content>
+      </BottomSheet>
+    </Story.SheetFrame>
+  );
+}
+
+function NestedSheet() {
+  return (
+    <Story.SheetFrame className="h-80">
+      <BottomSheet open>
+        <BottomSheet.Content>
+          <BottomSheet.Header>
+            <BottomSheet.Title>Team members</BottomSheet.Title>
+            <BottomSheet.Description>Six people can edit this project.</BottomSheet.Description>
+          </BottomSheet.Header>
+          <BottomSheet.Panel className="min-h-32">
+            <Text>Ada Lovelace</Text>
+          </BottomSheet.Panel>
+          <BottomSheet open>
+            <BottomSheet.Content>
+              <BottomSheet.Header>
+                <BottomSheet.Title>Invite a member</BottomSheet.Title>
+                <BottomSheet.Description>They get an email with a link.</BottomSheet.Description>
+              </BottomSheet.Header>
+              <BottomSheet.Footer>
+                <BottomSheet.Close>Send</BottomSheet.Close>
+              </BottomSheet.Footer>
+            </BottomSheet.Content>
+          </BottomSheet>
+        </BottomSheet.Content>
+      </BottomSheet>
+    </Story.SheetFrame>
+  );
+}
+
+function ProfileForm() {
+  const form = useForm({ defaultValues: { name: 'Ada Lovelace', username: 'ada' } });
+
+  return (
+    <Form className="shrink gap-0" form={form} onSubmit={() => {}}>
+      <BottomSheet.Header>
+        <BottomSheet.Title>Edit profile</BottomSheet.Title>
+        <BottomSheet.Description>This is how other members see you.</BottomSheet.Description>
+      </BottomSheet.Header>
+      <BottomSheet.Panel contentContainerClassName="gap-4">
+        <Form.Field label="Name" name="name">
+          <Form.Input autoComplete="name" />
+        </Form.Field>
+        <Form.Field description="Shown on your public profile." label="Username" name="username">
+          <Form.Input autoCapitalize="none" autoComplete="username" />
+        </Form.Field>
+      </BottomSheet.Panel>
+      <BottomSheet.Footer>
+        <BottomSheet.Close variant="outline">Cancel</BottomSheet.Close>
+        <Form.Button>Save changes</Form.Button>
+      </BottomSheet.Footer>
+    </Form>
+  );
+}
+
+function SheetContent({ content }: { content: ExampleContent }) {
+  if (content === 'form') {
+    return <ProfileForm />;
+  }
+
+  if (content === 'list') {
+    return (
+      <>
+        <BottomSheet.Header>
+          <BottomSheet.Title>Activity</BottomSheet.Title>
+          <BottomSheet.Description>The last 24 deployments.</BottomSheet.Description>
+        </BottomSheet.Header>
+        <BottomSheet.Panel contentContainerClassName="gap-2">
+          {ACTIVITY.map(({ id, label }) => (
+            <View className="border-border rounded-lg border px-3 py-2" key={id}>
+              <Text>{label}</Text>
+            </View>
+          ))}
+        </BottomSheet.Panel>
+        <BottomSheet.Footer>
+          <BottomSheet.Close variant="outline">Close</BottomSheet.Close>
+        </BottomSheet.Footer>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <BottomSheet.Header>
+        <BottomSheet.Title>Share link</BottomSheet.Title>
+        <BottomSheet.Description>
+          Anyone with the link can view this project.
+        </BottomSheet.Description>
+      </BottomSheet.Header>
+      <BottomSheet.Panel>
+        <Input accessibilityLabel="Link" editable={false} value="https://pickle-ui.dev/p/8f2a" />
+      </BottomSheet.Panel>
+    </>
+  );
+}
 
 export const Default: StoryDefinition = {
   render: () => (
@@ -140,4 +267,31 @@ export const WithForm: StoryDefinition = {
       </BottomSheet>
     );
   },
+};
+
+export const Review: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Story.Layout className="max-w-6xl" title="BottomSheet">
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={ContentCell}
+          cellClassName="p-0"
+          cellWidth={288}
+          columns={CONTENT_COLUMNS}
+          rows={SHEET_ROWS}
+        />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <View className="gap-3">
+          <Text tone="muted" variant="small">
+            Nested
+          </Text>
+          <NestedSheet />
+        </View>
+      </Story.Section>
+    </Story.Layout>
+  ),
+  tags: ['!autodocs'],
 };
