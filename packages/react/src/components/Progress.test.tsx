@@ -49,5 +49,6 @@ describe('Progress', () => {
       'data-indeterminate:w-1/3',
       'data-indeterminate:animate-progress-indeterminate',
     );
+    expect(indicator).not.toHaveClass('motion-reduce:data-indeterminate:w-full');
   });
 });

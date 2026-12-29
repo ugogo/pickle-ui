@@ -17,11 +17,12 @@ const progress = tv({
       // Base UI leaves the width unset while `value` is null.
       'data-indeterminate:animate-progress-indeterminate data-indeterminate:w-1/3',
       'rtl:[--progress-dir:-1]',
+      // Still, and in the middle: a full bar would read as done.
+      'motion-reduce:data-indeterminate:mx-auto',
       'motion-reduce:data-indeterminate:animate-pulse',
-      'motion-reduce:data-indeterminate:w-full',
     ],
     label: 'text-sm font-medium',
-    track: 'bg-muted h-2 w-full overflow-hidden rounded-full',
+    track: 'bg-control h-2 w-full overflow-hidden rounded-full',
     value: 'text-muted-foreground text-end text-sm tabular-nums',
   },
 });

@@ -13,7 +13,7 @@ const scrollArea = tv({
       'data-scrolling:pointer-events-auto data-scrolling:opacity-100',
     ],
     thumb: [
-      'bg-border rounded-full',
+      'bg-foreground/20 hover:bg-foreground/40 rounded-full transition-colors',
       'data-[orientation=horizontal]:h-1.5',
       'data-[orientation=vertical]:w-1.5',
     ],
