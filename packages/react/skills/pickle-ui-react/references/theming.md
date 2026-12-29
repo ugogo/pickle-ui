@@ -240,6 +240,7 @@ attribute sits on the slot listed here:
 | --------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
 | `Button`, `Badge`                       | `button`, `badge`                        | `data-variant`, `data-size`                                                  |
 | `Alert`, `Menu.Item`                    | `alert`, `menu-item`                     | `data-variant`                                                               |
+| `Avatar`                                | `avatar`                                 | `data-size`                                                                  |
 | `Text`                                  | `text`                                   | `data-variant`, plus `data-tone`, `data-weight` and `data-truncate` when set |
 | `Dialog.Content`, `AlertDialog.Content` | `dialog-content`, `alert-dialog-content` | `data-size`                                                                  |
 | `Drawer.Content`                        | `drawer-content`                         | `data-size`, `data-variant`                                                  |
