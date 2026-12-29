@@ -10,15 +10,17 @@ const alert = tv({
     action: [
       'col-start-1 mt-2 flex items-center gap-1.5 self-start',
       '[[data-slot=alert-icon]~&]:col-start-2',
-      'sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mt-0',
-      'sm:[[data-slot=alert-icon]~&]:col-start-3',
+      '@sm:col-start-2 @sm:row-span-2 @sm:row-start-1 @sm:mt-0',
+      '@sm:[[data-slot=alert-icon]~&]:col-start-3',
     ],
-    base: [
-      'relative grid w-full grid-cols-[1fr] items-start gap-x-3 gap-y-0.5 rounded-xl',
-      'border px-3.5 py-3 text-sm',
+    // A container, so the action sits by the width of the alert, not of the window.
+    base: '@container relative w-full rounded-xl border px-3.5 py-3 text-sm',
+    // An element can't query its own width: the root holds the grid.
+    content: [
+      'grid grid-cols-[1fr] items-start gap-x-3 gap-y-0.5',
       'has-[>[data-slot=alert-icon]]:grid-cols-[auto_1fr]',
-      'sm:has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
-      'sm:has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
+      '@sm:has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
+      '@sm:has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
     ],
     description: 'col-start-1 flex flex-col gap-2 text-sm [[data-slot=alert-icon]~&]:col-start-2',
     icon: [
@@ -33,27 +35,30 @@ const alert = tv({
     truncate: { true: { description: 'line-clamp-1' } },
     variant: {
       default: {
-        base: 'bg-card text-card-foreground *:data-[slot=alert-icon]:text-muted-foreground',
+        base: 'bg-card text-card-foreground **:data-[slot=alert-icon]:text-muted-foreground',
       },
       destructive: {
         base: [
           'border-destructive/32 bg-destructive-subtle text-foreground',
-          '*:data-[slot=alert-icon]:text-destructive',
+          '**:data-[slot=alert-icon]:text-destructive',
         ],
       },
       info: {
-        base: 'border-info/32 bg-info-subtle text-foreground *:data-[slot=alert-icon]:text-info',
+        base: [
+          'border-info/32 bg-info-subtle text-foreground',
+          '**:data-[slot=alert-icon]:text-info',
+        ],
       },
       success: {
         base: [
           'border-success/32 bg-success-subtle text-foreground',
-          '*:data-[slot=alert-icon]:text-success',
+          '**:data-[slot=alert-icon]:text-success',
         ],
       },
       warning: {
         base: [
           'border-warning/32 bg-warning-subtle text-foreground',
-          '*:data-[slot=alert-icon]:text-warning',
+          '**:data-[slot=alert-icon]:text-warning',
         ],
       },
     },
@@ -101,14 +106,18 @@ function AlertIcon({ className, ...props }: AlertIconProps) {
   );
 }
 
-function AlertRoot({ className, variant = 'default', ...props }: AlertProps) {
+function AlertRoot({ children, className, variant = 'default', ...props }: AlertProps) {
   return (
     <div
       className={cn(styles.base({ variant }), className)}
       data-slot="alert"
       data-variant={variant}
       {...props}
-    />
+    >
+      <div className={styles.content()} data-slot="alert-content">
+        {children}
+      </div>
+    </div>
   );
 }
 

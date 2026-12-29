@@ -62,6 +62,19 @@ describe('Alert', () => {
     expect(screen.getByText('Truncated')).not.toHaveClass('flex');
   });
 
+  it('lays its parts out by its own width', () => {
+    render(
+      <Alert data-testid="alert">
+        <Alert.Title>Notice</Alert.Title>
+      </Alert>,
+    );
+
+    const content = screen.getByText('Notice').parentElement;
+    expect(screen.getByTestId('alert')).toHaveClass('@container');
+    expect(content).toHaveAttribute('data-slot', 'alert-content');
+    expect(content).toHaveClass('grid');
+  });
+
   it('has no live role by default', () => {
     render(
       <Alert>
@@ -70,6 +83,9 @@ describe('Alert', () => {
     );
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(screen.getByText('Notice').parentElement).toHaveAttribute('data-variant', 'default');
+    expect(screen.getByText('Notice').closest('[data-slot=alert]')).toHaveAttribute(
+      'data-variant',
+      'default',
+    );
   });
 });
