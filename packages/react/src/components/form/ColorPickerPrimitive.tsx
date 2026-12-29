@@ -41,7 +41,7 @@ const colorPicker = tv({
       'border-white shadow-sm',
     ],
     // Room for three digits in each of the four channels, on a 320px screen too.
-    channelInput: 'px-2',
+    channelInput: 'min-w-0 px-2',
     channelTrack: '[--track-end:right] rtl:[--track-end:left]',
     content: 'flex w-85 max-w-full flex-col gap-4 p-4',
     hexInput: 'font-mono',
