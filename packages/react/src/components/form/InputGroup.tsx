@@ -28,6 +28,13 @@ const inputGroup = tv({
     label: 'min-w-0 overflow-x-clip text-ellipsis whitespace-nowrap',
     text: 'flex items-center gap-2',
   },
+  variants: {
+    // Leaves the input its 64px, or the addon would take a line of its own in a frame that wraps.
+    align: {
+      'inline-end': { addon: 'max-w-[calc(100%-4rem)]' },
+      'inline-start': { addon: 'max-w-[calc(100%-4rem)]' },
+    },
+  },
 });
 
 const styles = inputGroup();
