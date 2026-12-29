@@ -52,7 +52,11 @@ const TAILWIND = {
     'error',
     {
       patterns: [
-        { message: 'Use `opacity-disabled`.', pattern: String.raw`disabled\]?:opacity-(\d|\[)` },
+        // Except `opacity-100`, which undoes the fade in a part that already fades.
+        {
+          message: 'Use `opacity-disabled`.',
+          pattern: String.raw`disabled\]?:opacity-(?!100)(\d|\[)`,
+        },
       ],
     },
   ],

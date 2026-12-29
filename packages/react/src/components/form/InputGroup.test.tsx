@@ -118,6 +118,19 @@ describe('InputGroup', () => {
     expect(button).not.toHaveClass('text-foreground');
   });
 
+  it('fades a disabled button with the frame alone', () => {
+    render(
+      <InputGroup data-testid="group">
+        <InputGroup.Input aria-label="Search" disabled />
+        <InputGroup.Button disabled>Clear</InputGroup.Button>
+      </InputGroup>,
+    );
+
+    expect(screen.getByTestId('group')).toHaveClass(
+      'field-disabled:**:[:disabled,[aria-disabled=true]]:opacity-100',
+    );
+  });
+
   it('leaves the focus alone when a control in an addon is pressed', () => {
     render(
       <InputGroup>

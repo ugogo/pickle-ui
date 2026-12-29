@@ -29,6 +29,10 @@ const inputGroup = tv({
     text: 'font-sans text-[14px]',
   },
   variants: {
+    // The frame already fades what it holds.
+    groupDisabled: {
+      true: { button: 'disabled:opacity-100' },
+    },
     hasBlockAddon: {
       true: { base: 'flex-wrap' },
     },
@@ -43,6 +47,8 @@ type InputGroupContextValue = {
    * detaches leaves `null`, so a re-render keeps its place.
    */
   inputs: Map<string, null | TextInputInstance>;
+  isDisabled: boolean;
+  setFocused: (focused: boolean) => void;
   setPartStates: React.Dispatch<React.SetStateAction<PartStates>>;
 };
 
@@ -114,9 +120,11 @@ function InputGroupButton({
   variant = 'ghost',
   ...props
 }: InputGroupButtonProps) {
+  const { isDisabled } = useInputGroup('Button');
+
   return (
     <Button
-      className={cn(styles.button({ align }), className)}
+      className={cn(styles.button({ align, groupDisabled: isDisabled }), className)}
       size={size}
       variant={variant}
       {...props}
@@ -132,11 +140,13 @@ function InputGroupInput({
   className,
   disabled,
   invalid,
+  onBlur,
+  onFocus,
   ref,
   size = 'md',
   ...props
 }: InputGroupInputProps) {
-  const { inputs } = useInputGroup('Input');
+  const { inputs, setFocused } = useInputGroup('Input');
   const id = useId();
   usePartState(id, { disabled, invalid });
 
@@ -145,6 +155,14 @@ function InputGroupInput({
       className={cn(styles.input({ size }), className)}
       disabled={disabled}
       invalid={invalid}
+      onBlur={(event) => {
+        setFocused(false);
+        onBlur?.(event);
+      }}
+      onFocus={(event) => {
+        setFocused(true);
+        onFocus?.(event);
+      }}
       ref={composeRefs(ref, (input) => {
         inputs.set(id, input);
       })}
@@ -155,15 +173,18 @@ function InputGroupInput({
   );
 }
 
-function InputGroupRoot({ className, onBlur, onFocus, ...props }: InputGroupProps) {
+function InputGroupRoot({ className, ...props }: InputGroupProps) {
   const [isFocused, setFocused] = useState(false);
   const [partStates, setPartStates] = useState<PartStates>(() => new Map());
   const [inputs] = useState<InputGroupContextValue['inputs']>(() => new Map());
-  const context = useMemo(() => ({ inputs, setPartStates }), [inputs]);
   const states = [...partStates.values()];
   const hasBlockAddon = states.some((state) => state?.block);
   const isDisabled = states.some((state) => state?.disabled);
   const isInvalid = states.some((state) => state?.invalid);
+  const context = useMemo(
+    () => ({ inputs, isDisabled, setFocused, setPartStates }),
+    [inputs, isDisabled],
+  );
 
   return (
     <InputGroupContext value={context}>
@@ -173,14 +194,6 @@ function InputGroupRoot({ className, onBlur, onFocus, ...props }: InputGroupProp
           styles.base({ hasBlockAddon }),
           className,
         )}
-        onBlur={(event) => {
-          setFocused(false);
-          onBlur?.(event);
-        }}
-        onFocus={(event) => {
-          setFocused(true);
-          onFocus?.(event);
-        }}
         role="group"
         {...props}
       />
@@ -212,10 +225,7 @@ function usePartState(id: string, { block, disabled, invalid }: PartState) {
   }, [block, disabled, id, invalid, setPartStates]);
 }
 
-/**
- * Frames a text field with icons, text or buttons around it, in the order they are written. The
- * frame hears its inputs' focus, since React Native's focus events bubble.
- */
+/** Frames a text field with icons, text or buttons around it, in the order they are written. */
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,

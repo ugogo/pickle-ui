@@ -131,7 +131,7 @@ function LongAddons() {
   );
 }
 
-/** The group hears its input's focus event, so the story sends it one without moving the focus. */
+/** The input tells the group about its focus event, so the story sends it one without moving the focus. */
 function sendFocus(input: unknown) {
   const node = input as null | { dispatchEvent: (event: Event) => void };
 

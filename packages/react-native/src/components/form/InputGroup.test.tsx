@@ -25,11 +25,14 @@ describe('InputGroup', () => {
     expect(screen.getByTestId('end')).toHaveProp('className', expect.stringContaining('-ms-1'));
   });
 
-  it('shows a focus ring until its input loses focus, and still calls onFocus', async () => {
+  it('outlines the frame while its input has the focus, not its button', async () => {
     const onFocus = jest.fn();
     await render(
-      <InputGroup onFocus={onFocus} testID="group">
-        <InputGroup.Input accessibilityLabel="Search" />
+      <InputGroup testID="group">
+        <InputGroup.Input accessibilityLabel="Search" onFocus={onFocus} />
+        <InputGroup.Button accessibilityLabel="Clear">
+          <InputGroup.Text>×</InputGroup.Text>
+        </InputGroup.Button>
       </InputGroup>,
     );
 
@@ -41,6 +44,31 @@ describe('InputGroup', () => {
 
     await fireEvent(screen.getByLabelText('Search'), 'blur');
     expect(screen.getByTestId('group')).not.toHaveProp('className', ring);
+
+    await fireEvent(screen.getByRole('button', { name: 'Clear' }), 'focus');
+    expect(screen.getByTestId('group')).not.toHaveProp('className', ring);
+  });
+
+  it('fades a disabled button once, with the frame', async () => {
+    const group = (disabled: boolean) => (
+      <InputGroup>
+        <InputGroup.Input accessibilityLabel="Search" disabled={disabled} />
+        <InputGroup.Button accessibilityLabel="Clear" disabled>
+          <InputGroup.Text>×</InputGroup.Text>
+        </InputGroup.Button>
+      </InputGroup>
+    );
+    const button = () => screen.getByRole('button', { name: 'Clear' });
+
+    const { rerender } = await render(group(false));
+    expect(button()).toHaveProp('className', expect.stringContaining('disabled:opacity-disabled'));
+
+    await rerender(group(true));
+    expect(button()).toHaveProp('className', expect.stringContaining('disabled:opacity-100'));
+    expect(button()).not.toHaveProp(
+      'className',
+      expect.stringContaining('disabled:opacity-disabled'),
+    );
   });
 
   it('focuses its first input when an addon is pressed, and still calls onPress', async () => {

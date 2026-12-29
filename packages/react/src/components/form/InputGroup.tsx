@@ -23,7 +23,13 @@ const inputGroup = tv({
   extend: inputGroupStyles,
   slots: {
     addon: ['cursor-text leading-none select-none', ellipsis],
-    base: [field.frame, 'isolate min-w-0', 'has-[>[data-align^=block]]:flex-wrap'],
+    base: [
+      field.frame,
+      'isolate min-w-0',
+      'has-[>[data-align^=block]]:flex-wrap',
+      // The frame already fades what it holds.
+      'field-disabled:**:[:disabled,[aria-disabled=true]]:opacity-100',
+    ],
     text: ['flex items-center gap-2', ellipsis],
     textarea: 'flex-1',
   },
