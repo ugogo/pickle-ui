@@ -14,7 +14,10 @@ const EXCEPTIONS: Record<string, Record<string, string>> = {
     Review: 'Expo UI portals its web sheet to `body`, so no frame can draw one open.',
   },
   Button: { AsLink: 'Native has no `render`.' },
-  Card: { AsLink: 'Native has no `render`.' },
+  Card: {
+    AsLink: 'Native has no `render`.',
+    Review: 'Native has no hover, all the web one draws.',
+  },
   Form: {
     Fieldsets: 'Native has no `Form.Fieldset`.',
     SlowSubmit: 'Native guards the return key, which a loading button blocks on the web.',
