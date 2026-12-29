@@ -17,6 +17,8 @@ const toggle = tv({
       '[--thumb-size:--spacing(4)]',
       'data-checked:bg-primary',
       'data-unchecked:bg-control',
+      // The border takes a pixel of the padding, so the thumb stays put.
+      'aria-invalid:border-destructive aria-invalid:border aria-invalid:p-px',
     ],
     thumb: [
       'bg-background pointer-events-none block aspect-square h-full origin-left',
