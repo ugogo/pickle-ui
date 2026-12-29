@@ -1,6 +1,6 @@
 {
   "name": "@pickle-ui/core",
-  "version": "1.0.0-beta.11",
+  "version": "1.0.0-beta.12",
   "type": "module",
   "description": "What @pickle-ui/react and @pickle-ui/react-native share. Install one of those instead.",
   "sideEffects": [
