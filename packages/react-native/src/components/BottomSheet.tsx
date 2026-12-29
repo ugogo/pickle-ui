@@ -253,7 +253,7 @@ function BottomSheetRoot({
 }
 
 function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
-  return <Text accessibilityRole="header" className={cn(styles.title(), className)} {...props} />;
+  return <Text className={cn(styles.title(), className)} role="heading" {...props} />;
 }
 
 function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {

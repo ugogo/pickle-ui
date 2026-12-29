@@ -114,7 +114,7 @@ function PopoverRoot({ defaultOpen, onOpenChange, open, ...props }: PopoverProps
 }
 
 function PopoverTitle({ className, ...props }: PopoverTitleProps) {
-  return <Text accessibilityRole="header" className={cn(styles.title(), className)} {...props} />;
+  return <Text className={cn(styles.title(), className)} role="heading" {...props} />;
 }
 
 function PopoverTrigger({ ref, ...props }: PopoverTriggerProps) {

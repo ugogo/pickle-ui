@@ -35,24 +35,24 @@ describe('Popover', () => {
   it('opens from its trigger, with a heading, and closes from Close', async () => {
     await renderPopover();
 
-    expect(screen.queryByRole('header')).toBeNull();
+    expect(screen.queryByRole('heading')).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Share' }));
     await layOut();
 
-    expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
+    expect(screen.getByRole('heading', { name: 'Share this page' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Share' })).toBeExpanded();
 
     await userEvent.press(screen.getByRole('button', { name: 'Done' }));
 
-    expect(screen.queryByRole('header')).toBeNull();
+    expect(screen.queryByRole('heading')).toBeNull();
   });
 
   it('opens from defaultOpen', async () => {
     await renderPopover({ defaultOpen: true });
     await layOut();
 
-    expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
+    expect(screen.getByRole('heading', { name: 'Share this page' })).toBeOnTheScreen();
   });
 });
 
@@ -76,11 +76,11 @@ describe('Popover, controlled', () => {
     await render(<Controlled onOpenChange={onOpenChange} open />);
     await layOut();
 
-    expect(screen.getByRole('header', { name: 'Share this page' })).toBeOnTheScreen();
+    expect(screen.getByRole('heading', { name: 'Share this page' })).toBeOnTheScreen();
 
     await screen.rerender(<Controlled onOpenChange={onOpenChange} open={false} />);
 
-    expect(screen.queryByRole('header')).toBeNull();
+    expect(screen.queryByRole('heading')).toBeNull();
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 
