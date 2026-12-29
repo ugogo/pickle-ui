@@ -48,16 +48,16 @@ const drawerVariants = tv({
     // The popup's inner corners, which its variant sets.
     footer: ['mt-auto rounded-br-(--drawer-corner-right) rounded-bl-(--drawer-corner-left)'],
     header: 'pt-6',
-    panel: 'min-h-0 flex-1 overflow-y-auto overscroll-contain first:mt-0',
+    panel: 'group/panel min-h-0 flex-1 overflow-y-auto overscroll-contain first:mt-0',
     panelContent: 'first:pt-6',
     popup: [
       'bg-popover text-popover-foreground relative flex w-[calc(100%-3rem)]',
       'min-w-0 flex-col shadow-lg/5 outline-none',
       'not-dark:bg-clip-padding',
       // Without a `Panel`, the popup scrolls, less the edge's fill: it would scroll too.
-      'not-has-data-[slot=drawer-panel]:overflow-x-hidden',
-      'not-has-data-[slot=drawer-panel]:overflow-y-auto',
-      'not-has-data-[slot=drawer-panel]:after:hidden',
+      'not-holds-panel:overflow-x-hidden',
+      'not-holds-panel:overflow-y-auto',
+      'not-holds-panel:after:hidden',
       drawer.swipe,
       drawer.nested,
       nestedPeek,

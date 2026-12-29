@@ -53,6 +53,7 @@
  * here, never through its `data-slot`: slots are for apps and for debugging.
  */
 @custom-variant holds-description (&:where(:has(> .group\/description)));
+@custom-variant holds-panel (&:where(:has(.group\/panel)));
 
 @custom-variant dark (&:where(.dark, .dark *));
 
