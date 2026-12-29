@@ -1,8 +1,22 @@
+import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 
 import { Slider } from './Slider';
+
+/** The thumbs' names. Base UI hides the thumbs until it measures them, which jsdom can't. */
+function thumbNames(container: HTMLElement) {
+  return [...container.querySelectorAll('input[type=range]')].map(
+    (thumb) =>
+      thumb.getAttribute('aria-label') ??
+      thumb
+        .getAttribute('aria-labelledby')
+        ?.split(' ')
+        .map((id) => document.getElementById(id)?.textContent)
+        .join(' '),
+  );
+}
 
 describe('Slider', () => {
   it('applies classNames to the control, track, indicator, and thumb slots', () => {
@@ -31,6 +45,68 @@ describe('Slider', () => {
     expect(screen.getByLabelText('Price maximum')).toBeInTheDocument();
   });
 
+  it.each([
+    ['its Slider.Label', <Slider.Label key="label">Price</Slider.Label>, {}],
+    ['aria-labelledby', null, { 'aria-labelledby': 'heading' }],
+  ])('names the ends of a range after %s', (_, children, props) => {
+    const { container } = render(
+      <>
+        <h2 id="heading">Price</h2>
+        <Slider defaultValue={[20, 50, 80]} {...props}>
+          {children}
+        </Slider>
+      </>,
+    );
+
+    expect(thumbNames(container)).toEqual(['Price minimum', 'Price 2', 'Price maximum']);
+  });
+
+  it('names the ends of a range after the label of its field', () => {
+    const { container } = render(
+      <Field.Root>
+        <Field.Label>Price</Field.Label>
+        <Slider defaultValue={[20, 80]} />
+      </Field.Root>,
+    );
+
+    expect(thumbNames(container)).toEqual(['Price minimum', 'Price maximum']);
+  });
+
+  it('lets getAriaLabel name each end', () => {
+    const { container } = render(
+      <Slider
+        aria-labelledby="heading"
+        defaultValue={[20, 80]}
+        getAriaLabel={(index) => ['Prix minimum', 'Prix maximum'][index]}
+      />,
+    );
+
+    expect(thumbNames(container)).toEqual(['Prix minimum', 'Prix maximum']);
+    expect(container.querySelector('input[aria-labelledby]')).toBeNull();
+  });
+
+  it('keeps the element and the ref of a labelled range', () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<Slider defaultValue={[20, 80]} ref={ref} render={<section />} />);
+
+    expect(ref.current?.tagName).toBe('SECTION');
+    expect(ref.current).toHaveAttribute('data-slot', 'slider');
+  });
+
+  it("hands the slider's state to a render function", () => {
+    const { container } = render(
+      <Slider
+        defaultValue={[20, 80]}
+        render={(props, state) => <div {...props} data-sum={state.values[0] + state.values[1]} />}
+      >
+        <Slider.Label>Price</Slider.Label>
+      </Slider>,
+    );
+
+    expect(container.querySelector('[data-slot=slider]')).toHaveAttribute('data-sum', '100');
+    expect(thumbNames(container)).toEqual(['Price minimum', 'Price maximum']);
+  });
+
   it('renders from a Server Component, which can pass no function to Base UI', () => {
     const functionProps = (node: React.ReactNode): string[] =>
       React.Children.toArray(node).flatMap((child) => {
@@ -46,6 +122,7 @@ describe('Slider', () => {
 
     // Called, not rendered: a Server Component hands Base UI the tree it returns.
     expect(functionProps(Slider({ 'aria-label': 'Volume', defaultValue: 40 }))).toEqual([]);
+    expect(functionProps(Slider({ defaultValue: [20, 80] }))).toEqual([]);
   });
 });
 

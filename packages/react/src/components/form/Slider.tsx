@@ -4,6 +4,7 @@ import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
+import { SliderLabelIdsContext, SliderRangeRoot, SliderRangeThumb } from '../helpers/SliderRange';
 
 const slider = tv({
   slots: {
@@ -71,10 +72,21 @@ type SliderProps = SliderPrimitive.Root.Props & {
 
 type SliderValueProps = SliderPrimitive.Value.Props;
 
-function getThumbLabel(label: string, index: number, count: number) {
-  if (count === 1) return label;
+function getThumbEnd(index: number, count: number) {
+  if (index === 0) return 'minimum';
 
-  return `${label} ${index === 0 ? 'minimum' : index === count - 1 ? 'maximum' : index + 1}`;
+  return index === count - 1 ? 'maximum' : String(index + 1);
+}
+
+/** Keeps the consumer's `render`, whose function form gets the slider's state. */
+function renderRangeRoot(render: SliderProps['render']): SliderProps['render'] {
+  if (typeof render !== 'function') return <SliderRangeRoot render={render} />;
+
+  return (rootProps, state) => (
+    <SliderLabelIdsContext value={rootProps['aria-labelledby']}>
+      {render(rootProps, state)}
+    </SliderLabelIdsContext>
+  );
 }
 
 function SliderLabel({ className, ...props }: SliderLabelProps) {
@@ -125,12 +137,16 @@ function SliderRoot({
   getAriaLabel,
   getAriaValueText,
   indicator = true,
+  render,
   trackStyle,
   value,
   ...props
 }: SliderProps) {
   const resolved = value ?? defaultValue;
   const thumbCount = Array.isArray(resolved) ? resolved.length : 1;
+  const isRange = thumbCount > 1;
+  // Named by the text of another element, which only the client can look up.
+  const isRangeLabelled = isRange && !ariaLabel && !getAriaLabel;
 
   return (
     <SliderPrimitive.Root
@@ -138,6 +154,7 @@ function SliderRoot({
       className={cn(styles.base(), className)}
       data-slot="slider"
       defaultValue={defaultValue}
+      render={isRangeLabelled ? renderRangeRoot(render) : render}
       thumbAlignment="edge"
       value={value}
       {...props}
@@ -158,20 +175,31 @@ function SliderRoot({
               data-slot="slider-indicator"
             />
           ) : null}
-          {Array.from({ length: thumbCount }, (_, index) => (
-            <SliderPrimitive.Thumb
-              aria-describedby={ariaDescribedBy}
-              // A string, not a function: a Server Component can't pass one to Base UI.
-              aria-label={ariaLabel && getThumbLabel(ariaLabel, index, thumbCount)}
-              aria-labelledby={ariaLabelledBy}
-              className={cn(styles.thumb(), classNames?.thumb)}
-              data-slot="slider-thumb"
-              getAriaLabel={getAriaLabel}
-              getAriaValueText={getAriaValueText}
-              index={index}
-              key={String(index)}
-            />
-          ))}
+          {Array.from({ length: thumbCount }, (_, index) => {
+            const end = getThumbEnd(index, thumbCount);
+            const thumbProps = {
+              'aria-describedby': ariaDescribedBy,
+              className: cn(styles.thumb(), classNames?.thumb),
+              'data-slot': 'slider-thumb',
+              getAriaValueText,
+              index,
+            };
+
+            if (isRangeLabelled) {
+              return <SliderRangeThumb end={end} key={String(index)} {...thumbProps} />;
+            }
+
+            return (
+              <SliderPrimitive.Thumb
+                // A string, not a function: a Server Component can't pass one to Base UI.
+                aria-label={ariaLabel && isRange ? `${ariaLabel} ${end}` : ariaLabel}
+                aria-labelledby={getAriaLabel ? undefined : ariaLabelledBy}
+                getAriaLabel={getAriaLabel}
+                key={String(index)}
+                {...thumbProps}
+              />
+            );
+          })}
         </SliderPrimitive.Track>
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
