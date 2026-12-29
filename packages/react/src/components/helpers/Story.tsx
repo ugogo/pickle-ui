@@ -133,7 +133,7 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
           {title}
         </Text>
       ) : null}
-      <div className="border-border relative overflow-x-auto rounded-lg border">
+      <div className="border-border relative overflow-x-auto rounded-lg border" ref={showWhole}>
         <div
           className="grid"
           style={{
@@ -210,9 +210,19 @@ function Section({ children, title }: { children: ReactNode; title: SectionTitle
   );
 }
 
+/** Makes the overlays see the cells the matrix scrolls out of view, which would clip them. */
+function showWhole(scroller: HTMLElement | null) {
+  if (!scroller) return;
+
+  Object.defineProperty(scroller, 'clientWidth', {
+    configurable: true,
+    get: () => scroller.scrollWidth,
+  });
+}
+
 /**
- * Makes the overlays see a window as tall as the page. They flip or shrink when the real one ends
- * before their frame does, so a `Review` would change with the window's height.
+ * Makes the overlays see a window as tall as the page and wide enough for a matrix. They flip or
+ * shrink when the real one ends before their frame does, so a `Review` would change with the window.
  */
 function spreadViewport() {
   const property = Object.getOwnPropertyDescriptor(window, 'visualViewport');
@@ -223,6 +233,7 @@ function spreadViewport() {
   const value = new Proxy(viewport, {
     get(target, key) {
       if (key === 'height') return document.documentElement.scrollHeight;
+      if (key === 'width') return Math.max(target.width, 1200);
       if (key === 'offsetTop') return -window.scrollY;
 
       const member: unknown = Reflect.get(target, key, target);
