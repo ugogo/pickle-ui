@@ -68,7 +68,11 @@ function ColorPickerMatrixCell({ column, row }: ComponentMatrixCellProps) {
                 <ColorPicker.Swatch className="size-5" />
                 Pick a color
               </ColorPicker.Trigger>
-              <ColorPicker.Content initialFocus={false} portalProps={{ container }}>
+              <ColorPicker.Content
+                className="min-w-85"
+                initialFocus={false}
+                portalProps={{ container }}
+              >
                 <PickerControls />
               </ColorPicker.Content>
             </ColorPicker>
