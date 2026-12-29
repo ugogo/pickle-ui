@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { cn } from '../../lib/cn';
 import { FormFieldContext, type FormFieldContextValue, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
-import { FormError } from './FormError';
+import { FormErrorRegion } from './FormErrorRegion';
 import { FormFieldLabel } from './FormLabel';
 
 const styles = formStyles();
@@ -79,7 +79,7 @@ export function FormField({
         ) : null}
         {children}
         {description ? <FormDescription>{description}</FormDescription> : null}
-        {errorMessage ? <FormError>{errorMessage}</FormError> : null}
+        <FormErrorRegion message={errorMessage} />
       </View>
     </FormFieldContext>
   );

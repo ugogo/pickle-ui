@@ -8,6 +8,12 @@ import { z } from 'zod/v4';
 import { Button } from '../Button';
 import { Form, type FormFieldProps, type FormInputProps, type FormProps } from './Form';
 
+// No motion: an error's height animates in JavaScript, which re-renders on every frame.
+jest.mock('uniwind', () => ({
+  ...jest.requireActual('uniwind'),
+  useCSSVariable: (names: string | string[]) => (Array.isArray(names) ? names.map(() => 0) : 0),
+}));
+
 type TestFormValues = {
   channel: string;
   email: string;
