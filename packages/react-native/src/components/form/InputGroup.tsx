@@ -8,15 +8,7 @@ import {
   useMemo,
   useState,
 } from 'react';
-import {
-  Animated,
-  type BlurEvent,
-  type FocusEvent,
-  Pressable,
-  Text,
-  type TextInputInstance,
-  View,
-} from 'react-native';
+import { Animated, Pressable, Text, type TextInputInstance, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { composeRefs } from '../../lib/compose-refs';
@@ -130,16 +122,46 @@ function InputGroupIcon(props: InputGroupIconProps) {
   return <Icon {...props} />;
 }
 
-function InputGroupInput({ className, size = 'md', ...props }: InputGroupInputProps) {
-  const fieldProps = useGroupField('Input', props);
+function InputGroupInput({
+  className,
+  disabled,
+  invalid,
+  onBlur,
+  onFocus,
+  ref,
+  size = 'md',
+  ...props
+}: InputGroupInputProps) {
+  const { inputs, setFocused, setPartStates } = useInputGroup('Input');
+  const id = useId();
+
+  // The web's group reads its parts in CSS, with `:has()`, which Uniwind lacks on native. In a
+  // layout effect, so the frame never paints without it.
+  useLayoutEffect(() => {
+    setPartStates((states) => new Map(states).set(id, { disabled, invalid }));
+
+    return () => setPartStates((states) => new Map(states).set(id, null));
+  }, [disabled, id, invalid, setPartStates]);
 
   return (
     <Input
       className={cn(styles.input({ size }), className)}
+      disabled={disabled}
+      invalid={invalid}
+      onBlur={(event) => {
+        setFocused(false);
+        onBlur?.(event);
+      }}
+      onFocus={(event) => {
+        setFocused(true);
+        onFocus?.(event);
+      }}
+      ref={composeRefs(ref, (input) => {
+        inputs.set(id, input);
+      })}
       size={size}
       unstyled
       {...props}
-      {...fieldProps}
     />
   );
 }
@@ -174,43 +196,6 @@ function InputGroupRoot({ children, className, style, ...props }: InputGroupProp
 
 function InputGroupText({ className, ...props }: InputGroupTextProps) {
   return <Text className={cn(styles.text(), className)} numberOfLines={1} {...props} />;
-}
-
-/** Ties a text field to the group, which draws its frame and focuses it from the addons. */
-function useGroupField(
-  part: string,
-  {
-    disabled,
-    invalid,
-    onBlur,
-    onFocus,
-    ref,
-  }: Pick<InputProps, 'disabled' | 'invalid' | 'onBlur' | 'onFocus' | 'ref'>,
-) {
-  const { inputs, setFocused, setPartStates } = useInputGroup(part);
-  const id = useId();
-
-  // The web's group reads its parts in CSS, with `:has()`, which Uniwind lacks on native. In a
-  // layout effect, so the frame never paints without it.
-  useLayoutEffect(() => {
-    setPartStates((states) => new Map(states).set(id, { disabled, invalid }));
-
-    return () => setPartStates((states) => new Map(states).set(id, null));
-  }, [disabled, id, invalid, setPartStates]);
-
-  return {
-    onBlur: (event: BlurEvent) => {
-      setFocused(false);
-      onBlur?.(event);
-    },
-    onFocus: (event: FocusEvent) => {
-      setFocused(true);
-      onFocus?.(event);
-    },
-    ref: composeRefs(ref, (input) => {
-      inputs.set(id, input);
-    }),
-  };
 }
 
 function useInputGroup(part: string) {
