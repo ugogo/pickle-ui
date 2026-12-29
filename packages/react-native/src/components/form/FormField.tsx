@@ -40,7 +40,7 @@ export function FormField({
   name,
   ...props
 }: FormFieldProps) {
-  const { control } = useFormMethods();
+  const { control, formState: form } = useFormMethods();
   // `getFieldState` would also subscribe to the dirty, touched and validating
   // states, and React Hook Form sends the last one to every field.
   const formState = useFormState({
@@ -58,7 +58,8 @@ export function FormField({
     : undefined;
   const [inputs] = useState<FormFieldContextValue['inputs']>(() => new Map());
   const context = {
-    disabled: disabled || formState.disabled,
+    // Not from `useFormState`, which stops following the form without a name.
+    disabled: disabled || form.disabled,
     inputs,
     invalid: Boolean(error),
     labelProps,

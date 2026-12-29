@@ -526,6 +526,30 @@ describe('Form', () => {
     }
   });
 
+  it('follows the form back to enabled in a field without a name', async () => {
+    function ToggledForm({ disabled }: { disabled: boolean }) {
+      const form = useForm({ defaultValues: { domain: '' }, disabled });
+
+      return (
+        <Form form={form}>
+          <Form.Field label="Domain">
+            <Form.Input name="domain" testID="domain" />
+          </Form.Field>
+        </Form>
+      );
+    }
+
+    const { rerender } = await render(<ToggledForm disabled />);
+    expect(screen.getByTestId('domain')).toHaveProp('editable', false);
+
+    await rerender(<ToggledForm disabled={false} />);
+    expect(screen.getByTestId('domain')).toHaveProp('editable', true);
+    expect(screen.getByText('Domain')).toHaveProp(
+      'className',
+      expect.not.stringContaining('opacity-disabled'),
+    );
+  });
+
   it('marks the fields of pressed options as touched', async () => {
     const formRef = createRef<UseFormReturn>();
     await render(<ControlsForm formRef={formRef} />);
