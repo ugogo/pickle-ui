@@ -140,9 +140,9 @@ describe('Select', () => {
   });
 
   it.each([
-    ['sm', 'h-7'],
-    ['md', 'h-8'],
-    ['lg', 'h-9'],
+    ['sm', 'h-8'],
+    ['md', 'h-9'],
+    ['lg', 'h-10'],
   ] as const)('gives a %s trigger the height of an input', (size, height) => {
     render(
       <Select>

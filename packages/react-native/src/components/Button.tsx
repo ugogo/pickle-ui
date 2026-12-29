@@ -43,15 +43,13 @@ type ButtonVariants = Omit<VariantProps<typeof button>, 'faded' | 'pressed'>;
 // Half the gap between each size and a 44pt touch target. A label's width reaches it from `md` up.
 // Below, a short one ("OK") falls up to 9pt short: 4pt a side, as buttons can sit 8pt apart.
 const HIT_SLOP: Record<NonNullable<ButtonVariants['size']>, Insets | number> = {
-  icon: 6,
-  'icon-lg': 4,
-  'icon-sm': 8,
-  'icon-xl': 2,
+  icon: 4,
+  'icon-lg': 2,
+  'icon-sm': 6,
   'icon-xs': 10,
-  lg: { bottom: 4, top: 4 },
-  md: { bottom: 6, top: 6 },
-  sm: { bottom: 8, left: 4, right: 4, top: 8 },
-  xl: { bottom: 2, top: 2 },
+  lg: { bottom: 2, top: 2 },
+  md: { bottom: 4, top: 4 },
+  sm: { bottom: 6, left: 4, right: 4, top: 6 },
   xs: { bottom: 10, left: 4, right: 4, top: 10 },
 };
 

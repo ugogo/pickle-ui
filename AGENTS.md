@@ -30,7 +30,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 - **Same parts:** a component has the same parts on both platforms, and the same `tv` slots, named after them. The more parts match, the more styling the [shared `tv`](#shared-styling) holds.
   - When the platforms draw a part differently, keep its slot and adapt the markup: the web joins `Button`'s `base` and `label` slots on one element, React Native puts `label` on the text.
   - Only one platform has a part when the other can't draw it (`Button`'s `highlight` overlay) or lacks the component behind it (`Form.Select`).
-- **Parity with the web:** reuse the web component's name, `variant` / `size` / `tone` values, phone dimensions (heights, padding, radii) and text sizes (14px for fields and `md` buttons).
+- **Parity with the web:** reuse the web component's name, `variant` / `size` / `tone` values, phone dimensions (heights, padding, radii) and text sizes (14px for fields and `md` buttons). Only the web's fields grow to 16px on iPhones, where Safari would zoom into them (`--text-field` in `base.css`).
   - Check a port against the web example at 402px and the iOS simulator side by side.
   - List its props that take names in `test/web-parity.ts`, in `packages/react-native`: the typecheck then fails when a name exists on one platform only.
 - **Touch targets:** a control smaller than 44pt reaches 44pt with `hitSlop`, as the web does with its `pointer-coarse` hit area. Two exceptions, where `hitSlop` would overlap the next row: menu and `Autocomplete` rows stay 32pt, as on the web, and labelled radios stop at 28pt, halfway to the next one.

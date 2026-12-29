@@ -75,15 +75,11 @@ own font, load its weights 400, 500 and 600, then name it in `app.css`:
 Headings follow `--font-sans` until you set `--font-heading`. Inline code uses
 `--font-mono`.
 
-### Viewport on iOS
+### Text size on iPhones
 
-Fields use 14px text, and iOS Safari zooms into a focused field below 16px. To
-avoid it, add `maximum-scale=1` to your viewport meta tag; pinch zoom still
-works on iOS:
-
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-```
+Fields use 14px text, and 16px on iPhones: iOS Safari zooms into a focused field
+below 16px. Your viewport meta tag needs no `maximum-scale`. To change the size,
+set `--text-field`, and keep it at 16px or more on iPhones.
 
 ## Documentation
 

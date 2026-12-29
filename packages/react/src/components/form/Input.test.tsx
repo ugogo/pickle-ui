@@ -40,7 +40,7 @@ describe('Input', () => {
       />,
     );
 
-    expect(screen.getByRole('textbox')).toHaveClass('is-off', 'h-8');
+    expect(screen.getByRole('textbox')).toHaveClass('is-off', 'h-9');
   });
 
   it('exposes the size on the input', () => {

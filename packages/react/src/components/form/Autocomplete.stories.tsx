@@ -69,9 +69,9 @@ const INPUT_ROWS: (ComponentMatrixRow & { clearable: boolean })[] = [
 ];
 
 const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' | 'sm' })[] = [
-  { description: '28px', key: 'sm', label: 'Small', size: 'sm' },
-  { description: '32px, the default', key: 'md', label: 'Medium', size: 'md' },
-  { description: '36px', key: 'lg', label: 'Large', size: 'lg' },
+  { description: '32px', key: 'sm', label: 'Small', size: 'sm' },
+  { description: '36px, the default', key: 'md', label: 'Medium', size: 'md' },
+  { description: '40px', key: 'lg', label: 'Large', size: 'lg' },
 ];
 
 const POPUP_COLUMNS: (ComponentMatrixColumn & { text: string })[] = [

@@ -5,7 +5,7 @@ export const tabsStyles = tv({
   slots: {
     // Pulled into the tab's end padding, so it sits as far from the end as from the top and bottom.
     count: [
-      'bg-background/70 -me-1.5 flex h-5 min-w-5 items-center justify-center',
+      'bg-background/70 -me-1 flex h-5 min-w-5 items-center justify-center',
       'rounded-sm px-1.5',
     ],
     countLabel: 'text-muted-foreground text-caption font-medium tracking-tighter tabular-nums',
@@ -14,7 +14,7 @@ export const tabsStyles = tv({
     listContent: 'flex gap-2 px-1 py-1.5',
     panel: 'rounded-lg',
     tab: [
-      'bg-muted flex h-8 shrink-0 flex-row items-center justify-center gap-2',
+      'bg-muted flex h-9 shrink-0 flex-row items-center justify-center gap-2',
       'rounded-lg px-3',
     ],
     tabLabel: 'text-foreground text-sm font-medium',

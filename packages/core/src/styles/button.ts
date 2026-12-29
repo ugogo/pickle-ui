@@ -19,21 +19,13 @@ export const buttonStyles = tv({
   },
   variants: {
     size: {
-      icon: { base: 'size-8' },
-      'icon-lg': { base: 'size-9' },
-      'icon-sm': { base: 'size-7' },
-      'icon-xl': { base: 'size-10', icon: 'size-4.5' },
+      icon: { base: 'size-9' },
+      'icon-lg': { base: 'size-10' },
+      'icon-sm': { base: 'size-8' },
       'icon-xs': { base: 'size-6 rounded-md', icon: 'size-3.5' },
-      lg: { base: 'h-9 px-3.5', iconEnd: 'pe-2.5', iconStart: 'ps-2.5' },
-      md: { base: 'h-8 px-3', iconEnd: 'pe-2', iconStart: 'ps-2' },
-      sm: { base: 'h-7 gap-1.5 px-2.5', iconEnd: 'pe-1.5', iconStart: 'ps-1.5' },
-      xl: {
-        base: 'h-10 px-4',
-        icon: 'size-4.5',
-        iconEnd: 'pe-3',
-        iconStart: 'ps-3',
-        label: 'text-base',
-      },
+      lg: { base: 'h-10 px-3.5', iconEnd: 'pe-2.5', iconStart: 'ps-2.5' },
+      md: { base: 'h-9 px-3', iconEnd: 'pe-2', iconStart: 'ps-2' },
+      sm: { base: 'h-8 gap-1.5 px-2.5', iconEnd: 'pe-1.5', iconStart: 'ps-1.5' },
       xs: {
         base: 'h-6 gap-1 rounded-md px-2',
         icon: 'size-3.5',

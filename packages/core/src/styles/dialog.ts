@@ -4,7 +4,7 @@ import { tv } from '../tv';
 export const dialogStyles = tv({
   slots: {
     backdrop: 'inset-0 bg-black/32',
-    closeButton: 'absolute inset-e-3 top-3',
+    closeButton: 'absolute inset-e-2.5 top-2.5',
     description: 'text-muted-foreground text-body',
     footer: 'flex flex-row flex-wrap justify-end gap-2',
     header: 'flex flex-col gap-1.5',

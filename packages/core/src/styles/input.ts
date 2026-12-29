@@ -7,9 +7,9 @@ export const inputStyles = tv({
   variants: {
     // Matches the `Button` height for the same size, so they line up side by side.
     size: {
-      lg: { base: 'h-9' },
-      md: { base: 'h-8' },
-      sm: { base: 'h-7' },
+      lg: { base: 'h-10' },
+      md: { base: 'h-9' },
+      sm: { base: 'h-8' },
     },
   },
 });
