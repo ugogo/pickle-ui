@@ -53,7 +53,8 @@ export function Spinner({
 
   const rotate = turn.interpolate({
     inputRange: [0, 1],
-    outputRange: ['0deg', '360deg'],
+    // Starts with the gap at the top right, as the web's icon.
+    outputRange: ['45deg', '405deg'],
   });
 
   return (
