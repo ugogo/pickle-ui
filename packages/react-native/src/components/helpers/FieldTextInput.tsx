@@ -10,11 +10,11 @@ export function FieldTextInput({
   onBlur,
   onFocus,
   style,
-  unstyled,
+  unstyled = false,
   ...props
 }: React.ComponentProps<typeof TextInput> & {
   /** Draws no outline: the frame around it does. */
-  unstyled: boolean;
+  unstyled?: boolean;
 }) {
   const [isFocused, setFocused] = useState(false);
   const outline = useFocusOutline(isFocused && !unstyled);
