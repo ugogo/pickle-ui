@@ -7,36 +7,31 @@ import { cn } from '../lib/utils';
 const alert = tv({
   slots: {
     action: [
-      'col-start-1 mt-2 flex items-center gap-1.5 self-start',
-      '[[data-slot=alert-icon]~&]:col-start-2',
-      '@sm:col-start-2 @sm:row-span-2 @sm:row-start-1 @sm:mt-0',
-      '@sm:[[data-slot=alert-icon]~&]:col-start-3',
+      'mt-2 flex items-center gap-1.5',
+      '@sm:col-start-3 @sm:row-span-2 @sm:row-start-1 @sm:ms-3 @sm:mt-0',
+      '@sm:h-(--alert-action)',
     ],
     // A container, so the action sits by the width of the alert, not of the window.
     base: '@container relative w-full rounded-xl border px-3.5 py-3 text-sm',
-    // An element can't query its own width: the root holds the grid.
+    // An element can't query its own width: the root holds the grid. The columns of the icon and
+    // the action are empty without them, so these two hold the space beside the text.
     content: [
-      'grid grid-cols-[1fr] items-start gap-x-3 gap-y-0.5',
-      'has-[>[data-slot=alert-icon]]:grid-cols-[auto_1fr]',
-      '@sm:has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
-      '@sm:has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
-      // Without a description, the action centers on the title's line: `h-5` is that line.
-      '@sm:not-has-[>[data-slot=alert-description]]:gap-y-0',
-      '@sm:not-has-[>[data-slot=alert-description]]:*:data-[slot=alert-action]:h-5',
+      'grid grid-cols-[auto_1fr] items-start gap-y-0.5 @sm:grid-cols-[auto_1fr_auto]',
+      '[:where(&>*)]:col-start-2',
+      // Without a description, the action centers on the title's line: 20px is that line.
+      '[--alert-action:auto] not-holds-description:[--alert-action:--spacing(5)]',
+      '@sm:not-holds-description:gap-y-0',
     ],
     description: [
-      'text-muted-foreground col-start-1 flex flex-col gap-2 text-sm text-pretty',
-      'wrap-anywhere [[data-slot=alert-icon]~&]:col-start-2',
+      'group/description text-muted-foreground flex flex-col gap-2 text-sm',
+      'text-pretty wrap-anywhere',
     ],
     icon: [
-      'col-start-1 row-start-1 flex h-5 items-center',
+      'col-start-1 row-start-1 me-3 flex h-5 items-center text-(--alert-icon)',
       '[&_svg]:pointer-events-none [&_svg]:shrink-0',
       "[&_svg:not([class*='size-'])]:size-4",
     ],
-    title: [
-      'col-start-1 text-sm leading-5 font-medium text-pretty wrap-anywhere',
-      '[[data-slot=alert-icon]~&]:col-start-2',
-    ],
+    title: 'text-sm leading-5 font-medium text-pretty wrap-anywhere',
   },
   variants: {
     // Replaces `flex`, which a clamp does nothing on.
@@ -48,30 +43,30 @@ const alert = tv({
     },
     variant: {
       default: {
-        base: 'bg-card text-card-foreground **:data-[slot=alert-icon]:text-muted-foreground',
+        base: 'bg-card text-card-foreground [--alert-icon:var(--color-muted-foreground)]',
       },
       destructive: {
         base: [
           'border-destructive/32 bg-destructive-subtle text-foreground',
-          '**:data-[slot=alert-icon]:text-destructive-subtle-foreground',
+          '[--alert-icon:var(--color-destructive-subtle-foreground)]',
         ],
       },
       info: {
         base: [
           'border-info/32 bg-info-subtle text-foreground',
-          '**:data-[slot=alert-icon]:text-info-subtle-foreground',
+          '[--alert-icon:var(--color-info-subtle-foreground)]',
         ],
       },
       success: {
         base: [
           'border-success/32 bg-success-subtle text-foreground',
-          '**:data-[slot=alert-icon]:text-success-subtle-foreground',
+          '[--alert-icon:var(--color-success-subtle-foreground)]',
         ],
       },
       warning: {
         base: [
           'border-warning/32 bg-warning-subtle text-foreground',
-          '**:data-[slot=alert-icon]:text-warning-subtle-foreground',
+          '[--alert-icon:var(--color-warning-subtle-foreground)]',
         ],
       },
     },

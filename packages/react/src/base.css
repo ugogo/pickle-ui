@@ -48,6 +48,12 @@
  */
 @custom-variant label-disabled (&:where([data-disabled], :has(> input:disabled)));
 
+/**
+ * A part that styles another one marks it with a `group/…` class and finds it through a variant
+ * here, never through its `data-slot`: slots are for apps and for debugging.
+ */
+@custom-variant holds-description (&:where(:has(> .group\/description)));
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /**
