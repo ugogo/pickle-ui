@@ -181,7 +181,6 @@ function AutocompleteInput({
   disabled,
   onBlur,
   onChangeText,
-  onFocus,
   onPress,
   showClear = false,
   size = 'md',
@@ -208,11 +207,6 @@ function AutocompleteInput({
           setOpen(true);
           onChangeText?.(next);
         }}
-        onFocus={(event) => {
-          // react-native-web's input has no `onPress`.
-          if (Platform.OS === 'web') setOpen(true);
-          onFocus?.(event);
-        }}
         // Not on focus: a failed submit focuses the input, and the list would cover its error.
         onPress={(event) => {
           setOpen(true);
@@ -221,6 +215,7 @@ function AutocompleteInput({
         role="combobox"
         size={size}
         value={text}
+        {...(Platform.OS === 'web' ? openOnWeb(() => setOpen(true)) : undefined)}
         {...props}
       />
       {showClear && text && !isReadOnly ? (
@@ -378,6 +373,16 @@ function matchItems<Item>(
   return (items as readonly AutocompleteGroupItems<Item>[])
     .map((group) => ({ ...group, items: group.items.filter(isMatch) }))
     .filter((group) => group.items.length > 0);
+}
+
+/** react-native-web's input has no `onPress`: a click opens the list, and so does Tab, as on the web. */
+function openOnWeb(open: () => void): object {
+  return {
+    onClick: open,
+    onKeyUp: (event: { key: string }) => {
+      if (event.key === 'Tab') open();
+    },
+  };
 }
 
 /** Without case or accents, so "creme" finds "Crème". */
