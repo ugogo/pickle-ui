@@ -74,20 +74,6 @@ function Frame({
   );
 }
 
-/** A labelled box for the layout stories. */
-function Item({ children, className }: { children: string; className?: string }) {
-  return (
-    <View
-      className={cn(
-        'border-border bg-muted items-center justify-center rounded-md border px-4 py-3',
-        className,
-      )}
-    >
-      <Text>{children}</Text>
-    </View>
-  );
-}
-
 function Layout({
   children,
   className,
@@ -149,25 +135,25 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
         </Text>
       ) : null}
       <ScrollView
-        className="border-border bg-card/20 rounded-md border"
+        className="border-border rounded-lg border"
         contentContainerClassName="w-full"
         horizontal
       >
         <View className="flex-1">
           <View className="flex-row">
-            <View className="border-border bg-muted/30 w-40 border-r border-b p-3" />
+            <View className="border-border bg-muted/30 w-40 border-r border-b p-4" />
             {columns.map((column, columnIndex) => (
               <View
                 className={cn(
-                  'border-border bg-muted/30 flex-1 border-b p-3',
+                  'border-border bg-muted/30 flex-1 border-b p-4',
                   columnIndex < lastColumn && 'border-r',
                 )}
                 key={column.key}
                 style={{ minWidth: cellWidth }}
               >
-                <Text className="text-sm font-medium">{column.label}</Text>
+                <Text className="font-medium">{column.label}</Text>
                 {column.description ? (
-                  <Text className="mt-1 text-xs" tone="muted">
+                  <Text className="mt-1" tone="muted" variant="small">
                     {column.description}
                   </Text>
                 ) : null}
@@ -179,13 +165,13 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
             <View className="flex-row" key={row.key}>
               <View
                 className={cn(
-                  'border-border bg-background/80 w-40 border-r p-3',
+                  'border-border bg-muted/30 w-40 border-r p-4',
                   rowIndex < lastRow && 'border-b',
                 )}
               >
-                <Text className="text-sm font-medium">{row.label}</Text>
+                <Text className="font-medium">{row.label}</Text>
                 {row.description ? (
-                  <Text className="mt-1 text-xs" tone="muted">
+                  <Text className="mt-1" tone="muted" variant="small">
                     {row.description}
                   </Text>
                 ) : null}
@@ -193,7 +179,7 @@ function Matrix<Column extends ComponentMatrixColumn, Row extends ComponentMatri
               {columns.map((column, columnIndex) => (
                 <View
                   className={cn(
-                    'border-border bg-background/55 min-h-24 flex-1 items-center',
+                    'border-border bg-background min-h-24 flex-1 items-center',
                     'justify-center p-4',
                     rowIndex < lastRow && 'border-b',
                     columnIndex < lastColumn && 'border-r',
@@ -271,7 +257,6 @@ function stopLoops() {
 
 const Story = Object.assign(Layout, {
   Frame,
-  Item,
   Layout,
   Matrix,
   Section,

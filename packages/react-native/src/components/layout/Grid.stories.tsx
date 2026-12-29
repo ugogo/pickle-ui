@@ -5,6 +5,7 @@ import { type LayoutAlign } from '@pickle-ui/core/styles/layout';
 import { Button } from '../Button';
 import { Card } from '../Card';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
+import { Text } from '../Text';
 import { Grid } from './Grid';
 
 const meta = {
@@ -41,8 +42,12 @@ function PlacementCell({ column, row }: ComponentMatrixCellProps) {
       gap={2}
       placeItems={column.key === 'placeItems' ? placement : undefined}
     >
-      <Story.Item className="min-h-20 px-2">Tall</Story.Item>
-      <Story.Item className="px-2">Short</Story.Item>
+      <Text className="border-border bg-muted min-h-20 rounded-sm border px-2 py-1" variant="small">
+        Tall
+      </Text>
+      <Text className="border-border bg-muted rounded-sm border px-2 py-1" variant="small">
+        Short
+      </Text>
     </Grid>
   );
 }

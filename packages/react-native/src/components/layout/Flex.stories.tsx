@@ -29,18 +29,29 @@ const JUSTIFY_ROWS = [
   { description: 'direction="column": align runs across', key: 'column', label: 'Column' },
 ];
 
+/** Three boxes of different sizes, so that each alignment draws differently. */
+const BOXES = [
+  <Text className="border-border bg-muted rounded-sm border px-2 py-1" key="1" variant="small">
+    1
+  </Text>,
+  <Text className="border-border bg-muted rounded-sm border px-4 pt-4 pb-1" key="2" variant="small">
+    2
+  </Text>,
+  <Text className="border-border bg-muted rounded-sm border px-3 pt-2 pb-3" key="3" variant="small">
+    3
+  </Text>,
+];
+
 function AlignCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Flex
       align={column.key as LayoutAlign}
-      className="border-border h-28 rounded-md border border-dashed p-2"
+      className="border-border h-28 rounded-md border border-dashed p-1"
       direction={row.key === 'column' ? 'column' : 'row'}
       gap={1}
       justify={row.key === 'column' ? 'start' : (row.key as LayoutJustify)}
     >
-      <Story.Item className="px-2 py-1">1</Story.Item>
-      <Story.Item className="px-2 py-2.5">2</Story.Item>
-      <Story.Item className="px-2 py-4">3</Story.Item>
+      {BOXES}
     </Flex>
   );
 }
