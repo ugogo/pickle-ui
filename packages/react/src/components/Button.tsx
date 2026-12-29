@@ -26,6 +26,8 @@ const button = tv({
       'aria-disabled:shadow-none',
       // The text, then the children with a color of their own: a badge, a picture.
       'data-loading:text-transparent',
+      // Forced colors draw transparent text.
+      'forced-colors:data-loading:text-[ButtonFace]',
       // It keeps its focus, and its fade would leave the ring under 3:1.
       'data-loading:focus-visible:outline-foreground',
       'data-loading:[&>:not([data-slot=button-loading-indicator])]:opacity-0',
