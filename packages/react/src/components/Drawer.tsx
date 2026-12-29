@@ -45,6 +45,10 @@ const drawerVariants = tv({
       'bg-popover text-popover-foreground relative flex w-[calc(100%-3rem)]',
       'min-w-0 flex-col shadow-lg/5 outline-none',
       'not-dark:bg-clip-padding',
+      // Without a `Panel`, the popup scrolls, less the edge's fill: it would scroll too.
+      'not-has-data-[slot=drawer-panel]:overflow-x-hidden',
+      'not-has-data-[slot=drawer-panel]:overflow-y-auto',
+      'not-has-data-[slot=drawer-panel]:after:hidden',
       drawer.swipe,
       '[transform:translateX(var(--drawer-swipe-movement-x,0px))]',
       // Where it slides to when closed: past the right edge, or the left one.
@@ -234,8 +238,8 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
 }
 
 /**
- * The scrolling body between the header and the footer. Mouse drags in it
- * select text instead of moving the drawer.
+ * The scrolling body between the header and the footer, which stay in view. Without it, the whole
+ * drawer scrolls. Mouse drags in it select text instead of moving the drawer.
  */
 function DrawerPanel({ className, ...props }: DrawerPanelProps) {
   return (
