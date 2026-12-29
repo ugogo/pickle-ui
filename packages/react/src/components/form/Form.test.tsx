@@ -731,6 +731,35 @@ describe('Form', () => {
       expect(screen.getByRole('group', { name: 'Choices' })).not.toHaveAccessibleDescription();
     });
 
+    it('shows its error and the ones of its fields in live regions that wait for them', () => {
+      function ContactForm({ error }: { error?: string }) {
+        const form = useForm({ defaultValues: { email: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.Fieldset error={error} legend="Contact">
+              <Form.Field error={error} label="Email" name="email">
+                <Form.Input />
+              </Form.Field>
+            </Form.Fieldset>
+          </Form>
+        );
+      }
+
+      const { container, rerender } = render(<ContactForm />);
+      const [fieldRegion, fieldsetRegion] = container.querySelectorAll('[aria-live=polite]');
+
+      expect(fieldRegion).toBeEmptyDOMElement();
+      expect(fieldsetRegion).toBeEmptyDOMElement();
+
+      rerender(<ContactForm error="Taken" />);
+
+      expect(fieldRegion).toHaveTextContent('Taken');
+      expect(fieldRegion.firstChild).toHaveAttribute('data-slot', 'form-error');
+      expect(fieldsetRegion).toHaveTextContent('Taken');
+      expect(fieldsetRegion.firstChild).toHaveAttribute('data-slot', 'form-fieldset-error');
+    });
+
     it('shows the own error of an array whose rows are registered', async () => {
       function RowsForm() {
         const form = useForm({

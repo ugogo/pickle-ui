@@ -9,13 +9,15 @@ import { cn } from '../../lib/utils';
 import { field } from '../styles/field';
 import { Text } from '../Text';
 import { FormFieldsetContext, useFieldState } from './Form.context';
+import { FormErrorRegion } from './FormError';
 
 const formFieldset = tv({
   extend: formStyles,
   slots: {
     // Browsers size a fieldset to its content at least. Rows sit as close to the legend as a
     // control to its label; whole fields need more room.
-    base: 'grid min-w-0 gap-2 has-[>[data-slot=form-field]]:gap-4',
+    // Flex, not grid, for the same reason as `FormField`.
+    base: 'flex min-w-0 flex-col gap-2 has-[>[data-slot=form-field]]:gap-4',
     legend: field.label,
   },
 });
@@ -79,11 +81,12 @@ function FormFieldset({
           {description}
         </Text>
       ) : null}
-      {hasError ? (
-        <Text as="div" className={styles.error()} data-slot="form-fieldset-error" id={errorId}>
-          {fieldState.errorMessage}
-        </Text>
-      ) : null}
+      <FormErrorRegion
+        data-slot="form-fieldset-error"
+        id={errorId}
+        message={fieldState.errorMessage}
+        standalone
+      />
     </Fieldset.Root>
   );
 }

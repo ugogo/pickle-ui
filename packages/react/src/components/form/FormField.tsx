@@ -7,7 +7,7 @@ import * as React from 'react';
 import { cn } from '../../lib/utils';
 import { FormFieldContext, useFieldState } from './Form.context';
 import { FormDescription } from './FormDescription';
-import { FormError } from './FormError';
+import { FormErrorRegion } from './FormError';
 import { FormLabel } from './FormLabel';
 
 const styles = formStyles();
@@ -30,12 +30,6 @@ function FormField({
   ...props
 }: FormFieldProps) {
   const fieldState = useFieldState({ disabled, error, name: props.name });
-  const hasError = Boolean(fieldState.errorMessage);
-  // The last message, kept so it can fade out after the error clears.
-  const [lastError, setLastError] = React.useState(fieldState.errorMessage);
-  if (hasError && fieldState.errorMessage !== lastError) {
-    setLastError(fieldState.errorMessage);
-  }
 
   return (
     <Field.Root
@@ -50,7 +44,7 @@ function FormField({
       {label ? <FormLabel>{label}</FormLabel> : null}
       <FormFieldContext value={fieldState}>{children}</FormFieldContext>
       {description ? <FormDescription>{description}</FormDescription> : null}
-      {lastError ? <FormError match={hasError}>{lastError}</FormError> : null}
+      <FormErrorRegion message={fieldState.errorMessage} />
     </Field.Root>
   );
 }
