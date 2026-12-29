@@ -72,6 +72,19 @@ describe('Button', () => {
     expect(plain).not.toHaveAttribute('data-icon-end');
   });
 
+  it('trims the side of an icon that comes in a fragment', () => {
+    render(
+      <Button>
+        <>
+          <Button.Icon icon={IconPlus} />
+          Add
+        </>
+      </Button>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveAttribute('data-icon-start');
+  });
+
   it('trims the icon side unless the consumer sets its own padding', () => {
     render(
       <>

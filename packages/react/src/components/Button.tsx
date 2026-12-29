@@ -3,11 +3,11 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { buttonStyles, getIconSides } from '@pickle-ui/core/styles/button';
-import { Children } from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
+import { flattenChildren } from './helpers/flattenChildren';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { Spinner } from './Spinner';
 import { touch } from './styles/touch';
@@ -133,7 +133,7 @@ function ButtonRoot({
   const isNativeButton = render === undefined;
   const isDisabled = Boolean(disabled);
   const isBlocked = loading || (isDisabled && !isNativeButton);
-  const iconSides = getIconSides(Children.toArray(children));
+  const iconSides = getIconSides(flattenChildren(children));
   const styles = button({ size, variant });
   const defaultProps = {
     'aria-busy': loading || undefined,

@@ -104,7 +104,7 @@ export const buttonStyles = tv({
 });
 
 /**
- * Which ends of a button hold an icon next to a label, from `Children.toArray(children)`. An icon
+ * Which ends of a button hold an icon next to a label, from the list of its children. An icon
  * is an element without children (`<Button.Icon icon={IconPlus} />`); text, or an element wrapping
  * it (`<Text>Add</Text>`), is a label.
  */

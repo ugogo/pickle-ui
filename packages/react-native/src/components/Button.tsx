@@ -6,6 +6,7 @@ import { type VariantProps } from 'tailwind-variants/lite';
 import { cn } from '../lib/cn';
 import { tv } from '../lib/tv';
 import { FadedContext } from './helpers/FadedContext';
+import { flattenChildren } from './helpers/flattenChildren';
 import { Icon, IconLook, type IconProps } from './helpers/Icon';
 import { joinText } from './helpers/labelText';
 import { Spinner } from './Spinner';
@@ -86,7 +87,7 @@ function ButtonRoot({
   const isFaded = use(FadedContext);
   const isDisabled = Boolean(disabled || loading);
   const isHighlighted = !isDisabled && (variant === 'default' || variant === 'destructive');
-  const iconSides = getIconSides(Children.toArray(children));
+  const iconSides = getIconSides(flattenChildren(children));
   const styles = button({ size, variant });
 
   return (
