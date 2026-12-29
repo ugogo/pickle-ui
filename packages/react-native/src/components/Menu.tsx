@@ -75,6 +75,7 @@ export type MenuCheckboxItemProps = Omit<
 > & {
   checked?: boolean;
   children?: ReactNode;
+  classNames?: MenuItemClassNames;
   /** Closes the menu once the item is pressed. Defaults to `false`, as on the web. */
   closeOnPress?: boolean;
   defaultChecked?: boolean;
@@ -91,15 +92,16 @@ export type MenuContentProps = Omit<
 };
 
 export type MenuGroupLabelProps = Omit<React.ComponentProps<typeof Label>, 'asChild'>;
+
 export type MenuGroupProps = Omit<React.ComponentProps<typeof Group>, 'asChild'>;
 export type MenuIconProps = IconProps;
 export type MenuItemProps = Omit<React.ComponentProps<typeof Item>, 'asChild' | 'children'> & {
   children?: ReactNode;
+  classNames?: MenuItemClassNames;
   variant?: 'default' | 'destructive';
 };
 export type MenuProps = Omit<React.ComponentProps<typeof Root>, 'asChild' | 'onOpenChange'> &
   OpenProps;
-
 export type MenuRadioGroupProps = Omit<
   React.ComponentProps<typeof RadioGroup>,
   'asChild' | 'onValueChange' | 'value'
@@ -114,11 +116,13 @@ export type MenuRadioItemProps = Omit<
   'asChild' | 'children' | 'closeOnPress'
 > & {
   children?: ReactNode;
+  classNames?: MenuItemClassNames;
   /** Closes the menu once the item is pressed. Defaults to `false`, as on the web. */
   closeOnPress?: boolean;
 };
 
 export type MenuSeparatorProps = Omit<React.ComponentProps<typeof Separator>, 'asChild'>;
+
 export type MenuShortcutProps = Omit<TextProps, 'tone'>;
 export type MenuSubContentProps = Omit<
   React.ComponentProps<typeof SubContent>,
@@ -128,13 +132,15 @@ export type MenuSubProps = Omit<React.ComponentProps<typeof Sub>, 'asChild'>;
 export type MenuSubTriggerProps = Omit<
   React.ComponentProps<typeof SubTrigger>,
   'asChild' | 'children'
-> & { children?: ReactNode };
+> & { children?: ReactNode; classNames?: MenuItemClassNames };
 export type MenuTriggerProps = ButtonProps;
+type MenuItemClassNames = Partial<Record<'label', string>>;
 
 function MenuCheckboxItem({
   checked,
   children,
   className,
+  classNames,
   closeOnPress = false,
   defaultChecked = false,
   onCheckedChange,
@@ -154,7 +160,7 @@ function MenuCheckboxItem({
       onCheckedChange={setChecked}
       {...props}
     >
-      <MenuItemLabel>{children}</MenuItemLabel>
+      <MenuItemLabel className={classNames?.label}>{children}</MenuItemLabel>
       <View className={popup.indicator()}>
         <ItemIndicator>
           <View className={styles.check()} />
@@ -217,7 +223,13 @@ function MenuIcon(props: MenuIconProps) {
   return <Icon {...props} />;
 }
 
-function MenuItem({ children, className, variant = 'default', ...props }: MenuItemProps) {
+function MenuItem({
+  children,
+  className,
+  classNames,
+  variant = 'default',
+  ...props
+}: MenuItemProps) {
   return (
     <Item
       className={cn(
@@ -227,15 +239,21 @@ function MenuItem({ children, className, variant = 'default', ...props }: MenuIt
       )}
       {...props}
     >
-      <MenuItemLabel variant={variant}>{children}</MenuItemLabel>
+      <MenuItemLabel className={classNames?.label} variant={variant}>
+        {children}
+      </MenuItemLabel>
     </Item>
   );
 }
 
 /** As on the web, a checkable row's icons aren't muted. */
-function MenuItemLabel({ children, variant }: Pick<MenuItemProps, 'children' | 'variant'>) {
+function MenuItemLabel({
+  children,
+  className,
+  variant,
+}: Pick<MenuItemProps, 'children' | 'className' | 'variant'>) {
   return (
-    <IconLook icon={styles.icon({ variant })} label={styles.itemLabel({ variant })}>
+    <IconLook icon={styles.icon({ variant })} label={cn(styles.itemLabel({ variant }), className)}>
       {children}
     </IconLook>
   );
@@ -250,6 +268,7 @@ function MenuRadioGroup({ defaultValue, onValueChange, value, ...props }: MenuRa
 function MenuRadioItem({
   children,
   className,
+  classNames,
   closeOnPress = false,
   ...props
 }: MenuRadioItemProps) {
@@ -263,7 +282,7 @@ function MenuRadioItem({
       closeOnPress={closeOnPress}
       {...props}
     >
-      <MenuItemLabel>{children}</MenuItemLabel>
+      <MenuItemLabel className={classNames?.label}>{children}</MenuItemLabel>
       <View className={popup.indicator()}>
         <ItemIndicator>
           <View className={styles.radioDot()} />
@@ -305,7 +324,7 @@ function MenuSubContent({ className, ...props }: MenuSubContentProps) {
   );
 }
 
-function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) {
+function MenuSubTrigger({ children, className, classNames, ...props }: MenuSubTriggerProps) {
   const { open } = useSubContext();
 
   return (
@@ -313,7 +332,9 @@ function MenuSubTrigger({ children, className, ...props }: MenuSubTriggerProps) 
       className={cn(popup.item({ disabled: Boolean(props.disabled) }), className)}
       {...props}
     >
-      <MenuItemLabel variant="default">{children}</MenuItemLabel>
+      <MenuItemLabel className={classNames?.label} variant="default">
+        {children}
+      </MenuItemLabel>
       <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
     </SubTrigger>
   );

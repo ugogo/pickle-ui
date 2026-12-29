@@ -99,6 +99,38 @@ describe('Menu', () => {
     expect(classOf('checkbox-icon')).not.toContain('text-');
   });
 
+  it('styles the label of every kind of row through classNames', async () => {
+    const classNames = { label: 'text-info' };
+
+    await render(
+      <>
+        <Menu open>
+          <Menu.Trigger>Actions</Menu.Trigger>
+          <Menu.Content>
+            <Menu.Item classNames={classNames}>Rename</Menu.Item>
+            <Menu.CheckboxItem classNames={classNames}>Status bar</Menu.CheckboxItem>
+            <Menu.RadioGroup>
+              <Menu.RadioItem classNames={classNames} value="dark">
+                Dark
+              </Menu.RadioItem>
+            </Menu.RadioGroup>
+            <Menu.Sub>
+              <Menu.SubTrigger classNames={classNames}>Invite users</Menu.SubTrigger>
+            </Menu.Sub>
+          </Menu.Content>
+        </Menu>
+        <PortalHost />
+      </>,
+    );
+    await layOut();
+
+    for (const label of ['Rename', 'Status bar', 'Dark', 'Invite users']) {
+      const { className } = screen.getByText(label).props;
+      expect(className).toContain('text-info');
+      expect(className).not.toContain('text-popover-foreground');
+    }
+  });
+
   it('toggles a checkbox item and stays open', async () => {
     await openMenu();
     const item = screen.getByRole('checkbox', { name: 'Status bar' });
