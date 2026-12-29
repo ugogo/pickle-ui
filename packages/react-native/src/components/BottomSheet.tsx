@@ -119,7 +119,7 @@ function BottomSheetContent({
   ...props
 }: BottomSheetContentProps) {
   const { open, setOpen, snapPoints } = useBottomSheet('Content');
-  const background = useColorToken('popover');
+  const popover = useColorToken('popover');
   const { height: windowHeight, width: windowWidth } = useWindowDimensions();
   // Material sizes its sheet to the content, so on Android the content takes
   // the largest snap point's height; elsewhere it fills the sheet. Without snap
@@ -159,7 +159,8 @@ function BottomSheetContent({
 
   const sheet = (
     <ExpoBottomSheet
-      containerColor={background}
+      // In dark mode the token is a `color-mix()`, which React Native Web drops.
+      containerColor={Platform.OS === 'web' ? 'var(--popover)' : popover}
       // The parts pad themselves. On iOS the top clears the grabber drawn over
       // the content and, with the header's 4pt, matches the web header's 24px;
       // the web's grabber row is the same 20px, and Material's has its own.
