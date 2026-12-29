@@ -16,5 +16,4 @@ The components that also exist on the web take the styles both packages share fr
 - **Breaking:** `Dialog.Title`, `AlertDialog.Title` and `Popover.Title` no longer take `tone`, as on the web. Pass a text color in `className`.
 - The lines of `Popover.Description` are 1px shorter, as on the web.
 - An indeterminate `Checkbox` keeps the shadow of an unchecked one.
-- The error border of a `RadioGroup.Item` is softer in dark mode.
 - In a browser, every disabled `Menu` row fades. Only some did.
