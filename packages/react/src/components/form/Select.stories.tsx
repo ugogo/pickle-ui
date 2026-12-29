@@ -76,6 +76,27 @@ const POPUP_COLUMNS = [
 
 const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
 
+function LongLabelSelect() {
+  return (
+    // Opens upwards: below the fold, Base UI would flip it out of the frame.
+    <Story.Frame className="flex h-40 max-w-xs items-end px-4">
+      {(container) => (
+        <Select defaultValue="paris" modal={false} open>
+          <Select.Trigger aria-label="Time zone">
+            <Select.Value />
+          </Select.Trigger>
+          <Select.Content portalProps={{ container }} side="top">
+            <Select.Item value="paris">
+              Central European Standard Time, Paris, Madrid, Rome, Berlin
+            </Select.Item>
+            <Select.Item value="lisbon">Western European Time</Select.Item>
+          </Select.Content>
+        </Select>
+      )}
+    </Story.Frame>
+  );
+}
+
 function LongSelect() {
   return (
     <Story.Frame className="h-80 max-w-md">
@@ -157,8 +178,11 @@ function SelectMatrixCell({ column, row }: ComponentMatrixCellProps<typeof STATE
 function ThemeSelect({ disabled, invalid, triggerClassName, value }: ThemeSelectStateProps) {
   return (
     <Select defaultValue={value} disabled={disabled}>
-      <Select.Label className="sr-only">Theme</Select.Label>
-      <Select.Trigger aria-invalid={invalid || undefined} className={triggerClassName}>
+      <Select.Trigger
+        aria-invalid={invalid || undefined}
+        aria-label="Theme"
+        className={triggerClassName}
+      >
         <Select.Value placeholder="Theme" />
       </Select.Trigger>
       <Select.Content>
@@ -296,6 +320,12 @@ export const Review: StoryDefinition = {
             A list taller than the room it has
           </Text>
           <LongSelect />
+        </div>
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            A label wider than the room it has
+          </Text>
+          <LongLabelSelect />
         </div>
       </Story.Section>
     </Story.Layout>

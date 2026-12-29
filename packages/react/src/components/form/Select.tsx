@@ -13,9 +13,12 @@ import { touch } from '../styles/touch';
 const select = tv({
   slots: {
     // The list scrolls, not the popup, as in coss: Base UI shows the scroll arrows from the list.
-    content: [popup.content(), 'relative min-w-36 overflow-hidden'],
+    content: [popup.content(), 'relative max-w-(--available-width) min-w-36 overflow-hidden'],
     item: [popup.itemIcons(), 'pe-8'],
-    itemText: 'has-[>svg]:flex has-[>svg]:items-center has-[>svg]:gap-2',
+    itemText: [
+      'min-w-0 wrap-break-word',
+      'has-[>svg]:flex has-[>svg]:items-center has-[>svg]:gap-2',
+    ],
     list: 'max-h-(--available-height) scroll-py-6 overflow-y-auto p-1',
     positioner: 'z-50',
     scrollDownButton: [
