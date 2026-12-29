@@ -70,23 +70,23 @@ placed on that fill. Status colors (`destructive`, `info`, `success`,
 alerts: `--x-subtle` is the tint and `--x-subtle-foreground` is the readable
 text on it, which also works as colored text on a neutral surface.
 
-| Token                                               | Used for                                                                                              |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `--background`, `--foreground`                      | Page background and default text.                                                                     |
-| `--card`, `--card-foreground`                       | `Card` surface and text.                                                                              |
-| `--popover`, `--popover-foreground`                 | Floating surfaces: `Popover`, `Select`, `Autocomplete`, outline buttons.                              |
-| `--primary`, `--primary-foreground`                 | Solid primary actions and the text on them.                                                           |
-| `--secondary`, `--secondary-foreground`             | Secondary buttons and badges.                                                                         |
-| `--muted`, `--muted-foreground`                     | Subdued backgrounds and secondary text.                                                               |
-| `--accent`, `--accent-foreground`                   | Hover and highlighted rows (menu items, ghost buttons).                                               |
-| `--destructive`, `--info`, `--success`, `--warning` | Solid status fills, borders, and rings. Each has a `-foreground` for the text on the fill.            |
-| `--destructive-subtle`, `--info-subtle`, …          | Tinted status surfaces. Each has a `-subtle-foreground` for the text on the tint.                     |
-| `--control`                                         | Outline of an unchecked `Checkbox` or `RadioGroup`, and the track of `Switch` and `Slider`.           |
-| `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                                   |
-| `--radius-xs` … `--radius-2xl`                      | Corners, from a checkbox (`xs`) to a dialog (`2xl`), each with its own value. `rounded-*` reads them. |
-| `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.               |
-| `--opacity-disabled`                                | How far a disabled part fades: `0.6`.                                                                 |
-| `--font-sans`, `--font-heading`, `--font-mono`      | Font stacks. Declare them in your `@theme` block.                                                     |
+| Token                                               | Used for                                                                                                               |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `--background`, `--foreground`                      | Page background and default text.                                                                                      |
+| `--card`, `--card-foreground`                       | `Card` surface and text.                                                                                               |
+| `--popover`, `--popover-foreground`                 | Floating surfaces: `Popover`, `Select`, `Autocomplete`, outline buttons.                                               |
+| `--primary`, `--primary-foreground`                 | Solid primary actions and the text on them.                                                                            |
+| `--secondary`, `--secondary-foreground`             | Secondary buttons and badges.                                                                                          |
+| `--muted`, `--muted-foreground`                     | Subdued backgrounds and secondary text.                                                                                |
+| `--accent`, `--accent-foreground`                   | Hover and highlighted rows (menu items, ghost buttons).                                                                |
+| `--destructive`, `--info`, `--success`, `--warning` | Solid status fills, borders, and rings. Each has a `-foreground` for the text on the fill.                             |
+| `--destructive-subtle`, `--info-subtle`, …          | Tinted status surfaces. Each has a `-subtle-foreground` for the text on the tint.                                      |
+| `--control`                                         | Outline of an unchecked `Checkbox` or `RadioGroup`, the track of `Switch` and `Slider`, and the outline of `Progress`. |
+| `--border`, `--input`, `--ring`                     | Default borders, form control borders, focus rings.                                                                    |
+| `--radius-xs` … `--radius-2xl`                      | Corners, from a checkbox (`xs`) to a dialog (`2xl`), each with its own value. `rounded-*` reads them.                  |
+| `--text-h1` … `--text-code`                         | `Text` sizes (`h1`–`h4`, `lead`, `body`, `small`, `code`), each with a `--line-height`.                                |
+| `--opacity-disabled`                                | How far a disabled part fades: `0.6`.                                                                                  |
+| `--font-sans`, `--font-heading`, `--font-mono`      | Font stacks. Declare them in your `@theme` block.                                                                      |
 
 Pickle avoids raw Tailwind palette colors on themed surfaces, so changing
 a token updates every component that depends on it.

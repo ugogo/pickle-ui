@@ -22,7 +22,8 @@ const progress = tv({
       'motion-reduce:data-indeterminate:animate-pulse',
     ],
     label: 'text-sm font-medium',
-    track: 'bg-control h-2 w-full overflow-hidden rounded-full',
+    // The ring shows where the track ends; a track as dark would hide the edge of a brand color.
+    track: 'bg-muted inset-ring-control h-2 w-full overflow-hidden rounded-full inset-ring',
     value: 'text-muted-foreground text-end text-sm tabular-nums',
   },
 });
