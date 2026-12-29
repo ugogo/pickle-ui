@@ -1,6 +1,7 @@
 'use client';
 
 import { Select as SelectPrimitive } from '@base-ui/react/select';
+import { inputStyles } from '@pickle-ui/core/styles/input';
 import { IconCheck, IconChevronDown, IconChevronUp, IconSelector } from '@tabler/icons-react';
 import * as React from 'react';
 
@@ -33,7 +34,7 @@ const select = tv({
     ],
     trigger: [
       field.frame,
-      'relative flex h-8 w-full min-w-0 items-center justify-between gap-1.5 px-3',
+      'relative flex min-w-0 items-center justify-between gap-1.5',
       'whitespace-nowrap',
       touch.target,
       'data-placeholder:text-muted-foreground',
@@ -60,6 +61,8 @@ const select = tv({
 });
 
 const styles = select();
+/** The height, padding and width of an `Input` of the same size. */
+const inputSize = inputStyles();
 
 type SelectContentProps = Pick<
   React.ComponentProps<typeof SelectPrimitive.Positioner>,
@@ -83,7 +86,10 @@ type SelectProps<
   Multiple extends boolean | undefined = false,
 > = SelectPrimitive.Root.Props<Value, Multiple>;
 type SelectSeparatorProps = React.ComponentProps<typeof SelectPrimitive.Separator>;
-type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger>;
+type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> & {
+  /** Its height and padding, those of an `Input` of the same size. */
+  size?: 'lg' | 'md' | 'sm';
+};
 
 type SelectValueProps = React.ComponentProps<typeof SelectPrimitive.Value>;
 
@@ -218,10 +224,11 @@ function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   );
 }
 
-function SelectTrigger({ children, className, ...props }: SelectTriggerProps) {
+function SelectTrigger({ children, className, size = 'md', ...props }: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
-      className={cn(styles.trigger(), className)}
+      className={cn(styles.trigger(), inputSize.base({ size }), className)}
+      data-size={size}
       data-slot="select-trigger"
       {...props}
     >

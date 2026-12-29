@@ -158,6 +158,21 @@ describe('Select', () => {
     expect(document.querySelector('[data-slot=select-content]')).not.toHaveClass('overflow-y-auto');
   });
 
+  it.each([
+    ['sm', 'h-7'],
+    ['md', 'h-8'],
+    ['lg', 'h-9'],
+  ] as const)('gives a %s trigger the height of an input', (size, height) => {
+    render(
+      <Select>
+        <Select.Trigger aria-label="Theme" size={size} />
+      </Select>,
+    );
+
+    expect(screen.getByRole('combobox')).toHaveClass(height);
+    expect(screen.getByRole('combobox')).toHaveAttribute('data-size', size);
+  });
+
   it('renders its popup in the portal container', () => {
     const container = document.createElement('div');
 

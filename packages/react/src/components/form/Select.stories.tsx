@@ -31,6 +31,7 @@ type StoryDefinition = StoryObj<typeof meta>;
 type ThemeSelectStateProps = {
   disabled?: boolean;
   invalid?: boolean;
+  size?: 'lg' | 'md' | 'sm';
   triggerClassName?: string;
   value?: string;
 };
@@ -75,6 +76,14 @@ const POPUP_COLUMNS = [
 ];
 
 const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
+
+const SIZE_COLUMNS: { key: string; label: string; size: 'lg' | 'md' | 'sm' }[] = [
+  { key: 'sm', label: 'sm', size: 'sm' },
+  { key: 'md', label: 'md', size: 'md' },
+  { key: 'lg', label: 'lg', size: 'lg' },
+];
+
+const SIZE_ROWS = [{ description: 'size on Select.Trigger', key: 'select', label: 'Select' }];
 
 function LongLabelSelect() {
   return (
@@ -175,13 +184,18 @@ function SelectMatrixCell({ column, row }: ComponentMatrixCellProps<typeof STATE
   return <ThemeSelect {...column.props} invalid={row.key === 'invalid'} />;
 }
 
-function ThemeSelect({ disabled, invalid, triggerClassName, value }: ThemeSelectStateProps) {
+function SizeCell({ column }: ComponentMatrixCellProps<typeof SIZE_COLUMNS>) {
+  return <ThemeSelect size={column.size} value="system" />;
+}
+
+function ThemeSelect({ disabled, invalid, size, triggerClassName, value }: ThemeSelectStateProps) {
   return (
     <Select defaultValue={value} disabled={disabled}>
       <Select.Trigger
         aria-invalid={invalid || undefined}
         aria-label="Theme"
         className={triggerClassName}
+        size={size}
       >
         <Select.Value placeholder="Theme" />
       </Select.Trigger>
@@ -312,6 +326,10 @@ export const Review: StoryDefinition = {
           rows={POPUP_ROWS}
           title="Popup"
         />
+      </Story.Section>
+
+      <Story.Section title="Sizes">
+        <Story.Matrix Cell={SizeCell} columns={SIZE_COLUMNS} rows={SIZE_ROWS} />
       </Story.Section>
 
       <Story.Section title="Edge cases">

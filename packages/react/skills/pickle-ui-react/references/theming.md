@@ -244,7 +244,7 @@ attribute sits on the slot listed here:
 | `Text`                                  | `text`                                   | `data-variant`, plus `data-tone`, `data-weight` and `data-truncate` when set |
 | `Dialog.Content`, `AlertDialog.Content` | `dialog-content`, `alert-dialog-content` | `data-size`                                                                  |
 | `Drawer.Content`                        | `drawer-content`                         | `data-size`, `data-variant`                                                  |
-| `Input`, `Textarea`                     | `input`, `textarea`                      | `data-size`                                                                  |
+| `Input`, `Textarea`, `Select.Trigger`   | `input`, `textarea`, `select-trigger`    | `data-size`                                                                  |
 | `Checkbox`                              | `checkbox`                               | `data-size`                                                                  |
 | `RadioGroup.Item`                       | `radio`                                  | `data-size`                                                                  |
 | `Group`                                 | `group`                                  | `data-orientation`                                                           |
