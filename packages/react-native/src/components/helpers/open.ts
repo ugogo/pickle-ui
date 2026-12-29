@@ -1,6 +1,7 @@
 import { createContext, type RefObject, useEffect, useRef, useState } from 'react';
 
 import { useControllableState } from './useControllableState';
+import { useLatestHandler } from './useLatestHandler';
 
 /** A trigger of `@rn-primitives`, which opens and closes its overlay. */
 export type OpenableRef = { close: () => void; open: () => void };
@@ -40,10 +41,10 @@ export function useOpenState({ defaultOpen = false, onOpenChange, open }: OpenPr
     else triggerRef.current?.close();
   }, [isOpen, isShown]);
 
-  function handleOpenChange(next: boolean) {
+  const handleOpenChange = useLatestHandler((next: boolean) => {
     setShown(next);
     if (next !== isOpen) setOpen(next);
-  }
+  });
 
   return { onOpenChange: handleOpenChange, open: isOpen, triggerRef };
 }

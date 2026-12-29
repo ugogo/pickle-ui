@@ -1,5 +1,6 @@
 import { PortalHost } from '@rn-primitives/portal';
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -7,6 +8,7 @@ import {
   waitFor,
   within,
 } from '@testing-library/react-native';
+import { BackHandler } from 'react-native';
 
 import { AlertDialog, type AlertDialogProps } from './AlertDialog';
 
@@ -62,6 +64,31 @@ describe('AlertDialog', () => {
     await userEvent.press(within(dialog).getByRole('button', { name: 'Cancel' }));
 
     await waitFor(() => expect(screen.queryByRole('heading')).toBeNull());
+  });
+
+  it('reports the back button to the latest onOpenChange', async () => {
+    const addEventListener = jest.spyOn(BackHandler, 'addEventListener');
+    const [first, latest] = [jest.fn(), jest.fn()];
+
+    const alertDialog = (onOpenChange: AlertDialogProps['onOpenChange']) => (
+      <>
+        <AlertDialog onOpenChange={onOpenChange} open>
+          <AlertDialog.Content>
+            <AlertDialog.Title>Delete project?</AlertDialog.Title>
+          </AlertDialog.Content>
+        </AlertDialog>
+        <PortalHost />
+      </>
+    );
+
+    await render(alertDialog(first));
+    await screen.rerender(alertDialog(latest));
+
+    const [, pressBack] = addEventListener.mock.lastCall!;
+    await act(async () => void pressBack({ timeStamp: 0, type: 'hardwareBackPress' }));
+
+    expect(first).not.toHaveBeenCalled();
+    expect(latest.mock.calls).toEqual([[false]]);
   });
 
   it('closes from a press on the backdrop', async () => {

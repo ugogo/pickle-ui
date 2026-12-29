@@ -1,5 +1,6 @@
 import { PortalHost } from '@rn-primitives/portal';
-import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+import { BackHandler } from 'react-native';
 
 import { Popover, type PopoverProps } from './Popover';
 
@@ -92,6 +93,21 @@ describe('Popover, controlled', () => {
     await screen.rerender(<Controlled onOpenChange={onOpenChange} open />);
 
     expect(onOpenChange.mock.calls).toEqual([[true]]);
+  });
+
+  it('reports the back button to the latest onOpenChange', async () => {
+    const addEventListener = jest.spyOn(BackHandler, 'addEventListener');
+    const [first, latest] = [jest.fn(), jest.fn()];
+
+    await render(<Controlled onOpenChange={first} open />);
+    await layOut();
+    await screen.rerender(<Controlled onOpenChange={latest} open />);
+
+    const [, pressBack] = addEventListener.mock.lastCall!;
+    await act(async () => void pressBack({ timeStamp: 0, type: 'hardwareBackPress' }));
+
+    expect(first).not.toHaveBeenCalled();
+    expect(latest.mock.calls).toEqual([[false]]);
   });
 
   it('stays closed when the parent ignores the change', async () => {

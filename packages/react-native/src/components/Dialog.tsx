@@ -19,6 +19,7 @@ import { CloseIcon } from './helpers/CloseIcon';
 import { dialog, type DialogSize } from './helpers/dialog';
 import { DialogBackdrop, DialogPopup, useDialogMotion } from './helpers/DialogMotion';
 import { PortalHostNameContext } from './helpers/portal';
+import { useLatestHandler } from './helpers/useLatestHandler';
 import { Text, type TextProps } from './Text';
 
 const styles = dialog();
@@ -174,10 +175,12 @@ function DialogPanel({
   );
 }
 
-function DialogRoot({ disablePointerDismissal = false, ...props }: DialogProps) {
+function DialogRoot({ disablePointerDismissal = false, onOpenChange, ...props }: DialogProps) {
+  const handleOpenChange = useLatestHandler(onOpenChange);
+
   return (
     <PointerDismissalContext value={disablePointerDismissal}>
-      <Root {...props} />
+      <Root onOpenChange={handleOpenChange} {...props} />
     </PointerDismissalContext>
   );
 }
