@@ -45,7 +45,7 @@ const bottomSheet = tv({
     popup: [
       'bg-popover text-popover-foreground relative flex max-h-full w-full',
       // Wider, a line of text or a field gets too long to read.
-      'mx-auto sm:max-w-2xl',
+      'mx-auto max-w-2xl',
       'flex-col rounded-t-2xl pt-3 shadow-lg/5 outline-none',
       // Base UI's keyboard provider sets `--drawer-keyboard-inset`, so the keyboard lifts the
       // sheet.
