@@ -23,8 +23,9 @@ const slider = tv({
     mark: 'flex w-0 flex-col items-center justify-center gap-2',
     markLabel: '',
     marks: [
-      'text-muted-foreground mt-3 flex w-full items-center justify-between gap-1 px-2.5',
-      'text-xs',
+      'text-muted-foreground mt-3 flex w-full items-center justify-between',
+      // Half the thumb's width.
+      'gap-1 px-2.25 text-xs',
       // They follow the slider, outside its root.
       '[[data-slot=slider][data-disabled]+&]:opacity-disabled',
     ],
