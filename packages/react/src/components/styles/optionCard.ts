@@ -1,7 +1,6 @@
 import { optionCardStyles } from '@pickle-ui/core/styles/option-card';
 
 import { tv } from '../../lib/tv';
-import { touch } from './touch';
 
 /** What the web adds to the cards of `RadioCards` and `CheckboxCards`; not part of the public API. */
 const optionCard = tv({
@@ -10,7 +9,8 @@ const optionCard = tv({
     /** The card, which is the radio or the checkbox itself. */
     item: [
       optionCardStyles().itemLabel(),
-      touch.target,
+      // As `touch.target`, without its hit area: one line of text already makes a 46px card.
+      'touch-manipulation select-none',
       // Content starts at the top: the indicators and direct icons center on the first line.
       // Unlike other items, 400 rather than `font-medium`: the card holds running text as well as a name.
       'relative text-start',
