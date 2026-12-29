@@ -277,7 +277,7 @@ export const WithCheckboxAndRadioItems: StoryDefinition = {
   },
 };
 
-// No `Edge cases`: the web's right-to-left menu needs Radix's direction provider, which
+// No right-to-left menu: the web's needs Radix's direction provider, which
 // `@rn-primitives` doesn't expose. A native app flips as a whole, through `I18nManager`.
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },

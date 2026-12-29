@@ -132,9 +132,7 @@ function PopupCell({ column: { key, text } }: ComponentMatrixCellProps<typeof PO
         <Autocomplete filteredItems={matches} items={FRUITS} open value={text}>
           <Autocomplete.Input aria-label="Fruit" />
           <Autocomplete.Content portalProps={{ container }}>
-            {key === 'status' ? (
-              <Autocomplete.Status>{matches.length} suggestions</Autocomplete.Status>
-            ) : null}
+            {key === 'status' ? <Autocomplete.Status>2 suggestions</Autocomplete.Status> : null}
             <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
             <FruitList />
           </Autocomplete.Content>

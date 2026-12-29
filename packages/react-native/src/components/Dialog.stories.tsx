@@ -70,7 +70,7 @@ function BasicContent() {
       </Dialog.Header>
       <Text>
         Dialogs now share their look with alert dialogs, animate in and out, and close from the
-        backdrop or the back button.
+        backdrop.
       </Text>
       <Dialog.Footer>
         <Dialog.Close>Got it</Dialog.Close>
@@ -241,7 +241,7 @@ export const Default: StoryDefinition = {
           <Dialog.Description>What changed in version 1.0.</Dialog.Description>
         </Dialog.Header>
         <Dialog.Panel>
-          <Text>Dialogs animate in and out, and close from the backdrop or the back button.</Text>
+          <Text>Dialogs animate in and out, and close from the backdrop.</Text>
         </Dialog.Panel>
         <Dialog.Footer>
           <Dialog.Close>Got it</Dialog.Close>
@@ -331,7 +331,6 @@ export const Review: StoryDefinition = {
 
       <Story.Section title="Edge cases">
         <View className="items-start gap-3">
-          {/* The web's first dialog also shrinks behind the next; a native one stays as it is. */}
           <Text tone="muted" variant="small">
             Nested: the next dialog opens over the first
           </Text>

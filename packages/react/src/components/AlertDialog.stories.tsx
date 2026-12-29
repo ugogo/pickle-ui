@@ -6,6 +6,7 @@ import { AlertDialog, type AlertDialogContentProps } from './AlertDialog';
 import { Button } from './Button';
 import { Dialog } from './Dialog';
 import { type ComponentMatrixCellProps, Story } from './helpers/Story';
+import { Text } from './Text';
 
 const meta = {
   component: AlertDialog,
@@ -62,6 +63,11 @@ const CONTENT: Record<string, { action: string; description: string; title: stri
     action: 'Archive',
     description: 'Members keep their exported data. You can restore the workspace within 30 days.',
     title: 'Archive this workspace and remove access for every member?',
+  },
+  overflow: {
+    action: 'Accept',
+    description: 'We changed how long we keep your data. '.repeat(16).trim(),
+    title: 'Accept the new terms?',
   },
   short: {
     action: 'Discard',
@@ -193,6 +199,12 @@ export const Review: StoryDefinition = {
 
       <Story.Section title="Sizes">
         <Story.Matrix Cell={SizeCell} cellClassName="p-0" columns={OPEN_COLUMNS} rows={SIZE_ROWS} />
+      </Story.Section>
+      <Story.Section title="Edge cases">
+        <Text tone="muted" variant="small">
+          Taller than the screen: the text scrolls
+        </Text>
+        <OpenAlertDialog content="overflow" />
       </Story.Section>
     </Story.Layout>
   ),

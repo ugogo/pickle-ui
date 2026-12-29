@@ -40,7 +40,7 @@ const STATE_COLUMNS: {
 
 const SWITCH_ROWS = [
   { key: 'default', label: 'Default' },
-  { description: 'aria-invalid', key: 'invalid', label: 'Invalid' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 function SwitchStateCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {

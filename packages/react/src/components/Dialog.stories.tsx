@@ -69,8 +69,8 @@ function BasicContent() {
         <Dialog.Description>What changed in version 1.0.</Dialog.Description>
       </Dialog.Header>
       <Text>
-        Dialogs now share their look with alert dialogs, animate in and out, and keep focus inside
-        until they close.
+        Dialogs now share their look with alert dialogs, animate in and out, and close from the
+        backdrop.
       </Text>
       <Dialog.Footer>
         <Dialog.Close render={<Button />}>Got it</Dialog.Close>
@@ -164,9 +164,7 @@ function NestedDialog() {
           <Dialog.Content initialFocus={false} portalProps={{ container }}>
             <Dialog.Header>
               <Dialog.Title>Team members</Dialog.Title>
-              <Dialog.Description>
-                This dialog fades and shrinks behind the next one.
-              </Dialog.Description>
+              <Dialog.Description>The next dialog opens over this one.</Dialog.Description>
             </Dialog.Header>
             <Dialog modal={false} open>
               <Dialog.Content initialFocus={false} portalProps={{ container }} size="sm">
@@ -225,7 +223,7 @@ export const Default: StoryDefinition = {
           <Dialog.Description>What changed in version 1.0.</Dialog.Description>
         </Dialog.Header>
         <Dialog.Panel>
-          <Text>Dialogs animate in and out, and keep focus inside until they close.</Text>
+          <Text>Dialogs animate in and out, and close from the backdrop.</Text>
         </Dialog.Panel>
         <Dialog.Footer>
           <Dialog.Close render={<Button />}>Got it</Dialog.Close>
@@ -314,7 +312,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <div className="grid justify-items-start gap-3">
           <Text tone="muted" variant="small">
-            Nested: the first dialog fades and shrinks behind the next one
+            Nested: the next dialog opens over the first
           </Text>
           <NestedDialog />
         </div>

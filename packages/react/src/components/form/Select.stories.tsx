@@ -65,7 +65,7 @@ const STATE_COLUMNS: {
 
 const SELECT_ROWS = [
   { key: 'select', label: 'Select' },
-  { description: 'aria-invalid', key: 'invalid', label: 'Invalid' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 // `item-aligned` places the popup from the window, so a frame can't hold it open.

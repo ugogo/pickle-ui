@@ -122,18 +122,14 @@ export const WithForm: StoryDefinition = {
             <BottomSheet.Header>
               <BottomSheet.Title>Edit profile</BottomSheet.Title>
               <BottomSheet.Description>
-                Make changes to your profile, then save when you are done.
+                Make changes, then save when you are done.
               </BottomSheet.Description>
             </BottomSheet.Header>
             <BottomSheet.Panel contentContainerClassName="gap-4">
               <Form.Field label="Name" name="name">
                 <Form.Input autoComplete="name" />
               </Form.Field>
-              <Form.Field
-                description="Shown on your public profile."
-                label="Username"
-                name="username"
-              >
+              <Form.Field label="Username" name="username">
                 <Form.Input autoCapitalize="none" autoComplete="username" />
               </Form.Field>
             </BottomSheet.Panel>
