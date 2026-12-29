@@ -20,7 +20,7 @@ import {
   useSubContext,
 } from '@rn-primitives/dropdown-menu';
 import { type ReactNode, type Ref, use } from 'react';
-import { Platform, View } from 'react-native';
+import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { cn } from '../lib/cn';
 import { composeRefs } from '../lib/compose-refs';
@@ -44,6 +44,7 @@ const menu = tv({
       'border-r-[1.5px] border-b-[1.5px]',
     ],
     chevron: 'border-muted-foreground size-1.5 border-e-[1.5px] border-b-[1.5px]',
+    // On native, `MenuContent` scrolls instead.
     content: [
       popup.content(),
       'web:max-h-(--radix-dropdown-menu-content-available-height) web:overflow-y-auto',
@@ -64,6 +65,9 @@ const menu = tv({
 });
 
 const styles = menu();
+
+// Keeps the menu 8pt from the screen's edges.
+const SCREEN_INSETS = { bottom: 8, left: 8, right: 8, top: 8 };
 
 export type MenuCheckboxItemProps = Omit<
   React.ComponentProps<typeof CheckboxItem>,
@@ -164,6 +168,7 @@ function MenuContent({
   align = 'start',
   children,
   className,
+  insets = SCREEN_INSETS,
   portalProps,
   side = 'bottom',
   sideOffset = 4,
@@ -171,20 +176,28 @@ function MenuContent({
 }: MenuContentProps) {
   const hostName = use(PortalHostNameContext);
   const progress = usePopupProgress();
+  const { height: windowHeight } = useWindowDimensions();
+  const isWeb = Platform.OS === 'web';
+  const maxHeight = windowHeight - (insets.top ?? 0) - (insets.bottom ?? 0);
 
   return (
     <Portal hostName={hostName} {...portalProps}>
       <Overlay className={styles.overlay()}>
-        <Content
-          align={align}
-          // Keeps the menu 8pt from the screen's edges.
-          insets={{ bottom: 8, left: 8, right: 8, top: 8 }}
-          side={side}
-          sideOffset={sideOffset}
-          {...props}
-        >
-          <DialogPopup className={cn(styles.content(), className)} progress={progress} side={side}>
-            {children}
+        <Content align={align} insets={insets} side={side} sideOffset={sideOffset} {...props}>
+          <DialogPopup
+            className={cn(styles.content(), className)}
+            progress={progress}
+            side={side}
+            style={isWeb ? undefined : { maxHeight }}
+          >
+            {isWeb ? (
+              children
+            ) : (
+              <ScrollView alwaysBounceVertical={false}>
+                {/* Takes the touch before the menu does, as in `Dialog.Panel`. */}
+                <View onStartShouldSetResponder={() => true}>{children}</View>
+              </ScrollView>
+            )}
           </DialogPopup>
         </Content>
       </Overlay>

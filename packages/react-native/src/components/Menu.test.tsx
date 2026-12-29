@@ -1,6 +1,7 @@
 import { PortalHost } from '@rn-primitives/portal';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import * as React from 'react';
+import { Dimensions } from 'react-native';
 
 import { Menu } from './Menu';
 
@@ -61,6 +62,22 @@ function ViewMenu({ onRename = () => {} }: { onRename?: () => void }) {
 }
 
 describe('Menu', () => {
+  it('scrolls in a popup no taller than the screen', async () => {
+    await openMenu();
+    const { height } = Dimensions.get('window');
+    const ancestors = [];
+    let element = screen.getByText('Rename').parent;
+
+    while (element) {
+      ancestors.push(element);
+      element = element.parent;
+    }
+
+    const scroller = ancestors.findIndex(({ type }) => type === 'RCTScrollView');
+    expect(scroller).toBeGreaterThan(-1);
+    expect(ancestors[scroller + 1]).toHaveStyle({ maxHeight: height - 16 });
+  });
+
   it('runs an item and closes', async () => {
     const onRename = jest.fn();
     await openMenu(onRename);
