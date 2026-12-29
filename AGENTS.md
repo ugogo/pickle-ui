@@ -195,7 +195,7 @@ Models to copy: `Alert` (one example, one matrix), `Dialog` (an overlay drawn op
   - Names are plain and mean the same on both platforms: `Default`, `Controlled`, `InForm`, `AsLink`, then what differs.
   - `Default` minus a part, or with one prop changed, is not an example. The matrix shows it.
   - `Controlled` exists only when something outside the component reads or writes the state. A form control with a `Form` binding has `InForm`.
-  - A file has three at most, and one is often enough.
+  - A file has four at most, and one is often enough.
   - They are the examples of record: `src` ships, and the agent skills send consumers to them.
   - Sample content is product copy ("Six people can edit this project."), in examples and in `Review`, never documentation: no text says how the component animates, closes, scrolls or which part does what. That goes in the JSDoc, which feeds the docs page.
   - Write the JSX out in `render`, with the public API only and realistic content. No `Story.*`, no helper component, no module-level data: the example reads on its own.

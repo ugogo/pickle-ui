@@ -269,6 +269,50 @@ export const WithForm: StoryDefinition = {
   },
 };
 
+/**
+ * Put the second sheet in the `Content` of the first. It opens on top, and closing it goes back to
+ * the first.
+ */
+export const Nested: StoryDefinition = {
+  render: () => (
+    <BottomSheet>
+      <BottomSheet.Trigger className="self-start" variant="outline">
+        Team members
+      </BottomSheet.Trigger>
+      <BottomSheet.Content>
+        <BottomSheet.Header>
+          <BottomSheet.Title>Team members</BottomSheet.Title>
+          <BottomSheet.Description>Three people can edit this project.</BottomSheet.Description>
+        </BottomSheet.Header>
+        <BottomSheet.Panel contentContainerClassName="gap-2">
+          <Text>Ada Lovelace</Text>
+          <Text>Grace Hopper</Text>
+          <Text>Alan Turing</Text>
+        </BottomSheet.Panel>
+        <BottomSheet.Footer>
+          <BottomSheet.Close variant="outline">Done</BottomSheet.Close>
+          <BottomSheet>
+            <BottomSheet.Trigger>Invite a member</BottomSheet.Trigger>
+            <BottomSheet.Content>
+              <BottomSheet.Header>
+                <BottomSheet.Title>Invite a member</BottomSheet.Title>
+                <BottomSheet.Description>They get an email with a link.</BottomSheet.Description>
+              </BottomSheet.Header>
+              <BottomSheet.Panel>
+                <Input accessibilityLabel="Email" inputMode="email" placeholder="ada@example.com" />
+              </BottomSheet.Panel>
+              <BottomSheet.Footer>
+                <BottomSheet.Close variant="outline">Cancel</BottomSheet.Close>
+                <BottomSheet.Close>Send</BottomSheet.Close>
+              </BottomSheet.Footer>
+            </BottomSheet.Content>
+          </BottomSheet>
+        </BottomSheet.Footer>
+      </BottomSheet.Content>
+    </BottomSheet>
+  ),
+};
+
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (

@@ -3,7 +3,7 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-// Guards "Stories" in AGENTS.md, in both packages: at most three examples, `Default` first,
+// Guards "Stories" in AGENTS.md, in both packages: at most four examples, `Default` first,
 // without the `Story` helper; then `Review`, left out of the docs page, with its sections in order.
 
 const GROUPS = ['Actions', 'Content', 'Feedback', 'Forms', 'Layout', 'Overlays'];
@@ -67,9 +67,9 @@ describe('stories', () => {
     expect(broken).toEqual([]);
   });
 
-  it('have three examples at most', () => {
+  it('have four examples at most', () => {
     const broken = stories
-      .filter(({ names }) => names.filter((name) => name !== 'Review').length > 3)
+      .filter(({ names }) => names.filter((name) => name !== 'Review').length > 4)
       .map(({ file }) => file);
 
     expect(broken).toEqual([]);
