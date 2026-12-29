@@ -129,7 +129,7 @@ export const Review: StoryDefinition = {
         <Story.Matrix
           Cell={TooltipMatrixCell}
           cellClassName="p-0"
-          cellWidth="12rem"
+          cellWidth="15rem"
           columns={SIDE_COLUMNS}
           rows={CONTENT_ROWS}
         />
