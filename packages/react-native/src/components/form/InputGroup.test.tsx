@@ -55,7 +55,7 @@ describe('InputGroup', () => {
     await render(
       <InputGroup testID="group">
         <InputGroup.Textarea accessibilityLabel="Message" invalid ref={ref} />
-        <InputGroup.Addon align="block-end">Markdown</InputGroup.Addon>
+        <InputGroup.Addon align="inline-end">Markdown</InputGroup.Addon>
       </InputGroup>,
     );
     const focus = jest.fn();
@@ -87,7 +87,7 @@ describe('InputGroup', () => {
         <InputGroup.Button accessibilityLabel="Clear" disabled>
           <InputGroup.Text>×</InputGroup.Text>
         </InputGroup.Button>
-        <InputGroup.Addon align="block-end">
+        <InputGroup.Addon align="inline-end">
           <Button disabled>Send</Button>
         </InputGroup.Addon>
       </InputGroup>
@@ -186,28 +186,6 @@ describe('InputGroup', () => {
 
     await rerender(names(false, false));
     expect(screen.getByTestId('group')).not.toHaveProp('className', invalidFrame);
-  });
-
-  it('wraps the frame only around a block addon, and cuts long text to one line', async () => {
-    const group = (align: 'block-start' | 'inline-start') => (
-      <InputGroup testID="group">
-        <InputGroup.Addon align={align}>Website</InputGroup.Addon>
-        <InputGroup.Input accessibilityLabel="Website" />
-      </InputGroup>
-    );
-
-    const { rerender } = await render(group('inline-start'));
-    expect(screen.getByText('Website')).toHaveProp('numberOfLines', 1);
-    expect(screen.getByTestId('group')).not.toHaveProp(
-      'className',
-      expect.stringContaining('flex-wrap'),
-    );
-
-    await rerender(group('block-start'));
-    expect(screen.getByTestId('group')).toHaveProp(
-      'className',
-      expect.stringContaining('flex-wrap'),
-    );
   });
 
   it('presses InputGroup.Button without focusing the input', async () => {

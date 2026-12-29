@@ -2,7 +2,6 @@
 
 import { inputGroupStyles } from '@pickle-ui/core/styles/input-group';
 import * as React from 'react';
-import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../../lib/tv';
 import { cn } from '../../lib/utils';
@@ -20,7 +19,6 @@ const inputGroup = tv({
     base: [
       field.frame,
       'isolate min-w-0',
-      'has-[>[data-align^=block]]:flex-wrap',
       // The frame already fades what it holds.
       'field-disabled:**:[:disabled,[aria-disabled=true]]:opacity-100',
     ],
@@ -28,26 +26,17 @@ const inputGroup = tv({
     label: 'min-w-0 overflow-x-clip text-ellipsis whitespace-nowrap',
     text: 'flex items-center gap-2',
   },
-  variants: {
-    // Leaves the input its 64px, or the addon would take a line of its own in a frame that wraps.
-    align: {
-      'inline-end': { addon: 'max-w-[calc(100%-4rem)]' },
-      'inline-start': { addon: 'max-w-[calc(100%-4rem)]' },
-    },
-  },
 });
 
 const styles = inputGroup();
 
 type InputGroupAddonProps = React.ComponentProps<'div'> & {
-  /**
-   * Its side of the input, which sets its padding. After the input, set `inline-end` or `block-end`.
-   */
-  align?: VariantProps<typeof inputGroup>['align'];
+  /** Its side of the input, which sets its padding. After the input, set `inline-end`. */
+  align?: 'inline-end' | 'inline-start';
 };
 
 type InputGroupButtonProps = ButtonProps & {
-  /** The side of the input it sits on. For a button above or below, use `InputGroup.Addon`. */
+  /** The side of the input it sits on. */
   align?: 'inline-end' | 'inline-start';
 };
 

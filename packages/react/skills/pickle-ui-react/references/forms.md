@@ -154,9 +154,7 @@ order you write them:
 ```
 
 - `align` on `Addon` sets its padding: `inline-start` (the default) before the
-  input, `inline-end` after it, `block-start` and `block-end` on a line of its own.
-- `Button` goes at either end of the input. Put a button above or below it in an
-  `Addon`.
+  input, `inline-end` after it. `Button` takes the same values, `inline-end` by default.
 - Two inputs in one group have no line between them. Add `border-s` to the second.
 
 ## Fieldset

@@ -189,7 +189,7 @@ describe('InputGroup', () => {
     render(
       <InputGroup>
         <InputGroup.Textarea aria-label="Message" />
-        <InputGroup.Addon align="block-end">
+        <InputGroup.Addon align="inline-end">
           <InputGroup.Text>Markdown</InputGroup.Text>
         </InputGroup.Addon>
       </InputGroup>,
