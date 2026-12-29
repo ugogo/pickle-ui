@@ -44,7 +44,7 @@ const CUSTOM_SIZES = {
 const TONE_COLUMNS: { description: string; key: TextTone; label: string }[] = [
   { description: 'text-primary', key: 'primary', label: 'Primary' },
   { description: 'text-muted-foreground', key: 'muted', label: 'Muted' },
-  { description: 'text-destructive', key: 'destructive', label: 'Destructive' },
+  { description: 'text-destructive-subtle-foreground', key: 'destructive', label: 'Destructive' },
 ];
 
 const WEIGHT_ROWS: {
