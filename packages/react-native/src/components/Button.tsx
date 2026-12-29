@@ -18,7 +18,7 @@ const button = tv({
     // The web's 1px inner highlight on solid buttons. Uniwind draws `inset-shadow` outside the
     // view, so a top border on an overlay stands in.
     highlight: 'absolute inset-0 rounded-lg border-t',
-    label: 'font-sans',
+    label: 'shrink font-sans',
   },
   variants: {
     // The content keeps its place, so the button keeps its width under the spinner.
@@ -109,6 +109,7 @@ function ButtonRoot({
           <IconLook
             icon={styles.icon()}
             label={cn(styles.label({ loading, pressed }), classNames?.label)}
+            numberOfLines={1}
           >
             {loading ? hideElements(children, styles.hidden()) : children}
           </IconLook>

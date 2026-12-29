@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 
 import { IconArrowRight, IconPlus } from '@tabler/icons-react-native';
+import { View } from 'react-native';
 
 import { Badge } from './Badge';
 import { Button, type ButtonProps } from './Button';
@@ -165,6 +166,9 @@ export const Review: StoryDefinition = {
 
       <Story.Section title="Edge cases">
         <Story.Matrix Cell={ButtonBadgeCell} columns={BADGE_COLUMNS} rows={BADGE_ROWS} />
+        <View className="mt-4 w-40">
+          <Button>Subscribe to the weekly report</Button>
+        </View>
       </Story.Section>
     </Story.Layout>
   ),

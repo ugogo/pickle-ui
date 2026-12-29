@@ -17,7 +17,7 @@ const tabs = tv({
     // shortcut: they show on a surface of another color; draw a mask when React Native has one.
     fade: ['pointer-events-none absolute inset-y-1.5 w-6', 'from-background to-transparent'],
     list: 'shrink',
-    tabLabel: 'font-sans',
+    tabLabel: 'shrink font-sans',
   },
   variants: {
     side: {
@@ -189,7 +189,7 @@ function TabsTab({
       {...props}
     >
       <TabSelectedContext value={isActive}>
-        {labelText(children, cn(styles.tabLabel({ selected: isActive }), classNames?.label))}
+        {labelText(children, cn(styles.tabLabel({ selected: isActive }), classNames?.label), 1)}
       </TabSelectedContext>
     </Pressable>
   );

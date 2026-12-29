@@ -259,6 +259,18 @@ describe('Tabs', () => {
     expect(screen.getByRole('tab', { name: 'Activity' })).toBeSelected();
   });
 
+  it('keeps a long label on one line', async () => {
+    await render(
+      <Tabs defaultValue="billing">
+        <Tabs.List>
+          <Tabs.Tab value="billing">Billing and invoices</Tabs.Tab>
+        </Tabs.List>
+      </Tabs>,
+    );
+
+    expect(screen.getByText('Billing and invoices')).toHaveProp('numberOfLines', 1);
+  });
+
   it('ignores a press on a disabled tab', async () => {
     const onValueChange = jest.fn();
     await render(<ProjectTabs defaultValue="overview" onValueChange={onValueChange} />);

@@ -82,6 +82,12 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Add project' })).toBeOnTheScreen();
   });
 
+  it('keeps a long label on one line', async () => {
+    await render(<Button>Subscribe to the weekly report</Button>);
+
+    expect(screen.getByText(/^Subscribe/)).toHaveProp('numberOfLines', 1);
+  });
+
   it('is busy and disabled while loading', async () => {
     const onPress = jest.fn();
     await render(
