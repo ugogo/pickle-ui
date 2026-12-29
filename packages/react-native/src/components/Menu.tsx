@@ -257,7 +257,11 @@ function MenuItemLabel({
   variant,
 }: Pick<MenuItemProps, 'children' | 'className' | 'variant'>) {
   return (
-    <IconLook icon={styles.icon({ variant })} label={cn(styles.itemLabel({ variant }), className)}>
+    <IconLook
+      icon={styles.icon({ variant })}
+      label={cn(styles.itemLabel({ variant }), className)}
+      numberOfLines={1}
+    >
       {children}
     </IconLook>
   );
