@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Select } from './Select';
@@ -194,5 +194,26 @@ describe('Select', () => {
       'popper',
     );
     container.remove();
+  });
+
+  it('closes on Escape and gives the focus back to its trigger', async () => {
+    render(
+      <Select>
+        <Select.Trigger aria-label="Role">
+          <Select.Value placeholder="Select a role" />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="designer">Designer</Select.Item>
+        </Select.Content>
+      </Select>,
+    );
+    const trigger = screen.getByRole('combobox', { name: 'Role' });
+
+    act(() => trigger.focus());
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    fireEvent.keyDown(await screen.findByRole('listbox'), { key: 'Escape' });
+
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    await waitFor(() => expect(trigger).toHaveFocus());
   });
 });

@@ -1,7 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Avatar } from './Avatar';
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe('Avatar', () => {
   it('renders fallback content', () => {
@@ -35,5 +37,44 @@ describe('Avatar', () => {
     render(<Avatar.Group data-testid="group" />);
 
     expect(screen.getByTestId('group')).toHaveClass('isolate');
+  });
+
+  it('shows the image once it loads, and the fallback when it fails', async () => {
+    const loads: ((loaded: boolean) => void)[] = [];
+
+    vi.stubGlobal(
+      'Image',
+      class {
+        onerror?: () => void;
+        onload?: () => void;
+
+        constructor() {
+          loads.push((loaded) => (loaded ? this.onload?.() : this.onerror?.()));
+        }
+      },
+    );
+
+    render(
+      <>
+        <Avatar>
+          <Avatar.Image alt="Maya Chen" src="/maya.png" />
+          <Avatar.Fallback>MC</Avatar.Fallback>
+        </Avatar>
+        <Avatar>
+          <Avatar.Image alt="Ada Byron" src="/missing.png" />
+          <Avatar.Fallback>AB</Avatar.Fallback>
+        </Avatar>
+      </>,
+    );
+
+    act(() => {
+      loads[0](true);
+      loads[1](false);
+    });
+
+    expect(await screen.findByRole('img', { name: 'Maya Chen' })).toBeInTheDocument();
+    expect(screen.queryByText('MC')).not.toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'Ada Byron' })).not.toBeInTheDocument();
+    expect(screen.getByText('AB')).toBeInTheDocument();
   });
 });

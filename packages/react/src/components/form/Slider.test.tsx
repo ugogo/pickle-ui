@@ -1,7 +1,7 @@
 import { Field } from '@base-ui/react/field';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import * as React from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { Slider } from './Slider';
 
@@ -145,5 +145,24 @@ describe('Slider.Marks', () => {
     render(<Slider.Marks data-testid="marks" id="scale" max={2} />);
 
     expect(screen.getByTestId('marks')).toHaveAttribute('id', 'scale');
+  });
+
+  it('disables every thumb', () => {
+    render(<Slider aria-label="Price" defaultValue={[20, 80]} disabled />);
+
+    for (const thumb of screen.getAllByRole('slider', { hidden: true }))
+      expect(thumb).toBeDisabled();
+  });
+
+  it('follows a controlled range and reports both ends', () => {
+    const onValueChange = vi.fn();
+    render(<Slider aria-label="Price" onValueChange={onValueChange} value={[20, 80]} />);
+    const [start, end] = screen.getAllByRole('slider', { hidden: true });
+
+    fireEvent.keyDown(end, { key: 'ArrowRight' });
+
+    expect(onValueChange).toHaveBeenCalledWith([20, 81], expect.anything());
+    expect(start).toHaveValue('20');
+    expect(end).toHaveValue('80');
   });
 });
