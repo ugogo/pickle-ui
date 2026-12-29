@@ -87,7 +87,7 @@ export type AutocompleteInputProps = Omit<InputProps, 'defaultValue' | 'size' | 
   clearLabel?: string;
   /** Renders a button that empties the input. Defaults to `false`. */
   showClear?: boolean;
-  size?: 'lg' | 'md';
+  size?: 'lg' | 'md' | 'sm';
 };
 export type AutocompleteItemProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
   children?: ReactNode;

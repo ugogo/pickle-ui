@@ -39,7 +39,7 @@ type FruitAutocompleteProps = {
   focus?: boolean;
   hover?: boolean;
   invalid?: boolean;
-  size?: 'lg' | 'md';
+  size?: 'lg' | 'md' | 'sm';
 };
 
 type StoryDefinition = StoryObj<typeof meta>;
@@ -83,7 +83,8 @@ const INPUT_ROWS: (ComponentMatrixRow & { clearable: boolean })[] = [
   { clearable: true, description: 'showClear', key: 'clearable', label: 'Clearable' },
 ];
 
-const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' })[] = [
+const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' | 'sm' })[] = [
+  { description: '28px', key: 'sm', label: 'sm', size: 'sm' },
   { description: 'Default, 32px', key: 'md', label: 'md', size: 'md' },
   { description: '36px', key: 'lg', label: 'lg', size: 'lg' },
 ];

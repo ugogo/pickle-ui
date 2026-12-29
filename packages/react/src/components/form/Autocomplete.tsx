@@ -58,7 +58,7 @@ type AutocompleteInputProps = Omit<
 > & {
   clearLabel?: string;
   showClear?: boolean;
-  size?: 'lg' | 'md';
+  size?: 'lg' | 'md' | 'sm';
 };
 type AutocompleteItemProps = React.ComponentProps<typeof AutocompletePrimitive.Item>;
 type AutocompleteListProps = React.ComponentProps<typeof AutocompletePrimitive.List>;
