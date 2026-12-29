@@ -26,6 +26,18 @@ function renderDialog(contentProps?: { closeLabel?: string; showCloseButton?: bo
 }
 
 describe('Dialog', () => {
+  it('focuses its first button, or itself when it scrolls', async () => {
+    const { unmount } = renderDialog({ showCloseButton: false });
+    fireEvent.click(screen.getByRole('button', { name: 'Edit profile' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus());
+    unmount();
+
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(900);
+    renderDialog({ showCloseButton: false });
+    fireEvent.click(screen.getByRole('button', { name: 'Edit profile' }));
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
+  });
+
   it('lets the keyboard reach a scrolling panel of text, but not one with a field', () => {
     vi.stubGlobal(
       'ResizeObserver',

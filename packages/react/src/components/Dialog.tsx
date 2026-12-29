@@ -7,6 +7,7 @@ import { composeRefs } from '../lib/compose-refs';
 import { cn } from '../lib/utils';
 import { Button } from './Button';
 import { CloseIcon } from './helpers/CloseIcon';
+import { usePopupFocus } from './helpers/usePopupFocus';
 import { useScrollFocus } from './helpers/useScrollFocus';
 import { dialog, type DialogSize } from './styles/dialog';
 
@@ -43,10 +44,15 @@ function DialogContent({
   className,
   closeLabel = 'Close',
   portalProps,
+  ref,
   showCloseButton = true,
   size = 'md',
   ...props
 }: DialogContentProps) {
+  const popupFocus = usePopupFocus();
+
+  const composedRef = React.useMemo(() => composeRefs(ref, popupFocus.ref), [popupFocus.ref, ref]);
+
   return (
     <DialogPrimitive.Portal {...portalProps}>
       <DialogPrimitive.Backdrop className={styles.backdrop()} data-slot="dialog-backdrop" />
@@ -55,6 +61,8 @@ function DialogContent({
           className={cn(styles.popup({ size }), className)}
           data-size={size}
           data-slot="dialog-content"
+          initialFocus={popupFocus.initialFocus}
+          ref={composedRef}
           {...props}
         >
           <DialogCloseButtonContext value={showCloseButton}>{children}</DialogCloseButtonContext>
