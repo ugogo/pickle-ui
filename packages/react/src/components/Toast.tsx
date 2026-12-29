@@ -37,6 +37,11 @@ type ToastProviderProps = React.ComponentProps<typeof ToastPrimitive.Provider> &
    * @default 'bottom-right'
    */
   position?: ToastPosition;
+  /**
+   * Accessible name of the region that holds the toasts.
+   * @default 'Notifications'
+   */
+  viewportLabel?: string;
 };
 
 /**
@@ -183,6 +188,7 @@ function ToastProvider({
   portalProps,
   position = 'bottom-right',
   toastManager = globalManager,
+  viewportLabel = 'Notifications',
   ...props
 }: ToastProviderProps) {
   return (
@@ -190,6 +196,7 @@ function ToastProvider({
       {children}
       <ToastPrimitive.Portal {...portalProps}>
         <ToastPrimitive.Viewport
+          aria-label={viewportLabel}
           className={styles.viewport({ position })}
           data-position={position}
           data-slot="toast-viewport"

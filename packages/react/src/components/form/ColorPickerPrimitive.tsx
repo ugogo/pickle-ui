@@ -57,6 +57,18 @@ const colorPicker = tv({
 
 const styles = colorPicker();
 
+const defaultFieldLabels = {
+  alpha: 'Alpha transparency percentage',
+  blue: 'Blue color component (0-255)',
+  brightness: 'Brightness percentage (0-100)',
+  green: 'Green color component (0-255)',
+  hex: 'Hex color value',
+  hue: 'Hue degree (0-360)',
+  lightness: 'Lightness percentage (0-100)',
+  red: 'Red color component (0-255)',
+  saturation: 'Saturation percentage (0-100)',
+};
+
 type DivProps = useRender.ComponentProps<'div'>;
 
 /**
@@ -91,6 +103,9 @@ interface ColorPickerContextValue extends ColorPickerState {
   readOnly?: boolean;
 }
 
+/** The fields of `ColorPicker.Input`: the hex, or one per channel of the format. */
+type ColorPickerField = keyof typeof defaultFieldLabels;
+
 const ColorPickerContext = React.createContext<ColorPickerContextValue | null>(null);
 
 type ColorPickerAreaProps = DivProps & {
@@ -121,6 +136,8 @@ interface ColorPickerInputProps extends Omit<
   'className' | 'color' | 'onChange' | 'value'
 > {
   className?: string;
+  /** The accessible names of the fields, for an app in another language. */
+  fieldLabels?: Partial<Record<ColorPickerField, string>>;
   withoutAlpha?: boolean;
 }
 
@@ -542,6 +559,7 @@ function ColorPickerInput({
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
   className,
+  fieldLabels,
   id,
   withoutAlpha,
   ...props
@@ -549,6 +567,7 @@ function ColorPickerInput({
   const context = useColorPickerContext();
   const { color, format, hsv, setColor, setHsv } = context;
   const hsl = hsvToHsl(hsv);
+  const labels = { ...defaultFieldLabels, ...fieldLabels };
 
   const fieldProps = {
     ...props,
@@ -572,19 +591,24 @@ function ColorPickerInput({
       {...(!isHexAlone && nameProps)}
     >
       {isHex && (
-        <HexInput {...fieldProps} {...(isHexAlone && nameProps)} withoutAlpha={withoutAlpha} />
+        <HexInput
+          {...fieldProps}
+          {...(isHexAlone && nameProps)}
+          aria-label={(isHexAlone && ariaLabel) || labels.hex}
+          withoutAlpha={withoutAlpha}
+        />
       )}
       {format === 'rgb' && (
         <>
           <NumberInput
-            aria-label="Red color component (0-255)"
+            aria-label={labels.red}
             {...fieldProps}
             max={255}
             onValueChange={(r) => setColor({ ...color, r })}
             value={color.r}
           />
           <NumberInput
-            aria-label="Green color component (0-255)"
+            aria-label={labels.green}
             {...fieldProps}
             className="border-s"
             max={255}
@@ -592,7 +616,7 @@ function ColorPickerInput({
             value={color.g}
           />
           <NumberInput
-            aria-label="Blue color component (0-255)"
+            aria-label={labels.blue}
             {...fieldProps}
             className="border-s"
             max={255}
@@ -604,14 +628,14 @@ function ColorPickerInput({
       {format === 'hsl' && (
         <>
           <NumberInput
-            aria-label="Hue degree (0-360)"
+            aria-label={labels.hue}
             {...fieldProps}
             max={360}
             onValueChange={(h) => setHsl({ ...hsl, h })}
             value={hsl.h}
           />
           <NumberInput
-            aria-label="Saturation percentage (0-100)"
+            aria-label={labels.saturation}
             {...fieldProps}
             className="border-s"
             max={100}
@@ -619,7 +643,7 @@ function ColorPickerInput({
             value={hsl.s}
           />
           <NumberInput
-            aria-label="Lightness percentage (0-100)"
+            aria-label={labels.lightness}
             {...fieldProps}
             className="border-s"
             max={100}
@@ -631,14 +655,14 @@ function ColorPickerInput({
       {format === 'hsb' && (
         <>
           <NumberInput
-            aria-label="Hue degree (0-360)"
+            aria-label={labels.hue}
             {...fieldProps}
             max={360}
             onValueChange={(h) => setHsv({ ...hsv, h })}
             value={hsv.h}
           />
           <NumberInput
-            aria-label="Saturation percentage (0-100)"
+            aria-label={labels.saturation}
             {...fieldProps}
             className="border-s"
             max={100}
@@ -646,7 +670,7 @@ function ColorPickerInput({
             value={hsv.s}
           />
           <NumberInput
-            aria-label="Brightness percentage (0-100)"
+            aria-label={labels.brightness}
             {...fieldProps}
             className="border-s"
             max={100}
@@ -657,7 +681,7 @@ function ColorPickerInput({
       )}
       {!withoutAlpha && (
         <NumberInput
-          aria-label="Alpha transparency percentage"
+          aria-label={labels.alpha}
           {...fieldProps}
           className="border-s"
           max={100}
@@ -713,11 +737,10 @@ function ColorPickerTrigger({ disabled, render, ...props }: ColorPickerTriggerPr
 }
 
 function HexInput({
-  'aria-label': ariaLabel = 'Hex color value',
   onBlur,
   withoutAlpha,
   ...props
-}: Omit<ColorPickerInputProps, 'className'>) {
+}: Omit<ColorPickerInputProps, 'className' | 'fieldLabels'>) {
   const { color, setColor } = useColorPickerContext();
   // The text typed, kept until the focus leaves: "#16" is not a color yet. And the alpha from
   // before it, for a text without one: "#16a34a" passes through "#16a3", which has one.
@@ -732,7 +755,6 @@ function HexInput({
   return (
     <InputGroupInput
       {...props}
-      aria-label={ariaLabel}
       className={styles.hexInput()}
       onBlur={(event) => {
         setDraft(null);

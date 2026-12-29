@@ -103,6 +103,15 @@ describe('Toast', () => {
     expect(screen.getByLabelText('Fermer')).toBeInTheDocument();
   });
 
+  it('names its region, and lets a prop replace the name', () => {
+    const { rerender } = render(<Toast.Provider />);
+
+    expect(screen.getByRole('region', { name: 'Notifications' })).toBeInTheDocument();
+
+    rerender(<Toast.Provider viewportLabel="Messages" />);
+    expect(screen.getByRole('region', { name: 'Messages' })).toBeInTheDocument();
+  });
+
   it('renders its viewport in the portal container', async () => {
     const container = document.createElement('div');
 

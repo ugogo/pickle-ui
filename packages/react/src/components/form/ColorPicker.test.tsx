@@ -494,6 +494,33 @@ describe('ColorPicker names', () => {
   });
 });
 
+describe('ColorPicker.Input fieldLabels', () => {
+  it.each([
+    ['rgb', ['Rouge', 'Vert', 'Bleu', 'Alpha transparency percentage']],
+    ['hsl', ['Teinte', 'Saturation percentage (0-100)', 'Clarté', 'Alpha transparency percentage']],
+    ['hex', ['Code', 'Alpha transparency percentage']],
+  ] as const)('replaces the names of the %s fields given', (format, names) => {
+    render(
+      <ColorPicker format={format} inline>
+        <ColorPicker.Input
+          fieldLabels={{
+            blue: 'Bleu',
+            green: 'Vert',
+            hex: 'Code',
+            hue: 'Teinte',
+            lightness: 'Clarté',
+            red: 'Rouge',
+          }}
+        />
+      </ColorPicker>,
+    );
+
+    expect(screen.getAllByRole('textbox').map((field) => field.getAttribute('aria-label'))).toEqual(
+      names,
+    );
+  });
+});
+
 describe('ColorPicker format', () => {
   it('follows the format prop', () => {
     const { rerender } = render(
