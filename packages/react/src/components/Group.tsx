@@ -19,17 +19,18 @@ const group = tv({
       'dark:*:[button:hover~[data-slot=group-separator]:not([data-slot]:hover~[data-slot=group-separator]~[data-slot=group-separator]),[data-slot][data-pressed]~[data-slot=group-separator]:not([data-slot][data-pressed]~[data-slot=group-separator]~[data-slot=group-separator])]:before:bg-input/64',
     ],
     separator: [
-      'bg-input pointer-events-none relative z-2',
-      'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=color-picker-input]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:bg-ring',
+      'bg-input pointer-events-none relative z-2 dark:before:bg-input/32',
+      'before:absolute before:inset-0',
+      // The border of a field on either side, as `styles/field.ts` colors it.
+      'precedes-field-invalid:bg-destructive/36 follows-field-invalid:bg-destructive/36',
+      'precedes-field-focus:bg-ring follows-field-focus:bg-ring',
+      'precedes-field-focus:precedes-field-invalid:bg-destructive/64',
+      'follows-field-focus:follows-field-invalid:bg-destructive/64',
       // Moves 1px onto the focused field's missing border.
       '[--shift:0px] data-[orientation=horizontal]:translate-y-(--shift)',
       'data-[orientation=vertical]:translate-x-(--shift)',
       'rtl:data-[orientation=vertical]:-translate-x-(--shift)',
-      'has-[+[data-slot=input]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=color-picker-input]:focus-within,+[data-slot=select-trigger]:focus-visible+*]:[--shift:1px]',
-      'dark:before:bg-input/32',
-      '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=color-picker-input]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:bg-ring',
-      'before:absolute before:inset-0',
-      '[[data-slot=input]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=color-picker-input]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&]:[--shift:-1px]',
+      'precedes-field-focus:[--shift:1px] follows-field-focus:[--shift:-1px]',
     ],
     // Its height is a minimum, so it stretches to a taller field or button.
     text: [
