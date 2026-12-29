@@ -153,6 +153,7 @@ export const Default: StoryDefinition = {
       },
       resolver: zodResolver(schema),
     });
+    const { errors } = form.formState;
 
     return (
       <Form className="max-w-md" form={form} onSubmit={() => form.clearErrors()}>
@@ -172,7 +173,10 @@ export const Default: StoryDefinition = {
           <Form.Input autoComplete="new-password" type="password" />
         </Form.Field>
 
-        <Form.Fieldset legend="Full name">
+        <Form.Fieldset
+          error={errors.firstName?.message ?? errors.lastName?.message}
+          legend="Full name"
+        >
           <Form.InputGroup>
             <Form.InputGroup.Input aria-label="First name" name="firstName" placeholder="First" />
             <Form.InputGroup.Input

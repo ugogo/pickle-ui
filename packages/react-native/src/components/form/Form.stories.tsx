@@ -125,6 +125,7 @@ export const Default: StoryDefinition = {
       },
       resolver: zodResolver(schema),
     });
+    const { errors } = form.formState;
     const [email, setEmail] = React.useState('');
 
     return (
@@ -148,7 +149,7 @@ export const Default: StoryDefinition = {
           <Form.Input autoComplete="new-password" secureTextEntry />
         </Form.Field>
 
-        <Form.Field label="Full name">
+        <Form.Field error={errors.firstName?.message ?? errors.lastName?.message} label="Full name">
           <Form.InputGroup>
             <Form.InputGroup.Input
               accessibilityLabel="First name"

@@ -175,6 +175,8 @@ a group named by its `legend`:
 
 - A control with its own `label` or `aria-label` (a row of checkboxes, the inputs
   of one `Form.InputGroup`, a stepper) goes in the fieldset without a `Form.Field`.
+  It turns red but shows no message: pass it as the fieldset's `error`,
+  `errors.firstName?.message ?? errors.lastName?.message`, from `form.formState`.
 - `name` shows the error of a value the whole group edits, such as an array.
   `description` and `error` work as on `Form.Field`.
 - `disabled` disables every `Form.Field` and `Form` control in it. A plain
