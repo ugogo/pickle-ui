@@ -54,6 +54,8 @@ const button = tv({
           'underline-offset-4',
           'motion-safe:active:scale-100',
           'hover:underline',
+          // Touch screens have no hover.
+          'active:underline',
           'data-pressed:underline',
         ],
       },
