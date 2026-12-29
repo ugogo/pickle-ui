@@ -33,8 +33,9 @@ const checkbox = tv({
       'transition-[opacity,background-color]',
       'duration-(--duration-short) ease-out-strong',
       'data-indeterminate:text-foreground',
-      // Leaves the error's border uncovered.
+      // Leaves the error's border uncovered, and follows its inner corners.
       '[[aria-invalid=true]>&]:inset-0',
+      '[[aria-invalid=true]>&]:rounded-[calc(var(--radius-xs)-1px)]',
       'motion-reduce:transition-none',
       'data-ending-style:opacity-0',
       'data-starting-style:opacity-0',
@@ -96,8 +97,8 @@ function CheckboxControl({
       >
         {/* Tabler's check path is 21.2 units long: a 24-unit dash offset by 25 hides it, round cap
             included, and easing the offset to 0 draws it from its start. */}
-        <IconCheck className={styles.check({ size })} />
-        <IconMinus className={styles.minus({ size })} />
+        <IconCheck className={styles.check({ size })} stroke={3} />
+        <IconMinus className={styles.minus({ size })} stroke={3} />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

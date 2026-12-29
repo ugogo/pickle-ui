@@ -21,8 +21,11 @@ const checkbox = tv({
   },
   variants: {
     invalid: {
-      // The fill leaves the error's border uncovered.
-      true: { base: 'border-destructive shadow-none', indicator: 'inset-0' },
+      // The fill leaves the error's border uncovered, and follows its inner corners.
+      true: {
+        base: 'border-destructive shadow-none',
+        indicator: 'inset-0 rounded-[calc(var(--radius-xs)-1px)]',
+      },
     },
     size: {
       md: {

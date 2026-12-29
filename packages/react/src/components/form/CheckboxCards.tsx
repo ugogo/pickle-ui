@@ -74,8 +74,8 @@ function CheckboxCardsIndicator({
       keepMounted={keepMounted}
       {...props}
     >
-      <IconCheck className={styles.indicatorCheck()} />
-      <IconMinus className={styles.indicatorMinus()} />
+      <IconCheck className={styles.indicatorCheck()} stroke={3} />
+      <IconMinus className={styles.indicatorMinus()} stroke={3} />
     </CheckboxPrimitive.Indicator>
   );
 }
