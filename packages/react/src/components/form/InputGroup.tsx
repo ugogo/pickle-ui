@@ -10,7 +10,6 @@ import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { wrapText } from '../helpers/wrapText';
 import { field } from '../styles/field';
 import { Input, type InputProps } from './Input';
-import { Textarea, type TextareaProps } from './Textarea';
 
 const inputGroup = tv({
   extend: inputGroupStyles,
@@ -45,8 +44,6 @@ type InputGroupIconProps = IconProps;
 type InputGroupInputProps = Omit<InputProps, 'unstyled'>;
 
 type InputGroupProps = React.ComponentProps<'div'>;
-
-type InputGroupTextareaProps = Omit<TextareaProps, 'unstyled'>;
 
 type InputGroupTextProps = React.ComponentProps<'span'>;
 
@@ -84,11 +81,9 @@ function InputGroupAddon({
         event.preventDefault();
 
         const parent = event.currentTarget.parentElement;
-        const input = parent?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
-          'input, textarea',
-        );
+        const input = parent?.querySelector('input');
 
-        if (input && !parent?.querySelector('input:focus, textarea:focus')) {
+        if (input && !parent?.querySelector('input:focus')) {
           input.focus();
         }
       }}
@@ -150,17 +145,6 @@ function InputGroupText({ children, className, ...props }: InputGroupTextProps) 
   );
 }
 
-function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
-  return (
-    <Textarea
-      className={cn(styles.textarea(), className)}
-      data-slot="input-group-textarea"
-      unstyled
-      {...props}
-    />
-  );
-}
-
 /** Frames a text field with icons, text or buttons around it, in the order they are written. */
 const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
@@ -168,7 +152,6 @@ const InputGroup = Object.assign(InputGroupRoot, {
   Icon: InputGroupIcon,
   Input: InputGroupInput,
   Text: InputGroupText,
-  Textarea: InputGroupTextarea,
 });
 
 export { InputGroup, InputGroupInput };
@@ -178,6 +161,5 @@ export type {
   InputGroupIconProps,
   InputGroupInputProps,
   InputGroupProps,
-  InputGroupTextareaProps,
   InputGroupTextProps,
 };

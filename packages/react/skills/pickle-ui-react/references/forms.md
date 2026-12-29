@@ -140,7 +140,7 @@ checkbox: its children are free, and `className` lays the cards out.
 
 ## Input group
 
-An input with an addon is a `Form.InputGroup`. Its `Input` and `Textarea` are
+An input with an addon is a `Form.InputGroup`. Its `Input` is
 bound like `Form.Input`, and the group draws their frame. Its parts show in the
 order you write them:
 

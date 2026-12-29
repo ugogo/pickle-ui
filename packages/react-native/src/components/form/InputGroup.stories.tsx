@@ -18,7 +18,6 @@ const meta = {
     'InputGroup.Icon': InputGroup.Icon,
     'InputGroup.Input': InputGroup.Input,
     'InputGroup.Text': InputGroup.Text,
-    'InputGroup.Textarea': InputGroup.Textarea,
   },
   title: 'Forms/InputGroup',
 } satisfies Meta<typeof InputGroup>;

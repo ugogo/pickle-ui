@@ -386,32 +386,6 @@ describe('Form', () => {
     expect(screen.getByTestId('name-group')).toHaveProp('className', invalidFrame);
   });
 
-  it('binds the textarea of a group to the field', async () => {
-    const formRef = createRef<UseFormReturn>();
-
-    function MessageForm() {
-      const form = useForm({ defaultValues: { message: 'Hello' } });
-      useImperativeHandle(formRef, () => form as unknown as UseFormReturn);
-
-      return (
-        <Form form={form}>
-          <Form.Field label="Message" name="message">
-            <Form.InputGroup>
-              <Form.InputGroup.Textarea />
-            </Form.InputGroup>
-          </Form.Field>
-        </Form>
-      );
-    }
-
-    await render(<MessageForm />);
-    const field = screen.getByLabelText('Message');
-    expect(field).toHaveDisplayValue('Hello');
-
-    await fireEvent.changeText(field, 'Bye');
-    expect(formRef.current!.getValues('message')).toBe('Bye');
-  });
-
   it('focuses the first input of the field when its label is pressed', async () => {
     const firstRef = createRef<TextInputInstance>();
     const lastRef = createRef<TextInputInstance>();

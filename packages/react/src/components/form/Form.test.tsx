@@ -160,7 +160,6 @@ describe('Form', () => {
     ['Form.Input', Form.Input],
     ['Form.Textarea', Form.Textarea],
     ['Form.InputGroup.Input', Form.InputGroup.Input],
-    ['Form.InputGroup.Textarea', Form.InputGroup.Textarea],
   ] as [string, React.ElementType][])(
     'runs the handlers and fills the ref passed to %s',
     async (_, Control) => {
@@ -559,26 +558,6 @@ describe('Form', () => {
       );
     }
 
-    it('binds the textarea of a group to the field', () => {
-      function NoteForm() {
-        const form = useForm({ defaultValues: { note: 'Hello' } });
-
-        return (
-          <Form form={form}>
-            <Form.Field label="Note" name="note">
-              <Form.InputGroup>
-                <Form.InputGroup.Textarea />
-              </Form.InputGroup>
-            </Form.Field>
-          </Form>
-        );
-      }
-
-      render(<NoteForm />);
-
-      expect(screen.getByRole('textbox', { name: 'Note' })).toHaveValue('Hello');
-    });
-
     it('submits each input under its own name', async () => {
       const handleSubmit = vi.fn();
       render(<NameForm onSubmit={handleSubmit} />);
@@ -636,7 +615,7 @@ describe('Form', () => {
       // @ts-expect-error the form holds it
       <Form.Input key="input" value="a" />,
       // @ts-expect-error the form holds it
-      <Form.InputGroup.Textarea key="group" value="a" />,
+      <Form.InputGroup.Input key="group" value="a" />,
       // @ts-expect-error the form holds it
       <Form.RadioCards key="radio-cards" value="a" />,
       // @ts-expect-error the form holds it

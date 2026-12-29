@@ -30,7 +30,7 @@ const styles = textarea();
 
 type TextareaProps = React.ComponentProps<'textarea'> & {
   size?: 'lg' | 'md' | 'sm';
-  /** Drops the frame, for a textarea inside a frame of your own. `InputGroup.Textarea` sets it. */
+  /** Drops the frame, for a textarea inside a frame of your own. */
   unstyled?: boolean;
 };
 

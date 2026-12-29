@@ -128,23 +128,4 @@ describe('InputGroup', () => {
     expect(isDefaultAllowed).toBe(true);
     expect(screen.getByRole('textbox', { name: 'Search' })).not.toHaveFocus();
   });
-
-  it('focuses its textarea when an addon is pressed', () => {
-    render(
-      <InputGroup>
-        <InputGroup.Textarea aria-label="Message" />
-        <InputGroup.Addon align="inline-end">
-          <InputGroup.Text>Markdown</InputGroup.Text>
-        </InputGroup.Addon>
-      </InputGroup>,
-    );
-
-    fireEvent.mouseDown(screen.getByText('Markdown'));
-
-    const message = screen.getByRole('textbox', { name: 'Message' });
-
-    expect(message).toHaveFocus();
-    expect(message).toHaveAttribute('data-slot', 'input-group-textarea');
-    expect(message).not.toHaveClass('border');
-  });
 });

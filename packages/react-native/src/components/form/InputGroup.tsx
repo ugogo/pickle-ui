@@ -27,7 +27,6 @@ import { field } from '../helpers/field';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { useFocusOutline } from '../helpers/useFocusOutline';
 import { Input, type InputProps } from './Input';
-import { Textarea, type TextareaProps } from './Textarea';
 
 const inputGroup = tv({
   extend: inputGroupStyles,
@@ -78,8 +77,6 @@ export type InputGroupIconProps = IconProps;
 export type InputGroupInputProps = Omit<InputProps, 'unstyled'>;
 
 export type InputGroupProps = React.ComponentProps<typeof View>;
-
-export type InputGroupTextareaProps = Omit<TextareaProps, 'unstyled'>;
 
 export type InputGroupTextProps = React.ComponentProps<typeof Text>;
 
@@ -179,14 +176,6 @@ function InputGroupText({ className, ...props }: InputGroupTextProps) {
   return <Text className={cn(styles.text(), className)} numberOfLines={1} {...props} />;
 }
 
-function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
-  const fieldProps = useGroupField('Textarea', props);
-
-  return (
-    <Textarea className={cn(styles.textarea(), className)} unstyled {...props} {...fieldProps} />
-  );
-}
-
 /** Ties a text field to the group, which draws its frame and focuses it from the addons. */
 function useGroupField(
   part: string,
@@ -237,7 +226,6 @@ const InputGroup = Object.assign(InputGroupRoot, {
   Icon: InputGroupIcon,
   Input: InputGroupInput,
   Text: InputGroupText,
-  Textarea: InputGroupTextarea,
 });
 
 export { InputGroup };

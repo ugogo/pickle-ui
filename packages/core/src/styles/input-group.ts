@@ -13,7 +13,6 @@ export const inputGroupStyles = tv({
     // The color is for a `border-s` between two inputs. It keeps room to type in, whatever the addon holds.
     input: 'border-input min-w-16 flex-1',
     text: 'text-muted-foreground min-w-0 shrink',
-    textarea: 'min-w-16 flex-1',
   },
   variants: {
     // The input keeps its own padding, so a part beside it reaches 4px into it. The leading one
