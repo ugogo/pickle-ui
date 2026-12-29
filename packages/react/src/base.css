@@ -73,9 +73,10 @@
       #000 calc(100% - var(--scroll-fade-end)),
       transparent
     );
+    /* `1ms`, as a minifier writes the omitted duration `0s`, which ends both animations at once. */
     animation:
-      scroll-fade-start linear both,
-      scroll-fade-end linear both;
+      scroll-fade-start 1ms linear both,
+      scroll-fade-end 1ms linear both;
     animation-timeline: scroll(self inline);
     /* Unregistered properties switch halfway through each 1px range: an end fades at once. */
     animation-range:
