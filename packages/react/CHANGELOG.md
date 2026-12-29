@@ -1,5 +1,213 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.27
+
+### Minor Changes
+
+- 12839d8: **Breaking:** A loading `Button` keeps its focus and has `aria-busy`. It ignores clicks and still blocks its form, but no longer matches `:disabled`: style it through `data-loading`.
+- 12839d8: **Breaking:** `Group.Separator` has the `data-slot` `group-separator`, not `separator`, and lies across its group without an `orientation`: a vertical group draws horizontal separators.
+- 12839d8: `Menu.LinkItem`: a link to a page with the look of an item. Give it an `href`, or a router's link in `render`.
+- 12839d8: **Breaking:** `Badge` loses its `destructive` variant. Use `error`.
+- 12839d8: **Breaking:** `ColorPicker` reports the alpha of a translucent color in the `hex` format too: `onValueChange` gets `#3b82f680`, not `#3b82f6`. The hex field keeps the alpha typed or pasted in it. For an opaque color only, leave `ColorPicker.AlphaSlider` out and set `withoutAlpha` on `ColorPicker.Input`.
+- 12839d8: `ColorPicker.Input` takes `fieldLabels` and `Toast.Provider` takes `viewportLabel`, to translate the last built-in names.
+- 12839d8: **Breaking:** the title and the description of `Alert` and `Toast` no longer carry `data-variant="body"` and `data-tone="muted"`: they style themselves, as `Dialog`'s do. Target them with their `data-slot`.
+- 12839d8: `Alert` places its action by its own width, not the window's: under the text in a narrow alert, beside it once its content is 24rem wide.
+  
+  **Breaking:** the grid moved from the root to a `data-slot="alert-content"` element inside it. The icon and the action hold the space beside the text: to change it, pass a margin to them, such as `me-4` to `Alert.Icon`. In a parent that shrinks to its content, give `Alert` a width.
+- 12839d8: `Avatar` takes a `size`: `sm`, `md` (the default, 32px as before) or `lg`. The ring of `Avatar.Group` reads `--avatar-group-ring`, for a group on another surface than the page.
+- 15c6585: - **Breaking:** Remove `--chart-1` … `--chart-5` and their utilities (`bg-chart-1`, …). No component used them. If your app does, declare them in your own stylesheet.
+- 12839d8: `Autocomplete.Input` takes `size="sm"`, 28px like `Input`.
+- 12839d8: **Breaking:** the `Form` controls reject the `value` and `checked` props they ignored (`Form.Checkbox` and `Form.Switch` keep `value`, which they submit). Use `defaultValues` and `form.setValue`.
+- 12839d8: Screen readers announce the errors of `Form.Field` and `Form.Fieldset` as they appear, and a fieldset's error opens and closes like a field's.
+  
+  **Breaking:** `Form.Fieldset` is a flex column. Add `grid` beside a `grid-cols-*` of your own.
+- 12839d8: `Select.Trigger` takes a `size`, `sm`, `md` or `lg`, with the heights and padding of `Input`.
+- 12839d8: `InputGroup.Button` renders `data-align` and `Select.Content` renders `data-position`, for your CSS.
+- 12839d8: **Breaking:** `InputGroup.Addon` sits before or after the input only: `align` no longer takes `block-start` or `block-end`.
+- 12839d8: **Breaking:** `InputGroup.Textarea` and `Form.InputGroup.Textarea` are gone.
+- 65def33: Every disabled part fades to the same `--opacity-disabled`, 60%, which an app can change. Most faded to 64%, and some, such as `Menu` rows, to 50%.
+- 65def33: **Breaking:** Each step of the radius scale has a value of its own, from `--radius-xs` (4px) to `--radius-2xl` (18px). `--radius` and the `radius` option of `createTheme` are gone: set the steps you need, such as `--radius-lg: 0.75rem`. By default every corner looks the same, and `rounded-xs`, which `Checkbox` uses, is 4px instead of Tailwind's 2px.
+- 12839d8: A `BottomSheet` steps back when another sheet or a `Drawer` opens over it, as `Drawer` does.
+- 12839d8: **Breaking:** `Textarea` loses `unstyled`. For a text area in a frame of your own, use a plain `<textarea>`.
+- 15c6585: - **Breaking:** `themeToCss` always writes `:root` and `.dark` rules: its `lightSelector` and `darkSelector` options are gone, and so is the `ThemeCssOptions` type. To theme one part of a page, pass `theme.light` or `theme.dark` as the `style` of a wrapper.
+  - Without a font of its own, an app now gets Tailwind's complete system font stacks, as the README says, instead of a shorter list.
+- 96666c9: Add `Badge.Icon`, with the same API as `@pickle-ui/react-native`: `<Badge.Icon icon={IconCheck} />`. `Badge` takes the styles both packages share from `@pickle-ui/core`.
+  
+  - **Breaking:** `Badge` no longer styles a plain SVG inside it. Replace `<IconCheck />` with `<Badge.Icon icon={IconCheck} />`. In a Server Component, where `icon` can't be passed, set the classes yourself: `size-3 opacity-80`.
+  - **Breaking:** `badgeVariants` is gone. Render the element through the component instead: `<Badge render={<a href="/inbox" />} variant="outline">`.
+  - **Breaking:** a `Badge` rendered as a link or a button no longer has a pointer cursor, a disabled look or a 44px touch area of its own. Use a `Button` for an action, or add the classes yourself.
+- 6c1983b: Add `Button.Icon`, `Menu.Icon` and `InputGroup.Icon`, with the same API as `@pickle-ui/react-native`: `<Button.Icon icon={IconPlus} />`. `Button` takes the styles both packages share from `@pickle-ui/core`.
+  
+  - **Breaking:** `Button`, `Menu` rows, `InputGroup.Addon` and `InputGroup.Text` no longer style a plain SVG inside them. Replace `<IconPlus />` with the component's `Icon` part. In a Server Component, where `icon` can't be passed, and for a `Spinner` in an addon, set the classes yourself: `size-4 opacity-80`.
+  - **Breaking:** `buttonVariants` is gone. Render the element through the component instead: `<Button render={<a href="/docs" />} variant="outline">`.
+  - A `Button` pressed without a hover, by touch or keyboard, now fills like a hovered one.
+  - A `Button` icon sits 2px further from the label, on the button's own gap. The swatch of `ColorPicker.Trigger` sits 2px closer to the edge.
+  - The loading spinner of an `outline-destructive` `Button` takes the label's color, like the other variants'.
+  - An icon in an `InputGroup.Addon` sits 2px further from the edge and from the text. Beside a button, it is dimmed like the other addon icons.
+  - An icon in an `InputGroup.Button` takes the button's icon size: 14px at the default `icon-xs`, not 16px.
+  - `ColorPicker.EyeDropper` is square, like the other buttons that hold only an icon.
+- d872884: `Card` takes the styles both packages share from `@pickle-ui/core`, and looks the same as on React Native.
+  
+  - **Breaking:** `Card` spaces its parts with `gap-4` and `py-6`, not with a padding on each part. The gap between a header and a footer without content goes from 54px to 16px. Beside a `border-b` on `Card.Header` or a `border-t` on `Card.Footer`, add the padding yourself: `border-b pb-4`, `border-t pt-4`.
+  - **Breaking:** the `--card-inner`, `--card-top` and `--card-bottom` variables are gone.
+  - **Breaking:** `Card.Action` is gone, and `Card.Header` is a plain column. To put a button beside the title, make the header a row:
+  
+    ```tsx
+    <Card.Header className="flex-row items-start">
+      <YStack className="flex-1" gap={1.5}>
+        <Card.Title>Team plan</Card.Title>
+        <Card.Description>Billed monthly</Card.Description>
+      </YStack>
+      <Button size="sm">Edit</Button>
+    </Card.Header>
+    ```
+  
+  - `Card.Title` takes the line height of `Text`'s `h3`, 28px instead of 20px, and always the `card-foreground` color.
+  - `Card` no longer draws the 1px highlight inside its border.
+- 65def33: **Breaking:** every inner part is styled through `classNames`. On `ScrollArea`, `contentClassName` and `viewportClassName` become `classNames={{ content, viewport }}`. On `Table`, `containerClassName` becomes `classNames={{ container }}`.
+- 12839d8: **Breaking:** `data-slot` values follow `<component>-<part>` everywhere:
+  
+  - `RadioGroup`: `radio`, `radio-indicator` and `radio-label` are `radio-group-item`, `radio-group-indicator` and `radio-group-label`.
+  - `RadioCards` and `CheckboxCards`: `radio-card` and `checkbox-card` are `radio-cards-item` and `checkbox-cards-item`, and their `-indicator` follows.
+  - `Form`: `field`, `field-label`, `field-description`, `field-error` and `fieldset*` are `form-field`, `form-label`, `form-description`, `form-error` and `form-fieldset*`.
+  - `InputGroup.Button` and `.Input` render `input-group-button` and `input-group-input`, no longer `button` and `input`.
+- 7a37fa6: The components that also exist on React Native take the styles both packages share from `@pickle-ui/core`. They look the same, except:
+  
+  - Rows of `Menu`, `Select` and `Autocomplete`, and the items of `RadioCards` and `CheckboxCards`, fill while pressed, on touch screens too.
+  - A checked item that is invalid keeps its error border in light mode, in `RadioGroup`, `RadioCards` and `CheckboxCards`.
+  - `Autocomplete.Empty` has 12px of side padding, so a long message no longer touches the edges.
+  - **Breaking:** rows of `Menu`, `Select` and `Autocomplete` set `text-popover-foreground` themselves, and the items of `RadioCards` and `CheckboxCards` set `text-foreground`. A text color set on the popup or the group no longer reaches them: set it on each item. The titles of `Dialog`, `AlertDialog`, `Drawer`, `BottomSheet` and `Popover` set `text-popover-foreground` too.
+  - **Breaking:** `Dialog`, `Drawer`, `Menu`, `Select`, `RadioCards` and `CheckboxCards` are client components. A Server Component can no longer render their parts, such as `Dialog.Content`.
+  - **Breaking:** `RadioCards.Indicator` draws its dot as an element and takes no `children`, like `CheckboxCards.Indicator`.
+  - Right to left, the close button of `Drawer` and `BottomSheet` sits at the end of the header, on the left, as in `Dialog`.
+  - Beside an inline addon, the text of a `lg` `InputGroup.Input` starts 2px further from it. A height or padding class on `InputGroup.Input` now applies.
+  - **Breaking:** `InputGroup` no longer sizes an `<Input unstyled>` inside it: use `InputGroup.Input`.
+  - **Breaking:** `Input` and `InputGroup.Input` no longer take a number as `size`. Set the width in `className`, such as `w-20`.
+  - **Breaking:** `InputGroup.Addon` keeps one padding whatever is in it. Use `InputGroup.Button` for a button at an edge: a `Button` in an `Addon` no longer moves closer to it. For a badge or a `kbd`, set the padding in `className`, such as `pe-1.5`.
+  - **Breaking:** the parts of `InputGroup` show in the order they are written, whatever their `align`. Move a leading `InputGroup.Addon` before the input.
+  - **Breaking:** `InputGroup` draws no line between two inputs. Add `border-s` to the second.
+  - **Breaking:** `InputGroup.Button` takes `align` `inline-start` or `inline-end` only, and no longer renders an addon around it.
+  - Beside a `sm` control, every addon sits 2px further from the edge, as in the other sizes.
+  - `Popover.Title` no longer has a `data-variant` attribute: target its `data-slot`.
+  - A plain size class on `Separator`, such as `h-0.5` or `w-24`, replaces its own size.
+  - **Breaking:** a vertical `Separator` always stretches. One with its own height, such as `h-4`, needs `self-center` too, as on React Native.
+  - A `Dialog` or `AlertDialog` taller than the window scrolls inside itself. Without a `Dialog.Panel`, it used to scroll as a whole, past the edges of the window.
+  - At a lower snap point, a `BottomSheet` without a footer keeps a focused field on screen. A short one with a footer keeps its height.
+- 19e7a52: `Tabs` gets visible feedback and a cleaner switch.
+  
+  - A tab darkens on hover, with a fade, and on press. It used `accent`, which is the tab's own color in the default theme.
+  - The selected fill switches at once. It faded, so switching fast left two tabs looking selected.
+  - The digits of `Tabs.Count` sit closer together.
+  - **Breaking:** a plain `bg-*` or `text-*` class on `Tabs.Tab` now restyles the selected tab too, as on React Native. To keep the selected look, add `data-active:bg-primary data-active:text-primary-foreground`.
+
+### Patch Changes
+
+- 12839d8: A `link` button underlines while pressed, so a tap shows on touch screens.
+- 12839d8: A loading `Button` hides a badge, or any other child with a color of its own, under its spinner.
+- 12839d8: `outline` and `outline-destructive` buttons stay opaque on hover and press in light themes, on a colored surface too.
+- 12839d8: `secondary` and `secondary-destructive` buttons get darker on hover and press, where they faded before.
+- 12839d8: `Group.Separator` turns red beside an invalid field, and no longer lights up when a button inside the field is focused.
+- 12839d8: `Group.Text` takes the height of a taller field or button beside it.
+- 12839d8: A long label no longer squashes a `Menu.Shortcut` over two lines.
+- 12839d8: `Tabs.List` no longer fades its first tab when the list is at its start, in minified CSS.
+- 12839d8: A `Badge` in a flex column is as wide as its text. It stretched across the column.
+- 12839d8: The check and the minus of `Checkbox` and `CheckboxCards.Indicator` are as heavy as on React Native.
+- 12839d8: The fill of a checked invalid `Checkbox` follows the corners of its border, with no gap.
+- 12839d8: `RadioCards` and `CheckboxCards` no longer take taps from below the card on touch screens.
+- 12839d8: A checked invalid `Checkbox` keeps its destructive border, now as strong as the one of `RadioGroup`.
+- 12839d8: In a short window the popover of `ColorPicker` scrolls, where its area shrank to a line.
+- 12839d8: The area of `ColorPicker` takes Home, End, Page Up and Page Down, keeps the focus after a click so the arrow keys go on from there, and ignores the right button.
+- 12839d8: The popup of `ColorPicker` is named "Color picker". Give `ColorPicker.Content` an `aria-label` to change it.
+- 12839d8: `ColorPicker.Content` shrinks on a screen narrower than 340px, in its popover and `inline`.
+- 12839d8: A `Checkbox` or a `RadioGroup.Item` sits on the first line of a label that wraps, and an unchecked radio has the shadow of an unchecked checkbox.
+- 12839d8: A checked invalid card has a border twice as thick in `RadioCards` and `CheckboxCards`, and the error border keeps its full color in dark mode there and in `RadioGroup`.
+- 12839d8: An `indeterminate` `CheckboxCards.Item` has a dashed border, so it shows without a `CheckboxCards.Indicator`.
+- 12839d8: The thumb of a `Switch` without a `label` stretches on press too, and the thumbs of `Slider` take a 44px touch.
+- 12839d8: Read-only `Checkbox`, `RadioGroup`, `Switch`, `RadioCards`, `CheckboxCards` and `ColorPicker.Area` no longer look clickable, a bare `Switch` has a pointer cursor, and the label, value and marks of a disabled `Slider` fade with it.
+- 12839d8: The thumbs of a range `Slider` named by a `Slider.Label`, an `aria-labelledby` or its field's label each get a name of their own: "Price minimum", "Price maximum".
+- 12839d8: `Switch` draws a destructive border when `aria-invalid` is set, on and off.
+- 12839d8: `Checkbox`, `Switch` and `RadioGroup.Item` reach a 44px hit area on touch screens, or half the gap to the next row inside a group.
+- 001ee11: Announce `ColorPicker.Area` as a "2D color area". Replace the text with `aria-roledescription`.
+- 12839d8: The action of an `Alert` without a description, and the buttons of a `Toast`, center on the title. On a phone, a `Toast` keeps the same gap on both sides of the window.
+- 12839d8: The icon of a large `Badge` is 14px instead of 12px. On the web, a `Badge` or a `Card` that `render` makes a link or a button reacts to the pointer.
+- 12839d8: A `Badge` longer than its container is cut with an ellipsis. On the web it overflowed, and on React Native it wrapped onto a second line, cut in half. On the web, its text now sits in a `data-slot="badge-text"` element.
+- 12839d8: The `code` variant of `Text` takes its corners from the radius scale (`--radius-xs`), so an app's scale reaches it.
+- 12839d8: The track of `Progress` has an outline in the `--control` color. The thumb of `ScrollArea` stands out from the page, and darkens under the pointer. Under reduced motion, an indeterminate `Progress` pulses a short bar in the middle instead of a full one, which read as done.
+- 12839d8: The icons of `Alert` and `Toast` take the darker `--*-subtle-foreground` of their status. Success and warning icons were at 2:1 in light.
+- 12839d8: The caption of a `Table` starts at the edge of its first column, instead of the middle of a table that can be wider than the window.
+- 12839d8: The hover fill of a `Table` row is visible, and leaves the header and footer rows alone.
+- 12839d8: A `Toast` stays clear of a phone's notch and home indicator, and pulses when it is updated, as when a promise settles.
+- 12839d8: A new `--control` token outlines an unchecked `Checkbox` and `RadioGroup.Item`, and fills the track of `Switch` and `Slider`, at 3:1. They used `--input`, which barely showed.
+- 12839d8: `--destructive` is red-600 in both themes, so white text on it reaches 4.5:1 on buttons.
+- 12839d8: Destructive text (`Text`'s `tone="destructive"`, form errors, destructive menu items) uses `--destructive-subtle-foreground`, which reaches 4.5:1. `--destructive` stays for fills, icons and borders.
+- 12839d8: In light mode, `Dialog` and `AlertDialog` have a darker border, which stands out from the backdrop.
+- 12839d8: The popup of `Dialog` and `AlertDialog` has the same border and shadow as on React Native: it loses its inner shadow, and its border no longer lets the backdrop through.
+- 12839d8: `Dialog` and `AlertDialog` look the same at every width: the title and the description start at the edge on phones too, and the buttons of a footer, in `Drawer` and `BottomSheet` too, sit in a row that wraps.
+- 12839d8: The theming guide of the agent skill names the slots the option cards and `RadioGroup.Item` render.
+- 12839d8: `InputGroup` cuts a long addon short instead of pushing it out of the frame, and its input keeps room to type in.
+- 12839d8: `Autocomplete.Input` hides its clear button while it is disabled or read-only.
+- 12839d8: A disabled button in a disabled `InputGroup` no longer fades twice. On React Native, the group's outline follows its inputs only, not its buttons.
+- 12839d8: Placeholders use the full muted color, so they pass the 4.5:1 contrast ratio.
+- 12839d8: `Select.Trigger` lines its text up with the other fields, and keeps its red border while an invalid select is open.
+- 12839d8: `Select.Content` stays inside the screen: a long label wraps instead of making the page scroll.
+- 12839d8: A `Menu` item cuts a long label to one line with an ellipsis, rather than wrap it.
+- 12839d8: In dark mode, muted text is lighter, so it reaches 4.5:1 on popups, cards and tinted alerts.
+- 12839d8: A `Drawer` without a `Panel` scrolls when its content is taller than the screen.
+- 12839d8: A `Drawer` opened over another one leaves the first in view behind it, smaller and darker.
+- 12839d8: The keyboard can scroll a `Dialog`, `Drawer` or `BottomSheet` `Panel` that holds only text, in Safari too.
+- 12839d8: `Popover.Description` and `Tooltip.Content` break a word longer than the popup, and a tooltip never gets wider than the screen.
+- 12839d8: `BottomSheet` stops at 672px wide on a large screen (`max-w-none` on its `Content` undoes it), and its grab bar shows in dark mode.
+- 12839d8: Text beside an icon in an `InputGroup.Addon` or an `InputGroup.Text` is cut short too. The text sits in a `data-slot="input-group-label"` element.
+- 12839d8: A `Button` trims its padding beside an icon that comes in a fragment.
+- 12839d8: A destructive `Button` darkens under the pointer and on press, in light mode too, so its label stays readable.
+- 12839d8: A `Dialog` or an `AlertDialog` that scrolls whole opens at its top. It opened scrolled down to its first button.
+- 12839d8: A `gap-*` passed to `Form.Fieldset` applies when it holds fields too.
+- 12839d8: An `Autocomplete.Input` in a `Group` joins its neighbors, as `Input` does.
+- 12839d8: The first and last `Slider.Marks` sit under the thumb's ends. They were 1px off.
+- 12839d8: A `Form.Fieldset` or a `Form.Field` without a `name` follows its form: it stayed disabled once the form was enabled again.
+- 12839d8: A text color passed to `Alert.Icon` applies.
+- 12839d8: `--info` is blue-600 and `--success-foreground` is emerald-950, so text on both fills reaches 4.5:1.
+- 65def33: The text of a `lg` `Textarea` starts 2px further from the edge, level with an `Input`.
+- 12839d8: `createTheme` lightens the dark `--ring` of a dark brand color until the focus outline reaches 3:1.
+- 391d65e: A shadow set through `className` on an outline `Button` (`shadow-md`) shows at full strength. It took the faint color of the button's own.
+- 001ee11: Finish the move to the shared motion rules: `Progress` slides its bar instead of animating its width, `Switch` no longer slides or stretches when the system asks for less motion, and `Form.Error` reads the duration tokens.
+- d872884: A truncated `Text`, `Card.Title`, `Card.Description` or `Alert.Description` no longer widens the grid, row or column it sits in. It is now clamped to one line instead of kept on one with `white-space: nowrap`. Inline text, such as `small` and `code`, works as before.
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [96666c9]
+- Updated dependencies [6c1983b]
+- Updated dependencies [d872884]
+- Updated dependencies [1ad4cdc]
+- Updated dependencies [1ad4cdc]
+- Updated dependencies [7a37fa6]
+- Updated dependencies [19e7a52]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [15c6585]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [001ee11]
+- Updated dependencies [65def33]
+- Updated dependencies [12839d8]
+- Updated dependencies [65def33]
+- Updated dependencies [15c6585]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+- Updated dependencies [12839d8]
+  - @pickle-ui/core@1.0.0-beta.12
+
 ## 1.0.0-beta.26
 
 ### Minor Changes

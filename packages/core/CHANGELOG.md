@@ -2,6 +2,50 @@
 
 Published as `@pickle-ui/tokens` up to 1.0.0-beta.11.
 
+## 1.0.0-beta.12
+
+### Minor Changes
+
+- 12839d8: **Breaking:** `Badge` loses its `destructive` variant. Use `error`.
+- 12839d8: A new `--control` token outlines an unchecked `Checkbox` and `RadioGroup.Item`, and fills the track of `Switch` and `Slider`, at 3:1. They used `--input`, which barely showed.
+- 96666c9: Add `styles/badge`, the styles `Badge` shares on both platforms, and `tv`. `base.css` replaces `typography.css` and `motion.css` as the stylesheet to import.
+- 6c1983b: Add `styles/button`, the styles `Button` shares on both platforms.
+- d872884: Add `styles/card`, the styles `Card` shares on both platforms.
+- 7a37fa6: Add the styles the remaining components share on both platforms: `autocomplete`, `bottom-sheet`, `checkbox`, `dialog`, `field`, `flex`, `form`, `input`, `input-group`, `layout`, `menu`, `option-card`, `popover`, `popup`, `radio-group`, `separator`, `text` and `textarea`, under `styles/`.
+- 19e7a52: Add `styles/tabs`, the styles `Tabs` shares on both platforms.
+- 15c6585: - **Breaking:** Remove `--chart-1` … `--chart-5` and their utilities (`bg-chart-1`, …). No component used them. If your app does, declare them in your own stylesheet.
+- 12839d8: **Breaking:** `InputGroup.Addon` sits before or after the input only: `align` no longer takes `block-start` or `block-end`.
+- 12839d8: **Breaking:** `InputGroup.Textarea` and `Form.InputGroup.Textarea` are gone.
+- 65def33: Every disabled part fades to the same `--opacity-disabled`, 60%, which an app can change. Most faded to 64%, and some, such as `Menu` rows, to 50%.
+- 65def33: **Breaking:** Each step of the radius scale has a value of its own, from `--radius-xs` (4px) to `--radius-2xl` (18px). `--radius` and the `radius` option of `createTheme` are gone: set the steps you need, such as `--radius-lg: 0.75rem`. By default every corner looks the same, and `rounded-xs`, which `Checkbox` uses, is 4px instead of Tailwind's 2px.
+- 15c6585: - **Breaking:** `@pickle-ui/tokens` is now `@pickle-ui/core`, and only `@pickle-ui/react` and `@pickle-ui/react-native` should import it. Apps that import one of those two have nothing to change. If your app imports `@pickle-ui/tokens` directly:
+    - On the web, install `@pickle-ui/react` and import `@pickle-ui/react/theme.css` instead of `@pickle-ui/tokens/theme.css`, and `createTheme` and `themeToCss` from `@pickle-ui/react/theme`.
+    - On React Native, install `@pickle-ui/react-native` and import `@pickle-ui/react-native/styles.css` instead of `@pickle-ui/tokens/native.css`, and `createTheme` from `@pickle-ui/react-native/theme`.
+
+### Patch Changes
+
+- 12839d8: `outline` and `outline-destructive` buttons stay opaque on hover and press in light themes, on a colored surface too.
+- 12839d8: `secondary` and `secondary-destructive` buttons get darker on hover and press, where they faded before.
+- 12839d8: A `Menu` submenu's chevron lines up with the check and the dot of the other rows, and the dot is the web's size.
+- 12839d8: A long label no longer squashes a `Menu.Shortcut` over two lines.
+- 12839d8: A `Checkbox` or a `RadioGroup.Item` sits on the first line of a label that wraps, and an unchecked radio has the shadow of an unchecked checkbox.
+- 12839d8: Read-only `Checkbox`, `RadioGroup`, `Switch`, `RadioCards`, `CheckboxCards` and `ColorPicker.Area` no longer look clickable, a bare `Switch` has a pointer cursor, and the label, value and marks of a disabled `Slider` fade with it.
+- 12839d8: The icon of a large `Badge` is 14px instead of 12px. On the web, a `Badge` or a `Card` that `render` makes a link or a button reacts to the pointer.
+- 12839d8: A `Badge` longer than its container is cut with an ellipsis. On the web it overflowed, and on React Native it wrapped onto a second line, cut in half. On the web, its text now sits in a `data-slot="badge-text"` element.
+- 1ad4cdc: `textStyles` sets the `code` variant in `font-mono`.
+- 1ad4cdc: `menuStyles` sets the weight of `shortcut`.
+- 12839d8: `--destructive` is red-600 in both themes, so white text on it reaches 4.5:1 on buttons.
+- 12839d8: Destructive text (`Text`'s `tone="destructive"`, form errors, destructive menu items) uses `--destructive-subtle-foreground`, which reaches 4.5:1. `--destructive` stays for fills, icons and borders.
+- 12839d8: In light mode, `Dialog` and `AlertDialog` have a darker border, which stands out from the backdrop.
+- 12839d8: `Dialog` and `AlertDialog` look the same at every width: the title and the description start at the edge on phones too, and the buttons of a footer, in `Drawer` and `BottomSheet` too, sit in a row that wraps.
+- 12839d8: `InputGroup` cuts a long addon short instead of pushing it out of the frame, and its input keeps room to type in.
+- 12839d8: In dark mode, muted text is lighter, so it reaches 4.5:1 on popups, cards and tinted alerts.
+- 001ee11: Fix every token color being empty on React Native: Uniwind dropped the light and dark values of `native.css`.
+- 12839d8: `BottomSheet` stops at 672px wide on a large screen (`max-w-none` on its `Content` undoes it), and its grab bar shows in dark mode.
+- 12839d8: A destructive `Button` darkens under the pointer and on press, in light mode too, so its label stays readable.
+- 12839d8: `--info` is blue-600 and `--success-foreground` is emerald-950, so text on both fills reaches 4.5:1.
+- 12839d8: `createTheme` lightens the dark `--ring` of a dark brand color until the focus outline reaches 3:1.
+
 ## 1.0.0-beta.11
 
 ### Minor Changes
