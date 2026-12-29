@@ -43,7 +43,10 @@ const menu = tv({
       'border-foreground -mt-px h-[9px] w-[5px] rotate-45 [direction:ltr]',
       'border-r-[1.5px] border-b-[1.5px]',
     ],
-    chevron: 'border-muted-foreground size-1.5 border-e-[1.5px] border-b-[1.5px]',
+    chevron: 'size-4 items-center justify-center',
+    // The end and bottom borders of a rotated box, which sit past its center: the margins below
+    // bring them back to the middle of `chevron`, as in the web's icon.
+    chevronMark: 'border-muted-foreground size-1.5 border-e-[1.5px] border-b-[1.5px]',
     // On native, `MenuContent` scrolls instead.
     content: [
       popup.content(),
@@ -52,14 +55,15 @@ const menu = tv({
     itemLabel: popup.itemLabel(),
     // Native only: catches the presses outside the menu. On the web, Radix does.
     overlay: 'native:absolute native:inset-0',
-    radioDot: 'bg-foreground rounded-full',
+    // The web's icon draws its disc 6.7px wide.
+    radioDot: 'bg-foreground size-[6.5px] rounded-full',
     // On native, the submenu opens in place, under its trigger.
     subContent: 'ps-4',
   },
   variants: {
     open: {
-      false: { chevron: '-rotate-45 rtl:rotate-45' },
-      true: { chevron: 'rotate-45 rtl:-rotate-45' },
+      false: { chevronMark: 'me-1 -rotate-45 rtl:rotate-45' },
+      true: { chevronMark: 'mb-1 rotate-45 rtl:-rotate-45' },
     },
   },
 });
@@ -335,7 +339,9 @@ function MenuSubTrigger({ children, className, classNames, ...props }: MenuSubTr
       <MenuItemLabel className={classNames?.label} variant="default">
         {children}
       </MenuItemLabel>
-      <View className={styles.chevron({ open: Platform.OS !== 'web' && open })} />
+      <View className={styles.chevron()}>
+        <View className={styles.chevronMark({ open: Platform.OS !== 'web' && open })} />
+      </View>
     </SubTrigger>
   );
 }

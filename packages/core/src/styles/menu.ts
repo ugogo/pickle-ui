@@ -8,7 +8,6 @@ export const menuStyles = tv({
     icon: 'size-4',
     item: '',
     itemLabel: '',
-    radioDot: 'size-2',
     shortcut: 'ms-auto shrink-0 text-xs font-medium tracking-widest',
   },
   variants: {

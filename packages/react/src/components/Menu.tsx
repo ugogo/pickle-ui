@@ -47,6 +47,7 @@ const menu = tv({
       'max-h-(--available-height) overflow-x-hidden overflow-y-auto outline-none',
     ],
     positioner: 'z-50',
+    radioDot: 'size-2',
     subTrigger: 'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
   },
   variants: {
