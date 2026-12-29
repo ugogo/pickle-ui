@@ -49,6 +49,36 @@ describe('InputGroup', () => {
     expect(screen.getByTestId('group')).not.toHaveProp('className', ring);
   });
 
+  it('frames a textarea, and focuses it from its addon', async () => {
+    const ref = createRef<TextInputInstance>();
+    await render(
+      <InputGroup testID="group">
+        <InputGroup.Textarea accessibilityLabel="Message" invalid ref={ref} />
+        <InputGroup.Addon align="block-end">Markdown</InputGroup.Addon>
+      </InputGroup>,
+    );
+    const focus = jest.fn();
+    Object.assign(ref.current!, { focus });
+
+    expect(screen.getByLabelText('Message')).not.toHaveProp(
+      'className',
+      expect.stringMatching(/border/),
+    );
+    expect(screen.getByTestId('group')).toHaveProp(
+      'className',
+      expect.stringContaining('border-destructive/36'),
+    );
+
+    await fireEvent.press(screen.getByText('Markdown'));
+    expect(focus).toHaveBeenCalledTimes(1);
+
+    await fireEvent(screen.getByLabelText('Message'), 'focus');
+    expect(screen.getByTestId('group')).toHaveProp(
+      'className',
+      expect.stringContaining('outline-2'),
+    );
+  });
+
   it('fades a disabled button once, with the frame', async () => {
     const group = (disabled: boolean) => (
       <InputGroup>

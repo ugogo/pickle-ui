@@ -6,9 +6,14 @@ export type FormTextareaProps = Omit<TextareaProps, 'defaultValue' | 'invalid' |
 };
 
 /** A `Textarea` bound to the field's value. */
-export function FormTextarea({ name, ...props }: FormTextareaProps) {
+export function FormTextarea(props: FormTextareaProps) {
+  return <Textarea {...useFormTextarea(props)} />;
+}
+
+/** The props of the textarea behind `Form.Textarea` and `Form.InputGroup.Textarea`. */
+export function useFormTextarea({ name, ...props }: FormTextareaProps): TextareaProps {
   const registration = useFieldRegistration(name, props);
   const labelProps = useFieldLabel(props);
 
-  return <Textarea {...labelProps} {...props} {...registration} />;
+  return { ...labelProps, ...props, ...registration };
 }

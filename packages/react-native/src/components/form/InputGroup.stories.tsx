@@ -6,6 +6,7 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod/v4';
 
+import { Button } from '../Button';
 import { type ComponentMatrixCellProps, Story } from '../helpers/Story';
 import { YStack } from '../layout/YStack';
 import { Text } from '../Text';
@@ -20,6 +21,7 @@ const meta = {
     'InputGroup.Icon': InputGroup.Icon,
     'InputGroup.Input': InputGroup.Input,
     'InputGroup.Text': InputGroup.Text,
+    'InputGroup.Textarea': InputGroup.Textarea,
   },
   title: 'Forms/InputGroup',
 } satisfies Meta<typeof InputGroup>;
@@ -43,6 +45,11 @@ const PATTERN_ROWS = [
   },
   { description: 'Trailing text addon', key: 'domain', label: 'Domain' },
   { description: 'align="block-start"', key: 'block-start', label: 'Block start' },
+  {
+    description: 'InputGroup.Textarea with a block-end addon',
+    key: 'textarea',
+    label: 'Textarea',
+  },
 ];
 
 const SIZE_COLUMNS = [
@@ -97,6 +104,24 @@ function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
       <InputGroup>
         <InputGroup.Addon align="block-start">Website</InputGroup.Addon>
         <InputGroup.Input accessibilityLabel="Website" defaultValue="pickle.dev" {...inputProps} />
+      </InputGroup>
+    );
+  }
+
+  if (row.key === 'textarea') {
+    return (
+      <InputGroup>
+        <InputGroup.Textarea
+          accessibilityLabel="Message"
+          placeholder="Write a message…"
+          {...inputProps}
+        />
+        <InputGroup.Addon align="block-end">
+          <InputGroup.Text>Draft</InputGroup.Text>
+          <Button className="ms-auto" disabled={inputProps.disabled} size="sm">
+            Send
+          </Button>
+        </InputGroup.Addon>
       </InputGroup>
     );
   }
@@ -162,60 +187,49 @@ export const Default: StoryDefinition = {
   ),
 };
 
-/**
- * `InputGroup.Button` sits at the end; an icon alone needs an
- * `accessibilityLabel`. `InputGroup.Input` takes the state props.
- */
-export const WithButton: StoryDefinition = {
-  render: () => {
-    const [password, setPassword] = React.useState('');
-    const [isVisible, setVisible] = React.useState(false);
-
-    return (
-      <YStack className="max-w-sm" gap={2}>
-        <InputGroup>
-          <InputGroup.Input
-            accessibilityLabel="Password"
-            autoComplete="new-password"
-            onChangeText={setPassword}
-            placeholder="Choose a password"
-            secureTextEntry={!isVisible}
-            value={password}
-          />
-          <InputGroup.Button
-            accessibilityLabel={isVisible ? 'Hide password' : 'Show password'}
-            onPress={() => setVisible(!isVisible)}
-          >
-            <InputGroup.Icon icon={isVisible ? IconEyeOff : IconEye} />
-          </InputGroup.Button>
-        </InputGroup>
-        <Text tone="muted">{password.length} of 12 characters.</Text>
-      </YStack>
-    );
-  },
+/** `align="block-end"` puts the addon under the control, as a toolbar. */
+export const WithTextarea: StoryDefinition = {
+  render: () => (
+    <InputGroup className="max-w-sm">
+      <InputGroup.Textarea accessibilityLabel="Message" placeholder="Write a message…" />
+      <InputGroup.Addon align="block-end">
+        <InputGroup.Text>Markdown</InputGroup.Text>
+        <Button className="ms-auto" size="sm">
+          Send
+        </Button>
+      </InputGroup.Addon>
+    </InputGroup>
+  ),
 };
 
-/** `Form.InputGroup.Input` is the bound part: an invalid value frames the whole group. */
+/**
+ * `Form.InputGroup.Input` is the bound part: an invalid value frames the whole group.
+ * `Button` is a ghost icon button in a trailing addon: it needs an `accessibilityLabel`.
+ */
 export const InForm: StoryDefinition = {
   render: () => {
+    const [isVisible, setVisible] = React.useState(false);
     const form = useForm({
-      defaultValues: { subdomain: '' },
+      defaultValues: { password: '' },
       resolver: zodResolver(
-        z.object({ subdomain: z.string().trim().min(2, 'Use at least 2 characters.') }),
+        z.object({ password: z.string().min(8, 'Use at least 8 characters.') }),
       ),
     });
-    const [subdomain, setSubdomain] = React.useState('');
 
     return (
-      <Form className="max-w-md" form={form} onSubmit={(values) => setSubdomain(values.subdomain)}>
-        <Form.Field label="Workspace address" name="subdomain">
+      <Form className="max-w-sm" form={form} onSubmit={() => form.reset()}>
+        <Form.Field label="Password" name="password">
           <Form.InputGroup>
-            <Form.InputGroup.Input autoCapitalize="none" placeholder="pickle" />
-            <Form.InputGroup.Addon align="inline-end">.pickle.dev</Form.InputGroup.Addon>
+            <Form.InputGroup.Input autoComplete="new-password" secureTextEntry={!isVisible} />
+            <Form.InputGroup.Button
+              accessibilityLabel={isVisible ? 'Hide password' : 'Show password'}
+              onPress={() => setVisible(!isVisible)}
+            >
+              <Form.InputGroup.Icon icon={isVisible ? IconEyeOff : IconEye} />
+            </Form.InputGroup.Button>
           </Form.InputGroup>
         </Form.Field>
-        <Form.Button>Create workspace</Form.Button>
-        {subdomain ? <Text tone="muted">Created {subdomain}.pickle.dev.</Text> : null}
+        <Form.Button>Create account</Form.Button>
       </Form>
     );
   },

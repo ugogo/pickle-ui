@@ -20,6 +20,7 @@ export type WebParity = [
     >
   >,
   None<Differences<Web.InputGroupAddonProps, Native.InputGroupAddonProps, 'align'>>,
+  None<Differences<Web.InputGroupTextareaProps, Native.InputGroupTextareaProps, 'size'>>,
   None<Differences<Web.InputProps, Native.InputProps, 'size'>>,
   None<Differences<Web.MenuContentProps, Native.MenuContentProps, 'align'>>,
   None<Differences<Web.MenuItemProps, Native.MenuItemProps, 'variant'>>,

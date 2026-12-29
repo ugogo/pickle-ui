@@ -8,7 +8,14 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { Pressable, Text, type TextInputInstance, View } from 'react-native';
+import {
+  type BlurEvent,
+  type FocusEvent,
+  Pressable,
+  Text,
+  type TextInputInstance,
+  View,
+} from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { composeRefs } from '../../lib/compose-refs';
@@ -17,6 +24,7 @@ import { Button, type ButtonProps } from '../Button';
 import { field } from '../helpers/field';
 import { Icon, IconLook, type IconProps } from '../helpers/Icon';
 import { Input, type InputProps } from './Input';
+import { Textarea, type TextareaProps } from './Textarea';
 
 type InputGroupAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
 
@@ -83,6 +91,8 @@ export type InputGroupInputProps = Omit<InputProps, 'unstyled'>;
 
 export type InputGroupProps = React.ComponentProps<typeof View>;
 
+export type InputGroupTextareaProps = Omit<TextareaProps, 'unstyled'>;
+
 export type InputGroupTextProps = React.ComponentProps<typeof Text>;
 
 /** Pressing an addon focuses the first input, like clicking it on the web. */
@@ -136,39 +146,16 @@ function InputGroupIcon(props: InputGroupIconProps) {
   return <Icon {...props} />;
 }
 
-function InputGroupInput({
-  className,
-  disabled,
-  invalid,
-  onBlur,
-  onFocus,
-  ref,
-  size = 'md',
-  ...props
-}: InputGroupInputProps) {
-  const { inputs, setFocused } = useInputGroup('Input');
-  const id = useId();
-  usePartState(id, { disabled, invalid });
+function InputGroupInput({ className, size = 'md', ...props }: InputGroupInputProps) {
+  const fieldProps = useGroupField('Input', props);
 
   return (
     <Input
       className={cn(styles.input({ size }), className)}
-      disabled={disabled}
-      invalid={invalid}
-      onBlur={(event) => {
-        setFocused(false);
-        onBlur?.(event);
-      }}
-      onFocus={(event) => {
-        setFocused(true);
-        onFocus?.(event);
-      }}
-      ref={composeRefs(ref, (input) => {
-        inputs.set(id, input);
-      })}
       size={size}
       unstyled
       {...props}
+      {...fieldProps}
     />
   );
 }
@@ -205,6 +192,44 @@ function InputGroupText({ className, ...props }: InputGroupTextProps) {
   return <Text className={cn(styles.text(), className)} numberOfLines={1} {...props} />;
 }
 
+function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
+  const fieldProps = useGroupField('Textarea', props);
+
+  return (
+    <Textarea className={cn(styles.textarea(), className)} unstyled {...props} {...fieldProps} />
+  );
+}
+
+/** Ties a text field to the group, which draws its frame and focuses it from the addons. */
+function useGroupField(
+  part: string,
+  {
+    disabled,
+    invalid,
+    onBlur,
+    onFocus,
+    ref,
+  }: Pick<InputProps, 'disabled' | 'invalid' | 'onBlur' | 'onFocus' | 'ref'>,
+) {
+  const { inputs, setFocused } = useInputGroup(part);
+  const id = useId();
+  usePartState(id, { disabled, invalid });
+
+  return {
+    onBlur: (event: BlurEvent) => {
+      setFocused(false);
+      onBlur?.(event);
+    },
+    onFocus: (event: FocusEvent) => {
+      setFocused(true);
+      onFocus?.(event);
+    },
+    ref: composeRefs(ref, (input) => {
+      inputs.set(id, input);
+    }),
+  };
+}
+
 function useInputGroup(part: string) {
   const group = use(InputGroupContext);
   if (!group) throw new Error(`InputGroup.${part} must be inside an InputGroup.`);
@@ -232,6 +257,7 @@ const InputGroup = Object.assign(InputGroupRoot, {
   Icon: InputGroupIcon,
   Input: InputGroupInput,
   Text: InputGroupText,
+  Textarea: InputGroupTextarea,
 });
 
 export { InputGroup };

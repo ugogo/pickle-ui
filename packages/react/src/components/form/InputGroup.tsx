@@ -31,7 +31,6 @@ const inputGroup = tv({
       'field-disabled:**:[:disabled,[aria-disabled=true]]:opacity-100',
     ],
     text: ['flex items-center gap-2', ellipsis],
-    textarea: 'flex-1',
   },
 });
 

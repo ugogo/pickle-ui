@@ -10,6 +10,11 @@ const textarea = tv({
   slots: {
     base: ['font-sans text-sm', 'web:field-sizing-content web:resize-none'],
   },
+  variants: {
+    unstyled: {
+      true: { base: 'text-foreground outline-0' },
+    },
+  },
 });
 
 const styles = textarea();
@@ -20,6 +25,8 @@ export type TextareaProps = Omit<React.ComponentProps<typeof TextInput>, 'multil
   /** Marks the value as invalid, like the web's `aria-invalid`. */
   invalid?: boolean;
   size?: 'lg' | 'md' | 'sm';
+  /** Renders the bare `TextInput`, without the border and background. */
+  unstyled?: boolean;
 };
 
 /**
@@ -32,6 +39,7 @@ export function Textarea({
   editable = true,
   invalid = false,
   size = 'md',
+  unstyled = false,
   ...props
 }: TextareaProps) {
   const { focus, frame } = field({ disabled, invalid });
@@ -39,7 +47,7 @@ export function Textarea({
   return (
     <TextInput
       accessibilityState={{ disabled }}
-      className={cn(styles.base({ size }), frame(), focus(), className)}
+      className={cn(styles.base({ size, unstyled }), !unstyled && [frame(), focus()], className)}
       editable={editable && !disabled}
       multiline
       placeholderTextColorClassName="accent-muted-foreground"

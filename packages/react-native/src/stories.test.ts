@@ -20,10 +20,6 @@ const EXCEPTIONS: Record<string, Record<string, string>> = {
     SlowSubmit: 'Native guards the return key, which a loading button blocks on the web.',
   },
   Grid: { EqualHeight: 'Native has no CSS grid, so equal heights take `flex-1` on each item.' },
-  InputGroup: {
-    WithButton: 'The web shows `InputGroup.Button` in `InForm`.',
-    WithTextarea: 'Native has no `InputGroup.Textarea`.',
-  },
   Text: { Nested: "A nested `Text` inherits its parent's style on native only." },
 };
 
