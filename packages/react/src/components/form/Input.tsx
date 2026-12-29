@@ -18,7 +18,7 @@ const input = tv({
   slots: {
     base: [
       'min-w-0 leading-none',
-      'placeholder:text-muted-foreground/72',
+      'placeholder:text-muted-foreground',
       // The browser's autofill colors are `!important`, so clip its background and repaint the text.
       'autofill:bg-clip-text',
       'autofill:[-webkit-text-fill-color:--theme(--color-foreground)]',

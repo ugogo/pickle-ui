@@ -42,7 +42,7 @@ export function Textarea({
       className={cn(styles.base({ size }), frame(), focus(), className)}
       editable={editable && !disabled}
       multiline
-      placeholderTextColorClassName="accent-muted-foreground/72"
+      placeholderTextColorClassName="accent-muted-foreground"
       textAlignVertical="top"
       {...props}
     />

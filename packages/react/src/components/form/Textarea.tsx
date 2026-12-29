@@ -15,7 +15,7 @@ const textarea = tv({
     base: [
       'field-sizing-content block resize-none',
       'contain-[inline-size]',
-      'placeholder:text-muted-foreground/72',
+      'placeholder:text-muted-foreground',
     ],
   },
   variants: {

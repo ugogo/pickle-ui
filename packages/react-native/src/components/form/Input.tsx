@@ -50,7 +50,7 @@ export function Input({
       accessibilityState={{ disabled }}
       className={cn(styles.base({ size, unstyled }), !unstyled && [frame(), focus()], className)}
       editable={editable && !disabled}
-      placeholderTextColorClassName="accent-muted-foreground/72"
+      placeholderTextColorClassName="accent-muted-foreground"
       {...props}
     />
   );
