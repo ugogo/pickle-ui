@@ -12,8 +12,9 @@ export const dialogStyles = tv({
     panel: '-mx-6 -my-1',
     panelContent: 'px-6 py-1',
     popup: [
-      'border-border bg-popover text-popover-foreground flex w-full flex-col gap-4',
-      'rounded-2xl border p-6 shadow-lg/5',
+      'bg-popover text-popover-foreground flex w-full flex-col gap-4',
+      // Darker than `border`, which would read as a pale line between the popup and the backdrop.
+      'dark:border-border rounded-2xl border border-black/20 p-6 shadow-lg/5',
     ],
     // Repeats the popup's color: a React Native view passes none down.
     title: [
