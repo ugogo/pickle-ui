@@ -20,6 +20,9 @@ const alert = tv({
       'has-[>[data-slot=alert-icon]]:grid-cols-[auto_1fr]',
       '@sm:has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
       '@sm:has-[>[data-slot=alert-icon]]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
+      // Without a description, the action centers on the title's line: `h-5` is that line.
+      '@sm:not-has-[>[data-slot=alert-description]]:gap-y-0',
+      '@sm:not-has-[>[data-slot=alert-description]]:*:data-[slot=alert-action]:h-5',
     ],
     description: [
       'text-muted-foreground col-start-1 flex flex-col gap-2 text-sm text-pretty',

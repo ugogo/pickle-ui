@@ -56,7 +56,8 @@ const swipeDirections: Record<ToastPosition, SwipeDirection[]> = {
 
 const toast = tv({
   slots: {
-    actions: 'flex shrink-0 items-center gap-1',
+    // As tall as the title's line, so the buttons center on it.
+    actions: 'flex h-5 shrink-0 items-center gap-1',
     base: [
       // Stack geometry, driven by Base UI's --toast-* variables and the
       // viewport's --toast-dir (-1 stacks upwards, 1 stacks downwards).
@@ -111,18 +112,19 @@ const toast = tv({
     // Above the dialogs' `z-50`, so a dialog opened after a toast doesn't cover it.
     // As tall as the front toast, which it sits behind, so its focus outline goes around that toast.
     viewport: [
-      'fixed z-60 flex h-(--toast-frontmost-height) w-[calc(100%-var(--spacing)*8)]',
-      'max-w-90 rounded-xl',
+      'fixed inset-x-4 z-60 flex h-(--toast-frontmost-height) rounded-xl',
+      // Narrower than the window from `sm`: the margins of `position` then set its side.
+      'sm:max-w-90',
     ],
   },
   variants: {
     position: {
-      'bottom-center': { viewport: 'bottom-4 left-1/2 -translate-x-1/2 [--toast-dir:-1]' },
-      'bottom-left': { viewport: 'bottom-4 left-4 [--toast-dir:-1]' },
-      'bottom-right': { viewport: 'right-4 bottom-4 [--toast-dir:-1]' },
-      'top-center': { viewport: 'top-4 left-1/2 -translate-x-1/2 [--toast-dir:1]' },
-      'top-left': { viewport: 'top-4 left-4 [--toast-dir:1]' },
-      'top-right': { viewport: 'top-4 right-4 [--toast-dir:1]' },
+      'bottom-center': { viewport: 'bottom-4 mx-auto [--toast-dir:-1]' },
+      'bottom-left': { viewport: 'bottom-4 mr-auto [--toast-dir:-1]' },
+      'bottom-right': { viewport: 'bottom-4 ml-auto [--toast-dir:-1]' },
+      'top-center': { viewport: 'top-4 mx-auto [--toast-dir:1]' },
+      'top-left': { viewport: 'top-4 mr-auto [--toast-dir:1]' },
+      'top-right': { viewport: 'top-4 ml-auto [--toast-dir:1]' },
     },
   },
 });
