@@ -159,6 +159,8 @@ function DialogPanel({
 }: DialogPanelProps) {
   return (
     <ScrollView
+      // iOS drags a body that fits, too.
+      alwaysBounceVertical={false}
       className={cn(styles.panel(), className)}
       keyboardShouldPersistTaps="handled"
       {...props}
