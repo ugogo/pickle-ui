@@ -63,7 +63,7 @@ function GroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
         <Button aria-label="Zoom in" size="icon" variant="outline">
           <Button.Icon icon={IconZoomIn} />
         </Button>
-        <Group.Separator orientation="horizontal" />
+        <Group.Separator />
         <Button aria-label="Zoom out" disabled={isDisabled} size="icon" variant="outline">
           <Button.Icon icon={IconZoomOut} />
         </Button>

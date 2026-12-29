@@ -15,8 +15,8 @@ const group = tv({
       'flex w-fit',
       '*:focus-visible:z-1 *:has-focus-visible:z-1',
       'has-[>[data-slot=group]]:gap-2',
-      'dark:*:[[data-slot=separator]:has(~button:hover):not(:has(~[data-slot=separator]~[data-slot]:hover)),[data-slot=separator]:has(~[data-slot][data-pressed]):not(:has(~[data-slot=separator]~[data-slot][data-pressed]))]:before:bg-input/64',
-      'dark:*:[button:hover~[data-slot=separator]:not([data-slot]:hover~[data-slot=separator]~[data-slot=separator]),[data-slot][data-pressed]~[data-slot=separator]:not([data-slot][data-pressed]~[data-slot=separator]~[data-slot=separator])]:before:bg-input/64',
+      'dark:*:[[data-slot=group-separator]:has(~button:hover):not(:has(~[data-slot=group-separator]~[data-slot]:hover)),[data-slot=group-separator]:has(~[data-slot][data-pressed]):not(:has(~[data-slot=group-separator]~[data-slot][data-pressed]))]:before:bg-input/64',
+      'dark:*:[button:hover~[data-slot=group-separator]:not([data-slot]:hover~[data-slot=group-separator]~[data-slot=group-separator]),[data-slot][data-pressed]~[data-slot=group-separator]:not([data-slot][data-pressed]~[data-slot=group-separator]~[data-slot=group-separator])]:before:bg-input/64',
     ],
     separator: [
       'bg-input pointer-events-none relative z-2',
@@ -67,27 +67,42 @@ const group = tv({
 
 const styles = group();
 
+const GroupOrientationContext =
+  React.createContext<NonNullable<GroupProps['orientation']>>('horizontal');
+
 type GroupProps = React.ComponentProps<'div'> & VariantProps<typeof group>;
 
-type GroupSeparatorProps = SeparatorProps;
+type GroupSeparatorProps = Omit<SeparatorProps, 'orientation'> & {
+  /** Across the group by default: `vertical` in a horizontal group. */
+  orientation?: SeparatorProps['orientation'];
+};
 
 type GroupTextProps = useRender.ComponentProps<'div'>;
 
 function GroupRoot({ className, orientation = 'horizontal', ...props }: GroupProps) {
   return (
-    <div
-      className={cn(styles.base({ orientation }), className)}
-      data-orientation={orientation}
-      data-slot="group"
-      role="group"
-      {...props}
-    />
+    <GroupOrientationContext value={orientation}>
+      <div
+        className={cn(styles.base({ orientation }), className)}
+        data-orientation={orientation}
+        data-slot="group"
+        role="group"
+        {...props}
+      />
+    </GroupOrientationContext>
   );
 }
 
-function GroupSeparator({ className, orientation = 'vertical', ...props }: GroupSeparatorProps) {
+function GroupSeparator({ className, ...props }: GroupSeparatorProps) {
+  const groupOrientation = React.use(GroupOrientationContext);
+
   return (
-    <Separator className={cn(styles.separator(), className)} orientation={orientation} {...props} />
+    <Separator
+      className={cn(styles.separator(), className)}
+      data-slot="group-separator"
+      orientation={groupOrientation === 'vertical' ? 'horizontal' : 'vertical'}
+      {...props}
+    />
   );
 }
 
