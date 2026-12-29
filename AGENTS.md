@@ -127,6 +127,8 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 - **Context**: read each context with `use` into its own `const` at the top of the part (`const hostName = use(PortalHostNameContext)`), never inline in JSX, a condition or another call.
 - **Styling**:
   - Every part renders `data-slot="<component>-<part>"` in kebab case (`popover-trigger`; the root is just `popover`) and merges `className` last.
+    - Slots are for apps, to style a part, and for debugging. Never style through one ourselves (`data-[slot=…]:`, `[data-slot=…]`), in `src` or `base.css`. `src/slots.test.ts` checks it.
+    - A part that depends on another one uses the layout, a CSS variable, a role or a state first. Failing that, mark the other part with a `group/<name>` class and read it through a `@custom-variant` in `base.css` (`group/panel` and `holds-panel:`).
   - A component's classes live in one `tv` from `lib/tv`, above its parts, on web and native, with a slot per part, even for a single one. The outer one is `base`, the name `tv` gives it. Only one or two classes on an unnamed element stay inline.
     - Call it once at the top of the module (`const styles = card()`), then `cn(styles.header(), className)` in each part. The slot call takes only the variants that part reads: `cn(styles.popup({ size }), className)`. Never pass it `className`: `tv` rejects the function a Base UI part accepts.
     - Without slots, `tv` returns a string. Only `textVariants`, native `Text` and the layout components (`Flex`, web `Grid`, which extend `layout`) do.

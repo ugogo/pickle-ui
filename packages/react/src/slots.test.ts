@@ -3,23 +3,19 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 
-// A class can style a part by its `data-slot`, sometimes another component's. Nothing else ties
-// the two names together, so renaming a slot would silently drop that style.
+// Slots are for apps, to style a part and to debug. An app can replace one with a `data-slot` of
+// its own, so no style of ours may depend on it.
 
 const src = dirname(fileURLToPath(import.meta.url));
-const sources = readdirSync(join(src, 'components'), { encoding: 'utf8', recursive: true })
-  .filter((file) => /\.tsx?$/.test(file) && !/\.(stories|test)\.tsx?$/.test(file))
-  .map((file) => join('components', file))
-  .concat('base.css')
-  .map((file) => readFileSync(join(src, file), 'utf8'))
-  .join('\n');
 
-const names = (pattern: RegExp) => [...sources.matchAll(pattern)].map((match) => match[1]);
+const files = readdirSync(src, { encoding: 'utf8', recursive: true }).filter(
+  (file) => /\.(css|tsx?)$/.test(file) && !/\.(stories|test)\.tsx?$/.test(file),
+);
 
-it('only styles slots that a component renders', () => {
-  const rendered = new Set(names(/data-slot(?:=|': )["']([\w-]+)["']/g));
-  const styled = new Set(names(/\[(?:data-)?slot=["']?([\w-]+)/g));
+const SLOT_SELECTOR = /\[(?:data-)?slot\b|data-slot:/;
 
-  expect(styled.size).toBeGreaterThan(0);
-  expect([...styled].filter((slot) => !rendered.has(slot))).toEqual([]);
+it.each(files)('%s styles nothing by its slot', (file) => {
+  const lines = readFileSync(join(src, file), 'utf8').split('\n');
+
+  expect(lines.filter((line) => SLOT_SELECTOR.test(line))).toEqual([]);
 });
