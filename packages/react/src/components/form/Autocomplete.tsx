@@ -18,7 +18,8 @@ const autocomplete = tv({
       'text-muted-foreground hover:text-foreground inset-y-0 my-auto',
       'inline-flex size-6 cursor-default items-center justify-center rounded-md',
       touch.target,
-      'disabled:pointer-events-none',
+      // A disabled input matches `:read-only` too.
+      'peer-read-only:hidden',
       "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
     ],
     content: [
@@ -30,6 +31,7 @@ const autocomplete = tv({
       'data-closed:hidden',
     ],
     empty: 'empty:hidden',
+    input: 'peer',
     list: 'max-h-92 scroll-py-1 overflow-y-auto overscroll-contain data-empty:hidden',
     positioner: 'z-50',
     status: 'empty:hidden',

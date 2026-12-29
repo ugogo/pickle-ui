@@ -190,6 +190,7 @@ function AutocompleteInput({
   const context = useAutocomplete('Input');
   const { isOpen, setOpen, setText, text } = context;
   const isDisabled = disabled || context.disabled;
+  const isReadOnly = isDisabled || props.readOnly || props.editable === false;
 
   return (
     <View className={cn(styles.inputGroup(), className)} ref={context.anchorRef}>
@@ -222,7 +223,7 @@ function AutocompleteInput({
         value={text}
         {...props}
       />
-      {showClear && text && !isDisabled ? (
+      {showClear && text && !isReadOnly ? (
         <Button
           accessibilityLabel={clearLabel}
           className={styles.clear()}
