@@ -69,7 +69,12 @@ const OVERFLOW_ROWS: { key: TextVariant; label: string }[] = [
 
 function OverflowCell({ column, row }: ComponentMatrixCellProps) {
   return (
-    <Text className="w-40" truncate={column.key === 'truncate'} variant={row.key as TextVariant}>
+    <Text
+      as="p"
+      className="w-40"
+      truncate={column.key === 'truncate'}
+      variant={row.key as TextVariant}
+    >
       bartholomew.fitzgerald@northwindholdings.example.com
     </Text>
   );
