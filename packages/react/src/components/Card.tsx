@@ -15,8 +15,8 @@ const card = tv({
   slots: {
     // A tint over the fill, on a card that `render` makes a link or a button.
     base: [
-      '[a,button]:hover:bg-linear-to-r',
-      '[a,button]:hover:from-current/4 [a,button]:hover:to-current/4',
+      '[a,button:enabled]:hover:bg-linear-to-r',
+      '[a,button:enabled]:hover:from-current/4 [a,button:enabled]:hover:to-current/4',
     ],
   },
 });

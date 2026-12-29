@@ -17,15 +17,17 @@ const badge = tv({
     base: [
       'inline-flex whitespace-nowrap',
       // A tint of its own text over any variant, on a badge that `render` makes a link or a button.
-      '[a,button]:hover:bg-linear-to-r',
-      '[a,button]:hover:from-current/4 [a,button]:hover:to-current/4',
+      '[a,button:enabled]:hover:bg-linear-to-r',
+      '[a,button:enabled]:hover:from-current/4 [a,button:enabled]:hover:to-current/4',
     ],
     text: 'truncate',
   },
   variants: {
     variant: {
       // The red hides a lighter tint.
-      destructive: { base: '[a,button]:hover:from-current/12 [a,button]:hover:to-current/12' },
+      destructive: {
+        base: '[a,button:enabled]:hover:from-current/12 [a,button:enabled]:hover:to-current/12',
+      },
     },
   },
 });
