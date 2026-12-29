@@ -26,33 +26,18 @@ const FRAMEWORKS = [
 ];
 
 const STATE_COLUMNS: {
-  description: string;
   key: string;
   label: string;
   props: Partial<CheckboxGroupProps>;
 }[] = [
-  { description: 'Nothing checked', key: 'empty', label: 'Empty', props: {} },
-  {
-    description: 'An array of the checked values',
-    key: 'checked',
-    label: 'Checked',
-    props: { defaultValue: ['next', 'astro'] },
-  },
-  {
-    description: 'Every checkbox',
-    key: 'disabled',
-    label: 'Disabled',
-    props: { defaultValue: ['vite'], disabled: true },
-  },
+  { key: 'empty', label: 'Empty', props: {} },
+  { key: 'checked', label: 'Checked', props: { defaultValue: ['next', 'astro'] } },
+  { key: 'disabled', label: 'Disabled', props: { defaultValue: ['vite'], disabled: true } },
 ];
 
 const LAYOUT_ROWS = [
-  { description: 'One checkbox per value', key: 'list', label: 'List' },
-  {
-    description: 'A parent checkbox checks or clears allValues',
-    key: 'parent',
-    label: 'Parent',
-  },
+  { key: 'list', label: 'List' },
+  { key: 'parent', label: 'Parent' },
 ];
 
 function CheckboxGroupCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {

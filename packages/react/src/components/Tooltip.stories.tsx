@@ -138,7 +138,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            Text without a space to break at
+            Long word
           </Text>
           <LongWordTooltip />
         </div>

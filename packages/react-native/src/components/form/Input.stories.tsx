@@ -31,13 +31,7 @@ const TYPE_ROWS = [
   { key: 'invalid', label: 'Invalid' },
 ];
 
-const SIZE_ROWS = [
-  {
-    description: 'Matches the Button of the same size',
-    key: 'with-button',
-    label: 'With button',
-  },
-];
+const SIZE_ROWS = [{ key: 'with-button', label: 'With button' }];
 
 function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const isInvalid = row.key === 'invalid';
@@ -46,10 +40,10 @@ function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
     <Input
       accessibilityLabel={`${row.label} ${column.label}`}
       className={column.key === 'focus' ? 'pseudo-focus' : undefined}
-      defaultValue={['filled', 'focus'].includes(column.key) ? 'Pickle UI' : undefined}
+      defaultValue={['filled', 'focus'].includes(column.key) ? 'Ada Lovelace' : undefined}
       disabled={column.key === 'disabled'}
       invalid={isInvalid}
-      placeholder={isInvalid ? 'Check this value' : row.label}
+      placeholder={row.key === 'password' ? 'Password' : 'Full name'}
       secureTextEntry={row.key === 'password'}
     />
   );

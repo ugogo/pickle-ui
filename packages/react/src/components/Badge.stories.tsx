@@ -51,11 +51,9 @@ const VARIANT_ROWS = [
   { key: 'destructive', label: 'Destructive' },
 ];
 
-const LINK_COLUMNS = [{ description: 'On a link or a button only', key: 'hover', label: 'Hover' }];
+const LINK_COLUMNS = [{ key: 'hover', label: 'Hover' }];
 
-const OVERFLOW_ROWS = [
-  { description: 'Cut at the width of its container', key: 'long', label: 'Long text' },
-];
+const OVERFLOW_ROWS = [{ key: 'long', label: 'Long text' }];
 
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (

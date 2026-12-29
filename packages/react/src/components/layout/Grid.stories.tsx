@@ -15,16 +15,16 @@ type Placement = NonNullable<GridProps['align']>;
 
 type StoryDefinition = StoryObj<typeof meta>;
 
-const PLACEMENT_ROWS: { description: string; key: Placement; label: string }[] = [
-  { description: 'Top, and the leading edge with placeItems', key: 'start', label: 'Start' },
-  { description: 'Middle of the cell', key: 'center', label: 'Center' },
-  { description: 'Bottom, and the trailing edge with placeItems', key: 'end', label: 'End' },
-  { description: 'Fills the cell, as without the prop', key: 'stretch', label: 'Stretch' },
+const PLACEMENT_ROWS: { key: Placement; label: string }[] = [
+  { key: 'start', label: 'Start' },
+  { key: 'center', label: 'Center' },
+  { key: 'end', label: 'End' },
+  { key: 'stretch', label: 'Stretch' },
 ];
 
 const PLACEMENT_COLUMNS = [
-  { description: 'Down the cell: the item fills its width', key: 'align', label: 'align' },
-  { description: 'Across and down the cell', key: 'placeItems', label: 'placeItems' },
+  { key: 'align', label: 'align' },
+  { key: 'placeItems', label: 'placeItems' },
 ];
 
 function PlacementCell({ column, row }: ComponentMatrixCellProps) {
@@ -39,10 +39,10 @@ function PlacementCell({ column, row }: ComponentMatrixCellProps) {
       placeItems={column.key === 'placeItems' ? placement : undefined}
     >
       <Text className="bg-muted min-h-20 rounded-sm border px-2 py-1" variant="small">
-        Tall
+        Groceries
       </Text>
       <Text className="bg-muted rounded-sm border px-2 py-1" variant="small">
-        Short
+        Chores
       </Text>
     </Grid>
   );

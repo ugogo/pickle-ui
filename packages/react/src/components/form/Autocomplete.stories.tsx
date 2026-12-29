@@ -64,7 +64,7 @@ const STATE_COLUMNS: (ComponentMatrixColumn & { props: FruitAutocompleteProps })
 ];
 
 const INPUT_ROWS: (ComponentMatrixRow & { clearable: boolean })[] = [
-  { clearable: false, description: 'Autocomplete.Input', key: 'default', label: 'Default' },
+  { clearable: false, key: 'default', label: 'Default' },
   { clearable: true, description: 'showClear', key: 'clearable', label: 'Clearable' },
 ];
 
@@ -75,9 +75,9 @@ const SIZE_COLUMNS: (ComponentMatrixColumn & { size: 'lg' | 'md' | 'sm' })[] = [
 ];
 
 const POPUP_COLUMNS: (ComponentMatrixColumn & { text: string })[] = [
-  { description: 'Autocomplete.List', key: 'list', label: 'Suggestions', text: 'p' },
-  { description: 'Autocomplete.Status', key: 'status', label: 'Status', text: 'an' },
-  { description: 'Autocomplete.Empty', key: 'empty', label: 'No match', text: 'Walnut' },
+  { key: 'list', label: 'Suggestions', text: 'p' },
+  { key: 'status', label: 'Status', text: 'an' },
+  { key: 'empty', label: 'No match', text: 'Walnut' },
 ];
 
 const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
@@ -133,7 +133,7 @@ function PopupCell({ column: { key, text } }: ComponentMatrixCellProps<typeof PO
           <Autocomplete.Input aria-label="Fruit" />
           <Autocomplete.Content portalProps={{ container }}>
             {key === 'status' ? <Autocomplete.Status>2 suggestions</Autocomplete.Status> : null}
-            <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
+            <Autocomplete.Empty>No fruit found.</Autocomplete.Empty>
             <FruitList />
           </Autocomplete.Content>
         </Autocomplete>
@@ -167,7 +167,7 @@ export const Default: StoryDefinition = {
         showClear
       />
       <Autocomplete.Content>
-        <Autocomplete.Empty>No suggestion.</Autocomplete.Empty>
+        <Autocomplete.Empty>No fruit found.</Autocomplete.Empty>
         <Autocomplete.List>
           {(fruit: string) => (
             <Autocomplete.Item key={fruit} value={fruit}>

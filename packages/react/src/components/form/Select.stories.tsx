@@ -70,9 +70,9 @@ const SELECT_ROWS = [
 
 // `item-aligned` places the popup from the window, so a frame can't hold it open.
 const POPUP_COLUMNS = [
-  { description: 'Every state of an item', key: 'items', label: 'Items' },
-  { description: 'Select.GroupLabel and Select.Separator', key: 'groups', label: 'Groups' },
-  { description: 'An icon in Select.Item', key: 'icons', label: 'Icons' },
+  { key: 'items', label: 'Items' },
+  { key: 'groups', label: 'Groups' },
+  { key: 'icons', label: 'Icons' },
 ];
 
 const POPUP_ROWS = [{ key: 'open', label: 'Open' }];
@@ -83,7 +83,7 @@ const SIZE_COLUMNS: { key: string; label: string; size: 'lg' | 'md' | 'sm' }[] =
   { key: 'lg', label: 'Large', size: 'lg' },
 ];
 
-const SIZE_ROWS = [{ description: 'size on Select.Trigger', key: 'select', label: 'Select' }];
+const SIZE_ROWS = [{ key: 'select', label: 'Select' }];
 
 function LongLabelSelect() {
   return (
@@ -138,12 +138,12 @@ function PopupCell({ column }: ComponentMatrixCellProps) {
           <Select.Content portalProps={{ container }}>
             {column.key === 'items' && (
               <>
-                <Select.Item value="light">Light, selected</Select.Item>
+                <Select.Item value="light">Light</Select.Item>
                 <Select.Item data-highlighted="" value="dark">
-                  Dark, highlighted
+                  Dark
                 </Select.Item>
                 <Select.Item disabled value="system">
-                  System, disabled
+                  System
                 </Select.Item>
               </>
             )}
@@ -335,13 +335,13 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            A list taller than the room it has
+            Long list
           </Text>
           <LongSelect />
         </div>
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            A label wider than the room it has
+            Long label
           </Text>
           <LongLabelSelect />
         </div>

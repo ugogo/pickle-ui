@@ -26,9 +26,7 @@ const BADGE_COLUMNS = [
   { key: 'loading', label: 'Loading' },
 ];
 
-const BADGE_ROWS = [
-  { description: 'Its own colors hide too', key: 'with-badge', label: 'With a badge' },
-];
+const BADGE_ROWS = [{ key: 'with-badge', label: 'With a badge' }];
 
 const STATE_COLUMNS: {
   key: string;
@@ -76,12 +74,8 @@ const SIZE_COLUMNS: {
 
 const CONTENT_ROWS = [
   { key: 'text', label: 'Text' },
-  { description: 'The icon side loses 4px of padding', key: 'with-icon', label: 'Icon and text' },
-  {
-    description: 'The icon side loses 4px of padding',
-    key: 'trailing-icon',
-    label: 'Text and icon',
-  },
+  { key: 'with-icon', label: 'Icon and text' },
+  { key: 'trailing-icon', label: 'Text and icon' },
   {
     description: 'size="icon"',
     key: 'icon',
@@ -122,7 +116,7 @@ function ButtonStateCell({
 }: ComponentMatrixCellProps<typeof STATE_COLUMNS, typeof VARIANT_ROWS>) {
   return (
     <Button variant={row.key} {...column.props}>
-      Button
+      Save
     </Button>
   );
 }

@@ -40,7 +40,7 @@ const VARIANT_ROWS: {
 const SCALE_COLUMNS = [
   { key: 'default', label: 'Default' },
   {
-    description: '--text-h1, --text-body and --text-small set on a parent',
+    description: '--text-h1, --text-body, --text-small',
     key: 'custom',
     label: 'Size tokens',
   },
@@ -74,7 +74,7 @@ const WEIGHT_ROWS: { key: TextWeight; label: string }[] = [
 const FONT_ROWS = [{ key: 'card', label: 'Components' }];
 
 const OVERFLOW_COLUMNS = [
-  { description: 'The default: a word longer than the line breaks', key: 'wrap', label: 'Wraps' },
+  { description: 'The default', key: 'wrap', label: 'Wraps' },
   { description: 'truncate', key: 'truncate', label: 'Truncated' },
 ];
 
@@ -116,7 +116,7 @@ function ScaleCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <ScopedVariables variables={column.key === 'custom' ? CUSTOM_SIZES : {}}>
       <Text variant={row.key as TextVariant}>
-        {row.key === 'code' ? 'npm install pickle-ui' : 'Quick brown fox'}
+        {row.key === 'code' ? 'npm install pickle-ui' : 'Weekly report'}
       </Text>
     </ScopedVariables>
   );
@@ -125,7 +125,7 @@ function ScaleCell({ column, row }: ComponentMatrixCellProps) {
 function ToneCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Text tone={column.key as TextTone} weight={row.key as TextWeight}>
-      Sample text
+      Due on Friday
     </Text>
   );
 }
@@ -161,7 +161,7 @@ export const Nested: StoryDefinition = {
         Deploys run <Text weight="bold">every Monday</Text> from <Text variant="code">main</Text>.
       </Text>
       <Text tone="muted" variant="lead">
-        The <Text tone="primary">beta</Text> keeps its parent&apos;s size.
+        The <Text tone="primary">beta</Text> opens to everyone in June.
       </Text>
     </View>
   ),

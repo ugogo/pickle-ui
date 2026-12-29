@@ -29,6 +29,7 @@ const EXCEPTIONS: Record<string, Record<string, string>> = {
 
 const NO_FOCUS_RING = 'A native control draws no focus ring.';
 const NO_HOVER = 'Native has no hover.';
+const NO_LONG_POPOVER = 'A native popover measures the window, not a frame.';
 const PRESSED = 'The web draws a press as a scale only, and its highlight as `Hover`.';
 const RIGHT_TO_LEFT = 'A native app flips as a whole, through `I18nManager`.';
 
@@ -38,14 +39,11 @@ const TEXT_EXCEPTIONS: Record<string, Record<string, string>> = {
   Badge: {
     'As a link': 'Native has no `render`.',
     Hover: NO_HOVER,
-    'On a link or a button only': NO_HOVER,
     Variants: 'The native section has one matrix, so no title.',
   },
   Button: {
     Focus: NO_FOCUS_RING,
     Hover: NO_HOVER,
-    'On touch screens, an ::after pseudo-element grows every button to at least 44px, centered on it, without changing its visual size. Drawn here on any pointer.':
-      '`hitSlop` draws nothing.',
     'Subscribe to the weekly report': 'The web button never cuts its label.',
     'Touch hit area': '`hitSlop` draws nothing.',
   },
@@ -62,7 +60,6 @@ const TEXT_EXCEPTIONS: Record<string, Record<string, string>> = {
     Designer: 'Native has no `Select`.',
     'Email me about new features and releases': 'Native has no `Switch`.',
     Engineer: 'Native has no `Select`.',
-    'Form.CheckboxGroup': 'Native has no `CheckboxGroup`.',
     Manager: 'Native has no `Select`.',
     Posts: 'Native has no `CheckboxGroup`.',
     Profile: 'Native has no `CheckboxGroup`.',
@@ -70,29 +67,23 @@ const TEXT_EXCEPTIONS: Record<string, Record<string, string>> = {
     Sections: 'Native has no `CheckboxGroup`.',
     'Select a role': 'Native has no `Select`.',
   },
-  Grid: {
-    'Fills the cell, as without the prop': 'Native has no CSS grid to stretch an item.',
-    'Top: an item fills its cell with flex-1': 'Native has no CSS grid to stretch an item.',
-  },
   Input: { Hover: NO_HOVER },
   InputGroup: { Hover: NO_HOVER },
   Menu: {
     Highlighted: 'Native highlights the item under the finger only: `Pressed`.',
     Left: 'A native menu opens above or below its trigger.',
-    'Left of the trigger': 'A native menu opens above or below its trigger.',
     Pressed: 'The web highlights the item under the pointer: `Highlighted`.',
     Right: 'A native menu opens above or below its trigger.',
-    'Right of the trigger': 'A native menu opens above or below its trigger.',
-    'Right to left, with a submenu open': RIGHT_TO_LEFT,
+    'Right to left': RIGHT_TO_LEFT,
   },
   Popover: {
-    '.0 fixes a bug.': 'A native popover measures the window, not a frame.',
-    Changelog: 'A native popover measures the window, not a frame.',
+    '.0 fixes a bug.': NO_LONG_POPOVER,
+    '30 updates, newest first.': NO_LONG_POPOVER,
+    Changelog: NO_LONG_POPOVER,
     Left: 'A native popover opens above or below its trigger.',
+    'Long content': NO_LONG_POPOVER,
     Right: 'A native popover opens above or below its trigger.',
-    'Taller than the room it has': 'A native popover measures the window, not a frame.',
-    'The content scrolls inside the popover.': 'A native popover measures the window, not a frame.',
-    'Version 1.': 'A native popover measures the window, not a frame.',
+    'Version 1.': NO_LONG_POPOVER,
   },
   RadioCards: {
     Focus: NO_FOCUS_RING,
@@ -199,6 +190,7 @@ function readStory(source: string) {
     const declaration = ts.isVariableStatement(statement)
       ? statement.declarationList.declarations[0]
       : undefined;
+
     const name = declaration?.name.getText() ?? '';
 
     if (name === 'meta') continue;
@@ -239,6 +231,7 @@ describe('stories', () => {
     for (const { component, file, names, title } of stories) {
       const webSource = readFileSync(join(web, file), 'utf8');
       const webNames = storyNames(webSource);
+
       const unmatched = [
         ...names.filter((name) => !webNames.includes(name)),
         ...webNames.filter((name) => !names.includes(name)),
@@ -262,6 +255,7 @@ describe('stories', () => {
     for (const { component, file, source } of stories) {
       const native = readStory(source).texts;
       const webTexts = readStory(readFileSync(join(web, file), 'utf8')).texts;
+
       const unmatched = Object.keys(native)
         .filter((name) => name in webTexts && !(name in (EXCEPTIONS[component] ?? {})))
         .flatMap((name) => [

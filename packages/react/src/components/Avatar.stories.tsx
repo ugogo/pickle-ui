@@ -18,16 +18,12 @@ type StoryDefinition = StoryObj<typeof meta>;
 
 const STATE_ROWS = [
   { key: 'image', label: 'Image' },
-  {
-    description: 'keepMounted on an image that fails to load',
-    key: 'broken',
-    label: 'Fallback',
-  },
+  { key: 'broken', label: 'Fallback' },
 ];
 
 const SHAPE_COLUMNS = [
   { description: 'The default', key: 'round', label: 'Round' },
-  { description: 'rounded-lg on the root', key: 'square', label: 'Square' },
+  { description: 'rounded-lg', key: 'square', label: 'Square' },
 ];
 
 const SIZE_COLUMNS: {
@@ -44,7 +40,7 @@ const SIZE_ROWS = [
   { key: 'single', label: 'Avatar' },
   { key: 'group', label: 'Group' },
   {
-    description: '--avatar-group-ring takes the color of the surface',
+    description: '--avatar-group-ring',
     key: 'card',
     label: 'Group on a surface',
   },

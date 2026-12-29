@@ -31,6 +31,7 @@ const request = () => new Promise((resolve) => setTimeout(resolve, 1000));
 export const FormInDialog: StoryDefinition = {
   render: function InviteDialog() {
     const [isOpen, setOpen] = React.useState(false);
+
     const form = useForm({
       defaultValues: { email: '', role: '' },
       resolver: zodResolver(

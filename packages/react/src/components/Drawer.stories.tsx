@@ -31,49 +31,39 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const SIDE_COLUMNS: {
-  description: string;
+  description?: string;
   key: NonNullable<DrawerProps['side']>;
   label: string;
 }[] = [
-  { description: 'Slides in from the right edge', key: 'right', label: 'Right (default)' },
-  { description: 'side="left" on the root', key: 'left', label: 'Left' },
+  { description: 'The default', key: 'right', label: 'Right' },
+  { key: 'left', label: 'Left' },
 ];
 
 const VARIANT_ROWS: {
-  description: string;
+  description?: string;
   key: NonNullable<DrawerContentProps['variant']>;
   label: string;
 }[] = [
   {
-    description: 'Floats away from the viewport edges',
+    description: 'The default',
     key: 'inset',
-    label: 'Inset (default)',
+    label: 'Inset',
   },
-  {
-    description: 'Docked to its edge, rounded inside',
-    key: 'attached',
-    label: 'Attached',
-  },
-  {
-    description: 'Docked to its edge, square',
-    key: 'straight',
-    label: 'Straight',
-  },
+  { key: 'attached', label: 'Attached' },
+  { key: 'straight', label: 'Straight' },
 ];
 
 const SIZE_ROWS: {
-  description: string;
+  description?: string;
   key: NonNullable<DrawerContentProps['size']>;
   label: string;
 }[] = [
   { description: 'max-w-sm', key: 'sm', label: 'Small' },
-  { description: 'max-w-md', key: 'md', label: 'Medium (default)' },
+  { description: 'max-w-md, the default', key: 'md', label: 'Medium' },
   { description: 'max-w-xl', key: 'lg', label: 'Large' },
 ];
 
-const SIZE_COLUMNS = [
-  { description: 'showCloseButton, no footer', key: 'open', label: 'With close button' },
-];
+const SIZE_COLUMNS = [{ description: 'showCloseButton', key: 'open', label: 'With close button' }];
 
 function NestedDrawer() {
   return (
@@ -83,7 +73,7 @@ function NestedDrawer() {
           <Drawer.Content initialFocus={false} portalProps={{ container }}>
             <Drawer.Header>
               <Drawer.Title>Team members</Drawer.Title>
-              <Drawer.Description>The next drawer opens over this one.</Drawer.Description>
+              <Drawer.Description>Six people can edit this project.</Drawer.Description>
             </Drawer.Header>
             <Drawer modal={false} open>
               <Drawer.Content initialFocus={false} portalProps={{ container }}>
@@ -114,7 +104,7 @@ function NoPanelDrawer() {
           <Drawer.Content initialFocus={false} portalProps={{ container }}>
             <Drawer.Header>
               <Drawer.Title>Release notes</Drawer.Title>
-              <Drawer.Description>The footer is at the end of the text.</Drawer.Description>
+              <Drawer.Description>What changed since January.</Drawer.Description>
             </Drawer.Header>
             <div className="grid gap-2 px-6 pb-6">
               {Array.from({ length: 24 }, (_, index) => (
@@ -245,7 +235,7 @@ export const WithForm: StoryDefinition = {
           >
             <Drawer.Header>
               <Drawer.Title>Edit profile</Drawer.Title>
-              <Drawer.Description>Make changes, then save when you are done.</Drawer.Description>
+              <Drawer.Description>This is how other members see you.</Drawer.Description>
             </Drawer.Header>
             <Drawer.Panel className="space-y-4">
               <Form.Field label="Name" name="name">
@@ -286,13 +276,13 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            Without a Panel, the whole drawer scrolls
+            Without a Panel
           </Text>
           <NoPanelDrawer />
         </div>
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            Nested: the first drawer moves behind the next one
+            Nested
           </Text>
           <NestedDrawer />
         </div>

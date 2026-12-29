@@ -37,7 +37,7 @@ const VARIANT_ROWS: {
 const SCALE_COLUMNS = [
   { key: 'default', label: 'Default' },
   {
-    description: '--text-h1, --text-body and --text-small set on a parent',
+    description: '--text-h1, --text-body, --text-small',
     key: 'custom',
     label: 'Size tokens',
   },
@@ -70,7 +70,7 @@ const FONT_COLUMNS = [
 const FONT_ROWS = [{ key: 'card', label: 'Components' }];
 
 const OVERFLOW_COLUMNS = [
-  { description: 'The default: a word longer than the line breaks', key: 'wrap', label: 'Wraps' },
+  { description: 'The default', key: 'wrap', label: 'Wraps' },
   { description: 'truncate', key: 'truncate', label: 'Truncated' },
 ];
 
@@ -120,7 +120,7 @@ function ScaleCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <div style={column.key === 'custom' ? CUSTOM_SIZES : undefined}>
       <Text variant={row.key as TextVariant}>
-        {row.key === 'code' ? 'npm install pickle-ui' : 'Quick brown fox'}
+        {row.key === 'code' ? 'npm install pickle-ui' : 'Weekly report'}
       </Text>
     </div>
   );
@@ -129,7 +129,7 @@ function ScaleCell({ column, row }: ComponentMatrixCellProps) {
 function ToneCell({ column, row }: ComponentMatrixCellProps) {
   return (
     <Text tone={column.key as TextTone} weight={row.key as NonNullable<TextProps['weight']>}>
-      Sample text
+      Due on Friday
     </Text>
   );
 }

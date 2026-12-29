@@ -41,15 +41,15 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const ALIGN_COLUMNS = [
-  { description: 'Starts with the trigger, the default', key: 'start', label: 'Start' },
-  { description: 'Centered on the trigger', key: 'center', label: 'Center' },
-  { description: 'Ends with the trigger', key: 'end', label: 'End' },
+  { description: 'The default', key: 'start', label: 'Start' },
+  { key: 'center', label: 'Center' },
+  { key: 'end', label: 'End' },
 ];
 
 // No `left` or `right`: a native menu opens above or below its trigger.
 const SIDE_ROWS = [
-  { description: 'Below the trigger, the default', key: 'bottom', label: 'Bottom' },
-  { description: 'Above the trigger', key: 'top', label: 'Top' },
+  { description: 'The default', key: 'bottom', label: 'Bottom' },
+  { key: 'top', label: 'Top' },
 ];
 
 const ITEM_COLUMNS: { key: string; label: string; props: Partial<MenuItemProps> }[] = [
@@ -63,7 +63,7 @@ const ITEM_COLUMNS: { key: string; label: string; props: Partial<MenuItemProps> 
   { key: 'disabled', label: 'Disabled', props: { disabled: true } },
 ];
 
-const ITEM_ROWS = [{ description: 'Every kind of item', key: 'items', label: 'Items' }];
+const ITEM_ROWS = [{ key: 'items', label: 'Items' }];
 
 function LongLabelMenu() {
   return (
@@ -304,7 +304,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <View className="gap-3">
           <Text tone="muted" variant="small">
-            A label too long for its row
+            Long label
           </Text>
           <LongLabelMenu />
         </View>

@@ -56,9 +56,7 @@ const SIZE_COLUMNS: { description: string; key: BadgeSize; label: string }[] = [
   { description: '28px, 14px text', key: 'lg', label: 'Large' },
 ];
 
-const OVERFLOW_ROWS = [
-  { description: 'Cut at the width of its container', key: 'long', label: 'Long text' },
-];
+const OVERFLOW_ROWS = [{ key: 'long', label: 'Long text' }];
 
 function BadgeCell({ column, row }: ComponentMatrixCellProps) {
   return (

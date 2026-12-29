@@ -17,30 +17,55 @@ type Position = NonNullable<ToastProviderProps['position']>;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const TYPE_ROWS = [
-  { description: 'No type: no icon', key: 'default', label: 'Default' },
-  { description: 'type: "success"', key: 'success', label: 'Success' },
-  { description: 'type: "error"', key: 'error', label: 'Error' },
-  { description: 'type: "warning"', key: 'warning', label: 'Warning' },
-  { description: 'type: "info"', key: 'info', label: 'Info' },
-  { description: 'type: "loading", what promise() shows first', key: 'loading', label: 'Loading' },
+  { description: 'No type', key: 'default', label: 'Default' },
+  { key: 'success', label: 'Success' },
+  { key: 'error', label: 'Error' },
+  { key: 'warning', label: 'Warning' },
+  { key: 'info', label: 'Info' },
+  { key: 'loading', label: 'Loading' },
 ];
 
 const CONTENT_COLUMNS = [
-  { description: 'title alone', key: 'title', label: 'Title' },
-  { description: 'title and description', key: 'description', label: 'Description' },
-  { description: 'actionProps adds a button', key: 'action', label: 'Action' },
+  { key: 'title', label: 'Title' },
+  { key: 'description', label: 'Description' },
+  { description: 'actionProps', key: 'action', label: 'Action' },
 ];
 
 const VERTICAL_COLUMNS = [
-  { description: 'Swipe up to dismiss', key: 'top', label: 'Top' },
-  { description: 'Swipe down to dismiss', key: 'bottom', label: 'Bottom' },
+  { key: 'top', label: 'Top' },
+  { description: 'The default', key: 'bottom', label: 'Bottom' },
 ];
 
 const HORIZONTAL_ROWS = [
-  { description: 'Also swipes left', key: 'left', label: 'Left' },
-  { description: 'Swipes up or down only', key: 'center', label: 'Center' },
-  { description: 'Also swipes right. bottom-right is the default', key: 'right', label: 'Right' },
+  { key: 'left', label: 'Left' },
+  { key: 'center', label: 'Center' },
+  { description: 'The default', key: 'right', label: 'Right' },
 ];
+
+const CONTENT: Record<string, { action: string; description: string; title: string }> = {
+  default: {
+    action: 'Open',
+    description: 'Anyone with the link can view it.',
+    title: 'Link copied',
+  },
+  error: {
+    action: 'Retry',
+    description: 'Check your connection.',
+    title: 'Could not save',
+  },
+  info: {
+    action: 'Reload',
+    description: 'Version 1.5 is ready.',
+    title: 'Update available',
+  },
+  loading: { action: 'Cancel', description: '12 of 48 done.', title: 'Uploading photos' },
+  success: { action: 'Undo', description: 'Your profile is up to date.', title: 'Changes saved' },
+  warning: {
+    action: 'Upgrade',
+    description: '1 GB left.',
+    title: 'Storage low',
+  },
+};
 
 type ToastOptions = Parameters<typeof Toast.manager.add>[0];
 
@@ -96,13 +121,15 @@ function PositionCell({ column, row }: ComponentMatrixCellProps) {
 }
 
 function TypeCell({ column, row }: ComponentMatrixCellProps) {
+  const { action, description, title } = CONTENT[row.key];
+
   return (
     <OpenToast
-      actionProps={column.key === 'action' ? { children: 'Undo' } : undefined}
+      actionProps={column.key === 'action' ? { children: action } : undefined}
       className="h-28"
-      description={column.key === 'title' ? undefined : 'Your changes have been saved.'}
+      description={column.key === 'title' ? undefined : description}
       label={`${row.label}, ${column.label}`}
-      title={`${row.label} toast`}
+      title={title}
       type={row.key === 'default' ? undefined : row.key}
     />
   );

@@ -25,7 +25,7 @@ const MODE_ROWS = [
   { key: 'range', label: 'Range' },
   { key: 'labeled', label: 'With label' },
   { key: 'hover', label: 'Hover' },
-  { description: 'Keyboard focus on the thumb', key: 'focus', label: 'Focus' },
+  { key: 'focus', label: 'Focus' },
   { key: 'disabled', label: 'Disabled' },
 ];
 
@@ -113,29 +113,17 @@ export const Review: StoryDefinition = {
         <Story.Anatomy
           legend={[
             {
-              description: (
-                <>
-                  The <code>slider-control</code> padding. The visible track stays thin, but the
-                  grabbable region extends above and below it.
-                </>
-              ),
               swatchClassName: 'bg-sky-500/15 outline outline-sky-500/40 outline-dashed',
               title: 'Bar hit area',
             },
             {
-              description: (
-                <>
-                  A <code>::before</code> pseudo-element inset around the thumb, enlarging the grab
-                  target without changing its visual size.
-                </>
-              ),
               swatchClassName: cn(hitAreaClassName, 'rounded-full'),
               title: 'Thumb hit area',
             },
           ]}
         >
           <Slider
-            aria-label="anatomy"
+            aria-label="Volume"
             className={cn(
               'w-full max-w-lg',
               '[&_[data-slot=slider-control]]:rounded-md',

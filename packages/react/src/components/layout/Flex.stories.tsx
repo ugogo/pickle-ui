@@ -22,10 +22,10 @@ const ALIGN_COLUMNS = [
 ];
 
 const JUSTIFY_ROWS = [
-  { description: 'justify="start", as without the prop', key: 'start', label: 'Start' },
+  { description: 'justify="start"', key: 'start', label: 'Start' },
   { description: 'justify="center"', key: 'center', label: 'Center' },
   { description: 'justify="between"', key: 'between', label: 'Between' },
-  { description: 'direction="column": align runs across', key: 'column', label: 'Column' },
+  { description: 'direction="column"', key: 'column', label: 'Column' },
 ];
 
 /** Three boxes of different sizes, so that each alignment draws differently. */

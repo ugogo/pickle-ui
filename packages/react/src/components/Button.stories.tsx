@@ -58,12 +58,8 @@ const SIZE_COLUMNS = [
 
 const CONTENT_ROWS = [
   { key: 'text', label: 'Text' },
-  { description: 'The icon side loses 4px of padding', key: 'with-icon', label: 'Icon and text' },
-  {
-    description: 'The icon side loses 4px of padding',
-    key: 'trailing-icon',
-    label: 'Text and icon',
-  },
+  { key: 'with-icon', label: 'Icon and text' },
+  { key: 'trailing-icon', label: 'Text and icon' },
   {
     description: 'size="icon"',
     key: 'icon',
@@ -76,9 +72,7 @@ const BADGE_COLUMNS = [
   { key: 'loading', label: 'Loading' },
 ];
 
-const BADGE_ROWS = [
-  { description: 'Its own colors hide too', key: 'with-badge', label: 'With a badge' },
-];
+const BADGE_ROWS = [{ key: 'with-badge', label: 'With a badge' }];
 
 type ButtonSize = NonNullable<ButtonProps['size']>;
 
@@ -129,7 +123,7 @@ function ButtonStateCell({
 }: ComponentMatrixCellProps<typeof STATE_COLUMNS, typeof VARIANT_ROWS>) {
   return (
     <Button variant={row.key} {...column.props}>
-      Button
+      Save
     </Button>
   );
 }
@@ -166,7 +160,7 @@ export const AsLink: StoryDefinition = {
       </Button>
       <Button render={<a href="#signup" />}>Create account</Button>
       <Button disabled render={<a href="#billing" />} variant="outline">
-        Billing (disabled)
+        Billing
       </Button>
     </div>
   ),
@@ -189,8 +183,6 @@ export const Review: StoryDefinition = {
         <Story.Anatomy
           legend={[
             {
-              description:
-                'On touch screens, an ::after pseudo-element grows every button to at least 44px, centered on it, without changing its visual size. Drawn here on any pointer.',
               swatchClassName: hitAreaClassName,
               title: 'Touch hit area',
             },

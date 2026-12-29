@@ -165,7 +165,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <View className="gap-3">
           <Text tone="muted" variant="small">
-            Text without a space to break at
+            Long word
           </Text>
           <LongWordPopover />
         </View>

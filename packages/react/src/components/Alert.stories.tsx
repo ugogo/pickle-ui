@@ -27,15 +27,15 @@ export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
 const CONTENT_COLUMNS = [
-  { description: 'Icon, title and description', key: 'description', label: 'With description' },
-  { description: 'Icon and title', key: 'title', label: 'Title only' },
-  { description: 'Title and description', key: 'no-icon', label: 'Without icon' },
-  { description: 'Under the text, in a narrow alert', key: 'action', label: 'With action' },
+  { key: 'description', label: 'With description' },
+  { key: 'title', label: 'Title only' },
+  { key: 'no-icon', label: 'Without icon' },
+  { key: 'action', label: 'With action' },
 ];
 
 const WIDTH_COLUMNS = [
-  { description: '280px: the action goes under the text', key: 'w-70', label: 'Narrow' },
-  { description: '416px: the action goes beside it', key: 'w-104', label: 'Wide' },
+  { description: '280px', key: 'w-70', label: 'Narrow' },
+  { description: '416px', key: 'w-104', label: 'Wide' },
 ];
 
 const WIDTH_ROWS = [
@@ -54,9 +54,9 @@ const VARIANT_ROWS = [
 const CONTENT: Record<string, { description: string; icon: typeof IconInfoCircle; title: string }> =
   {
     default: {
-      description: 'You can add components to your app using the CLI.',
+      description: 'The dashboard is offline on Sunday from 2 to 4 AM.',
       icon: IconTerminal2,
-      title: 'Heads up!',
+      title: 'Scheduled maintenance',
     },
     destructive: {
       description: 'We could not reach the server. Check your connection.',
@@ -157,7 +157,7 @@ export const Review: StoryDefinition = {
           cellWidth="28rem"
           columns={WIDTH_COLUMNS}
           rows={WIDTH_ROWS}
-          title="Action, by the width of the alert"
+          title="Widths"
         />
       </Story.Section>
     </Story.Layout>

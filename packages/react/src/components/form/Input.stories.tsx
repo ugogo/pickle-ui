@@ -37,13 +37,7 @@ const TYPE_ROWS = [
   { key: 'invalid', label: 'Invalid' },
 ];
 
-const SIZE_ROWS = [
-  {
-    description: 'Matches the Button of the same size',
-    key: 'with-button',
-    label: 'With button',
-  },
-];
+const SIZE_ROWS = [{ key: 'with-button', label: 'With button' }];
 
 function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const isInvalid = row.key === 'invalid';
@@ -53,9 +47,9 @@ function InputMatrixCell({ column, row }: ComponentMatrixCellProps) {
       aria-invalid={isInvalid || undefined}
       aria-label={`${row.label} ${column.label}`}
       className={STATE_CLASS_NAMES[column.key]}
-      defaultValue={['filled', 'focus', 'hover'].includes(column.key) ? 'Pickle UI' : undefined}
+      defaultValue={['filled', 'focus', 'hover'].includes(column.key) ? 'Ada Lovelace' : undefined}
       disabled={column.key === 'disabled'}
-      placeholder={isInvalid ? 'Check this value' : row.label}
+      placeholder={row.key === 'password' ? 'Password' : 'Full name'}
       type={isInvalid ? 'text' : row.key}
     />
   );

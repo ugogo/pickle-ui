@@ -33,7 +33,7 @@ const SIZE_ROWS = [
   { key: 'sm', label: 'Small' },
   { key: 'md', label: 'Medium' },
   { key: 'lg', label: 'Large' },
-  { description: 'At the default size', key: 'invalid', label: 'Invalid' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
@@ -46,7 +46,7 @@ function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
       className={STATE_CLASS_NAMES[column.key]}
       defaultValue={
         ['filled', 'focus', 'hover'].includes(column.key)
-          ? 'Pickle UI grows this field with its content, line after line.'
+          ? 'Can we move the review to Thursday? Grace is out on Wednesday.'
           : undefined
       }
       disabled={column.key === 'disabled'}

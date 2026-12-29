@@ -67,7 +67,7 @@ export const SnapPoints: StoryDefinition = {
       <BottomSheet.Content>
         <BottomSheet.Header>
           <BottomSheet.Title>Activity</BottomSheet.Title>
-          <BottomSheet.Description>Drag up to see all 24 deployments.</BottomSheet.Description>
+          <BottomSheet.Description>The last 24 deployments.</BottomSheet.Description>
         </BottomSheet.Header>
         <BottomSheet.Panel contentContainerClassName="gap-2">
           {Array.from({ length: 24 }, (_, index) => (
@@ -121,9 +121,7 @@ export const WithForm: StoryDefinition = {
           >
             <BottomSheet.Header>
               <BottomSheet.Title>Edit profile</BottomSheet.Title>
-              <BottomSheet.Description>
-                Make changes, then save when you are done.
-              </BottomSheet.Description>
+              <BottomSheet.Description>This is how other members see you.</BottomSheet.Description>
             </BottomSheet.Header>
             <BottomSheet.Panel contentContainerClassName="gap-4">
               <Form.Field label="Name" name="name">

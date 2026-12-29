@@ -25,7 +25,7 @@ const STATE_COLUMNS = [
   { key: '50', label: '50%' },
   { key: '100', label: 'Complete' },
   {
-    description: 'value={null}, while the duration is unknown',
+    description: 'value={null}',
     key: 'indeterminate',
     label: 'Indeterminate',
   },

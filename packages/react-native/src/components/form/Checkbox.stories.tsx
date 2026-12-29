@@ -33,10 +33,10 @@ const STATE_COLUMNS: {
 ];
 
 const CONTENT_ROWS = [
-  { description: 'size="sm"', key: 'sm', label: 'Small' },
-  { description: 'size="md", the default', key: 'md', label: 'Medium' },
-  { description: 'At the default size', key: 'label', label: 'With a label' },
-  { description: 'At the default size', key: 'invalid', label: 'Invalid' },
+  { key: 'sm', label: 'Small' },
+  { description: 'The default', key: 'md', label: 'Medium' },
+  { key: 'label', label: 'With a label' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 function CheckboxCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
@@ -108,8 +108,8 @@ export const Review: StoryDefinition = {
       </Story.Section>
       <Story.Section title="Edge cases">
         <YStack className="max-w-60" gap={3}>
-          <Checkbox label="A label that wraps keeps its control on its first line" />
-          <Checkbox label="A label that wraps keeps its control on its first line" size="sm" />
+          <Checkbox label="Send me a weekly summary of the changes in my projects" />
+          <Checkbox label="Send me a weekly summary of the changes in my projects" size="sm" />
         </YStack>
       </Story.Section>
     </Story.Layout>

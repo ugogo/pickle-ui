@@ -33,26 +33,18 @@ export default meta;
 type StoryDefinition = StoryObj;
 
 const CASE_COLUMNS: {
-  description: string;
   key: string;
   label: string;
   props: Partial<FormFieldProps>;
 }[] = [
-  { description: 'Label and control', key: 'default', label: 'Default', props: {} },
+  { key: 'default', label: 'Default', props: {} },
+  { key: 'description', label: 'Description', props: { description: 'Shown on your profile.' } },
   {
-    description: 'Help text under the control',
-    key: 'description',
-    label: 'Description',
-    props: { description: 'Shown on your profile.' },
-  },
-  {
-    description: 'error, under the description, which stays',
     key: 'error',
     label: 'Error',
     props: { description: 'Shown on your profile.', error: 'Fix this before you save.' },
   },
   {
-    description: 'Fades the label and the control',
     key: 'disabled',
     label: 'Disabled',
     props: { description: 'Shown on your profile.', disabled: true },
@@ -60,9 +52,9 @@ const CASE_COLUMNS: {
 ];
 
 const CONTROL_ROWS = [
-  { description: 'Form.Input', key: 'input', label: 'Input' },
-  { description: 'Form.Textarea', key: 'textarea', label: 'Textarea' },
-  { description: 'Form.RadioGroup', key: 'radio-group', label: 'Radio group' },
+  { key: 'input', label: 'Input' },
+  { key: 'textarea', label: 'Textarea' },
+  { key: 'radio-group', label: 'Radio group' },
 ];
 
 const FIELDS: Record<string, { label: string; value: string }> = {
@@ -119,6 +111,7 @@ export const Default: StoryDefinition = {
       terms: z.boolean().refine(Boolean, 'Accept the terms to continue.'),
       username: z.string().trim().min(1, 'Enter a username.'),
     });
+
     const form = useForm<z.infer<typeof schema>>({
       defaultValues: {
         bio: '',
@@ -133,6 +126,7 @@ export const Default: StoryDefinition = {
       },
       resolver: zodResolver(schema),
     });
+
     const { errors } = form.formState;
 
     return (
@@ -225,17 +219,13 @@ export const SlowSubmit: StoryDefinition = {
           await new Promise((resolve) => setTimeout(resolve, 2000));
         }}
       >
-        <Form.Field
-          description="Press return twice: one submit is sent."
-          label="List name"
-          name="name"
-        >
+        <Form.Field description="Shown in the sidebar." label="List name" name="name">
           <Form.Input />
         </Form.Field>
         <Form.Button className="self-start" loading={form.formState.isSubmitting}>
           Create
         </Form.Button>
-        <Text tone="muted">Submits sent: {submits}</Text>
+        <Text tone="muted">Lists created: {submits}</Text>
       </Form>
     );
   },

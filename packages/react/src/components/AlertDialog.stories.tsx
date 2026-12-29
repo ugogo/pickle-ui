@@ -25,9 +25,7 @@ const meta = {
 export default meta;
 type StoryDefinition = StoryObj<typeof meta>;
 
-const OPEN_COLUMNS = [
-  { description: 'In a frame that stands for the screen', key: 'open', label: 'Open' },
-];
+const OPEN_COLUMNS = [{ key: 'open', label: 'Open' }];
 
 const SIZE_ROWS: {
   description: string;
@@ -40,16 +38,8 @@ const SIZE_ROWS: {
 ];
 
 const CONTENT_ROWS = [
-  {
-    description: 'Title wraps onto several lines',
-    key: 'long',
-    label: 'Long title',
-  },
-  {
-    description: 'Destructive action button',
-    key: 'destructive',
-    label: 'Destructive',
-  },
+  { key: 'long', label: 'Long title' },
+  { key: 'destructive', label: 'Destructive' },
 ];
 
 const CONTENT: Record<string, { action: string; description: string; title: string }> = {
@@ -203,7 +193,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <div className="grid gap-3">
           <Text tone="muted" variant="small">
-            Taller than the screen: it scrolls
+            Long content
           </Text>
           <OpenAlertDialog content="overflow" />
         </div>

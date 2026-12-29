@@ -36,20 +36,12 @@ const STATE_COLUMNS = [
 ];
 
 const PATTERN_ROWS = [
-  { description: 'Leading icon addon', key: 'search', label: 'Search' },
-  {
-    description: 'Trailing visibility toggle',
-    key: 'password',
-    label: 'Password',
-  },
-  { description: 'Trailing text addon', key: 'domain', label: 'Domain' },
+  { key: 'search', label: 'Search' },
+  { key: 'password', label: 'Password' },
+  { key: 'domain', label: 'Domain' },
   { description: 'align="block-start"', key: 'block-start', label: 'Block start' },
-  {
-    description: 'InputGroup.Textarea with a block-end addon',
-    key: 'textarea',
-    label: 'Textarea',
-  },
-  { description: 'On the search input', key: 'invalid', label: 'Invalid' },
+  { key: 'textarea', label: 'Textarea' },
+  { key: 'invalid', label: 'Invalid' },
 ];
 
 const SIZE_COLUMNS = [
@@ -58,7 +50,7 @@ const SIZE_COLUMNS = [
   { key: 'lg', label: 'Large' },
 ];
 
-const SIZE_ROWS = [{ description: 'size on InputGroup.Input', key: 'search', label: 'Search' }];
+const SIZE_ROWS = [{ key: 'search', label: 'Search' }];
 
 function InputGroupMatrixCell({ column, row }: ComponentMatrixCellProps) {
   const inputProps = {
@@ -215,6 +207,7 @@ export const WithTextarea: StoryDefinition = {
 export const InForm: StoryDefinition = {
   render: () => {
     const [isVisible, setVisible] = React.useState(false);
+
     const form = useForm({
       defaultValues: { password: '' },
       resolver: zodResolver(
@@ -265,7 +258,7 @@ export const Review: StoryDefinition = {
       <Story.Section title="Edge cases">
         <YStack gap={3}>
           <Text tone="muted" variant="small">
-            An addon wider than the room it has
+            Long addon
           </Text>
           <LongAddons />
         </YStack>

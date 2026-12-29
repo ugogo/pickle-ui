@@ -95,16 +95,16 @@ export const Default: StoryDefinition = {
         </Tabs.Tab>
       </Tabs.List>
       <Tabs.Panel value="overview">
-        <Text tone="muted">The overview panel.</Text>
+        <Text tone="muted">Three projects are on track for June.</Text>
       </Tabs.Panel>
       <Tabs.Panel value="activity">
-        <Text tone="muted">The activity panel.</Text>
+        <Text tone="muted">Grace deployed version 1.4 an hour ago.</Text>
       </Tabs.Panel>
       <Tabs.Panel value="members">
-        <Text tone="muted">The members panel.</Text>
+        <Text tone="muted">Ada, Alan, Grace and Linus can edit this project.</Text>
       </Tabs.Panel>
       <Tabs.Panel value="settings">
-        <Text tone="muted">The settings panel.</Text>
+        <Text tone="muted">Only admins can change the settings.</Text>
       </Tabs.Panel>
     </Tabs>
   ),
@@ -122,10 +122,10 @@ export const Controlled: StoryDefinition = {
             <Tabs.Tab value="activity">Activity</Tabs.Tab>
           </Tabs.List>
           <Tabs.Panel value="overview">
-            <Text tone="muted">The overview panel.</Text>
+            <Text tone="muted">Three projects are on track for June.</Text>
           </Tabs.Panel>
           <Tabs.Panel value="activity">
-            <Text tone="muted">The activity panel.</Text>
+            <Text tone="muted">Grace deployed version 1.4 an hour ago.</Text>
           </Tabs.Panel>
         </Tabs>
         <Text variant="small">Selected: {tab}</Text>
@@ -149,13 +149,13 @@ export const Vertical: StoryDefinition = {
         </Tabs.Tab>
       </Tabs.List>
       <Tabs.Panel value="overview">
-        <Text tone="muted">The overview panel.</Text>
+        <Text tone="muted">Three projects are on track for June.</Text>
       </Tabs.Panel>
       <Tabs.Panel value="activity">
-        <Text tone="muted">The activity panel.</Text>
+        <Text tone="muted">Grace deployed version 1.4 an hour ago.</Text>
       </Tabs.Panel>
       <Tabs.Panel value="members">
-        <Text tone="muted">The members panel.</Text>
+        <Text tone="muted">Ada, Alan, Grace and Linus can edit this project.</Text>
       </Tabs.Panel>
     </Tabs>
   ),
