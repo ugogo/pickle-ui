@@ -5,6 +5,8 @@ import { type BlurEvent, type TextInput, type TextInputInstance } from 'react-na
 import { composeRefs } from '../../lib/compose-refs';
 
 export type FormFieldContextValue = {
+  /** Disables the field's controls and fades its label. */
+  disabled: boolean;
   /**
    * The field's text inputs, in order: its label focuses the first one. An input
    * that detaches leaves `null`, so a re-render keeps its place.
@@ -125,7 +127,7 @@ export function useFieldValue(props: {
   const controller = useController({ control, defaultValue: props.defaultValue, name });
 
   return {
-    disabled: props.disabled || controller.field.disabled,
+    disabled: props.disabled || field?.disabled || controller.field.disabled,
     field: controller.field,
     invalid: controller.fieldState.invalid || Boolean(field?.invalid),
   };

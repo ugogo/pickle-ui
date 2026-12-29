@@ -51,6 +51,12 @@ const CASE_COLUMNS: {
     label: 'Error',
     props: { description: 'Shown on your profile.', error: 'Fix this before you save.' },
   },
+  {
+    description: 'Fades the label and the control',
+    key: 'disabled',
+    label: 'Disabled',
+    props: { description: 'Shown on your profile.', disabled: true },
+  },
 ];
 
 const CONTROL_ROWS = [
@@ -225,7 +231,7 @@ export const SlowSubmit: StoryDefinition = {
 export const Review: StoryDefinition = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Story.Layout className="max-w-5xl" title="Form">
+    <Story.Layout className="max-w-6xl" title="Form">
       <Story.Section title="Variants and states">
         <Story.Matrix
           Cell={FieldMatrixCell}

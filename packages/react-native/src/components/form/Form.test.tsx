@@ -497,8 +497,21 @@ describe('Form', () => {
     expect(screen.getByText('Required')).toBeOnTheScreen();
   });
 
-  it('disables every control of a disabled form', async () => {
-    await render(<ControlsForm options={{ disabled: true }} />);
+  it.each([
+    ['form', { options: { disabled: true } }],
+    ['field', { disabled: true }],
+  ])('disables every control of a disabled %s, and fades its label', async (_, props) => {
+    await render(<ControlsForm label="Label" {...props} />);
+
+    for (const label of screen.getAllByText('Label')) {
+      expect(label).toHaveProp('className', expect.stringContaining('opacity-disabled'));
+    }
+
+    // Its row fades it already.
+    expect(screen.getByText('Checkbox')).not.toHaveProp(
+      'className',
+      expect.stringContaining('opacity-disabled'),
+    );
 
     for (const testID of ['input', 'textarea', 'group-input']) {
       expect(screen.getByTestId(testID)).toHaveProp('editable', false);

@@ -7,13 +7,15 @@ import { cn } from '../../lib/cn';
 import { FormFieldContext, type FormFieldContextValue, useFormMethods } from './Form.context';
 import { FormDescription } from './FormDescription';
 import { FormError } from './FormError';
-import { FormLabel } from './FormLabel';
+import { FormFieldLabel } from './FormLabel';
 
 const styles = formStyles();
 
 export type FormFieldProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
   children: ReactNode;
   description?: ReactNode;
+  /** Disables the field's controls, and fades its label with them. */
+  disabled?: boolean;
   /** Replaces the error message React Hook Form holds for the field. */
   error?: ReactNode;
   /**
@@ -32,6 +34,7 @@ export function FormField({
   children,
   className,
   description,
+  disabled = false,
   error,
   label,
   name,
@@ -40,12 +43,12 @@ export function FormField({
   const { control } = useFormMethods();
   // `getFieldState` would also subscribe to the dirty, touched and validating
   // states, and React Hook Form sends the last one to every field.
-  const { errors } = useFormState({
+  const formState = useFormState({
     control,
     disabled: !name,
     name,
   });
-  const errorMessage = error || getErrorMessage(name && get(errors, name));
+  const errorMessage = error || getErrorMessage(name && get(formState.errors, name));
   const labelId = useId();
   const labelProps = label
     ? {
@@ -54,20 +57,30 @@ export function FormField({
       }
     : undefined;
   const [inputs] = useState<FormFieldContextValue['inputs']>(() => new Map());
+  const context = {
+    disabled: disabled || formState.disabled,
+    inputs,
+    invalid: Boolean(error),
+    labelProps,
+    name,
+  };
 
   return (
-    <View className={cn(styles.field(), className)} {...props}>
-      {label ? (
-        <FormLabel nativeID={labelId} onPress={() => [...inputs.values()].find(Boolean)?.focus()}>
-          {label}
-        </FormLabel>
-      ) : null}
-      <FormFieldContext value={{ inputs, invalid: Boolean(error), labelProps, name }}>
+    <FormFieldContext value={context}>
+      <View className={cn(styles.field(), className)} {...props}>
+        {label ? (
+          <FormFieldLabel
+            nativeID={labelId}
+            onPress={() => [...inputs.values()].find(Boolean)?.focus()}
+          >
+            {label}
+          </FormFieldLabel>
+        ) : null}
         {children}
-      </FormFieldContext>
-      {description ? <FormDescription>{description}</FormDescription> : null}
-      {errorMessage ? <FormError>{errorMessage}</FormError> : null}
-    </View>
+        {description ? <FormDescription>{description}</FormDescription> : null}
+        {errorMessage ? <FormError>{errorMessage}</FormError> : null}
+      </View>
+    </FormFieldContext>
   );
 }
 

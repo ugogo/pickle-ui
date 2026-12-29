@@ -10,7 +10,7 @@ import { FormError, type FormErrorProps } from './FormError';
 import { FormField, type FormFieldProps } from './FormField';
 import { FormInput, type FormInputProps } from './FormInput';
 import { FormInputGroup, type FormInputGroupProps } from './FormInputGroup';
-import { FormLabel, type FormLabelProps } from './FormLabel';
+import { FormFieldLabel, type FormLabelProps } from './FormLabel';
 import { FormRadioCards, type FormRadioCardsProps } from './FormRadioCards';
 import { FormRadioGroup, type FormRadioGroupProps } from './FormRadioGroup';
 import { type FormProps, FormRoot } from './FormRoot';
@@ -39,7 +39,7 @@ const Form = Object.assign(FormRoot, {
   Field: FormField,
   Input: FormInput,
   InputGroup: FormInputGroup,
-  Label: FormLabel,
+  Label: FormFieldLabel,
   RadioCards: FormRadioCards,
   RadioGroup: FormRadioGroup,
   Textarea: FormTextarea,
