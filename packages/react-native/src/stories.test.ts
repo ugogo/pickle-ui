@@ -14,7 +14,7 @@ const EXCEPTIONS: Record<string, Record<string, string>> = {
   Button: { AsLink: 'Native has no `render`.' },
   Card: {
     AsLink: 'Native has no `render`.',
-    Review: 'Native has no hover, all the web one draws.',
+    Review: 'Native has no hover and no `size` on the title, all the web one draws.',
   },
   Form: {
     Fieldsets: 'Native has no `Form.Fieldset`.',

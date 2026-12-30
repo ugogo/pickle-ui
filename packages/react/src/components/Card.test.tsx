@@ -38,4 +38,26 @@ describe('Card', () => {
     expect(description).toHaveAttribute('data-tone', 'muted');
     expect(description).toHaveAttribute('data-weight', 'bold');
   });
+
+  it('keeps a small title a heading, and lets a class change its size', () => {
+    render(
+      <Card>
+        <Card.Title>Account</Card.Title>
+        <Card.Title size="sm">Notifications</Card.Title>
+        <Card.Title className="text-lg" size="sm">
+          Privacy
+        </Card.Title>
+      </Card>,
+    );
+
+    const medium = screen.getByRole('heading', { level: 3, name: 'Account' });
+    const small = screen.getByRole('heading', { level: 3, name: 'Notifications' });
+
+    expect(medium).toHaveAttribute('data-size', 'md');
+    expect(medium).toHaveClass('text-h3');
+    expect(small).toHaveAttribute('data-size', 'sm');
+    expect(small).toHaveClass('text-sm', 'font-semibold');
+    expect(small).not.toHaveClass('text-h3');
+    expect(screen.getByRole('heading', { name: 'Privacy' })).not.toHaveClass('text-sm');
+  });
 });
