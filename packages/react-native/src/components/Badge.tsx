@@ -11,6 +11,10 @@ const badge = tv({
   slots: {
     label: 'shrink font-sans',
   },
+  variants: {
+    // The web's dark fill is opaque.
+    variant: { outline: { base: 'dark:bg-input/32' } },
+  },
 });
 
 export type BadgeIconProps = IconProps;

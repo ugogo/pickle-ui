@@ -20,7 +20,7 @@ export const badgeStyles = tv({
       default: { base: 'bg-primary', label: 'text-primary-foreground' },
       error: { base: 'bg-destructive-subtle', label: 'text-destructive-subtle-foreground' },
       info: { base: 'bg-info-subtle', label: 'text-info-subtle-foreground' },
-      outline: { base: 'border-input bg-background dark:bg-input/32', label: 'text-foreground' },
+      outline: { base: 'border-input bg-background', label: 'text-foreground' },
       secondary: { base: 'bg-secondary', label: 'text-secondary-foreground' },
       success: { base: 'bg-success-subtle', label: 'text-success-subtle-foreground' },
       warning: { base: 'bg-warning-subtle', label: 'text-warning-subtle-foreground' },

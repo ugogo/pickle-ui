@@ -73,8 +73,8 @@ text on it, which also works as colored text on a neutral surface.
 | Token                                               | Used for                                                                                                               |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `--background`, `--foreground`                      | Page background and default text.                                                                                      |
-| `--card`, `--card-foreground`                       | `Card` surface and text.                                                                                               |
-| `--popover`, `--popover-foreground`                 | Floating surfaces: `Popover`, `Select`, `Autocomplete`, outline buttons.                                               |
+| `--card`, `--card-foreground`                       | `Card` surface and text, and the outline buttons and badges in dark mode.                                              |
+| `--popover`, `--popover-foreground`                 | Floating surfaces: `Popover`, `Select`, `Autocomplete`, and the outline buttons in light mode.                         |
 | `--primary`, `--primary-foreground`                 | Solid primary actions and the text on them.                                                                            |
 | `--secondary`, `--secondary-foreground`             | Secondary buttons and badges.                                                                                          |
 | `--muted`, `--muted-foreground`                     | Subdued backgrounds and secondary text.                                                                                |

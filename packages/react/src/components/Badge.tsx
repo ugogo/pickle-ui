@@ -22,6 +22,14 @@ const badge = tv({
     ],
     text: 'truncate',
   },
+  variants: {
+    variant: {
+      // Opaque, as `Button`'s.
+      outline: {
+        base: 'dark:bg-[color-mix(in_srgb,var(--color-card)_97.5%,var(--color-foreground))]',
+      },
+    },
+  },
 });
 
 export type BadgeIconProps = IconProps;
