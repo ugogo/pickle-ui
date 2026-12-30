@@ -5,6 +5,7 @@ import { useFieldArray, useForm } from 'react-hook-form';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod/v4';
 
+import { Toggle } from '../Toggle';
 import { Checkbox } from './Checkbox';
 import { Form } from './Form';
 import { RadioGroup } from './RadioGroup';
@@ -622,9 +623,11 @@ describe('Form', () => {
       <Form.Select key="select" value="a" />,
       // The value a checked switch submits, not its state.
       <Form.Switch key="switch" value="yes" />,
+      // @ts-expect-error the form holds it
+      <Form.ToggleGroup key="toggle-group" value={['a']} />,
     ];
 
-    expect(props).toHaveLength(8);
+    expect(props).toHaveLength(9);
   });
 
   describe('Form.Fieldset', () => {
@@ -1218,6 +1221,129 @@ describe('Form', () => {
 
       fireEvent.click(screen.getByRole('button', { name: 'Focus' }));
       await waitFor(() => expect(screen.getByRole('checkbox', { name: 'Next.js' })).toHaveFocus());
+    });
+  });
+
+  describe('Form.ToggleGroup', () => {
+    type TextValues = { alignment: string; styles: string[] };
+
+    function TextForm({
+      alignment = 'left',
+      disabled,
+      onSubmit,
+      required,
+    }: {
+      alignment?: string;
+      disabled?: boolean;
+      onSubmit?: (values: TextValues) => void;
+      required?: boolean;
+    }) {
+      const form = useForm<TextValues>({ defaultValues: { alignment, styles: ['bold'] } });
+
+      return (
+        <Form form={form} onSubmit={onSubmit}>
+          <Form.Field
+            description="For every page."
+            disabled={disabled}
+            label="Alignment"
+            name="alignment"
+          >
+            <Form.ToggleGroup required={required}>
+              <Toggle value="left">Left</Toggle>
+              <Toggle value="right">Right</Toggle>
+            </Form.ToggleGroup>
+          </Form.Field>
+          <Form.ToggleGroup aria-label="Styles" multiple name="styles">
+            <Toggle value="bold">Bold</Toggle>
+            <Toggle value="italic">Italic</Toggle>
+          </Form.ToggleGroup>
+          <button
+            onClick={() => form.setError('alignment', { message: 'Pick one.' })}
+            type="button"
+          >
+            Fail
+          </button>
+          <button onClick={() => form.setFocus('alignment')} type="button">
+            Focus
+          </button>
+          <Form.Button type="submit">Submit</Form.Button>
+        </Form>
+      );
+    }
+
+    it('takes its name and description from the field, and its state from the form', () => {
+      render(<TextForm />);
+
+      const group = screen.getByRole('group', { name: 'Alignment' });
+
+      expect(group).toHaveAccessibleDescription('For every page.');
+      expect(group).toHaveAttribute('data-slot', 'toggle-group');
+      expect(within(group).getByRole('button', { name: 'Left' })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(within(group).getByRole('button', { name: 'Right' })).toHaveAttribute(
+        'aria-pressed',
+        'false',
+      );
+    });
+
+    it('submits the value itself, or an array with `multiple`', async () => {
+      const handleSubmit = vi.fn();
+      render(<TextForm onSubmit={handleSubmit} />);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Right' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Italic' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+
+      await waitFor(() => {
+        expect(handleSubmit).toHaveBeenLastCalledWith(
+          { alignment: 'right', styles: ['bold', 'italic'] },
+          expect.anything(),
+        );
+      });
+    });
+
+    it('holds an empty string once no toggle is on, which `required` prevents', async () => {
+      const handleSubmit = vi.fn();
+      const { rerender } = render(<TextForm onSubmit={handleSubmit} required />);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Left' }));
+      expect(screen.getByRole('button', { name: 'Left' })).toHaveAttribute('aria-pressed', 'true');
+
+      rerender(<TextForm onSubmit={handleSubmit} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Left' }));
+      expect(screen.getByRole('button', { name: 'Left' })).toHaveAttribute('aria-pressed', 'false');
+
+      fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+      await waitFor(() => {
+        expect(handleSubmit).toHaveBeenLastCalledWith(
+          { alignment: '', styles: ['bold'] },
+          expect.anything(),
+        );
+      });
+    });
+
+    it('takes the error and the focus from React Hook Form', async () => {
+      render(<TextForm />);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Fail' }));
+      expect(await screen.findByText('Pick one.')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: 'Alignment' })).toHaveAttribute(
+        'aria-invalid',
+        'true',
+      );
+      expect(screen.getByRole('group', { name: 'Styles' })).not.toHaveAttribute('aria-invalid');
+
+      fireEvent.click(screen.getByRole('button', { name: 'Focus' }));
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Left' })).toHaveFocus());
+    });
+
+    it('is disabled with its field', () => {
+      render(<TextForm disabled />);
+
+      expect(screen.getByRole('button', { name: 'Left' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Bold' })).toBeEnabled();
     });
   });
 

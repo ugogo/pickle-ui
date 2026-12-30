@@ -17,4 +17,5 @@ export type {
   FormSelectProps,
   FormSwitchProps,
   FormTextareaProps,
+  FormToggleGroupProps,
 } from '../components/form/Form';
