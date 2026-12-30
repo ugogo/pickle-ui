@@ -38,6 +38,8 @@ export * from './entries/text';
 export * from './entries/textarea';
 export * from './entries/theme';
 export * from './entries/toast';
+export * from './entries/toggle';
+export * from './entries/toggle-group';
 export * from './entries/tooltip';
 export * from './entries/x-stack';
 export * from './entries/y-stack';

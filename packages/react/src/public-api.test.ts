@@ -57,6 +57,8 @@ describe('public API', () => {
         "Text",
         "Textarea",
         "Toast",
+        "Toggle",
+        "ToggleGroup",
         "Tooltip",
         "XStack",
         "YStack",
