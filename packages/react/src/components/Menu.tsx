@@ -29,7 +29,7 @@ type MenuItemProps = Pick<VariantProps<typeof menu>, 'variant'> &
   React.ComponentProps<typeof MenuPrimitive.Item>;
 type MenuLinkItemProps = React.ComponentProps<typeof MenuPrimitive.LinkItem>;
 type MenuProps = React.ComponentProps<typeof MenuPrimitive.Root>;
-type MenuRadioGroupProps = React.ComponentProps<typeof MenuPrimitive.RadioGroup>;
+type MenuRadioGroupProps<Value = unknown> = MenuPrimitive.RadioGroup.Props<Value>;
 type MenuRadioItemProps = React.ComponentProps<typeof MenuPrimitive.RadioItem>;
 type MenuSeparatorProps = React.ComponentProps<typeof MenuPrimitive.Separator>;
 type MenuShortcutProps = Omit<TextProps, 'as'>;
@@ -171,7 +171,7 @@ function MenuLinkItem({ children, className, ...props }: MenuLinkItemProps) {
   );
 }
 
-function MenuRadioGroup(props: MenuRadioGroupProps) {
+function MenuRadioGroup<Value>(props: MenuRadioGroupProps<Value>) {
   return <MenuPrimitive.RadioGroup data-slot="menu-radio-group" {...props} />;
 }
 

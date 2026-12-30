@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import * as React from 'react';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import { Menu } from './Menu';
 
@@ -85,6 +86,37 @@ describe('Menu', () => {
     );
     expect(screen.getByText('Panels')).toHaveAttribute('data-slot', 'menu-group-label');
     expect(screen.getByText('⌘,')).toHaveAttribute('data-slot', 'menu-shortcut');
+  });
+
+  it('hands back a picked radio value with its type', () => {
+    function ThemeMenu() {
+      const [theme, setTheme] = React.useState<'dark' | 'light'>('light');
+
+      return (
+        <Menu defaultOpen>
+          <Menu.Trigger>Theme</Menu.Trigger>
+          <Menu.Content>
+            <Menu.RadioGroup
+              onValueChange={(value) => {
+                expectTypeOf(value).toEqualTypeOf<'dark' | 'light'>();
+                setTheme(value);
+              }}
+              value={theme}
+            >
+              <Menu.RadioItem value="light">Light</Menu.RadioItem>
+              <Menu.RadioItem value="dark">Dark</Menu.RadioItem>
+            </Menu.RadioGroup>
+          </Menu.Content>
+        </Menu>
+      );
+    }
+
+    render(<ThemeMenu />);
+    const dark = screen.getByRole('menuitemradio', { name: 'Dark' });
+
+    expect(dark).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(dark);
+    expect(dark).toHaveAttribute('aria-checked', 'true');
   });
 
   it('opens a submenu from its sub trigger, on its inline end', async () => {

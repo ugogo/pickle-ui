@@ -106,13 +106,13 @@ export type MenuItemProps = Omit<React.ComponentProps<typeof Item>, 'asChild' | 
 };
 export type MenuProps = Omit<React.ComponentProps<typeof Root>, 'asChild' | 'onOpenChange'> &
   OpenProps;
-export type MenuRadioGroupProps = Omit<
+export type MenuRadioGroupProps<Value extends string = string> = Omit<
   React.ComponentProps<typeof RadioGroup>,
   'asChild' | 'onValueChange' | 'value'
 > & {
-  defaultValue?: string;
-  onValueChange?: (value: string) => void;
-  value?: string;
+  defaultValue?: Value;
+  onValueChange?: (value: Value) => void;
+  value?: Value;
 };
 
 export type MenuRadioItemProps = Omit<
@@ -267,10 +267,21 @@ function MenuItemLabel({
   );
 }
 
-function MenuRadioGroup({ defaultValue, onValueChange, value, ...props }: MenuRadioGroupProps) {
-  const [currentValue, setValue] = useControllableState(value, defaultValue ?? '', onValueChange);
+function MenuRadioGroup<Value extends string>({
+  defaultValue,
+  onValueChange,
+  value,
+  ...props
+}: MenuRadioGroupProps<Value>) {
+  const [currentValue, setValue] = useControllableState(value, defaultValue, onValueChange);
 
-  return <RadioGroup onValueChange={setValue} value={currentValue} {...props} />;
+  return (
+    <RadioGroup
+      onValueChange={(next) => setValue(next as Value)}
+      value={currentValue ?? ''}
+      {...props}
+    />
+  );
 }
 
 function MenuRadioItem({
