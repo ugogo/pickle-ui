@@ -2,6 +2,13 @@
 
 Published as `@pickle-ui/tokens` up to 1.0.0-beta.11.
 
+## 1.0.0-beta.13
+
+### Minor Changes
+
+- 054cf32: Breaking: `Button` no longer has the `xl` and `icon-xl` sizes. Use `lg` and `icon-lg`, which are now 40px, as `xl` was
+- 054cf32: Buttons, fields and tabs are 4px taller: `sm` is 32px, `md` 36px and `lg` 40px, icon buttons included. `xs` buttons stay 24px
+
 ## 1.0.0-beta.12
 
 ### Minor Changes
