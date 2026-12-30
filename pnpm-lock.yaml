@@ -4,9 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  fbjs>ua-parser-js: 1.0.35
-
 importers:
 
   .:
