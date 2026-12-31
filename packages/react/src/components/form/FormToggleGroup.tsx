@@ -13,6 +13,14 @@ type FormToggleGroupProps = BoundProps<ToggleGroupProps, 'defaultValue' | 'value
   name?: string;
 };
 
+function focusFirstToggle(group: HTMLDivElement) {
+  const toggle = group.querySelector<HTMLElement>(
+    '[aria-pressed]:not(:disabled, [aria-disabled="true"])',
+  );
+
+  toggle?.focus();
+}
+
 /** The form holds the `value` of the toggle that is on, `''` for none, or an array with `multiple`. */
 function FormToggleGroup({ multiple = false, name, ref, ...props }: FormToggleGroupProps) {
   const field = useFieldValue({ defaultValue: multiple ? [] : '', name });
@@ -43,16 +51,7 @@ function FormToggleGroup({ multiple = false, name, ref, ...props }: FormToggleGr
             }}
             // `setFocus` and a failed submit focus the first enabled toggle, found when they call.
             ref={composeRefs(ref, (group: HTMLDivElement | null) =>
-              field.ref(
-                group && {
-                  focus: () =>
-                    group
-                      .querySelector<HTMLElement>(
-                        '[aria-pressed]:not(:disabled, [aria-disabled="true"])',
-                      )
-                      ?.focus(),
-                },
-              ),
+              field.ref(group && { focus: () => focusFirstToggle(group) }),
             )}
             value={value}
           />

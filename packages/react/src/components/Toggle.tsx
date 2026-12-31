@@ -2,7 +2,7 @@
 
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group';
-import { toggleStyles } from '@pickle-ui/core/styles/toggle';
+import { toggleDefaults, toggleStyles } from '@pickle-ui/core/styles/toggle';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -65,9 +65,6 @@ const toggle = tv({
 
 const styles = toggle();
 
-/** The look of a toggle or a group that sets none. */
-const DEFAULT_LOOK = { size: 'md', variant: 'outline' } as const;
-
 type ToggleGroupContextValue = Required<Pick<ToggleProps, 'size' | 'variant'>> & {
   required: boolean;
   value: readonly string[];
@@ -102,9 +99,9 @@ function ToggleGroup<Value extends string>({
   onValueChange,
   orientation = 'horizontal',
   required = false,
-  size = DEFAULT_LOOK.size,
+  size = toggleDefaults.size,
   value,
-  variant = DEFAULT_LOOK.variant,
+  variant = toggleDefaults.variant,
   ...props
 }: ToggleGroupProps<Value>) {
   // Held here rather than by Base UI, so a toggle knows when it is the last one on.
@@ -158,7 +155,7 @@ function ToggleRoot({
     throw new Error('A Toggle in a Toggle.Group must have a value, and not an empty one.');
   }
 
-  const inherited = group ?? DEFAULT_LOOK;
+  const inherited = group ?? toggleDefaults;
   const look = { size: size ?? inherited.size, variant: variant ?? inherited.variant };
 
   return (

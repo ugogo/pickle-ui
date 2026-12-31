@@ -1,4 +1,4 @@
-import { toggleStyles } from '@pickle-ui/core/styles/toggle';
+import { toggleDefaults, toggleStyles } from '@pickle-ui/core/styles/toggle';
 import { Children, createContext, use, useMemo } from 'react';
 import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
@@ -74,9 +74,6 @@ const toggle = tv({
 
 const styles = toggle();
 
-/** The look of a toggle or a group that sets none. */
-const DEFAULT_LOOK = { size: 'md', variant: 'outline' } as const;
-
 type Orientation = 'horizontal' | 'vertical';
 
 type ToggleGroupContextValue = Pick<ToggleOrder, 'join' | 'order'> &
@@ -141,7 +138,9 @@ function getHitSlop(size: NonNullable<ToggleProps['size']>, orientation?: Orient
  * Toggles that share one value, an array of the pressed ones' `value`. One is on at most, or
  * several with `multiple`; `required` keeps one on. `size` and `variant` reach every `Toggle`.
  */
-function ToggleGroup<Value extends string>({
+function ToggleGroup<Value extends string>(props: ToggleGroupProps<Value>): React.ReactElement;
+// Its toggles hand it plain strings: only the app knows they are its `Value`s.
+function ToggleGroup({
   children,
   className,
   defaultValue = [],
@@ -151,11 +150,11 @@ function ToggleGroup<Value extends string>({
   onValueChange,
   orientation = 'horizontal',
   required = false,
-  size = DEFAULT_LOOK.size,
+  size = toggleDefaults.size,
   value,
-  variant = DEFAULT_LOOK.variant,
+  variant = toggleDefaults.variant,
   ...props
-}: ToggleGroupProps<Value>) {
+}: ToggleGroupProps) {
   const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
   const { join, order } = useToggleOrder();
 
@@ -165,10 +164,10 @@ function ToggleGroup<Value extends string>({
       invalid,
       join,
       onToggle: (toggled: string) => {
-        if (selected.includes(toggled as Value)) {
+        if (selected.includes(toggled)) {
           setSelected(selected.filter((item) => item !== toggled));
         } else {
-          setSelected([...(multiple ? selected : []), toggled as Value]);
+          setSelected([...(multiple ? selected : []), toggled]);
         }
       },
       order,
@@ -230,7 +229,7 @@ function ToggleRoot({
     throw new Error('A Toggle in a Toggle.Group must have a value, and not an empty one.');
   }
 
-  const inherited = group ?? DEFAULT_LOOK;
+  const inherited = group ?? toggleDefaults;
   const isDisabled = Boolean(group?.disabled || props.disabled);
   const isOn = group ? group.value.includes(value) : isOnAlone;
   const size = props.size ?? inherited.size;
