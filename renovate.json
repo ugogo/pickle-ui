@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits", ":semanticCommitTypeAll(build)"],
+  "timezone": "Europe/Paris",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "1 day",
+  "ignorePaths": ["**/node_modules/**"],
+  "packageRules": [
+    {
+      "description": "The Expo SDK pins these: an `expo` bump moves them, through `expo install --fix` in both folders. The web package keeps its own React.",
+      "matchFileNames": ["packages/react-native/package.json", "examples/mobile/package.json"],
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "react-native",
+        "react-native-*",
+        "@react-native/*",
+        "expo-*",
+        "@expo/*",
+        "jest-expo"
+      ],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["npm", "custom.regex"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "npm minor and patch updates"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "CI runs the React Doctor version the packages pin.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/react-doctor\\.yml$/"],
+      "matchStrings": ["\\n\\s+version: (?<currentValue>\\d\\S*)"],
+      "depNameTemplate": "react-doctor",
+      "datasourceTemplate": "npm"
+    }
+  ]
+}
