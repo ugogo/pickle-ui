@@ -29,6 +29,10 @@ export type WebParity = [
   None<Differences<Web.TabsProps, Native.TabsProps, 'orientation'>>,
   None<Differences<Web.TextareaProps, Native.TextareaProps, 'size'>>,
   None<Differences<Web.TextProps, Native.TextProps, 'tone' | 'variant' | 'weight'>>,
+  None<
+    Differences<Web.ToggleGroupProps, Native.ToggleGroupProps, 'orientation' | 'size' | 'variant'>
+  >,
+  None<Differences<Web.ToggleProps, Native.ToggleProps, 'size' | 'variant'>>,
 ];
 
 type Differences<WebProps, NativeProps, Prop extends keyof NativeProps & keyof WebProps> = {

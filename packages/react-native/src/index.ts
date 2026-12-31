@@ -26,6 +26,7 @@ export * from './entries/tabs';
 export * from './entries/text';
 export * from './entries/textarea';
 export * from './entries/theme';
+export * from './entries/toggle';
 export * from './entries/use-color-token';
 export * from './entries/x-stack';
 export * from './entries/y-stack';

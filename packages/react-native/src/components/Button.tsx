@@ -134,4 +134,4 @@ function hideElements(children: React.ReactNode, className: string) {
 /** Runs an action when pressed. */
 const Button = Object.assign(ButtonRoot, { Icon: ButtonIcon });
 
-export { Button };
+export { Button, HIT_SLOP };

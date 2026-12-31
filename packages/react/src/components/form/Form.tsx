@@ -18,6 +18,7 @@ import { type FormProps, FormRoot } from './FormRoot';
 import { FormSelect, type FormSelectProps } from './FormSelect';
 import { FormSwitch, type FormSwitchProps } from './FormSwitch';
 import { FormTextarea, type FormTextareaProps } from './FormTextarea';
+import { FormToggleGroup, type FormToggleGroupProps } from './FormToggleGroup';
 
 /** Binds the controls to React Hook Form: their values, labels and error messages. */
 const Form = Object.assign(FormRoot, {
@@ -38,6 +39,7 @@ const Form = Object.assign(FormRoot, {
   Select: FormSelect,
   Switch: FormSwitch,
   Textarea: FormTextarea,
+  ToggleGroup: FormToggleGroup,
 });
 
 export { Form };
@@ -59,4 +61,5 @@ export type {
   FormSelectProps,
   FormSwitchProps,
   FormTextareaProps,
+  FormToggleGroupProps,
 };
