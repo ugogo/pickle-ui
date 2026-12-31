@@ -135,12 +135,8 @@ function getPlace(index: number, count: number): Place {
 }
 
 /**
- * Toggles that share one value, an array of the pressed ones' `value`. One is on at most, or
- * several with `multiple`; `required` keeps one on. Its `size` and `variant` win over those of a
- * `Toggle` in it.
- *
- * An `outline` group joins its children. Leave a toggle out with a condition, not with a component
- * that renders nothing: it would still take a place.
+ * Toggles that share one value, an array: one on at most, or several with `multiple`. Leave one out
+ * with a condition: a component that renders nothing still counts as a neighbor.
  */
 function ToggleGroup({
   children,

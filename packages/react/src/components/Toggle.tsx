@@ -89,9 +89,8 @@ export type ToggleProps = Pick<VariantProps<typeof toggle>, 'variant'> &
   };
 
 /**
- * Toggles that share one value, an array of the pressed ones' `value`. One is on at most, or
- * several with `multiple`; `required` keeps one on. Its `size` and `variant` win over those of a
- * `Toggle` in it.
+ * Toggles that share one value, an array: one on at most, or several with `multiple`. Its `size` and
+ * `variant` win over those of a `Toggle` in it.
  */
 function ToggleGroup<Value extends string>({
   className,
