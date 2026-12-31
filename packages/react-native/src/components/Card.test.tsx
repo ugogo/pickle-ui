@@ -22,4 +22,17 @@ describe('Card', () => {
     expect(screen.getByTestId('content')).toBeOnTheScreen();
     expect(screen.getByTestId('footer')).toBeOnTheScreen();
   });
+
+  it('draws its title at 16px, and lets a class change its size', async () => {
+    await render(
+      <Card>
+        <Card.Title>Account</Card.Title>
+        <Card.Title className="text-2xl">Overview</Card.Title>
+      </Card>,
+    );
+
+    expect(screen.getByText('Account').props.className).toContain('text-base');
+    expect(screen.getByText('Account').props.className).not.toContain('text-h3');
+    expect(screen.getByText('Overview').props.className).not.toContain('text-base');
+  });
 });

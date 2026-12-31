@@ -12,6 +12,6 @@ export const cardStyles = tv({
     footer: 'flex flex-row items-center px-6',
     header: 'flex flex-col gap-1.5 px-6',
     // Repeats the root's color: a React Native view passes none down.
-    title: 'text-card-foreground font-heading',
+    title: 'text-card-foreground font-heading text-base',
   },
 });

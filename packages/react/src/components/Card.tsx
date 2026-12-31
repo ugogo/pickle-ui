@@ -5,7 +5,6 @@ import type * as React from 'react';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cardStyles } from '@pickle-ui/core/styles/card';
-import { type VariantProps } from 'tailwind-variants/lite';
 
 import { tv } from '../lib/tv';
 import { cn } from '../lib/utils';
@@ -20,12 +19,6 @@ const card = tv({
       '[a,button:enabled]:hover:from-current/4 [a,button:enabled]:hover:to-current/4',
     ],
   },
-  variants: {
-    size: {
-      md: {},
-      sm: { title: 'text-sm tracking-normal' },
-    },
-  },
 });
 
 const styles = card();
@@ -37,8 +30,7 @@ export type CardFooterProps = React.ComponentProps<'div'>;
 export type CardHeaderProps = React.ComponentProps<'div'>;
 export type CardProps = useRender.ComponentProps<'div'>;
 export type CardTitleProps = Pick<TextProps, 'truncate' | 'weight'> &
-  useRender.ComponentProps<'h3'> &
-  VariantProps<typeof card>;
+  useRender.ComponentProps<'h3'>;
 
 function CardContent({ className, ...props }: CardContentProps) {
   return <div className={cn(styles.content(), className)} data-slot="card-content" {...props} />;
@@ -90,23 +82,9 @@ function CardRoot({ className, ref, render, ...props }: CardProps) {
   });
 }
 
-function CardTitle({
-  className,
-  ref,
-  render,
-  size = 'md',
-  truncate,
-  weight,
-  ...props
-}: CardTitleProps) {
+function CardTitle({ className, ref, render, truncate, weight, ...props }: CardTitleProps) {
   const defaultProps = {
-    ...textProps({
-      className: cn(styles.title({ size }), className),
-      truncate,
-      variant: 'h3',
-      weight,
-    }),
-    'data-size': size,
+    ...textProps({ className: cn(styles.title(), className), truncate, variant: 'h3', weight }),
     'data-slot': 'card-title',
   };
 

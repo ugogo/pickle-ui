@@ -1,5 +1,7 @@
 ---
+'@pickle-ui/core': minor
 '@pickle-ui/react': minor
+'@pickle-ui/react-native': minor
 ---
 
-`Card.Title` takes `size="sm"`, a 14px title for a compact card such as a setting. The default stays 20px
+`Card.Title` is 16px instead of 20px. For another size, set a class: `<Card.Title className="text-xl">`

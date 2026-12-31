@@ -39,25 +39,18 @@ describe('Card', () => {
     expect(description).toHaveAttribute('data-weight', 'bold');
   });
 
-  it('keeps a small title a heading, and lets a class change its size', () => {
+  it('draws its title at 16px, and lets a class change its size', () => {
     render(
       <Card>
         <Card.Title>Account</Card.Title>
-        <Card.Title size="sm">Notifications</Card.Title>
-        <Card.Title className="text-lg" size="sm">
-          Privacy
-        </Card.Title>
+        <Card.Title className="text-2xl">Overview</Card.Title>
       </Card>,
     );
 
-    const medium = screen.getByRole('heading', { level: 3, name: 'Account' });
-    const small = screen.getByRole('heading', { level: 3, name: 'Notifications' });
+    const title = screen.getByRole('heading', { level: 3, name: 'Account' });
 
-    expect(medium).toHaveAttribute('data-size', 'md');
-    expect(medium).toHaveClass('text-h3');
-    expect(small).toHaveAttribute('data-size', 'sm');
-    expect(small).toHaveClass('text-sm', 'font-semibold');
-    expect(small).not.toHaveClass('text-h3');
-    expect(screen.getByRole('heading', { name: 'Privacy' })).not.toHaveClass('text-sm');
+    expect(title).toHaveClass('text-base', 'text-card-foreground', 'font-semibold');
+    expect(title).not.toHaveClass('text-h3');
+    expect(screen.getByRole('heading', { name: 'Overview' })).not.toHaveClass('text-base');
   });
 });
