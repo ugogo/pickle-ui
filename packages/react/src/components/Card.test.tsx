@@ -38,4 +38,19 @@ describe('Card', () => {
     expect(description).toHaveAttribute('data-tone', 'muted');
     expect(description).toHaveAttribute('data-weight', 'bold');
   });
+
+  it('draws its title at 16px, and lets a class change its size', () => {
+    render(
+      <Card>
+        <Card.Title>Account</Card.Title>
+        <Card.Title className="text-2xl">Overview</Card.Title>
+      </Card>,
+    );
+
+    const title = screen.getByRole('heading', { level: 3, name: 'Account' });
+
+    expect(title).toHaveClass('text-base', 'text-card-foreground', 'font-semibold');
+    expect(title).not.toHaveClass('text-h3');
+    expect(screen.getByRole('heading', { name: 'Overview' })).not.toHaveClass('text-base');
+  });
 });
