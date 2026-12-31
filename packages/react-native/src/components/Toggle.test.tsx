@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Toggle, type ToggleGroupProps } from './Toggle';
 
@@ -163,6 +163,72 @@ describe('Toggle.Group', () => {
     await rerender(<ToolGroup variant="ghost" />);
     expect(getToggle('Arrow').props.className).not.toContain('border-s-0');
     expect(getToggle('Arrow').props.className).not.toContain('rounded-e-none');
+  });
+
+  it('joins only the toggles on screen, in their order', async () => {
+    const Hidden = () => null;
+
+    function Tools({ hasArrow = false }: { hasArrow?: boolean }) {
+      return (
+        <Toggle.Group>
+          <Hidden />
+          <Toggle value="Select">Select</Toggle>
+          {hasArrow && <Toggle value="Arrow">Arrow</Toggle>}
+          <Toggle value="Draw">Draw</Toggle>
+          <Hidden />
+        </Toggle.Group>
+      );
+    }
+
+    const { rerender } = await render(<Tools />);
+    expect(getToggle('Select').props.className).not.toContain('border-s-0');
+    expect(getToggle('Select').props.className).toContain('rounded-e-none');
+    expect(getToggle('Draw').props.className).toContain('border-s-0');
+    expect(getToggle('Draw').props.className).not.toContain('rounded-e-none');
+
+    await rerender(<Tools hasArrow />);
+    expect(getToggle('Arrow').props.className).toContain('border-s-0');
+    expect(getToggle('Arrow').props.className).toContain('rounded-e-none');
+    expect(getToggle('Draw').props.className).not.toContain('rounded-e-none');
+
+    await rerender(<Tools />);
+    expect(getToggle('Draw').props.className).toContain('border-s-0');
+  });
+
+  it('keeps its toggles mounted when its variant changes', async () => {
+    const onUnmount = jest.fn();
+
+    function Tool() {
+      useEffect(() => onUnmount, []);
+
+      return <Toggle value="Select">Select</Toggle>;
+    }
+
+    const { rerender } = await render(
+      <Toggle.Group variant="ghost">
+        <Tool />
+      </Toggle.Group>,
+    );
+
+    await rerender(
+      <Toggle.Group>
+        <Tool />
+      </Toggle.Group>,
+    );
+
+    expect(onUnmount).not.toHaveBeenCalled();
+  });
+
+  it('refuses a toggle without a value', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    await expect(
+      render(
+        <Toggle.Group>
+          <Toggle>All</Toggle>
+        </Toggle.Group>,
+      ),
+    ).rejects.toThrow('must have a value');
   });
 
   it('stops the touch target of each toggle at its neighbors', async () => {

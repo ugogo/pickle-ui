@@ -1339,6 +1339,31 @@ describe('Form', () => {
       await waitFor(() => expect(screen.getByRole('button', { name: 'Left' })).toHaveFocus());
     });
 
+    it('focuses its first enabled toggle', async () => {
+      function PlanForm() {
+        const form = useForm({ defaultValues: { plan: '' } });
+
+        return (
+          <Form form={form}>
+            <Form.ToggleGroup aria-label="Plan" name="plan">
+              <Toggle disabled value="free">
+                Free
+              </Toggle>
+              <Toggle value="team">Team</Toggle>
+            </Form.ToggleGroup>
+            <button onClick={() => form.setFocus('plan')} type="button">
+              Focus
+            </button>
+          </Form>
+        );
+      }
+
+      render(<PlanForm />);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Focus' }));
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Team' })).toHaveFocus());
+    });
+
     it('is disabled with its field', () => {
       render(<TextForm disabled />);
 

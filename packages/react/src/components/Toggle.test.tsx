@@ -109,11 +109,20 @@ describe('Toggle.Group', () => {
   });
 
   it('keeps the last toggle on while `required`, without a call', () => {
+    const onPressedChange = vi.fn();
     const onValueChange = vi.fn();
-    renderGroup({ onValueChange, required: true });
+    render(
+      <Toggle.Group defaultValue={['select']} onValueChange={onValueChange} required>
+        <Toggle onPressedChange={onPressedChange} value="select">
+          Select
+        </Toggle>
+        <Toggle value="arrow">Arrow</Toggle>
+      </Toggle.Group>,
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Select' }));
     expect(pressedToggles()).toEqual(['Select']);
+    expect(onPressedChange).not.toHaveBeenCalled();
     expect(onValueChange).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Arrow' }));
@@ -148,6 +157,26 @@ describe('Toggle.Group', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Arrow' }));
 
     expect(pressedToggles()).toEqual(['Arrow']);
+  });
+
+  it('keeps its value when `onValueChange` cancels the change', () => {
+    renderGroup({ onValueChange: (_, eventDetails) => eventDetails.cancel() });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Arrow' }));
+
+    expect(pressedToggles()).toEqual(['Select']);
+  });
+
+  it('refuses a toggle without a value, which Base UI would name itself', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(() =>
+      render(
+        <Toggle.Group>
+          <Toggle value="">All</Toggle>
+        </Toggle.Group>,
+      ),
+    ).toThrow('must have a value');
   });
 
   it('gives its size and variant to its toggles, which can set their own', () => {

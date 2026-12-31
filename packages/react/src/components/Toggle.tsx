@@ -65,11 +65,15 @@ const toggle = tv({
 
 const styles = toggle();
 
-/** The look a `Toggle` takes when it sets none: its group's, or these defaults outside one. */
-const ToggleLookContext = React.createContext<Required<Pick<ToggleProps, 'size' | 'variant'>>>({
-  size: 'md',
-  variant: 'outline',
-});
+/** The look of a toggle or a group that sets none. */
+const DEFAULT_LOOK = { size: 'md', variant: 'outline' } as const;
+
+type ToggleGroupContextValue = Required<Pick<ToggleProps, 'size' | 'variant'>> & {
+  required: boolean;
+  value: readonly string[];
+};
+
+const ToggleGroupContext = React.createContext<null | ToggleGroupContextValue>(null);
 
 export type ToggleGroupProps<Value extends string = string> = Pick<
   ToggleProps,
@@ -94,35 +98,44 @@ export type ToggleProps = Pick<VariantProps<typeof toggle>, 'variant'> &
  */
 function ToggleGroup<Value extends string>({
   className,
+  defaultValue = [],
   onValueChange,
   orientation = 'horizontal',
   required = false,
-  size = 'md',
-  variant = 'outline',
+  size = DEFAULT_LOOK.size,
+  value,
+  variant = DEFAULT_LOOK.variant,
   ...props
 }: ToggleGroupProps<Value>) {
-  const look = React.useMemo(() => ({ size, variant }), [size, variant]);
+  // Held here rather than by Base UI, so a toggle knows when it is the last one on.
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
+  const selected = value ?? uncontrolled;
+
+  const context = React.useMemo(
+    () => ({ required, size, value: selected, variant }),
+    [required, selected, size, variant],
+  );
 
   // Unlike coss, no item part: a `Toggle` goes in as is, like a `Checkbox` in its group.
   return (
-    <ToggleLookContext value={look}>
+    <ToggleGroupContext value={context}>
       <ToggleGroupPrimitive
         className={cn(styles.group({ orientation, variant }), className)}
         data-size={size}
         data-slot="toggle-group"
         data-variant={variant}
-        onValueChange={(value, eventDetails) => {
-          if (required && value.length === 0) {
-            eventDetails.cancel();
-            return;
-          }
+        onValueChange={(nextValue, eventDetails) => {
+          onValueChange?.(nextValue, eventDetails);
 
-          onValueChange?.(value, eventDetails);
+          if (!eventDetails.isCanceled) {
+            setUncontrolled(nextValue);
+          }
         }}
         orientation={orientation}
+        value={selected}
         {...props}
       />
-    </ToggleLookContext>
+    </ToggleGroupContext>
   );
 }
 
@@ -130,14 +143,36 @@ function ToggleIcon(props: ToggleIconProps) {
   return <Button.Icon data-slot="toggle-icon" {...props} />;
 }
 
-function ToggleRoot({ className, render, size, variant, ...props }: ToggleProps) {
-  const inherited = React.use(ToggleLookContext);
+function ToggleRoot({
+  className,
+  onPressedChange,
+  render,
+  size,
+  value = '',
+  variant,
+  ...props
+}: ToggleProps) {
+  const group = React.use(ToggleGroupContext);
+
+  if (group && !value) {
+    throw new Error('A Toggle in a Toggle.Group must have a value, and not an empty one.');
+  }
+
+  const inherited = group ?? DEFAULT_LOOK;
   const look = { size: size ?? inherited.size, variant: variant ?? inherited.variant };
 
   return (
     <TogglePrimitive
       className={cn(styles.base({ variant: look.variant }), className)}
       data-slot="toggle"
+      onPressedChange={(isPressed, eventDetails) => {
+        if (group?.required && !isPressed && group.value.length === 1) {
+          eventDetails.cancel();
+          return;
+        }
+
+        onPressedChange?.(isPressed, eventDetails);
+      }}
       render={(toggleProps, state) => (
         <Button
           {...toggleProps}
@@ -147,6 +182,7 @@ function ToggleRoot({ className, render, size, variant, ...props }: ToggleProps)
           {...look}
         />
       )}
+      value={value}
       {...props}
     />
   );

@@ -41,11 +41,16 @@ function FormToggleGroup({ multiple = false, name, ref, ...props }: FormToggleGr
               field.onChange(multiple ? nextValue : (nextValue[0] ?? ''));
               props.onValueChange?.(nextValue, eventDetails);
             }}
-            // `setFocus` and a failed submit focus the first toggle, found when they call.
+            // `setFocus` and a failed submit focus the first enabled toggle, found when they call.
             ref={composeRefs(ref, (group: HTMLDivElement | null) =>
               field.ref(
                 group && {
-                  focus: () => group.querySelector<HTMLElement>('[aria-pressed]')?.focus(),
+                  focus: () =>
+                    group
+                      .querySelector<HTMLElement>(
+                        '[aria-pressed]:not(:disabled, [aria-disabled="true"])',
+                      )
+                      ?.focus(),
                 },
               ),
             )}
