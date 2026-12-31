@@ -57,6 +57,8 @@ function FormToggleGroup({ multiple = false, name, ref, ...props }: FormToggleGr
           />
         }
         value={value}
+        // Base UI names the group after the field's label, which would win over `aria-label`.
+        {...(props['aria-label'] && { 'aria-labelledby': undefined })}
       />
     </FormGroupField>
   );

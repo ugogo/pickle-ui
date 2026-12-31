@@ -23,12 +23,6 @@ export const toggleStyles = tv({
   },
 });
 
-/**
- * The props of a toggle that sets none, alone or in a group that sets none. Not the `tv`'s
- * `defaultVariants`: those only pick classes, and `Button` and the touch target need the values.
- */
-export const toggleDefaults = { size: 'md', variant: 'outline' } as const;
-
 /** The toggles a form value turns on: one `value` or none (`''`), or an array with `multiple`. */
 export function getPressedValues(value: null | string | string[] | undefined) {
   if (Array.isArray(value)) {

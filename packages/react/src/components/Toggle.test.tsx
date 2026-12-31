@@ -179,7 +179,7 @@ describe('Toggle.Group', () => {
     ).toThrow('must have a value');
   });
 
-  it('gives its size and variant to its toggles, which can set their own', () => {
+  it('gives its size and variant to its toggles, over their own', () => {
     render(
       <Toggle.Group aria-label="Tool" size="sm" variant="ghost">
         <Toggle value="select">Select</Toggle>
@@ -196,8 +196,8 @@ describe('Toggle.Group', () => {
     expect(screen.getByRole('group')).toHaveAttribute('data-variant', 'ghost');
     expect(select).toHaveAttribute('data-size', 'sm');
     expect(select).toHaveAttribute('data-variant', 'ghost');
-    expect(arrow).toHaveAttribute('data-size', 'lg');
-    expect(arrow).toHaveAttribute('data-variant', 'secondary');
+    expect(arrow).toHaveAttribute('data-size', 'sm');
+    expect(arrow).toHaveAttribute('data-variant', 'ghost');
   });
 
   it('disables every toggle', () => {

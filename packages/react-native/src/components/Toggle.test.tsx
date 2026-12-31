@@ -231,6 +231,19 @@ describe('Toggle.Group', () => {
     ).rejects.toThrow('must have a value');
   });
 
+  it('gives its size and variant to its toggles, over their own', async () => {
+    await render(
+      <Toggle.Group size="icon-lg" variant="ghost">
+        <Toggle size="lg" value="Select" variant="secondary">
+          Select
+        </Toggle>
+      </Toggle.Group>,
+    );
+
+    expect(getToggle('Select').props.className).toContain('size-10');
+    expect(getToggle('Select').props.className).not.toContain('bg-secondary');
+  });
+
   it('stops the touch target of each toggle at its neighbors', async () => {
     const { rerender } = await render(<ToolGroup size="icon" />);
     expect(getToggle('Arrow').props.hitSlop).toEqual({ bottom: 4, top: 4 });

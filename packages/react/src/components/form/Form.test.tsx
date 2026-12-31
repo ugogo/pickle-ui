@@ -1339,6 +1339,26 @@ describe('Form', () => {
       await waitFor(() => expect(screen.getByRole('button', { name: 'Left' })).toHaveFocus());
     });
 
+    it("keeps its own `aria-label` over the field's label", () => {
+      function ViewForm() {
+        const form = useForm({ defaultValues: { view: 'day' } });
+
+        return (
+          <Form form={form}>
+            <Form.Field label="View" name="view">
+              <Form.ToggleGroup aria-label="Calendar view">
+                <Toggle value="day">Day</Toggle>
+              </Form.ToggleGroup>
+            </Form.Field>
+          </Form>
+        );
+      }
+
+      render(<ViewForm />);
+
+      expect(screen.getByRole('group')).toHaveAccessibleName('Calendar view');
+    });
+
     it('focuses its first enabled toggle', async () => {
       function PlanForm() {
         const form = useForm({ defaultValues: { plan: '' } });

@@ -1,4 +1,4 @@
-import { toggleDefaults, toggleStyles } from '@pickle-ui/core/styles/toggle';
+import { toggleStyles } from '@pickle-ui/core/styles/toggle';
 import { Children, createContext, use, useMemo } from 'react';
 import { View } from 'react-native';
 import { type VariantProps } from 'tailwind-variants/lite';
@@ -84,23 +84,20 @@ const ToggleGroupContext = createContext<null | ToggleGroupContextValue>(null);
 /** Where a toggle sits among those it joins. */
 const TogglePlaceContext = createContext<Place>(undefined);
 
-export type ToggleGroupProps<Value extends string = string> = Pick<
-  ToggleProps,
-  'size' | 'variant'
-> &
+export type ToggleGroupProps = Pick<ToggleProps, 'size' | 'variant'> &
   React.ComponentProps<typeof View> & {
-    defaultValue?: Value[];
+    defaultValue?: string[];
     disabled?: boolean;
     /** Marks every toggle as invalid, as a field error does on the web. */
     invalid?: boolean;
     /** Lets several toggles be on. */
     multiple?: boolean;
-    onValueChange?: (value: Value[]) => void;
+    onValueChange?: (value: string[]) => void;
     orientation?: Orientation;
     /** Keeps a toggle on: pressing the last one that is on does nothing. */
     required?: boolean;
     /** The `value` of every toggle that is on. */
-    value?: Value[];
+    value?: string[];
   };
 
 export type ToggleIconProps = ButtonIconProps;
@@ -139,13 +136,12 @@ function getPlace(index: number, count: number): Place {
 
 /**
  * Toggles that share one value, an array of the pressed ones' `value`. One is on at most, or
- * several with `multiple`; `required` keeps one on. `size` and `variant` reach every `Toggle`.
+ * several with `multiple`; `required` keeps one on. Its `size` and `variant` win over those of a
+ * `Toggle` in it.
  *
  * An `outline` group joins its children. Leave a toggle out with a condition, not with a component
  * that renders nothing: it would still take a place.
  */
-function ToggleGroup<Value extends string>(props: ToggleGroupProps<Value>): React.ReactElement;
-// Its toggles hand it plain strings: only the app knows they are its `Value`s.
 function ToggleGroup({
   children,
   className,
@@ -156,9 +152,9 @@ function ToggleGroup({
   onValueChange,
   orientation = 'horizontal',
   required = false,
-  size = toggleDefaults.size,
+  size = 'md',
   value,
-  variant = toggleDefaults.variant,
+  variant = 'outline',
   ...props
 }: ToggleGroupProps) {
   const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
@@ -217,7 +213,9 @@ function ToggleRoot({
   onPress,
   onPressedChange,
   pressed,
+  size = 'md',
   value = '',
+  variant = 'outline',
   ...props
 }: ToggleProps) {
   const group = use(ToggleGroupContext);
@@ -228,11 +226,10 @@ function ToggleRoot({
     throw new Error('A Toggle in a Toggle.Group must have a value, and not an empty one.');
   }
 
-  const inherited = group ?? toggleDefaults;
   const isDisabled = Boolean(group?.disabled || props.disabled);
   const isOn = group ? group.value.includes(value) : isOnAlone;
-  const size = props.size ?? inherited.size;
-  const variant = props.variant ?? inherited.variant;
+  const resolvedSize = group?.size ?? size;
+  const resolvedVariant = group?.variant ?? variant;
 
   return (
     <Button
@@ -245,11 +242,11 @@ function ToggleRoot({
           orientation: group?.orientation,
           place,
           pressed: isOn,
-          variant,
+          variant: resolvedVariant,
         }),
         className,
       )}
-      hitSlop={getHitSlop(size, group?.orientation)}
+      hitSlop={getHitSlop(resolvedSize, group?.orientation)}
       onPress={(event) => {
         onPress?.(event);
 
@@ -258,11 +255,11 @@ function ToggleRoot({
         group?.onToggle(value);
         setOnAlone(!isOn);
       }}
+      size={resolvedSize}
+      variant={resolvedVariant}
       {...props}
-      // After the spread, so the group's reach the toggle.
+      // After the spread, so the group's `disabled` reaches the toggle.
       disabled={isDisabled}
-      size={size}
-      variant={variant}
     >
       {children}
     </Button>

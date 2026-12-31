@@ -2,7 +2,7 @@
 
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group';
-import { toggleDefaults, toggleStyles } from '@pickle-ui/core/styles/toggle';
+import { toggleStyles } from '@pickle-ui/core/styles/toggle';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -14,7 +14,7 @@ const toggle = tv({
   compoundVariants: [
     // Only `outline` has borders to share: its toggles join into one control, as in a `Group`.
     {
-      class: {
+      className: {
         group: [
           'joins-next:rounded-e-none',
           'joins-previous:rounded-s-none joins-previous:border-s-0',
@@ -24,7 +24,7 @@ const toggle = tv({
       variant: 'outline',
     },
     {
-      class: {
+      className: {
         group: [
           'joins-next:rounded-b-none',
           'joins-previous:rounded-t-none joins-previous:border-t-0',
@@ -76,7 +76,6 @@ export type ToggleGroupProps<Value extends string = string> = Pick<
   ToggleProps,
   'size' | 'variant'
 > &
-  React.RefAttributes<HTMLDivElement> &
   ToggleGroupPrimitive.Props<Value> & {
     /** Keeps a toggle on: pressing the last one that is on does nothing. */
     required?: boolean;
@@ -91,7 +90,8 @@ export type ToggleProps = Pick<VariantProps<typeof toggle>, 'variant'> &
 
 /**
  * Toggles that share one value, an array of the pressed ones' `value`. One is on at most, or
- * several with `multiple`; `required` keeps one on. `size` and `variant` reach every `Toggle`.
+ * several with `multiple`; `required` keeps one on. Its `size` and `variant` win over those of a
+ * `Toggle` in it.
  */
 function ToggleGroup<Value extends string>({
   className,
@@ -99,9 +99,9 @@ function ToggleGroup<Value extends string>({
   onValueChange,
   orientation = 'horizontal',
   required = false,
-  size = toggleDefaults.size,
+  size = 'md',
   value,
-  variant = toggleDefaults.variant,
+  variant = 'outline',
   ...props
 }: ToggleGroupProps<Value>) {
   // Held here rather than by Base UI, so a toggle knows when it is the last one on.
@@ -144,9 +144,9 @@ function ToggleRoot({
   className,
   onPressedChange,
   render,
-  size,
+  size = 'md',
   value = '',
-  variant,
+  variant = 'outline',
   ...props
 }: ToggleProps) {
   const group = React.use(ToggleGroupContext);
@@ -155,12 +155,12 @@ function ToggleRoot({
     throw new Error('A Toggle in a Toggle.Group must have a value, and not an empty one.');
   }
 
-  const inherited = group ?? toggleDefaults;
-  const look = { size: size ?? inherited.size, variant: variant ?? inherited.variant };
+  const resolvedSize = group?.size ?? size;
+  const resolvedVariant = group?.variant ?? variant;
 
   return (
     <TogglePrimitive
-      className={cn(styles.base({ variant: look.variant }), className)}
+      className={cn(styles.base({ variant: resolvedVariant }), className)}
       data-slot="toggle"
       onPressedChange={(isPressed, eventDetails) => {
         if (group?.required && !isPressed && group.value.length === 1) {
@@ -176,7 +176,8 @@ function ToggleRoot({
           render={
             typeof render === 'function' ? (elementProps) => render(elementProps, state) : render
           }
-          {...look}
+          size={resolvedSize}
+          variant={resolvedVariant}
         />
       )}
       value={value}

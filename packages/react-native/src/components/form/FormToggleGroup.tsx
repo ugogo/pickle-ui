@@ -8,14 +8,19 @@ export type FormToggleGroupProps = Omit<ToggleGroupProps, 'defaultValue' | 'inva
 };
 
 /** The form holds the `value` of the toggle that is on, `''` for none, or an array with `multiple`. */
-export function FormToggleGroup({ multiple = false, name, ...props }: FormToggleGroupProps) {
-  const labelProps = useFieldLabel(props);
-
+export function FormToggleGroup({
+  multiple = false,
+  name,
+  onValueChange,
+  ...props
+}: FormToggleGroupProps) {
   const { disabled, field, invalid } = useFieldValue({
     defaultValue: multiple ? [] : '',
     disabled: props.disabled,
     name,
   });
+
+  const labelProps = useFieldLabel(props);
 
   return (
     <Toggle.Group
@@ -26,8 +31,9 @@ export function FormToggleGroup({ multiple = false, name, ...props }: FormToggle
       multiple={multiple}
       onValueChange={(value) => {
         field.onChange(multiple ? value : (value[0] ?? ''));
+        // A touch never blurs the group, so the press itself marks the field as touched.
         field.onBlur();
-        props.onValueChange?.(value);
+        onValueChange?.(value);
       }}
       value={getPressedValues(field.value)}
     />
