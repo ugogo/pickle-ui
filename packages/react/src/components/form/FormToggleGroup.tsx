@@ -20,7 +20,7 @@ function FormToggleGroup({ multiple = false, name, ref, ...props }: FormToggleGr
 
   return (
     <FormGroupField invalid={controlProps['aria-invalid']}>
-      {/* Base UI's toggle group ignores its field: this one brings the label and the messages. */}
+      {/* To Base UI, toggles are buttons, not a form control: only this group reads the field. */}
       <CheckboxGroupPrimitive
         disabled={controlProps.disabled}
         render={
