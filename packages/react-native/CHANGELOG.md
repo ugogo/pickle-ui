@@ -1,5 +1,19 @@
 # @pickle-ui/react-native
 
+## 1.0.0-beta.22
+
+### Minor Changes
+
+- 7d64a33: `Card.Title` is 16px instead of 20px. For another size, set a class: `<Card.Title className="text-xl">`
+- f93aa22: Add `Toggle`, a button that stays pressed, `Toggle.Group`, toggles that share one value, and `Form.ToggleGroup`, which binds it to a form. `required` on the group keeps one on
+
+### Patch Changes
+
+- Updated dependencies [7d64a33]
+- Updated dependencies [e27e55b]
+- Updated dependencies [f93aa22]
+  - @pickle-ui/core@1.0.0-beta.14
+
 ## 1.0.0-beta.21
 
 ### Minor Changes
