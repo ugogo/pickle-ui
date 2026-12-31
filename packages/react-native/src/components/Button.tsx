@@ -34,6 +34,11 @@ const button = tv({
       'icon-xs': { highlight: 'rounded-md' },
       xs: { highlight: 'rounded-md' },
     },
+    // The web's dark fills are opaque.
+    variant: {
+      outline: { base: 'dark:bg-input/32 dark:active:bg-input/64' },
+      'outline-destructive': { base: 'dark:bg-input/32 dark:active:bg-destructive/8' },
+    },
   },
 });
 

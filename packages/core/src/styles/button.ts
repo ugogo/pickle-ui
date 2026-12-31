@@ -64,7 +64,6 @@ export const buttonStyles = tv({
           // Mixed with the fill: a tint alone would show the surface under the button. The weight
           // sits on the first color, the only place Uniwind reads it.
           'active:bg-[color-mix(in_srgb,var(--color-popover)_98%,var(--color-foreground))]',
-          'dark:bg-input/32 dark:active:bg-input/64',
           'disabled:shadow-none',
         ],
         label: 'text-foreground',
@@ -74,7 +73,6 @@ export const buttonStyles = tv({
           'border-input bg-popover shadow-xs',
           'active:border-destructive/32',
           'active:bg-[color-mix(in_srgb,var(--color-popover)_96%,var(--color-destructive))]',
-          'dark:bg-input/32 dark:active:bg-destructive/8',
           'disabled:shadow-none',
         ],
         label: 'text-destructive-subtle-foreground',

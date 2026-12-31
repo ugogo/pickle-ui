@@ -282,4 +282,13 @@ describe('Button', () => {
     expect(trigger).toBeDisabled();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  it.each(['outline', 'outline-destructive'] as const)(
+    'fills an %s button with opaque colors, so no picture under it shows',
+    (variant) => {
+      render(<Button variant={variant}>Save</Button>);
+
+      expect(screen.getByRole('button').className).not.toMatch(/(^|[\s:])bg-[\w-]+\/\d/);
+    },
+  );
 });

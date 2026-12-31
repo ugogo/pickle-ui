@@ -2,6 +2,15 @@
 
 Guidance for AI agents (and humans) working in this repository.
 
+## Follow these rules
+
+**Never bypass a rule in this file on your own.** A rule you find worse, slower or unfit for the case still applies.
+
+- Before you write code, read the sections that cover it and a sibling component, and copy their patterns. A pattern the repo doesn't have yet is a deviation too.
+- Deviate only in extreme necessity: the rule can't be followed, or following it breaks something. Stop and ask the user first, with the rule, the reason and the cost of following it. Without a yes, follow the rule.
+- A comment in the code or a line in the PR never replaces that yes.
+- Before you push, check the diff against this file rule by rule, not only what looks odd.
+
 ## Project
 
 **pickle-ui** is a design system published as a pnpm monorepo. Each package lives in `packages/<name>`; the workspace root only holds shared tooling (oxlint, oxfmt, Husky, lint-staged) and CI.
