@@ -40,6 +40,8 @@ The package documents its installed version. Paths below start at `node_modules/
 | Several values from a list                          | `CheckboxGroup`                                      |
 | Several values from a few options drawn as cards    | `CheckboxCards`                                      |
 | A boolean                                           | `Switch` or `Checkbox`, each with its `label` prop   |
+| A button that stays pressed, such as mute           | `Toggle`                                             |
+| Tools or modes, exactly one on                      | `Toggle.Group` with `required`, holding `Toggle`s    |
 | An input with a prefix, a suffix or a button inside | `InputGroup`                                         |
 | Buttons or inputs attached side by side             | `Group`                                              |
 | A row or a column                                   | `XStack` or `YStack`; `Flex` and `Grid` for the rest |

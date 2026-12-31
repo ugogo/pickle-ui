@@ -12,9 +12,10 @@ export default {
   },
   preset: 'jest-expo',
   setupFiles: ['./jest.setup.js'],
-  // Uniwind ships TypeScript sources and @rn-primitives JSX, so Babel compiles them like React Native.
+  // Uniwind ships TypeScript sources, @rn-primitives JSX and TypeScript's API ES modules, so Babel
+  // compiles them like React Native.
   transformIgnorePatterns: [
-    modules.replace('(.pnpm|', '(.pnpm|uniwind|@rn-primitives|'),
+    modules.replace('(.pnpm|', '(.pnpm|uniwind|@rn-primitives|typescript|'),
     ...ignorePatterns,
   ],
 };

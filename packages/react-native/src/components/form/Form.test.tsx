@@ -6,6 +6,7 @@ import { AccessibilityInfo, Platform, type TextInputInstance } from 'react-nativ
 import { z } from 'zod/v4';
 
 import { Button } from '../Button';
+import { Toggle, type ToggleGroupProps } from '../Toggle';
 import { Form, type FormFieldProps, type FormInputProps, type FormProps } from './Form';
 
 // No motion: an error's height animates in JavaScript, which re-renders on every frame.
@@ -76,13 +77,23 @@ function ControlsForm({
           <Form.CheckboxCards.Item value="a">Checkbox card</Form.CheckboxCards.Item>
         </Form.CheckboxCards>
       </Form.Field>
+
+      <Form.Field name="toggleGroup" {...field}>
+        <Form.ToggleGroup>
+          <Toggle value="a">Toggle</Toggle>
+        </Form.ToggleGroup>
+      </Form.Field>
     </Form>
   );
 }
 
 /** The options of `ControlsForm`: each is pressed, where the text inputs are typed in. */
 function getOptions() {
-  return [...screen.getAllByRole('checkbox'), ...screen.getAllByRole('radio')];
+  return [
+    ...screen.getAllByRole('checkbox'),
+    ...screen.getAllByRole('radio'),
+    ...screen.getAllByRole('togglebutton'),
+  ];
 }
 
 function TestForm({
@@ -141,6 +152,29 @@ const weighingSchema = z.object({
 });
 
 const nameSchema = z.object({ firstName: z.string(), lastName: z.string().min(1) });
+
+function AlignmentForm({
+  defaultValue,
+  onSubmit,
+  ...props
+}: Pick<ToggleGroupProps, 'multiple' | 'required'> & {
+  defaultValue?: string | string[];
+  onSubmit: (values: FieldValues) => void;
+}) {
+  const form = useForm<FieldValues>({ defaultValues: { alignment: defaultValue } });
+
+  return (
+    <Form form={form} onSubmit={onSubmit}>
+      <Form.Field label="Alignment" name="alignment">
+        <Form.ToggleGroup testID="alignment" {...props}>
+          <Toggle value="left">Left</Toggle>
+          <Toggle value="right">Right</Toggle>
+        </Form.ToggleGroup>
+      </Form.Field>
+      <Form.Button>Submit</Form.Button>
+    </Form>
+  );
+}
 
 /** An app's own root, typed like `Form`. */
 function AppForm<FormValues extends FieldValues, Output>(props: FormProps<FormValues, Output>) {
@@ -458,8 +492,8 @@ describe('Form', () => {
     expect(countInvalid()).toBe(0);
 
     await rerender(<ControlsForm error="Taken" />);
-    expect(screen.getAllByText('Taken')).toHaveLength(7);
-    expect(countInvalid()).toBe(7);
+    expect(screen.getAllByText('Taken')).toHaveLength(8);
+    expect(countInvalid()).toBe(8);
   });
 
   it('marks the radios invalid from React Hook Form state', async () => {
@@ -538,7 +572,7 @@ describe('Form', () => {
       await fireEvent.press(option);
     }
 
-    for (const name of ['checkbox', 'checkboxCards', 'radio', 'radioCards']) {
+    for (const name of ['checkbox', 'checkboxCards', 'radio', 'radioCards', 'toggleGroup']) {
       expect(formRef.current!.getFieldState(name).isTouched).toBe(true);
     }
   });
@@ -549,12 +583,12 @@ describe('Form', () => {
 
     for (const option of getOptions()) {
       await fireEvent.press(option);
-      expect(option).toBeChecked();
+      expect(option.props.accessibilityState.checked).toBe(true);
     }
 
     await act(() => formRef.current!.reset());
     for (const option of getOptions()) {
-      expect(option).not.toBeChecked();
+      expect(option.props.accessibilityState.checked).toBe(false);
     }
   });
 
@@ -597,5 +631,53 @@ describe('Form', () => {
     await expect(render(<Unnamed />)).rejects.toThrow(
       'A form control requires a name prop or a parent <Form.Field name="...">.',
     );
+  });
+});
+
+describe('Form.ToggleGroup', () => {
+  const press = async (name: string) => fireEvent.press(screen.getByRole('togglebutton', { name }));
+
+  const submit = async () => fireEvent.press(screen.getByRole('button', { name: 'Submit' }));
+
+  it('holds the value itself, and an empty text when none is on', async () => {
+    const onSubmit = jest.fn();
+    await render(<AlignmentForm defaultValue="left" onSubmit={onSubmit} />);
+
+    await press('Right');
+    await submit();
+    await waitFor(() => expect(onSubmit.mock.lastCall?.[0]).toEqual({ alignment: 'right' }));
+
+    await press('Right');
+    await submit();
+    await waitFor(() => expect(onSubmit.mock.lastCall?.[0]).toEqual({ alignment: '' }));
+  });
+
+  it('keeps a value while `required`', async () => {
+    const onSubmit = jest.fn();
+    await render(<AlignmentForm defaultValue="left" onSubmit={onSubmit} required />);
+
+    await press('Left');
+    await submit();
+
+    await waitFor(() => expect(onSubmit.mock.lastCall?.[0]).toEqual({ alignment: 'left' }));
+  });
+
+  it('holds an array with `multiple`', async () => {
+    const onSubmit = jest.fn();
+    await render(<AlignmentForm multiple onSubmit={onSubmit} />);
+
+    await press('Left');
+    await press('Right');
+    await submit();
+
+    await waitFor(() =>
+      expect(onSubmit.mock.lastCall?.[0]).toEqual({ alignment: ['left', 'right'] }),
+    );
+  });
+
+  it("is named by its field's label", async () => {
+    await render(<AlignmentForm defaultValue="left" onSubmit={jest.fn()} />);
+
+    expect(screen.getByTestId('alignment')).toHaveAccessibleName('Alignment');
   });
 });

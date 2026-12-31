@@ -138,6 +138,21 @@ checkbox: its children are free, and `className` lays the cards out.
 </Form.Field>
 ```
 
+## Toggle group
+
+`Form.ToggleGroup` binds a `Toggle.Group`. The form holds the value of the toggle
+that is on, not an array, and `''` when none is. With `multiple`, it holds the
+array. `required` keeps a toggle on: it is not a validation rule.
+
+```tsx
+<Form.Field label="View" name="view">
+  <Form.ToggleGroup required>
+    <Toggle value="day">Day</Toggle>
+    <Toggle value="week">Week</Toggle>
+  </Form.ToggleGroup>
+</Form.Field>
+```
+
 ## Input group
 
 An input with an addon is a `Form.InputGroup`. Its `Input` is

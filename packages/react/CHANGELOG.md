@@ -1,5 +1,21 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.28
+
+### Minor Changes
+
+- 054cf32: Breaking: `Button` no longer has the `xl` and `icon-xl` sizes. Use `lg` and `icon-lg`, which are now 40px, as `xl` was
+- 054cf32: Buttons, fields and tabs are 4px taller: `sm` is 32px, `md` 36px and `lg` 40px, icon buttons included. `xs` buttons stay 24px
+- da13e19: `Menu.RadioGroup` is typed by its value: `onValueChange` hands back the type `value` holds. On the web, it needs Base UI 1.10
+
+### Patch Changes
+
+- 054cf32: Fields use 16px text on iPhones, so iOS Safari no longer zooms into them on focus. The `--text-field` token holds the size. You can drop `maximum-scale=1` from your viewport meta tag
+- da13e19: `Tabs.List` no longer scrolls too far when it first shows: it stops once the selected tab is in view (Base UI 1.10)
+- Updated dependencies [054cf32]
+- Updated dependencies [054cf32]
+  - @pickle-ui/core@1.0.0-beta.13
+
 ## 1.0.0-beta.27
 
 ### Minor Changes

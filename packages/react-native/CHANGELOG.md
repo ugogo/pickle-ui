@@ -1,5 +1,19 @@
 # @pickle-ui/react-native
 
+## 1.0.0-beta.21
+
+### Minor Changes
+
+- 054cf32: Breaking: `Button` no longer has the `xl` and `icon-xl` sizes. Use `lg` and `icon-lg`, which are now 40px, as `xl` was
+- 054cf32: Buttons, fields and tabs are 4px taller: `sm` is 32px, `md` 36px and `lg` 40px, icon buttons included. `xs` buttons stay 24px
+- da13e19: `Menu.RadioGroup` is typed by its value: `onValueChange` hands back the type `value` holds. On the web, it needs Base UI 1.10
+
+### Patch Changes
+
+- Updated dependencies [054cf32]
+- Updated dependencies [054cf32]
+  - @pickle-ui/core@1.0.0-beta.13
+
 ## 1.0.0-beta.20
 
 ### Minor Changes

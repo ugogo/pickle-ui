@@ -24,6 +24,7 @@ const meta = {
     'Form.RadioCards': Form.RadioCards,
     'Form.RadioGroup': Form.RadioGroup,
     'Form.Textarea': Form.Textarea,
+    'Form.ToggleGroup': Form.ToggleGroup,
   },
   title: 'Forms/Form',
 } satisfies Meta<typeof Form>;

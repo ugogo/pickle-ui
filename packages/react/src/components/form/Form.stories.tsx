@@ -28,6 +28,7 @@ const meta = {
     'Form.Select': Form.Select,
     'Form.Switch': Form.Switch,
     'Form.Textarea': Form.Textarea,
+    'Form.ToggleGroup': Form.ToggleGroup,
   },
   title: 'Forms/Form',
 } satisfies Meta<typeof Form>;

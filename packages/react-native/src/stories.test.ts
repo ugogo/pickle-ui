@@ -1,12 +1,14 @@
-import * as ts from '@typescript/typescript6';
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import * as ts from 'typescript/ast';
+import { API } from 'typescript/sync';
 
 // The stories match the web's in names, texts and the order of their matrices, apart from the
 // exceptions below. The web's `stories.test.ts` checks the rest of "Stories" in AGENTS.md for both
 // packages.
 
 const web = join(__dirname, '../../react/src');
+const typescript = new API();
 
 /** The examples one platform has and the other doesn't, and why. */
 const EXCEPTIONS: Record<string, Record<string, string>> = {
@@ -95,6 +97,7 @@ const TEXT_EXCEPTIONS: Record<string, Record<string, string>> = {
   },
   Tabs: { Focus: NO_FOCUS_RING, Hover: NO_HOVER },
   Textarea: { Hover: NO_HOVER },
+  Toggle: { 'Off, hover': NO_HOVER, 'On, hover': NO_HOVER },
 };
 
 /** Props and fields that hold text a story shows, or that a screen reader says. */
@@ -137,7 +140,7 @@ function collect(node: ts.Node, texts: Set<string>) {
 
     const value = node.initializer;
 
-    if (value && ts.isStringLiteralLike(value) && TEXT_NAMES.has(name)) texts.add(value.text);
+    if (value && ts.isStringLiteralLikeNode(value) && TEXT_NAMES.has(name)) texts.add(value.text);
   }
 
   if (ts.isJsxText(node)) {
@@ -147,25 +150,25 @@ function collect(node: ts.Node, texts: Set<string>) {
   }
 
   // Prose: a sentence or a capitalized word, and no class list, whose variants hold a colon.
-  if (ts.isStringLiteralLike(node) && /^[A-Z]|\s/.test(node.text) && !/\w:\S/.test(node.text)) {
+  if (ts.isStringLiteralLikeNode(node) && /^[A-Z]|\s/.test(node.text) && !/\w:\S/.test(node.text)) {
     texts.add(node.text);
   }
 
-  ts.forEachChild(node, (child) => collect(child, texts));
+  node.forEachChild((child) => collect(child, texts));
 }
 
 function labels(node: ts.Node): string[] {
   if (
     ts.isPropertyAssignment(node) &&
     node.name.getText() === 'label' &&
-    ts.isStringLiteralLike(node.initializer)
+    ts.isStringLiteralLikeNode(node.initializer)
   ) {
     return [node.initializer.text];
   }
 
   const found: string[] = [];
 
-  ts.forEachChild(node, (child) => {
+  node.forEachChild((child) => {
     found.push(...labels(child));
   });
 
@@ -177,11 +180,11 @@ function labels(node: ts.Node): string[] {
  * columns, in order.
  */
 function readStory(source: string) {
-  const file = ts.createSourceFile('story.tsx', source, ts.ScriptTarget.Latest, true);
+  const { sourceFile } = typescript.createSourceFile('story.tsx', source);
   const axes: string[][] = [];
   const texts: Record<string, Set<string>> = {};
 
-  for (const statement of file.statements) {
+  for (const statement of sourceFile.statements) {
     if (ts.isImportDeclaration(statement) || ts.isTypeAliasDeclaration(statement)) continue;
 
     const declaration = ts.isVariableStatement(statement)
@@ -219,6 +222,8 @@ function storyNames(source: string) {
 function storyTitle(source: string) {
   return source.match(/^ {2}title: '([^']+)'/m)?.[1];
 }
+
+afterAll(() => typescript.close());
 
 describe('stories', () => {
   it("match the web's titles and names, apart from the listed exceptions", () => {

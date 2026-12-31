@@ -1,6 +1,6 @@
 {
   "name": "@pickle-ui/core",
-  "version": "1.0.0-beta.12",
+  "version": "1.0.0-beta.13",
   "type": "module",
   "description": "What @pickle-ui/react and @pickle-ui/react-native share. Install one of those instead.",
   "sideEffects": [
@@ -68,8 +68,8 @@
     "@types/culori": "^4.0.1",
     "@types/node": "^26.6.12",
     "tailwindcss": "^4.3.5",
-    "tsc-alias": "^1.9.12",
-    "typescript": "^7.0.2",
+    "tsc-alias": "^1.9.13",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {

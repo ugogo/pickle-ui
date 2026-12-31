@@ -25,7 +25,7 @@ async function openMenu(onRename?: () => void) {
 
 function ViewMenu({ onRename = () => {} }: { onRename?: () => void }) {
   const [hasStatusBar, setStatusBar] = React.useState(true);
-  const [theme, setTheme] = React.useState('light');
+  const [theme, setTheme] = React.useState<'dark' | 'light'>('light');
 
   return (
     <>
