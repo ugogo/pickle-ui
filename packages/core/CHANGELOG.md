@@ -2,6 +2,17 @@
 
 Published as `@pickle-ui/tokens` up to 1.0.0-beta.11.
 
+## 1.0.0-beta.14
+
+### Minor Changes
+
+- 7d64a33: `Card.Title` is 16px instead of 20px. For another size, set a class: `<Card.Title className="text-xl">`
+
+### Patch Changes
+
+- e27e55b: `buttonStyles` and `badgeStyles` no longer set the dark fill of `outline`, which each package draws its own way
+- f93aa22: Add `toggleStyles`, the layout `Toggle.Group` shares between the web and React Native
+
 ## 1.0.0-beta.13
 
 ### Minor Changes

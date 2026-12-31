@@ -1,5 +1,20 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.29
+
+### Minor Changes
+
+- 7d64a33: `Card.Title` is 16px instead of 20px. For another size, set a class: `<Card.Title className="text-xl">`
+- f93aa22: Add `Toggle`, a button that stays pressed, `Toggle.Group`, toggles that share one value, and `Form.ToggleGroup`, which binds it to a form. `required` on the group keeps one on
+
+### Patch Changes
+
+- e27e55b: The `outline` and `outline-destructive` buttons and the `outline` badge are opaque in dark mode, as in light mode, so they stay readable over a picture. At rest they take the `popover` color, as in light mode
+- Updated dependencies [7d64a33]
+- Updated dependencies [e27e55b]
+- Updated dependencies [f93aa22]
+  - @pickle-ui/core@1.0.0-beta.14
+
 ## 1.0.0-beta.28
 
 ### Minor Changes
