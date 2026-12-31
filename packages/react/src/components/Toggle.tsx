@@ -2,6 +2,7 @@
 
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group';
+import { toggleStyles } from '@pickle-ui/core/styles/toggle';
 import * as React from 'react';
 import { type VariantProps } from 'tailwind-variants/lite';
 
@@ -33,6 +34,7 @@ const toggle = tv({
       variant: 'outline',
     },
   ],
+  extend: toggleStyles,
   slots: {
     // Stronger than `Button`'s pressed look, close to its hover: a toggle stays on for good.
     base: [
@@ -41,16 +43,15 @@ const toggle = tv({
       'forced-colors:data-pressed:bg-[Highlight]',
       'forced-colors:data-pressed:text-[HighlightText]',
     ],
-    group: ['flex w-fit', '*:focus-visible:z-1', 'aria-invalid:*:border-destructive/36'],
+    group: ['w-fit', '*:focus-visible:z-1', 'aria-invalid:*:border-destructive/36'],
   },
   variants: {
     // The 44px hit area stops at each toggle along the group, so neighbors never share one.
     orientation: {
       horizontal: { group: '*:pointer-coarse:after:min-w-auto' },
-      vertical: { group: 'flex-col *:pointer-coarse:after:min-h-auto' },
+      vertical: { group: '*:pointer-coarse:after:min-h-auto' },
     },
     variant: {
-      ghost: { group: 'gap-1' },
       // The same fill, opaque: a tint would show the surface under the button.
       outline: {
         base: [
@@ -58,7 +59,6 @@ const toggle = tv({
           'dark:data-pressed:bg-[color-mix(in_srgb,var(--color-popover)_85%,var(--color-foreground))]',
         ],
       },
-      secondary: { group: 'gap-1' },
     },
   },
 });

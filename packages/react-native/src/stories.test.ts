@@ -95,6 +95,7 @@ const TEXT_EXCEPTIONS: Record<string, Record<string, string>> = {
   },
   Tabs: { Focus: NO_FOCUS_RING, Hover: NO_HOVER },
   Textarea: { Hover: NO_HOVER },
+  Toggle: { 'Off, hover': NO_HOVER, 'On, hover': NO_HOVER },
 };
 
 /** Props and fields that hold text a story shows, or that a screen reader says. */

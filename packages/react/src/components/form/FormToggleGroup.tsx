@@ -1,6 +1,7 @@
 'use client';
 
 import { CheckboxGroup as CheckboxGroupPrimitive } from '@base-ui/react/checkbox-group';
+import { getPressedValues } from '@pickle-ui/core/styles/toggle';
 
 import { composeRefs } from '../../lib/compose-refs';
 import { Toggle, type ToggleGroupProps } from '../Toggle';
@@ -16,7 +17,7 @@ type FormToggleGroupProps = BoundProps<ToggleGroupProps, 'defaultValue' | 'value
 function FormToggleGroup({ multiple = false, name, ref, ...props }: FormToggleGroupProps) {
   const field = useFieldValue({ defaultValue: multiple ? [] : '', name });
   const controlProps = useFieldControl({ disabled: props.disabled, name: field.name });
-  const value = toArray(field.value);
+  const value = getPressedValues(field.value);
 
   return (
     <FormGroupField invalid={controlProps['aria-invalid']}>
@@ -55,14 +56,6 @@ function FormToggleGroup({ multiple = false, name, ref, ...props }: FormToggleGr
       />
     </FormGroupField>
   );
-}
-
-function toArray(value: null | string | string[] | undefined) {
-  if (Array.isArray(value)) {
-    return value;
-  }
-
-  return value ? [value] : [];
 }
 
 export { FormToggleGroup };

@@ -15,6 +15,7 @@ import { FormRadioCards, type FormRadioCardsProps } from './FormRadioCards';
 import { FormRadioGroup, type FormRadioGroupProps } from './FormRadioGroup';
 import { type FormProps, FormRoot } from './FormRoot';
 import { FormTextarea, type FormTextareaProps } from './FormTextarea';
+import { FormToggleGroup, type FormToggleGroupProps } from './FormToggleGroup';
 
 export type FormButtonProps = ButtonProps;
 
@@ -43,6 +44,7 @@ const Form = Object.assign(FormRoot, {
   RadioCards: FormRadioCards,
   RadioGroup: FormRadioGroup,
   Textarea: FormTextarea,
+  ToggleGroup: FormToggleGroup,
 });
 
 export { Form };
@@ -60,4 +62,5 @@ export type {
   FormRadioCardsProps,
   FormRadioGroupProps,
   FormTextareaProps,
+  FormToggleGroupProps,
 };
