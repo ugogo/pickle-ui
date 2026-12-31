@@ -8,35 +8,29 @@ import { tv } from '../lib/tv';
 import { Button, type ButtonIconProps, type ButtonProps, HIT_SLOP } from './Button';
 import { flattenChildren } from './helpers/flattenChildren';
 import { useControllableState } from './helpers/useControllableState';
-import {
-  ToggleIndexContext,
-  type ToggleOrder,
-  useToggleNeighbors,
-  useToggleOrder,
-} from './helpers/useToggleOrder';
 
 const toggle = tv({
   compoundVariants: [
-    // The web joins the toggles from their group. Here each one knows its neighbors.
+    // The web joins the toggles from their group. Here each one knows its place.
     {
       className: { base: 'rounded-e-none' },
-      joinsNext: true,
       orientation: 'horizontal',
+      place: ['first', 'middle'],
     },
     {
       className: { base: 'rounded-s-none border-s-0' },
-      joinsPrevious: true,
       orientation: 'horizontal',
+      place: ['last', 'middle'],
     },
     {
       className: { base: 'rounded-b-none' },
-      joinsNext: true,
       orientation: 'vertical',
+      place: ['first', 'middle'],
     },
     {
       className: { base: 'rounded-t-none border-t-0' },
-      joinsPrevious: true,
       orientation: 'vertical',
+      place: ['last', 'middle'],
     },
     // The web's fills. Opaque on `outline`: a tint would show the surface under the button.
     {
@@ -66,8 +60,7 @@ const toggle = tv({
   },
   variants: {
     invalid: { true: { base: 'border-destructive/36' } },
-    joinsNext: { true: {} },
-    joinsPrevious: { true: {} },
+    place: { first: {}, last: {}, middle: {} },
     pressed: { true: {} },
   },
 });
@@ -76,17 +69,20 @@ const styles = toggle();
 
 type Orientation = 'horizontal' | 'vertical';
 
-type ToggleGroupContextValue = Pick<ToggleOrder, 'join' | 'order'> &
-  Required<Pick<ToggleProps, 'size' | 'variant'>> & {
-    disabled: boolean;
-    invalid: boolean;
-    onToggle: (value: string) => void;
-    orientation: Orientation;
-    required: boolean;
-    value: string[];
-  };
+type Place = VariantProps<typeof toggle>['place'];
+
+type ToggleGroupContextValue = Required<Pick<ToggleProps, 'size' | 'variant'>> & {
+  disabled: boolean;
+  invalid: boolean;
+  onToggle: (value: string) => void;
+  orientation: Orientation;
+  required: boolean;
+  value: string[];
+};
 
 const ToggleGroupContext = createContext<null | ToggleGroupContextValue>(null);
+/** Where a toggle sits among those it joins. */
+const TogglePlaceContext = createContext<Place>(undefined);
 
 export type ToggleGroupProps<Value extends string = string> = Pick<
   ToggleProps,
@@ -134,9 +130,19 @@ function getHitSlop(size: NonNullable<ToggleProps['size']>, orientation?: Orient
   return orientation === 'horizontal' ? { bottom, top } : { left, right };
 }
 
+function getPlace(index: number, count: number): Place {
+  if (count === 1) return undefined;
+  if (index === 0) return 'first';
+
+  return index === count - 1 ? 'last' : 'middle';
+}
+
 /**
  * Toggles that share one value, an array of the pressed ones' `value`. One is on at most, or
  * several with `multiple`; `required` keeps one on. `size` and `variant` reach every `Toggle`.
+ *
+ * An `outline` group joins its children. Leave a toggle out with a condition, not with a component
+ * that renders nothing: it would still take a place.
  */
 function ToggleGroup<Value extends string>(props: ToggleGroupProps<Value>): React.ReactElement;
 // Its toggles hand it plain strings: only the app knows they are its `Value`s.
@@ -156,13 +162,11 @@ function ToggleGroup({
   ...props
 }: ToggleGroupProps) {
   const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange);
-  const { join, order } = useToggleOrder();
 
   const context = useMemo(
     () => ({
       disabled,
       invalid,
-      join,
       onToggle: (toggled: string) => {
         if (selected.includes(toggled)) {
           setSelected(selected.filter((item) => item !== toggled));
@@ -170,27 +174,17 @@ function ToggleGroup({
           setSelected([...(multiple ? selected : []), toggled]);
         }
       },
-      order,
       orientation,
       required,
       size,
       value: selected,
       variant,
     }),
-    [
-      disabled,
-      invalid,
-      join,
-      multiple,
-      order,
-      orientation,
-      required,
-      selected,
-      setSelected,
-      size,
-      variant,
-    ],
+    [disabled, invalid, multiple, orientation, required, selected, setSelected, size, variant],
   );
+
+  // `toArray` drops empty children, which take no place.
+  const toggles = Children.toArray(flattenChildren(children));
 
   return (
     <ToggleGroupContext value={context}>
@@ -199,8 +193,13 @@ function ToggleGroup({
         role="group"
         {...props}
       >
-        {Children.map(flattenChildren(children), (child, index) => (
-          <ToggleIndexContext value={index}>{child}</ToggleIndexContext>
+        {Children.map(toggles, (child, index) => (
+          // Only `outline` has borders to share.
+          <TogglePlaceContext
+            value={variant === 'outline' ? getPlace(index, toggles.length) : undefined}
+          >
+            {child}
+          </TogglePlaceContext>
         ))}
       </View>
     </ToggleGroupContext>
@@ -222,7 +221,7 @@ function ToggleRoot({
   ...props
 }: ToggleProps) {
   const group = use(ToggleGroupContext);
-  const { joinsNext, joinsPrevious } = useToggleNeighbors(group);
+  const place = use(TogglePlaceContext);
   const [isOnAlone, setOnAlone] = useControllableState(pressed, defaultPressed, onPressedChange);
 
   if (group && !value) {
@@ -243,9 +242,8 @@ function ToggleRoot({
       className={cn(
         styles.base({
           invalid: group?.invalid,
-          joinsNext,
-          joinsPrevious,
           orientation: group?.orientation,
+          place,
           pressed: isOn,
           variant,
         }),

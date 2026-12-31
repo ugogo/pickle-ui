@@ -165,17 +165,17 @@ describe('Toggle.Group', () => {
     expect(getToggle('Arrow').props.className).not.toContain('rounded-e-none');
   });
 
-  it('joins only the toggles on screen, in their order', async () => {
-    const Hidden = () => null;
-
+  it('leaves empty children out of the joined toggles', async () => {
     function Tools({ hasArrow = false }: { hasArrow?: boolean }) {
       return (
         <Toggle.Group>
-          <Hidden />
+          {null}
           <Toggle value="Select">Select</Toggle>
           {hasArrow && <Toggle value="Arrow">Arrow</Toggle>}
-          <Toggle value="Draw">Draw</Toggle>
-          <Hidden />
+          <>
+            <Toggle value="Draw">Draw</Toggle>
+            {false}
+          </>
         </Toggle.Group>
       );
     }
