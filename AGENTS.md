@@ -23,6 +23,7 @@ Guidance for AI agents (and humans) working in this repository.
 
 `examples/` holds private workspace apps that consume the packages like a user would: `examples/web` (Vite, `@pickle-ui/react`) and `examples/mobile` (Expo, Uniwind, `@pickle-ui/react-native`).
 
+- Before writing UI there, read the package's guide, as an app's agent would: `packages/react/skills/pickle-ui-react/SKILL.md`, or `packages/react-native/skills/pickle-ui-react-native/SKILL.md` for the mobile one.
 - They depend on `workspace:*`, never ship, and need no changeset.
 - Start them with `pnpm example:web` and `pnpm example:mobile`.
 - They read both packages through the `@pickle-ui/source` export condition (`resolve.conditions` in Vite, `resolver.unstable_conditionNames` in Metro, `customConditions` in each tsconfig), so they run and type-check against `src` with no build.
