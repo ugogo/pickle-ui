@@ -3,7 +3,7 @@
 
 /* `base.css` leaves the stories out of an app's CSS; Storybook needs their classes. */
 @source '../src/components/**/*.stories.tsx';
-@source '../src/components/helpers/Story*.tsx';
+@source '../src/components/helpers/story*.tsx';
 @source '../src/recipes/*.stories.tsx';
 
 @layer base {

@@ -1,8 +1,8 @@
-export { Progress } from '../components/Progress';
+export { Progress } from '../components/progress';
 export type {
   ProgressIndicatorProps,
   ProgressLabelProps,
   ProgressProps,
   ProgressTrackProps,
   ProgressValueProps,
-} from '../components/Progress';
+} from '../components/progress';

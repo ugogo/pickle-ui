@@ -1,4 +1,4 @@
-export { BottomSheet } from '../components/BottomSheet';
+export { BottomSheet } from '../components/bottom-sheet';
 export type {
   BottomSheetCloseProps,
   BottomSheetContentProps,
@@ -9,4 +9,4 @@ export type {
   BottomSheetProps,
   BottomSheetTitleProps,
   BottomSheetTriggerProps,
-} from '../components/BottomSheet';
+} from '../components/bottom-sheet';

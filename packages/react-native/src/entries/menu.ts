@@ -1,4 +1,4 @@
-export { Menu } from '../components/Menu';
+export { Menu } from '../components/menu';
 export type {
   MenuCheckboxItemProps,
   MenuContentProps,
@@ -15,4 +15,4 @@ export type {
   MenuSubProps,
   MenuSubTriggerProps,
   MenuTriggerProps,
-} from '../components/Menu';
+} from '../components/menu';

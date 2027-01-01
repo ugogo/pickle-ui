@@ -1,2 +1,2 @@
-export { RadioGroup } from '../components/form/RadioGroup';
-export type { RadioGroupItemProps, RadioGroupProps } from '../components/form/RadioGroup';
+export { RadioGroup } from '../components/form/radio-group';
+export type { RadioGroupItemProps, RadioGroupProps } from '../components/form/radio-group';

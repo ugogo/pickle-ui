@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { Uniwind } from 'uniwind';
 
 import './storybook.css';
-import { DocsPage } from './DocsPage';
+import { DocsPage } from './docs-page';
 
 const STORY_MAX_WIDTH = 672;
 

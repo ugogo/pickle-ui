@@ -1,4 +1,4 @@
-export { ColorPicker } from '../components/form/ColorPicker';
+export { ColorPicker } from '../components/form/color-picker';
 export type {
   ColorPickerAlphaSliderProps,
   ColorPickerAreaProps,
@@ -10,4 +10,4 @@ export type {
   ColorPickerProps,
   ColorPickerSwatchProps,
   ColorPickerTriggerProps,
-} from '../components/form/ColorPicker';
+} from '../components/form/color-picker';

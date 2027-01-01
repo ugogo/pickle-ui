@@ -1,8 +1,8 @@
-export { Tabs } from '../components/Tabs';
+export { Tabs } from '../components/tabs';
 export type {
   TabsCountProps,
   TabsListProps,
   TabsPanelProps,
   TabsProps,
   TabsTabProps,
-} from '../components/Tabs';
+} from '../components/tabs';

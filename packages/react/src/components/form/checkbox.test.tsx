@@ -1,0 +1,49 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+
+import { Checkbox } from './checkbox';
+
+describe('Checkbox', () => {
+  it('toggles on click', () => {
+    render(<Checkbox aria-label="Accept" />);
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept' });
+    expect(checkbox).not.toBeChecked();
+    fireEvent.click(checkbox);
+    expect(checkbox).toBeChecked();
+    fireEvent.click(checkbox);
+    expect(checkbox).not.toBeChecked();
+  });
+
+  it('does not render the check indicator when unchecked', () => {
+    render(<Checkbox aria-label="Accept" />);
+    expect(
+      screen
+        .getByRole('checkbox', { name: 'Accept' })
+        .querySelector('[data-slot="checkbox-indicator"]'),
+    ).not.toBeInTheDocument();
+  });
+
+  it.each(['checkbox', 'text', 'row'])('toggles once when its %s is clicked', (target) => {
+    const onCheckedChange = vi.fn();
+    render(<Checkbox label="Accept terms" onCheckedChange={onCheckedChange} />);
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' });
+    const text = screen.getByText('Accept terms');
+
+    fireEvent.click({ checkbox, row: text.closest('label')!, text }[target]!);
+
+    expect(checkbox).toBeChecked();
+    expect(onCheckedChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('fades only the label of the disabled one', () => {
+    render(
+      <>
+        <Checkbox disabled label="Off" />
+        <Checkbox label="On" />
+      </>,
+    );
+    // jsdom loads no stylesheet, so check that the selector of `label-disabled` matches.
+    expect(screen.getByText('Off').closest('label:has(> input:disabled)')).not.toBeNull();
+    expect(screen.getByText('On').closest('label:has(> input:disabled)')).toBeNull();
+  });
+});

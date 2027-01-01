@@ -1,2 +1,2 @@
-export { Toast } from '../components/Toast';
-export type { ToastProviderProps } from '../components/Toast';
+export { Toast } from '../components/toast';
+export type { ToastProviderProps } from '../components/toast';

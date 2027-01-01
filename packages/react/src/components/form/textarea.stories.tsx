@@ -1,0 +1,104 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
+
+import { type ComponentMatrixCellProps, Story } from '../helpers/story';
+import { Form } from './form';
+import { Textarea, type TextareaProps } from './textarea';
+
+const meta = {
+  component: Textarea,
+  title: 'Forms/Textarea',
+} satisfies Meta<typeof Textarea>;
+
+export default meta;
+type StoryDefinition = StoryObj<typeof meta>;
+
+const STATE_COLUMNS = [
+  { key: 'empty', label: 'Empty' },
+  { key: 'filled', label: 'Filled' },
+  { key: 'hover', label: 'Hover' },
+  { key: 'focus', label: 'Focus' },
+  { key: 'disabled', label: 'Disabled' },
+];
+
+const STATE_CLASS_NAMES: Record<string, string> = {
+  focus: 'pseudo-focus-visible',
+  hover: 'pseudo-hover',
+};
+
+const SIZE_ROWS = [
+  { key: 'sm', label: 'Small' },
+  { key: 'md', label: 'Medium' },
+  { key: 'lg', label: 'Large' },
+  { key: 'invalid', label: 'Invalid' },
+];
+
+function TextareaMatrixCell({ column, row }: ComponentMatrixCellProps) {
+  const isInvalid = row.key === 'invalid';
+
+  return (
+    <Textarea
+      aria-invalid={isInvalid || undefined}
+      aria-label={`${row.label} ${column.label}`}
+      className={STATE_CLASS_NAMES[column.key]}
+      defaultValue={
+        ['filled', 'focus', 'hover'].includes(column.key)
+          ? 'Can we move the review to Thursday? Grace is out on Wednesday.'
+          : undefined
+      }
+      disabled={column.key === 'disabled'}
+      placeholder={isInvalid ? 'Tell us a bit more' : 'Write a message'}
+      size={isInvalid ? 'md' : (row.key as NonNullable<TextareaProps['size']>)}
+    />
+  );
+}
+
+export const Default: StoryDefinition = {
+  args: { 'aria-label': 'Message', placeholder: 'Write a message' },
+};
+
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({
+      defaultValues: { bio: '' },
+      resolver: zodResolver(
+        z.object({
+          bio: z
+            .string()
+            .trim()
+            .min(1, 'Write a short bio.')
+            .max(160, 'Keep it under 160 characters.'),
+        }),
+      ),
+    });
+
+    return (
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
+        <Form.Field description="A sentence or two for your public profile." label="Bio" name="bio">
+          <Form.Textarea placeholder="Tell us about yourself" />
+        </Form.Field>
+        <Form.Button type="submit">Save bio</Form.Button>
+      </Form>
+    );
+  },
+};
+
+export const Review: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Story.Layout className="max-w-6xl" title="Textarea">
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={TextareaMatrixCell}
+          cellWidth="9rem"
+          columns={STATE_COLUMNS}
+          rows={SIZE_ROWS}
+        />
+      </Story.Section>
+    </Story.Layout>
+  ),
+  tags: ['!autodocs'],
+};

@@ -1,6 +1,6 @@
-export { CheckboxCards } from '../components/form/CheckboxCards';
+export { CheckboxCards } from '../components/form/checkbox-cards';
 export type {
   CheckboxCardsIndicatorProps,
   CheckboxCardsItemProps,
   CheckboxCardsProps,
-} from '../components/form/CheckboxCards';
+} from '../components/form/checkbox-cards';

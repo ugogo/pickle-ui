@@ -15,12 +15,12 @@ The package documents its installed version. Paths below start at `node_modules/
    - `composition.md` always: the rules every component follows.
    - `forms.md` for any form.
    - `theming.md` for dark mode, tokens, brand colors, `data-slot` and the variant attributes.
-4. **Read each component's examples**: `src/components/<Name>.stories.tsx` (`form/<Name>` for a form control, `layout/<Name>` for `Flex`, `Grid` and the stacks). Start at `export const Default`: every story from there to `Review` is a composition to copy, and the code above it serves `Review`. `src/recipes/Recipes.stories.tsx` holds compositions of several components: a form in a dialog, a confirmation that waits for a request, an overlay opened from a menu item. Stories import from `./<Name>`: in an app, import from the subpath.
-5. **Read the source for a prop the stories don't show**: `<Name>.tsx` beside the stories. The `tv` block at the top holds the variant values, with those shared with React Native in `src/styles/<name>.ts` of `@pickle-ui/core` (`layout.ts` for `Flex`, `Grid` and the stacks). Each `<Name><Part>Props` type holds a part's own props, and the comments above the parts hold their constraints. A part typed `React.ComponentProps<typeof …Primitive.X>` takes the props of that Base UI part, documented at `https://base-ui.com/react/components/<name>`.
+4. **Read each component's examples**: `src/components/<name>.stories.tsx`, named like the component's subpath (`form/<name>` for a form control, `layout/<name>` for `Flex`, `Grid` and the stacks). Start at `export const Default`: every story from there to `Review` is a composition to copy, and the code above it serves `Review`. `src/recipes/recipes.stories.tsx` holds compositions of several components: a form in a dialog, a confirmation that waits for a request, an overlay opened from a menu item. Stories import from `./<name>`: in an app, import from the subpath.
+5. **Read the source for a prop the stories don't show**: `<name>.tsx` beside the stories. The `tv` block at the top holds the variant values, with those shared with React Native in `src/styles/<name>.ts` of `@pickle-ui/core` (`layout.ts` for `Flex`, `Grid` and the stacks). Each `<Name><Part>Props` type holds a part's own props, and the comments above the parts hold their constraints. A part typed `React.ComponentProps<typeof …Primitive.X>` takes the props of that Base UI part, documented at `https://base-ui.com/react/components/<name>`.
 6. **Write the UI** by the [rules](#rules).
 7. **Typecheck and run the project's tests.** You are done when both pass and every rule holds for the code you wrote.
 
-`Review`, the last story of most files, is the library's review page. It draws with `helpers/Story`, which the package doesn't export: leave it.
+`Review`, the last story of most files, is the library's review page. It draws with `helpers/story`, which the package doesn't export: leave it.
 
 ## Choose a component
 
@@ -68,7 +68,7 @@ The table covers the choices that are easy to get wrong. `references/components.
 - **Position a popup on `Content`** with `side`, `align`, `sideOffset` or `alignOffset` (`Popover`, `Menu`, `Tooltip`, `Select`, `Autocomplete`). `Drawer` takes `side` on the root. Render any overlay into your own container with `portalProps={{ container }}`.
 - **A long body goes in `Panel`** (`Dialog`, `Drawer`, `BottomSheet`), which scrolls between the header and the footer. A `BottomSheet` scrolls nowhere else.
 - **`Toast` renders nothing in place**: mount one `Toast.Provider` near the root, then call `Toast.useToast().add({ title, description, type })`.
-- **`BottomSheet` closes on a swipe down.** A swipe in its `Footer` never closes it. Before you set `snapPoints`, read the `SnapPoints` story in `src/components/BottomSheet.stories.tsx`: list them from the lowest to the highest, and put `data-base-ui-swipe-ignore` on content outside the `Panel` that holds a field.
+- **`BottomSheet` closes on a swipe down.** A swipe in its `Footer` never closes it. Before you set `snapPoints`, read the `SnapPoints` story in `src/components/bottom-sheet.stories.tsx`: list them from the lowest to the highest, and put `data-base-ui-swipe-ignore` on content outside the `Panel` that holds a field.
 
 ### Forms
 

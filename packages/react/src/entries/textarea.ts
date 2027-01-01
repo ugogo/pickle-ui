@@ -1,2 +1,2 @@
-export { Textarea } from '../components/form/Textarea';
-export type { TextareaProps } from '../components/form/Textarea';
+export { Textarea } from '../components/form/textarea';
+export type { TextareaProps } from '../components/form/textarea';

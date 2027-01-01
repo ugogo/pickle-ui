@@ -6,20 +6,20 @@ import { useForm } from 'react-hook-form';
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native';
 import { ScopedVariables, useResolveClassNames } from 'uniwind';
 
-import { Badge, type BadgeIconProps } from './components/Badge';
-import { Button } from './components/Button';
-import { Card } from './components/Card';
-import { Dialog } from './components/Dialog';
-import { Checkbox } from './components/form/Checkbox';
-import { Form } from './components/form/Form';
-import { Input } from './components/form/Input';
-import { InputGroup } from './components/form/InputGroup';
-import { RadioGroup } from './components/form/RadioGroup';
-import { Textarea } from './components/form/Textarea';
+import { Badge, type BadgeIconProps } from './components/badge';
+import { Button } from './components/button';
+import { Card } from './components/card';
+import { Dialog } from './components/dialog';
+import { Checkbox } from './components/form/checkbox';
+import { Form } from './components/form/form';
+import { Input } from './components/form/input';
+import { InputGroup } from './components/form/input-group';
+import { RadioGroup } from './components/form/radio-group';
+import { Textarea } from './components/form/textarea';
 import { milliseconds } from './components/helpers/motion';
-import { PortalHost } from './components/PortalHost';
-import { Tabs } from './components/Tabs';
-import { Text } from './components/Text';
+import { PortalHost } from './components/portal-host';
+import { Tabs } from './components/tabs';
+import { Text } from './components/text';
 
 // Resolves the components' classes the way an app does: `styles.css`
 // compiled by Uniwind for iOS, followed by the app's own CSS, then loaded

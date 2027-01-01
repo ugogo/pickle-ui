@@ -1,8 +1,8 @@
-export { Alert } from '../components/Alert';
+export { Alert } from '../components/alert';
 export type {
   AlertActionProps,
   AlertDescriptionProps,
   AlertIconProps,
   AlertProps,
   AlertTitleProps,
-} from '../components/Alert';
+} from '../components/alert';

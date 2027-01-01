@@ -1,4 +1,4 @@
-export { Dialog } from '../components/Dialog';
+export { Dialog } from '../components/dialog';
 export type {
   DialogCloseProps,
   DialogContentProps,
@@ -9,4 +9,4 @@ export type {
   DialogProps,
   DialogTitleProps,
   DialogTriggerProps,
-} from '../components/Dialog';
+} from '../components/dialog';

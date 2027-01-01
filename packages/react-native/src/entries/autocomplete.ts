@@ -1,4 +1,4 @@
-export { Autocomplete } from '../components/form/Autocomplete';
+export { Autocomplete } from '../components/form/autocomplete';
 export type {
   AutocompleteCollectionProps,
   AutocompleteContentProps,
@@ -11,4 +11,4 @@ export type {
   AutocompleteProps,
   AutocompleteSeparatorProps,
   AutocompleteStatusProps,
-} from '../components/form/Autocomplete';
+} from '../components/form/autocomplete';

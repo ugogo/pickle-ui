@@ -12,12 +12,12 @@ The package documents its installed version. Paths below start at `node_modules/
 1. **Check the setup.** The app's global stylesheet imports `@pickle-ui/react-native/styles.css`, `metro.config.js` wraps its config in `withUniwindConfig`, and the root layout renders a `PortalHost` after its screens and passes the safe area to `Uniwind.updateInsets`. If any is missing, apply all of `README.md` § Install.
 2. **Pick the components** from the table of `skills/pickle-ui-react-native/references/components.md`. It lists every export with its subpath, parts, props and variant values. A web component missing from it (`Select`, `Toast`, `Tooltip`, …) doesn't exist here: build it from the exports and token classes.
 3. **Read the list under that table** for each component you use: it says where native differs from the web. `references/theming.md` covers token overrides and brand colors.
-4. **Read each component's examples**: `src/components/<Name>.stories.tsx` (`form/<Name>` for a form control, `layout/<Name>` for `Flex`, `Grid` and the stacks). Start at `export const Default`: every story from there to `Review` is a composition to copy, and the code above it serves `Review`. `src/recipes/Recipes.stories.tsx` holds compositions of several components. Stories import from `./<Name>`: in an app, import from the subpath.
-5. **Read the source for a prop the stories don't show**: `<Name>.tsx` beside the stories.
+4. **Read each component's examples**: `src/components/<name>.stories.tsx`, named like the component's subpath (`form/<name>` for a form control, `layout/<name>` for `Flex`, `Grid` and the stacks). Start at `export const Default`: every story from there to `Review` is a composition to copy, and the code above it serves `Review`. `src/recipes/recipes.stories.tsx` holds compositions of several components. Stories import from `./<name>`: in an app, import from the subpath.
+5. **Read the source for a prop the stories don't show**: `<name>.tsx` beside the stories.
 6. **Write the UI** by the [rules](#rules).
 7. **Typecheck and run the project's tests.** You are done when both pass and every rule holds for the code you wrote.
 
-`Review`, the last story of most files, is the library's review page. It draws with `helpers/Story`, which the package doesn't export: leave it.
+`Review`, the last story of most files, is the library's review page. It draws with `helpers/story`, which the package doesn't export: leave it.
 
 ## Rules
 

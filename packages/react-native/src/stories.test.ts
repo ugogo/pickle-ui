@@ -122,7 +122,7 @@ const stories = readdirSync(__dirname, { recursive: true })
     const source = readFileSync(join(__dirname, file), 'utf8');
 
     return {
-      component: basename(file, '.stories.tsx'),
+      component: componentName(file),
       file,
       names: storyNames(source),
       source,
@@ -155,6 +155,13 @@ function collect(node: ts.Node, texts: Set<string>) {
   }
 
   node.forEachChild((child) => collect(child, texts));
+}
+
+/** `radio-cards.stories.tsx` holds the stories of `RadioCards`. */
+function componentName(file: string) {
+  return basename(file, '.stories.tsx').replace(/(^|-)(\w)/g, (_, _dash, letter: string) =>
+    letter.toUpperCase(),
+  );
 }
 
 function labels(node: ts.Node): string[] {

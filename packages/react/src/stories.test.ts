@@ -21,7 +21,7 @@ const stories = ['react', 'react-native'].flatMap((name) => {
       const source = readFileSync(join(components, file), 'utf8');
 
       return {
-        component: basename(file, '.stories.tsx'),
+        component: componentName(file),
         file: `${name}/${file}`,
         names: storyNames(source),
         source,
@@ -29,6 +29,13 @@ const stories = ['react', 'react-native'].flatMap((name) => {
       };
     });
 });
+
+/** `radio-cards.stories.tsx` holds the stories of `RadioCards`. */
+function componentName(file: string) {
+  return basename(file, '.stories.tsx').replace(/(^|-)(\w)/g, (_, _dash, letter: string) =>
+    letter.toUpperCase(),
+  );
+}
 
 /** Counts the items of each `<THING>_COLUMNS` and `<THING>_ROWS` array by their `key`. */
 function matrixAxes(source: string) {
@@ -84,7 +91,7 @@ describe('stories', () => {
           .split(/^export const Review\b/m);
 
         return (
-          examples.includes('<Story.') || (!names.includes('Review') && source.includes('/Story'))
+          examples.includes('<Story.') || (!names.includes('Review') && source.includes("/story'"))
         );
       })
       .map(({ file }) => file);

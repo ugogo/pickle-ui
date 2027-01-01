@@ -1,4 +1,4 @@
-export { Card } from '../components/Card';
+export { Card } from '../components/card';
 export type {
   CardContentProps,
   CardDescriptionProps,
@@ -6,4 +6,4 @@ export type {
   CardHeaderProps,
   CardProps,
   CardTitleProps,
-} from '../components/Card';
+} from '../components/card';

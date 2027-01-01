@@ -1,1 +1,1 @@
-export { useColorToken } from '../hooks/useColorToken';
+export { useColorToken } from '../hooks/use-color-token';

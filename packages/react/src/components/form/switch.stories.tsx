@@ -1,0 +1,108 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+
+import { type ComponentMatrixCellProps, Story } from '../helpers/story';
+import { Text } from '../text';
+import { Form } from './form';
+import { Switch, type SwitchProps } from './switch';
+
+const meta = {
+  component: Switch,
+  title: 'Forms/Switch',
+} satisfies Meta<typeof Switch>;
+
+export default meta;
+type StoryDefinition = StoryObj;
+
+const STATE_COLUMNS: {
+  key: string;
+  label: string;
+  props: Partial<SwitchProps>;
+}[] = [
+  { key: 'unchecked', label: 'Unchecked', props: {} },
+  { key: 'checked', label: 'Checked', props: { defaultChecked: true } },
+  {
+    key: 'focus',
+    label: 'Focus',
+    props: { className: 'pseudo-focus-visible', defaultChecked: true },
+  },
+  {
+    key: 'pressed',
+    label: 'Pressed',
+    props: { defaultChecked: true },
+  },
+  { key: 'disabled', label: 'Disabled', props: { disabled: true } },
+];
+
+const SWITCH_ROWS = [
+  { key: 'default', label: 'Default' },
+  { key: 'invalid', label: 'Invalid' },
+];
+
+function SwitchStateCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
+  return (
+    // The label holds the pressed state, and `Switch` renders it.
+    <div className={column.key === 'pressed' ? 'pseudo-active-all' : undefined}>
+      <Switch aria-invalid={row.key === 'invalid' || undefined} label="Alerts" {...column.props} />
+    </div>
+  );
+}
+
+export const Default: StoryDefinition = {
+  args: { defaultChecked: true, label: 'Notifications' },
+};
+
+export const Controlled: StoryDefinition = {
+  render: () => {
+    const [isChecked, setChecked] = React.useState(false);
+
+    return (
+      <div className="grid gap-3">
+        <Switch checked={isChecked} label="Dark mode" onCheckedChange={setChecked} />
+        <Text variant="small">Dark mode: {isChecked ? 'on' : 'off'}</Text>
+      </div>
+    );
+  },
+};
+
+/** The field takes the `name`. The switch keeps its own label, so the field has none. */
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({ defaultValues: { productUpdates: true } });
+
+    return (
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
+        <Form.Field description="About one email a month." name="productUpdates">
+          <Form.Switch label="Email me about new features" />
+        </Form.Field>
+        <Form.Button type="submit">Save preferences</Form.Button>
+      </Form>
+    );
+  },
+};
+
+export const Review: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Story.Layout className="max-w-5xl" title="Switch">
+      <Story.Section title="Variants and states">
+        <Story.Matrix Cell={SwitchStateCell} columns={STATE_COLUMNS} rows={SWITCH_ROWS} />
+      </Story.Section>
+
+      <Story.Section title="Edge cases">
+        <div className="grid gap-3">
+          <Text tone="muted" variant="small">
+            Right to left
+          </Text>
+          <div className="flex gap-6" dir="rtl">
+            <Switch label="مطفأ" />
+            <Switch defaultChecked label="مفعّل" />
+          </div>
+        </div>
+      </Story.Section>
+    </Story.Layout>
+  ),
+  tags: ['!autodocs'],
+};

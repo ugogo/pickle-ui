@@ -1,4 +1,4 @@
-export { ScrollArea } from '../components/ScrollArea';
+export { ScrollArea } from '../components/scroll-area';
 export type {
   ScrollAreaContentProps,
   ScrollAreaCornerProps,
@@ -7,4 +7,4 @@ export type {
   ScrollAreaScrollbarProps,
   ScrollAreaThumbProps,
   ScrollAreaViewportProps,
-} from '../components/ScrollArea';
+} from '../components/scroll-area';

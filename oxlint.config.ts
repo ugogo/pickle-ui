@@ -216,6 +216,7 @@ export default defineConfig({
     ...TYPE_CHECKED,
     // Reports destructured functions that never read `this`.
     'typescript/unbound-method': 'off',
+    'unicorn/filename-case': ['error', { case: 'kebabCase' }],
   },
 
   // Each folder's classes are checked against the stylesheet that compiles them; first match wins.

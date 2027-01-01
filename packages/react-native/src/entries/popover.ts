@@ -1,4 +1,4 @@
-export { Popover } from '../components/Popover';
+export { Popover } from '../components/popover';
 export type {
   PopoverCloseProps,
   PopoverContentProps,
@@ -7,4 +7,4 @@ export type {
   PopoverProps,
   PopoverTitleProps,
   PopoverTriggerProps,
-} from '../components/Popover';
+} from '../components/popover';
