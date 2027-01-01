@@ -8,6 +8,30 @@ const REACT_HOOKS = {
   'react/unsupported-syntax': 'error',
 } as const;
 
+// ESLint's own rules that oxlint lacks run through `oxlint-plugin-eslint`, as `eslint-js/*`.
+const RESTRICTED_SYNTAX = 'eslint-js/no-restricted-syntax';
+
+// Named, or read from `React`.
+const selectReactApi = (name: string) =>
+  `:matches(ImportSpecifier[imported.name='${name}'], MemberExpression[object.name='React'][property.name='${name}'])`;
+
+// The component rules of AGENTS.md (Component API) that hold in every package.
+const COMPONENT_SYNTAX = [
+  {
+    message: '`ref` is a regular prop: take it with the others, without `forwardRef`.',
+    selector: selectReactApi('forwardRef'),
+  },
+  {
+    message: 'Read a context with `use`, into its own `const` at the top of the part.',
+    selector: selectReactApi('useContext'),
+  },
+  {
+    message: 'Build on Base UI (`@rn-primitives` on native), not on Radix.',
+    selector:
+      ':matches(ImportDeclaration, ImportExpression, ExportAllDeclaration, ExportNamedDeclaration)[source.value=/^@?radix-ui(\\/|$)/]',
+  },
+];
+
 // The rules of `@eslint/js` and typescript-eslint's `recommended` outside oxlint's correctness.
 const RECOMMENDED = {
   'no-array-constructor': 'error',
@@ -76,7 +100,12 @@ export default defineConfig({
 
   ignorePatterns: ['.claude', '**/uniwind-types.d.ts'],
 
-  jsPlugins: ['eslint-plugin-perfectionist', 'eslint-plugin-storybook', 'oxlint-tailwindcss'],
+  jsPlugins: [
+    'eslint-plugin-perfectionist',
+    'eslint-plugin-storybook',
+    'oxlint-tailwindcss',
+    { name: 'eslint-js', specifier: 'oxlint-plugin-eslint' },
+  ],
 
   // Type-aware rules run on TypeScript 7 (`oxlint-tsgolint`); a warning fails like an error, and a
   // disable comment that no longer silences anything is reported.
@@ -112,6 +141,25 @@ export default defineConfig({
       plugins: ['vitest'],
       rules: {
         'vitest/require-mock-type-parameters': 'off',
+      },
+    },
+
+    {
+      files: ['packages/*/src/**/*.{ts,tsx}'],
+      rules: { [RESTRICTED_SYNTAX]: ['error', ...COMPONENT_SYNTAX] },
+    },
+    // React Native's overlays pass `asChild` to `@rn-primitives`.
+    {
+      files: ['packages/react/src/**/*.{ts,tsx}'],
+      rules: {
+        [RESTRICTED_SYNTAX]: [
+          'error',
+          ...COMPONENT_SYNTAX,
+          {
+            message: "Change the rendered element with Base UI's `render` prop, not `asChild`.",
+            selector: ":matches(Identifier, JSXIdentifier)[name='asChild']",
+          },
+        ],
       },
     },
 
