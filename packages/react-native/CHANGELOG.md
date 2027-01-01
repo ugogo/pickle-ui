@@ -1,5 +1,12 @@
 # @pickle-ui/react-native
 
+## 1.0.0-beta.23
+
+### Patch Changes
+
+- a16b364: The shipped source files have kebab-case names, like the subpaths: `src/components/form/checkbox-cards.stories.tsx`, not `CheckboxCards.stories.tsx`. Imports don't change.
+- 9b199f3: The error of a `Form.Field` shows on a device: only its empty space opened.
+
 ## 1.0.0-beta.22
 
 ### Minor Changes
