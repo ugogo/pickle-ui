@@ -1,5 +1,11 @@
 # @pickle-ui/react
 
+## 1.0.0-beta.30
+
+### Patch Changes
+
+- a16b364: The shipped source files have kebab-case names, like the subpaths: `src/components/form/checkbox-cards.stories.tsx`, not `CheckboxCards.stories.tsx`. Imports don't change.
+
 ## 1.0.0-beta.29
 
 ### Minor Changes
