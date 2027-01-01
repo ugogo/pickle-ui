@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from 'react';
-import { Animated, View } from 'react-native';
+import { Animated, Platform, View } from 'react-native';
 
 import { tv } from '../../lib/tv';
 import { prefersReducedMotion, usePresence } from '../helpers/motion';
@@ -8,7 +8,7 @@ import { FormError } from './form-error';
 const formErrorRegion = tv({
   slots: {
     // The field's gap moves into the region, so it opens and closes with the message.
-    base: '-mt-2 overflow-hidden',
+    base: '-mt-2',
     content: 'pt-2',
   },
 });
@@ -16,6 +16,10 @@ const formErrorRegion = tv({
 const styles = formErrorRegion();
 
 const AnimatedView = Animated.createAnimatedComponent(View);
+
+// Hidden, React Native measures the message within the closed region, at 0.
+// Not a class: Uniwind turns `overflow-scroll` into styles React Native ignores.
+const overflow = Platform.OS === 'web' ? 'hidden' : 'scroll';
 
 /**
  * The error of a `Form.Field`. As on the web, its space opens, then the text fades in; leaving, the
@@ -47,6 +51,7 @@ export function FormErrorRegion({ message }: { message: ReactNode }) {
           ? 'auto'
           : progress.interpolate({ inputRange: [0, 1], outputRange: [0, height] }),
         opacity: progress.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, 0, 1] }),
+        overflow,
       }}
     >
       <View
