@@ -10,16 +10,16 @@ pnpm example:web   # from the repository root, then open http://localhost:5173
 
 ## Files
 
-| File                                | Shows                                                                 |
-| ----------------------------------- | --------------------------------------------------------------------- |
-| `index.html`                        | Setting the `dark` class before the first paint                       |
-| `vite.config.ts`                    | The Tailwind Vite plugin                                              |
-| `src/main.tsx`                      | Loading the stylesheet                                                |
-| `src/app.css`                       | Setup, token overrides, `data-slot` rules                             |
-| `src/App.tsx`                       | Subpath imports, `Toast.Provider`, a link as a `Button`               |
-| `src/components/ThemeControls.tsx`  | Color scheme `Menu`, `ColorPicker`, `createTheme` and `themeToCss`    |
-| `src/components/ProjectTable.tsx`   | `Card`, `Table`, `Badge` variants, `AlertDialog`, `Toast.useToast`    |
-| `src/components/NewProjectForm.tsx` | `Form` with React Hook Form and Zod, `Form.Select`, `className` merge |
+| File                                  | Shows                                                                 |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| `index.html`                          | Setting the `dark` class before the first paint                       |
+| `vite.config.ts`                      | The Tailwind Vite plugin                                              |
+| `src/main.tsx`                        | Loading the stylesheet                                                |
+| `src/app.css`                         | Setup, token overrides, `data-slot` rules                             |
+| `src/app.tsx`                         | Subpath imports, `Toast.Provider`, a link as a `Button`               |
+| `src/components/theme-controls.tsx`   | Color scheme `Menu`, `ColorPicker`, `createTheme` and `themeToCss`    |
+| `src/components/project-table.tsx`    | `Card`, `Table`, `Badge` variants, `AlertDialog`, `Toast.useToast`    |
+| `src/components/new-project-form.tsx` | `Form` with React Hook Form and Zod, `Form.Select`, `className` merge |
 
 ## Setup in your own app
 
@@ -53,7 +53,7 @@ pnpm example:web   # from the repository root, then open http://localhost:5173
      `dark` class before the first paint. Pickle only reacts to that class;
      see [dark mode](../../packages/react/skills/pickle-ui-react/references/theming.md#dark-mode) for the
      rules.
-   - `src/App.tsx`, `src/projects.ts` and `src/components` for the full
+   - `src/app.tsx`, `src/projects.ts` and `src/components` for the full
      screen.
 
 5. Check it: `pnpm run build`. In a Vite template, `tsc --noEmit` checks

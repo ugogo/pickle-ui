@@ -1,6 +1,6 @@
-export { RadioCards } from '../components/form/RadioCards';
+export { RadioCards } from '../components/form/radio-cards';
 export type {
   RadioCardsIndicatorProps,
   RadioCardsItemProps,
   RadioCardsProps,
-} from '../components/form/RadioCards';
+} from '../components/form/radio-cards';

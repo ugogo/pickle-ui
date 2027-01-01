@@ -1,0 +1,320 @@
+import { BottomSheet as ExpoBottomSheet, Host, RNHostView, type SnapPoint } from '@expo/ui';
+import { bottomSheetStyles } from '@pickle-ui/core/styles/bottom-sheet';
+import { PortalHost } from '@rn-primitives/portal';
+import { createContext, use, useId } from 'react';
+import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
+
+import { useColorToken } from '../hooks/use-color-token';
+import { cn } from '../lib/cn';
+import { tv } from '../lib/tv';
+import { Button, type ButtonProps } from './button';
+import { CloseIcon } from './helpers/close-icon';
+import { PortalHostNameContext } from './helpers/portal';
+import { useControllableState } from './helpers/use-controllable-state';
+import { Text, type TextProps } from './text';
+
+const bottomSheet = tv({
+  extend: bottomSheetStyles,
+  slots: {
+    closeButton: 'top-0.5',
+    content: '',
+    grabber: 'web:cursor-grab h-5 shrink-0 items-center pt-1.5',
+    // A shorter top than the web's: the sheet's grabber sits above it.
+    header: 'pt-1',
+    panel: 'shrink',
+  },
+  variants: {
+    hasSnapPoints: {
+      false: { panel: 'grow-0' },
+      true: { panel: 'grow' },
+    },
+    // What sets the content's height: itself, the sheet, or the snap point in points (`points`).
+    height: {
+      content: { content: 'shrink' },
+      points: {},
+      sheet: { content: 'h-0 grow' },
+    },
+  },
+});
+
+const styles = bottomSheet();
+
+type BottomSheetContextValue = {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  snapPoints?: readonly number[];
+};
+/** The DOM members the web fix uses: the package compiles without the DOM lib. */
+type WebAnimationEvent = { animationName: string; target: unknown };
+
+type WebElement = {
+  addEventListener: (type: 'animationend', listener: (event: WebAnimationEvent) => void) => void;
+  closest: (selector: string) => null | WebElement;
+  removeEventListener: (type: 'animationend', listener: (event: WebAnimationEvent) => void) => void;
+  style: { animation: string; transform: string };
+};
+
+const BottomSheetContext = createContext<BottomSheetContextValue | null>(null);
+/** Whether the content shows its close button, which the header keeps clear of. */
+const BottomSheetCloseButtonContext = createContext(false);
+
+export type BottomSheetCloseProps = ButtonProps;
+
+export type BottomSheetContentProps = React.ComponentProps<typeof View> & {
+  /** Accessible name of the close icon button. Defaults to `"Close"`. */
+  closeLabel?: string;
+  /** Renders a close icon button in the top-right corner. Defaults to `false`. */
+  showCloseButton?: boolean;
+};
+
+export type BottomSheetDescriptionProps = Omit<TextProps, 'tone' | 'variant'>;
+export type BottomSheetFooterProps = React.ComponentProps<typeof View>;
+export type BottomSheetHeaderProps = React.ComponentProps<typeof View>;
+export type BottomSheetPanelProps = React.ComponentProps<typeof ScrollView>;
+export type BottomSheetProps = {
+  children?: React.ReactNode;
+  /** Whether the sheet is initially open. Defaults to `false`. */
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Whether the sheet is open. Use with `onOpenChange` to control it. */
+  open?: boolean;
+  /**
+   * Heights the sheet rests at, as Base UI's: a number from 0 to 1 is a
+   * fraction of the screen's height, a larger one a height in points. Android's
+   * sheet is as tall as the largest and can also rest at half the screen.
+   * Without them, the sheet sizes to its content.
+   */
+  snapPoints?: readonly number[];
+};
+export type BottomSheetTitleProps = Omit<TextProps, 'tone' | 'variant'>;
+export type BottomSheetTriggerProps = ButtonProps;
+
+function BottomSheetClose({ onPress, ...props }: BottomSheetCloseProps) {
+  const { setOpen } = useBottomSheet('Close');
+
+  return (
+    <Button
+      onPress={(event) => {
+        onPress?.(event);
+        setOpen(false);
+      }}
+      {...props}
+    />
+  );
+}
+
+/**
+ * The bottom sheet, presented through Expo UI's `BottomSheet`: SwiftUI's sheet
+ * on iOS, Material's on Android, a `<dialog>` on the web. The system draws the
+ * sheet's shape, grabber and backdrop, follows the finger and sizes the sheet
+ * to its content, or to the sheet's `snapPoints`. On the web, the grabber is
+ * this component's, placed like iOS's.
+ */
+function BottomSheetContent({
+  children,
+  className,
+  closeLabel = 'Close',
+  showCloseButton = false,
+  style,
+  ...props
+}: BottomSheetContentProps) {
+  const { open, setOpen, snapPoints } = useBottomSheet('Content');
+  const popover = useColorToken('popover');
+  const { height: windowHeight, width: windowWidth } = useWindowDimensions();
+  // Material sizes its sheet to the content, so on Android the content takes
+  // the largest snap point's height; elsewhere it fills the sheet. Without snap
+  // points, it shrinks to the sheet's max height and `BottomSheet.Panel` scrolls.
+  const androidHeight =
+    Platform.OS === 'android' && snapPoints
+      ? Math.max(...snapPoints.map((point) => toHeight(point, windowHeight)))
+      : undefined;
+  const isSizedToPoints = androidHeight !== undefined;
+  const height = !snapPoints ? 'content' : isSizedToPoints ? 'points' : 'sheet';
+  const hostName = useId();
+  const content = (
+    <View
+      aria-modal
+      className={cn(styles.content({ height }), className)}
+      style={[height === 'points' && { height: androidHeight }, style]}
+      {...props}
+    >
+      <BottomSheetCloseButtonContext value={showCloseButton}>
+        <PortalHostNameContext value={hostName}>{children}</PortalHostNameContext>
+      </BottomSheetCloseButtonContext>
+      {showCloseButton ? (
+        <Button
+          accessibilityLabel={closeLabel}
+          className={styles.closeButton()}
+          onPress={() => setOpen(false)}
+          size="icon-sm"
+          variant="ghost"
+        >
+          <CloseIcon />
+        </Button>
+      ) : null}
+      {/* Last, so an overlay opened in the sheet draws above its footer. */}
+      <PortalHost name={hostName} />
+    </View>
+  );
+
+  const sheet = (
+    <ExpoBottomSheet
+      // In dark mode the token is a `color-mix()`, which React Native Web drops.
+      containerColor={Platform.OS === 'web' ? 'var(--popover)' : popover}
+      // The parts pad themselves. On iOS the top clears the grabber drawn over
+      // the content and, with the header's 4pt, matches the web header's 24px;
+      // the web's grabber row is the same 20px, and Material's has its own.
+      contentPadding={Platform.OS === 'ios' ? { top: 20 } : 0}
+      isPresented={open}
+      // A swipe, a tap on the backdrop or Android's back button.
+      onDismiss={() => setOpen(false)}
+      showDragIndicator={Platform.OS !== 'web'}
+      snapPoints={snapPoints?.map(toSnapPoint)}
+    >
+      {Platform.OS === 'web' ? (
+        <>
+          <View aria-hidden className={styles.grabber()} ref={keepWebSheetDraggable}>
+            <View className={styles.bar()} />
+          </View>
+          {content}
+        </>
+      ) : (
+        // SwiftUI and Compose lay out what they host: the content takes the
+        // sheet's width, and its height from itself or from the snap point.
+        <RNHostView matchContents={height === 'sheet' ? false : { vertical: true }}>
+          {content}
+        </RNHostView>
+      )}
+    </ExpoBottomSheet>
+  );
+
+  if (Platform.OS !== 'ios') {
+    return sheet;
+  }
+
+  return (
+    // The sheet's own Host has no width: the content would lay out once
+    // without one, and text there would never wrap. Sized to the window, as
+    // Expo UI's community bottom sheet does.
+    <Host pointerEvents="none" style={{ position: 'absolute', width: windowWidth }}>
+      {sheet}
+    </Host>
+  );
+}
+
+function BottomSheetDescription({ className, ...props }: BottomSheetDescriptionProps) {
+  return <Text className={cn(styles.description(), className)} {...props} />;
+}
+
+/** The sheet keeps its content above the home indicator, so no bottom inset. */
+function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
+  return <View className={cn(styles.footer(), className)} {...props} />;
+}
+
+function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
+  const hasCloseButton = use(BottomSheetCloseButtonContext);
+
+  return <View className={cn(styles.header({ hasCloseButton }), className)} {...props} />;
+}
+
+/**
+ * The scrolling body between the header and the footer. With snap points, it
+ * fills the height they leave.
+ */
+function BottomSheetPanel({
+  className,
+  contentContainerClassName,
+  ...props
+}: BottomSheetPanelProps) {
+  const { snapPoints } = useBottomSheet('Panel');
+
+  return (
+    <ScrollView
+      className={cn(styles.panel({ hasSnapPoints: Boolean(snapPoints) }), className)}
+      contentContainerClassName={cn(styles.panelContent(), contentContainerClassName)}
+      keyboardShouldPersistTaps="handled"
+      {...props}
+    />
+  );
+}
+
+function BottomSheetRoot({
+  children,
+  defaultOpen = false,
+  onOpenChange,
+  snapPoints,
+  ...props
+}: BottomSheetProps) {
+  const [isOpen, setOpen] = useControllableState(props.open, defaultOpen, onOpenChange);
+  // An empty list is no snap points, as Expo UI reads it.
+  const value = { open: isOpen, setOpen, snapPoints: snapPoints?.length ? snapPoints : undefined };
+
+  return <BottomSheetContext value={value}>{children}</BottomSheetContext>;
+}
+
+function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
+  return <Text className={cn(styles.title(), className)} role="heading" {...props} />;
+}
+
+function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {
+  const { setOpen } = useBottomSheet('Trigger');
+
+  return (
+    <Button
+      onPress={(event) => {
+        onPress?.(event);
+        setOpen(true);
+      }}
+      {...props}
+    />
+  );
+}
+
+/**
+ * Expo UI's web sheet holds its enter animation's last frame over an inline
+ * `translateY(100%)`, and an animation outranks the inline `translateY` a
+ * downward drag writes, so the sheet stayed put under the pointer. Once the
+ * sheet is in, both go and the drag shows.
+ */
+function keepWebSheetDraggable(node: unknown) {
+  const panel = (node as null | WebElement)?.closest('[data-expo-ui-bottom-sheet-panel]');
+  if (!panel) return;
+
+  const onAnimationEnd = (event: WebAnimationEvent) => {
+    if (event.target !== panel || event.animationName !== 'expo-ui-sheet-in') {
+      return;
+    }
+    panel.style.animation = '';
+    panel.style.transform = '';
+  };
+  panel.addEventListener('animationend', onAnimationEnd);
+  return () => panel.removeEventListener('animationend', onAnimationEnd);
+}
+
+function toHeight(snapPoint: number, windowHeight: number) {
+  return snapPoint <= 1 ? snapPoint * windowHeight : snapPoint;
+}
+
+function toSnapPoint(snapPoint: number): SnapPoint {
+  return snapPoint <= 1 ? { fraction: snapPoint } : { height: snapPoint };
+}
+
+function useBottomSheet(part: string) {
+  const context = use(BottomSheetContext);
+  if (!context) throw new Error(`BottomSheet.${part} must be inside a BottomSheet.`);
+  return context;
+}
+
+/** A sheet that slides up from the bottom of the screen, for a short task. */
+const BottomSheet = Object.assign(BottomSheetRoot, {
+  Close: BottomSheetClose,
+  Content: BottomSheetContent,
+  Description: BottomSheetDescription,
+  Footer: BottomSheetFooter,
+  Header: BottomSheetHeader,
+  Panel: BottomSheetPanel,
+  Title: BottomSheetTitle,
+  Trigger: BottomSheetTrigger,
+});
+
+export { BottomSheet };

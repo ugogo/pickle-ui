@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { Separator } from '../Separator';
+import { Separator } from '../separator';
 
 export type RenderSeparator = (details: {
   index: number;

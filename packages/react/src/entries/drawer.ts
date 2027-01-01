@@ -1,4 +1,4 @@
-export { Drawer } from '../components/Drawer';
+export { Drawer } from '../components/drawer';
 export type {
   DrawerCloseProps,
   DrawerContentProps,
@@ -9,4 +9,4 @@ export type {
   DrawerProps,
   DrawerTitleProps,
   DrawerTriggerProps,
-} from '../components/Drawer';
+} from '../components/drawer';

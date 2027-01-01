@@ -1,2 +1,2 @@
-export { Text } from '../components/Text';
-export type { TextProps } from '../components/Text';
+export { Text } from '../components/text';
+export type { TextProps } from '../components/text';

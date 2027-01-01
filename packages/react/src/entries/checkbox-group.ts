@@ -1,2 +1,2 @@
-export { CheckboxGroup } from '../components/form/CheckboxGroup';
-export type { CheckboxGroupProps } from '../components/form/CheckboxGroup';
+export { CheckboxGroup } from '../components/form/checkbox-group';
+export type { CheckboxGroupProps } from '../components/form/checkbox-group';

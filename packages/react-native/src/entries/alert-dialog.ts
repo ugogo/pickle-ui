@@ -1,4 +1,4 @@
-export { AlertDialog } from '../components/AlertDialog';
+export { AlertDialog } from '../components/alert-dialog';
 export type {
   AlertDialogCloseProps,
   AlertDialogContentProps,
@@ -8,4 +8,4 @@ export type {
   AlertDialogProps,
   AlertDialogTitleProps,
   AlertDialogTriggerProps,
-} from '../components/AlertDialog';
+} from '../components/alert-dialog';

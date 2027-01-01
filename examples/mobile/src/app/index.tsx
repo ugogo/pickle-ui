@@ -4,9 +4,9 @@ import { ScrollView } from 'react-native';
 import { ScopedVariables, useUniwind } from 'uniwind';
 
 import { type Brand } from '../brands';
-import { NewProjectForm } from '../components/NewProjectForm';
-import { ProjectList } from '../components/ProjectList';
-import { ThemeControls } from '../components/ThemeControls';
+import { NewProjectForm } from '../components/new-project-form';
+import { ProjectList } from '../components/project-list';
+import { ThemeControls } from '../components/theme-controls';
 import { INITIAL_PROJECTS, type Project } from '../projects';
 
 export default function Projects() {

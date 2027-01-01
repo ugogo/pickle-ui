@@ -1,7 +1,7 @@
 import { createContext, type RefObject, useEffect, useRef, useState } from 'react';
 
-import { useControllableState } from './useControllableState';
-import { useLatestHandler } from './useLatestHandler';
+import { useControllableState } from './use-controllable-state';
+import { useLatestHandler } from './use-latest-handler';
 
 /** A trigger of `@rn-primitives`, which opens and closes its overlay. */
 export type OpenableRef = { close: () => void; open: () => void };

@@ -39,18 +39,18 @@ section with the commands for a standalone app.
 Each technique is marked with a `Customization N` comment in the code. The
 numbers follow the [theming guide](../packages/react/skills/pickle-ui-react/references/theming.md).
 
-| N   | Technique                   | Web                                                    | Mobile                                              |
-| --- | --------------------------- | ------------------------------------------------------ | --------------------------------------------------- |
-| 1   | Override tokens in CSS      | `web/src/app.css`                                      | `mobile/src/global.css`                             |
-| 1b  | Change the brand at runtime | `web/src/components/ThemeControls.tsx` (`createTheme`) | `mobile/src/app/index.tsx` (`ScopedVariables`)      |
-| 2   | Pass `className`            | `web/src/components/NewProjectForm.tsx`                | `mobile/src/components/NewProjectForm.tsx`          |
-| 3   | Render another element      | `web/src/App.tsx` (a link as a `Button`)               | none: React Native components have no `render` prop |
-| 4   | Target `data-slot` in CSS   | `web/src/app.css`                                      | none: React Native has no CSS selectors             |
+| N   | Technique                   | Web                                                     | Mobile                                              |
+| --- | --------------------------- | ------------------------------------------------------- | --------------------------------------------------- |
+| 1   | Override tokens in CSS      | `web/src/app.css`                                       | `mobile/src/global.css`                             |
+| 1b  | Change the brand at runtime | `web/src/components/theme-controls.tsx` (`createTheme`) | `mobile/src/app/index.tsx` (`ScopedVariables`)      |
+| 2   | Pass `className`            | `web/src/components/new-project-form.tsx`               | `mobile/src/components/new-project-form.tsx`        |
+| 3   | Render another element      | `web/src/app.tsx` (a link as a `Button`)                | none: React Native components have no `render` prop |
+| 4   | Target `data-slot` in CSS   | `web/src/app.css`                                       | none: React Native has no CSS selectors             |
 
 Two more patterns have no number:
 
 - **Color scheme.** Web: a `dark` class on `<html>`, set before the first paint
-  by `web/index.html` and kept in sync by `ThemeControls.tsx`, with light, dark
+  by `web/index.html` and kept in sync by `theme-controls.tsx`, with light, dark
   and system options. Mobile: `Uniwind.setTheme('light' | 'dark' | 'system')`.
 - **A token as a color value**, for props that don't take a className
   (navigation header, `Switch`): `useColorToken` from

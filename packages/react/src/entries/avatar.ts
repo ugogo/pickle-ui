@@ -1,7 +1,7 @@
-export { Avatar } from '../components/Avatar';
+export { Avatar } from '../components/avatar';
 export type {
   AvatarFallbackProps,
   AvatarGroupProps,
   AvatarImageProps,
   AvatarProps,
-} from '../components/Avatar';
+} from '../components/avatar';

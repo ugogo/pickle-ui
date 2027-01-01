@@ -35,7 +35,7 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
 `@pickle-ui/react-native` follows the same layout (`src/components`, `src/entries`, `src/index.ts`, a `*.test.tsx` per component) and the Public API and Component API rules below where React Native allows: no Base UI, no `render` prop, and no `data-*` attributes but the states a [shared variant](#shared-styling) draws.
 
 - **Platform:** Expo only, built on React Native primitives, styled with token utilities through Uniwind's `className`. No `.web.tsx` bridges to `@pickle-ui/react`; each package exports its own components.
-- **Overlays** (`Dialog`, `AlertDialog`, `Popover`, `Menu`) wrap [`@rn-primitives`](https://rnprimitives.com), the native counterpart of Base UI, and render in the app's `PortalHost`. Their `Trigger` and `Close` are our `Button`, through `asChild`, which stays internal. Its web build runs on Radix, which only Storybook uses. `Autocomplete` renders in the same host through `helpers/AnchoredPopup.tsx`: their popups measure their trigger once and lay a press catcher over the screen, where a list under a text input has to follow it and leave the keyboard up.
+- **Overlays** (`Dialog`, `AlertDialog`, `Popover`, `Menu`) wrap [`@rn-primitives`](https://rnprimitives.com), the native counterpart of Base UI, and render in the app's `PortalHost`. Their `Trigger` and `Close` are our `Button`, through `asChild`, which stays internal. Its web build runs on Radix, which only Storybook uses. `Autocomplete` renders in the same host through `helpers/anchored-popup.tsx`: their popups measure their trigger once and lay a press catcher over the screen, where a list under a text input has to follow it and leave the keyboard up.
 - **A feature for one package:** before adding a component, part, prop or variant to `@pickle-ui/react` or `@pickle-ui/react-native`, ask the user whether the other package gets it in the same PR, also when the other package lacks the whole component.
 - **Same parts:** a component has the same parts on both platforms, and the same `tv` slots, named after them. The more parts match, the more styling the [shared `tv`](#shared-styling) holds.
   - When the platforms draw a part differently, keep its slot and adapt the markup: the web joins `Button`'s `base` and `label` slots on one element, React Native puts `label` on the text.
@@ -45,10 +45,10 @@ In `@pickle-ui/react`, exported components live in `src/components`, private hel
   - List its props that take names in `test/web-parity.ts`, in `packages/react-native`: the typecheck then fails when a name exists on one platform only.
 - **Touch targets:** a control smaller than 44pt reaches 44pt with `hitSlop`, as the web does with its `pointer-coarse` hit area. Two exceptions, where `hitSlop` would overlap the next row: menu and `Autocomplete` rows stay 32pt, as on the web, and labelled radios stop at 28pt, halfway to the next one.
 - **Tests:** Jest with `jest-expo` and React Native Testing Library.
-- **Stories:** each component ships a `*.stories.tsx` following [Stories](#stories), titled like the web story. It has the web file's examples and `Review` sections, with the same texts, sample content and order of rows and columns, minus what React Native lacks: a prop, a part, hover states, `render`. Change both files together. An example only one platform has goes in `EXCEPTIONS` of the native `src/stories.test.ts`, with its reason, and a text only one has in `TEXT_EXCEPTIONS`. Its `Review` draws with the package's own `src/components/helpers/Story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives). Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
+- **Stories:** each component ships a `*.stories.tsx` following [Stories](#stories), titled like the web story. It has the web file's examples and `Review` sections, with the same texts, sample content and order of rows and columns, minus what React Native lacks: a prop, a part, hover states, `render`. Change both files together. An example only one platform has goes in `EXCEPTIONS` of the native `src/stories.test.ts`, with its reason, and a text only one has in `TEXT_EXCEPTIONS`. Its `Review` draws with the package's own `src/components/helpers/story.tsx` (same `Layout` / `Section` / `Matrix` as the web one, on React Native primitives). Storybook renders them in the browser through `@storybook/react-native-web-vite` and Uniwind's Vite plugin, which writes `src/uniwind-types.d.ts`; commit that file as Uniwind writes it.
 - **Styles:** apps import only `src/styles.css`. It imports `tailwindcss`, `uniwind`, `@pickle-ui/core/native.css` and `./base.css` (the components' `@source`, the type scale and the native font defaults), in that order. Never declare a variable that refers to itself (`--font-sans: var(--font-sans, …)`) in a file native reads: the web resolves it, but Uniwind overflows the call stack.
 - **Import order:** keep Tailwind and Uniwind in that file. Uniwind compiles each imported stylesheet on its own to find themes, so a stylesheet that imports the tokens must import both before them, or the `@variant light` / `@variant dark` blocks and Uniwind's `--spacing` utilities fail to compile.
-- **Icons:** React Native has no `currentColor`, so an `Icon` part reads the label's color from its parent, through `helpers/Icon.tsx`.
+- **Icons:** React Native has no `currentColor`, so an `Icon` part reads the label's color from its parent, through `helpers/icon.tsx`.
 - **Fonts:** every component that renders text sets `font-sans` (`font-heading` where the web component does), so an app's `--font-sans` reaches it. With none set, the defaults read an undeclared variable and text keeps the system font.
 
 `@pickle-ui/core` is the source of truth for color values (`packages/core/native.css`), for the radius scale (`packages/core/radius.css`), for the type scale behind `Text` (`packages/core/typography.css`) and for motion (`packages/core/motion.css`). Both packages' `base.css` import `packages/core/base.css`, which brings the last three and the shared styles' classes. A stylesheet both platforms need goes there.
@@ -88,12 +88,13 @@ Releases use [Changesets](https://changesets.dev) and the `Release` workflow (`.
 
 ## Component layout
 
-- **Exported components**: one top-level file per component in `src/components` (e.g. `Button.tsx`, `Card.tsx`), each with a co-located `*.stories.tsx` for Storybook and a `*.test.tsx`.
-- **Form components**: form controls (e.g. `Input.tsx`, `Select.tsx`, `Checkbox.tsx`) and the React Hook Form bindings (`Form.tsx`, `FormInput.tsx`, …) live in `src/components/form`, with stories titled `Forms/<Name>`.
+- **File names**: kebab-case, for components and hooks too: `checkbox-cards.tsx` holds `CheckboxCards`. oxlint checks it.
+- **Exported components**: one top-level file per component in `src/components` (e.g. `button.tsx`, `card.tsx`), each with a co-located `*.stories.tsx` for Storybook and a `*.test.tsx`.
+- **Form components**: form controls (e.g. `input.tsx`, `select.tsx`, `checkbox.tsx`) and the React Hook Form bindings (`form.tsx`, `form-input.tsx`, …) live in `src/components/form`, with stories titled `Forms/<Name>`.
 - **Layout components**: `Flex`, `Grid`, `XStack` and `YStack` live in `src/components/layout`, with stories titled `Layout/<Name>`. Their subpaths don't change (`@pickle-ui/react/flex`).
 - **Subpath entries**: each exported component gets a `src/entries/<kebab-name>.ts` exporting it and its types, so consumers can import `@pickle-ui/react/<kebab-name>`. `src/index.ts` only re-exports every entry (`export * from './entries/<kebab-name>'`).
-- **Helpers**: private components, functions and Storybook-only utilities belong in `src/components/helpers` (e.g. `separate.tsx`). Name a Storybook-only file `Story*.tsx`: the build leaves those out. oxlint stops `src/index.ts` and the entries from importing `helpers` or `styles`.
-- **Implementation modules**: a large component may keep its implementation in a separate file next to its facade (e.g. `form/ColorPickerPrimitive.tsx` behind `form/ColorPicker.tsx`). Only the facade is public; the implementation module is never exported from `src/index.ts` or an entry.
+- **Helpers**: private components, functions and Storybook-only utilities belong in `src/components/helpers` (e.g. `separate.tsx`). Name a Storybook-only file `story*.tsx`: the build leaves those out. oxlint stops `src/index.ts` and the entries from importing `helpers` or `styles`.
+- **Implementation modules**: a large component may keep its implementation in a separate file next to its facade (e.g. `form/color-picker-primitive.tsx` behind `form/color-picker.tsx`). Only the facade is public; the implementation module is never exported from `src/index.ts` or an entry.
 - **Shared parts**: a part one component owns and another builds on stays in the owner's module as a named export, never in its entry (`Drawer` → `BottomSheet`, `Popover` → `ColorPicker`). Share components within a family built on one Base UI primitive; across primitives, share styles.
 - **Shared styles** (web): a look several web components use lives in `src/components/styles/<family>.ts`, never elsewhere in `src`: Tailwind only scans `components`.
   - What native draws too comes from the family's [shared `tv`](#shared-styling) (`popupStyles`, `fieldStyles`, `dialogStyles`, `optionCardStyles`). The web file adds the rest, as native's `src/components/helpers/<family>.ts` does.
@@ -194,10 +195,10 @@ These rules win over `/write-stories`, which asks for one story per state. Here 
 | A prop value, a state or an optional part that changes the look  | A cell of a matrix in `Review`               |
 | Code a consumer writes differently                               | An example of its own                        |
 | Overflow, very long content, nesting, right to left, a hit area  | `Edge cases` in `Review`                     |
-| Behavior with nothing to look at: a callback, keyboard, a submit | `<Name>.test.tsx`                            |
-| Several components working together                              | A story in `src/recipes/Recipes.stories.tsx` |
+| Behavior with nothing to look at: a callback, keyboard, a submit | `<name>.test.tsx`                            |
+| Several components working together                              | A story in `src/recipes/recipes.stories.tsx` |
 
-Models to copy: `Alert` (one example, one matrix), `Dialog` (an overlay drawn open), `form/Checkbox` (a form control: `Default`, `Controlled`, `InForm`), `layout/Flex` (a layout component).
+Models to copy: `Alert` (one example, one matrix), `Dialog` (an overlay drawn open), `form/checkbox` (a form control: `Default`, `Controlled`, `InForm`), `layout/flex` (a layout component).
 
 - **Titles** are `<Group>/<Name>`, the group by purpose: `Actions`, `Forms`, `Layout`, `Content`, `Overlays`, `Feedback`. The guides (`.storybook/*.mdx`) and `Recipes` sit above them.
 - **The docs page** opens with the JSDoc on the exported component (on `const X = Object.assign(…)` for a compound): one line on what it is for. An example whose name doesn't say when to write it gets a JSDoc that does. A compound's meta lists its parts in `subcomponents`, so the props table shows them.
@@ -228,10 +229,10 @@ Models to copy: `Alert` (one example, one matrix), `Dialog` (an overlay drawn op
 
 ## Adding a component
 
-1. `src/components/<Name>.tsx` (`src/components/form/<Name>.tsx` for a form control, `src/components/layout/<Name>.tsx` for a layout component) following the Component API above, with a one-line JSDoc on the exported component. A component on both platforms starts from its [shared styles](#shared-styling).
-2. `<Name>.stories.tsx` following [Stories](#stories), copied from the closest model named there or from a sibling (`Drawer` for a sheet, `Popover` for a popup). Start with `Default` and one matrix, and add an example or a section only for what the table there sends to one; and `<Name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
+1. `src/components/<name>.tsx` (`src/components/form/<name>.tsx` for a form control, `src/components/layout/<name>.tsx` for a layout component) following the Component API above, with a one-line JSDoc on the exported component. A component on both platforms starts from its [shared styles](#shared-styling).
+2. `<name>.stories.tsx` following [Stories](#stories), copied from the closest model named there or from a sibling (`Drawer` for a sheet, `Popover` for a popup). Start with `Default` and one matrix, and add an example or a section only for what the table there sends to one; and `<name>.test.tsx` covering roles, the compound parts and any behavior the wrapper adds.
 3. Export the compound and its prop types from `src/entries/<kebab-name>.ts`, and add `export * from './entries/<kebab-name>'` to `src/index.ts`.
-4. A form control that React Hook Form should drive also gets a `Form<Name>.tsx` binding attached to `Form`.
+4. A form control that React Hook Form should drive also gets a `form-<name>.tsx` binding attached to `Form`.
 5. Add its row to the table in `skills/<skill>/references/components.md`: subpath, parts, variants and sizes. `src/agent-skill.test.ts` checks the parts.
 6. `pnpm run typecheck`, `pnpm run lint`, `pnpm run test` and `pnpm run build` pass.
 

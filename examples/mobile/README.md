@@ -19,16 +19,16 @@ utilities. See
 
 ## Files
 
-| File                                | Shows                                                    |
-| ----------------------------------- | -------------------------------------------------------- |
-| `metro.config.js`                   | `withUniwindConfig` pointing at the CSS entry            |
-| `src/global.css`                    | Setup, token overrides as Uniwind themes                 |
-| `src/app/_layout.tsx`               | Loading the CSS, header colors, `PortalHost`             |
-| `src/app/index.tsx`                 | `ScopedVariables` applying a brand to part of the screen |
-| `src/brands.ts`                     | Runtime brands derived with `createTheme`                |
-| `src/components/ThemeControls.tsx`  | `Uniwind.setTheme`, brand swatches                       |
-| `src/components/ProjectList.tsx`    | A controlled `BottomSheet`, an `AlertDialog` for deletes |
-| `src/components/NewProjectForm.tsx` | `Input`, tokens on a native `Switch`, `className` merge  |
+| File                                  | Shows                                                    |
+| ------------------------------------- | -------------------------------------------------------- |
+| `metro.config.js`                     | `withUniwindConfig` pointing at the CSS entry            |
+| `src/global.css`                      | Setup, token overrides as Uniwind themes                 |
+| `src/app/_layout.tsx`                 | Loading the CSS, header colors, `PortalHost`             |
+| `src/app/index.tsx`                   | `ScopedVariables` applying a brand to part of the screen |
+| `src/brands.ts`                       | Runtime brands derived with `createTheme`                |
+| `src/components/theme-controls.tsx`   | `Uniwind.setTheme`, brand swatches                       |
+| `src/components/project-list.tsx`     | A controlled `BottomSheet`, an `AlertDialog` for deletes |
+| `src/components/new-project-form.tsx` | `Input`, tokens on a native `Switch`, `className` merge  |
 
 ## Setup in your own app
 

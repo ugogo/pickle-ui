@@ -1,2 +1,2 @@
-export { Grid } from '../components/layout/Grid';
-export type { GridProps } from '../components/layout/Grid';
+export { Grid } from '../components/layout/grid';
+export type { GridProps } from '../components/layout/grid';

@@ -1,0 +1,140 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
+
+import { type ComponentMatrixCellProps, Story } from '../helpers/story';
+import { Text } from '../text';
+import { Checkbox } from './checkbox';
+import { CheckboxGroup, type CheckboxGroupProps } from './checkbox-group';
+import { Form } from './form';
+
+const meta = {
+  component: CheckboxGroup,
+  title: 'Forms/CheckboxGroup',
+} satisfies Meta<typeof CheckboxGroup>;
+
+export default meta;
+type StoryDefinition = StoryObj<typeof meta>;
+
+const FRAMEWORKS = [
+  { label: 'Next.js', value: 'next' },
+  { label: 'Vite', value: 'vite' },
+  { label: 'Astro', value: 'astro' },
+];
+
+const STATE_COLUMNS: {
+  key: string;
+  label: string;
+  props: Partial<CheckboxGroupProps>;
+}[] = [
+  { key: 'empty', label: 'Empty', props: {} },
+  { key: 'checked', label: 'Checked', props: { defaultValue: ['next', 'astro'] } },
+  { key: 'disabled', label: 'Disabled', props: { defaultValue: ['vite'], disabled: true } },
+];
+
+const LAYOUT_ROWS = [
+  { key: 'list', label: 'List' },
+  { key: 'parent', label: 'Parent' },
+];
+
+function CheckboxGroupCell({ column, row }: ComponentMatrixCellProps<typeof STATE_COLUMNS>) {
+  const hasParent = row.key === 'parent';
+
+  return (
+    <CheckboxGroup
+      allValues={hasParent ? FRAMEWORKS.map((framework) => framework.value) : undefined}
+      aria-label={`${row.label} ${column.label}`}
+      {...column.props}
+    >
+      {hasParent ? <Checkbox label="All frameworks" parent /> : null}
+      {FRAMEWORKS.map((framework) => (
+        <Checkbox
+          className={hasParent ? 'ms-6' : undefined}
+          key={framework.value}
+          label={framework.label}
+          value={framework.value}
+        />
+      ))}
+    </CheckboxGroup>
+  );
+}
+
+export const Default: StoryDefinition = {
+  render: () => (
+    <CheckboxGroup aria-label="Frameworks" defaultValue={['vite']}>
+      <Checkbox label="Next.js" value="next" />
+      <Checkbox label="Vite" value="vite" />
+      <Checkbox label="Astro" value="astro" />
+    </CheckboxGroup>
+  ),
+};
+
+export const WithParent: StoryDefinition = {
+  render: () => {
+    const [value, setValue] = React.useState(['next']);
+
+    return (
+      <div className="grid gap-3">
+        <CheckboxGroup
+          allValues={['next', 'vite', 'astro']}
+          aria-label="Frameworks"
+          onValueChange={setValue}
+          value={value}
+        >
+          <Checkbox label="All frameworks" parent />
+          <Checkbox className="ms-6" label="Next.js" value="next" />
+          <Checkbox className="ms-6" label="Vite" value="vite" />
+          <Checkbox className="ms-6" label="Astro" value="astro" />
+        </CheckboxGroup>
+        <Text variant="small">Selected: {value.join(', ') || 'none'}</Text>
+      </div>
+    );
+  },
+};
+
+/** The form value is the array of checked values. The checkboxes stay plain `Checkbox`. */
+export const InForm: StoryDefinition = {
+  render: () => {
+    const form = useForm({
+      defaultValues: { channels: ['email'] },
+      resolver: zodResolver(
+        z.object({
+          channels: z.array(z.string()).min(1, 'Pick at least one channel.'),
+        }),
+      ),
+    });
+
+    return (
+      <Form className="max-w-sm" form={form} onSubmit={(values) => form.reset(values)}>
+        <Form.Field description="For account alerts." label="Notify me by" name="channels">
+          <Form.CheckboxGroup>
+            <Checkbox label="Email" value="email" />
+            <Checkbox label="SMS" value="sms" />
+            <Checkbox label="Push" value="push" />
+          </Form.CheckboxGroup>
+        </Form.Field>
+        <Form.Button type="submit">Save preferences</Form.Button>
+      </Form>
+    );
+  },
+};
+
+export const Review: StoryDefinition = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Story.Layout className="max-w-5xl" title="CheckboxGroup">
+      <Story.Section title="Variants and states">
+        <Story.Matrix
+          Cell={CheckboxGroupCell}
+          cellWidth="12rem"
+          columns={STATE_COLUMNS}
+          rows={LAYOUT_ROWS}
+        />
+      </Story.Section>
+    </Story.Layout>
+  ),
+  tags: ['!autodocs'],
+};

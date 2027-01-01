@@ -1,2 +1,2 @@
-export { Button } from '../components/Button';
-export type { ButtonIconProps, ButtonProps } from '../components/Button';
+export { Button } from '../components/button';
+export type { ButtonIconProps, ButtonProps } from '../components/button';

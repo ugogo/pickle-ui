@@ -1,2 +1,2 @@
-export { Group } from '../components/Group';
-export type { GroupProps, GroupSeparatorProps, GroupTextProps } from '../components/Group';
+export { Group } from '../components/group';
+export type { GroupProps, GroupSeparatorProps, GroupTextProps } from '../components/group';

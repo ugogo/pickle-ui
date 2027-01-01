@@ -1,2 +1,2 @@
-export { Checkbox } from '../components/form/Checkbox';
-export type { CheckboxProps } from '../components/form/Checkbox';
+export { Checkbox } from '../components/form/checkbox';
+export type { CheckboxProps } from '../components/form/checkbox';

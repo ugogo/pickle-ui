@@ -1,4 +1,4 @@
-export { InputGroup } from '../components/form/InputGroup';
+export { InputGroup } from '../components/form/input-group';
 export type {
   InputGroupAddonProps,
   InputGroupButtonProps,
@@ -6,4 +6,4 @@ export type {
   InputGroupInputProps,
   InputGroupProps,
   InputGroupTextProps,
-} from '../components/form/InputGroup';
+} from '../components/form/input-group';

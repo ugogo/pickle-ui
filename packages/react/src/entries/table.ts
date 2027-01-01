@@ -1,4 +1,4 @@
-export { Table } from '../components/Table';
+export { Table } from '../components/table';
 export type {
   TableBodyProps,
   TableCaptionProps,
@@ -8,4 +8,4 @@ export type {
   TableHeadProps,
   TableProps,
   TableRowProps,
-} from '../components/Table';
+} from '../components/table';

@@ -1,7 +1,7 @@
-export { Tooltip } from '../components/Tooltip';
+export { Tooltip } from '../components/tooltip';
 export type {
   TooltipContentProps,
   TooltipProps,
   TooltipProviderProps,
   TooltipTriggerProps,
-} from '../components/Tooltip';
+} from '../components/tooltip';

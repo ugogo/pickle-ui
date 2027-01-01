@@ -1,2 +1,2 @@
-export { Flex } from '../components/layout/Flex';
-export type { FlexProps } from '../components/layout/Flex';
+export { Flex } from '../components/layout/flex';
+export type { FlexProps } from '../components/layout/flex';

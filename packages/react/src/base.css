@@ -10,7 +10,7 @@
 @source './components/**/*.{ts,tsx}';
 /* Stories ship in `src`, and tests sit beside them; neither is part of an app's CSS. */
 @source not './components/**/*.{stories,test}.tsx';
-@source not './components/helpers/Story*.tsx';
+@source not './components/helpers/story*.tsx';
 
 /**
  * Data-attribute variants, vendored from shadcn/ui's `shadcn/tailwind.css`

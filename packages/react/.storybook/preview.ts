@@ -3,7 +3,7 @@ import type { Decorator, Preview } from '@storybook/react-vite';
 import { createElement, Fragment, useEffect } from 'react';
 
 import './storybook.css';
-import { DocsPage } from './DocsPage';
+import { DocsPage } from './docs-page';
 
 const STORY_MAX_WIDTH = 672;
 

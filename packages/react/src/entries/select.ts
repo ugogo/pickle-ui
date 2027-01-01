@@ -1,4 +1,4 @@
-export { Select } from '../components/form/Select';
+export { Select } from '../components/form/select';
 export type {
   SelectContentProps,
   SelectGroupLabelProps,
@@ -9,4 +9,4 @@ export type {
   SelectSeparatorProps,
   SelectTriggerProps,
   SelectValueProps,
-} from '../components/form/Select';
+} from '../components/form/select';

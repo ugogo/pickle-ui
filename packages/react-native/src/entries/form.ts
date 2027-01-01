@@ -1,4 +1,4 @@
-export { Form } from '../components/form/Form';
+export { Form } from '../components/form/form';
 export type {
   FormAutocompleteProps,
   FormButtonProps,
@@ -15,4 +15,4 @@ export type {
   FormRadioGroupProps,
   FormTextareaProps,
   FormToggleGroupProps,
-} from '../components/form/Form';
+} from '../components/form/form';

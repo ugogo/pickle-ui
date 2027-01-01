@@ -1,2 +1,2 @@
-export { Spinner } from '../components/Spinner';
-export type { SpinnerProps } from '../components/Spinner';
+export { Spinner } from '../components/spinner';
+export type { SpinnerProps } from '../components/spinner';
